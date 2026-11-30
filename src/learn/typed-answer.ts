@@ -128,13 +128,13 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   const answerFor = (verdict: Verdict) =>
     opts.accepted.find((a) => matcher(input.value, [a]) === verdict) ?? opts.accepted[0]
 
-  input.addEventListener('input', () => {
+  input.addEventListener('input', (e) => {
     if (done) return
     // An answer is accepted on the keystroke that completes it, so final punctuation typed
     // after it (`…Moment!`) lands in the next card's field. No answer starts with `.`, `!`
-    // or `?`, so drop them from the start of the field.
-    const trimmed = input.value.replace(/^[\s.!?]+/, '')
-    if (trimmed !== input.value) input.value = trimmed
+    // or `?`, so clear a field that holds nothing else. Text being edited is never rewritten,
+    // so the caret and any IME composition are left alone.
+    if (!(e as InputEvent).isComposing && /^[\s.!?]+$/.test(input.value)) input.value = ''
     if (matcher(input.value, opts.accepted) !== 'correct') return
     feedback.textContent = 'Correct'
     finish('correct', answerFor('correct'))
