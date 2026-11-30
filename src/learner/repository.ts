@@ -74,6 +74,22 @@ export interface Setting extends StoredRecord {
   value: SettingValue
 }
 
+/** Every learner record, one array per store, as stored (with `updatedAt`). */
+export interface LearnerRecords {
+  progress: Progress[]
+  reviews: ReviewSchedule[]
+  attempts: Attempt[]
+  settings: Setting[]
+}
+
+/**
+ * How `importRecords` combines incoming records with the ones already stored:
+ * - `merge`: record by record, the one with the later `updatedAt` wins (the
+ *   stored one on a tie); records only on one side are kept.
+ * - `replace`: everything stored is deleted first.
+ */
+export type ImportMode = 'merge' | 'replace'
+
 export interface LearnerRepository {
   getProgress(id: string): Promise<Progress | undefined>
   listProgress(): Promise<Progress[]>
@@ -92,6 +108,14 @@ export interface LearnerRepository {
   getSetting(key: string): Promise<SettingValue | undefined>
   listSettings(): Promise<Setting[]>
   setSetting(key: string, value: SettingValue): Promise<Setting>
+
+  /** Every stored record, for export. */
+  exportRecords(): Promise<LearnerRecords>
+  /**
+   * Write records as given, keeping their `updatedAt`, in one transaction (all
+   * or nothing). See `ImportMode`.
+   */
+  importRecords(records: LearnerRecords, mode: ImportMode): Promise<void>
 
   close(): void
 }

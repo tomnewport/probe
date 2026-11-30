@@ -1,5 +1,7 @@
 import type {
   Attempt,
+  ImportMode,
+  LearnerRecords,
   LearnerRepository,
   NewAttempt,
   Progress,
@@ -146,6 +148,45 @@ export class IdbLearnerRepository implements LearnerRepository {
   }
   setSetting(key: string, value: SettingValue) {
     return this.put<Setting>(STORES.settings, { id: key, value })
+  }
+
+  async exportRecords(): Promise<LearnerRecords> {
+    const [progress, reviews, attempts, settings] = await Promise.all([
+      this.listProgress(),
+      this.listReviews(),
+      this.listAttempts(),
+      this.listSettings(),
+    ])
+    return { progress, reviews, attempts, settings }
+  }
+
+  async importRecords(records: LearnerRecords, mode: ImportMode): Promise<void> {
+    const names = Object.values(STORES)
+    const tx = this.db.transaction(names, 'readwrite')
+    const result = committed(tx)
+    try {
+      for (const name of names) {
+        const store = tx.objectStore(name)
+        if (mode === 'replace') store.clear()
+        for (const record of records[name] as StoredRecord[]) {
+          if (mode === 'replace') {
+            store.put(record)
+            continue
+          }
+          // Requests run in order, so this get sees earlier puts from the same import.
+          const existing = store.get(record.id)
+          existing.onsuccess = () => {
+            const current = existing.result as StoredRecord | undefined
+            if (!current || current.updatedAt < record.updatedAt) store.put(record)
+          }
+        }
+      }
+    } catch (error) {
+      tx.abort()
+      await result.catch(() => {})
+      throw error
+    }
+    await result
   }
 
   close() {
