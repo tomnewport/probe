@@ -1,0 +1,203 @@
+// @vitest-environment happy-dom
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it, vi } from 'vitest'
+import type { AudioClip } from '../content/schema'
+import { createAudioPlayer, renderMultipleChoice, speakGerman, type SpeechLike } from './first-exposure'
+
+const clip: AudioClip = { id: 'audio.vocab.pfoertner', file: 'audio/vocab/pfoertner.mp3', source: 'tts' }
+
+describe('createAudioPlayer', () => {
+  it("plays the word's clip from the content folder under the app base", async () => {
+    const playUrl = vi.fn(() => Promise.resolve())
+    const speak = vi.fn()
+    const play = createAudioPlayer({ clips: [clip], base: '/probe/', playUrl, speak })
+    play({ audioId: clip.id, text: 'der Pförtner' })
+    await Promise.resolve()
+    expect(playUrl).toHaveBeenCalledWith('/probe/content/audio/vocab/pfoertner.mp3')
+    expect(speak).not.toHaveBeenCalled()
+  })
+
+  it('speaks the word when it has no clip', () => {
+    const playUrl = vi.fn(() => Promise.resolve())
+    const speak = vi.fn()
+    const play = createAudioPlayer({ clips: [clip], base: '/', playUrl, speak })
+    play({ text: 'die Probebühne' })
+    play({ audioId: 'audio.missing', text: 'proben' })
+    expect(playUrl).not.toHaveBeenCalled()
+    expect(speak.mock.calls).toEqual([['die Probebühne'], ['proben']])
+  })
+
+  it("speaks the word when the clip can't be played", async () => {
+    const speak = vi.fn()
+    const play = createAudioPlayer({ clips: [clip], base: '/', playUrl: () => Promise.reject(new Error('offline')), speak })
+    play({ audioId: clip.id, text: 'der Pförtner' })
+    await vi.waitFor(() => expect(speak).toHaveBeenCalledWith('der Pförtner'))
+  })
+
+  it('stops the previous clip or speech before playing the next word', async () => {
+    const log: string[] = []
+    const play = createAudioPlayer({
+      clips: [clip],
+      base: '/',
+      playUrl: (url) => {
+        log.push(`play ${url}`)
+        return Promise.resolve()
+      },
+      speak: (text) => log.push(`speak ${text}`),
+      stop: () => log.push('stop'),
+    })
+    play({ audioId: clip.id, text: 'der Pförtner' })
+    play({ audioId: clip.id, text: 'der Pförtner' })
+    play({ text: 'proben' })
+    await Promise.resolve()
+    expect(log).toEqual([
+      'stop',
+      'play /content/audio/vocab/pfoertner.mp3',
+      'stop',
+      'play /content/audio/vocab/pfoertner.mp3',
+      'stop',
+      'speak proben',
+    ])
+  })
+
+  it('does not speak a word whose clip was stopped by a newer word', async () => {
+    const speak = vi.fn()
+    const rejects: ((e: Error) => void)[] = []
+    const play = createAudioPlayer({
+      clips: [clip],
+      base: '/',
+      playUrl: () => new Promise<void>((_, reject) => rejects.push(reject)),
+      speak,
+      stop: () => {},
+    })
+    play({ audioId: clip.id, text: 'der Pförtner' })
+    play({ audioId: clip.id, text: 'die Probebühne' })
+    // The first clip is aborted by the second; only the second falls back to speech.
+    rejects[0](new Error('aborted'))
+    rejects[1](new Error('offline'))
+    await vi.waitFor(() => expect(speak).toHaveBeenCalledTimes(1))
+    expect(speak).toHaveBeenCalledWith('die Probebühne')
+  })
+
+  it('by default pauses the previous audio element and cancels speech', async () => {
+    const played: FakeAudio[] = []
+    class FakeAudio {
+      paused = false
+      constructor(public src: string) {
+        played.push(this)
+      }
+      play() {
+        return Promise.resolve()
+      }
+      pause() {
+        this.paused = true
+      }
+    }
+    const cancel = vi.fn()
+    vi.stubGlobal('Audio', FakeAudio)
+    vi.stubGlobal('speechSynthesis', { cancel, speak: () => {} })
+    try {
+      const play = createAudioPlayer({ clips: [clip], base: '/', speak: () => {} })
+      play({ audioId: clip.id, text: 'der Pförtner' })
+      expect(cancel).toHaveBeenCalledTimes(1)
+      play({ audioId: clip.id, text: 'der Pförtner' })
+      expect(played.map((a) => a.paused)).toEqual([true, false])
+      expect(cancel).toHaveBeenCalledTimes(2)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+})
+
+describe('speakGerman', () => {
+  it('speaks in German, cancelling anything still being said', () => {
+    const synth: SpeechLike & { said: SpeechSynthesisUtterance[] } = {
+      said: [],
+      cancel: vi.fn(),
+      speak(u) {
+        this.said.push(u)
+      },
+    }
+    vi.stubGlobal(
+      'SpeechSynthesisUtterance',
+      class {
+        lang = ''
+        constructor(public text: string) {}
+      },
+    )
+    try {
+      speakGerman('der Pförtner', synth)
+      expect(synth.cancel).toHaveBeenCalled()
+      expect(synth.said.map((u) => [u.text, u.lang])).toEqual([['der Pförtner', 'de-DE']])
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('does nothing without speech synthesis', () => {
+    expect(() => speakGerman('der Pförtner', undefined)).not.toThrow()
+  })
+})
+
+describe('renderMultipleChoice', () => {
+  it('reports the first choice only, with its response time', () => {
+    const container = document.createElement('div')
+    const results: unknown[] = []
+    let t = 100
+    const { buttons } = renderMultipleChoice(container, {
+      options: ['loud', 'to rehearse'],
+      answer: 'to rehearse',
+      label: 'Choose the English',
+      lang: 'en',
+      onResult: (r) => results.push(r),
+      now: () => t,
+    })
+    expect(buttons.map((b) => [b.textContent, b.lang, b.type])).toEqual([
+      ['loud', 'en', 'button'],
+      ['to rehearse', 'en', 'button'],
+    ])
+    t = 1600
+    buttons[1].click()
+    buttons[0].click()
+    expect(results).toEqual([{ outcome: 'correct', input: 'to rehearse', answer: 'to rehearse', responseMs: 1500 }])
+    expect(buttons.every((b) => b.getAttribute('aria-disabled') === 'true')).toBe(true)
+    expect(buttons[1].dataset.chosen).toBe('true')
+  })
+
+  it('marks the revealed answer at full opacity, without a focus-like outline, while the other options fade', () => {
+    const style = document.createElement('style')
+    // Read from disk: Vitest turns CSS imports into empty modules.
+    style.textContent = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../style.css'), 'utf8')
+    document.head.append(style)
+    const container = document.createElement('div')
+    document.body.append(container)
+    try {
+      const { buttons } = renderMultipleChoice(container, {
+        options: ['loud', 'to rehearse'],
+        answer: 'to rehearse',
+        label: 'Choose the English',
+        onResult: () => {},
+      })
+      buttons[0].click()
+      expect(getComputedStyle(buttons[0]).opacity).toBe('0.6')
+      expect(getComputedStyle(buttons[1]).opacity).toBe('1')
+      // The answer must not look like the focus ring: no outline, marked by border and weight instead.
+      const answer = getComputedStyle(buttons[1])
+      expect(answer.outlineStyle === '' || answer.outlineStyle === 'none').toBe(true)
+      expect(answer.borderTopWidth).toBe('3px')
+      expect(answer.fontWeight).toBe('700')
+      expect(getComputedStyle(buttons[0]).borderTopWidth).toBe('1px')
+    } finally {
+      style.remove()
+      container.remove()
+    }
+  })
+
+  it('needs the answer among the options', () => {
+    expect(() =>
+      renderMultipleChoice(document.createElement('div'), { options: ['loud'], answer: 'quiet', label: 'x', onResult: () => {} }),
+    ).toThrow()
+  })
+})
