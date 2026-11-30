@@ -8,7 +8,8 @@
  * - Almost: one edit (Levenshtein distance 1, after that normalisation) away from an
  *   accepted answer of `ALMOST_MIN_LETTERS` or more letters. The caller shows the spelling
  *   and requeues the card, as for a wrong answer.
- * - Wrong: everything else, including any mistake in a German article (der/die/das), even
+ * - Wrong: everything else, including any mistake in or next to a German article
+ *   (der/die/das and the case and number forms in `ARTICLES`), anywhere in the answer, even
  *   when it is only one edit away.
  */
 import type { Matcher, Verdict } from './typed-answer'
@@ -16,8 +17,14 @@ import type { Matcher, Verdict } from './typed-answer'
 /** Shortest answer, in letters (not counting a leading article), that can be "almost". */
 export const ALMOST_MIN_LETTERS = 5
 
-/** German articles whose errors are always wrong, never "almost". */
-const ARTICLES = new Set(['der', 'die', 'das'])
+/**
+ * German articles whose errors are always wrong, never "almost": a wrong article, or a wrong
+ * case or number form of one, is a grammar mistake rather than a typo (#2).
+ */
+const ARTICLES = new Set([
+  'der', 'die', 'das', 'den', 'dem', 'des',
+  'ein', 'eine', 'einen', 'einem', 'einer', 'eines',
+])
 
 /**
  * Normalises an answer for comparison: Unicode NFC, lower case, trimmed, inner whitespace
@@ -58,6 +65,29 @@ function leadingArticle(normalised: string): string | undefined {
   return ARTICLES.has(first) ? first : undefined
 }
 
+/**
+ * Whether the edit between two normalised answers touches an article: after dropping the
+ * words both share at the start and at the end, any remaining word on either side is an
+ * article. This covers a misspelt article anywhere in the answer (`in di Stadt`) and a
+ * missing or extra space next to one (`dieProbe`).
+ */
+function editTouchesArticle(given: string, expected: string): boolean {
+  const a = given.split(' ')
+  const b = expected.split(' ')
+  let start = 0
+  while (start < a.length && start < b.length && a[start] === b[start]) start++
+  let end = 0
+  while (
+    end < a.length - start &&
+    end < b.length - start &&
+    a[a.length - 1 - end] === b[b.length - 1 - end]
+  ) {
+    end++
+  }
+  const changed = [...a.slice(start, a.length - end), ...b.slice(start, b.length - end)]
+  return changed.some((word) => ARTICLES.has(word))
+}
+
 /** Grades `input` against one accepted answer. */
 export function gradeAgainst(input: string, accepted: string): Verdict {
   const given = normaliseAnswer(input)
@@ -66,11 +96,11 @@ export function gradeAgainst(input: string, accepted: string): Verdict {
   if (given === expected) return 'correct'
   if (levenshtein(given, expected) !== 1) return 'wrong'
 
-  // An article error is always wrong: the input must start with exactly the same article.
-  const article = leadingArticle(expected)
-  if (article !== undefined && !given.startsWith(`${article} `)) return 'wrong'
+  // An article error is always wrong, wherever the article is in the answer.
+  if (editTouchesArticle(given, expected)) return 'wrong'
 
   // Only answers of 5+ letters (as written, not counting the article) tolerate a typo.
+  const article = leadingArticle(expected)
   const word = article === undefined ? accepted : accepted.trim().replace(/^\S+\s+/, '')
   const letters = word.match(/\p{L}/gu)?.length ?? 0
   return letters >= ALMOST_MIN_LETTERS ? 'almost' : 'wrong'

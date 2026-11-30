@@ -9,8 +9,8 @@ export type Verdict = 'correct' | 'almost' | 'wrong'
 
 /**
  * Tolerance rules. Vocab, grammar and story short answers share one set, `gradeTypedAnswer`
- * in `./grading` (decided in #2), which is the default; tests can plug in others. The input is accepted as soon as this
- * returns `'correct'`. `'almost'` and `'wrong'` never accept while typing; they are only
+ * in `./grading` (decided in #2), which is the default; tests can plug in others. The input
+ * is accepted as soon as this returns `'correct'`. `'almost'` and `'wrong'` never accept while typing; they are only
  * reported when the learner commits with Enter.
  */
 export type Matcher = (input: string, accepted: readonly string[]) => Verdict

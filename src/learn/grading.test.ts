@@ -78,7 +78,30 @@ describe('gradeTypedAnswer', () => {
     expect(grade('Pförtner', 'der Pförtner')).toBe('wrong')
   })
 
+  it('grades a one-edit article error anywhere in the answer as wrong', () => {
+    // Each of these is one edit away, so only the article rule makes it wrong.
+    expect(grade('in di Stadt', 'in die Stadt')).toBe('wrong')
+    expect(grade('auf da Dach', 'auf das Dach')).toBe('wrong')
+    expect(grade('in die Stadt', 'in di Stadt')).toBe('wrong') // also when the input has the article
+    expect(grade('in dieStadt', 'in die Stadt')).toBe('wrong') // missing space next to an article
+    expect(grade('indie Stadt', 'in die Stadt')).toBe('wrong')
+    expect(grade('die Probe s', 'die Probes')).toBe('almost') // an extra space away from the article
+  })
+
+  it('grades a wrong case or number form of an article as wrong', () => {
+    expect(grade('dem Lehrer', 'den Lehrer')).toBe('wrong')
+    expect(grade('mit den Lehrer', 'mit dem Lehrer')).toBe('wrong')
+    expect(grade('trotz der Regens', 'trotz des Regens')).toBe('wrong')
+    expect(grade('ein Lehrerin', 'eine Lehrerin')).toBe('wrong')
+    expect(grade('für eine Lehrer', 'für einen Lehrer')).toBe('wrong')
+    expect(grade('mit einer Freund', 'mit einem Freund')).toBe('wrong')
+    expect(grade('trotz einer Fehlers', 'trotz eines Fehlers')).toBe('wrong')
+  })
+
   it('still allows a typo in the noun when the article is right', () => {
+    expect(grade('in die Stdt', 'in die Stadt')).toBe('almost')
+    expect(grade('mit dem Lehrr', 'mit dem Lehrer')).toBe('almost')
+
     expect(grade('die Prbe', 'die Probe')).toBe('almost')
     expect(grade('DIE prob', 'die Probe')).toBe('almost')
   })

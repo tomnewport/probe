@@ -67,7 +67,7 @@ Vocab, grammar and story short answers are all graded by `gradeTypedAnswer()` in
 
 - **Correct:** an accepted answer, ignoring case and surrounding whitespace, with `ae`/`oe`/`ue` accepted for `ä`/`ö`/`ü` and `ss` for `ß`.
 - **Almost:** one edit (Levenshtein distance 1, after the normalisation above) from an accepted answer of 5 or more letters, not counting a leading article. The spelling is shown and the card is requeued, as for a wrong answer.
-- **Wrong:** everything else. A mistake in the article (`der`/`die`/`das`) is always wrong, even when it is one edit away.
+- **Wrong:** everything else. A mistake in or next to an article anywhere in the answer (`der`/`die`/`das`, and the case and number forms `den`/`dem`/`des` and `ein`/`eine`/`einen`/`einem`/`einer`/`eines`) is always wrong, even when it is one edit away.
 
 ## Flashcards
 
