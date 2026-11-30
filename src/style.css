@@ -31,7 +31,8 @@ main,
 }
 main { padding-bottom: 1rem; }
 h1:focus,
-h2:focus { outline: none; }
+h2:focus,
+.conversation-yours:focus { outline: none; }
 h1:focus-visible,
 h2:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 a:focus-visible,

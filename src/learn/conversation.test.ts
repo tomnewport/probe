@@ -40,11 +40,15 @@ const nodes = [anmelden, ausweis, kbb]
 function controlledPlayer() {
   const played: { audioId?: string; text: string }[] = []
   let finish = () => {}
-  const play: PlayPrompt = (prompt) => {
-    played.push(prompt)
-    return new Promise((resolve) => (finish = resolve))
-  }
-  return { play, played, finish: () => finish() }
+  const stop = vi.fn()
+  const play: PlayPrompt = Object.assign(
+    (prompt: { audioId?: string; text: string }) => {
+      played.push(prompt)
+      return new Promise<void>((resolve) => (finish = resolve))
+    },
+    { stop },
+  )
+  return { play, played, stop, finish: () => finish() }
 }
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0))
@@ -94,10 +98,25 @@ describe('renderConversation', () => {
     expect(player.played).toEqual([{ audioId: 'audio.anmelden', text: 'Guten Morgen! Zu wem möchten Sie?' }])
   })
 
-  it('replays the prompt on request', () => {
+  it('replays the prompt on request, stopping the earlier playing first', () => {
     render()
+    expect(player.stop).toHaveBeenCalledOnce()
     q('.flashcards-listen').click()
     expect(player.played).toHaveLength(2)
+    expect(player.stop).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps Play again available while comparing with the model answers', () => {
+    render()
+    typeReply('Hallo')
+    q('.flashcards-listen').click()
+    expect(player.played).toHaveLength(2)
+  })
+
+  it('focuses the reply after it is sent, so the comparison is read in order', () => {
+    render()
+    typeReply('Hallo')
+    expect(document.activeElement).toBe(q('.conversation-yours'))
   })
 
   it('takes a typed reply with suggestions off, and ignores an empty one', () => {
@@ -234,6 +253,50 @@ describe('renderConversation', () => {
     expect(container.firstElementChild!.getAttribute('data-phase')).toBe('grade')
   })
 
+  it('stops the prompt when recording starts', async () => {
+    const recorder: Recorder = { start: vi.fn(async () => {}), stop: vi.fn(async () => new Blob()) }
+    render({ recorder })
+    player.stop.mockClear()
+    q('.conversation-record').click()
+    expect(player.stop).toHaveBeenCalledOnce()
+    await flush()
+    expect(recorder.start).toHaveBeenCalledOnce()
+  })
+
+  it('releases the microphone when a typed reply is sent while it is starting', async () => {
+    let started = () => {}
+    const recorder: Recorder = {
+      start: vi.fn(() => new Promise<void>((resolve) => (started = resolve))),
+      stop: vi.fn(async () => new Blob()),
+    }
+    render({ recorder })
+    const record = q('.conversation-record')
+    record.click()
+    record.click() // a second click while starting is ignored
+    expect(recorder.start).toHaveBeenCalledOnce()
+    typeReply('Hallo')
+    expect(container.firstElementChild!.getAttribute('data-phase')).toBe('grade')
+    expect(recorder.stop).not.toHaveBeenCalled()
+    started()
+    await flush()
+    expect(recorder.stop).toHaveBeenCalledOnce()
+    expect(record.textContent).toBe('Record')
+  })
+
+  it('revokes the recording URL when moving to the next prompt', async () => {
+    const revokeObjectUrl = vi.fn()
+    const recorder: Recorder = { start: async () => {}, stop: async () => new Blob(['audio']) }
+    render({ recorder, revokeObjectUrl })
+    q('.conversation-record').click()
+    await flush()
+    q('.conversation-record').click()
+    await flush()
+    grade('Natural')
+    expect(revokeObjectUrl).not.toHaveBeenCalled()
+    qa('.conversation-branch')[0].click()
+    expect(revokeObjectUrl).toHaveBeenCalledWith('blob:recording')
+  })
+
   it('stops a recording in progress when a typed reply is sent', async () => {
     const recorder: Recorder = { start: vi.fn(async () => {}), stop: vi.fn(async () => new Blob()) }
     render({ recorder })
@@ -264,6 +327,63 @@ describe('createPromptPlayer', () => {
     await createPromptPlayer({ clips, base: '/probe', playUrl, speak })({ audioId: 'audio.anmelden', text: 'Hallo' })
     expect(playUrl).toHaveBeenCalledWith('/probe/content/audio/anmelden.mp3')
     expect(speak).not.toHaveBeenCalled()
+  })
+
+  it('stops the earlier clip before a replay, without falling back to speech for it', async () => {
+    const events: string[] = []
+    const pending: { reject: (e: Error) => void }[] = []
+    const playUrl = vi.fn(
+      () =>
+        new Promise<void>((_, reject) => {
+          events.push('play')
+          pending.push({ reject })
+        }),
+    )
+    const speak = vi.fn(async () => {})
+    const stop = vi.fn(() => events.push('stop'))
+    const player = createPromptPlayer({ clips, base: '/', playUrl, speak, stop })
+    const first = player({ audioId: 'audio.anmelden', text: 'Hallo' })
+    void player({ audioId: 'audio.anmelden', text: 'Hallo' })
+    expect(events).toEqual(['stop', 'play', 'stop', 'play'])
+    // The interrupted clip rejecting (e.g. an aborted play()) must not start speech.
+    pending[0].reject(new Error('aborted'))
+    await first
+    expect(speak).not.toHaveBeenCalled()
+  })
+
+  it('stop() stops playback', () => {
+    const stop = vi.fn()
+    const player = createPromptPlayer({ clips, base: '/', playUrl: async () => {}, speak: async () => {}, stop })
+    player.stop?.()
+    expect(stop).toHaveBeenCalledOnce()
+  })
+
+  it('settles the default clip player when the clip is paused, so the reply timer starts', async () => {
+    const instances: EventTarget[] = []
+    class FakeAudio extends EventTarget {
+      constructor(public src: string) {
+        super()
+        instances.push(this)
+      }
+      play() {
+        return Promise.resolve()
+      }
+      pause() {
+        this.dispatchEvent(new Event('pause'))
+      }
+    }
+    vi.stubGlobal('Audio', FakeAudio)
+    try {
+      const speak = vi.fn(async () => {})
+      const player = createPromptPlayer({ clips, base: '/', speak })
+      const first = player({ audioId: 'audio.anmelden', text: 'Hallo' })
+      void player({ audioId: 'audio.anmelden', text: 'Hallo' })
+      await first
+      expect(instances).toHaveLength(2)
+      expect(speak).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('speaks the text when there is no clip or it cannot be played', async () => {

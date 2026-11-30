@@ -28,10 +28,11 @@ export interface ConversationAnswer {
 }
 
 /**
- * Plays a prompt and resolves when it has finished playing (or couldn't be played), so the
- * reply can be timed from the end of the audio.
+ * Plays a prompt and resolves when it has finished playing, been stopped, or couldn't be
+ * played, so the reply can be timed from the end of the audio. `stop`, if present, stops
+ * whatever is playing (before a replay, or when the learner starts recording).
  */
-export type PlayPrompt = (prompt: { audioId?: string; text: string }) => Promise<void>
+export type PlayPrompt = ((prompt: { audioId?: string; text: string }) => Promise<void>) & { stop?: () => void }
 
 /** Records the learner's spoken reply. */
 export interface Recorder {
@@ -46,20 +47,15 @@ export interface PromptPlayerOptions {
   clips: readonly AudioClip[]
   /** App base URL (`import.meta.env.BASE_URL`). */
   base: string
-  /** Plays a URL to the end; defaults to an `<audio>` element. Rejects if it can't play. */
+  /**
+   * Plays a URL to the end; defaults to an `<audio>` element. Resolves when it ends or is
+   * stopped, and rejects if it can't play.
+   */
   playUrl?: (url: string) => Promise<void>
   /** Speaks text to the end; the fallback when there is no clip or it can't be played. */
   speak?: (text: string) => Promise<void>
-}
-
-/** Plays a URL with an `<audio>` element, resolving when it ends. */
-function playToEnd(url: string): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const audio = new Audio(url)
-    audio.addEventListener('ended', () => resolve(), { once: true })
-    audio.addEventListener('error', () => reject(new Error(`Can't play ${url}`)), { once: true })
-    audio.play().catch(reject)
-  })
+  /** Stops whatever `playUrl` or `speak` is playing; required with a custom `playUrl` or `speak`. */
+  stop?: () => void
 }
 
 /** Speaks German text with speech synthesis, resolving when it ends (at once if unavailable). */
@@ -82,20 +78,50 @@ export function speakGermanToEnd(text: string, synth: SpeechSynthesis | undefine
  */
 export function createPromptPlayer(opts: PromptPlayerOptions): PlayPrompt {
   const clips = new Map(opts.clips.map((c) => [c.id, c]))
-  const playUrl = opts.playUrl ?? playToEnd
+  let audio: HTMLAudioElement | undefined
+  const playUrl =
+    opts.playUrl ??
+    ((url: string) =>
+      new Promise<void>((resolve, reject) => {
+        const current = new Audio(url)
+        audio = current
+        // A clip paused by `stop()` settles too, so the reply timer still starts.
+        current.addEventListener('ended', () => resolve(), { once: true })
+        current.addEventListener('pause', () => resolve(), { once: true })
+        current.addEventListener('error', () => reject(new Error(`Can't play ${url}`)), { once: true })
+        current.play().catch(reject)
+      }))
   const speak = opts.speak ?? ((text: string) => speakGermanToEnd(text))
-  return async ({ audioId, text }) => {
+  const stop =
+    opts.stop ??
+    (() => {
+      audio?.pause()
+      audio = undefined
+      globalThis.speechSynthesis?.cancel()
+    })
+  // Only the latest prompt may fall back to speech: a clip stopped by a newer one may reject.
+  let latest = 0
+  const play = async ({ audioId, text }: { audioId?: string; text: string }) => {
+    const request = ++latest
+    stop()
     const clip = audioId ? clips.get(audioId) : undefined
     if (clip) {
       try {
         await playUrl(`${opts.base.replace(/\/?$/, '/')}${contentUrl(clip.file)}`)
         return
       } catch {
+        if (request !== latest) return
         // Fall back to speech below.
       }
     }
     await speak(text)
   }
+  return Object.assign(play, {
+    stop: () => {
+      latest++
+      stop()
+    },
+  })
 }
 
 /**
@@ -150,6 +176,8 @@ export interface ConversationOptions {
   now?: () => number
   /** Turns a recording into a URL to play it back; defaults to `URL.createObjectURL`. */
   objectUrl?: (blob: Blob) => string
+  /** Releases a URL made by `objectUrl`; defaults to `URL.revokeObjectURL`. */
+  revokeObjectUrl?: (url: string) => void
 }
 
 export interface Conversation {
@@ -194,8 +222,16 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
   for (const node of opts.nodes) assertNode(node, byId)
 
   const now = opts.now ?? (() => performance.now())
-  const playPrompt = opts.playPrompt ?? (({ text }) => speakGermanToEnd(text))
+  const playPrompt: PlayPrompt =
+    opts.playPrompt ??
+    Object.assign(({ text }: { text: string }) => speakGermanToEnd(text), {
+      stop: () => globalThis.speechSynthesis?.cancel(),
+    })
+  const stopPrompt = () => playPrompt.stop?.()
   const objectUrl = opts.objectUrl ?? ((blob: Blob) => URL.createObjectURL(blob))
+  const revokeObjectUrl = opts.revokeObjectUrl ?? ((url: string) => URL.revokeObjectURL(url))
+  // The URL of the last recording played back, revoked when the next prompt is shown.
+  let recordingUrl: string | undefined
 
   const root = document.createElement('div')
   root.className = 'flashcards conversation'
@@ -209,6 +245,8 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
   return conversation
 
   function ask(node: ConversationNode) {
+    if (recordingUrl !== undefined) revokeObjectUrl(recordingUrl)
+    recordingUrl = undefined
     conversation.path.push(node.id)
     root.dataset.phase = 'reply'
     root.dataset.nodeId = node.id
@@ -228,7 +266,11 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     const shownAt = now()
     let audioEndedAt: number | undefined
     let answered = false
-    const play = () => playPrompt({ audioId: node.audioId, text: node.prompt }).catch(() => undefined)
+    // Stop any earlier playing first, so a replay never plays on top of it.
+    const play = () => {
+      stopPrompt()
+      return playPrompt({ audioId: node.audioId, text: node.prompt }).catch(() => undefined)
+    }
     play().then(() => {
       if (audioEndedAt === undefined) audioEndedAt = now()
     })
@@ -279,13 +321,25 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
       status.className = 'conversation-record-status'
       status.setAttribute('role', 'status')
       let recording = false
+      // Set while `recorder.start()` is pending (e.g. the permission prompt is open).
+      let starting = false
       record.addEventListener('click', async () => {
-        if (answered) return
+        if (answered || starting) return
         if (!recording) {
+          // Keep the prompt out of the learner's recording.
+          stopPrompt()
+          starting = true
           try {
             await recorder.start()
           } catch {
             status.textContent = "Can't use the microphone. Type your reply instead."
+            return
+          } finally {
+            starting = false
+          }
+          // A typed reply was sent while the microphone was starting: release it at once.
+          if (answered) {
+            void recorder.stop()
             return
           }
           recording = true
@@ -313,6 +367,8 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     root.dataset.phase = 'grade'
     const yours = document.createElement('div')
     yours.className = 'conversation-yours'
+    // Focused after the reply, so a screen reader reads on through the comparison.
+    yours.tabIndex = -1
     const yoursLabel = document.createElement('p')
     yoursLabel.textContent = 'You said:'
     yours.append(yoursLabel)
@@ -326,7 +382,8 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
       const audio = document.createElement('audio')
       audio.className = 'conversation-your-audio'
       audio.controls = true
-      audio.src = objectUrl(reply.audio)
+      recordingUrl = objectUrl(reply.audio)
+      audio.src = recordingUrl
       yours.append(audio)
     }
 
@@ -371,11 +428,10 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     grades.append(...gradeButtons)
     children.push(grades)
 
-    // Keep the prompt on screen above the comparison.
-    const prompt = card.querySelector('.conversation-prompt')
-    const speaker = card.querySelector('.conversation-speaker')
-    card.replaceChildren(...([speaker, prompt].filter(Boolean) as HTMLElement[]), ...children)
-    gradeButtons[0].focus()
+    // Keep the prompt, and replaying it, on screen above the comparison.
+    const kept = ['.conversation-speaker', '.conversation-prompt', '.flashcards-listen'].map((s) => card.querySelector<HTMLElement>(s))
+    card.replaceChildren(...(kept.filter(Boolean) as HTMLElement[]), ...children)
+    yours.focus()
   }
 
   function next(node: ConversationNode) {
