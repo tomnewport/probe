@@ -25,8 +25,18 @@ function validBundle(): ContentBundle {
       {
         id: 'grammar.sie-imperativ',
         title: 'Sie-imperative',
-        examples: [{ de: 'Kommen Sie bitte!', en: 'Please come!' }],
-        variations: [{ prompt: 'Ask someone to wait.', answers: ['Warten Sie bitte!', 'Bitte warten Sie!'] }],
+        examples: [
+          { de: 'Kommen Sie bitte!', en: 'Please come!' },
+          { de: 'Singen Sie bitte!', en: 'Please sing!' },
+        ],
+        variations: [
+          { prompt: 'Ask someone to wait.', answers: ['Warten Sie bitte!', 'Bitte warten Sie!'] },
+          { prompt: 'Ask someone to breathe.', answers: ['Atmen Sie bitte!'] },
+          { prompt: 'Ask someone to listen.', answers: ['Hören Sie bitte!'] },
+          { prompt: 'Ask someone to sit down.', answers: ['Setzen Sie sich bitte!'] },
+          { prompt: 'Ask someone to begin.', answers: ['Beginnen Sie bitte!'] },
+          { prompt: 'Ask someone to repeat it.', answers: ['Wiederholen Sie bitte!'] },
+        ],
       },
     ],
     conversations: [
@@ -95,6 +105,18 @@ describe('content schema', () => {
     expect(errorsFor((b) => (b.grammar[0].examples = []))).toHaveLength(1)
     expect(errorsFor((b) => (b.stories[0].questions = []))).toHaveLength(1)
     expect(errorsFor((b) => (b.scores[0].rights = ' '))).toHaveLength(1)
+  })
+
+  it('requires 2–4 examples and 6–10 variations on a grammar pattern', () => {
+    expect(errorsFor((b) => b.grammar[0].examples.splice(1))).toEqual([expect.stringMatching(/^grammar\.0\.examples:/)])
+    expect(
+      errorsFor((b) => b.grammar[0].examples.push(...Array(3).fill({ de: 'Gehen Sie!', en: 'Go!' }))),
+    ).toEqual([expect.stringMatching(/^grammar\.0\.examples:/)])
+    expect(errorsFor((b) => b.grammar[0].variations.splice(5))).toEqual([expect.stringMatching(/^grammar\.0\.variations:/)])
+    expect(
+      errorsFor((b) => b.grammar[0].variations.push(...Array(5).fill({ prompt: 'Go.', answers: ['Gehen Sie!'] }))),
+    ).toEqual([expect.stringMatching(/^grammar\.0\.variations:/)])
+    expect(errorsFor((b) => b.grammar[0].examples.push({ de: 'Gehen Sie!', en: 'Go!' }))).toEqual([])
   })
 
   it('marks audio as tts or recorded', () => {

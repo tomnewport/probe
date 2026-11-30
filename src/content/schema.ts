@@ -52,12 +52,20 @@ const Example = z.strictObject({
   audioId: Id.optional(),
 })
 
-/** A single grammar pattern: worked examples, then prompts for the learner's own variations. */
+/** How many worked examples a grammar pattern shows. */
+export const PATTERN_EXAMPLES = { min: 2, max: 4 } as const
+/** How many variation prompts a grammar pattern asks. */
+export const PATTERN_VARIATIONS = { min: 6, max: 10 } as const
+
+/**
+ * A single grammar pattern: 2–4 worked examples, then 6–10 prompts for the learner's own
+ * variations.
+ */
 export const GrammarPattern = z.strictObject({
   id: Id,
   title: Text,
   explanation: Text.optional(),
-  examples: z.array(Example).min(1),
+  examples: z.array(Example).min(PATTERN_EXAMPLES.min).max(PATTERN_EXAMPLES.max),
   variations: z
     .array(
       z.strictObject({
@@ -66,7 +74,8 @@ export const GrammarPattern = z.strictObject({
         answers: Texts,
       }),
     )
-    .min(1),
+    .min(PATTERN_VARIATIONS.min)
+    .max(PATTERN_VARIATIONS.max),
 })
 
 /** One prompt in a conversation tree, with model answers and optional branches. */
