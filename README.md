@@ -13,6 +13,13 @@ BASE_PATH=/probe/ npm run build && BASE_PATH=/probe/ npm run preview   # test SW
 npm test          # unit tests (Vitest)
 ```
 
+## Content
+
+All course content lives in `content/bundle.json`, shaped by the schema in `src/content/schema.ts` (tracks, lessons, vocab items, grammar patterns, conversation nodes, stories, score excerpts and audio clips). `npm run build` validates it and fails on invalid content, including duplicate ids and references that don't resolve.
+
+- Every record has an `id` that is unique across the bundle. Never change or reuse an id once published: learner progress refers to it.
+- `version` is the content version. Increase it whenever published content changes.
+
 ## Learner state
 
 Progress, review schedules, attempts (with response times) and settings are stored in IndexedDB. UI code uses the `LearnerRepository` interface in `src/learner/repository.ts`, never IndexedDB directly; `openLearnerRepository()` in `src/learner/idb.ts` returns the IndexedDB implementation.

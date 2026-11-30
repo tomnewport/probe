@@ -1,0 +1,160 @@
+import { z } from 'zod'
+
+/**
+ * Content schema shared by lessons, games and (later) the content API.
+ *
+ * A content bundle is one JSON document: a `version` plus one array per record
+ * kind. Every record has an `id` that is unique across the whole bundle and must
+ * never change or be reused once published, because learner state (reviews,
+ * progress) refers to records by id.
+ */
+
+/** Stable record id: lowercase letters/digits in segments joined by `.`, `-` or `_`. */
+export const Id = z
+  .string()
+  .regex(/^[a-z0-9]+(?:[._-][a-z0-9]+)*$/, 'id must be lowercase a-z/0-9 segments joined by ".", "-" or "_"')
+
+const Text = z.string().trim().min(1)
+const Texts = z.array(Text).min(1)
+
+/** An audio file. `source` lets recordings replace generated speech one clip at a time. */
+export const AudioClip = z.strictObject({
+  id: Id,
+  /** Path relative to the content root, e.g. `audio/ankommen/pfoertner-01.mp3`. */
+  file: Text,
+  source: z.enum(['tts', 'recorded']),
+  /** What is said, in German. */
+  transcript: Text.optional(),
+})
+
+/** A vocabulary item or set phrase, practised as typed flashcards in both directions. */
+export const VocabItem = z
+  .strictObject({
+    id: Id,
+    de: Text,
+    /** Accepted English meanings; the first is the one shown. */
+    en: Texts,
+    partOfSpeech: z.enum(['noun', 'verb', 'adjective', 'adverb', 'phrase', 'other']),
+    /** Required for nouns, so EN→DE answers can require the article. */
+    article: z.enum(['der', 'die', 'das']).optional(),
+    plural: Text.optional(),
+    notes: Text.optional(),
+    audioId: Id.optional(),
+  })
+  .refine((v) => v.partOfSpeech !== 'noun' || v.article !== undefined, {
+    message: 'nouns must have an article',
+    path: ['article'],
+  })
+
+const Example = z.strictObject({
+  de: Text,
+  en: Text,
+  audioId: Id.optional(),
+})
+
+/** A single grammar pattern: worked examples, then prompts for the learner's own variations. */
+export const GrammarPattern = z.strictObject({
+  id: Id,
+  title: Text,
+  explanation: Text.optional(),
+  examples: z.array(Example).min(1),
+  variations: z
+    .array(
+      z.strictObject({
+        prompt: Text,
+        /** Any of these is accepted as correct. */
+        answers: Texts,
+      }),
+    )
+    .min(1),
+})
+
+/** One prompt in a conversation tree, with model answers and optional branches. */
+export const ConversationNode = z.strictObject({
+  id: Id,
+  /** Who is speaking, e.g. "KBB", "Pförtner". */
+  speaker: Text,
+  prompt: Text,
+  translation: Text.optional(),
+  audioId: Id.optional(),
+  modelAnswers: Texts,
+  /** Authored reply choices; each leads to another conversation node. */
+  replies: z.array(z.strictObject({ label: Text, next: Id })).optional(),
+})
+
+/** A short comprehension story with questions. */
+export const Story = z.strictObject({
+  id: Id,
+  title: Text,
+  paragraphs: Texts,
+  audioId: Id.optional(),
+  questions: z
+    .array(
+      z.strictObject({
+        prompt: Text,
+        /** `short` answers are graded by typed rules; `open` ones are self-graded. */
+        kind: z.enum(['short', 'open']),
+        /** Accepted answers (short) or model answers to compare against (open). */
+        answers: Texts,
+      }),
+    )
+    .min(1),
+})
+
+/** An engraved score excerpt. Rendering assets come from the engraving pipeline. */
+export const ScoreExcerpt = z.strictObject({
+  id: Id,
+  title: Text,
+  composer: Text,
+  work: Text,
+  /** Where the music was taken from (edition, plate, URL). */
+  source: Text,
+  /** Licence or public-domain status of the source. */
+  rights: Text,
+  /** Paths relative to the content root. */
+  svg: Text.optional(),
+  map: Text.optional(),
+  audioId: Id.optional(),
+})
+
+export const LessonType = z.enum(['vocab', 'grammar', 'conversation', 'story', 'score'])
+
+/** A lesson: an ordered list of records of the kind its type names. */
+export const Lesson = z.strictObject({
+  id: Id,
+  title: Text,
+  type: LessonType,
+  itemIds: z.array(Id).min(1),
+})
+
+/** A track (scenario or grammar strand): an ordered list of lessons. */
+export const Track = z.strictObject({
+  id: Id,
+  title: Text,
+  description: Text.optional(),
+  lessonIds: z.array(Id).min(1),
+})
+
+export const ContentBundle = z.strictObject({
+  /** Content version. Increase it whenever published content changes. */
+  version: z.int().positive(),
+  tracks: z.array(Track),
+  lessons: z.array(Lesson),
+  vocab: z.array(VocabItem),
+  grammar: z.array(GrammarPattern),
+  conversations: z.array(ConversationNode),
+  stories: z.array(Story),
+  scores: z.array(ScoreExcerpt),
+  audio: z.array(AudioClip),
+})
+
+export type AudioClip = z.infer<typeof AudioClip>
+export type VocabItem = z.infer<typeof VocabItem>
+export type GrammarPattern = z.infer<typeof GrammarPattern>
+export type ConversationNode = z.infer<typeof ConversationNode>
+export type Story = z.infer<typeof Story>
+export type ScoreExcerpt = z.infer<typeof ScoreExcerpt>
+export type LessonType = z.infer<typeof LessonType>
+export type Lesson = z.infer<typeof Lesson>
+export type Track = z.infer<typeof Track>
+export type ContentBundle = z.infer<typeof ContentBundle>

@@ -1,0 +1,79 @@
+import { readFileSync } from 'node:fs'
+import { ContentBundle, type LessonType } from './schema'
+
+export type ValidationResult =
+  | { ok: true; bundle: ContentBundle }
+  | { ok: false; errors: string[] }
+
+const lessonCollection = {
+  vocab: 'vocab',
+  grammar: 'grammar',
+  conversation: 'conversations',
+  story: 'stories',
+  score: 'scores',
+} as const satisfies Record<LessonType, keyof ContentBundle>
+
+/** Checks shape (schema), then that ids are unique and every reference resolves. */
+export function validateContent(data: unknown): ValidationResult {
+  const parsed = ContentBundle.safeParse(data)
+  if (!parsed.success) {
+    return {
+      ok: false,
+      errors: parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`),
+    }
+  }
+  const bundle = parsed.data
+  const errors: string[] = []
+
+  // Ids are unique across the whole bundle, so a bare id identifies one record.
+  const kindOf = new Map<string, keyof ContentBundle>()
+  for (const kind of Object.keys(bundle) as (keyof ContentBundle)[]) {
+    const records = bundle[kind]
+    if (!Array.isArray(records)) continue
+    records.forEach((record, index) => {
+      const existing = kindOf.get(record.id)
+      if (existing) errors.push(`${kind}.${index}.id: duplicate id "${record.id}" (also in ${existing})`)
+      else kindOf.set(record.id, kind)
+    })
+  }
+
+  const expect = (path: string, id: string, kind: keyof ContentBundle) => {
+    const actual = kindOf.get(id)
+    if (actual !== kind) {
+      errors.push(`${path}: "${id}" ${actual ? `is in ${actual}, expected ${kind}` : `does not match any ${kind} record`}`)
+    }
+  }
+  const expectAudio = (path: string, id: string | undefined) => {
+    if (id !== undefined) expect(`${path}.audioId`, id, 'audio')
+  }
+
+  bundle.tracks.forEach((t, i) => t.lessonIds.forEach((id, j) => expect(`tracks.${i}.lessonIds.${j}`, id, 'lessons')))
+  bundle.lessons.forEach((l, i) =>
+    l.itemIds.forEach((id, j) => expect(`lessons.${i}.itemIds.${j}`, id, lessonCollection[l.type])),
+  )
+  bundle.vocab.forEach((v, i) => expectAudio(`vocab.${i}`, v.audioId))
+  bundle.grammar.forEach((g, i) => g.examples.forEach((e, j) => expectAudio(`grammar.${i}.examples.${j}`, e.audioId)))
+  bundle.conversations.forEach((c, i) => {
+    expectAudio(`conversations.${i}`, c.audioId)
+    c.replies?.forEach((r, j) => expect(`conversations.${i}.replies.${j}.next`, r.next, 'conversations'))
+  })
+  bundle.stories.forEach((s, i) => expectAudio(`stories.${i}`, s.audioId))
+  bundle.scores.forEach((s, i) => expectAudio(`scores.${i}`, s.audioId))
+
+  return errors.length ? { ok: false, errors } : { ok: true, bundle }
+}
+
+/** Reads and validates a content bundle file; throws with every problem listed. */
+export function loadContentFile(file: string): ContentBundle {
+  let data: unknown
+  try {
+    data = JSON.parse(readFileSync(file, 'utf8'))
+  } catch (e) {
+    throw new Error(`Invalid content in ${file}: ${(e as Error).message}`)
+  }
+  const result = validateContent(data)
+  if (!result.ok) {
+    throw new Error(`Invalid content in ${file}:\n${result.errors.map((e) => `  - ${e}`).join('\n')}`)
+  }
+  return result.bundle
+}

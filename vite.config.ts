@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { fileURLToPath } from 'node:url'
+import { contentValidation } from './src/content/vite-plugin'
 
 // GitHub Pages serves project sites at /<repo>/. The deploy workflow sets BASE_PATH.
 const base = process.env.BASE_PATH ?? '/'
@@ -7,6 +9,8 @@ const base = process.env.BASE_PATH ?? '/'
 export default defineConfig({
   base,
   plugins: [
+    // Fails the build if content/bundle.json doesn't match src/content/schema.ts.
+    contentValidation(fileURLToPath(new URL('./content/bundle.json', import.meta.url))),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
