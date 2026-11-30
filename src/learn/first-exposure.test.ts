@@ -166,7 +166,7 @@ describe('renderMultipleChoice', () => {
     expect(buttons[1].dataset.chosen).toBe('true')
   })
 
-  it('keeps the revealed answer at full opacity while the other options fade', () => {
+  it('marks the revealed answer at full opacity, without a focus-like outline, while the other options fade', () => {
     const style = document.createElement('style')
     // Read from disk: Vitest turns CSS imports into empty modules.
     style.textContent = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../style.css'), 'utf8')
@@ -183,6 +183,12 @@ describe('renderMultipleChoice', () => {
       buttons[0].click()
       expect(getComputedStyle(buttons[0]).opacity).toBe('0.6')
       expect(getComputedStyle(buttons[1]).opacity).toBe('1')
+      // The answer must not look like the focus ring: no outline, marked by border and weight instead.
+      const answer = getComputedStyle(buttons[1])
+      expect(answer.outlineStyle === '' || answer.outlineStyle === 'none').toBe(true)
+      expect(answer.borderTopWidth).toBe('3px')
+      expect(answer.fontWeight).toBe('700')
+      expect(getComputedStyle(buttons[0]).borderTopWidth).toBe('1px')
     } finally {
       style.remove()
       container.remove()
