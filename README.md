@@ -36,3 +36,7 @@ Audio is not precached. The build writes `content/packs.json` with one audio pac
 The app also requests persistent storage (`navigator.storage.persist()`) and shows the result in Settings.
 
 New versions are not activated automatically: the app shows a "Reload" prompt so a drill isn't interrupted.
+
+## Typed answers
+
+Learn mode's typed answers use `renderTypedAnswer()` in `src/learn/typed-answer.ts`. The field has autocomplete, autocorrect, autocapitalize and spellcheck off, has no Submit button (the answer is accepted on the keystroke that makes it correct), and offers "I don't know" to reveal the answer. Tolerance rules are a pluggable `Matcher` returning `correct`, `almost` or `wrong`; only `correct` accepts while typing. The default, `exactMatch`, only ignores surrounding whitespace.

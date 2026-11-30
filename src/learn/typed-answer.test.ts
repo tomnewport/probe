@@ -1,0 +1,149 @@
+// @vitest-environment happy-dom
+import { beforeEach, describe, expect, it } from 'vitest'
+import { exactMatch, renderTypedAnswer, type Matcher, type TypedAnswerOptions, type TypedAnswerResult } from './typed-answer'
+
+let container: HTMLElement
+let results: TypedAnswerResult[]
+beforeEach(() => {
+  document.body.innerHTML = '<div id="c"></div>'
+  container = document.getElementById('c') as HTMLElement
+  results = []
+})
+
+const render = (opts: Partial<TypedAnswerOptions> = {}) =>
+  renderTypedAnswer(container, {
+    accepted: ['die Probe'],
+    label: 'rehearsal',
+    lang: 'de',
+    onResult: (r) => results.push(r),
+    ...opts,
+  })
+
+/** Types `text` one character at a time, firing an `input` event per keystroke. */
+function type(input: HTMLInputElement, text: string) {
+  for (const ch of text) {
+    input.value += ch
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  }
+}
+
+describe('renderTypedAnswer', () => {
+  it('turns off autocomplete, autocorrect, autocapitalize and spellcheck', () => {
+    const { input } = render()
+    expect(input.getAttribute('autocomplete')).toBe('off')
+    expect(input.getAttribute('autocorrect')).toBe('off')
+    expect(input.getAttribute('autocapitalize')).toBe('none')
+    expect(input.getAttribute('spellcheck')).toBe('false')
+    expect(input.type).toBe('text')
+    expect(input.lang).toBe('de')
+  })
+
+  it('labels the field and has no Submit button', () => {
+    const { root, input } = render()
+    expect(root.querySelector('label')?.htmlFor).toBe(input.id)
+    expect(root.querySelector('label')?.textContent).toBe('rehearsal')
+    const buttons = [...root.querySelectorAll('button')].map((b) => b.textContent)
+    expect(buttons).toEqual(["I don't know"])
+    expect(root.querySelector('form')).toBeNull()
+  })
+
+  it('accepts on the keystroke that makes the answer correct', () => {
+    const { input, root } = render()
+    type(input, 'die Prob')
+    expect(results).toEqual([])
+    expect(input.readOnly).toBe(false)
+    type(input, 'e')
+    expect(results).toHaveLength(1)
+    expect(results[0]).toMatchObject({ outcome: 'correct', input: 'die Probe', answer: 'die Probe' })
+    expect(input.readOnly).toBe(true)
+    expect(input.disabled).toBe(false)
+    expect(root.dataset.outcome).toBe('correct')
+    expect(root.querySelector('[role="status"]')?.textContent).toBe('Correct')
+  })
+
+  it('accepts a pasted answer', () => {
+    const { input } = render()
+    input.value = 'die Probe'
+    input.dispatchEvent(new Event('input'))
+    expect(results.map((r) => r.outcome)).toEqual(['correct'])
+  })
+
+  it('accepts any of several answers and reports which one matched', () => {
+    const { input } = render({ accepted: ['rehearsal', 'trial'], lang: 'en' })
+    type(input, 'trial')
+    expect(results[0]).toMatchObject({ outcome: 'correct', answer: 'trial' })
+  })
+
+  it('reports once and ignores input after acceptance', () => {
+    const { input, dontKnow } = render()
+    type(input, 'die Probe')
+    type(input, 'n')
+    dontKnow.click()
+    expect(results).toHaveLength(1)
+  })
+
+  it("reveals the answer when the learner chooses I don't know", () => {
+    const { input, dontKnow, root } = render({ accepted: ['die Probe', 'Probe'] })
+    type(input, 'die Pr')
+    dontKnow.click()
+    expect(results).toHaveLength(1)
+    expect(results[0]).toMatchObject({ outcome: 'revealed', input: 'die Pr', answer: 'die Probe' })
+    const status = root.querySelector('[role="status"]')
+    expect(status?.textContent).toBe('Answer: die Probe')
+    expect(status?.querySelector('strong')?.lang).toBe('de')
+    expect(input.readOnly).toBe(true)
+    expect(dontKnow.getAttribute('aria-disabled')).toBe('true')
+    expect(dontKnow.disabled).toBe(false)
+    // Typing the revealed answer afterwards does not count as correct.
+    input.value = 'die Probe'
+    input.dispatchEvent(new Event('input'))
+    expect(results).toHaveLength(1)
+  })
+
+  it('measures response time from render', () => {
+    let t = 1000
+    const { input } = render({ now: () => t })
+    t = 3500
+    type(input, 'die Probe')
+    expect(results[0].responseMs).toBe(2500)
+  })
+
+  it('uses a pluggable matcher for tolerance rules', () => {
+    const seen: string[] = []
+    const caseless: Matcher = (input, accepted) => {
+      seen.push(input)
+      return accepted.some((a) => a.toLowerCase() === input.trim().toLowerCase()) ? 'correct' : 'wrong'
+    }
+    const { input } = render({ matcher: caseless })
+    type(input, 'DIE PROBE')
+    expect(results[0]).toMatchObject({ outcome: 'correct', input: 'DIE PROBE', answer: 'die Probe' })
+    expect(seen.at(-1)).toBe('DIE PROBE')
+  })
+
+  it('does not accept an "almost" verdict while typing', () => {
+    const almost: Matcher = () => 'almost'
+    const { input } = render({ matcher: almost })
+    type(input, 'die Prbe')
+    expect(results).toEqual([])
+    expect(input.readOnly).toBe(false)
+  })
+
+  it('gives each field a unique id', () => {
+    const a = render()
+    const b = render()
+    expect(a.input.id).not.toBe(b.input.id)
+  })
+
+  it('rejects an empty list of accepted answers', () => {
+    expect(() => render({ accepted: [] })).toThrow()
+  })
+})
+
+describe('exactMatch', () => {
+  it('matches exactly, ignoring surrounding whitespace', () => {
+    expect(exactMatch(' die Probe ', ['die Probe'])).toBe('correct')
+    expect(exactMatch('die probe', ['die Probe'])).toBe('wrong')
+    expect(exactMatch('Probe', ['die Probe', 'Probe'])).toBe('correct')
+    expect(exactMatch('', ['die Probe'])).toBe('wrong')
+  })
+})
