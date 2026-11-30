@@ -52,7 +52,15 @@ export function validateContent(data: unknown): ValidationResult {
     l.itemIds.forEach((id, j) => expect(`lessons.${i}.itemIds.${j}`, id, lessonCollection[l.type])),
   )
   bundle.vocab.forEach((v, i) => expectAudio(`vocab.${i}`, v.audioId))
-  bundle.grammar.forEach((g, i) => g.examples.forEach((e, j) => expectAudio(`grammar.${i}.examples.${j}`, e.audioId)))
+  bundle.grammar.forEach((g, i) => {
+    g.examples.forEach((e, j) => expectAudio(`grammar.${i}.examples.${j}`, e.audioId))
+    // Variation ids only need to be unique within their pattern; card ids prefix the pattern id.
+    const seen = new Set<string>()
+    g.variations.forEach((v, j) => {
+      if (seen.has(v.id)) errors.push(`grammar.${i}.variations.${j}.id: duplicate variation id "${v.id}" in ${g.id}`)
+      seen.add(v.id)
+    })
+  })
   bundle.conversations.forEach((c, i) => {
     expectAudio(`conversations.${i}`, c.audioId)
     c.replies?.forEach((r, j) => expect(`conversations.${i}.replies.${j}.next`, r.next, 'conversations'))

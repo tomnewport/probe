@@ -166,20 +166,21 @@ export const REQUEUE_GAP = 3
  * (wrong, almost or "I don't know") puts it back `REQUEUE_GAP` places later, or at the end
  * if fewer cards remain. First-exposure cards are asked once: they are removed whatever
  * the answer. The lesson is complete when the queue is empty, which only happens once every
- * typed card has been answered correctly.
+ * typed card has been answered correctly. Other lesson types (e.g. pattern variations) use
+ * it with their own card type.
  */
-export class FlashcardQueue {
-  private queue: LessonCard[]
+export class FlashcardQueue<C extends { kind: string } = LessonCard> {
+  private queue: C[]
   readonly total: number
 
-  constructor(cards: readonly LessonCard[], private readonly gap = REQUEUE_GAP) {
+  constructor(cards: readonly C[], private readonly gap = REQUEUE_GAP) {
     if (cards.length === 0) throw new Error('A flashcard lesson needs at least one card')
     this.queue = [...cards]
     this.total = cards.length
   }
 
   /** The card to ask now, or `undefined` when the lesson is complete. */
-  get current(): LessonCard | undefined {
+  get current(): C | undefined {
     return this.queue[0]
   }
 
