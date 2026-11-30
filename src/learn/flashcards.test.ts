@@ -460,6 +460,31 @@ describe('renderFlashcardLesson first exposure', () => {
     expect(prompt()).toBe('laut')
   })
 
+  it('lets Enter on Listen again or an option act on that button after a wrong choice', () => {
+    render([proben, laut])
+    option('loud').click()
+    const keydown = (target: HTMLElement) => {
+      const e = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+      target.dispatchEvent(e)
+      return e
+    }
+    const listen = container.querySelector<HTMLButtonElement>('.flashcards-listen')!
+    listen.focus()
+    // Not cancelled, so the browser clicks the button as usual.
+    expect(keydown(listen).defaultPrevented).toBe(false)
+    expect(prompt()).toBe('proben')
+    listen.click()
+    expect(played).toHaveLength(2)
+    expect(prompt()).toBe('proben')
+    expect(keydown(option('to rehearse')).defaultPrevented).toBe(false)
+    option('to rehearse').click()
+    expect(prompt()).toBe('proben')
+    expect(answers).toHaveLength(1)
+    // Enter on Continue still moves on.
+    expect(keydown(container.querySelector<HTMLButtonElement>('.flashcards-continue')!).defaultPrevented).toBe(true)
+    expect(prompt()).toBe('laut')
+  })
+
   it('skips first exposure for items already seen', () => {
     const seen = seenItemIds([{ itemId: 'vocab.pfoertner' }])
     render([pfoertner, proben], (id) => seen.has(id))

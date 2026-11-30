@@ -279,13 +279,16 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     show()
   }
 
-  // Enter in the read-only field continues after a miss. Capture phase, so this sees the
-  // keydown before the field does, and the Enter that commits a wrong answer doesn't also
-  // skip past it.
+  // Enter in the read-only field or on Continue continues after a miss. Capture phase, so
+  // this sees the keydown before the field does, and the Enter that commits a wrong answer
+  // doesn't also skip past it.
   card.addEventListener(
     'keydown',
     (e) => {
       if (!awaitingContinue || e.key !== 'Enter' || e.isComposing) return
+      // Enter on another button on the card (Listen again, an answered option) does that
+      // button's own thing rather than moving on.
+      if (e.target instanceof HTMLButtonElement && !e.target.classList.contains('flashcards-continue')) return
       e.preventDefault()
       // A held Enter (auto-repeat) must not skip past the answer shown after a miss.
       if (e.repeat) {

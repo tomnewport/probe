@@ -36,6 +36,12 @@ export interface AudioPlayerOptions {
   playUrl?: (url: string) => Promise<void>
   /** Fallback when there is no clip or it can't be played; defaults to `speakGerman`. */
   speak?: (text: string) => void
+  /**
+   * Stops whatever is still playing, called before each word so clips and speech don't
+   * overlap. Defaults to pausing the last clip started by the default `playUrl` and
+   * cancelling speech synthesis.
+   */
+  stop?: () => void
 }
 
 /**
@@ -46,15 +52,34 @@ export interface AudioPlayerOptions {
  */
 export function createAudioPlayer(opts: AudioPlayerOptions): PlayAudio {
   const clips = new Map(opts.clips.map((c) => [c.id, c]))
-  const playUrl = opts.playUrl ?? ((url: string) => new Audio(url).play())
+  let audio: HTMLAudioElement | undefined
+  const playUrl =
+    opts.playUrl ??
+    ((url: string) => {
+      audio = new Audio(url)
+      return audio.play()
+    })
   const speak = opts.speak ?? ((text: string) => speakGerman(text))
+  const stop =
+    opts.stop ??
+    (() => {
+      audio?.pause()
+      audio = undefined
+      globalThis.speechSynthesis?.cancel()
+    })
+  // Only the latest word may fall back to speech: a clip stopped by a newer word rejects.
+  let latest = 0
   return ({ audioId, text }) => {
+    const request = ++latest
+    stop()
     const clip = audioId ? clips.get(audioId) : undefined
     if (!clip) {
       speak(text)
       return
     }
-    playUrl(`${opts.base.replace(/\/?$/, '/')}${contentUrl(clip.file)}`).catch(() => speak(text))
+    playUrl(`${opts.base.replace(/\/?$/, '/')}${contentUrl(clip.file)}`).catch(() => {
+      if (request === latest) speak(text)
+    })
   }
 }
 
