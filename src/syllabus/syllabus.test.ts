@@ -61,7 +61,7 @@ describe('Syllabus screen', () => {
       repo: new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed' }]),
     })
     await settle()
-    expect(text(root().querySelector('.syllabus-overall')!)).toBe('50% of the course done (1 of 2 lessons done)')
+    expect(text(root().querySelector('.syllabus-overall')!)).toBe('16% of the course done (1 of 6 lessons done)')
     const links = trackLinks()
     expect(links.map((a) => a.getAttribute('href'))).toEqual(bundle.tracks.map((t) => `#/syllabus/${t.id}`))
     expect(text(links[0])).toContain('Ankommen')
@@ -88,11 +88,12 @@ describe('Syllabus screen', () => {
     await settle()
     expect(trackLinks().map((a) => a.querySelector('.syllabus-title')!.textContent)).toEqual([
       'Ankommen',
+      'Grammatik',
       'Probe',
       'Grammar',
     ])
-    expect(text(trackLinks()[2])).toContain('1 of 2 lessons done')
-    expect(text(root().querySelector('.syllabus-overall')!)).toBe('20% of the course done (1 of 5 lessons done)')
+    expect(text(trackLinks()[3])).toContain('1 of 2 lessons done')
+    expect(text(root().querySelector('.syllabus-overall')!)).toBe('11% of the course done (1 of 9 lessons done)')
   })
 
   it('tapping a track lists its lessons with their status and focuses the track heading', async () => {

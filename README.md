@@ -19,6 +19,7 @@ All course content lives in `content/bundle.json`, shaped by the schema in `src/
 
 - Every record has an `id` that is unique across the bundle. Never change or reuse an id once published: learner progress refers to it.
 - `version` is the content version. Increase it whenever published content changes.
+- A lesson's optional `nativeCheck` notes whether a native speaker has checked its German: `pending`, or `checked` with `by` and `date` (`YYYY-MM-DD`).
 
 ## Learner state
 
@@ -78,3 +79,19 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 ## Pattern variations
 
 `renderPatternLesson()` in `src/learn/pattern-variation.ts` runs a grammar lesson for one `GrammarPattern`. It opens on the pattern's title, explanation and its examples (German with English); "Start variations" replaces them with the variation prompts, one at a time in the typed-answer field (German). Any of a variation's listed `answers` is accepted. Each variation has an `id`, unique within its pattern and never changed once published; its card id is `<pattern id>:<variation id>`, so review history stays with the right variation when variations are added, removed or reordered. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the answer is shown until Continue (or Enter) and the prompt comes back `REQUEUE_GAP` (3) prompts later, using the flashcards' `FlashcardQueue`. The lesson ends only when every variation has been answered correctly. Content validation requires each grammar pattern to have 2–4 examples and 6–10 variations (`PATTERN_EXAMPLES`, `PATTERN_VARIATIONS` in `src/content/schema.ts`). It is not yet mounted in a lesson route.
+
+## Grammar track
+
+The `grammatik` track teaches one pattern per lesson (a `grammar` lesson of one `GrammarPattern`), in theatre sentences, for learners with secure A2 German (#5). Concepts are ordered by what rehearsals need first:
+
+1. Sie-imperative (`grammatik.sie-imperativ`)
+2. Polite requests with Konjunktiv II: Könnten Sie …? Würden Sie …? Ich hätte gern … (`grammatik.hoefliche-bitten`)
+3. Dative after aus, bei, mit, nach, seit, von, zu (`grammatik.dativ-praepositionen`)
+4. Two-way prepositions with stage positions: auf die Bühne / auf der Bühne (`grammatik.wechselpraepositionen`)
+5. Indirect questions and subordinate clauses (Wissen Sie, wo …? weil, dass, wenn), not yet written
+6. Separable and reflexive verbs in instructions, not yet written
+7. Adjective endings in descriptions, not yet written
+8. Präteritum of common verbs, as used in notes and stories, not yet written
+9. Passive and zu-infinitives in schedules and notices, not yet written
+
+Variation prompts are in English, with the words to use in brackets, so that the expected answer is predictable. Every answer is also listed without its final punctuation. No native speaker has checked these lessons yet, so each lesson's `nativeCheck` is `pending`.
