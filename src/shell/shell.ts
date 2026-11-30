@@ -3,6 +3,9 @@ import type { ScreenId } from './routes'
 
 const APP_NAME = 'Probe'
 
+/** The document title for a page whose most specific name is `label`, e.g. "Syllabus · Probe". */
+export const pageTitle = (...labels: string[]) => [...labels, APP_NAME].join(' · ')
+
 /**
  * Shows the screen for the current route and wires the navigation links.
  *
@@ -31,7 +34,7 @@ export function mountShell(doc: Document, win: NavWindow, onShow?: (screen: Scre
       else link.removeAttribute('aria-current')
     }
     const label = heading?.textContent?.trim()
-    doc.title = label ? `${label} · ${APP_NAME}` : APP_NAME
+    doc.title = label ? pageTitle(label) : pageTitle()
     if (!initial && heading) {
       heading.tabIndex = -1
       heading.focus()

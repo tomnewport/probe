@@ -105,6 +105,7 @@ describe('Syllabus screen', () => {
     const h2 = root().querySelector('h2')!
     expect(h2.textContent).toBe('Ankommen')
     expect(document.activeElement).toBe(h2)
+    expect(document.title).toBe('Ankommen · Syllabus · Probe')
     const items = [...root().querySelectorAll('.syllabus-lessons li')]
     expect(items.map((li) => text(li.querySelector('span')!))).toEqual([
       'At the stage door Vocabulary · Done',
@@ -124,6 +125,7 @@ describe('Syllabus screen', () => {
     expect(root().querySelector('h2')!.textContent).toBe('At the stage door')
     expect(document.activeElement).toBe(root().querySelector('h2'))
     expect(text(root())).toContain('Lesson 1 of 2 · Vocabulary · 2 items')
+    expect(document.title).toBe('At the stage door · Syllabus · Probe')
     expect(repo.records.get('ankommen.pfoertner.vocab')?.status).toBe('started')
     expect(isLessonActive()).toBe(true)
 
@@ -131,6 +133,7 @@ describe('Syllabus screen', () => {
     win.history.back()
     await settle()
     expect(isLessonActive()).toBe(false)
+    expect(document.title).toBe('Ankommen · Syllabus · Probe')
     expect(text(root().querySelector('.syllabus-lessons li')!)).toContain('In progress')
     expect(text(root().querySelector('.syllabus-action')!)).toBe('Continue: At the stage door')
   })
@@ -154,6 +157,7 @@ describe('Syllabus screen', () => {
     await settle()
     expect(win.location.hash).toBe('#/syllabus')
     expect(trackLinks()).toHaveLength(bundle.tracks.length)
+    expect(document.title).toBe('Syllabus · Probe')
     expect(isLessonActive()).toBe(false)
 
     win.followHash('#/syllabus/ankommen.pfoertner.vocab')
@@ -183,5 +187,6 @@ describe('Syllabus screen', () => {
     mountShell(document, win, (screen) => void syllabus.onScreen(screen))
     await settle()
     expect(text(root())).toBe('The syllabus is unavailable right now.')
+    expect(document.title).toBe('Syllabus · Probe')
   })
 })

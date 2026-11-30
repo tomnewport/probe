@@ -2,6 +2,7 @@ import type { ContentBundle, LessonType } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
 import { setLessonActive } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
+import { pageTitle } from '../shell/shell'
 import { nestedPath, parseHash, type ScreenId } from '../shell/routes'
 import {
   resolveRoute,
@@ -57,7 +58,8 @@ const routeHash = (id: string) => `#/${SCREEN}/${encodeURIComponent(id)}`
  * lesson (`#/syllabus/<lesson id>`). Opening a lesson records it as started.
  *
  * Nested routes are plain links, so back steps out one level. On a change of
- * view, focus moves to the new view's heading.
+ * view, focus moves to the new view's heading, and the document title names the
+ * track or lesson so each history entry can be told apart.
  */
 export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Syllabus {
   const doc = root.ownerDocument
@@ -89,6 +91,10 @@ export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Sy
     progress.setAttribute('aria-hidden', 'true')
     return progress
   }
+  const screenLabel = () => root.closest('section')?.querySelector('h1')?.textContent?.trim() || 'Syllabus'
+  const setTitle = (...labels: string[]) => {
+    doc.title = pageTitle(...labels, screenLabel())
+  }
   const heading = (text: string) => {
     const h2 = el('h2', text)
     h2.tabIndex = -1
@@ -111,6 +117,7 @@ export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Sy
       list.append(item)
     }
     root.replaceChildren(overall, bar(summary.done, summary.total), list)
+    setTitle()
     return null
   }
 
@@ -133,6 +140,7 @@ export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Sy
       list.append(item)
     }
     root.replaceChildren(para(link(`#/${SCREEN}`, 'All tracks', 'syllabus-up')), h2, count, bar(t.done, t.total), list)
+    setTitle(t.track.title)
     return h2
   }
 
@@ -145,6 +153,7 @@ export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Sy
       el('p', `Lesson ${position} of ${t.total} · ${typeLabel[lesson.type]} · ${items} ${items === 1 ? 'item' : 'items'}`),
       el('p', 'The exercises for this lesson aren’t available yet.'),
     )
+    setTitle(lesson.title)
     return h2
   }
 
@@ -175,6 +184,7 @@ export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Sy
     } catch {
       if (mine !== token) return
       root.replaceChildren(el('p', 'The syllabus is unavailable right now.'))
+      setTitle()
       target = null
     }
     setLessonActive(inLesson)
