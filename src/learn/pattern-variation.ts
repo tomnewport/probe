@@ -10,7 +10,10 @@ import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed
 /** One typed variation prompt. */
 export interface VariationCard {
   kind: 'variation'
-  /** `<pattern id>:variation-<n>` (n counts from 1 in authored order), unique within a lesson. */
+  /**
+   * `<pattern id>:<variation id>`: stable across content edits that add, remove or reorder
+   * variations, so it can key review history.
+   */
   id: string
   /** The grammar pattern's id. */
   itemId: string
@@ -21,9 +24,9 @@ export interface VariationCard {
 
 /** One card per variation, in authored order. */
 export function buildVariationCards(pattern: GrammarPattern): VariationCard[] {
-  return pattern.variations.map((v, i) => ({
+  return pattern.variations.map((v) => ({
     kind: 'variation',
-    id: `${pattern.id}:variation-${i + 1}`,
+    id: `${pattern.id}:${v.id}`,
     itemId: pattern.id,
     prompt: v.prompt,
     accepted: v.answers,
@@ -31,9 +34,9 @@ export function buildVariationCards(pattern: GrammarPattern): VariationCard[] {
 }
 
 /**
- * Checks the pattern has 2–4 examples and 6–10 variations. Content validation already
- * enforces this; checking here too keeps a hand-built pattern from rendering a lesson that
- * doesn't follow the format.
+ * Checks the pattern has 2–4 examples and 6–10 variations with distinct ids. Content
+ * validation already enforces this; checking here too keeps a hand-built pattern from
+ * rendering a lesson that doesn't follow the format.
  */
 function assertLessonShape(pattern: GrammarPattern): void {
   const inRange = (n: number, r: { min: number; max: number }) => n >= r.min && n <= r.max
@@ -42,6 +45,9 @@ function assertLessonShape(pattern: GrammarPattern): void {
   }
   if (!inRange(pattern.variations.length, PATTERN_VARIATIONS)) {
     throw new Error(`A pattern lesson needs ${PATTERN_VARIATIONS.min}–${PATTERN_VARIATIONS.max} variations`)
+  }
+  if (new Set(pattern.variations.map((v) => v.id)).size !== pattern.variations.length) {
+    throw new Error('A pattern lesson needs a distinct id on every variation')
   }
 }
 

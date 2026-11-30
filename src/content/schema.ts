@@ -69,6 +69,11 @@ export const GrammarPattern = z.strictObject({
   variations: z
     .array(
       z.strictObject({
+        /**
+         * Unique within the pattern and never changed once published: review history is
+         * keyed by `<pattern id>:<variation id>`, so it survives reordering variations.
+         */
+        id: Id,
         prompt: Text,
         /** Any of these is accepted as correct. */
         answers: Texts,

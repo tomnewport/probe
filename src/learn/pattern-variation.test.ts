@@ -4,12 +4,12 @@ import type { GrammarPattern } from '../content/schema'
 import { buildVariationCards, renderPatternLesson, type VariationAnswer } from './pattern-variation'
 
 const variations = [
-  { prompt: 'Ask someone to wait.', answers: ['Warten Sie bitte!', 'Bitte warten Sie!'] },
-  { prompt: 'Ask someone to breathe.', answers: ['Atmen Sie bitte!'] },
-  { prompt: 'Ask someone to listen.', answers: ['Hören Sie bitte!'] },
-  { prompt: 'Ask someone to begin.', answers: ['Beginnen Sie bitte!'] },
-  { prompt: 'Ask someone to repeat it.', answers: ['Wiederholen Sie bitte!'] },
-  { prompt: 'Ask someone to sing.', answers: ['Singen Sie bitte!'] },
+  { id: 'warten', prompt: 'Ask someone to wait.', answers: ['Warten Sie bitte!', 'Bitte warten Sie!'] },
+  { id: 'atmen', prompt: 'Ask someone to breathe.', answers: ['Atmen Sie bitte!'] },
+  { id: 'hoeren', prompt: 'Ask someone to listen.', answers: ['Hören Sie bitte!'] },
+  { id: 'beginnen', prompt: 'Ask someone to begin.', answers: ['Beginnen Sie bitte!'] },
+  { id: 'wiederholen', prompt: 'Ask someone to repeat it.', answers: ['Wiederholen Sie bitte!'] },
+  { id: 'singen', prompt: 'Ask someone to sing.', answers: ['Singen Sie bitte!'] },
 ]
 
 const pattern: GrammarPattern = {
@@ -26,14 +26,30 @@ const pattern: GrammarPattern = {
 describe('buildVariationCards', () => {
   it('makes one card per variation in authored order, accepting every listed answer', () => {
     const cards = buildVariationCards(pattern)
-    expect(cards.map((c) => c.id)).toEqual([1, 2, 3, 4, 5, 6].map((n) => `grammar.sie-imperativ:variation-${n}`))
+    expect(cards.map((c) => c.id)).toEqual(
+      ['warten', 'atmen', 'hoeren', 'beginnen', 'wiederholen', 'singen'].map((v) => `grammar.sie-imperativ:${v}`),
+    )
     expect(cards[0]).toEqual({
       kind: 'variation',
-      id: 'grammar.sie-imperativ:variation-1',
+      id: 'grammar.sie-imperativ:warten',
       itemId: 'grammar.sie-imperativ',
       prompt: 'Ask someone to wait.',
       accepted: ['Warten Sie bitte!', 'Bitte warten Sie!'],
     })
+  })
+
+  it('keeps each card id when variations are inserted, removed or reordered', () => {
+    const idFor = (p: GrammarPattern, prompt: string) => buildVariationCards(p).find((c) => c.prompt === prompt)!.id
+    const edited: GrammarPattern = {
+      ...pattern,
+      variations: [
+        { id: 'gehen', prompt: 'Ask someone to go.', answers: ['Gehen Sie bitte!'] },
+        ...[...variations.slice(1)].reverse(),
+      ],
+    }
+    for (const v of variations.slice(1)) expect(idFor(edited, v.prompt)).toBe(idFor(pattern, v.prompt))
+    expect(idFor(edited, 'Ask someone to go.')).toBe('grammar.sie-imperativ:gehen')
+    expect(new Set(buildVariationCards(edited).map((c) => c.id)).size).toBe(6)
   })
 })
 
@@ -99,7 +115,7 @@ describe('renderPatternLesson', () => {
     start()
     type('Bitte warten Sie!')
     expect(answers).toHaveLength(1)
-    expect(answers[0].card.id).toBe('grammar.sie-imperativ:variation-1')
+    expect(answers[0].card.id).toBe('grammar.sie-imperativ:warten')
     expect(answers[0].result).toMatchObject({ outcome: 'correct', answer: 'Bitte warten Sie!' })
     expect(prompt()).toBe('Ask someone to breathe.')
   })
@@ -159,5 +175,11 @@ describe('renderPatternLesson', () => {
     expect(() => render({ ...pattern, examples: pattern.examples.slice(0, 1) })).toThrow(/2–4 examples/)
     expect(() => render({ ...pattern, variations: variations.slice(0, 5) })).toThrow(/6–10 variations/)
     expect(() => render({ ...pattern, variations: [...variations, ...variations] })).toThrow(/6–10 variations/)
+  })
+
+  it('refuses a pattern with two variations sharing an id', () => {
+    const dup = [...variations.slice(0, 5), { ...variations[5], id: 'warten' }]
+    expect(() => render({ ...pattern, variations: dup })).toThrow(/distinct id/)
+    expect(container.querySelector('.pattern-lesson')).toBeNull()
   })
 })

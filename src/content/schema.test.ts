@@ -30,12 +30,12 @@ function validBundle(): ContentBundle {
           { de: 'Singen Sie bitte!', en: 'Please sing!' },
         ],
         variations: [
-          { prompt: 'Ask someone to wait.', answers: ['Warten Sie bitte!', 'Bitte warten Sie!'] },
-          { prompt: 'Ask someone to breathe.', answers: ['Atmen Sie bitte!'] },
-          { prompt: 'Ask someone to listen.', answers: ['Hören Sie bitte!'] },
-          { prompt: 'Ask someone to sit down.', answers: ['Setzen Sie sich bitte!'] },
-          { prompt: 'Ask someone to begin.', answers: ['Beginnen Sie bitte!'] },
-          { prompt: 'Ask someone to repeat it.', answers: ['Wiederholen Sie bitte!'] },
+          { id: 'warten', prompt: 'Ask someone to wait.', answers: ['Warten Sie bitte!', 'Bitte warten Sie!'] },
+          { id: 'atmen', prompt: 'Ask someone to breathe.', answers: ['Atmen Sie bitte!'] },
+          { id: 'hoeren', prompt: 'Ask someone to listen.', answers: ['Hören Sie bitte!'] },
+          { id: 'setzen', prompt: 'Ask someone to sit down.', answers: ['Setzen Sie sich bitte!'] },
+          { id: 'beginnen', prompt: 'Ask someone to begin.', answers: ['Beginnen Sie bitte!'] },
+          { id: 'wiederholen', prompt: 'Ask someone to repeat it.', answers: ['Wiederholen Sie bitte!'] },
         ],
       },
     ],
@@ -114,9 +114,25 @@ describe('content schema', () => {
     ).toEqual([expect.stringMatching(/^grammar\.0\.examples:/)])
     expect(errorsFor((b) => b.grammar[0].variations.splice(5))).toEqual([expect.stringMatching(/^grammar\.0\.variations:/)])
     expect(
-      errorsFor((b) => b.grammar[0].variations.push(...Array(5).fill({ prompt: 'Go.', answers: ['Gehen Sie!'] }))),
+      errorsFor((b) =>
+        b.grammar[0].variations.push(...[1, 2, 3, 4, 5].map((n) => ({ id: `gehen-${n}`, prompt: 'Go.', answers: ['Gehen Sie!'] }))),
+      ),
     ).toEqual([expect.stringMatching(/^grammar\.0\.variations:/)])
     expect(errorsFor((b) => b.grammar[0].examples.push({ de: 'Gehen Sie!', en: 'Go!' }))).toEqual([])
+  })
+
+  it('requires a well-formed id on every grammar variation, unique within its pattern', () => {
+    expect(errorsFor((b) => delete (b.grammar[0].variations[2] as { id?: string }).id)).toEqual([
+      expect.stringMatching(/^grammar\.0\.variations\.2\.id:/),
+    ])
+    expect(errorsFor((b) => (b.grammar[0].variations[2].id = 'Hören'))).toEqual([
+      expect.stringMatching(/^grammar\.0\.variations\.2\.id:/),
+    ])
+    expect(errorsFor((b) => (b.grammar[0].variations[3].id = 'warten'))).toEqual([
+      'grammar.0.variations.3.id: duplicate variation id "warten" in grammar.sie-imperativ',
+    ])
+    // Scoped to the pattern: a variation id may match another record's id.
+    expect(errorsFor((b) => (b.grammar[0].variations[0].id = 'vocab.atmen'))).toEqual([])
   })
 
   it('marks audio as tts or recorded', () => {
