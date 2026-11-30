@@ -65,7 +65,9 @@ let nextId = 0
  * `spellcheck`. There is no Submit button: every `input` event (keystrokes, paste and IME
  * composition updates) is checked with the matcher, and the first `'correct'` ends the
  * question. Enter commits whatever is typed and reports the matcher's verdict (`almost` or
- * `wrong`); Enter on an empty field or mid-composition does nothing. The field then becomes
+ * `wrong`); Enter on an empty field or mid-composition does nothing. Leading `.`, `!`, `?` and
+ * spaces are dropped as they are typed, so punctuation typed after an answer that was already
+ * accepted doesn't spill into the next card. The field then becomes
  * read-only rather than disabled, so focus and the on-screen keyboard stay put for the next card.
  */
 export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptions): TypedAnswer {
@@ -128,6 +130,11 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
 
   input.addEventListener('input', () => {
     if (done) return
+    // An answer is accepted on the keystroke that completes it, so final punctuation typed
+    // after it (`…Moment!`) lands in the next card's field. No answer starts with `.`, `!`
+    // or `?`, so drop them from the start of the field.
+    const trimmed = input.value.replace(/^[\s.!?]+/, '')
+    if (trimmed !== input.value) input.value = trimmed
     if (matcher(input.value, opts.accepted) !== 'correct') return
     feedback.textContent = 'Correct'
     finish('correct', answerFor('correct'))

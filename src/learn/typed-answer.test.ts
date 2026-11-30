@@ -64,6 +64,14 @@ describe('renderTypedAnswer', () => {
     expect(root.querySelector('[role="status"]')?.textContent).toBe('Correct')
   })
 
+  it('drops leading punctuation typed into the field', () => {
+    const { input } = render({ accepted: ['Warten Sie bitte', 'Warten Sie bitte!'] })
+    type(input, '!')
+    expect(input.value).toBe('')
+    type(input, '. Warten Sie bitte')
+    expect(results[0]).toMatchObject({ outcome: 'correct', input: 'Warten Sie bitte' })
+  })
+
   it('accepts a pasted answer', () => {
     const { input } = render()
     input.value = 'die Probe'
