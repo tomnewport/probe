@@ -1,7 +1,8 @@
 import './style.css'
 import { registerSW } from 'virtual:pwa-register'
-import type { AudioPack, PackManifest } from './content/packs'
-import { AUDIO_CACHE, downloadPack, formatBytes, isPackDownloaded } from './offline/audio-packs'
+import type { PackManifest } from './content/packs'
+import { AUDIO_CACHE } from './offline/audio-packs'
+import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -59,33 +60,7 @@ requestPersistence(navigator.storage).then((result) => {
 const base = import.meta.env.BASE_URL
 const packsStatus = $('packs-status')
 const packList = $('packs')
-
-async function renderPack(pack: AudioPack, cache: Cache) {
-  const item = document.createElement('li')
-  const label = document.createElement('span')
-  const button = document.createElement('button')
-  label.textContent = pack.title
-  item.append(label, button)
-  packList.append(item)
-
-  const show = (text: string, disabled: boolean) => {
-    button.textContent = text
-    button.disabled = disabled
-  }
-  if (pack.files.length === 0) return show('No audio yet', true)
-  if (await isPackDownloaded(pack, cache, base)) return show(`Downloaded (${formatBytes(pack.bytes)})`, true)
-  show(`Download ${formatBytes(pack.bytes)}`, false)
-  button.addEventListener('click', async () => {
-    try {
-      await downloadPack(pack, cache, (url) => fetch(url), base, (done, total) =>
-        show(`Downloading… ${formatBytes(done)} of ${formatBytes(total)}`, true),
-      )
-      show(`Downloaded (${formatBytes(pack.bytes)})`, true)
-    } catch {
-      show(`Retry download ${formatBytes(pack.bytes)}`, false)
-    }
-  })
-}
+const packsAnnouncer = $('packs-announcer')
 
 async function renderPacks() {
   if (!('caches' in window)) {
@@ -98,7 +73,9 @@ async function renderPacks() {
     const manifest = (await response.json()) as PackManifest
     const cache = await caches.open(AUDIO_CACHE)
     packsStatus.textContent = 'Download a module’s audio to practise it offline.'
-    for (const pack of manifest.packs) await renderPack(pack, cache)
+    for (const pack of manifest.packs) {
+      await renderPack(pack, { list: packList, announcer: packsAnnouncer, cache, fetchFn: (url) => fetch(url), base })
+    }
   } catch {
     packsStatus.textContent = 'Audio packs are unavailable right now.'
   }
