@@ -20,6 +20,13 @@ All course content lives in `content/bundle.json`, shaped by the schema in `src/
 - Every record has an `id` that is unique across the bundle. Never change or reuse an id once published: learner progress refers to it.
 - `version` is the content version. Increase it whenever published content changes.
 
+## Learner state
+
+Progress, review schedules, attempts (with response times) and settings are stored in IndexedDB. UI code uses the `LearnerRepository` interface in `src/learner/repository.ts`, never IndexedDB directly; `openLearnerRepository()` in `src/learner/idb.ts` returns the IndexedDB implementation.
+
+- Every record has an `id` and an `updatedAt` (epoch ms, set on every write) so a later sync or import can merge record by record.
+- Schema changes are append-only migrations in `MIGRATIONS` (`src/learner/idb.ts`); the database version is the number of migrations.
+
 ## Offline
 
 The service worker precaches the app shell plus `content/bundle.json` and `content/packs.json`, so after the first load the app works in airplane mode.
