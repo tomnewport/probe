@@ -175,6 +175,25 @@ describe('renderTypedAnswer', () => {
     expect(input.readOnly).toBe(false)
   })
 
+  it('grades with the shared rules by default', () => {
+    const { input, root } = render({ accepted: ['der Pförtner'] })
+    type(input, 'DER PFOERTNER')
+    expect(results[0]).toMatchObject({ outcome: 'correct', answer: 'der Pförtner' })
+
+    root.remove()
+    const second = render({ accepted: ['der Pförtner'] })
+    type(second.input, 'der Pförtnr')
+    expect(results).toHaveLength(1)
+    second.input.dispatchEvent(enter())
+    expect(results[1]).toMatchObject({ outcome: 'almost', answer: 'der Pförtner' })
+    expect(second.root.querySelector('[role="status"]')?.textContent).toBe('Almost. Answer: der Pförtner')
+
+    const third = render({ accepted: ['der Pförtner'] })
+    type(third.input, 'die Pförtner')
+    third.input.dispatchEvent(enter())
+    expect(results[2]).toMatchObject({ outcome: 'wrong' })
+  })
+
   it('gives each field a unique id', () => {
     const a = render()
     const b = render()
