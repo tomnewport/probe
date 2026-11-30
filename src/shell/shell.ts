@@ -3,6 +3,9 @@ import type { ScreenId } from './routes'
 
 const APP_NAME = 'Probe'
 
+/** The document title for a page whose most specific name is `label`, e.g. "Syllabus · Probe". */
+export const pageTitle = (...labels: string[]) => [...labels, APP_NAME].join(' · ')
+
 /**
  * Shows the screen for the current route and wires the navigation links.
  *
@@ -11,8 +14,11 @@ const APP_NAME = 'Probe'
  *
  * On every change of screen after start-up, focus moves to the new screen's heading
  * so keyboard and screen-reader users land at the start of the new content.
+ *
+ * `onShow` is called whenever a screen is shown (including at start-up and when the
+ * current tab is chosen again), after the shell has updated the page.
  */
-export function mountShell(doc: Document, win: NavWindow): Navigator {
+export function mountShell(doc: Document, win: NavWindow, onShow?: (screen: ScreenId) => void): Navigator {
   const screens = [...doc.querySelectorAll<HTMLElement>('section[data-screen]')]
   const links = [...doc.querySelectorAll<HTMLAnchorElement>('a[data-screen]')]
 
@@ -28,12 +34,13 @@ export function mountShell(doc: Document, win: NavWindow): Navigator {
       else link.removeAttribute('aria-current')
     }
     const label = heading?.textContent?.trim()
-    doc.title = label ? `${label} · ${APP_NAME}` : APP_NAME
+    doc.title = label ? pageTitle(label) : pageTitle()
     if (!initial && heading) {
       heading.tabIndex = -1
       heading.focus()
       doc.defaultView?.scrollTo?.(0, 0)
     }
+    onShow?.(screen)
   }
 
   const navigator = startNavigation(win, show)

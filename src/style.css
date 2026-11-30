@@ -30,8 +30,10 @@ main,
   padding-right: max(1rem, env(safe-area-inset-right));
 }
 main { padding-bottom: 1rem; }
-h1:focus { outline: none; }
-h1:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+h1:focus,
+h2:focus { outline: none; }
+h1:focus-visible,
+h2:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 a:focus-visible,
 button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 button,
@@ -151,6 +153,35 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   white-space: nowrap;
   border: 0;
 }
+
+/* Syllabus */
+#syllabus progress { display: block; width: 100%; height: 0.5rem; accent-color: var(--accent); }
+.syllabus-overall strong { font-size: 1.5rem; }
+.syllabus-tracks,
+.syllabus-lessons { list-style: none; padding: 0; margin: 1rem 0 0; }
+.syllabus-tracks li + li,
+.syllabus-lessons li + li { border-top: 1px solid var(--line); }
+.syllabus-tracks a { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem 0; color: inherit; text-decoration: none; }
+.syllabus-tracks a .syllabus-title { text-decoration: underline; }
+.syllabus-title { font-weight: 600; }
+.syllabus-description,
+.syllabus-count { font-size: 0.875rem; }
+.syllabus-lessons li { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.5rem 0; }
+.syllabus-lessons li > span { display: flex; flex-direction: column; }
+.syllabus-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid currentColor;
+  color: inherit;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.syllabus-up { display: inline-flex; align-items: center; min-height: 48px; color: inherit; }
+
+/* Typed answer */
 .typed-answer { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
 .typed-answer label { flex-basis: 100%; }
 .typed-answer input {
