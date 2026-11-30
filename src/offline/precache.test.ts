@@ -1,0 +1,28 @@
+import { afterAll, describe, expect, it } from 'vitest'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { build } from 'vite'
+
+// Builds the real app (with the PWA plugin) and checks what the service worker precaches.
+const root = fileURLToPath(new URL('../..', import.meta.url))
+const outDir = mkdtempSync(join(tmpdir(), 'probe-sw-'))
+afterAll(() => rmSync(outDir, { recursive: true, force: true }))
+
+describe('service worker', async () => {
+  await build({ root, configFile: join(root, 'vite.config.ts'), logLevel: 'silent', build: { outDir, emptyOutDir: true } })
+  const sw = readFileSync(join(outDir, 'sw.js'), 'utf8')
+
+  it('precaches the app shell and core content', () => {
+    for (const url of ['index.html', 'content/bundle.json', 'content/packs.json']) {
+      expect(sw).toMatch(new RegExp(`"?url"?:\\s*["']${url.replace(/\./g, '\\.')}["']`))
+    }
+  })
+
+  it('does not precache audio, and serves downloaded audio from the pack cache', () => {
+    expect(sw).not.toMatch(/"?url"?:\s*["'][^"']*\.(mp3|m4a|ogg|opus|wav)["']/)
+    expect(sw).toMatch(/"?cacheName"?:\s*["']probe-audio["']/)
+    expect(sw).toContain('RangeRequestsPlugin')
+  })
+})

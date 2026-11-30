@@ -1,0 +1,76 @@
+import type { ContentBundle } from './schema'
+
+/**
+ * Audio packs: one per track (module), so learners download only the audio they need.
+ * The build writes a `content/packs.json` manifest of this shape next to the content
+ * bundle; both are precached by the service worker, the audio itself is not.
+ */
+export interface PackFile {
+  /** URL relative to the app base, e.g. `content/audio/vocab/pfoertner.mp3`. */
+  url: string
+  bytes: number
+}
+
+export interface AudioPack {
+  /** The track id. */
+  id: string
+  title: string
+  /** Total download size in bytes. */
+  bytes: number
+  files: PackFile[]
+}
+
+export interface PackManifest {
+  contentVersion: number
+  packs: AudioPack[]
+}
+
+/** Where a content file is served from, relative to the app base. */
+export const contentUrl = (file: string) => `content/${file.replace(/^\/+/, '')}`
+
+/** Audio ids used by a track, in lesson order, without duplicates. */
+export function trackAudioIds(bundle: ContentBundle, trackId: string): string[] {
+  const track = bundle.tracks.find((t) => t.id === trackId)
+  if (!track) return []
+  const byId = new Map<string, { audioId?: string; examples?: { audioId?: string }[] }>()
+  for (const records of [bundle.vocab, bundle.grammar, bundle.conversations, bundle.stories, bundle.scores]) {
+    for (const r of records) byId.set(r.id, r)
+  }
+  const lessons = new Map(bundle.lessons.map((l) => [l.id, l]))
+  const ids = new Set<string>()
+  for (const lessonId of track.lessonIds) {
+    for (const itemId of lessons.get(lessonId)?.itemIds ?? []) {
+      const item = byId.get(itemId)
+      if (!item) continue
+      if (item.audioId) ids.add(item.audioId)
+      for (const e of item.examples ?? []) if (e.audioId) ids.add(e.audioId)
+    }
+  }
+  return [...ids]
+}
+
+/**
+ * Builds the pack manifest. `sizeOf` returns a file's size in bytes, or `undefined`
+ * when the file doesn't exist; missing files are left out of the pack and reported.
+ */
+export function buildPackManifest(
+  bundle: ContentBundle,
+  sizeOf: (file: string) => number | undefined,
+): { manifest: PackManifest; missing: string[] } {
+  const audio = new Map(bundle.audio.map((a) => [a.id, a]))
+  const missing = new Set<string>()
+  const packs = bundle.tracks.map((track): AudioPack => {
+    const files: PackFile[] = []
+    const seen = new Set<string>()
+    for (const id of trackAudioIds(bundle, track.id)) {
+      const clip = audio.get(id)
+      if (!clip || seen.has(clip.file)) continue
+      seen.add(clip.file)
+      const bytes = sizeOf(clip.file)
+      if (bytes === undefined) missing.add(clip.file)
+      else files.push({ url: contentUrl(clip.file), bytes })
+    }
+    return { id: track.id, title: track.title, bytes: files.reduce((n, f) => n + f.bytes, 0), files }
+  })
+  return { manifest: { contentVersion: bundle.version, packs }, missing: [...missing] }
+}

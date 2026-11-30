@@ -20,3 +20,5 @@ button {
 }
 #update { display: flex; gap: 1rem; align-items: center; }
 #update[hidden] { display: none; }
+#packs { list-style: none; padding: 0; margin: 0; }
+#packs li { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.5rem 0; }
