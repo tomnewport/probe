@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest'
-import { createUpdatePrompt, type LessonState } from './update-prompt'
+import { createUpdatePrompt, UPDATE_ANNOUNCEMENT, type LessonState } from './update-prompt'
 import { isLessonActive, onLessonActiveChange, setLessonActive } from './lesson'
 
 /** A lesson state the test controls, independent of the module-global one. */
@@ -20,7 +20,7 @@ function fakeLesson(active = false) {
 describe('createUpdatePrompt', () => {
   it('stays hidden until a new version is waiting', () => {
     const box = document.createElement('div')
-    const prompt = createUpdatePrompt(box)
+    const prompt = createUpdatePrompt(box, document.createElement('p'))
     expect(box.hidden).toBe(true)
     prompt.needRefresh()
     expect(box.hidden).toBe(false)
@@ -29,7 +29,7 @@ describe('createUpdatePrompt', () => {
   it('is held back during a lesson and shown when it ends', () => {
     const box = document.createElement('div')
     const lesson = fakeLesson()
-    const prompt = createUpdatePrompt(box, lesson.state)
+    const prompt = createUpdatePrompt(box, document.createElement('p'), lesson.state)
     lesson.set(true)
     prompt.needRefresh()
     expect(box.hidden).toBe(true)
@@ -40,7 +40,7 @@ describe('createUpdatePrompt', () => {
   it('hides an already visible prompt when a lesson starts', () => {
     const box = document.createElement('div')
     const lesson = fakeLesson()
-    const prompt = createUpdatePrompt(box, lesson.state)
+    const prompt = createUpdatePrompt(box, document.createElement('p'), lesson.state)
     prompt.needRefresh()
     lesson.set(true)
     expect(box.hidden).toBe(true)
@@ -53,7 +53,7 @@ describe('createUpdatePrompt', () => {
     document.body.append(input, box)
     input.focus()
     const lesson = fakeLesson()
-    const prompt = createUpdatePrompt(box, lesson.state)
+    const prompt = createUpdatePrompt(box, document.createElement('p'), lesson.state)
     prompt.needRefresh()
     lesson.set(true)
     lesson.set(false)
@@ -62,19 +62,45 @@ describe('createUpdatePrompt', () => {
 
   it('starts held back when a lesson is already active', () => {
     const box = document.createElement('div')
-    const prompt = createUpdatePrompt(box, fakeLesson(true).state)
+    const prompt = createUpdatePrompt(box, document.createElement('p'), fakeLesson(true).state)
     prompt.needRefresh()
     expect(box.hidden).toBe(true)
   })
 
   it('follows the real lesson state by default', () => {
     const box = document.createElement('div')
-    const prompt = createUpdatePrompt(box)
+    const prompt = createUpdatePrompt(box, document.createElement('p'))
     setLessonActive(true)
     prompt.needRefresh()
     expect(box.hidden).toBe(true)
     setLessonActive(false)
     expect(box.hidden).toBe(false)
+  })
+
+  it('announces the prompt through a live region only while it is shown', () => {
+    const box = document.createElement('div')
+    const announcer = document.createElement('p')
+    const lesson = fakeLesson()
+    const prompt = createUpdatePrompt(box, announcer, lesson.state)
+    expect(announcer.textContent).toBe('')
+    prompt.needRefresh()
+    expect(announcer.textContent).toBe(UPDATE_ANNOUNCEMENT)
+  })
+
+  it('stays silent during a lesson and announces once the lesson ends', () => {
+    const box = document.createElement('div')
+    const announcer = document.createElement('p')
+    const lesson = fakeLesson(true)
+    const prompt = createUpdatePrompt(box, announcer, lesson.state)
+    prompt.needRefresh()
+    expect(announcer.textContent).toBe('')
+    lesson.set(false)
+    expect(announcer.textContent).toBe(UPDATE_ANNOUNCEMENT)
+    // Cleared when hidden again, so the next appearance is announced afresh.
+    lesson.set(true)
+    expect(announcer.textContent).toBe('')
+    lesson.set(false)
+    expect(announcer.textContent).toBe(UPDATE_ANNOUNCEMENT)
   })
 })
 

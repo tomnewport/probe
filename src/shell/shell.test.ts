@@ -87,6 +87,16 @@ describe('app shell', () => {
     expect(document.querySelector('header a')!.getAttribute('aria-current')).toBe('page')
   })
 
+  it('has a live region for the update prompt that is never hidden', () => {
+    const announcer = document.getElementById('update-announcer')!
+    expect(announcer.getAttribute('role')).toBe('status')
+    expect(announcer.hidden).toBe(false)
+    expect(announcer.closest('[hidden]')).toBeNull()
+    expect(announcer.textContent).toBe('')
+    // The live region sits outside the prompt, which is hidden until a new version waits.
+    expect(document.getElementById('update')!.contains(announcer)).toBe(false)
+  })
+
   it('shows the offline storage and audio pack settings on the Settings screen', () => {
     mountShell(document, win)
     const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!

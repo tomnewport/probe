@@ -23,7 +23,7 @@ renderStatus()
 
 // Service worker: prompt before activating a new version so a drill isn't interrupted.
 // The prompt is held back while a lesson is active.
-const updatePrompt = createUpdatePrompt($('update'))
+const updatePrompt = createUpdatePrompt($('update'), $('update-announcer'))
 const updateSW = registerSW({
   onNeedRefresh() {
     updatePrompt.needRefresh()
