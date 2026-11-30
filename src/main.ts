@@ -3,6 +3,10 @@ import { registerSW } from 'virtual:pwa-register'
 import { mountShell } from './shell/shell'
 import { createUpdatePrompt } from './shell/update-prompt'
 import { isLessonActive, onLessonActiveChange } from './shell/lesson'
+import type { PackManifest } from './content/packs'
+import { AUDIO_CACHE } from './offline/audio-packs'
+import { renderPack } from './offline/pack-ui'
+import { persistenceLabel, requestPersistence } from './offline/storage'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 
@@ -56,5 +60,33 @@ addEventListener('appinstalled', () => {
   installBtn.hidden = true
 })
 
-// Ask the browser not to evict cached content under storage pressure (best effort).
-navigator.storage?.persist?.()
+// Settings: ask the browser not to evict cached content under storage pressure, and show the result.
+requestPersistence(navigator.storage).then((result) => {
+  $('persistence').textContent = persistenceLabel[result]
+})
+
+// Settings: audio packs, downloaded per track. Sizes come from the precached pack manifest.
+const base = import.meta.env.BASE_URL
+const packsStatus = $('packs-status')
+const packList = $('packs')
+const packsAnnouncer = $('packs-announcer')
+
+async function renderPacks() {
+  if (!('caches' in window)) {
+    packsStatus.textContent = 'Audio downloads are not supported by this browser.'
+    return
+  }
+  try {
+    const response = await fetch(`${base}content/packs.json`)
+    if (!response.ok) throw new Error(String(response.status))
+    const manifest = (await response.json()) as PackManifest
+    const cache = await caches.open(AUDIO_CACHE)
+    packsStatus.textContent = 'Download a module’s audio to practise it offline.'
+    for (const pack of manifest.packs) {
+      await renderPack(pack, { list: packList, announcer: packsAnnouncer, cache, fetchFn: (url) => fetch(url), base })
+    }
+  } catch {
+    packsStatus.textContent = 'Audio packs are unavailable right now.'
+  }
+}
+renderPacks()

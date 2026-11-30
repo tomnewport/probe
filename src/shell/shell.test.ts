@@ -87,6 +87,16 @@ describe('app shell', () => {
     expect(document.querySelector('header a')!.getAttribute('aria-current')).toBe('page')
   })
 
+  it('shows the offline storage and audio pack settings on the Settings screen', () => {
+    mountShell(document, win)
+    const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!
+    for (const id of ['persistence', 'packs-status', 'packs', 'packs-announcer']) {
+      expect(settings.querySelector(`#${id}`), id).not.toBeNull()
+    }
+    expect([...settings.querySelectorAll('h1')].map((h) => h.textContent)).toEqual(['Settings'])
+    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Offline storage', 'Audio packs'])
+  })
+
   it('lets modified clicks through to the browser', () => {
     mountShell(document, win)
     const event = click(tab('Syllabus'), { ctrlKey: true })
