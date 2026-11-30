@@ -43,6 +43,18 @@ describe('grammar track content', () => {
     }
   })
 
+  it('never uses an example sentence as a variation answer', () => {
+    for (const lesson of lessons) {
+      const pattern = patternFor(lesson.itemIds[0])
+      const examples = new Set(pattern.examples.map((e) => e.de.replace(/[.!?]$/, '')))
+      for (const v of pattern.variations) {
+        for (const answer of v.answers) {
+          expect(examples.has(answer.replace(/[.!?]$/, '')), `${lesson.id}:${v.id} repeats an example`).toBe(false)
+        }
+      }
+    }
+  })
+
   it('writes German as sentences: capitalised, with final punctuation on examples and first answers', () => {
     for (const lesson of lessons) {
       const pattern = patternFor(lesson.itemIds[0])

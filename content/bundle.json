@@ -257,8 +257,15 @@
         },
         {
           "id": "markieren",
-          "prompt": "Ask whether you may mark today. (dürfte ich, heute markieren)",
-          "answers": ["Dürfte ich heute markieren?", "Dürfte ich heute markieren"]
+          "prompt": "Ask whether you may mark at the dress rehearsal. (dürfte ich, bei der Hauptprobe markieren)",
+          "answers": [
+            "Dürfte ich bei der Hauptprobe markieren?",
+            "Dürfte ich bei der Hauptprobe markieren",
+            "Dürfte ich bitte bei der Hauptprobe markieren?",
+            "Dürfte ich bitte bei der Hauptprobe markieren",
+            "Dürfte ich bei der Hauptprobe bitte markieren?",
+            "Dürfte ich bei der Hauptprobe bitte markieren"
+          ]
         },
         {
           "id": "kostuem-helfen",
@@ -317,7 +324,7 @@
     {
       "id": "grammar.dativ-praepositionen",
       "title": "Dative after aus, bei, mit, nach, seit, von, zu",
-      "explanation": "After aus, bei, mit, nach, seit, von and zu the noun is always in the dative: der and das become dem, die becomes der, and plural die becomes den (adding -n to the noun where it can take one: mit den Sängern). Common short forms: zum (zu dem), zur (zu der), beim (bei dem), vom (von dem). Some masculine nouns also add -en: mit dem Dirigenten.",
+      "explanation": "After aus, bei, mit, nach, seit, von and zu the noun is always in the dative: der and das become dem, die becomes der, and plural die becomes den (adding -n to the noun where it can take one: mit den Sängern). Ein and mein follow the same pattern: ein and mein become einem and meinem, eine and meine become einer and meiner (seit einer Stunde, mit meinem Partner). Common short forms: zum (zu dem), zur (zu der), beim (bei dem), vom (von dem). Some masculine nouns also add -en: mit dem Dirigenten.",
       "examples": [
         {
           "de": "Um zehn habe ich Probe mit dem Dirigenten.",
