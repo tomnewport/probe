@@ -1,0 +1,121 @@
+import { describe, expect, it } from 'vitest'
+import { fileURLToPath } from 'node:url'
+import { validateContent, loadContentFile } from './validate'
+import type { ContentBundle } from './schema'
+
+const bundleFile = fileURLToPath(new URL('../../content/bundle.json', import.meta.url))
+
+/** A small bundle with one valid record of every kind. */
+function validBundle(): ContentBundle {
+  return {
+    version: 3,
+    tracks: [{ id: 'track.probe', title: 'Probe', lessonIds: ['lesson.v', 'lesson.g', 'lesson.c', 'lesson.s', 'lesson.x'] }],
+    lessons: [
+      { id: 'lesson.v', title: 'Words', type: 'vocab', itemIds: ['vocab.takt'] },
+      { id: 'lesson.g', title: 'Sie-imperative', type: 'grammar', itemIds: ['grammar.sie-imperativ'] },
+      { id: 'lesson.c', title: 'KBB', type: 'conversation', itemIds: ['conv.a'] },
+      { id: 'lesson.s', title: 'Story', type: 'story', itemIds: ['story.erste-probe'] },
+      { id: 'lesson.x', title: 'Score', type: 'score', itemIds: ['score.excerpt-1'] },
+    ],
+    vocab: [
+      { id: 'vocab.takt', de: 'Takt', en: ['bar'], partOfSpeech: 'noun', article: 'der', audioId: 'audio.takt' },
+      { id: 'vocab.atmen', de: 'atmen', en: ['to breathe'], partOfSpeech: 'verb' },
+    ],
+    grammar: [
+      {
+        id: 'grammar.sie-imperativ',
+        title: 'Sie-imperative',
+        examples: [{ de: 'Kommen Sie bitte!', en: 'Please come!' }],
+        variations: [{ prompt: 'Ask someone to wait.', answers: ['Warten Sie bitte!', 'Bitte warten Sie!'] }],
+      },
+    ],
+    conversations: [
+      { id: 'conv.a', speaker: 'KBB', prompt: 'Haben Sie morgen Zeit?', modelAnswers: ['Ja, gern.'], replies: [{ label: 'Nein', next: 'conv.b' }] },
+      { id: 'conv.b', speaker: 'KBB', prompt: 'Und übermorgen?', modelAnswers: ['Ja, das geht.'] },
+    ],
+    stories: [
+      {
+        id: 'story.erste-probe',
+        title: 'Die erste Probe',
+        paragraphs: ['Anna kommt um zehn ins Theater.'],
+        questions: [{ prompt: 'Wann kommt Anna?', kind: 'short', answers: ['um zehn'] }],
+      },
+    ],
+    scores: [
+      { id: 'score.excerpt-1', title: 'Excerpt 1', composer: 'Wagner', work: 'Lohengrin', source: 'IMSLP', rights: 'Public domain' },
+    ],
+    audio: [{ id: 'audio.takt', file: 'audio/takt.mp3', source: 'recorded' }],
+  }
+}
+
+function errorsFor(mutate: (b: ContentBundle) => void): string[] {
+  const bundle = validBundle()
+  mutate(bundle)
+  const result = validateContent(bundle)
+  return result.ok ? [] : result.errors
+}
+
+describe('content schema', () => {
+  it('accepts a valid bundle with every record kind', () => {
+    expect(validateContent(validBundle())).toEqual({ ok: true, bundle: validBundle() })
+  })
+
+  it('accepts the checked-in content bundle', () => {
+    expect(() => loadContentFile(bundleFile)).not.toThrow()
+  })
+
+  it('requires a positive integer content version', () => {
+    expect(errorsFor((b) => delete (b as Partial<ContentBundle>).version)).toEqual([expect.stringMatching(/^version:/)])
+    expect(errorsFor((b) => (b.version = 0))).toEqual([expect.stringMatching(/^version:/)])
+    expect(errorsFor((b) => (b.version = 1.5))).toEqual([expect.stringMatching(/^version:/)])
+  })
+
+  it('requires every record to have a well-formed id', () => {
+    expect(errorsFor((b) => delete (b.vocab[0] as Partial<ContentBundle['vocab'][0]>).id)).toEqual([
+      expect.stringMatching(/^vocab\.0\.id:/),
+    ])
+    expect(errorsFor((b) => (b.stories[0].id = 'Story One'))).toEqual([expect.stringMatching(/^stories\.0\.id:/)])
+  })
+
+  it('rejects duplicate ids, even across record kinds', () => {
+    expect(errorsFor((b) => (b.vocab[1].id = 'vocab.takt'))).toEqual([expect.stringContaining('duplicate id "vocab.takt"')])
+    expect(errorsFor((b) => (b.audio[0].id = 'conv.b'))).toContainEqual(expect.stringContaining('duplicate id "conv.b"'))
+  })
+
+  it('rejects unknown fields so typos are caught', () => {
+    expect(errorsFor((b) => Object.assign(b.lessons[0], { itemIDs: [] }))).toEqual([expect.stringMatching(/^lessons\.0:/)])
+  })
+
+  it('requires an article on nouns', () => {
+    expect(errorsFor((b) => delete b.vocab[0].article)).toEqual(['vocab.0.article: nouns must have an article'])
+  })
+
+  it('requires model answers, examples and questions to be non-empty', () => {
+    expect(errorsFor((b) => (b.conversations[0].modelAnswers = []))).toHaveLength(1)
+    expect(errorsFor((b) => (b.grammar[0].examples = []))).toHaveLength(1)
+    expect(errorsFor((b) => (b.stories[0].questions = []))).toHaveLength(1)
+    expect(errorsFor((b) => (b.scores[0].rights = ' '))).toHaveLength(1)
+  })
+
+  it('marks audio as tts or recorded', () => {
+    expect(errorsFor((b) => Object.assign(b.audio[0], { source: 'synth' }))).toEqual([
+      expect.stringMatching(/^audio\.0\.source:/),
+    ])
+  })
+
+  it('rejects references that do not resolve', () => {
+    expect(errorsFor((b) => (b.tracks[0].lessonIds[0] = 'lesson.missing'))).toEqual([
+      'tracks.0.lessonIds.0: "lesson.missing" does not match any lessons record',
+    ])
+    expect(errorsFor((b) => (b.vocab[0].audioId = 'audio.missing'))).toEqual([
+      'vocab.0.audioId: "audio.missing" does not match any audio record',
+    ])
+    expect(errorsFor((b) => (b.conversations[0].replies![0].next = 'conv.missing'))).toHaveLength(1)
+  })
+
+  it('rejects lesson items of the wrong kind', () => {
+    expect(errorsFor((b) => (b.lessons[0].itemIds = ['grammar.sie-imperativ']))).toEqual([
+      'lessons.0.itemIds.0: "grammar.sie-imperativ" is in grammar, expected vocab',
+    ])
+  })
+})
