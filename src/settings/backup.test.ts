@@ -50,9 +50,9 @@ const buttonNamed = (name: string) =>
 const status = () => root.querySelector('[role="status"]')!.textContent
 const confirmBox = () => root.querySelector<HTMLElement>('.backup-confirm')!
 
-async function choose(text: string) {
+async function choose(text: string | File) {
   const input = root.querySelector<HTMLInputElement>('input[type="file"]')!
-  const file = new File([text], 'progress.json', { type: 'application/json' })
+  const file = typeof text === 'string' ? new File([text], 'progress.json', { type: 'application/json' }) : text
   Object.defineProperty(input, 'files', { value: [file], configurable: true })
   input.dispatchEvent(new Event('change'))
   await ui.settled()
@@ -115,5 +115,32 @@ describe('backup settings', () => {
     buttonNamed('Merge').click()
     await ui.settled()
     expect(status()).toMatch(/Nothing was changed/)
+  })
+
+  it('labels the confirmation with the file summary and the question', async () => {
+    await choose(fileText)
+    const group = confirmBox()
+    expect(group.getAttribute('role')).toBe('group')
+    const label = group
+      .getAttribute('aria-labelledby')!
+      .split(' ')
+      .map((id) => document.getElementById(id)!.textContent)
+      .join(' ')
+    expect(label).toContain('1 lesson, 0 review cards and 0 answers')
+    expect(label).toContain('Merge it with the progress on this device')
+    expect(group.contains(document.activeElement)).toBe(true)
+  })
+
+  it('reports a file that can’t be read and keeps working', async () => {
+    const unreadable = new File([''], 'progress.json')
+    unreadable.text = () => Promise.reject(new Error('NotReadableError'))
+    await choose(unreadable)
+    expect(confirmBox().hidden).toBe(true)
+    expect(status()).toMatch(/Couldn’t read that file/)
+
+    buttonNamed('Export progress').click()
+    await ui.settled()
+    expect(downloads).toHaveLength(1)
+    expect(status()).toBe('Progress exported.')
   })
 })

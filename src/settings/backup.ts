@@ -91,7 +91,12 @@ export function mountBackup({ root, repo, now = Date.now, download }: BackupUiOp
   confirm.className = 'backup-confirm'
   confirm.hidden = true
   const summary = el('p')
+  summary.id = 'backup-summary'
   const question = el('p', 'Merge it with the progress on this device, or replace this device’s progress with it?')
+  question.id = 'backup-question'
+  // A labelled group, so moving focus to Merge reads what the file holds and what the choice means.
+  confirm.setAttribute('role', 'group')
+  confirm.setAttribute('aria-labelledby', `${summary.id} ${question.id}`)
   const mergeButton = button('Merge')
   const replaceButton = button('Replace')
   const cancelButton = button('Cancel')
@@ -109,8 +114,9 @@ export function mountBackup({ root, repo, now = Date.now, download }: BackupUiOp
   root.replaceChildren(intro, controls, confirm, status)
 
   let chosen: Backup | undefined
+  // Tasks run one at a time. A task that throws must not stop the ones after it.
   const run = (task: () => Promise<void>) => {
-    pending = pending.then(task)
+    pending = pending.then(task).catch(() => {})
     return pending
   }
   const closeConfirm = () => {
@@ -136,7 +142,15 @@ export function mountBackup({ root, repo, now = Date.now, download }: BackupUiOp
     run(async () => {
       const file = fileInput.files?.[0]
       if (!file) return
-      const result = parseBackup(await file.text())
+      let text: string
+      try {
+        text = await file.text()
+      } catch {
+        closeConfirm()
+        status.textContent = 'Couldn’t read that file. Please choose it again.'
+        return
+      }
+      const result = parseBackup(text)
       if (!result.ok) {
         closeConfirm()
         status.textContent = result.error

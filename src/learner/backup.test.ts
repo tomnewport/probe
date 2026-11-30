@@ -178,5 +178,26 @@ describe('progress backup', () => {
       await restoreBackup(repo, incoming, 'replace')
       expect(await repo.exportRecords()).toEqual(incoming.records)
     })
+
+    // A record IndexedDB cannot store: it has no key, so the put throws.
+    const keyless = { status: 'started', updatedAt: 1 } as never
+    // A record with a key that IndexedDB cannot clone, so the put inside the merge's get handler throws.
+    const uncloneable = { id: 'lesson.only-there', status: 'started', updatedAt: 1, bad: () => {} } as never
+
+    it('a failed replace changes nothing', async () => {
+      const before = await repo.exportRecords()
+      const failing = backupOf({ ...incoming.records, progress: [...incoming.records.progress, keyless] })
+      await expect(repo.importRecords(failing.records, 'replace')).rejects.toThrow()
+      expect(await repo.exportRecords()).toEqual(before)
+    })
+
+    it('a failed merge changes nothing', async () => {
+      const before = await repo.exportRecords()
+      for (const bad of [keyless, uncloneable]) {
+        const failing = backupOf({ ...incoming.records, progress: [...incoming.records.progress, bad] })
+        await expect(repo.importRecords(failing.records, 'merge')).rejects.toThrow()
+        expect(await repo.exportRecords()).toEqual(before)
+      }
+    })
   })
 })
