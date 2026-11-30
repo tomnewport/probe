@@ -180,3 +180,18 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   flex-shrink: 0;
 }
 .syllabus-up { display: inline-flex; align-items: center; min-height: 48px; color: inherit; }
+
+/* Typed answer */
+.typed-answer { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+.typed-answer label { flex-basis: 100%; }
+.typed-answer input {
+  font: inherit;
+  min-height: 48px;
+  flex: 1 1 12rem;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+.typed-answer-feedback { flex-basis: 100%; margin: 0; min-height: 1.5em; }
