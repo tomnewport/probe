@@ -68,7 +68,15 @@ New versions are not activated automatically: the app shows a "Reload" prompt so
 
 ## Typed answers
 
-Learn mode's typed answers use `renderTypedAnswer()` in `src/learn/typed-answer.ts`. The field has autocomplete, autocorrect, autocapitalize and spellcheck off, has no Submit button (the answer is accepted on the keystroke that makes it correct), and offers "I don't know" to reveal the answer. Tolerance rules are a pluggable `Matcher` returning `correct`, `almost` or `wrong`; only `correct` accepts while typing, and Enter commits the field and reports the matcher's verdict (`almost` or `wrong`), showing the answer. The default, `exactMatch`, only ignores surrounding whitespace.
+Learn mode's typed answers use `renderTypedAnswer()` in `src/learn/typed-answer.ts`. The field has autocomplete, autocorrect, autocapitalize and spellcheck off, has no Submit button (the answer is accepted on the keystroke that makes it correct), and offers "I don't know" to reveal the answer. Tolerance rules are a pluggable `Matcher` returning `correct`, `almost` or `wrong`; only `correct` accepts while typing, and Enter commits the field and reports the matcher's verdict (`almost` or `wrong`), showing the answer. The default is the shared grading rules below.
+
+### Grading rules
+
+Vocab, grammar and story short answers are all graded by `gradeTypedAnswer()` in `src/learn/grading.ts` (decided in #2), the typed-answer field's default matcher:
+
+- **Correct:** an accepted answer, ignoring case and surrounding whitespace, with `ae`/`oe`/`ue` accepted for `ä`/`ö`/`ü` and `ss` for `ß`.
+- **Almost:** one edit (Levenshtein distance 1, after the normalisation above) from an accepted answer of 5 or more letters, not counting a leading article. The spelling is shown and the card is requeued, as for a wrong answer.
+- **Wrong:** everything else. A mistake in or next to an article anywhere in the answer (`der`/`die`/`das`, and the case and number forms `den`/`dem`/`des` and `ein`/`eine`/`einen`/`einem`/`einer`/`eines`) is always wrong, even when it is one edit away.
 
 ## Flashcards
 
