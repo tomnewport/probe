@@ -17,7 +17,9 @@
  *   rounded to whole days.
  * - Wrong: `reps` goes back to 0 and the card is due again straight away, so
  *   it counts as due until it is answered correctly. If the card had been
- *   learned (`reps > 0`), it is a lapse.
+ *   learned (`reps > 0`), it is a lapse. A card that is already relearning
+ *   (missed and not yet answered correctly) keeps its ease when missed again,
+ *   so recycling it within a session counts as one forgetting, not several.
  *
  * Every function takes the time as an argument (epoch ms), so nothing here
  * reads the clock.
@@ -67,13 +69,15 @@ export function scheduleReview(
   const interval = prev?.params.intervalDays ?? 0
 
   if (!correct) {
+    // Already relearning (missed, not yet answered correctly): don't lower the ease again.
+    const relearning = prev !== undefined && reps === 0 && interval === 0
     return {
       id,
       due: at,
       lastReviewedAt: at,
       reps: 0,
       lapses: reps > 0 ? lapses + 1 : lapses,
-      params: { ease: nextEase(ease, WRONG_QUALITY), intervalDays: 0 },
+      params: { ease: relearning ? ease : nextEase(ease, WRONG_QUALITY), intervalDays: 0 },
     }
   }
 
@@ -90,15 +94,17 @@ export function scheduleReview(
 
 /**
  * Store an attempt at card `cardId` (e.g. `<item id>:de-en`) and, if it counts
- * as a recall, reschedule the card using the attempt's time. Returns the new
- * schedule, or undefined when the attempt doesn't affect scheduling.
+ * as a recall, reschedule the card using the attempt's time. The stored
+ * attempt records `cardId`, so the review history can be replayed per card.
+ * Returns the new schedule, or undefined when the attempt doesn't affect
+ * scheduling.
  */
 export async function recordReview(
   repo: LearnerRepository,
   cardId: string,
   attempt: NewAttempt,
 ): Promise<ReviewSchedule | undefined> {
-  await repo.addAttempt(attempt)
+  await repo.addAttempt({ ...attempt, cardId })
   if (!countsAsRecall(attempt.exerciseType)) return undefined
   const prev = await repo.getReview(cardId)
   return repo.putReview(scheduleReview(cardId, prev, attempt.correct, attempt.at))

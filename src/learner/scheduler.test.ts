@@ -71,9 +71,25 @@ describe('scheduleReview (SM-2)', () => {
     expect(relearned.due).toBe(relearned.lastReviewedAt! + DAY_MS)
   })
 
+  it('keeps the ease when a relearning card is missed again in the same session', () => {
+    const steps = replay([false, false, false])
+    expect(steps.map((s) => s.params.ease)).toEqual([2.18, 2.18, 2.18])
+    expect(steps.map((s) => s.due)).toEqual([T0, T0, T0])
+
+    const [, , forgotten, again, relearned] = replay([true, true, false, false, true])
+    expect(forgotten).toMatchObject({ lapses: 1, params: { ease: 2.18 } })
+    expect(again).toMatchObject({ reps: 0, lapses: 1, params: { ease: 2.18, intervalDays: 0 } })
+    expect(relearned).toMatchObject({ reps: 1, lapses: 1, params: { ease: 2.18, intervalDays: 1 } })
+  })
+
   it('never lets the ease fall below the minimum', () => {
-    const steps = replay([false, false, false, false, false])
-    expect(steps.map((s) => s.params.ease)).toEqual([2.18, 1.86, 1.54, MIN_EASE, MIN_EASE])
+    // Learned and forgotten repeatedly: each forgetting lowers the ease once.
+    const steps = replay([false, true, false, true, false, true, false, true, false])
+    const misses = steps.filter((_, i) => i % 2 === 0)
+    expect(misses.map((s) => s.params.ease)).toEqual([2.18, 1.86, 1.54, MIN_EASE, MIN_EASE])
+
+    const lowPrev = { reps: 3, lapses: 2, params: { ease: 1.35, intervalDays: 4 } }
+    expect(scheduleReview(CARD, lowPrev, false, T0).params.ease).toBe(MIN_EASE)
   })
 
   it('schedules a hard card (lower ease) sooner than an easy one', () => {
@@ -123,7 +139,9 @@ describe('recordReview and dueCount (stored state)', () => {
     const saved = await recordReview(repo, CARD, attempt('vocab.pfoertner', 'flashcard-de-en', true, T0))
     expect(saved).toMatchObject({ id: CARD, due: T0 + DAY_MS, reps: 1 })
     expect(await repo.getReview(CARD)).toEqual(saved)
-    expect(await repo.listAttempts()).toHaveLength(1)
+    const attempts = await repo.listAttempts()
+    expect(attempts).toHaveLength(1)
+    expect(attempts[0]).toMatchObject({ itemId: 'vocab.pfoertner', exerciseType: 'flashcard-de-en', cardId: CARD })
   })
 
   it('builds on the stored schedule for later reviews', async () => {
@@ -136,7 +154,7 @@ describe('recordReview and dueCount (stored state)', () => {
     const result = await recordReview(repo, CARD, attempt('vocab.pfoertner', FIRST_EXPOSURE_EXERCISE, true, T0))
     expect(result).toBeUndefined()
     expect(await repo.getReview(CARD)).toBeUndefined()
-    expect(await repo.listAttempts()).toHaveLength(1)
+    expect(await repo.listAttempts()).toMatchObject([{ exerciseType: FIRST_EXPOSURE_EXERCISE, cardId: CARD }])
     expect(await dueCount(repo, T0 + 365 * DAY_MS)).toBe(0)
   })
 
