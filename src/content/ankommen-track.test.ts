@@ -81,6 +81,9 @@ describe('Ankommen track', () => {
         expect(prefixPairs(q.answers), `${story.id}: ${q.prompt}`).toEqual([])
       }
     }
+    for (const pattern of bundle.grammar) {
+      for (const v of pattern.variations) expect(prefixPairs(v.answers), `${pattern.id}:${v.id}`).toEqual([])
+    }
   })
 
   it('has at least two conversation trees; each lesson lists exactly the nodes of one tree, root first', () => {
