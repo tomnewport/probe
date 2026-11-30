@@ -117,6 +117,8 @@ export interface FlashcardLessonOptions {
   now?: () => number
 }
 
+let nextPromptId = 0
+
 export interface FlashcardLesson {
   root: HTMLElement
   queue: FlashcardQueue
@@ -163,6 +165,11 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     (e) => {
       if (!awaitingContinue || e.key !== 'Enter' || e.isComposing) return
       e.preventDefault()
+      // A held Enter (auto-repeat) must not skip past the answer shown after a miss.
+      if (e.repeat) {
+        e.stopPropagation()
+        return
+      }
       e.stopPropagation()
       next(false)
     },
@@ -176,9 +183,12 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       root.dataset.complete = 'true'
       const done = document.createElement('p')
       done.className = 'flashcards-done'
+      done.tabIndex = -1
       done.textContent = 'Lesson complete: every card answered correctly.'
       card.replaceChildren(done)
-      status.textContent = ''
+      // The focused input has just been removed; move focus to the message so it is read out
+      // instead of focus falling back to the page. The last "Correct" stays in `status`.
+      done.focus()
       opts.onComplete?.()
       return
     }
@@ -190,6 +200,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     heading.textContent = current.direction === 'de-en' ? 'German → English' : 'English → German'
     const prompt = document.createElement('p')
     prompt.className = 'flashcards-prompt'
+    prompt.id = `flashcards-prompt-${++nextPromptId}`
     prompt.lang = current.promptLang
     prompt.textContent = current.prompt
     card.append(heading, prompt)
@@ -203,7 +214,12 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       onResult: (result) => {
         opts.onAnswer?.({ card: current, result })
         if (result.outcome === 'correct') {
-          status.textContent = 'Correct'
+          // Includes the answer so consecutive correct cards don't repeat identical text,
+          // which some screen readers would not announce again.
+          const answer = document.createElement('span')
+          answer.lang = current.answerLang
+          answer.textContent = result.answer
+          status.replaceChildren('Correct: ', answer)
           next(true)
           return
         }
@@ -219,6 +235,8 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
         card.append(cont)
       },
     })
+    // So a screen reader announces the word being asked when focus lands on the field.
+    field.input.setAttribute('aria-describedby', prompt.id)
     field.input.focus()
   }
 

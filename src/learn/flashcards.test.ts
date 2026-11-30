@@ -128,8 +128,9 @@ describe('renderFlashcardLesson', () => {
       input().dispatchEvent(new Event('input', { bubbles: true }))
     }
   }
-  const enter = () =>
-    input().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+  const enter = (repeat = false) =>
+    input().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', repeat, bubbles: true, cancelable: true }))
+  const status = () => container.querySelector('.flashcards > [role="status"]')
   const continueButton = () => container.querySelector<HTMLButtonElement>('.flashcards-continue')
 
   it('asks DE→EN then EN→DE, advancing on a correct answer', () => {
@@ -142,6 +143,26 @@ describe('renderFlashcardLesson', () => {
     expect(input().lang).toBe('de')
     expect(container.querySelector('.flashcards-progress')?.textContent).toBe('1 of 2 cards')
     expect(document.activeElement).toBe(input())
+  })
+
+  it('describes the input with the prompt being asked', () => {
+    render([pfoertner])
+    const promptEl = container.querySelector('.flashcards-prompt') as HTMLElement
+    expect(promptEl.id).not.toBe('')
+    expect(input().getAttribute('aria-describedby')).toBe(promptEl.id)
+    type('porter')
+    const next = container.querySelector('.flashcards-prompt') as HTMLElement
+    expect(input().getAttribute('aria-describedby')).toBe(next.id)
+  })
+
+  it('announces each correct answer with different text', () => {
+    render([pfoertner])
+    type('porter')
+    expect(status()?.textContent).toBe('Correct: porter')
+    expect(status()?.querySelector('span')?.lang).toBe('en')
+    type('der Pförtner')
+    expect(status()?.textContent).toBe('Correct: der Pförtner')
+    expect(status()?.querySelector('span')?.lang).toBe('de')
   })
 
   it('does not accept a noun without its article in EN→DE', () => {
@@ -175,6 +196,40 @@ describe('renderFlashcardLesson', () => {
     expect(answers).toHaveLength(1)
   })
 
+  it('ignores an auto-repeated Enter after a miss', () => {
+    render([pfoertner, proben])
+    type('doorman')
+    enter()
+    enter(true)
+    expect(prompt()).toBe('der Pförtner')
+    expect(continueButton()).not.toBeNull()
+    enter()
+    expect(prompt()).toBe('proben')
+  })
+
+  it('treats an almost answer as a miss and requeues the card', () => {
+    renderFlashcardLesson(container, {
+      items: [proben],
+      matcher: (input, accepted) =>
+        accepted.includes(input) ? 'correct' : accepted.some((a) => a.startsWith(input)) ? 'almost' : 'wrong',
+      onAnswer: (a) => answers.push(a),
+      now: () => 0,
+    })
+    type('to rehears')
+    enter()
+    expect(answers[0].result.outcome).toBe('almost')
+    expect(container.querySelector('.typed-answer-feedback')?.textContent).toBe('Almost. Answer: to rehearse')
+    expect(prompt()).toBe('proben')
+    continueButton()!.click()
+    expect(prompt()).toBe('to rehearse')
+    type('proben')
+    expect(prompt()).toBe('proben')
+    expect(answers.map((a) => [a.card.id, a.result.outcome])).toEqual([
+      ['vocab.proben:de-en', 'almost'],
+      ['vocab.proben:en-de', 'correct'],
+    ])
+  })
+
   it("requeues a card after I don't know", () => {
     render([pfoertner])
     ;(container.querySelector('.typed-answer button') as HTMLButtonElement).click()
@@ -197,6 +252,8 @@ describe('renderFlashcardLesson', () => {
     expect(lesson.root.dataset.complete).toBe('true')
     expect(container.querySelector('.flashcards-done')?.textContent).toContain('Lesson complete')
     expect(container.querySelector('input')).toBeNull()
+    expect(document.activeElement).toBe(container.querySelector('.flashcards-done'))
+    expect(status()?.textContent).toBe('Correct: to rehearse')
     expect(answers.map((a) => [a.card.id, a.result.outcome])).toEqual([
       ['vocab.proben:de-en', 'wrong'],
       ['vocab.proben:en-de', 'correct'],
