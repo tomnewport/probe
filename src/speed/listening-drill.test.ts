@@ -219,6 +219,15 @@ describe('renderListeningDrill', () => {
     expect(answers[0].responseMs).toBe(600)
   })
 
+  it('starts no timer when destroyed before the audio ends', async () => {
+    const drill = render()
+    drill.destroy()
+    audioEnds[0]()
+    await flush()
+    expect(q('.listening-drill-timer').textContent).toBe('Listening…')
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
   it('records 0 ms when the learner answers before the audio ends', async () => {
     render()
     t = 800

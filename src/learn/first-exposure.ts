@@ -80,6 +80,8 @@ export function createAudioPlayer(opts: AudioPlayerOptions): (word: { audioId?: 
         element.addEventListener('pause', () => resolve())
         element.addEventListener('error', () => reject(new Error('audio error')))
       })
+      // If play() rejects, nothing awaits `finished`; keep its rejection handled.
+      finished.catch(() => undefined)
       return element.play().then(() => finished)
     })
   const speak = opts.speak ?? ((text: string) => speakGerman(text))

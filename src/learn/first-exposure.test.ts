@@ -187,6 +187,38 @@ describe('createAudioPlayer: end of playback', () => {
       vi.unstubAllGlobals()
     }
   })
+
+  it('by default falls back to speech without an unhandled rejection when the clip fails to load', async () => {
+    class FakeAudio extends EventTarget {
+      constructor(public src: string) {
+        super()
+        created.push(this)
+      }
+      play() {
+        this.dispatchEvent(new Event('error'))
+        return Promise.reject(new Error('NotSupportedError'))
+      }
+      pause() {}
+    }
+    const created: FakeAudio[] = []
+    const unhandled: unknown[] = []
+    const onUnhandled = (reason: unknown) => unhandled.push(reason)
+    process.on('unhandledRejection', onUnhandled)
+    vi.stubGlobal('Audio', FakeAudio)
+    vi.stubGlobal('speechSynthesis', { cancel: () => {}, speak: () => {} })
+    try {
+      const speak = vi.fn()
+      const play = createAudioPlayer({ clips: [clip], base: '/', speak })
+      await play({ audioId: clip.id, text: 'der Pförtner' })
+      await new Promise((r) => setTimeout(r, 10))
+      expect(created).toHaveLength(1)
+      expect(speak).toHaveBeenCalledWith('der Pförtner')
+      expect(unhandled).toEqual([])
+    } finally {
+      process.off('unhandledRejection', onUnhandled)
+      vi.unstubAllGlobals()
+    }
+  })
 })
 
 describe('speakGerman', () => {

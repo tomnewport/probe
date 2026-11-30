@@ -206,6 +206,8 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
 
   let index = 0
   let interval: ReturnType<typeof setInterval> | undefined
+  // Set by destroy(): a play still going then must not start a timer when it ends.
+  let destroyed = false
   const stopTimer = () => {
     if (interval !== undefined) clearInterval(interval)
     interval = undefined
@@ -245,7 +247,7 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
     const timer = el('p', 'listening-drill-timer', 'Listening…')
     timer.setAttribute('role', 'timer')
     const startTimer = () => {
-      if (answered || asked !== index || startedAt !== undefined) return
+      if (destroyed || answered || asked !== index || startedAt !== undefined) return
       startedAt = now()
       timer.textContent = formatSeconds(0)
       root.dataset.timing = 'true'
@@ -329,5 +331,9 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
   }
 
   show()
-  return { root, questions, stats: () => drillStats(answers), destroy: stopTimer }
+  const destroy = () => {
+    destroyed = true
+    stopTimer()
+  }
+  return { root, questions, stats: () => drillStats(answers), destroy }
 }
