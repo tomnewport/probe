@@ -47,14 +47,21 @@ const blocks = (el: Element): string[] =>
   el.tagName === 'UL' ? [...el.children].flatMap(blocks) : [text(el) ?? ''].filter((t) => t !== '')
 const cardText = (id: string) =>
   [...document.getElementById(`today-${id}-title`)!.closest('section')!.children].flatMap(blocks).join(' ')
+const setVisibility = (state: DocumentVisibilityState) => {
+  Object.defineProperty(document, 'visibilityState', { value: state, configurable: true })
+  document.dispatchEvent(new Event('visibilitychange'))
+}
 const tab = (name: string) =>
   [...document.querySelectorAll<HTMLAnchorElement>('nav a')].find((a) => a.textContent?.trim() === name)!
 const click = (el: HTMLElement) =>
   el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }))
 
-function mount(repo = new MemoryRepo(), { url = '/probe/', content = Promise.resolve(bundle as SyllabusContent) } = {}) {
+function mount(
+  repo = new MemoryRepo(),
+  { url = '/probe/', content = Promise.resolve(bundle as SyllabusContent), now = () => NOW } = {},
+) {
   const win = new FakeWindow(url)
-  const today = mountToday({ root: root(), content, repo: Promise.resolve(repo), now: () => NOW })
+  const today = mountToday({ root: root(), content, repo: Promise.resolve(repo), now })
   const syllabus = mountSyllabus({ root: document.getElementById('syllabus')!, win, content, repo: Promise.resolve(repo) })
   mountShell(document, win, (screen) => {
     void today.onScreen(screen)
@@ -67,7 +74,10 @@ describe('Today screen', () => {
   beforeEach(() => {
     document.body.innerHTML = body
   })
-  afterEach(() => setLessonActive(false))
+  afterEach(() => {
+    setLessonActive(false)
+    setVisibility('visible')
+  })
 
   it('shows the goal, the next Learn lesson, a Speed drill and the reviews due', async () => {
     mount()
@@ -149,6 +159,37 @@ describe('Today screen', () => {
     click(tab('Today'))
     await settle()
     expect(cardText('reviews')).toContain('1 review due')
+  })
+
+  it('re-renders for the new day when the app is resumed on Today', async () => {
+    const DAY = 24 * 3600 * 1000
+    let now = NOW
+    const repo = new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - 1000 }], [NOW + DAY / 2])
+    mount(repo, { now: () => now })
+    await settle()
+    expect(cardText('goal')).toContain('Goal reached')
+    expect(cardText('reviews')).toBe('Reviews No reviews due.')
+
+    // Backgrounded overnight, then resumed next morning.
+    setVisibility('hidden')
+    now = NOW + DAY
+    setVisibility('visible')
+    await settle()
+    expect(cardText('goal')).toBe('Today’s goal 0 of 2 done Learn one lesson Not yet Clear due reviews Not yet')
+    expect(cardText('reviews')).toBe('Reviews 1 review due Review sessions are coming.')
+  })
+
+  it('does not re-render on resume while another screen is showing', async () => {
+    const repo = new MemoryRepo()
+    mount(repo)
+    await settle()
+    click(tab('Progress'))
+    await settle()
+    repo.reviews.push({ id: 'late', due: NOW, reps: 1, lapses: 0, params: {}, updatedAt: 1 })
+    setVisibility('hidden')
+    setVisibility('visible')
+    await settle()
+    expect(cardText('reviews')).toBe('Reviews No reviews due.')
   })
 
   it('says so when the content cannot be loaded', async () => {

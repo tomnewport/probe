@@ -31,12 +31,15 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  * Syllabus lesson route. Speed drills (#35) and review sessions don't exist
  * yet, so those cards say so instead of offering a start; the review count is
  * real. Everything comes from the precached content bundle and IndexedDB, so
- * the screen works offline. It re-renders each time it is shown, so the plan
- * follows the learner's progress and the date.
+ * the screen works offline. It re-renders each time it is shown, and when the
+ * app comes back to the foreground while Today is showing (an installed PWA is
+ * usually resumed, not reopened), so the plan follows the learner's progress
+ * and the date.
  */
 export function mountToday({ root, content, repo, now = Date.now }: TodayOptions): Today {
   const doc = root.ownerDocument
   let token = 0
+  let current: ScreenId | undefined
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) => {
     const node = doc.createElement(tag)
@@ -114,8 +117,13 @@ export function mountToday({ root, content, repo, now = Date.now }: TodayOptions
     }
   }
 
+  doc.addEventListener('visibilitychange', () => {
+    if (doc.visibilityState === 'visible' && current === SCREEN) void render()
+  })
+
   return {
     onScreen(screen) {
+      current = screen
       if (screen === SCREEN) return render()
       token++
       return Promise.resolve()
