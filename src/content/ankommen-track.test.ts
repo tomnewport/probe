@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import { loadContentFile } from './validate'
 import type { ConversationNode, Lesson } from './schema'
+import { normaliseAnswer } from '../learn/grading'
 
 // The Ankommen track (#61): vocab, phrases, conversation trees and listening items for the first day.
 const bundle = loadContentFile(fileURLToPath(new URL('../../content/bundle.json', import.meta.url)))
@@ -13,6 +14,16 @@ const conversations = new Map(bundle.conversations.map((c) => [c.id, c]))
 const stories = new Map(bundle.stories.map((s) => [s.id, s]))
 const audio = new Map(bundle.audio.map((a) => [a.id, a]))
 const vocabItems = ofType('vocab').flatMap((l) => l.itemIds.map((id) => vocab.get(id)!))
+
+/**
+ * Pairs of accepted answers for one item where one is a strict prefix of the other, after
+ * normalisation. A typed answer is accepted on the keystroke that matches, so the longer form
+ * could never be typed in full: the rest would spill into the next card.
+ */
+function prefixPairs(answers: readonly string[]): string[] {
+  const norm = answers.map(normaliseAnswer)
+  return norm.flatMap((a) => norm.filter((b) => b !== a && b.startsWith(a)).map((b) => `${a} < ${b}`))
+}
 
 /** Node ids reachable from `root` through replies, `root` first. */
 function reachable(root: string): string[] {
@@ -56,6 +67,19 @@ describe('Ankommen track', () => {
     for (const v of vocabItems.filter((v) => v.partOfSpeech === 'phrase')) {
       expect(v.de, v.id).not.toMatch(/[.!?]$/)
       for (const en of v.en) expect(en, v.id).not.toMatch(/[.!?]$/)
+    }
+  })
+
+  it('marks phrases, and only phrases, with a phrase. id', () => {
+    for (const v of vocabItems) expect(v.partOfSpeech === 'phrase', v.id).toBe(v.id.startsWith('phrase.'))
+  })
+
+  it('has no accepted answer that is a prefix of another for the same item, across the bundle', () => {
+    for (const v of bundle.vocab) expect(prefixPairs(v.en), v.id).toEqual([])
+    for (const story of bundle.stories) {
+      for (const q of story.questions.filter((q) => q.kind === 'short')) {
+        expect(prefixPairs(q.answers), `${story.id}: ${q.prompt}`).toEqual([])
+      }
     }
   })
 

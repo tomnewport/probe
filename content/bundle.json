@@ -234,7 +234,7 @@
     {
       "id": "vocab.aufzug",
       "de": "Aufzug",
-      "en": ["lift"],
+      "en": ["lift", "elevator"],
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Aufzüge"
@@ -294,7 +294,7 @@
     {
       "id": "vocab.maske",
       "de": "Maske",
-      "en": ["make-up department", "make-up"],
+      "en": ["make-up department", "makeup department"],
       "partOfSpeech": "noun",
       "article": "die",
       "notes": "In die Maske gehen: to go to make-up."
@@ -332,7 +332,7 @@
     {
       "id": "vocab.kbb",
       "de": "KBB",
-      "en": ["artistic administration office", "artistic administration", "KBB"],
+      "en": ["artistic administration office", "KBB"],
       "partOfSpeech": "noun",
       "article": "das",
       "notes": "Künstlerisches Betriebsbüro: plans rehearsals, publishes the Dispo, and handles guests' contracts, accommodation and sick calls."
@@ -340,7 +340,7 @@
     {
       "id": "vocab.gast",
       "de": "Gast",
-      "en": ["guest artist", "guest"],
+      "en": ["guest artist", "visiting artist"],
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Gäste",
@@ -402,7 +402,7 @@
       "id": "vocab.bescheid-sagen",
       "de": "Bescheid sagen",
       "en": ["to let someone know", "to let know"],
-      "partOfSpeech": "phrase",
+      "partOfSpeech": "verb",
       "notes": "Ich sage der Regie Bescheid: I'll let the director's team know."
     },
     {
@@ -475,13 +475,13 @@
     {
       "id": "phrase.zurueckrufen",
       "de": "Könnten Sie mich bitte zurückrufen",
-      "en": ["Could you call me back, please", "Could you please call me back", "Could you call me back"],
+      "en": ["Could you call me back, please", "Could you please call me back", "Could you call me back please"],
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wiederholen",
       "de": "Könnten Sie das bitte wiederholen",
-      "en": ["Could you repeat that, please", "Could you please repeat that", "Could you repeat that"],
+      "en": ["Could you repeat that, please", "Could you please repeat that", "Could you repeat that please"],
       "partOfSpeech": "phrase"
     }
   ],
@@ -665,7 +665,7 @@
         {
           "prompt": "Which floor is the KBB on?",
           "kind": "short",
-          "answers": ["second", "the second", "the second floor", "second floor", "2nd", "2"]
+          "answers": ["the second floor", "second floor", "2nd floor"]
         },
         {
           "prompt": "Where do you collect your pass, and who gives you the key?",
@@ -685,7 +685,7 @@
         {
           "prompt": "What time does tomorrow's stage rehearsal start now?",
           "kind": "short",
-          "answers": ["10:30", "10.30", "half past ten", "halb elf", "um halb elf"]
+          "answers": ["10:30", "10.30", "half past ten", "half ten", "halb elf", "um halb elf"]
         },
         {
           "prompt": "What do you have at 3 pm?",
