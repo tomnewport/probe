@@ -35,7 +35,15 @@ Audio is not precached. The build writes `content/packs.json` with one audio pac
 
 The app also requests persistent storage (`navigator.storage.persist()`) and shows the result in Settings.
 
-New versions are not activated automatically: the app shows a "Reload" prompt so a drill isn't interrupted.
+## App shell
+
+The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus, Phrasebook and Progress. Settings opens from the header. Screens are `section[data-screen]` elements in `index.html`; `src/shell/` shows the right one for the URL.
+
+- Routes are in the URL hash (`#/syllabus`, `#/settings`; Today has none), so deep links load the precached `index.html` and work offline and on GitHub Pages. Only the first segment picks the screen, leaving room for nested routes such as `#/syllabus/<lesson id>`.
+- Back button, Android style: switching tabs replaces the history entry, so back from any tab goes to Today and back from Today leaves the app. Settings is pushed on top. A deep link gets Today inserted underneath it.
+- On a change of screen, focus moves to the screen's `h1` and the document title updates.
+
+New versions are not activated automatically: the app shows a "Reload" prompt so a drill isn't interrupted. Lesson screens call `setLessonActive(true)` / `setLessonActive(false)` (`src/shell/lesson.ts`) and the prompt is held back while a lesson is active.
 
 ## Typed answers
 
