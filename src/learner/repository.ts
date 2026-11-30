@@ -51,8 +51,8 @@ export interface Attempt extends StoredRecord {
   /** Kind of exercise, e.g. `flashcard-de-en`, `listening`. */
   exerciseType: string
   /**
-   * Review card this attempt scheduled (e.g. `<item id>:de-en`), set by
-   * `recordReview`. Links the attempt to its `ReviewSchedule`.
+   * Review card this attempt was for (e.g. `<item id>:de-en`), set by
+   * `recordReview` whether or not the attempt affects scheduling.
    */
   cardId?: string
   correct: boolean

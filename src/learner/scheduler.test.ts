@@ -19,7 +19,7 @@ import {
 const T0 = Date.UTC(2026, 10, 30, 9)
 const CARD = 'vocab.pfoertner:de-en'
 
-/** Review a new card with the given answers, each `gapDays` after the previous one is due. */
+/** Review a new card with the given answers, each given exactly when the previous schedule is due (so after a miss, at the same instant). */
 function replay(answers: boolean[]): Writable<ReviewSchedule>[] {
   const out: Writable<ReviewSchedule>[] = []
   let prev: Writable<ReviewSchedule> | undefined
