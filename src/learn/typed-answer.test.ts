@@ -27,6 +27,9 @@ function type(input: HTMLInputElement, text: string) {
   }
 }
 
+const enter = (init: KeyboardEventInit = {}) =>
+  new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...init })
+
 describe('renderTypedAnswer', () => {
   it('turns off autocomplete, autocorrect, autocapitalize and spellcheck', () => {
     const { input } = render()
@@ -124,6 +127,50 @@ describe('renderTypedAnswer', () => {
     const almost: Matcher = () => 'almost'
     const { input } = render({ matcher: almost })
     type(input, 'die Prbe')
+    expect(results).toEqual([])
+    expect(input.readOnly).toBe(false)
+  })
+
+  it('reports "wrong" and shows the answer when Enter commits a wrong answer', () => {
+    const { input, root } = render({ accepted: ['die Probe', 'Probe'] })
+    type(input, 'der Pro')
+    input.dispatchEvent(enter())
+    expect(results).toHaveLength(1)
+    expect(results[0]).toMatchObject({ outcome: 'wrong', input: 'der Pro', answer: 'die Probe' })
+    expect(root.dataset.outcome).toBe('wrong')
+    const status = root.querySelector('[role="status"]')
+    expect(status?.textContent).toBe('Not quite. Answer: die Probe')
+    expect(status?.querySelector('strong')?.lang).toBe('de')
+    expect(input.readOnly).toBe(true)
+    expect(input.disabled).toBe(false)
+  })
+
+  it('reports "almost" with the near-matched answer when Enter commits', () => {
+    const almost: Matcher = (input, accepted) => (accepted.includes('Probe') ? 'almost' : 'wrong')
+    const { input, root } = render({ accepted: ['die Probe', 'Probe'], matcher: almost })
+    type(input, 'Prbe')
+    input.dispatchEvent(enter())
+    expect(results).toHaveLength(1)
+    expect(results[0]).toMatchObject({ outcome: 'almost', input: 'Prbe', answer: 'Probe' })
+    expect(root.querySelector('[role="status"]')?.textContent).toBe('Almost. Answer: Probe')
+  })
+
+  it('reports once when Enter is pressed again or after acceptance', () => {
+    const { input, dontKnow } = render()
+    type(input, 'die Probe')
+    input.dispatchEvent(enter())
+    input.dispatchEvent(enter())
+    dontKnow.click()
+    expect(results.map((r) => r.outcome)).toEqual(['correct'])
+  })
+
+  it('ignores Enter on an empty field and during composition', () => {
+    const { input } = render()
+    input.dispatchEvent(enter())
+    type(input, '   ')
+    input.dispatchEvent(enter())
+    type(input, 'die Pr')
+    input.dispatchEvent(enter({ isComposing: true }))
     expect(results).toEqual([])
     expect(input.readOnly).toBe(false)
   })

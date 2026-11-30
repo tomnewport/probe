@@ -9,7 +9,8 @@ export type Verdict = 'correct' | 'almost' | 'wrong'
 /**
  * Tolerance rules, pluggable so vocab, grammar and stories can share one set of grading
  * rules (decided in #2, implemented in #26). The input is accepted as soon as this
- * returns `'correct'`. `'almost'` and `'wrong'` never accept while typing.
+ * returns `'correct'`. `'almost'` and `'wrong'` never accept while typing; they are only
+ * reported when the learner commits with Enter.
  */
 export type Matcher = (input: string, accepted: readonly string[]) => Verdict
 
@@ -18,11 +19,17 @@ export const exactMatch: Matcher = (input, accepted) =>
   accepted.includes(input.trim()) ? 'correct' : 'wrong'
 
 export interface TypedAnswerResult {
-  /** `correct`: the learner typed an accepted answer. `revealed`: they chose "I don't know". */
-  outcome: 'correct' | 'revealed'
+  /**
+   * `correct`: the learner typed an accepted answer. `almost` or `wrong`: they pressed Enter
+   * and the matcher returned that verdict. `revealed`: they chose "I don't know".
+   */
+  outcome: Verdict | 'revealed'
   /** What was in the field at that moment. */
   input: string
-  /** The accepted answer to show: the one matched, or the first if revealed. */
+  /**
+   * The accepted answer to show: the one matched (for `correct` and `almost`), otherwise
+   * the first.
+   */
   answer: string
   /** Milliseconds from render to the result. */
   responseMs: number
@@ -55,8 +62,9 @@ let nextId = 0
  * Suggestions are switched off with `autocomplete`, `autocorrect`, `autocapitalize` and
  * `spellcheck`. There is no Submit button: every `input` event (keystrokes, paste and IME
  * composition updates) is checked with the matcher, and the first `'correct'` ends the
- * question. The field then becomes read-only rather than disabled, so focus and the
- * on-screen keyboard stay put for the next card.
+ * question. Enter commits whatever is typed and reports the matcher's verdict (`almost` or
+ * `wrong`); Enter on an empty field or mid-composition does nothing. The field then becomes
+ * read-only rather than disabled, so focus and the on-screen keyboard stay put for the next card.
  */
 export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptions): TypedAnswer {
   if (opts.accepted.length === 0) throw new Error('renderTypedAnswer needs at least one accepted answer')
@@ -103,22 +111,45 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     opts.onResult({ outcome, input: input.value, answer, responseMs: now() - started })
   }
 
+  /** Shows `prefix` followed by the answer, marked up in the answer's language. */
+  const showAnswer = (prefix: string, answer: string) => {
+    feedback.replaceChildren(prefix)
+    const shown = document.createElement('strong')
+    if (opts.lang) shown.lang = opts.lang
+    shown.textContent = answer
+    feedback.append(shown)
+  }
+
+  /** The accepted answer the matcher gave `verdict` for on its own, or the first. */
+  const answerFor = (verdict: Verdict) =>
+    opts.accepted.find((a) => matcher(input.value, [a]) === verdict) ?? opts.accepted[0]
+
   input.addEventListener('input', () => {
     if (done) return
     if (matcher(input.value, opts.accepted) !== 'correct') return
-    const answer = opts.accepted.find((a) => matcher(input.value, [a]) === 'correct') ?? opts.accepted[0]
     feedback.textContent = 'Correct'
-    finish('correct', answer)
+    finish('correct', answerFor('correct'))
+  })
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.isComposing) return
+    e.preventDefault()
+    if (done || input.value.trim() === '') return
+    const verdict = matcher(input.value, opts.accepted)
+    if (verdict === 'correct') {
+      feedback.textContent = 'Correct'
+      finish('correct', answerFor('correct'))
+      return
+    }
+    const answer = verdict === 'almost' ? answerFor('almost') : opts.accepted[0]
+    showAnswer(verdict === 'almost' ? 'Almost. Answer: ' : 'Not quite. Answer: ', answer)
+    finish(verdict, answer)
   })
 
   dontKnow.addEventListener('click', () => {
     if (done) return
     const answer = opts.accepted[0]
-    feedback.replaceChildren('Answer: ')
-    const shown = document.createElement('strong')
-    if (opts.lang) shown.lang = opts.lang
-    shown.textContent = answer
-    feedback.append(shown)
+    showAnswer('Answer: ', answer)
     finish('revealed', answer)
   })
 
