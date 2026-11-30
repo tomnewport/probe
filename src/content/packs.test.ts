@@ -1,0 +1,99 @@
+import { describe, expect, it } from 'vitest'
+import { buildPackManifest, contentUrl, trackAudioIds } from './packs'
+import type { ContentBundle } from './schema'
+
+const bundle: ContentBundle = {
+  version: 3,
+  tracks: [
+    { id: 'ankommen', title: 'Ankommen', lessonIds: ['l.vocab', 'l.conv'] },
+    { id: 'grammatik', title: 'Grammatik', lessonIds: ['l.grammar'] },
+    { id: 'leer', title: 'Leer', lessonIds: ['l.silent'] },
+  ],
+  lessons: [
+    { id: 'l.vocab', title: 'Vocab', type: 'vocab', itemIds: ['v.a', 'v.b', 'v.c'] },
+    { id: 'l.conv', title: 'Conv', type: 'conversation', itemIds: ['c.a'] },
+    { id: 'l.grammar', title: 'Grammar', type: 'grammar', itemIds: ['g.a'] },
+    { id: 'l.silent', title: 'Silent', type: 'vocab', itemIds: ['v.c'] },
+  ],
+  vocab: [
+    { id: 'v.a', de: 'Probe', en: ['rehearsal'], partOfSpeech: 'noun', article: 'die', audioId: 'a.probe' },
+    { id: 'v.b', de: 'proben', en: ['to rehearse'], partOfSpeech: 'verb', audioId: 'a.missing' },
+    { id: 'v.c', de: 'leise', en: ['quiet'], partOfSpeech: 'adjective' },
+  ],
+  grammar: [
+    {
+      id: 'g.a',
+      title: 'Modal verbs',
+      examples: [
+        { de: 'Ich muss proben.', en: 'I have to rehearse.', audioId: 'a.muss' },
+        { de: 'Ich kann singen.', en: 'I can sing.', audioId: 'a.probe' },
+      ],
+      variations: [{ prompt: 'sing (können)', answers: ['Ich kann singen.'] }],
+    },
+  ],
+  conversations: [{ id: 'c.a', speaker: 'KBB', prompt: 'Hallo!', modelAnswers: ['Hallo!'], audioId: 'a.hallo' }],
+  stories: [],
+  scores: [],
+  audio: [
+    { id: 'a.probe', file: 'audio/probe.mp3', source: 'tts' },
+    { id: 'a.missing', file: 'audio/missing.mp3', source: 'tts' },
+    { id: 'a.muss', file: 'audio/muss.mp3', source: 'recorded' },
+    { id: 'a.hallo', file: 'audio/hallo.mp3', source: 'tts' },
+  ],
+}
+
+const sizes: Record<string, number> = { 'audio/probe.mp3': 1000, 'audio/muss.mp3': 250, 'audio/hallo.mp3': 40 }
+
+describe('trackAudioIds', () => {
+  it('lists the audio used by a track’s lessons, in order, without duplicates', () => {
+    expect(trackAudioIds(bundle, 'ankommen')).toEqual(['a.probe', 'a.missing', 'a.hallo'])
+    expect(trackAudioIds(bundle, 'grammatik')).toEqual(['a.muss', 'a.probe'])
+    expect(trackAudioIds(bundle, 'leer')).toEqual([])
+    expect(trackAudioIds(bundle, 'nope')).toEqual([])
+  })
+})
+
+describe('buildPackManifest', () => {
+  const { manifest, missing } = buildPackManifest(bundle, (f) => sizes[f])
+
+  it('makes one pack per track with its files and total size', () => {
+    expect(manifest.contentVersion).toBe(3)
+    expect(manifest.packs).toEqual([
+      {
+        id: 'ankommen',
+        title: 'Ankommen',
+        bytes: 1040,
+        files: [
+          { url: 'content/audio/probe.mp3', bytes: 1000 },
+          { url: 'content/audio/hallo.mp3', bytes: 40 },
+        ],
+      },
+      {
+        id: 'grammatik',
+        title: 'Grammatik',
+        bytes: 1250,
+        files: [
+          { url: 'content/audio/muss.mp3', bytes: 250 },
+          { url: 'content/audio/probe.mp3', bytes: 1000 },
+        ],
+      },
+      { id: 'leer', title: 'Leer', bytes: 0, files: [] },
+    ])
+  })
+
+  it('leaves out and reports missing files', () => {
+    expect(missing).toEqual(['audio/missing.mp3'])
+  })
+
+  it('counts a file shared by two clips once', () => {
+    const shared = { ...bundle, audio: bundle.audio.map((a) => (a.id === 'a.hallo' ? { ...a, file: 'audio/probe.mp3' } : a)) }
+    expect(buildPackManifest(shared, (f) => sizes[f]).manifest.packs[0].bytes).toBe(1000)
+  })
+})
+
+describe('contentUrl', () => {
+  it('places content files under content/', () => {
+    expect(contentUrl('audio/x.mp3')).toBe('content/audio/x.mp3')
+    expect(contentUrl('/audio/x.mp3')).toBe('content/audio/x.mp3')
+  })
+})

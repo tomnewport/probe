@@ -27,4 +27,12 @@ Progress, review schedules, attempts (with response times) and settings are stor
 - Every record has an `id` and an `updatedAt` (epoch ms, set on every write) so a later sync or import can merge record by record.
 - Schema changes are append-only migrations in `MIGRATIONS` (`src/learner/idb.ts`); the database version is the number of migrations.
 
+## Offline
+
+The service worker precaches the app shell plus `content/bundle.json` and `content/packs.json`, so after the first load the app works in airplane mode.
+
+Audio is not precached. The build writes `content/packs.json` with one audio pack per track, listing the track's audio files (from `content/`) and their sizes. In Settings, each pack shows its size and can be downloaded into the `probe-audio` cache, which the service worker serves audio from. Audio files that are referenced but missing are left out of their pack, with a build warning.
+
+The app also requests persistent storage (`navigator.storage.persist()`) and shows the result in Settings.
+
 New versions are not activated automatically: the app shows a "Reload" prompt so a drill isn't interrupted.

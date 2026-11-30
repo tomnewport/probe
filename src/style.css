@@ -20,3 +20,19 @@ button {
 }
 #update { display: flex; gap: 1rem; align-items: center; }
 #update[hidden] { display: none; }
+#packs { list-style: none; padding: 0; margin: 0; }
+#packs li { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.5rem 0; }
+button:disabled,
+button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
