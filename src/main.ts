@@ -1,7 +1,13 @@
 import './style.css'
 import { registerSW } from 'virtual:pwa-register'
+import { mountShell } from './shell/shell'
+import { createUpdatePrompt } from './shell/update-prompt'
+import { isLessonActive, onLessonActiveChange } from './shell/lesson'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+
+// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, and hash routes.
+mountShell(document, window)
 
 // Connectivity indicator
 const status = $('status')
@@ -13,10 +19,13 @@ addEventListener('offline', renderStatus)
 renderStatus()
 
 // Service worker: prompt before activating a new version so a drill isn't interrupted.
-const updateBox = $('update')
+// The prompt is held back while a lesson is active.
+const updatePrompt = createUpdatePrompt($('update'))
+updatePrompt.setLessonActive(isLessonActive())
+onLessonActiveChange((active) => updatePrompt.setLessonActive(active))
 const updateSW = registerSW({
   onNeedRefresh() {
-    updateBox.hidden = false
+    updatePrompt.needRefresh()
   },
   onOfflineReady() {
     status.textContent = 'Ready to work offline'

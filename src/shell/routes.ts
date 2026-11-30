@@ -1,0 +1,31 @@
+/**
+ * Screens of the app shell. The four tabs appear in the bottom navigation;
+ * Settings is reached from the header.
+ *
+ * Routes live in the URL hash (`#/syllabus`), so every deep link loads the same
+ * precached index.html: this works offline and on GitHub Pages, which has no
+ * server-side fallback for unknown paths. Today is the start screen and has no hash.
+ */
+export const TABS = ['today', 'syllabus', 'phrasebook', 'progress'] as const
+export type TabId = (typeof TABS)[number]
+export type ScreenId = TabId | 'settings'
+
+export const START: ScreenId = 'today'
+const SCREENS: readonly ScreenId[] = [...TABS, 'settings']
+
+export const isTab = (screen: ScreenId): screen is TabId => (TABS as readonly string[]).includes(screen)
+
+/**
+ * The screen a location hash points to, or null if it names no screen.
+ * Only the first path segment is read, so later issues can add nested routes
+ * such as `#/syllabus/<lesson id>`.
+ */
+export function parseHash(hash: string): ScreenId | null {
+  const path = hash.replace(/^#\/?/, '')
+  if (path === '') return START
+  const first = decodeURIComponent(path.split(/[/?]/)[0])
+  return (SCREENS as readonly string[]).includes(first) ? (first as ScreenId) : null
+}
+
+/** The hash for a screen: empty for the start screen. */
+export const hashFor = (screen: ScreenId): string => (screen === START ? '' : `#/${screen}`)
