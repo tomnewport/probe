@@ -33,5 +33,18 @@ export function parseHash(hash: string): ScreenId | null {
   return (SCREENS as readonly string[]).includes(first) ? (first as ScreenId) : null
 }
 
+/**
+ * The segments after the screen in a hash, decoded: `#/syllabus/ankommen` gives
+ * `['ankommen']`, `#/syllabus` gives `[]`. Malformed escapes give `[]`.
+ */
+export function nestedPath(hash: string): string[] {
+  const segments = hash.replace(/^#\/?/, '').split('?')[0].split('/').slice(1).filter((s) => s !== '')
+  try {
+    return segments.map((s) => decodeURIComponent(s))
+  } catch {
+    return []
+  }
+}
+
 /** The hash for a screen: empty for the start screen. */
 export const hashFor = (screen: ScreenId): string => (screen === START ? '' : `#/${screen}`)

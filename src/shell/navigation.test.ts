@@ -137,6 +137,71 @@ describe('startNavigation', () => {
     expect(win.history.state).toEqual({ probeScreen: 'syllabus', aboveStart: true })
   })
 
+  describe('nested routes', () => {
+    it('keeps a nested route when a fresh deep link gets Today underneath', () => {
+      const { win, nav } = start('/probe/#/syllabus/ankommen')
+      expect(nav.current).toBe('syllabus')
+      expect(win.stack).toEqual({ urls: ['/probe/', '/probe/#/syllabus/ankommen'], index: 1 })
+      win.history.back()
+      expect(nav.current).toBe('today')
+    })
+
+    it('marks links within the current screen as nested, so back steps out one level', () => {
+      const { win, nav, changes } = start()
+      nav.navigate('syllabus')
+      const before = changes.length
+      win.followHash('#/syllabus/ankommen')
+      expect(win.history.state).toEqual({ probeScreen: 'syllabus', aboveStart: false, nested: true })
+      win.followHash('#/syllabus/lesson-1')
+      expect(changes).toHaveLength(before)
+      win.history.back()
+      expect(win.location.hash).toBe('#/syllabus/ankommen')
+      expect(nav.current).toBe('syllabus')
+    })
+
+    it('choosing another tab pops nested entries first, so back still returns to Today', () => {
+      const { win, nav, changes } = start()
+      nav.navigate('syllabus')
+      win.followHash('#/syllabus/ankommen')
+      win.followHash('#/syllabus/lesson-1')
+      nav.navigate('progress')
+      expect(nav.current).toBe('progress')
+      expect(changes.at(-1)).toEqual(['progress', false])
+      expect(win.stack.index).toBe(1)
+      expect(win.location.hash).toBe('#/progress')
+      win.history.back()
+      expect(nav.current).toBe('today')
+    })
+
+    it('re-selecting the tab returns to its top level', () => {
+      const { win, nav, changes } = start()
+      nav.navigate('syllabus')
+      win.followHash('#/syllabus/ankommen')
+      win.followHash('#/syllabus/lesson-1')
+      nav.navigate('syllabus')
+      expect(win.stack.index).toBe(1)
+      expect(win.location.hash).toBe('#/syllabus')
+      expect(changes.at(-1)).toEqual(['syllabus', false])
+    })
+
+    it('re-selecting the tab from a deep-linked nested route shows its top level', () => {
+      const { win, nav } = start('/probe/#/syllabus/ankommen')
+      nav.navigate('syllabus')
+      expect(win.stack).toEqual({ urls: ['/probe/', '/probe/#/syllabus'], index: 1 })
+      win.history.back()
+      expect(nav.current).toBe('today')
+    })
+
+    it('Settings opened from a nested route returns there', () => {
+      const { win, nav } = start()
+      nav.navigate('syllabus')
+      win.followHash('#/syllabus/ankommen')
+      nav.navigate('settings')
+      win.history.back()
+      expect(win.location.hash).toBe('#/syllabus/ankommen')
+    })
+  })
+
   it('follows plain hash links and hand-edited hashes', () => {
     const { win, nav, changes } = start()
     win.followHash('#/progress')
@@ -217,6 +282,30 @@ describe('startNavigation', () => {
       expect(nav.current).toBe('phrasebook')
       expect(win.stack.index).toBe(1)
       expect(win.stack.urls.slice(0, 2)).toEqual(['/probe/', '/probe/#/phrasebook'])
+    })
+
+    it('pops each nested level once when popstate and hashchange both fire', () => {
+      const { win, nav, changes } = startDeferred()
+      nav.navigate('syllabus')
+      win.followHash('#/syllabus/ankommen')
+      win.followHash('#/syllabus/lesson-1')
+      nav.navigate('today')
+      win.flush()
+      expect(win.exited).toBe(false)
+      expect(nav.current).toBe('today')
+      expect(win.stack.index).toBe(0)
+      expect(changes.at(-1)).toEqual(['today', false])
+    })
+
+    it('a tab chosen from a nested route lands above Today', () => {
+      const { win, nav } = startDeferred()
+      nav.navigate('syllabus')
+      win.followHash('#/syllabus/ankommen')
+      nav.navigate('phrasebook')
+      win.flush()
+      expect(nav.current).toBe('phrasebook')
+      expect(win.stack.index).toBe(1)
+      expect(win.location.hash).toBe('#/phrasebook')
     })
 
     it('handles popstate followed by hashchange for back and for plain links', () => {
