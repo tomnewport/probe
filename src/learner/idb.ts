@@ -168,12 +168,13 @@ export class IdbLearnerRepository implements LearnerRepository {
       for (const name of names) {
         const store = tx.objectStore(name)
         if (mode === 'replace') store.clear()
-        for (const record of records[name] as StoredRecord[]) {
+        for (const record of latestById(records[name] as StoredRecord[])) {
           if (mode === 'replace') {
             store.put(record)
             continue
           }
-          // Requests run in order, so this get sees earlier puts from the same import.
+          // Every get is queued before any put (puts only start in onsuccess), so
+          // a get never sees this import's own writes; latestById makes ids unique.
           const existing = store.get(record.id)
           existing.onsuccess = () => {
             const current = existing.result as StoredRecord | undefined
@@ -209,4 +210,14 @@ export class IdbLearnerRepository implements LearnerRepository {
     await committed(tx)
     return stored
   }
+}
+
+/** One record per id: the one with the later `updatedAt` (the first on a tie), in first-seen order. */
+function latestById(records: StoredRecord[]): StoredRecord[] {
+  const byId = new Map<unknown, StoredRecord>()
+  for (const record of records) {
+    const kept = byId.get(record.id)
+    if (!kept || kept.updatedAt < record.updatedAt) byId.set(record.id, record)
+  }
+  return [...byId.values()]
 }

@@ -87,6 +87,8 @@ export interface LearnerRecords {
  * - `merge`: record by record, the one with the later `updatedAt` wins (the
  *   stored one on a tie); records only on one side are kept.
  * - `replace`: everything stored is deleted first.
+ * In both modes, if one store's incoming records repeat an id, only the one
+ * with the later `updatedAt` (the first on a tie) is used.
  */
 export type ImportMode = 'merge' | 'replace'
 

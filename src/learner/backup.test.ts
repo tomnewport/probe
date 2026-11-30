@@ -174,6 +174,31 @@ describe('progress backup', () => {
       expect(await repo.getSetting('sound')).toBe(true)
     })
 
+    it('merge uses the latest copy when an id repeats within the import', async () => {
+      const records = backupOf({
+        progress: [
+          { id: 'lesson.dup', status: 'completed', completedAt: 4_000, updatedAt: 5_000 },
+          { id: 'lesson.dup', status: 'started', updatedAt: 1_000 },
+          { id: 'lesson.both-newer-there', status: 'started', updatedAt: 2_500 },
+          { id: 'lesson.both-newer-there', status: 'completed', completedAt: 2_900, updatedAt: 3_000 },
+        ],
+      }).records
+      await repo.importRecords(records, 'merge')
+      expect(await repo.getProgress('lesson.dup')).toEqual(records.progress[0])
+      expect(await repo.getProgress('lesson.both-newer-there')).toEqual(records.progress[3])
+    })
+
+    it('replace uses the latest copy when an id repeats within the import', async () => {
+      const records = backupOf({
+        progress: [
+          { id: 'lesson.dup', status: 'completed', completedAt: 4_000, updatedAt: 5_000 },
+          { id: 'lesson.dup', status: 'started', updatedAt: 1_000 },
+        ],
+      }).records
+      await repo.importRecords(records, 'replace')
+      expect(await repo.listProgress()).toEqual([records.progress[0]])
+    })
+
     it('replace deletes this device’s records first', async () => {
       await restoreBackup(repo, incoming, 'replace')
       expect(await repo.exportRecords()).toEqual(incoming.records)
@@ -182,7 +207,7 @@ describe('progress backup', () => {
     // A record IndexedDB cannot store: it has no key, so the put throws.
     const keyless = { status: 'started', updatedAt: 1 } as never
     // A record with a key that IndexedDB cannot clone, so the put inside the merge's get handler throws.
-    const uncloneable = { id: 'lesson.only-there', status: 'started', updatedAt: 1, bad: () => {} } as never
+    const uncloneable = { id: 'lesson.uncloneable', status: 'started', updatedAt: 1, bad: () => {} } as never
 
     it('a failed replace changes nothing', async () => {
       const before = await repo.exportRecords()
