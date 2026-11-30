@@ -31,7 +31,7 @@ export interface Syllabus {
 
 const SCREEN: ScreenId = 'syllabus'
 
-const typeLabel: Record<LessonType, string> = {
+export const typeLabel: Record<LessonType, string> = {
   vocab: 'Vocabulary',
   grammar: 'Grammar',
   conversation: 'Conversation',
@@ -43,14 +43,14 @@ const statusLabel: Record<LessonStatus, string> = {
   started: 'In progress',
   completed: 'Done',
 }
-const actionLabel: Record<LessonStatus, string> = {
+export const actionLabel: Record<LessonStatus, string> = {
   'not-started': 'Start',
   started: 'Continue',
   completed: 'Repeat',
 }
 
 const lessonsDone = (done: number, total: number) => `${done} of ${total} ${total === 1 ? 'lesson' : 'lessons'} done`
-const routeHash = (id: string) => `#/${SCREEN}/${encodeURIComponent(id)}`
+export const routeHash = (id: string) => `#/${SCREEN}/${encodeURIComponent(id)}`
 
 /**
  * The Syllabus screen: every track with lessons done / total and the overall
