@@ -133,12 +133,30 @@ export const ScoreExcerpt = z.strictObject({
 
 export const LessonType = z.enum(['vocab', 'grammar', 'conversation', 'story', 'score'])
 
+/**
+ * Whether a native speaker has checked a lesson's German. `pending` until someone has;
+ * `checked` records who checked it and when.
+ */
+export const NativeCheck = z
+  .strictObject({
+    status: z.enum(['pending', 'checked']),
+    /** Who checked it (name or initials). Required once checked. */
+    by: Text.optional(),
+    /** When it was checked, as `YYYY-MM-DD`. Required once checked. */
+    date: z.iso.date().optional(),
+    notes: Text.optional(),
+  })
+  .refine((c) => c.status !== 'checked' || (c.by !== undefined && c.date !== undefined), {
+    message: 'a checked lesson needs "by" and "date"',
+  })
+
 /** A lesson: an ordered list of records of the kind its type names. */
 export const Lesson = z.strictObject({
   id: Id,
   title: Text,
   type: LessonType,
   itemIds: z.array(Id).min(1),
+  nativeCheck: NativeCheck.optional(),
 })
 
 /** A track (scenario or grammar strand): an ordered list of lessons. */
@@ -169,6 +187,7 @@ export type ConversationNode = z.infer<typeof ConversationNode>
 export type Story = z.infer<typeof Story>
 export type ScoreExcerpt = z.infer<typeof ScoreExcerpt>
 export type LessonType = z.infer<typeof LessonType>
+export type NativeCheck = z.infer<typeof NativeCheck>
 export type Lesson = z.infer<typeof Lesson>
 export type Track = z.infer<typeof Track>
 export type ContentBundle = z.infer<typeof ContentBundle>
