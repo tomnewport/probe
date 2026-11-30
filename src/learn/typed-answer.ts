@@ -2,19 +2,20 @@
  * Typed-answer input for Learn mode: the learner types the whole answer with no
  * suggestions, and it is accepted on the keystroke that makes it correct.
  */
+import { gradeTypedAnswer } from './grading'
 
 /** How an input compares with the accepted answers. */
 export type Verdict = 'correct' | 'almost' | 'wrong'
 
 /**
- * Tolerance rules, pluggable so vocab, grammar and stories can share one set of grading
- * rules (decided in #2, implemented in #26). The input is accepted as soon as this
- * returns `'correct'`. `'almost'` and `'wrong'` never accept while typing; they are only
+ * Tolerance rules. Vocab, grammar and story short answers share one set, `gradeTypedAnswer`
+ * in `./grading` (decided in #2), which is the default; tests can plug in others. The input
+ * is accepted as soon as this returns `'correct'`. `'almost'` and `'wrong'` never accept while typing; they are only
  * reported when the learner commits with Enter.
  */
 export type Matcher = (input: string, accepted: readonly string[]) => Verdict
 
-/** Default rule until the shared grading rules land: exact match, ignoring surrounding whitespace. */
+/** Strict rule: exact match, ignoring surrounding whitespace. */
 export const exactMatch: Matcher = (input, accepted) =>
   accepted.includes(input.trim()) ? 'correct' : 'wrong'
 
@@ -42,6 +43,7 @@ export interface TypedAnswerOptions {
   label: string
   /** Language of the expected answer (`de` or `en`), so keyboards and screen readers use it. */
   lang?: string
+  /** Grading rules; defaults to the shared `gradeTypedAnswer`. */
   matcher?: Matcher
   onResult: (result: TypedAnswerResult) => void
   /** Clock, injectable for tests. */
@@ -68,7 +70,7 @@ let nextId = 0
  */
 export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptions): TypedAnswer {
   if (opts.accepted.length === 0) throw new Error('renderTypedAnswer needs at least one accepted answer')
-  const matcher = opts.matcher ?? exactMatch
+  const matcher = opts.matcher ?? gradeTypedAnswer
   const now = opts.now ?? (() => performance.now())
   const started = now()
   const id = `typed-answer-${++nextId}`

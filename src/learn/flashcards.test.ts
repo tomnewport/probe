@@ -277,6 +277,22 @@ describe('renderFlashcardLesson', () => {
     ])
   })
 
+  it('grades with the shared rules by default: almost is requeued like a miss', () => {
+    render([pfoertner])
+    type('stage door keeper')
+    type('der Pfortner')
+    enter()
+    expect(answers[1].result.outcome).toBe('almost')
+    expect(container.querySelector('.typed-answer-feedback')?.textContent).toBe('Almost. Answer: der Pförtner')
+    continueButton()!.click()
+    type('DER PFOERTNER')
+    expect(answers.map((a) => [a.card.id, a.result.outcome])).toEqual([
+      ['vocab.pfoertner:de-en', 'correct'],
+      ['vocab.pfoertner:en-de', 'almost'],
+      ['vocab.pfoertner:en-de', 'correct'],
+    ])
+  })
+
   it('uses a custom matcher', () => {
     renderFlashcardLesson(container, {
       items: [proben],

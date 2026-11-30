@@ -223,7 +223,7 @@ export interface FlashcardLessonOptions {
   playAudio?: PlayAudio
   /** Random source for first-exposure options, injectable for tests. */
   random?: () => number
-  /** Grading rules for the typed answer; defaults to the component's `exactMatch`. */
+  /** Grading rules for the typed answer; defaults to the shared `gradeTypedAnswer`. */
   matcher?: Matcher
   /** Called after every answer, e.g. to record the attempt and its response time. */
   onAnswer?: (answer: FlashcardAnswer) => void
