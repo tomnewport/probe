@@ -3,14 +3,26 @@ import { registerSW } from 'virtual:pwa-register'
 import { mountShell } from './shell/shell'
 import { createUpdatePrompt } from './shell/update-prompt'
 import type { PackManifest } from './content/packs'
+import type { ContentBundle } from './content/schema'
+import { openLearnerRepository } from './learner/idb'
+import { mountSyllabus } from './syllabus/syllabus'
 import { AUDIO_CACHE } from './offline/audio-packs'
 import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 
+const base = import.meta.env.BASE_URL
+
+// Syllabus: tracks and lessons from the precached content bundle, with the learner's progress.
+const content = fetch(`${base}content/bundle.json`).then((response) => {
+  if (!response.ok) throw new Error(String(response.status))
+  return response.json() as Promise<ContentBundle>
+})
+const syllabus = mountSyllabus({ root: $('syllabus'), win: window, content, repo: openLearnerRepository() })
+
 // App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, and hash routes.
-mountShell(document, window)
+mountShell(document, window, (screen) => void syllabus.onScreen(screen))
 
 // Connectivity indicator
 const status = $('status')
@@ -63,7 +75,6 @@ requestPersistence(navigator.storage).then((result) => {
 })
 
 // Settings: audio packs, downloaded per track. Sizes come from the precached pack manifest.
-const base = import.meta.env.BASE_URL
 const packsStatus = $('packs-status')
 const packList = $('packs')
 const packsAnnouncer = $('packs-announcer')

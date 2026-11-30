@@ -42,5 +42,10 @@ The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus,
 - Routes are in the URL hash (`#/syllabus`, `#/settings`; Today has none), so deep links load the precached `index.html` and work offline and on GitHub Pages. Only the first segment picks the screen, leaving room for nested routes such as `#/syllabus/<lesson id>`.
 - Back button, Android style: switching tabs replaces the history entry, so back from any tab goes to Today and back from Today leaves the app. Settings is pushed on top. A deep link gets Today inserted underneath it.
 - On a change of screen, focus moves to the screen's `h1` and the document title updates.
+- Links within a screen to its nested routes push history entries, so back steps out one level. Choosing a tab first pops them; choosing the current tab again returns to its top level.
+
+## Syllabus
+
+`src/syllabus/` renders the Syllabus screen from `content/bundle.json` and the learner's progress records (keyed by lesson id), so new tracks need no UI change. `#/syllabus` lists every track with lessons done / total and the overall percentage (completed lessons over all lessons); `#/syllabus/<track id>` lists a track's lessons; `#/syllabus/<lesson id>` opens a lesson, records it as started and marks a lesson active.
 
 New versions are not activated automatically: the app shows a "Reload" prompt so a drill isn't interrupted. Lesson screens call `setLessonActive(true)` / `setLessonActive(false)` (`src/shell/lesson.ts`) and the prompt is held back while a lesson is active.

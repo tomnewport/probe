@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hashFor, isTab, parseHash, TABS } from './routes'
+import { hashFor, isTab, nestedPath, parseHash, TABS } from './routes'
 
 describe('routes', () => {
   it('has the four tabs in order', () => {
@@ -36,5 +36,16 @@ describe('routes', () => {
   it('knows which screens are tabs', () => {
     expect(isTab('progress')).toBe(true)
     expect(isTab('settings')).toBe(false)
+  })
+
+  it.each([
+    ['#/syllabus', []],
+    ['#/syllabus/', []],
+    ['#/syllabus/ankommen', ['ankommen']],
+    ['#/syllabus/ankommen.pfoertner.vocab?x=1', ['ankommen.pfoertner.vocab']],
+    ['#/syllabus/a%20b/c', ['a b', 'c']],
+    ['#/syllabus/%E0%A4%A', []],
+  ])('nestedPath(%j) is %j', (hash, path) => {
+    expect(nestedPath(hash)).toEqual(path)
   })
 })
