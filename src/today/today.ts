@@ -77,10 +77,14 @@ export function mountToday({ root, content, repo, now = Date.now }: TodayOptions
   const learnView = ({ nextLesson }: TodayPlan) => {
     if (!nextLesson) return card('learn', 'Learn', el('p', 'You’ve done every lesson in the course.'))
     const { track, lesson, status } = nextLesson
-    const action = el('a', actionLabel[status], 'today-action')
+    const action = el('a', undefined, 'today-action')
     action.href = routeHash(lesson.id)
     // Visible action first, then the lesson name for screen readers (WCAG 2.5.3).
-    action.append(el('span', `: ${lesson.title}`, 'visually-hidden'))
+    // Both sit in one inline span: the link is a flex container, and a hidden
+    // span as its own flex item makes browsers name it "Start : …".
+    const label = el('span', actionLabel[status])
+    label.append(el('span', `: ${lesson.title}`, 'visually-hidden'))
+    action.append(label)
     return card(
       'learn',
       'Learn',

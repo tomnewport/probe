@@ -94,6 +94,21 @@ describe('Today screen', () => {
     expect(root().querySelector('progress')!.getAttribute('aria-hidden')).toBe('true')
   })
 
+  it('names the Learn link with no space before the colon', async () => {
+    mount()
+    await settle()
+    const action = root().querySelector<HTMLAnchorElement>('.today-action')!
+    // The link is display: inline-flex. Its text and the hidden lesson name must share one
+    // inline child, or the hidden span becomes a separate flex item and the computed name
+    // gets a space ("Start : At the stage door").
+    expect(action.childNodes).toHaveLength(1)
+    const label = action.firstElementChild!
+    expect(label.tagName).toBe('SPAN')
+    expect(label.classList.contains('visually-hidden')).toBe(false)
+    expect(label.textContent).toBe('Start: At the stage door')
+    expect(label.querySelector('.visually-hidden')!.textContent).toBe(': At the stage door')
+  })
+
   it('counts the reviews due now and keeps them in the goal', async () => {
     mount(new MemoryRepo([], [NOW - 1, NOW, NOW + 1]))
     await settle()

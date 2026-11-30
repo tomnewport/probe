@@ -217,7 +217,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .today-card progress { display: block; width: 100%; height: 0.5rem; accent-color: var(--accent); }
 .today-goal-summary { font-weight: 600; }
 .today-goal-parts { list-style: none; padding: 0; margin: 0.5rem 0 0; }
-.today-goal-parts li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; }
+.today-goal-parts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.25rem 0; }
 .today-part-status { font-size: 0.875rem; }
 .today-done .today-part-status { font-weight: 700; }
 .today-item-title { font-weight: 600; }
