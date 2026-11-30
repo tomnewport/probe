@@ -1,0 +1,276 @@
+// @vitest-environment happy-dom
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { AudioClip, ConversationNode } from '../content/schema'
+import {
+  createPromptPlayer,
+  renderConversation,
+  type ConversationAnswer,
+  type ConversationOptions,
+  type PlayPrompt,
+  type Recorder,
+} from './conversation'
+
+const anmelden: ConversationNode = {
+  id: 'conv.anmelden',
+  speaker: 'Pförtner',
+  prompt: 'Guten Morgen! Zu wem möchten Sie?',
+  translation: 'Good morning! Who are you here to see?',
+  audioId: 'audio.anmelden',
+  modelAnswers: ['Ich habe um zehn Probe.', 'Ich möchte zum KBB, bitte.'],
+  replies: [
+    { label: 'Ich habe Probe.', next: 'conv.ausweis' },
+    { label: 'Ich möchte zum KBB.', next: 'conv.kbb' },
+  ],
+}
+const ausweis: ConversationNode = {
+  id: 'conv.ausweis',
+  speaker: 'Pförtner',
+  prompt: 'Haben Sie schon einen Ausweis?',
+  modelAnswers: ['Nein, noch nicht.', 'Ja, hier ist er.'],
+}
+const kbb: ConversationNode = {
+  id: 'conv.kbb',
+  speaker: 'Pförtner',
+  prompt: 'Das KBB ist im zweiten Stock.',
+  modelAnswers: ['Danke schön!', 'Vielen Dank, bis später.'],
+}
+const nodes = [anmelden, ausweis, kbb]
+
+/** A prompt player whose playback the test ends by calling `finish()`. */
+function controlledPlayer() {
+  const played: { audioId?: string; text: string }[] = []
+  let finish = () => {}
+  const play: PlayPrompt = (prompt) => {
+    played.push(prompt)
+    return new Promise((resolve) => (finish = resolve))
+  }
+  return { play, played, finish: () => finish() }
+}
+
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0))
+
+describe('renderConversation', () => {
+  let container: HTMLElement
+  let answers: ConversationAnswer[]
+  let completed: number
+  let clock: number
+  let player: ReturnType<typeof controlledPlayer>
+
+  beforeEach(() => {
+    document.body.replaceChildren()
+    container = document.createElement('div')
+    document.body.append(container)
+    answers = []
+    completed = 0
+    clock = 1000
+    player = controlledPlayer()
+  })
+
+  const render = (extra: Partial<ConversationOptions> = {}) =>
+    renderConversation(container, {
+      nodes,
+      startId: 'conv.anmelden',
+      playPrompt: player.play,
+      now: () => clock,
+      onAnswer: (a) => answers.push(a),
+      onComplete: () => completed++,
+      objectUrl: () => 'blob:recording',
+      ...extra,
+    })
+
+  const q = <T extends Element = HTMLElement>(selector: string) => container.querySelector<T>(selector)!
+  const qa = (selector: string) => [...container.querySelectorAll<HTMLElement>(selector)]
+  const typeReply = (text: string) => {
+    q<HTMLInputElement>('.conversation-reply input').value = text
+    q<HTMLFormElement>('.conversation-reply').requestSubmit()
+  }
+  const grade = (label: string) => qa('.conversation-grade').find((b) => b.textContent === label)!.click()
+
+  it('shows the prompt as text and plays its audio', () => {
+    render()
+    expect(q('.conversation-speaker').textContent).toBe('Pförtner')
+    expect(q('.conversation-prompt').textContent).toBe('Guten Morgen! Zu wem möchten Sie?')
+    expect(q('.conversation-prompt').lang).toBe('de')
+    expect(player.played).toEqual([{ audioId: 'audio.anmelden', text: 'Guten Morgen! Zu wem möchten Sie?' }])
+  })
+
+  it('replays the prompt on request', () => {
+    render()
+    q('.flashcards-listen').click()
+    expect(player.played).toHaveLength(2)
+  })
+
+  it('takes a typed reply with suggestions off, and ignores an empty one', () => {
+    render()
+    const input = q<HTMLInputElement>('.conversation-reply input')
+    expect(input.getAttribute('autocomplete')).toBe('off')
+    expect(input.spellcheck).toBe(false)
+    expect(document.activeElement).toBe(input)
+    typeReply('   ')
+    expect(container.firstElementChild!.getAttribute('data-phase')).toBe('reply')
+    typeReply('Ich möchte zum KBB.')
+    expect(container.firstElementChild!.getAttribute('data-phase')).toBe('grade')
+    expect(q('.conversation-your-text').textContent).toBe('Ich möchte zum KBB.')
+  })
+
+  it('times the reply from the end of the prompt audio', async () => {
+    render()
+    clock = 4000 // the prompt plays for 3 s
+    player.finish()
+    await flush()
+    clock = 6500
+    typeReply('Ich möchte zum KBB.')
+    grade('Natural')
+    expect(answers[0].responseMs).toBe(2500)
+  })
+
+  it('times from the end of the first playing, not a replay', async () => {
+    render()
+    clock = 3000
+    player.finish()
+    await flush()
+    q('.flashcards-listen').click()
+    clock = 5000
+    player.finish()
+    await flush()
+    clock = 5500
+    typeReply('Hallo')
+    grade('Understood')
+    expect(answers[0].responseMs).toBe(2500)
+  })
+
+  it('times a reply sent before the audio ends from when the prompt was shown', () => {
+    render()
+    clock = 1800
+    typeReply('Hallo')
+    grade('Missed')
+    expect(answers[0].responseMs).toBe(800)
+  })
+
+  it('shows the translation and at least two model answers, then the three grades', () => {
+    render()
+    typeReply('Ich möchte zum KBB.')
+    expect(q('.conversation-translation').textContent).toContain('Who are you here to see?')
+    expect(qa('.conversation-models li').map((li) => li.textContent)).toEqual(anmelden.modelAnswers)
+    expect(qa('.conversation-grade').map((b) => b.textContent)).toEqual(['Missed', 'Understood', 'Natural'])
+    expect(q('.conversation-prompt').textContent).toBe(anmelden.prompt)
+  })
+
+  it('reports the self-grade once with the reply', () => {
+    render()
+    typeReply('Ich möchte zum KBB.')
+    grade('Understood')
+    grade('Natural')
+    expect(answers).toHaveLength(1)
+    expect(answers[0]).toMatchObject({
+      node: { id: 'conv.anmelden' },
+      reply: { kind: 'typed', text: 'Ich möchte zum KBB.' },
+      grade: 'understood',
+    })
+  })
+
+  it('branches on the chosen reply where replies are authored', () => {
+    const conversation = render()
+    typeReply('Ich möchte zum KBB.')
+    grade('Natural')
+    const branches = qa('.conversation-branch')
+    expect(branches.map((b) => b.textContent)).toEqual(['Ich habe Probe.', 'Ich möchte zum KBB.'])
+    branches[1].click()
+    expect(q('.conversation-prompt').textContent).toBe('Das KBB ist im zweiten Stock.')
+    expect(player.played.at(-1)).toEqual({ audioId: undefined, text: 'Das KBB ist im zweiten Stock.' })
+    expect(conversation.path).toEqual(['conv.anmelden', 'conv.kbb'])
+  })
+
+  it('follows the other branch too', () => {
+    const conversation = render()
+    typeReply('Ich habe Probe.')
+    grade('Natural')
+    qa('.conversation-branch')[0].click()
+    expect(conversation.path).toEqual(['conv.anmelden', 'conv.ausweis'])
+  })
+
+  it('ends after grading a prompt with no authored replies', () => {
+    render({ startId: 'conv.kbb' })
+    typeReply('Danke!')
+    expect(completed).toBe(0)
+    grade('Natural')
+    expect(qa('.conversation-branch')).toEqual([])
+    expect(completed).toBe(1)
+    expect(container.firstElementChild!.getAttribute('data-complete')).toBe('true')
+  })
+
+  it('records a spoken reply and plays it back next to the model answers', async () => {
+    const recording = new Blob(['audio'], { type: 'audio/webm' })
+    const recorder: Recorder = { start: vi.fn(async () => {}), stop: vi.fn(async () => recording) }
+    render({ recorder })
+    clock = 2000
+    player.finish()
+    await flush()
+    const record = q('.conversation-record')
+    expect(record.textContent).toBe('Record')
+    record.click()
+    await flush()
+    expect(recorder.start).toHaveBeenCalledOnce()
+    expect(record.textContent).toBe('Stop')
+    expect(record.getAttribute('aria-pressed')).toBe('true')
+    clock = 5000
+    record.click()
+    await flush()
+    expect(recorder.stop).toHaveBeenCalledOnce()
+    expect(q<HTMLAudioElement>('.conversation-your-audio').getAttribute('src')).toBe('blob:recording')
+    expect(qa('.conversation-models li')).toHaveLength(2)
+    grade('Natural')
+    expect(answers[0]).toMatchObject({ reply: { kind: 'spoken', audio: recording }, grade: 'natural', responseMs: 3000 })
+  })
+
+  it('says so and keeps typing available when the microphone is refused', async () => {
+    const recorder: Recorder = { start: async () => Promise.reject(new Error('denied')), stop: async () => new Blob() }
+    render({ recorder })
+    q('.conversation-record').click()
+    await flush()
+    expect(q('.conversation-record-status').textContent).toContain("Can't use the microphone")
+    expect(q('.conversation-record').textContent).toBe('Record')
+    typeReply('Hallo')
+    expect(container.firstElementChild!.getAttribute('data-phase')).toBe('grade')
+  })
+
+  it('stops a recording in progress when a typed reply is sent', async () => {
+    const recorder: Recorder = { start: vi.fn(async () => {}), stop: vi.fn(async () => new Blob()) }
+    render({ recorder })
+    q('.conversation-record').click()
+    await flush()
+    typeReply('Hallo')
+    expect(recorder.stop).toHaveBeenCalledOnce()
+  })
+
+  it('offers typed replies only without a recorder', () => {
+    render()
+    expect(qa('.conversation-record')).toEqual([])
+  })
+
+  it('rejects a node with fewer than two model answers or a broken branch', () => {
+    expect(() => render({ nodes: [{ ...kbb, modelAnswers: ['Danke!'] }], startId: 'conv.kbb' })).toThrow(/2 model answers/)
+    expect(() => render({ nodes: [anmelden, kbb], startId: 'conv.anmelden' })).toThrow(/unknown node conv.ausweis/)
+    expect(() => render({ startId: 'conv.missing' })).toThrow(/Unknown conversation node/)
+  })
+})
+
+describe('createPromptPlayer', () => {
+  const clips: AudioClip[] = [{ id: 'audio.anmelden', file: 'audio/anmelden.mp3', source: 'tts' }]
+
+  it('plays the clip to the end', async () => {
+    const playUrl = vi.fn(async () => {})
+    const speak = vi.fn(async () => {})
+    await createPromptPlayer({ clips, base: '/probe', playUrl, speak })({ audioId: 'audio.anmelden', text: 'Hallo' })
+    expect(playUrl).toHaveBeenCalledWith('/probe/content/audio/anmelden.mp3')
+    expect(speak).not.toHaveBeenCalled()
+  })
+
+  it('speaks the text when there is no clip or it cannot be played', async () => {
+    const speak = vi.fn(async () => {})
+    const player = createPromptPlayer({ clips, base: '/', playUrl: () => Promise.reject(new Error('offline')), speak })
+    await player({ text: 'Ohne Clip' })
+    await player({ audioId: 'audio.anmelden', text: 'Mit Clip' })
+    expect(speak.mock.calls).toEqual([['Ohne Clip'], ['Mit Clip']])
+  })
+})

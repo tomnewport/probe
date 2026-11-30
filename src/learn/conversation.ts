@@ -1,0 +1,411 @@
+/**
+ * Conversation trees (Speed mode): a KBB or colleague prompt plays as audio with its text,
+ * the learner replies in their own words, typed or recorded, then compares their reply with
+ * the model answers and grades it themselves. Where replies are authored, the learner's
+ * choice of reply picks the next prompt.
+ */
+import { MODEL_ANSWERS, type AudioClip, type ConversationNode } from '../content/schema'
+import { contentUrl } from '../content/packs'
+
+/** The learner's self-grade for one reply. */
+export type SelfGrade = 'missed' | 'understood' | 'natural'
+
+export const SELF_GRADES: readonly { grade: SelfGrade; label: string }[] = [
+  { grade: 'missed', label: 'Missed' },
+  { grade: 'understood', label: 'Understood' },
+  { grade: 'natural', label: 'Natural' },
+]
+
+/** What the learner replied: typed text, or a recording. */
+export type ConversationReply = { kind: 'typed'; text: string } | { kind: 'spoken'; audio: Blob }
+
+export interface ConversationAnswer {
+  node: ConversationNode
+  reply: ConversationReply
+  grade: SelfGrade
+  /** Milliseconds from the end of the prompt audio to the reply being submitted. */
+  responseMs: number
+}
+
+/**
+ * Plays a prompt and resolves when it has finished playing (or couldn't be played), so the
+ * reply can be timed from the end of the audio.
+ */
+export type PlayPrompt = (prompt: { audioId?: string; text: string }) => Promise<void>
+
+/** Records the learner's spoken reply. */
+export interface Recorder {
+  /** Starts recording; rejects if the microphone can't be used. */
+  start(): Promise<void>
+  /** Stops recording and resolves with the recording. */
+  stop(): Promise<Blob>
+}
+
+export interface PromptPlayerOptions {
+  /** The bundle's audio clips. */
+  clips: readonly AudioClip[]
+  /** App base URL (`import.meta.env.BASE_URL`). */
+  base: string
+  /** Plays a URL to the end; defaults to an `<audio>` element. Rejects if it can't play. */
+  playUrl?: (url: string) => Promise<void>
+  /** Speaks text to the end; the fallback when there is no clip or it can't be played. */
+  speak?: (text: string) => Promise<void>
+}
+
+/** Plays a URL with an `<audio>` element, resolving when it ends. */
+function playToEnd(url: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const audio = new Audio(url)
+    audio.addEventListener('ended', () => resolve(), { once: true })
+    audio.addEventListener('error', () => reject(new Error(`Can't play ${url}`)), { once: true })
+    audio.play().catch(reject)
+  })
+}
+
+/** Speaks German text with speech synthesis, resolving when it ends (at once if unavailable). */
+export function speakGermanToEnd(text: string, synth: SpeechSynthesis | undefined = globalThis.speechSynthesis): Promise<void> {
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return Promise.resolve()
+  return new Promise((resolve) => {
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = 'de-DE'
+    utterance.onend = () => resolve()
+    utterance.onerror = () => resolve()
+    synth.cancel()
+    synth.speak(utterance)
+  })
+}
+
+/**
+ * A `PlayPrompt` that plays the prompt's clip from the content folder (served from the
+ * downloaded audio pack when offline), falling back to speech synthesis when there is no
+ * clip or it can't be played.
+ */
+export function createPromptPlayer(opts: PromptPlayerOptions): PlayPrompt {
+  const clips = new Map(opts.clips.map((c) => [c.id, c]))
+  const playUrl = opts.playUrl ?? playToEnd
+  const speak = opts.speak ?? ((text: string) => speakGermanToEnd(text))
+  return async ({ audioId, text }) => {
+    const clip = audioId ? clips.get(audioId) : undefined
+    if (clip) {
+      try {
+        await playUrl(`${opts.base.replace(/\/?$/, '/')}${contentUrl(clip.file)}`)
+        return
+      } catch {
+        // Fall back to speech below.
+      }
+    }
+    await speak(text)
+  }
+}
+
+/**
+ * A `Recorder` using the microphone and `MediaRecorder`, or `undefined` where the browser
+ * can't record (the reply is then typed only).
+ */
+export function createMediaRecorder(): Recorder | undefined {
+  if (typeof MediaRecorder === 'undefined' || !navigator.mediaDevices?.getUserMedia) return undefined
+  let recorder: MediaRecorder | undefined
+  let chunks: Blob[] = []
+  return {
+    async start() {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      chunks = []
+      recorder = new MediaRecorder(stream)
+      recorder.addEventListener('dataavailable', (e) => chunks.push(e.data))
+      recorder.start()
+    },
+    stop() {
+      return new Promise((resolve) => {
+        const current = recorder
+        if (!current) return resolve(new Blob())
+        current.addEventListener(
+          'stop',
+          () => {
+            current.stream.getTracks().forEach((t) => t.stop())
+            resolve(new Blob(chunks, { type: current.mimeType }))
+          },
+          { once: true },
+        )
+        current.stop()
+        recorder = undefined
+      })
+    },
+  }
+}
+
+export interface ConversationOptions {
+  /** Every node the tree can reach, e.g. the bundle's `conversations`. */
+  nodes: readonly ConversationNode[]
+  /** Id of the first prompt. */
+  startId: string
+  /** Plays a prompt; defaults to speech synthesis only. */
+  playPrompt?: PlayPrompt
+  /** Records spoken replies; `undefined` (the default) offers typed replies only. */
+  recorder?: Recorder
+  /** Called once per prompt, when the learner grades their reply. */
+  onAnswer?: (answer: ConversationAnswer) => void
+  /** Called once, after the last prompt (one without authored replies) is graded. */
+  onComplete?: () => void
+  /** Clock, injectable for tests. */
+  now?: () => number
+  /** Turns a recording into a URL to play it back; defaults to `URL.createObjectURL`. */
+  objectUrl?: (blob: Blob) => string
+}
+
+export interface Conversation {
+  root: HTMLElement
+  /** Ids of the prompts asked so far, in order. */
+  path: string[]
+}
+
+/** Checks a node has enough model answers to compare with, and that its branches resolve. */
+function assertNode(node: ConversationNode, byId: ReadonlyMap<string, ConversationNode>): void {
+  if (node.modelAnswers.length < MODEL_ANSWERS.min) {
+    throw new Error(`Conversation node ${node.id} needs at least ${MODEL_ANSWERS.min} model answers`)
+  }
+  for (const reply of node.replies ?? []) {
+    if (!byId.has(reply.next)) throw new Error(`Conversation node ${node.id} branches to unknown node ${reply.next}`)
+  }
+}
+
+const button = (className: string, text: string): HTMLButtonElement => {
+  const b = document.createElement('button')
+  b.type = 'button'
+  b.className = className
+  b.textContent = text
+  return b
+}
+
+let nextFieldId = 0
+
+/**
+ * Renders a conversation into `container`, starting at `startId`. For each prompt: the
+ * speaker and German text are shown and the audio plays; the reply is timed from the end of
+ * the audio (or from the start of the prompt if the learner replies before it ends). The
+ * learner types a reply (Enter or Send) or records one (Record, then Stop). Their reply is
+ * then shown with the translation and the model answers, and they grade it Missed,
+ * Understood or Natural. If the prompt has authored replies, they choose which reply to
+ * continue with and the tree follows it; otherwise the conversation ends.
+ */
+export function renderConversation(container: HTMLElement, opts: ConversationOptions): Conversation {
+  const byId = new Map(opts.nodes.map((n) => [n.id, n]))
+  const start = byId.get(opts.startId)
+  if (!start) throw new Error(`Unknown conversation node ${opts.startId}`)
+  for (const node of opts.nodes) assertNode(node, byId)
+
+  const now = opts.now ?? (() => performance.now())
+  const playPrompt = opts.playPrompt ?? (({ text }) => speakGermanToEnd(text))
+  const objectUrl = opts.objectUrl ?? ((blob: Blob) => URL.createObjectURL(blob))
+
+  const root = document.createElement('div')
+  root.className = 'flashcards conversation'
+  container.append(root)
+  const card = document.createElement('div')
+  card.className = 'flashcards-card'
+  root.append(card)
+
+  const conversation: Conversation = { root, path: [] }
+  ask(start)
+  return conversation
+
+  function ask(node: ConversationNode) {
+    conversation.path.push(node.id)
+    root.dataset.phase = 'reply'
+    root.dataset.nodeId = node.id
+
+    const speaker = document.createElement('p')
+    speaker.className = 'conversation-speaker'
+    speaker.textContent = node.speaker
+    const prompt = document.createElement('p')
+    prompt.className = 'flashcards-prompt conversation-prompt'
+    prompt.lang = 'de'
+    prompt.textContent = node.prompt
+    prompt.id = `conversation-prompt-${++nextFieldId}`
+    const listen = button('flashcards-listen', 'Play again')
+    card.replaceChildren(speaker, prompt, listen)
+
+    // The reply is timed from the end of the prompt's first playing.
+    const shownAt = now()
+    let audioEndedAt: number | undefined
+    let answered = false
+    const play = () => playPrompt({ audioId: node.audioId, text: node.prompt }).catch(() => undefined)
+    play().then(() => {
+      if (audioEndedAt === undefined) audioEndedAt = now()
+    })
+    listen.addEventListener('click', () => void play())
+    const elapsed = () => Math.max(0, now() - (audioEndedAt ?? shownAt))
+
+    // Set while recording, so a typed reply sent mid-recording also stops the microphone.
+    let stopRecording: (() => void) | undefined
+    const submit = (reply: ConversationReply) => {
+      if (answered) return
+      answered = true
+      stopRecording?.()
+      review(node, reply, elapsed())
+    }
+
+    const form = document.createElement('form')
+    form.className = 'conversation-reply'
+    const label = document.createElement('label')
+    const fieldId = `conversation-reply-${nextFieldId}`
+    label.htmlFor = fieldId
+    label.textContent = 'Your reply, in German'
+    const input = document.createElement('input')
+    input.id = fieldId
+    input.type = 'text'
+    input.lang = 'de'
+    input.autocomplete = 'off'
+    input.setAttribute('autocorrect', 'off')
+    input.setAttribute('autocapitalize', 'off')
+    input.spellcheck = false
+    input.setAttribute('aria-describedby', prompt.id)
+    const send = document.createElement('button')
+    send.type = 'submit'
+    send.className = 'conversation-send'
+    send.textContent = 'Send'
+    form.append(label, input, send)
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      const text = input.value.trim()
+      if (text) submit({ kind: 'typed', text })
+    })
+    card.append(form)
+
+    if (opts.recorder) {
+      const recorder = opts.recorder
+      const record = button('conversation-record', 'Record')
+      record.setAttribute('aria-pressed', 'false')
+      const status = document.createElement('p')
+      status.className = 'conversation-record-status'
+      status.setAttribute('role', 'status')
+      let recording = false
+      record.addEventListener('click', async () => {
+        if (answered) return
+        if (!recording) {
+          try {
+            await recorder.start()
+          } catch {
+            status.textContent = "Can't use the microphone. Type your reply instead."
+            return
+          }
+          recording = true
+          stopRecording = () => void recorder.stop()
+          record.textContent = 'Stop'
+          record.setAttribute('aria-pressed', 'true')
+          status.textContent = 'Recording…'
+          return
+        }
+        const respondedAt = elapsed()
+        recording = false
+        stopRecording = undefined
+        const audio = await recorder.stop()
+        if (answered) return
+        answered = true
+        review(node, { kind: 'spoken', audio }, respondedAt)
+      })
+      card.append(record, status)
+    }
+
+    input.focus()
+  }
+
+  function review(node: ConversationNode, reply: ConversationReply, responseMs: number) {
+    root.dataset.phase = 'grade'
+    const yours = document.createElement('div')
+    yours.className = 'conversation-yours'
+    const yoursLabel = document.createElement('p')
+    yoursLabel.textContent = 'You said:'
+    yours.append(yoursLabel)
+    if (reply.kind === 'typed') {
+      const text = document.createElement('p')
+      text.className = 'conversation-your-text'
+      text.lang = 'de'
+      text.textContent = reply.text
+      yours.append(text)
+    } else {
+      const audio = document.createElement('audio')
+      audio.className = 'conversation-your-audio'
+      audio.controls = true
+      audio.src = objectUrl(reply.audio)
+      yours.append(audio)
+    }
+
+    const children: HTMLElement[] = [yours]
+    if (node.translation) {
+      const translation = document.createElement('p')
+      translation.className = 'conversation-translation'
+      translation.textContent = `“${node.translation}”`
+      children.push(translation)
+    }
+    const modelsLabel = document.createElement('p')
+    modelsLabel.textContent = 'Model answers:'
+    const models = document.createElement('ul')
+    models.className = 'conversation-models'
+    for (const answer of node.modelAnswers) {
+      const li = document.createElement('li')
+      li.lang = 'de'
+      li.textContent = answer
+      models.append(li)
+    }
+    children.push(modelsLabel, models)
+
+    const grades = document.createElement('fieldset')
+    grades.className = 'multiple-choice conversation-grades'
+    const legend = document.createElement('legend')
+    legend.textContent = 'How did you do?'
+    grades.append(legend)
+    let graded = false
+    const gradeButtons = SELF_GRADES.map(({ grade, label }) => {
+      const b = button('multiple-choice-option conversation-grade', label)
+      b.dataset.grade = grade
+      b.addEventListener('click', () => {
+        if (graded) return
+        graded = true
+        for (const other of gradeButtons) other.setAttribute('aria-disabled', 'true')
+        b.dataset.chosen = 'true'
+        opts.onAnswer?.({ node, reply, grade, responseMs })
+        next(node)
+      })
+      return b
+    })
+    grades.append(...gradeButtons)
+    children.push(grades)
+
+    // Keep the prompt on screen above the comparison.
+    const prompt = card.querySelector('.conversation-prompt')
+    const speaker = card.querySelector('.conversation-speaker')
+    card.replaceChildren(...([speaker, prompt].filter(Boolean) as HTMLElement[]), ...children)
+    gradeButtons[0].focus()
+  }
+
+  function next(node: ConversationNode) {
+    const replies = node.replies ?? []
+    if (replies.length === 0) {
+      root.dataset.phase = 'done'
+      root.dataset.complete = 'true'
+      const done = document.createElement('p')
+      done.className = 'flashcards-done'
+      done.tabIndex = -1
+      done.textContent = 'Conversation complete.'
+      card.append(done)
+      done.focus()
+      opts.onComplete?.()
+      return
+    }
+    root.dataset.phase = 'branch'
+    const choices = document.createElement('fieldset')
+    choices.className = 'multiple-choice conversation-branches'
+    const legend = document.createElement('legend')
+    legend.textContent = 'Continue with:'
+    choices.append(legend)
+    const buttons = replies.map((reply) => {
+      const b = button('multiple-choice-option conversation-branch', reply.label)
+      b.lang = 'de'
+      b.addEventListener('click', () => ask(byId.get(reply.next)!), { once: true })
+      return b
+    })
+    choices.append(...buttons)
+    card.append(choices)
+    buttons[0].focus()
+  }
+}

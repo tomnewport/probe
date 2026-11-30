@@ -83,6 +83,9 @@ export const GrammarPattern = z.strictObject({
     .max(PATTERN_VARIATIONS.max),
 })
 
+/** How many model answers a conversation prompt shows, to compare the learner's reply with. */
+export const MODEL_ANSWERS = { min: 2 } as const
+
 /** One prompt in a conversation tree, with model answers and optional branches. */
 export const ConversationNode = z.strictObject({
   id: Id,
@@ -91,7 +94,7 @@ export const ConversationNode = z.strictObject({
   prompt: Text,
   translation: Text.optional(),
   audioId: Id.optional(),
-  modelAnswers: Texts,
+  modelAnswers: z.array(Text).min(MODEL_ANSWERS.min),
   /** Authored reply choices; each leads to another conversation node. */
   replies: z.array(z.strictObject({ label: Text, next: Id })).optional(),
 })

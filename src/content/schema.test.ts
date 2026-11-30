@@ -40,8 +40,8 @@ function validBundle(): ContentBundle {
       },
     ],
     conversations: [
-      { id: 'conv.a', speaker: 'KBB', prompt: 'Haben Sie morgen Zeit?', modelAnswers: ['Ja, gern.'], replies: [{ label: 'Nein', next: 'conv.b' }] },
-      { id: 'conv.b', speaker: 'KBB', prompt: 'Und übermorgen?', modelAnswers: ['Ja, das geht.'] },
+      { id: 'conv.a', speaker: 'KBB', prompt: 'Haben Sie morgen Zeit?', modelAnswers: ['Ja, gern.', 'Ja, das passt.'], replies: [{ label: 'Nein', next: 'conv.b' }] },
+      { id: 'conv.b', speaker: 'KBB', prompt: 'Und übermorgen?', modelAnswers: ['Ja, das geht.', 'Ja, kein Problem.'] },
     ],
     stories: [
       {
@@ -98,6 +98,12 @@ describe('content schema', () => {
 
   it('requires an article on nouns', () => {
     expect(errorsFor((b) => delete b.vocab[0].article)).toEqual(['vocab.0.article: nouns must have an article'])
+  })
+
+  it('requires at least two model answers on a conversation prompt', () => {
+    expect(errorsFor((b) => (b.conversations[0].modelAnswers = ['Ja, gern.']))).toEqual([
+      expect.stringMatching(/^conversations\.0\.modelAnswers:/),
+    ])
   })
 
   it('requires model answers, examples and questions to be non-empty', () => {
