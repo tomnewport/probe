@@ -6,6 +6,7 @@ import type { PackManifest } from './content/packs'
 import type { ContentBundle } from './content/schema'
 import { openLearnerRepository } from './learner/idb'
 import { mountSyllabus } from './syllabus/syllabus'
+import { mountToday } from './today/today'
 import { AUDIO_CACHE } from './offline/audio-packs'
 import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
@@ -19,10 +20,17 @@ const content = fetch(`${base}content/bundle.json`).then((response) => {
   if (!response.ok) throw new Error(String(response.status))
   return response.json() as Promise<ContentBundle>
 })
-const syllabus = mountSyllabus({ root: $('syllabus'), win: window, content, repo: openLearnerRepository() })
+const repo = openLearnerRepository()
+const syllabus = mountSyllabus({ root: $('syllabus'), win: window, content, repo })
+
+// Today: the goal, the next Learn lesson, a Speed drill and the reviews due.
+const today = mountToday({ root: $('today'), content, repo })
 
 // App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, and hash routes.
-mountShell(document, window, (screen) => void syllabus.onScreen(screen))
+mountShell(document, window, (screen) => {
+  void today.onScreen(screen)
+  void syllabus.onScreen(screen)
+})
 
 // Connectivity indicator
 const status = $('status')

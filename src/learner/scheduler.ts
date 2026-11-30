@@ -119,6 +119,6 @@ export function countDue(reviews: readonly Pick<ReviewSchedule, 'due'>[], at: nu
  * Number of reviews due at `now`, from stored state: the number the Today
  * screen shows. Items not yet introduced have no schedule and are not counted.
  */
-export async function dueCount(repo: LearnerRepository, now: number): Promise<number> {
+export async function dueCount(repo: Pick<LearnerRepository, 'listDueReviews'>, now: number): Promise<number> {
   return (await repo.listDueReviews(now)).length
 }

@@ -57,6 +57,14 @@ The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus,
 
 New versions are not activated automatically: the app shows a "Reload" prompt so a drill isn't interrupted. Lesson screens call `setLessonActive(true)` / `setLessonActive(false)` (`src/shell/lesson.ts`) and the prompt is held back while a lesson is active.
 
+## Today
+
+`src/today/` renders the Today screen each time it is shown: progress on today's goal, then one card each for the next Learn lesson, a Speed drill and the reviews due. `planToday()` (`src/today/plan.ts`) works the plan out from the content bundle, the progress records and `dueCount()`, taking the time as an argument.
+
+- Until rotating goals (#21) exist, the goal is fixed: one Learn lesson (a lesson whose `completedAt` falls on today, local time) plus clearing the reviews due. The Speed drill joins it once drills exist (#35).
+- The Learn card offers the first lesson in course order (track order, then lesson order) that isn't completed, and starts or continues it in one tap through `#/syllabus/<lesson id>`.
+- Speed drills and review sessions aren't built yet, so those cards say so instead of offering a start; the review count is real.
+
 ## Typed answers
 
 Learn mode's typed answers use `renderTypedAnswer()` in `src/learn/typed-answer.ts`. The field has autocomplete, autocorrect, autocapitalize and spellcheck off, has no Submit button (the answer is accepted on the keystroke that makes it correct), and offers "I don't know" to reveal the answer. Tolerance rules are a pluggable `Matcher` returning `correct`, `almost` or `wrong`; only `correct` accepts while typing, and Enter commits the field and reports the matcher's verdict (`almost` or `wrong`), showing the answer. The default, `exactMatch`, only ignores surrounding whitespace.
