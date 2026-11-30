@@ -161,4 +161,74 @@ describe('startNavigation', () => {
     nav.navigate('syllabus')
     expect(win.stack.urls.at(-1)).toBe('/probe/?utm=x#/syllabus')
   })
+
+  describe('with asynchronous back(), as in browsers', () => {
+    function startDeferred(url?: string) {
+      const win = new FakeWindow(url, { deferBack: true })
+      const changes: [ScreenId, boolean][] = []
+      const nav = startNavigation(win, (screen, { initial }) => changes.push([screen, initial]))
+      return { win, nav, changes }
+    }
+
+    it('a single Today tap from a tab goes back once', () => {
+      const { win, nav, changes } = startDeferred()
+      nav.navigate('syllabus')
+      nav.navigate('today')
+      win.flush()
+      expect(nav.current).toBe('today')
+      expect(win.stack.index).toBe(0)
+      expect(win.exited).toBe(false)
+      expect(changes.at(-1)).toEqual(['today', false])
+    })
+
+    it('a double tap on Today from a tab does not leave the app', () => {
+      const { win, nav, changes } = startDeferred()
+      nav.navigate('syllabus')
+      nav.navigate('today')
+      nav.navigate('today')
+      win.flush()
+      expect(win.exited).toBe(false)
+      expect(nav.current).toBe('today')
+      expect(win.stack).toEqual({ urls: ['/probe/', '/probe/#/syllabus'], index: 0 })
+      expect(changes.at(-1)).toEqual(['today', false])
+    })
+
+    it('a double tap on a tab from a deep-linked Settings ends on that tab', () => {
+      const { win, nav, changes } = startDeferred('/probe/#/settings')
+      nav.navigate('syllabus')
+      nav.navigate('syllabus')
+      win.flush()
+      expect(win.exited).toBe(false)
+      expect(nav.current).toBe('syllabus')
+      expect(changes.at(-1)).toEqual(['syllabus', false])
+      expect(win.stack).toEqual({ urls: ['/probe/', '/probe/#/syllabus'], index: 1 })
+      win.history.back()
+      win.flush()
+      expect(nav.current).toBe('today')
+    })
+
+    it('the last tap wins while a pop is in flight', () => {
+      const { win, nav } = startDeferred()
+      nav.navigate('syllabus')
+      nav.navigate('settings')
+      nav.navigate('progress')
+      nav.navigate('phrasebook')
+      win.flush()
+      expect(nav.current).toBe('phrasebook')
+      expect(win.stack.index).toBe(1)
+      expect(win.stack.urls.slice(0, 2)).toEqual(['/probe/', '/probe/#/phrasebook'])
+    })
+
+    it('handles popstate followed by hashchange for back and for plain links', () => {
+      const { win, nav, changes } = startDeferred()
+      win.followHash('#/progress')
+      expect(nav.current).toBe('progress')
+      expect(changes.filter(([s]) => s === 'progress')).toHaveLength(1)
+      nav.navigate('today')
+      win.flush()
+      expect(nav.current).toBe('today')
+      expect(win.stack.index).toBe(0)
+      expect(changes.filter(([s]) => s === 'today')).toHaveLength(2)
+    })
+  })
 })

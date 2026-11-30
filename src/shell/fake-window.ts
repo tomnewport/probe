@@ -1,14 +1,28 @@
 import type { NavWindow } from './navigation'
 
+export interface FakeWindowOptions {
+  /**
+   * Behave like a browser: `back()` only queues the traversal (run it with `flush()`),
+   * and traversals or followed links between different hashes fire `popstate` then
+   * `hashchange`. By default `back()` is synchronous and fires only `popstate`.
+   */
+  deferBack?: boolean
+}
+
 /** In-memory stand-in for window.history and window.location, for navigation tests. */
 export class FakeWindow implements NavWindow {
   location = { pathname: '', search: '', hash: '' }
   entries: { state: unknown; url: string }[]
   index = 0
+  /** Set when back() runs past the first entry, which in a browser leaves the app. */
+  exited = false
   history: NavWindow['history']
   private listeners: Record<string, (() => void)[]> = {}
+  private readonly deferBack: boolean
+  private queued = 0
 
-  constructor(url = '/probe/') {
+  constructor(url = '/probe/', { deferBack = false }: FakeWindowOptions = {}) {
+    this.deferBack = deferBack
     this.entries = [{ state: null, url }]
     this.setLocation(url)
     const win = this
@@ -27,10 +41,8 @@ export class FakeWindow implements NavWindow {
         win.setLocation(url)
       },
       back() {
-        if (win.index === 0) return
-        win.index--
-        win.setLocation(win.entries[win.index].url)
-        win.fire('popstate')
+        if (win.deferBack) win.queued++
+        else win.traverseBack()
       },
     }
   }
@@ -42,7 +54,28 @@ export class FakeWindow implements NavWindow {
   /** As if the learner followed a plain `<a href="#...">` or edited the address bar. */
   followHash(hash: string) {
     this.history.pushState(null, '', `${this.location.pathname}${hash}`)
+    if (this.deferBack) this.fire('popstate')
     this.fire('hashchange')
+  }
+
+  /** Run the traversals queued by `back()` in deferred mode, one at a time. */
+  flush() {
+    while (this.queued > 0) {
+      this.queued--
+      this.traverseBack()
+    }
+  }
+
+  private traverseBack() {
+    if (this.index === 0) {
+      this.exited = true
+      return
+    }
+    const oldHash = this.location.hash
+    this.index--
+    this.setLocation(this.entries[this.index].url)
+    this.fire('popstate')
+    if (this.deferBack && this.location.hash !== oldHash) this.fire('hashchange')
   }
 
   /** URLs of the history entries, and which one is current. */

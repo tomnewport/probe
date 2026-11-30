@@ -65,11 +65,20 @@ export function startNavigation(win: NavWindow, onChange: ScreenChange): Navigat
     }
   }
 
-  // A tab chosen while Settings was open, applied once Settings has been popped.
+  // A screen chosen while a history.back() of ours was in flight, applied once the
+  // pop lands (the last tap wins).
   let pending: ScreenId | null = null
+  // A history.back() of ours is in flight: traversal is asynchronous in browsers, so
+  // `current` is stale until popstate arrives and must not trigger a second back().
+  let popping = false
+  const back = () => {
+    popping = true
+    history.back()
+  }
 
   // Back/forward, or a hash edited by hand or followed from a plain link.
   const sync = () => {
+    popping = false
     let screen = parseHash(location.hash)
     if (screen === null) {
       screen = START
@@ -101,17 +110,22 @@ export function startNavigation(win: NavWindow, onChange: ScreenChange): Navigat
       return current
     },
     navigate(target) {
+      if (popping) {
+        // Still traversing from an earlier tap; sync() applies this once it lands.
+        pending = target
+        return
+      }
       if (target !== current && !isTab(current) && isTab(target)) {
         // Leaving Settings for a tab: pop Settings first; sync() then switches tabs.
         pending = target
-        history.back()
+        back()
         return
       }
       if (target !== current) {
         const { aboveStart } = entry()
         if (target === START && aboveStart) {
           // Return to the existing Today entry; popstate calls sync().
-          history.back()
+          back()
           return
         }
         if (current === START || !isTab(target)) {
