@@ -1,0 +1,126 @@
+// @vitest-environment happy-dom
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { FakeWindow } from './fake-window'
+import { mountShell } from './shell'
+
+// Test against the real markup in index.html.
+const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
+const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).replace(/<script[\s\S]*?<\/script>/g, '')
+
+const nav = () => document.querySelector<HTMLElement>('nav')!
+const tab = (name: string) =>
+  [...nav().querySelectorAll('a')].find((a) => a.textContent?.trim() === name) as HTMLAnchorElement
+const visibleScreens = () =>
+  [...document.querySelectorAll<HTMLElement>('section[data-screen]')].filter((s) => !s.hidden).map((s) => s.dataset.screen)
+const click = (el: HTMLElement, init: MouseEventInit = {}) => {
+  const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ...init })
+  el.dispatchEvent(event)
+  return event
+}
+
+describe('app shell', () => {
+  let win: FakeWindow
+  beforeEach(() => {
+    document.body.innerHTML = body
+    document.title = 'Probe'
+    win = new FakeWindow('/probe/')
+  })
+
+  it('has a labelled main navigation with the four tabs as links', () => {
+    mountShell(document, win)
+    expect(nav().getAttribute('aria-label')).toBe('Main')
+    const links = [...nav().querySelectorAll('li > a')]
+    expect(links.map((a) => a.textContent?.trim())).toEqual(['Today', 'Syllabus', 'Phrasebook', 'Progress'])
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['#/', '#/syllabus', '#/phrasebook', '#/progress'])
+    expect(document.querySelectorAll('main')).toHaveLength(1)
+    expect(document.querySelector('header')).not.toBeNull()
+    // Icons are decorative.
+    for (const svg of nav().querySelectorAll('svg')) expect(svg.getAttribute('aria-hidden')).toBe('true')
+  })
+
+  it('shows Today on start, marks it current, and leaves focus alone', () => {
+    mountShell(document, win)
+    expect(visibleScreens()).toEqual(['today'])
+    expect(tab('Today').getAttribute('aria-current')).toBe('page')
+    expect(nav().querySelectorAll('[aria-current]')).toHaveLength(1)
+    expect(document.title).toBe('Today · Probe')
+    expect(document.activeElement).toBe(document.body)
+  })
+
+  it('switches screen on click, updates aria-current and title, and focuses the heading', () => {
+    mountShell(document, win)
+    const event = click(tab('Phrasebook'))
+    expect(event.defaultPrevented).toBe(true)
+    expect(visibleScreens()).toEqual(['phrasebook'])
+    expect(tab('Phrasebook').getAttribute('aria-current')).toBe('page')
+    expect(tab('Today').hasAttribute('aria-current')).toBe(false)
+    expect(document.title).toBe('Phrasebook · Probe')
+    const heading = document.activeElement as HTMLElement
+    expect(heading.tagName).toBe('H1')
+    expect(heading.textContent).toBe('Phrasebook')
+    expect(win.location.hash).toBe('#/phrasebook')
+  })
+
+  it('follows the back button', () => {
+    mountShell(document, win)
+    click(tab('Progress'))
+    win.history.back()
+    expect(visibleScreens()).toEqual(['today'])
+    expect(tab('Today').getAttribute('aria-current')).toBe('page')
+    expect((document.activeElement as HTMLElement).textContent).toBe('Today')
+  })
+
+  it('opens a deep link on its screen', () => {
+    win = new FakeWindow('/probe/#/syllabus')
+    mountShell(document, win)
+    expect(visibleScreens()).toEqual(['syllabus'])
+    expect(document.title).toBe('Syllabus · Probe')
+  })
+
+  it('opens Settings from the header, with no tab marked current', () => {
+    mountShell(document, win)
+    click(document.querySelector<HTMLElement>('header a[data-screen="settings"]')!)
+    expect(visibleScreens()).toEqual(['settings'])
+    expect(nav().querySelectorAll('[aria-current]')).toHaveLength(0)
+    expect(document.querySelector('header a')!.getAttribute('aria-current')).toBe('page')
+  })
+
+  it('has a live region for the update prompt that is never hidden', () => {
+    const announcer = document.getElementById('update-announcer')!
+    expect(announcer.getAttribute('role')).toBe('status')
+    expect(announcer.hidden).toBe(false)
+    expect(announcer.closest('[hidden]')).toBeNull()
+    expect(announcer.textContent).toBe('')
+    // The live region sits outside the prompt, which is hidden until a new version waits.
+    expect(document.getElementById('update')!.contains(announcer)).toBe(false)
+  })
+
+  it('shows the offline storage and audio pack settings on the Settings screen', () => {
+    mountShell(document, win)
+    const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!
+    for (const id of ['persistence', 'packs-status', 'packs', 'packs-announcer']) {
+      expect(settings.querySelector(`#${id}`), id).not.toBeNull()
+    }
+    expect([...settings.querySelectorAll('h1')].map((h) => h.textContent)).toEqual(['Settings'])
+    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Offline storage', 'Audio packs'])
+  })
+
+  it('goes back to Today from a tab chosen while Settings is open', () => {
+    mountShell(document, win)
+    click(tab('Syllabus'))
+    click(document.querySelector<HTMLElement>('header a[data-screen="settings"]')!)
+    click(tab('Progress'))
+    expect(visibleScreens()).toEqual(['progress'])
+    win.history.back()
+    expect(visibleScreens()).toEqual(['today'])
+  })
+
+  it('lets modified clicks through to the browser', () => {
+    mountShell(document, win)
+    const event = click(tab('Syllabus'), { ctrlKey: true })
+    expect(event.defaultPrevented).toBe(false)
+    expect(visibleScreens()).toEqual(['today'])
+  })
+})
