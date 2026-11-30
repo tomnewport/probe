@@ -85,7 +85,7 @@ describe('Today screen', () => {
     const titles = [...root().querySelectorAll('.today-card h2')].map((h) => h.textContent)
     expect(titles).toEqual(['Today’s goal', 'Learn', 'Speed drill', 'Reviews'])
     expect(cardText('goal')).toBe('Today’s goal 1 of 2 done Learn one lesson Not yet Clear due reviews Done')
-    expect(cardText('learn')).toBe('Learn At the stage door Ankommen · Vocabulary Start: At the stage door')
+    expect(cardText('learn')).toBe('Learn At the stage door Ankommen · Vocabulary Start')
     expect(cardText('speed')).toBe('Speed drill Speed drills are coming.')
     expect(cardText('reviews')).toBe('Reviews No reviews due.')
     for (const card of root().querySelectorAll('section')) {
@@ -94,19 +94,12 @@ describe('Today screen', () => {
     expect(root().querySelector('progress')!.getAttribute('aria-hidden')).toBe('true')
   })
 
-  it('names the Learn link with no space before the colon', async () => {
+  it('names the Learn link with its visible label, then the lesson', async () => {
     mount()
     await settle()
     const action = root().querySelector<HTMLAnchorElement>('.today-action')!
-    // The link is display: inline-flex. Its text and the hidden lesson name must share one
-    // inline child, or the hidden span becomes a separate flex item and the computed name
-    // gets a space ("Start : At the stage door").
-    expect(action.childNodes).toHaveLength(1)
-    const label = action.firstElementChild!
-    expect(label.tagName).toBe('SPAN')
-    expect(label.classList.contains('visually-hidden')).toBe(false)
-    expect(label.textContent).toBe('Start: At the stage door')
-    expect(label.querySelector('.visually-hidden')!.textContent).toBe(': At the stage door')
+    expect(text(action)).toBe('Start')
+    expect(action.getAttribute('aria-label')).toBe('Start: At the stage door')
   })
 
   it('counts the reviews due now and keeps them in the goal', async () => {
@@ -121,7 +114,7 @@ describe('Today screen', () => {
     mount(new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - 1000 }]))
     await settle()
     expect(cardText('goal')).toBe('Today’s goal Goal reached Learn one lesson Done Clear due reviews Done')
-    expect(cardText('learn')).toBe('Learn Signing in Ankommen · Conversation Start: Signing in')
+    expect(cardText('learn')).toBe('Learn Signing in Ankommen · Conversation Start')
   })
 
   it('does not count a lesson completed on an earlier day', async () => {
@@ -134,7 +127,7 @@ describe('Today screen', () => {
     const repo = new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'started' }])
     mount(repo)
     await settle()
-    expect(text(root().querySelector('.today-action')!)).toBe('Continue: At the stage door')
+    expect(root().querySelector('.today-action')!.getAttribute('aria-label')).toBe('Continue: At the stage door')
 
     document.body.innerHTML = body
     mount(
@@ -162,7 +155,7 @@ describe('Today screen', () => {
     expect(win.location.hash).toBe('')
     expect(document.querySelector<HTMLElement>('section[data-screen="today"]')!.hidden).toBe(false)
     // Re-rendered on return: the lesson is now in progress.
-    expect(text(root().querySelector('.today-action')!)).toBe('Continue: At the stage door')
+    expect(root().querySelector('.today-action')!.getAttribute('aria-label')).toBe('Continue: At the stage door')
   })
 
   it('re-renders when the Today tab is shown again', async () => {

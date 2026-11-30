@@ -79,12 +79,11 @@ export function mountToday({ root, content, repo, now = Date.now }: TodayOptions
     const { track, lesson, status } = nextLesson
     const action = el('a', undefined, 'today-action')
     action.href = routeHash(lesson.id)
-    // Visible action first, then the lesson name for screen readers (WCAG 2.5.3).
-    // Both sit in one inline span: the link is a flex container, and a hidden
-    // span as its own flex item makes browsers name it "Start : …".
-    const label = el('span', actionLabel[status])
-    label.append(el('span', `: ${lesson.title}`, 'visually-hidden'))
-    action.append(label)
+    // The name starts with the visible label, then adds the lesson (WCAG 2.5.3).
+    // aria-label rather than a visually-hidden span: Chromium puts a space around
+    // an absolutely positioned span, naming the link "Start : …".
+    action.textContent = actionLabel[status]
+    action.setAttribute('aria-label', `${actionLabel[status]}: ${lesson.title}`)
     return card(
       'learn',
       'Learn',
