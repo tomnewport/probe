@@ -11,7 +11,7 @@ import type { TypedAnswerResult } from './typed-answer'
  * May return a promise that settles when playback has finished (or was stopped), for
  * callers that time from the end of the audio, such as the listening drill.
  */
-export type PlayAudio = (word: { audioId?: string; text: string }) => void
+export type PlayAudio = (word: { audioId?: string; text: string }) => void | Promise<void>
 
 /** The parts of `speechSynthesis` used here, injectable for tests. */
 export interface SpeechLike {
@@ -51,7 +51,7 @@ export interface AudioPlayerOptions {
    * Fallback when there is no clip or it can't be played; defaults to `speakGerman`. May
    * return a promise that resolves when the speech ends.
    */
-  speak?: (text: string) => void
+  speak?: (text: string) => void | Promise<void>
   /**
    * Stops whatever is still playing, called before each word so clips and speech don't
    * overlap. Defaults to pausing the last clip started by the default `playUrl` and

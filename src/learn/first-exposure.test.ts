@@ -45,7 +45,9 @@ describe('createAudioPlayer', () => {
         log.push(`play ${url}`)
         return Promise.resolve()
       },
-      speak: (text) => log.push(`speak ${text}`),
+      speak: (text) => {
+        log.push(`speak ${text}`)
+      },
       stop: () => log.push('stop'),
     })
     play({ audioId: clip.id, text: 'der Pförtner' })

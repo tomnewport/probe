@@ -253,11 +253,17 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
         if (startedAt !== undefined) timer.textContent = formatSeconds(now() - startedAt)
       }, TICK_MS)
     }
-    // The timer starts when the audio has finished, whichever play finishes first.
+    // The timer starts when the latest play has finished. A play cut short by "Listen
+    // again" settles early, so only the newest play's end may start it; once running,
+    // later plays don't reset it.
+    let plays = 0
     const play = () => {
+      const n = ++plays
       void Promise.resolve(playAudio({ audioId: question.audioId, text: question.text }))
         .catch(() => undefined)
-        .then(startTimer)
+        .then(() => {
+          if (n === plays) startTimer()
+        })
     }
     delete root.dataset.timing
 

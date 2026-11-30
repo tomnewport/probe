@@ -202,6 +202,23 @@ describe('renderListeningDrill', () => {
     expect(answers[0].responseMs).toBe(2400)
   })
 
+  it('waits for the replay to end when "Listen again" cuts the first play short', async () => {
+    render()
+    t = 500
+    q('.listening-drill-listen').click()
+    expect(played).toHaveLength(2)
+    audioEnds[0]() // the superseded first play settles as the replay starts
+    await flush()
+    expect(q('.listening-drill-timer').textContent).toBe('Listening…')
+    t = 3000
+    audioEnds[1]()
+    await flush()
+    expect(q('.listening-drill-timer').textContent).toBe('0.0 s')
+    t = 3600
+    choose('Once more, louder please')
+    expect(answers[0].responseMs).toBe(600)
+  })
+
   it('records 0 ms when the learner answers before the audio ends', async () => {
     render()
     t = 800
