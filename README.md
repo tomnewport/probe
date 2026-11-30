@@ -10,6 +10,14 @@ Offline-first PWA for singers learning German. Base scaffold only.
 npm install
 npm run dev       # local dev (service worker disabled)
 BASE_PATH=/probe/ npm run build && BASE_PATH=/probe/ npm run preview   # test SW/offline
+npm test          # unit tests (Vitest)
 ```
+
+## Content
+
+All course content lives in `content/bundle.json`, shaped by the schema in `src/content/schema.ts` (tracks, lessons, vocab items, grammar patterns, conversation nodes, stories, score excerpts and audio clips). `npm run build` validates it and fails on invalid content, including duplicate ids and references that don't resolve.
+
+- Every record has an `id` that is unique across the bundle. Never change or reuse an id once published: learner progress refers to it.
+- `version` is the content version. Increase it whenever published content changes.
 
 New versions are not activated automatically: the app shows a "Reload" prompt so a drill isn't interrupted.

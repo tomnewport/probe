@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "ankommen",
+      "title": "Ankommen",
+      "description": "Arriving at the theatre: stage door, Dispo and KBB.",
+      "lessonIds": ["ankommen.pfoertner.vocab", "ankommen.pfoertner.gespraech"]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ankommen.pfoertner.vocab",
+      "title": "At the stage door",
+      "type": "vocab",
+      "itemIds": ["vocab.pfoertner", "vocab.probebuehne"]
+    },
+    {
+      "id": "ankommen.pfoertner.gespraech",
+      "title": "Signing in",
+      "type": "conversation",
+      "itemIds": ["conv.pfoertner.anmelden"]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "vocab.pfoertner",
+      "de": "Pförtner",
+      "en": ["stage door keeper", "porter"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Pförtner",
+      "audioId": "audio.vocab.pfoertner"
+    },
+    {
+      "id": "vocab.probebuehne",
+      "de": "Probebühne",
+      "en": ["rehearsal stage"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Probebühnen"
+    }
+  ],
+  "grammar": [],
+  "conversations": [
+    {
+      "id": "conv.pfoertner.anmelden",
+      "speaker": "Pförtner",
+      "prompt": "Guten Morgen! Zu wem möchten Sie?",
+      "translation": "Good morning! Who are you here to see?",
+      "modelAnswers": [
+        "Guten Morgen, ich bin die neue Sopranistin und habe um zehn Probe.",
+        "Ich möchte zum KBB, bitte."
+      ]
+    }
+  ],
+  "stories": [],
+  "scores": [],
+  "audio": [
+    {
+      "id": "audio.vocab.pfoertner",
+      "file": "audio/vocab/pfoertner.mp3",
+      "source": "tts",
+      "transcript": "der Pförtner"
+    }
+  ]
+}
