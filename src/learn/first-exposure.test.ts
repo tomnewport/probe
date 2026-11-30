@@ -83,9 +83,10 @@ describe('createAudioPlayer', () => {
 
   it('by default pauses the previous audio element and cancels speech', async () => {
     const played: FakeAudio[] = []
-    class FakeAudio {
+    class FakeAudio extends EventTarget {
       paused = false
       constructor(public src: string) {
+        super()
         played.push(this)
       }
       play() {
@@ -105,6 +106,81 @@ describe('createAudioPlayer', () => {
       play({ audioId: clip.id, text: 'der Pförtner' })
       expect(played.map((a) => a.paused)).toEqual([true, false])
       expect(cancel).toHaveBeenCalledTimes(2)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+})
+
+describe('createAudioPlayer: end of playback', () => {
+  it('resolves when the clip has finished playing', async () => {
+    let finish!: () => void
+    const play = createAudioPlayer({
+      clips: [clip],
+      base: '/',
+      playUrl: () => new Promise<void>((resolve) => (finish = resolve)),
+      speak: () => {},
+      stop: () => {},
+    })
+    let ended = false
+    void play({ audioId: clip.id, text: 'der Pförtner' })!.then(() => (ended = true))
+    await Promise.resolve()
+    expect(ended).toBe(false)
+    finish()
+    await vi.waitFor(() => expect(ended).toBe(true))
+  })
+
+  it('resolves when the fallback speech has finished', async () => {
+    let finish!: () => void
+    const play = createAudioPlayer({
+      clips: [],
+      base: '/',
+      speak: () => new Promise<void>((resolve) => (finish = resolve)),
+      stop: () => {},
+    })
+    let ended = false
+    void play({ text: 'proben' })!.then(() => (ended = true))
+    await Promise.resolve()
+    expect(ended).toBe(false)
+    finish()
+    await vi.waitFor(() => expect(ended).toBe(true))
+  })
+
+  it('resolves when a newer word stops it, without waiting for its clip', async () => {
+    const play = createAudioPlayer({
+      clips: [clip],
+      base: '/',
+      playUrl: () => new Promise<void>(() => {}),
+      speak: () => {},
+      stop: () => {},
+    })
+    const first = play({ audioId: clip.id, text: 'der Pförtner' })
+    play({ audioId: clip.id, text: 'der Pförtner' })
+    await expect(first).resolves.toBeUndefined()
+  })
+
+  it("by default resolves when the audio element's clip ends", async () => {
+    class FakeAudio extends EventTarget {
+      constructor(public src: string) {
+        super()
+        created.push(this)
+      }
+      play() {
+        return Promise.resolve()
+      }
+      pause() {}
+    }
+    const created: FakeAudio[] = []
+    vi.stubGlobal('Audio', FakeAudio)
+    vi.stubGlobal('speechSynthesis', { cancel: () => {}, speak: () => {} })
+    try {
+      const play = createAudioPlayer({ clips: [clip], base: '/', speak: () => {} })
+      let ended = false
+      void play({ audioId: clip.id, text: 'der Pförtner' })!.then(() => (ended = true))
+      await new Promise((r) => setTimeout(r, 0))
+      expect(ended).toBe(false)
+      created[0].dispatchEvent(new Event('ended'))
+      await vi.waitFor(() => expect(ended).toBe(true))
     } finally {
       vi.unstubAllGlobals()
     }
@@ -131,6 +207,29 @@ describe('speakGerman', () => {
       speakGerman('der Pförtner', synth)
       expect(synth.cancel).toHaveBeenCalled()
       expect(synth.said.map((u) => [u.text, u.lang])).toEqual([['der Pförtner', 'de-DE']])
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('resolves when the speech ends', async () => {
+    const said: { onend?: () => void }[] = []
+    vi.stubGlobal(
+      'SpeechSynthesisUtterance',
+      class {
+        lang = ''
+        constructor(public text: string) {}
+      },
+    )
+    try {
+      let ended = false
+      const done = speakGerman('der Pförtner', { cancel: () => {}, speak: (u) => said.push(u as never) })
+      void done.then(() => (ended = true))
+      await Promise.resolve()
+      expect(ended).toBe(false)
+      said[0].onend?.()
+      await done
+      expect(ended).toBe(true)
     } finally {
       vi.unstubAllGlobals()
     }
