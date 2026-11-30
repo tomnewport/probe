@@ -23,7 +23,13 @@ export const isTab = (screen: ScreenId): screen is TabId => (TABS as readonly st
 export function parseHash(hash: string): ScreenId | null {
   const path = hash.replace(/^#\/?/, '')
   if (path === '') return START
-  const first = decodeURIComponent(path.split(/[/?]/)[0])
+  let first: string
+  try {
+    first = decodeURIComponent(path.split(/[/?]/)[0])
+  } catch {
+    // A malformed escape (a mistyped or truncated link) names no screen.
+    return null
+  }
   return (SCREENS as readonly string[]).includes(first) ? (first as ScreenId) : null
 }
 

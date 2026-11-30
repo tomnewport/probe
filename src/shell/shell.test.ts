@@ -97,6 +97,16 @@ describe('app shell', () => {
     expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Offline storage', 'Audio packs'])
   })
 
+  it('goes back to Today from a tab chosen while Settings is open', () => {
+    mountShell(document, win)
+    click(tab('Syllabus'))
+    click(document.querySelector<HTMLElement>('header a[data-screen="settings"]')!)
+    click(tab('Progress'))
+    expect(visibleScreens()).toEqual(['progress'])
+    win.history.back()
+    expect(visibleScreens()).toEqual(['today'])
+  })
+
   it('lets modified clicks through to the browser', () => {
     mountShell(document, win)
     const event = click(tab('Syllabus'), { ctrlKey: true })

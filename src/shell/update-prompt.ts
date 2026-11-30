@@ -1,3 +1,5 @@
+import { isLessonActive, onLessonActiveChange } from './lesson'
+
 /**
  * When a new version of the app is waiting, the shell offers a "Reload" prompt.
  * Reloading mid-lesson would lose the learner's place, so the prompt is held back
@@ -7,25 +9,32 @@
 export interface UpdatePrompt {
   /** The service worker has a new version waiting. */
   needRefresh(): void
-  /** Lesson screens call this with true on start and false when the lesson ends or is left. */
-  setLessonActive(active: boolean): void
 }
 
-export function createUpdatePrompt(box: HTMLElement): UpdatePrompt {
+/** Where the prompt learns whether a lesson is active. Defaults to `./lesson`. */
+export interface LessonState {
+  isLessonActive(): boolean
+  onLessonActiveChange(listener: (active: boolean) => void): void
+}
+
+export function createUpdatePrompt(
+  box: HTMLElement,
+  lesson: LessonState = { isLessonActive, onLessonActiveChange },
+): UpdatePrompt {
   let waiting = false
-  let inLesson = false
+  let inLesson = lesson.isLessonActive()
   // Only toggles visibility: never moves focus, so it can't pull the learner out of what they're doing.
   const render = () => {
     box.hidden = !waiting || inLesson
   }
+  lesson.onLessonActiveChange((active) => {
+    inLesson = active
+    render()
+  })
   render()
   return {
     needRefresh() {
       waiting = true
-      render()
-    },
-    setLessonActive(active) {
-      inLesson = active
       render()
     },
   }

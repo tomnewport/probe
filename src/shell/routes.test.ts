@@ -19,6 +19,9 @@ describe('routes', () => {
     ['#/progress?x=1', 'progress'],
     ['#/nowhere', null],
     ['#/Syllabus', null],
+    ['#/%E0', null],
+    ['#/%', null],
+    ['#/%73yllabus', 'syllabus'],
   ])('parses %j as %j', (hash, screen) => {
     expect(parseHash(hash)).toBe(screen)
   })

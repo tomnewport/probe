@@ -37,6 +37,7 @@ export type ScreenChange = (screen: ScreenId, opts: { initial: boolean }) => voi
  *   with tab switches. Back from any tab returns to Today; back from Today leaves
  *   the app.
  * - Settings (not a tab) is pushed on top, so back returns to where it was opened.
+ *   Choosing a tab from Settings first pops Settings, then switches tabs as usual.
  * - A deep link to a screen other than Today gets Today inserted underneath it, so
  *   back goes to Today instead of out of the app.
  *
@@ -64,12 +65,27 @@ export function startNavigation(win: NavWindow, onChange: ScreenChange): Navigat
     }
   }
 
+  // A tab chosen while Settings was open, applied once Settings has been popped.
+  let pending: ScreenId | null = null
+
   // Back/forward, or a hash edited by hand or followed from a plain link.
   const sync = () => {
     let screen = parseHash(location.hash)
     if (screen === null) {
       screen = START
       write('replaceState', START, false)
+    } else if (!isEntryState(history.state)) {
+      // An entry from a plain link or the address bar: record it like one of ours,
+      // keeping its URL (which may hold a nested route).
+      const state: EntryState = { probeScreen: screen, aboveStart: current === START }
+      history.replaceState(state, '', `${location.pathname}${location.search}${location.hash}`)
+    }
+    if (pending !== null) {
+      const target = pending
+      pending = null
+      current = screen
+      api.navigate(target)
+      return
     }
     if (screen === current) return
     current = screen
@@ -80,11 +96,17 @@ export function startNavigation(win: NavWindow, onChange: ScreenChange): Navigat
 
   onChange(current, { initial: true })
 
-  return {
+  const api: Navigator = {
     get current() {
       return current
     },
     navigate(target) {
+      if (target !== current && !isTab(current) && isTab(target)) {
+        // Leaving Settings for a tab: pop Settings first; sync() then switches tabs.
+        pending = target
+        history.back()
+        return
+      }
       if (target !== current) {
         const { aboveStart } = entry()
         if (target === START && aboveStart) {
@@ -102,4 +124,5 @@ export function startNavigation(win: NavWindow, onChange: ScreenChange): Navigat
       onChange(current, { initial: false })
     },
   }
+  return api
 }

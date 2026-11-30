@@ -2,7 +2,6 @@ import './style.css'
 import { registerSW } from 'virtual:pwa-register'
 import { mountShell } from './shell/shell'
 import { createUpdatePrompt } from './shell/update-prompt'
-import { isLessonActive, onLessonActiveChange } from './shell/lesson'
 import type { PackManifest } from './content/packs'
 import { AUDIO_CACHE } from './offline/audio-packs'
 import { renderPack } from './offline/pack-ui'
@@ -25,8 +24,6 @@ renderStatus()
 // Service worker: prompt before activating a new version so a drill isn't interrupted.
 // The prompt is held back while a lesson is active.
 const updatePrompt = createUpdatePrompt($('update'))
-updatePrompt.setLessonActive(isLessonActive())
-onLessonActiveChange((active) => updatePrompt.setLessonActive(active))
 const updateSW = registerSW({
   onNeedRefresh() {
     updatePrompt.needRefresh()

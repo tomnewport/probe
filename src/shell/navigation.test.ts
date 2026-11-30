@@ -74,6 +74,69 @@ describe('startNavigation', () => {
     expect(nav.current).toBe('today')
   })
 
+  it('choosing a tab from Settings pops Settings first, so back still returns to Today', () => {
+    const { win, nav, changes } = start()
+    nav.navigate('syllabus')
+    nav.navigate('settings')
+    nav.navigate('progress')
+    expect(nav.current).toBe('progress')
+    expect(changes.at(-1)).toEqual(['progress', false])
+    expect(win.stack.index).toBe(1)
+    expect(win.stack.urls.slice(0, 2)).toEqual(['/probe/', '/probe/#/progress'])
+    win.history.back()
+    expect(nav.current).toBe('today')
+    expect(win.stack.index).toBe(0)
+  })
+
+  it('choosing Today then a tab from Settings does not grow history', () => {
+    const { win, nav } = start()
+    nav.navigate('syllabus')
+    nav.navigate('settings')
+    nav.navigate('today')
+    expect(nav.current).toBe('today')
+    expect(win.stack.index).toBe(0)
+    nav.navigate('phrasebook')
+    expect(win.stack).toEqual({ urls: ['/probe/', '/probe/#/phrasebook'], index: 1 })
+    win.history.back()
+    expect(nav.current).toBe('today')
+    expect(win.stack.index).toBe(0)
+  })
+
+  it('choosing the tab Settings was opened from returns to that entry', () => {
+    const { win, nav, changes } = start()
+    nav.navigate('syllabus')
+    nav.navigate('settings')
+    nav.navigate('syllabus')
+    expect(nav.current).toBe('syllabus')
+    expect(changes.at(-1)).toEqual(['syllabus', false])
+    expect(win.stack.index).toBe(1)
+  })
+
+  it('choosing a tab from a deep-linked Settings lands above Today', () => {
+    const { win, nav } = start('/probe/#/settings')
+    nav.navigate('syllabus')
+    expect(win.stack).toEqual({ urls: ['/probe/', '/probe/#/syllabus'], index: 1 })
+    win.history.back()
+    expect(nav.current).toBe('today')
+  })
+
+  it('records entries from plain links so the tab rules still apply', () => {
+    const { win, nav } = start()
+    win.followHash('#/progress')
+    expect(win.history.state).toEqual({ probeScreen: 'progress', aboveStart: true })
+    nav.navigate('today')
+    expect(nav.current).toBe('today')
+    expect(win.stack.index).toBe(0)
+  })
+
+  it('keeps a nested route in the URL when recording a plain-link entry', () => {
+    const { win, nav } = start()
+    win.followHash('#/syllabus/lesson-1')
+    expect(nav.current).toBe('syllabus')
+    expect(win.stack.urls.at(-1)).toBe('/probe/#/syllabus/lesson-1')
+    expect(win.history.state).toEqual({ probeScreen: 'syllabus', aboveStart: true })
+  })
+
   it('follows plain hash links and hand-edited hashes', () => {
     const { win, nav, changes } = start()
     win.followHash('#/progress')
