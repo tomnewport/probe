@@ -1,0 +1,85 @@
+/**
+ * Shared grading rules for typed answers (decided in #2): vocab flashcards, grammar drills
+ * and story short answers all grade with `gradeTypedAnswer`, the typed-answer field's
+ * default matcher.
+ *
+ * - Correct: matches an accepted answer ignoring case and surrounding whitespace, with
+ *   `ae/oe/ue` accepted for `ä/ö/ü` and `ss` for `ß`.
+ * - Almost: one edit (Levenshtein distance 1, after that normalisation) away from an
+ *   accepted answer of `ALMOST_MIN_LETTERS` or more letters. The caller shows the spelling
+ *   and requeues the card, as for a wrong answer.
+ * - Wrong: everything else, including any mistake in a German article (der/die/das), even
+ *   when it is only one edit away.
+ */
+import type { Matcher, Verdict } from './typed-answer'
+
+/** Shortest answer, in letters (not counting a leading article), that can be "almost". */
+export const ALMOST_MIN_LETTERS = 5
+
+/** German articles whose errors are always wrong, never "almost". */
+const ARTICLES = new Set(['der', 'die', 'das'])
+
+/**
+ * Normalises an answer for comparison: Unicode NFC, lower case, trimmed, inner whitespace
+ * collapsed, and `ä/ö/ü/ß` spelled `ae/oe/ue/ss`, so either spelling matches the other.
+ */
+export function normaliseAnswer(text: string): string {
+  return text
+    .normalize('NFC')
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/ß/g, 'ss')
+}
+
+/** Levenshtein edit distance (insertions, deletions and substitutions each cost 1). */
+export function levenshtein(a: string, b: string): number {
+  const x = [...a]
+  const y = [...b]
+  let prev = Array.from({ length: y.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= x.length; i++) {
+    const row = [i]
+    for (let j = 1; j <= y.length; j++) {
+      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1))
+    }
+    prev = row
+  }
+  return prev[y.length]
+}
+
+/** The leading article of a normalised answer, if it has one and more follows. */
+function leadingArticle(normalised: string): string | undefined {
+  const space = normalised.indexOf(' ')
+  if (space < 0) return undefined
+  const first = normalised.slice(0, space)
+  return ARTICLES.has(first) ? first : undefined
+}
+
+/** Grades `input` against one accepted answer. */
+export function gradeAgainst(input: string, accepted: string): Verdict {
+  const given = normaliseAnswer(input)
+  const expected = normaliseAnswer(accepted)
+  if (given === '') return 'wrong'
+  if (given === expected) return 'correct'
+  if (levenshtein(given, expected) !== 1) return 'wrong'
+
+  // An article error is always wrong: the input must start with exactly the same article.
+  const article = leadingArticle(expected)
+  if (article !== undefined && !given.startsWith(`${article} `)) return 'wrong'
+
+  // Only answers of 5+ letters (as written, not counting the article) tolerate a typo.
+  const word = article === undefined ? accepted : accepted.trim().replace(/^\S+\s+/, '')
+  const letters = word.match(/\p{L}/gu)?.length ?? 0
+  return letters >= ALMOST_MIN_LETTERS ? 'almost' : 'wrong'
+}
+
+/** The shared matcher: `correct` if any accepted answer matches, else `almost` if any is near. */
+export const gradeTypedAnswer: Matcher = (input, accepted) => {
+  const verdicts = accepted.map((a) => gradeAgainst(input, a))
+  if (verdicts.includes('correct')) return 'correct'
+  if (verdicts.includes('almost')) return 'almost'
+  return 'wrong'
+}
