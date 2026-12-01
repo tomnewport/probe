@@ -1,5 +1,6 @@
 import type { AudioClip, SpokenLine } from '../../content/schema'
 import { createAudioPlayer, type AudioPlayer } from '../../learn/first-exposure'
+import { keepInAudioCache } from '../../offline/audio-packs'
 import type { Minigame, MinigameContext, MinigameSession } from '../minigame'
 import { HOUSE, LEVEL_TITLES, ROUTES, type HouseMap, type Phrase, type Route } from './house'
 import { doorPosition, dragTo, stepInDirection } from './map'
@@ -21,6 +22,7 @@ export interface WegZurBuehneOptions {
   /**
    * Makes the player for the spoken lines from the bundle's audio clips. Defaults to the
    * app's audio player: the line's clip, or speech synthesis when there is none or it can't play.
+   * Line clips are in no pack, so each one is kept in the audio cache once it has played.
    */
   createPlayer?: (clips: readonly AudioClip[]) => AudioPlayer
   /** The clock in ms, for the countdown. */
@@ -66,7 +68,8 @@ const KEYS: Record<string, [number, number]> = {
 export function createWegZurBuehne({
   house = HOUSE,
   routes = ROUTES,
-  createPlayer = (clips) => createAudioPlayer({ clips, base: import.meta.env.BASE_URL }),
+  createPlayer = (clips) =>
+    createAudioPlayer({ clips, base: import.meta.env.BASE_URL, onPlayed: (url) => void keepInAudioCache(url) }),
   now = Date.now,
 }: WegZurBuehneOptions = {}): Minigame {
   return {

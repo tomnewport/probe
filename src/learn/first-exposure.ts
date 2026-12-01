@@ -64,6 +64,11 @@ export interface AudioPlayerOptions {
    * cancelling speech synthesis.
    */
   stop?: () => void
+  /**
+   * Called with a clip's URL after it has played (not when it failed and fell back to
+   * speech), e.g. to keep a copy of a clip that belongs to no pack in the audio cache.
+   */
+  onPlayed?: (url: string) => void
 }
 
 /**
@@ -108,10 +113,14 @@ export function createAudioPlayer(opts: AudioPlayerOptions): AudioPlayer {
     stop()
     const superseded = new Promise<void>((resolve) => (supersede = resolve))
     const clip = audioId ? clips.get(audioId) : undefined
-    const playing = clip
-      ? playUrl(`${opts.base.replace(/\/?$/, '/')}${contentUrl(clip.file)}`).catch(() => {
-          if (request === latest) return speak(text)
-        })
+    const url = clip ? `${opts.base.replace(/\/?$/, '/')}${contentUrl(clip.file)}` : undefined
+    const playing = url
+      ? playUrl(url).then(
+          () => opts.onPlayed?.(url),
+          () => {
+            if (request === latest) return speak(text)
+          },
+        )
       : Promise.resolve(speak(text))
     return Promise.race([playing.then(() => undefined), superseded]).catch(() => undefined)
   }
