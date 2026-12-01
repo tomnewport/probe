@@ -86,3 +86,10 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 ## Pattern variations
 
 `renderPatternLesson()` in `src/learn/pattern-variation.ts` runs a grammar lesson for one `GrammarPattern`. It opens on the pattern's title, explanation and its examples (German with English); "Start variations" replaces them with the variation prompts, one at a time in the typed-answer field (German). Any of a variation's listed `answers` is accepted. Each variation has an `id`, unique within its pattern and never changed once published; its card id is `<pattern id>:<variation id>`, so review history stays with the right variation when variations are added, removed or reordered. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the answer is shown until Continue (or Enter) and the prompt comes back `REQUEUE_GAP` (3) prompts later, using the flashcards' `FlashcardQueue`. The lesson ends only when every variation has been answered correctly. Content validation requires each grammar pattern to have 2–4 examples and 6–10 variations (`PATTERN_EXAMPLES`, `PATTERN_VARIATIONS` in `src/content/schema.ts`). It is not yet mounted in a lesson route.
+
+## Progress
+
+`src/progress/` renders the Progress screen each time it is shown. Its speed metric is the median response time, in seconds, per exercise type per day for the current week (Monday to Sunday, local time). `speedWeek()` (`src/progress/speed.ts`) works it out on the device from the stored attempts (`listAttempts`), counting only correct answers, since a wrong answer or "I don't know" can be quick without the learner knowing the answer.
+
+- Each exercise type has its own bar chart (one bar per day, all charts on the same scale), so there is no colour legend. The screen says lower is better.
+- Each chart is an image whose accessible name lists every day's value, and "Show as a table" gives the same figures as a table.
