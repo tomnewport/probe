@@ -59,6 +59,7 @@ export function speakerLabel(cast: Cast, who: SpeakerRef): string {
 function dialogueRefs(bundle: ContentBundle): (SpeakerRef & { path: string })[] {
   return [
     ...bundle.conversations.map((c, i) => ({ path: `conversations.${i}`, speaker: c.speaker, characterId: c.characterId })),
+    ...bundle.lines.map((l, i) => ({ path: `lines.${i}`, speaker: l.speaker, characterId: l.characterId })),
     ...bundle.audio.map((a, i) => ({ path: `audio.${i}`, characterId: a.characterId })),
   ]
 }

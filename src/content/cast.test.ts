@@ -59,6 +59,7 @@ const bundle = (conversations: ContentBundle['conversations'], audio: ContentBun
   vocab: [],
   grammar: [],
   conversations,
+  lines: [],
   stories: [],
   scores: [],
   audio,
