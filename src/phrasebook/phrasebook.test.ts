@@ -172,6 +172,56 @@ describe('Phrasebook screen', () => {
     expect(rows()).toHaveLength(2)
   })
 
+  it('still lists, searches and plays entries when the learner store can’t be opened', async () => {
+    const playAudio = vi.fn()
+    const phrasebook = mountPhrasebook({
+      root: root(),
+      content: Promise.resolve(bundle),
+      repo: Promise.reject(new Error('IndexedDB blocked')),
+      base: '/probe/',
+      playAudio,
+      now: () => NOW,
+    })
+    await phrasebook.onScreen('phrasebook')
+    expect(visible()).toEqual(['der Pförtner', 'die Probebühne'])
+    search('porter')
+    expect(visible()).toEqual(['der Pförtner'])
+    click(button('Play: der Pförtner'))
+    expect(playAudio).toHaveBeenCalledWith({ audioId: 'audio.vocab.pfoertner', text: 'der Pförtner' })
+
+    const add = button('Add to review: der Pförtner')
+    click(add)
+    await settle()
+    expect(add.textContent).toBe('Add to review')
+    expect(add.hasAttribute('aria-disabled')).toBe(false)
+    expect(root().querySelector('.visually-hidden[role="status"]')?.textContent).toBe(
+      'Couldn’t add der Pförtner to review. Try again.',
+    )
+  })
+
+  it('announces a failed add and lets the learner try again', async () => {
+    const repo = new MemoryDeck()
+    const put = vi.spyOn(repo, 'putReview').mockRejectedValueOnce(new Error('quota'))
+    mount(undefined, { repo })
+    await settle()
+    const add = button('Add to review: der Pförtner')
+    click(add)
+    await settle()
+    expect(add.textContent).toBe('Add to review')
+    expect(add.getAttribute('aria-label')).toBe('Add to review: der Pförtner')
+    expect(add.hasAttribute('aria-disabled')).toBe(false)
+    expect(root().querySelector('.visually-hidden[role="status"]')?.textContent).toBe(
+      'Couldn’t add der Pförtner to review. Try again.',
+    )
+
+    put.mockRestore()
+    click(add)
+    await settle()
+    expect(add.textContent).toBe('In review')
+    expect(repo.reviews.has('vocab.pfoertner:de-en')).toBe(true)
+    expect(root().querySelector('.visually-hidden[role="status"]')?.textContent).toBe('der Pförtner added to review.')
+  })
+
   it('says so when the content can’t be loaded', async () => {
     const phrasebook = mountPhrasebook({
       root: root(),

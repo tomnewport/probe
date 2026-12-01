@@ -40,12 +40,17 @@ const countLabel = (shown: number, query: string) =>
  *
  * Everything comes from the precached content bundle and IndexedDB, so it works offline;
  * audio plays from the downloaded pack, or by speech synthesis when the clip can't be played.
+ * If IndexedDB can't be opened, lookup and audio still work; only adding to review fails.
  * The list is built once; each later visit refreshes which entries are already in review.
  */
 export function mountPhrasebook({ root, content, repo, base, playAudio, now = Date.now }: PhrasebookOptions): Phrasebook {
   const doc = root.ownerDocument
   let rendered: Promise<void> | undefined
   const buttons = new Map<string, HTMLButtonElement>()
+  // Only "Add to review" and the in-review refresh need the learner's deck, so lookup and
+  // audio still work when IndexedDB can't be opened. Each use awaits (and handles) `repo`
+  // itself; this just stops an early rejection being reported as unhandled.
+  repo.catch(() => {})
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) => {
     const node = doc.createElement(tag)
@@ -71,7 +76,6 @@ export function mountPhrasebook({ root, content, repo, base, playAudio, now = Da
   async function render(): Promise<void> {
     try {
       const bundle = await content
-      const learner = await repo
       const play = playAudio ?? createAudioPlayer({ clips: bundle.audio, base })
       const clips = new Set(bundle.audio.map((c) => c.id))
       const entries = buildEntries(bundle.vocab)
@@ -97,7 +101,7 @@ export function mountPhrasebook({ root, content, repo, base, playAudio, now = Da
 
       const list = el('ul', undefined, 'phrasebook-entries')
       const rows = entries.map((entry) => {
-        const li = row(entry, clips, play, learner, announcer)
+        const li = row(entry, clips, play, announcer)
         list.append(li)
         return { entry, li }
       })
@@ -122,7 +126,6 @@ export function mountPhrasebook({ root, content, repo, base, playAudio, now = Da
     { item, german }: PhrasebookEntry,
     clips: ReadonlySet<string>,
     play: PlayAudio,
-    learner: DeckRepository,
     announcer: HTMLElement,
   ): HTMLLIElement {
     const li = el('li')
@@ -156,7 +159,7 @@ export function mountPhrasebook({ root, content, repo, base, playAudio, now = Da
       if (add.getAttribute('aria-disabled') === 'true') return
       add.setAttribute('aria-disabled', 'true')
       try {
-        await addToReview(learner, item.id, now())
+        await addToReview(await repo, item.id, now())
         setInDeck(add, german, true)
         announcer.textContent = `${german} added to review.`
       } catch {
