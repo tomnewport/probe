@@ -125,6 +125,22 @@ export const Story = z.strictObject({
     .min(1),
 })
 
+/**
+ * A line spoken by a cast character outside a lesson, e.g. the Inspizient's calls and the
+ * Pförtner's directions in the Weg zur Bühne minigame. Like a conversation prompt, its
+ * speaker picks the generated voice (see `src/tts`).
+ */
+export const SpokenLine = z.strictObject({
+  id: Id,
+  /** Who is speaking, e.g. "Inspizient", "Pförtner". Matched against the cast's speaker aliases for the voice. */
+  speaker: Text,
+  /** The cast character speaking (`docs/characters`), when the speaker label alone shouldn't decide the voice. */
+  characterId: Id.optional(),
+  de: Text,
+  en: Text,
+  audioId: Id.optional(),
+})
+
 /** An engraved score excerpt. Rendering assets come from the engraving pipeline. */
 export const ScoreExcerpt = z.strictObject({
   id: Id,
@@ -187,6 +203,8 @@ export const ContentBundle = z.strictObject({
   conversations: z.array(ConversationNode),
   stories: z.array(Story),
   scores: z.array(ScoreExcerpt),
+  /** Optional in the JSON: bundles written before lines existed have none. */
+  lines: z.array(SpokenLine).default([]),
   audio: z.array(AudioClip),
 })
 
@@ -196,6 +214,7 @@ export type GrammarPattern = z.infer<typeof GrammarPattern>
 export type ConversationNode = z.infer<typeof ConversationNode>
 export type Story = z.infer<typeof Story>
 export type ScoreExcerpt = z.infer<typeof ScoreExcerpt>
+export type SpokenLine = z.infer<typeof SpokenLine>
 export type LessonType = z.infer<typeof LessonType>
 export type NativeCheck = z.infer<typeof NativeCheck>
 export type Lesson = z.infer<typeof Lesson>

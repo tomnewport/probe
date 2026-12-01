@@ -54,7 +54,19 @@ function validBundle(): ContentBundle {
     scores: [
       { id: 'score.excerpt-1', title: 'Excerpt 1', composer: 'Wagner', work: 'Lohengrin', source: 'IMSLP', rights: 'Public domain' },
     ],
-    audio: [{ id: 'audio.takt', file: 'audio/takt.mp3', source: 'recorded' }],
+    lines: [
+      {
+        id: 'line.call',
+        speaker: 'Inspizient',
+        de: 'Frau Neumann, bitte zur Bühne!',
+        en: 'Ms Neumann to the stage, please!',
+        audioId: 'audio.call',
+      },
+    ],
+    audio: [
+      { id: 'audio.takt', file: 'audio/takt.mp3', source: 'recorded' },
+      { id: 'audio.call', file: 'audio/call.mp3', source: 'tts' },
+    ],
   }
 }
 
@@ -153,6 +165,20 @@ describe('content schema', () => {
     expect(check({ status: 'done' })).toEqual([expect.stringMatching(/^lessons\.1\.nativeCheck\.status:/)])
   })
 
+  it('reads a bundle written before spoken lines existed as having none', () => {
+    const { lines, ...older } = validBundle()
+    expect(lines).toHaveLength(1)
+    const result = validateContent({ ...older, audio: older.audio.slice(0, 1) })
+    expect(result.ok && result.bundle.lines).toEqual([])
+  })
+
+  it('needs a speaker and both languages on a spoken line', () => {
+    expect(errorsFor((b) => Object.assign(b.lines[0], { speaker: ' ', en: undefined }))).toEqual([
+      expect.stringMatching(/^lines\.0\.speaker:/),
+      expect.stringMatching(/^lines\.0\.en:/),
+    ])
+  })
+
   it('marks audio as tts or recorded', () => {
     expect(errorsFor((b) => Object.assign(b.audio[0], { source: 'synth' }))).toEqual([
       expect.stringMatching(/^audio\.0\.source:/),
@@ -167,6 +193,9 @@ describe('content schema', () => {
       'vocab.0.audioId: "audio.missing" does not match any audio record',
     ])
     expect(errorsFor((b) => (b.conversations[0].replies![0].next = 'conv.missing'))).toHaveLength(1)
+    expect(errorsFor((b) => (b.lines[0].audioId = 'audio.missing'))).toEqual([
+      'lines.0.audioId: "audio.missing" does not match any audio record',
+    ])
   })
 
   it('rejects lesson items of the wrong kind', () => {

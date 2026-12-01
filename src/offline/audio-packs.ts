@@ -61,3 +61,31 @@ export async function downloadPack(
     onProgress?.(done, pack.bytes)
   }
 }
+
+/**
+ * Keeps a full copy of one audio file in the cache, for clips that belong to no pack (such
+ * as a minigame's spoken lines) once they have played. `<audio>` fetches with a `Range`
+ * header, and servers that support ranges answer `206`, which the service worker doesn't
+ * cache; so this fetches the file again without a range and stores the `200` response.
+ * Resolves to whether it stored the file; never rejects (e.g. offline).
+ */
+export async function keepInCache(url: string, cache: PackCache, fetchFn: Fetch): Promise<boolean> {
+  try {
+    if (await cache.match(url)) return false
+    const response = await fetchFn(url)
+    if (response.status !== 200) return false
+    await cache.put(url, response)
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** `keepInCache` with the app's audio cache and `fetch`; does nothing without Cache Storage. */
+export function keepInAudioCache(url: string): Promise<boolean> {
+  if (typeof caches === 'undefined') return Promise.resolve(false)
+  return caches.open(AUDIO_CACHE).then(
+    (cache) => keepInCache(url, cache, (u) => fetch(u)),
+    () => false,
+  )
+}
