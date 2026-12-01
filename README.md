@@ -57,9 +57,34 @@ Settings → Your progress exports every learner record to a JSON file (`probe-p
 
 The service worker precaches the app shell plus `content/bundle.json` and `content/packs.json`, so after the first load the app works in airplane mode.
 
-Audio is not precached. The build writes `content/packs.json` with one audio pack per track, listing the track's audio files (from `content/`) and their sizes. In Settings, each pack shows its size and can be downloaded into the `probe-audio` cache, which the service worker serves audio from. Audio files that are referenced but missing are left out of their pack, with a build warning.
+Audio is not precached. The build writes `content/packs.json` with one audio pack per track, listing the track's audio files (from `content/`, including generated clips, see below), their sizes and whether each is `tts` or `recorded`. In Settings, each pack shows its size and can be downloaded into the `probe-audio` cache, which the service worker serves audio from. Audio files that are referenced but missing are left out of their pack, with a build warning.
 
 The app also requests persistent storage (`navigator.storage.persist()`) and shows the result in Settings.
+
+## Generated audio
+
+German clips are generated with Google Cloud Text-to-Speech in GitHub Actions (`.github/workflows/tts.yml`, code in `src/tts/`), never during `npm run build`. Native-speaker recordings (#64) replace them clip by clip.
+
+- **What gets a clip:** every `audio` record with `source: "tts"` (it speaks its `transcript`, or the text of the conversation node, story or vocab item using it), and every conversation node prompt, story and vocab item without an `audioId`. Vocab is spoken as the listening drill shows it (`germanForm`: nouns with their article). Records whose audio is `recorded` never get one: to replace a generated clip, add the recording as a `recorded` audio record and point the item's `audioId` at it.
+- **Voices:** one validated cast mapping, read from the JSON block under "Voice assignment" in each `docs/characters/<characterId>.md` (`characterId`, `speakerAliases`, `voice`). A record's explicit `characterId` (on a conversation node, or on an audio record such as a spoken reward) wins; otherwise the conversation `speaker` is matched against the cast ids and aliases (ignoring case and extra whitespace), so `Pförtner` is Karl and `Dirigent` is Maestra Vera. Each character always gets its exact voice; ids, aliases and voices must each be unique, and an unknown `characterId` fails the build. Speakers with no cast match (e.g. `KBB`) keep one of `de-DE-Neural2-G` / `de-DE-Neural2-H`, chosen from the speaker label; narration (stories, vocab) picks one of them from the item id. All voices get plain-text input at native pace and pitch.
+- **Format:** Google returns LINEAR16; ffmpeg normalises to −16 LUFS (`loudnorm=I=-16:TP=-2:LRA=11`) and encodes mono MP3, 24 kHz, 48 kbps. Every encoded clip is checked with ffprobe.
+- **Reuse:** each clip's key is a hash of the spoken text, the voice name and locale and the synthesis/encoding settings (`SYNTHESIS` in `src/tts/plan.ts`), and the file is `content/tts/<key>.mp3`. Existing files are reused, so unchanged content (or renaming a speaker without changing the voice or text) costs no API calls; a changed text or voice gets a new clip and the old one is removed. `content/tts/manifest.json` lists every clip's target, voice and text for review. `content/tts/` is written only by the workflow, separately from `content/bundle.json`.
+- **Build:** the build works out the same keys and attaches each generated clip that exists to its record (`tts.<record id>` for derived ones), so it lands in its track's pack. Clips not generated yet are left out and the app falls back to browser speech.
+
+### Workflow
+
+On every push to `main` (once enabled) and on manual dispatch, `tts.yml` runs one generation at a time. It starts from the latest `main`, adds the pending `tts` branch as a second parent and its clips, runs `npm run tts -- --plan` (no credential, no API calls), installs ffmpeg only if something has to be synthesised, then `npm run tts`. If the audio differs it pushes the `tts` branch (always a fast-forward) and opens the `tts` → `main` PR, or updates the open one; with no audio change it pushes nothing and opens nothing. A failure (e.g. a voice Google refuses, named in the error; no other voice is substituted) stops before the push, leaving the open PR as it was. The audio PR is reviewed and merged by hand.
+
+Manual dispatch with mode `audition` synthesises each cast member's audition line into the `probe-tts-audition` artifact, with measured loudness in the run summary.
+
+**Credentials and settings:**
+
+- `GCP_TTS_KEY` (Actions secret, existing): the Google service-account key JSON, exchanged for an OAuth token in `src/tts/google.ts` (an API key also works). It stays in Actions and is only used when something has to be synthesised.
+- The PR is opened with `GITHUB_TOKEN` (`contents: write`, `pull-requests: write`). This needs **Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests"**. Pushes and PRs made with `GITHUB_TOKEN` don't trigger other workflows, so PR checks wouldn't run on the audio PR; Probe has no PR checks today. If checks are added, create a GitHub App installation token or a fine-grained token for this repository only (Contents and Pull requests: read and write) and store it as the `TTS_PR_TOKEN` secret; the workflow then uses it for the push and the PR.
+- `GITHUB_TOKEN` can't push changes to `.github/workflows`. Every `tts` commit carries `main`'s whole tree, so if a workflow file changes on `main` while the `tts` branch exists, the run stops with an error before pushing. Merge or close the audio PR and delete the `tts` branch, then rerun; or give `TTS_PR_TOKEN` Workflows: read and write as well.
+- Automatic runs on `main` are off until the repository variable `TTS_AUTO_GENERATE` is `true`, so the cast voices can be auditioned first. Manual `generate` runs work regardless.
+
+**Google's terms:** use of the generated audio, including shipping it in the app, is governed by the Google Cloud terms for Text-to-Speech; see [Text-to-Speech basics](https://docs.cloud.google.com/text-to-speech/docs/basics) and the Google Cloud Terms of Service.
 
 ## App shell
 
