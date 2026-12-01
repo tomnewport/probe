@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "tracks": [
     {
       "id": "ankommen",
@@ -32,6 +32,17 @@
         "probe.partitur.phrasen",
         "probe.ausgabe.gespraech",
         "probe.hoeren"
+      ]
+    },
+    {
+      "id": "grammatik",
+      "title": "Grammatik",
+      "description": "One grammar pattern per lesson, in the order rehearsals need them, practised in theatre sentences.",
+      "lessonIds": [
+        "grammatik.sie-imperativ",
+        "grammatik.hoefliche-bitten",
+        "grammatik.dativ-praepositionen",
+        "grammatik.wechselpraepositionen"
       ]
     }
   ],
@@ -383,6 +394,46 @@
       "title": "Listening: in rehearsal",
       "type": "story",
       "itemIds": ["story.probe.endproben", "story.probe.musikalisch", "story.probe.szenisch"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "grammatik.sie-imperativ",
+      "title": "Instructions with Sie",
+      "type": "grammar",
+      "itemIds": ["grammar.sie-imperativ"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "grammatik.hoefliche-bitten",
+      "title": "Polite requests",
+      "type": "grammar",
+      "itemIds": ["grammar.hoefliche-bitten"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "grammatik.dativ-praepositionen",
+      "title": "Dative after prepositions",
+      "type": "grammar",
+      "itemIds": ["grammar.dativ-praepositionen"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "grammatik.wechselpraepositionen",
+      "title": "Where to and where: stage positions",
+      "type": "grammar",
+      "itemIds": ["grammar.wechselpraepositionen"],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
@@ -1361,7 +1412,408 @@
       "partOfSpeech": "phrase"
     }
   ],
-  "grammar": [],
+  "grammar": [
+    {
+      "id": "grammar.sie-imperativ",
+      "title": "Sie-imperative",
+      "explanation": "To tell or ask someone you call Sie to do something, put the infinitive first, then Sie: Kommen Sie! Bitte makes it polite; it usually comes straight after Sie (or after a short word such as mir or sich), or at the very start. A separable prefix goes to the end (Fangen Sie bitte an!), reflexive verbs add sich after Sie (Setzen Sie sich bitte!), and sein becomes Seien Sie.",
+      "examples": [
+        {
+          "de": "Kommen Sie bitte nach vorne!",
+          "en": "Please come to the front!"
+        },
+        {
+          "de": "Fangen Sie bitte bei Takt 32 an!",
+          "en": "Please start at bar 32!"
+        },
+        {
+          "de": "Setzen Sie sich bitte!",
+          "en": "Please sit down!"
+        },
+        {
+          "de": "Seien Sie bitte pünktlich!",
+          "en": "Please be on time!"
+        }
+      ],
+      "variations": [
+        {
+          "id": "warten",
+          "prompt": "Politely ask the pianist to wait a moment. (warten, einen Moment)",
+          "answers": [
+            "Warten Sie bitte einen Moment!",
+            "Warten Sie bitte einen Moment",
+            "Bitte warten Sie einen Moment!",
+            "Bitte warten Sie einen Moment"
+          ]
+        },
+        {
+          "id": "wiederholen",
+          "prompt": "Politely ask the répétiteur to repeat that. (wiederholen, das)",
+          "answers": [
+            "Wiederholen Sie das bitte!",
+            "Wiederholen Sie das bitte",
+            "Wiederholen Sie bitte das!",
+            "Wiederholen Sie bitte das",
+            "Bitte wiederholen Sie das!",
+            "Bitte wiederholen Sie das"
+          ]
+        },
+        {
+          "id": "lauter-sprechen",
+          "prompt": "Politely ask the director to speak louder. (sprechen, lauter)",
+          "answers": [
+            "Sprechen Sie bitte lauter!",
+            "Sprechen Sie bitte lauter",
+            "Bitte sprechen Sie lauter!",
+            "Bitte sprechen Sie lauter"
+          ]
+        },
+        {
+          "id": "anfangen",
+          "prompt": "Politely ask the pianist to start at bar 12. (anfangen, bei Takt 12)",
+          "answers": [
+            "Fangen Sie bitte bei Takt 12 an!",
+            "Fangen Sie bitte bei Takt 12 an",
+            "Bitte fangen Sie bei Takt 12 an!",
+            "Bitte fangen Sie bei Takt 12 an"
+          ]
+        },
+        {
+          "id": "aufstehen",
+          "prompt": "Politely ask the extra to stand up. (aufstehen)",
+          "answers": [
+            "Stehen Sie bitte auf!",
+            "Stehen Sie bitte auf",
+            "Bitte stehen Sie auf!",
+            "Bitte stehen Sie auf"
+          ]
+        },
+        {
+          "id": "leiser-sein",
+          "prompt": "Politely ask the technicians in the wings to be a little quieter. (sein, etwas leiser)",
+          "answers": [
+            "Seien Sie bitte etwas leiser!",
+            "Seien Sie bitte etwas leiser",
+            "Bitte seien Sie etwas leiser!",
+            "Bitte seien Sie etwas leiser"
+          ]
+        },
+        {
+          "id": "umdrehen",
+          "prompt": "Politely ask the extra to turn round. (sich umdrehen)",
+          "answers": [
+            "Drehen Sie sich bitte um!",
+            "Drehen Sie sich bitte um",
+            "Bitte drehen Sie sich um!",
+            "Bitte drehen Sie sich um"
+          ]
+        },
+        {
+          "id": "ton-geben",
+          "prompt": "Politely ask the pianist to give you the note. (geben, mir, den Ton)",
+          "answers": [
+            "Geben Sie mir bitte den Ton!",
+            "Geben Sie mir bitte den Ton",
+            "Bitte geben Sie mir den Ton!",
+            "Bitte geben Sie mir den Ton"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammar.hoefliche-bitten",
+      "title": "Könnten Sie …? Würden Sie …?",
+      "explanation": "To make a request softer, ask with Könnten Sie …? (could you) or Würden Sie …? (would you) and send the infinitive to the end; a separable verb stays in one piece there (anfangen). Ask for something with Ich hätte gern … and for permission with Dürfte ich …? or Könnte ich …? Bitte is optional here; it usually comes after Sie or after a short word such as mir.",
+      "examples": [
+        {
+          "de": "Könnten Sie das bitte noch einmal spielen?",
+          "en": "Could you play that again, please?"
+        },
+        {
+          "de": "Würden Sie mir bitte den Ton geben?",
+          "en": "Would you give me the note, please?"
+        },
+        {
+          "de": "Ich hätte gern einen Probenplan.",
+          "en": "I'd like a rehearsal schedule."
+        },
+        {
+          "de": "Dürfte ich heute markieren?",
+          "en": "May I mark (sing at half voice) today?"
+        }
+      ],
+      "variations": [
+        {
+          "id": "stelle-spielen",
+          "prompt": "Ask the pianist to play the passage again. (könnten, die Stelle, noch einmal spielen)",
+          "answers": [
+            "Könnten Sie die Stelle bitte noch einmal spielen?",
+            "Könnten Sie die Stelle bitte noch einmal spielen",
+            "Könnten Sie bitte die Stelle noch einmal spielen?",
+            "Könnten Sie bitte die Stelle noch einmal spielen",
+            "Könnten Sie die Stelle noch einmal spielen?",
+            "Könnten Sie die Stelle noch einmal spielen"
+          ]
+        },
+        {
+          "id": "takt-anfangen",
+          "prompt": "Ask the répétiteur to start at bar 40. (würden, bei Takt 40 anfangen)",
+          "answers": [
+            "Würden Sie bitte bei Takt 40 anfangen?",
+            "Würden Sie bitte bei Takt 40 anfangen",
+            "Würden Sie bei Takt 40 anfangen?",
+            "Würden Sie bei Takt 40 anfangen"
+          ]
+        },
+        {
+          "id": "kopie-striche",
+          "prompt": "Say you'd like a copy of the cuts. (hätte gern, eine Kopie der Striche)",
+          "answers": [
+            "Ich hätte gern eine Kopie der Striche.",
+            "Ich hätte gern eine Kopie der Striche",
+            "Ich hätte gerne eine Kopie der Striche.",
+            "Ich hätte gerne eine Kopie der Striche"
+          ]
+        },
+        {
+          "id": "markieren",
+          "prompt": "Ask whether you may mark at the dress rehearsal. (dürfte ich, bei der Hauptprobe markieren)",
+          "answers": [
+            "Dürfte ich bei der Hauptprobe markieren?",
+            "Dürfte ich bei der Hauptprobe markieren",
+            "Dürfte ich bitte bei der Hauptprobe markieren?",
+            "Dürfte ich bitte bei der Hauptprobe markieren",
+            "Dürfte ich bei der Hauptprobe bitte markieren?",
+            "Dürfte ich bei der Hauptprobe bitte markieren"
+          ]
+        },
+        {
+          "id": "kostuem-helfen",
+          "prompt": "Ask the dresser to help you with the costume. (könnten, mir mit dem Kostüm helfen)",
+          "answers": [
+            "Könnten Sie mir bitte mit dem Kostüm helfen?",
+            "Könnten Sie mir bitte mit dem Kostüm helfen",
+            "Könnten Sie mir mit dem Kostüm helfen?",
+            "Könnten Sie mir mit dem Kostüm helfen"
+          ]
+        },
+        {
+          "id": "position-zeigen",
+          "prompt": "Ask the director to show you the position again. (könnten, mir die Position noch einmal zeigen)",
+          "answers": [
+            "Könnten Sie mir die Position bitte noch einmal zeigen?",
+            "Könnten Sie mir die Position bitte noch einmal zeigen",
+            "Könnten Sie mir bitte die Position noch einmal zeigen?",
+            "Könnten Sie mir bitte die Position noch einmal zeigen",
+            "Könnten Sie mir die Position noch einmal zeigen?",
+            "Könnten Sie mir die Position noch einmal zeigen"
+          ]
+        },
+        {
+          "id": "langsamer-sprechen",
+          "prompt": "Ask the stage manager to speak a bit more slowly. (würden, etwas langsamer sprechen)",
+          "answers": [
+            "Würden Sie bitte etwas langsamer sprechen?",
+            "Würden Sie bitte etwas langsamer sprechen",
+            "Würden Sie etwas langsamer sprechen?",
+            "Würden Sie etwas langsamer sprechen"
+          ]
+        },
+        {
+          "id": "pause-machen",
+          "prompt": "Ask whether you could take a short break. (könnte ich, eine kurze Pause machen)",
+          "answers": [
+            "Könnte ich eine kurze Pause machen?",
+            "Könnte ich eine kurze Pause machen",
+            "Könnte ich bitte eine kurze Pause machen?",
+            "Könnte ich bitte eine kurze Pause machen"
+          ]
+        },
+        {
+          "id": "glas-wasser",
+          "prompt": "Say you'd like a glass of water. (hätte gern, ein Glas Wasser)",
+          "answers": [
+            "Ich hätte gern ein Glas Wasser.",
+            "Ich hätte gern ein Glas Wasser",
+            "Ich hätte gerne ein Glas Wasser.",
+            "Ich hätte gerne ein Glas Wasser"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammar.dativ-praepositionen",
+      "title": "Dative after aus, bei, mit, nach, seit, von, zu",
+      "explanation": "After aus, bei, mit, nach, seit, von and zu the noun is always in the dative: der and das become dem, die becomes der, and plural die becomes den (adding -n to the noun where it can take one: mit den Sängern). Ein and mein follow the same pattern: ein and mein become einem and meinem, eine and meine become einer and meiner (seit einer Stunde, mit meinem Partner). Common short forms: zum (zu dem), zur (zu der), beim (bei dem), vom (von dem). Some masculine nouns also add -en: mit dem Dirigenten.",
+      "examples": [
+        {
+          "de": "Um zehn habe ich Probe mit dem Dirigenten.",
+          "en": "At ten I have a rehearsal with the conductor."
+        },
+        {
+          "de": "Nach der Pause machen wir mit dem zweiten Akt weiter.",
+          "en": "After the break we'll carry on with the second act."
+        },
+        {
+          "de": "Gehen Sie bitte zur Maske!",
+          "en": "Please go to make-up!"
+        },
+        {
+          "de": "Ich komme gerade aus der Kantine.",
+          "en": "I've just come from the canteen."
+        }
+      ],
+      "variations": [
+        {
+          "id": "zur-probebuehne",
+          "prompt": "Say you're going to the rehearsal stage. (gehen, zu, die Probebühne)",
+          "answers": ["Ich gehe zur Probebühne.", "Ich gehe zur Probebühne"]
+        },
+        {
+          "id": "nach-der-probe",
+          "prompt": "Say you have a costume fitting after the rehearsal. (nach, die Probe, eine Anprobe haben)",
+          "answers": [
+            "Nach der Probe habe ich eine Anprobe.",
+            "Nach der Probe habe ich eine Anprobe",
+            "Ich habe nach der Probe eine Anprobe.",
+            "Ich habe nach der Probe eine Anprobe"
+          ]
+        },
+        {
+          "id": "mit-dem-regisseur",
+          "prompt": "Say you're rehearsing with the director today. (heute, proben, mit, der Regisseur)",
+          "answers": [
+            "Ich probe heute mit dem Regisseur.",
+            "Ich probe heute mit dem Regisseur",
+            "Heute probe ich mit dem Regisseur.",
+            "Heute probe ich mit dem Regisseur"
+          ]
+        },
+        {
+          "id": "seit-einer-stunde",
+          "prompt": "Say you've been waiting for an hour. (warten, seit, eine Stunde)",
+          "answers": [
+            "Ich warte seit einer Stunde.",
+            "Ich warte seit einer Stunde",
+            "Ich warte schon seit einer Stunde.",
+            "Ich warte schon seit einer Stunde"
+          ]
+        },
+        {
+          "id": "bei-der-garderobiere",
+          "prompt": "Say your costume is with the dresser. (mein Kostüm, sein, bei, die Garderobiere)",
+          "answers": ["Mein Kostüm ist bei der Garderobiere.", "Mein Kostüm ist bei der Garderobiere"]
+        },
+        {
+          "id": "zur-kantine",
+          "prompt": "Ask the way to the canteen. (Wie komme ich …?, zu, die Kantine)",
+          "answers": ["Wie komme ich zur Kantine?", "Wie komme ich zur Kantine"]
+        },
+        {
+          "id": "vom-pfoertner",
+          "prompt": "Say you've just come from the stage door keeper. (kommen, gerade, von, der Pförtner)",
+          "answers": ["Ich komme gerade vom Pförtner.", "Ich komme gerade vom Pförtner"]
+        },
+        {
+          "id": "zum-dirigenten",
+          "prompt": "Say you'll go to the conductor after the break. (gehen, nach, die Pause, zu, der Dirigent)",
+          "answers": [
+            "Nach der Pause gehe ich zum Dirigenten.",
+            "Nach der Pause gehe ich zum Dirigenten",
+            "Ich gehe nach der Pause zum Dirigenten.",
+            "Ich gehe nach der Pause zum Dirigenten"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammar.wechselpraepositionen",
+      "title": "Two-way prepositions",
+      "explanation": "An, auf, hinter, in, neben, über, unter, vor and zwischen take the accusative for movement to a place (wohin?) and the dative for where something is (wo?). Verbs of putting or going, such as gehen, stellen and legen, take the accusative; verbs of being somewhere, such as sein, stehen, liegen, sitzen and hängen (to be hanging), take the dative. Short forms: ins (in das), ans (an das), im (in dem), am (an dem).",
+      "examples": [
+        {
+          "de": "Gehen Sie bitte auf die Bühne!",
+          "en": "Please go onto the stage!"
+        },
+        {
+          "de": "Der Chor steht schon auf der Bühne.",
+          "en": "The chorus is already on stage."
+        },
+        {
+          "de": "Legen Sie den Brief bitte auf den Tisch!",
+          "en": "Please put the letter on the table!"
+        },
+        {
+          "de": "Der Brief liegt auf dem Tisch.",
+          "en": "The letter is on the table."
+        }
+      ],
+      "variations": [
+        {
+          "id": "hinter-den-vorhang",
+          "prompt": "Politely tell the extra to go behind the curtain. (gehen, hinter, der Vorhang)",
+          "answers": [
+            "Gehen Sie bitte hinter den Vorhang!",
+            "Gehen Sie bitte hinter den Vorhang",
+            "Bitte gehen Sie hinter den Vorhang!",
+            "Bitte gehen Sie hinter den Vorhang"
+          ]
+        },
+        {
+          "id": "vor-dem-klavier",
+          "prompt": "Say the chair is in front of the piano. (der Stuhl, stehen, vor, das Klavier)",
+          "answers": ["Der Stuhl steht vor dem Klavier.", "Der Stuhl steht vor dem Klavier"]
+        },
+        {
+          "id": "neben-das-klavier",
+          "prompt": "Politely ask the stagehand to put the chair next to the piano. (stellen, der Stuhl, neben, das Klavier)",
+          "answers": [
+            "Stellen Sie den Stuhl bitte neben das Klavier!",
+            "Stellen Sie den Stuhl bitte neben das Klavier",
+            "Stellen Sie bitte den Stuhl neben das Klavier!",
+            "Stellen Sie bitte den Stuhl neben das Klavier",
+            "Bitte stellen Sie den Stuhl neben das Klavier!",
+            "Bitte stellen Sie den Stuhl neben das Klavier"
+          ]
+        },
+        {
+          "id": "in-der-kantine",
+          "prompt": "Say you're sitting in the canteen. (sitzen, in, die Kantine)",
+          "answers": ["Ich sitze in der Kantine.", "Ich sitze in der Kantine"]
+        },
+        {
+          "id": "in-die-kantine",
+          "prompt": "Say you're going into the canteen. (gehen, in, die Kantine)",
+          "answers": ["Ich gehe in die Kantine.", "Ich gehe in die Kantine"]
+        },
+        {
+          "id": "auf-dem-notenpult",
+          "prompt": "Say the score is on the music stand. (die Partitur, liegen, auf, das Notenpult)",
+          "answers": ["Die Partitur liegt auf dem Notenpult.", "Die Partitur liegt auf dem Notenpult"]
+        },
+        {
+          "id": "in-den-zuschauerraum",
+          "prompt": "Politely tell the extra to go into the auditorium. (gehen, in, der Zuschauerraum)",
+          "answers": [
+            "Gehen Sie bitte in den Zuschauerraum!",
+            "Gehen Sie bitte in den Zuschauerraum",
+            "Bitte gehen Sie in den Zuschauerraum!",
+            "Bitte gehen Sie in den Zuschauerraum"
+          ]
+        },
+        {
+          "id": "in-der-gasse",
+          "prompt": "Say you're standing in the wings. (stehen, in, die Gasse)",
+          "answers": ["Ich stehe in der Gasse.", "Ich stehe in der Gasse"]
+        },
+        {
+          "id": "an-der-tuer",
+          "prompt": "Say the rehearsal schedule is hanging on the door. (der Probenplan, hängen, an, die Tür)",
+          "answers": ["Der Probenplan hängt an der Tür.", "Der Probenplan hängt an der Tür"]
+        }
+      ]
+    }
+  ],
   "conversations": [
     {
       "id": "conv.pfoertner.anmelden",
