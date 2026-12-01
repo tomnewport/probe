@@ -220,6 +220,14 @@ describe('the cast in the build output', () => {
       speakerAliases: ['Karl', 'Pförtner', 'Pfoertner', 'Porter', 'Stage door keeper'],
       voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
       poses: ['neutral', 'action', 'reward'],
+      images: {
+        avatar: { src: 'characters/karl-avatar.webp', alt: 'Karl' },
+        poses: {
+          neutral: { src: 'characters/karl-neutral.webp', alt: 'Karl, neutral pose' },
+          action: { src: 'characters/karl-action.webp', alt: 'Karl, action pose' },
+          reward: { src: 'characters/karl-reward.webp', alt: 'Karl, reward pose' },
+        },
+      },
     })
   })
 })

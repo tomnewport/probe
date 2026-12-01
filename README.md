@@ -70,6 +70,16 @@ Audio is not precached. The build writes `content/packs.json` with one audio pac
 
 The app also requests persistent storage (`navigator.storage.persist()`) and shows the result in Settings.
 
+## Character images
+
+The pose PNGs in `docs/characters/` are the art reference and are never served (about 11 MB). The app uses web-sized copies in `public/characters/`, which are committed:
+
+- `npm run characters` (`scripts/characters.mjs`, `src/characters/generate.ts`) regenerates them with `sharp`, a devDependency. Run it after adding or changing a pose and commit the output; `npm run build` only copies the committed files and doesn't need `sharp`.
+- Each pose is a transparent WebP 480 px tall at `characters/<characterId>-<pose>.webp`, and each character has a square 128 px head-and-shoulders avatar, cropped from the `neutral` pose, at `characters/<characterId>-avatar.webp`. The pale outer rim and transparency are kept, so they work on light and dark backgrounds.
+- Budgets: each pose ≤ 60 KB and each avatar ≤ 15 KB (1 KB = 1000 bytes). The script lowers the WebP quality until an image fits, and fails if it can't. `src/characters/budget.test.ts` checks every committed image against the cast, the budgets, its size and its transparency.
+- `content/cast.json` lists each character's `images`: the `avatar` and one entry per pose, each with `src` (relative to the app base) and `alt` (e.g. "Karl, reward pose"; the avatar's alt is the name).
+- Caching: character images are not precached. The service worker caches each one in the `probe-images` cache (cache first) the first time it is shown, so it works offline from then on. `characterImg()` in `src/characters/image.ts` returns the `<img>` at once, loads it lazily and removes it if it is missing or uncached offline, so a picture never holds up an exercise or reward: the text and audio carry on.
+
 ## Generated audio
 
 German clips are generated with Google Cloud Text-to-Speech in GitHub Actions (`.github/workflows/tts.yml`, code in `src/tts/`), never during `npm run build`. Native-speaker recordings (#64) replace them clip by clip.

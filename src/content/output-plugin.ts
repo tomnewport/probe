@@ -79,7 +79,7 @@ export function collectContentOutput(file: string, castDir = defaultCastDir(file
       json.set(map.url, JSON.stringify(parsed.data))
     }
   })
-  // The validated cast (names, roles, aliases, voices, poses), for showing who speaks.
+  // The validated cast (names, roles, aliases, voices, poses, image paths and alt text), for showing who speaks.
   json.set('content/cast.json', JSON.stringify(appCast(cast)))
   return { json, audioPaths, svgPaths, missing }
 }

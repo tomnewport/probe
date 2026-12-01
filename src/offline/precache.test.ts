@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,5 +30,14 @@ describe('service worker', async () => {
     expect(sw).not.toMatch(/"?url"?:\s*["'][^"']*\.(mp3|m4a|ogg|opus|wav)["']/)
     expect(sw).toMatch(/"?cacheName"?:\s*["']probe-audio["']/)
     expect(sw).toContain('RangeRequestsPlugin')
+  })
+
+  it('does not precache character images, and caches each one in probe-images when first shown', () => {
+    const precached = [...sw.matchAll(/"?url"?:\s*["']([^"']+)["']/g)].map((m) => m[1])
+    expect(precached).toContain('index.html')
+    expect(precached.filter((url) => url.includes('characters') || url.endsWith('.webp'))).toEqual([])
+    expect(readdirSync(join(outDir, 'characters'))).toContain('karl-reward.webp')
+    expect(sw).toMatch(/"?cacheName"?:\s*["']probe-images["']/)
+    expect(sw).toContain('/characters/')
   })
 })

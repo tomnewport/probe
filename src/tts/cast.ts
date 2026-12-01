@@ -3,6 +3,7 @@ import { basename, join } from 'node:path'
 import { z } from 'zod'
 import { Id } from '../content/schema'
 import { normaliseSpeaker, type Character } from '../content/cast'
+import { characterImages, type CastEntry } from '../content/characters'
 
 export { normaliseSpeaker, resolveSpeaker, type Voice } from '../content/cast'
 
@@ -103,5 +104,5 @@ export function loadCast(dir: string, reservedVoices: readonly string[] = []): C
   return cast
 }
 
-/** The cast as the app sees it: everything but the generator-only audition line. */
-export const appCast = (cast: Cast): Character[] => cast.map(({ auditionLine: _, ...c }) => c)
+/** The cast as the app sees it (`content/cast.json`): everything but the generator-only audition line, plus the web-sized images. */
+export const appCast = (cast: Cast): CastEntry[] => cast.map(({ auditionLine: _, ...c }) => ({ ...c, images: characterImages(c) }))
