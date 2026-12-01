@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "planStatus": "proposed",
+  "planStatus": "signature_batch_generated_media_upload_pending",
   "purpose": "Authored animation briefs and render-review requirements. These fields are not native Runway parameters or runtime mouth controls.",
   "characterReferenceDirectory": "../characters",
   "familyDefaults": {
@@ -33,6 +33,8 @@
   "acceptance": {
     "productionStates": [
       "proposed",
+      "generating",
+      "finishing",
       "rendered_needs_review",
       "needs_revision",
       "approved"
@@ -514,14 +516,14 @@
     {
       "id": "reaction-frau-klose-signature-001",
       "family": "reaction",
-      "status": "proposed",
+      "status": "rendered_needs_review",
       "characterId": "frau-klose",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Raise opera glasses, inspect, lower with a critical eyebrow.",
+      "action": "Raise opera glasses with a small shoulder sway, inspect and lower with a critical eyebrow.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "small asymmetric closed smile",
@@ -531,19 +533,36 @@
           0,
           1000
         ]
+      },
+      "bodyEnergy": "restrained",
+      "particleCue": "One subtle glint.",
+      "render": {
+        "sourceTaskId": "74991a89-746a-4800-93cd-4800b84c4f18",
+        "alphaAttemptTaskId": "267f1d2c-8475-4fa4-ba7d-8bd894bb907b",
+        "alphaAttemptUsed": false,
+        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
+        "sourceAudio": "Native source audio discarded.",
+        "encodedDurationMs": 1000,
+        "width": 512,
+        "height": 512,
+        "fps": 24,
+        "frameCount": 24,
+        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "runtimeApproved": false,
+        "reviewNotes": []
       }
     },
     {
       "id": "reaction-herr-berger-signature-001",
       "family": "reaction",
-      "status": "proposed",
+      "status": "needs_revision",
       "characterId": "herr-berger",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Make two delighted claps with the programme tucked under an arm.",
+      "action": "Delighted two-step shuffle and two claps with the programme tucked under an arm.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "warm closed smile",
@@ -553,19 +572,38 @@
           0,
           1000
         ]
+      },
+      "bodyEnergy": "exuberant",
+      "particleCue": "Small heart burst.",
+      "render": {
+        "sourceTaskId": "7a3428ea-5deb-4a17-a789-d530b0c3a40d",
+        "alphaAttemptTaskId": "7b5cedf7-c7ad-4d64-ae7a-c1727ba9aeea",
+        "alphaAttemptUsed": false,
+        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
+        "sourceAudio": "Native source audio discarded.",
+        "encodedDurationMs": 1000,
+        "width": 512,
+        "height": 512,
+        "fps": 24,
+        "frameCount": 24,
+        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "runtimeApproved": false,
+        "reviewNotes": [
+          "Mouth opens during the dance; fails the held-closed policy."
+        ]
       }
     },
     {
       "id": "reaction-alex-signature-001",
       "family": "reaction",
-      "status": "proposed",
+      "status": "rendered_needs_review",
       "characterId": "alex",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Flip one large stage-control switch; a small indicator lights.",
+      "action": "Flip the stage-control switch and make a satisfied small hop as its indicator lights.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "deadpan closed smile",
@@ -575,19 +613,36 @@
           0,
           1000
         ]
+      },
+      "bodyEnergy": "lively",
+      "particleCue": "Two lightning bolts.",
+      "render": {
+        "sourceTaskId": "7e52f4c0-2fbc-4cc3-9e09-18225bf55f00",
+        "alphaAttemptTaskId": "62cd43f1-3844-4de9-bbcd-fe4fa85f3a16",
+        "alphaAttemptUsed": false,
+        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
+        "sourceAudio": "Native source audio discarded.",
+        "encodedDurationMs": 1000,
+        "width": 512,
+        "height": 512,
+        "fps": 24,
+        "frameCount": 24,
+        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "runtimeApproved": false,
+        "reviewNotes": []
       }
     },
     {
       "id": "reaction-maestra-vera-signature-001",
       "family": "reaction",
-      "status": "proposed",
+      "status": "rendered_needs_review",
       "characterId": "maestra-vera",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Give one clear baton upbeat and decisive cut-off.",
+      "action": "Buoyant conductor bounce, baton upbeat and decisive cut-off.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "focused closed smile",
@@ -597,19 +652,36 @@
           0,
           1000
         ]
+      },
+      "bodyEnergy": "buoyant",
+      "particleCue": "Two music notes.",
+      "render": {
+        "sourceTaskId": "811a1f30-cba4-49d0-9bba-f03ed7a7e658",
+        "alphaAttemptTaskId": "f5ad4a6c-d175-4510-b34d-e0c2b3bdc027",
+        "alphaAttemptUsed": false,
+        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
+        "sourceAudio": "Native source audio discarded.",
+        "encodedDurationMs": 1000,
+        "width": 512,
+        "height": 512,
+        "fps": 24,
+        "frameCount": 24,
+        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "runtimeApproved": false,
+        "reviewNotes": []
       }
     },
     {
       "id": "reaction-mira-signature-001",
       "family": "reaction",
-      "status": "proposed",
+      "status": "rendered_needs_review",
       "characterId": "mira",
       "intent": "signature",
-      "durationMs": 1200,
+      "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Lift the chest and sustain one high operatic note.",
+      "action": "Bounce onto tiptoes, lift the chest and sustain one high operatic note.",
       "mouthPlan": {
         "mode": "sustained_vowel",
         "shape": "one rounded O vowel",
@@ -623,27 +695,46 @@
           {
             "phase": "hold_one_shape",
             "fromMs": 150,
-            "toMs": 1050
+            "toMs": 850
           },
           {
             "phase": "close_once",
-            "fromMs": 1050,
-            "toMs": 1200
+            "fromMs": 850,
+            "toMs": 1000
           }
+        ]
+      },
+      "bodyEnergy": "buoyant",
+      "particleCue": "Three rising music notes.",
+      "render": {
+        "sourceTaskId": "c32be35a-f52a-4e4a-8d44-3bfb5d1d38b0",
+        "alphaAttemptTaskId": "882c3e6d-4745-440a-b998-86c5eecd94f8",
+        "alphaAttemptUsed": false,
+        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
+        "sourceAudio": "Native source audio discarded.",
+        "encodedDurationMs": 1000,
+        "width": 512,
+        "height": 512,
+        "fps": 24,
+        "frameCount": 24,
+        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "runtimeApproved": false,
+        "reviewNotes": [
+          "One open-hold-close singing phrase, with later onset and a wider vowel than the precisely rounded O brief."
         ]
       }
     },
     {
       "id": "reaction-ben-signature-001",
       "family": "reaction",
-      "status": "proposed",
+      "status": "needs_revision",
       "characterId": "ben",
       "intent": "signature",
-      "durationMs": 1200,
+      "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Settle the stance and sustain one resonant bass note.",
+      "action": "Plant the feet with a body bounce, puff the chest and sustain one bass note.",
       "mouthPlan": {
         "mode": "sustained_vowel",
         "shape": "one rounded O vowel",
@@ -657,27 +748,46 @@
           {
             "phase": "hold_one_shape",
             "fromMs": 150,
-            "toMs": 1050
+            "toMs": 850
           },
           {
             "phase": "close_once",
-            "fromMs": 1050,
-            "toMs": 1200
+            "fromMs": 850,
+            "toMs": 1000
           }
+        ]
+      },
+      "bodyEnergy": "exuberant",
+      "particleCue": "Three broad rising music notes.",
+      "render": {
+        "sourceTaskId": "0b4612e2-6484-43ce-82bb-2ad63b85f178",
+        "alphaAttemptTaskId": "a6286f56-499a-43e0-bbc5-5affe75fdfa0",
+        "alphaAttemptUsed": false,
+        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
+        "sourceAudio": "Native source audio discarded.",
+        "encodedDurationMs": 1000,
+        "width": 512,
+        "height": 512,
+        "fps": 24,
+        "frameCount": 24,
+        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "runtimeApproved": false,
+        "reviewNotes": [
+          "Sustains one sung vowel but the last frame is still open; closing beat is missing."
         ]
       }
     },
     {
       "id": "reaction-nico-signature-001",
       "family": "reaction",
-      "status": "proposed",
+      "status": "needs_revision",
       "characterId": "nico",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Make one exuberant flourish with the oversized pencil.",
+      "action": "One small joyful leap with an oversized-pencil flourish.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "curious closed smile",
@@ -687,19 +797,38 @@
           0,
           1000
         ]
+      },
+      "bodyEnergy": "exuberant",
+      "particleCue": "One light bulb and two sparkles.",
+      "render": {
+        "sourceTaskId": "eeca7585-28a6-4224-8a49-af0d578dd1b2",
+        "alphaAttemptTaskId": "7bf2d1ff-419f-46b2-aed3-7980ada3e4a3",
+        "alphaAttemptUsed": false,
+        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
+        "sourceAudio": "Native source audio discarded.",
+        "encodedDurationMs": 1000,
+        "width": 512,
+        "height": 512,
+        "fps": 24,
+        "frameCount": 24,
+        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "runtimeApproved": false,
+        "reviewNotes": [
+          "Pencil briefly doubles during the flourish."
+        ]
       }
     },
     {
       "id": "reaction-ines-signature-001",
       "family": "reaction",
-      "status": "proposed",
+      "status": "rendered_needs_review",
       "characterId": "ines",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Listen at the headset, then give a precise standby finger cue.",
+      "action": "Brisk weight shift, listen at the headset and raise a precise standby finger.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "neutral closed line",
@@ -709,19 +838,36 @@
           0,
           1000
         ]
+      },
+      "bodyEnergy": "brisk",
+      "particleCue": "None.",
+      "render": {
+        "sourceTaskId": "e05fd7a5-1d7e-4713-8afd-0983ef79b6a8",
+        "alphaAttemptTaskId": "05bac778-40e7-4e29-b8be-92e78e3727ee",
+        "alphaAttemptUsed": false,
+        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
+        "sourceAudio": "Native source audio discarded.",
+        "encodedDurationMs": 1000,
+        "width": 512,
+        "height": 512,
+        "fps": 24,
+        "frameCount": 24,
+        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "runtimeApproved": false,
+        "reviewNotes": []
       }
     },
     {
       "id": "reaction-karl-signature-001",
       "family": "reaction",
-      "status": "proposed",
+      "status": "rendered_needs_review",
       "characterId": "karl",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Swing the key ring once and give a welcoming nod.",
+      "action": "Welcoming bounce, one key-ring swing and a nod.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "friendly closed smile",
@@ -731,19 +877,36 @@
           0,
           1000
         ]
+      },
+      "bodyEnergy": "buoyant",
+      "particleCue": "Two small key glints.",
+      "render": {
+        "sourceTaskId": "da1a10fb-2bac-45bb-89b7-f753c0bad296",
+        "alphaAttemptTaskId": "8da85cfb-889e-424e-ad82-c78783b32e14",
+        "alphaAttemptUsed": false,
+        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
+        "sourceAudio": "Native source audio discarded.",
+        "encodedDurationMs": 1000,
+        "width": 512,
+        "height": 512,
+        "fps": 24,
+        "frameCount": 24,
+        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "runtimeApproved": false,
+        "reviewNotes": []
       }
     },
     {
       "id": "reaction-toni-signature-001",
       "family": "reaction",
-      "status": "proposed",
+      "status": "rendered_needs_review",
       "characterId": "toni",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Peek over the score and turn one page.",
+      "action": "Pop up over the open score and turn one page.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "small closed smile",
@@ -753,14 +916,60 @@
           0,
           1000
         ]
+      },
+      "bodyEnergy": "lively",
+      "particleCue": "One small light bulb.",
+      "render": {
+        "sourceTaskId": "375cd1e2-7f8c-412f-a972-8bbe20e13bae",
+        "alphaAttemptTaskId": "2054dd00-f93f-41f7-ba0b-7c456e638819",
+        "alphaAttemptUsed": false,
+        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
+        "sourceAudio": "Native source audio discarded.",
+        "encodedDurationMs": 1000,
+        "width": 512,
+        "height": 512,
+        "fps": 24,
+        "frameCount": 24,
+        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "runtimeApproved": false,
+        "reviewNotes": []
       }
     }
   ],
   "productionOrder": [
+    "Recover and finish publishing the ten local signature candidates; review the recorded mouth and prop defects.",
     "Rebrief and review the Ben/Frau Klose theatre scene.",
-    "Review one almost-chibi style frame.",
     "Make the four common-reaction pilots.",
-    "Make one signature reaction for each of the ten characters.",
-    "Consider extending the common intents across the whole cast after pilot approval."
-  ]
+    "Consider extending the common intents after pilot approval."
+  ],
+  "particlePolicy": {
+    "layer": "Consistent flat illustrated symbols composited separately over generated body animation.",
+    "motifs": [
+      "music_note",
+      "lightning",
+      "light_bulb",
+      "heart",
+      "clock",
+      "sparkle"
+    ],
+    "typicalBurstCount": [
+      2,
+      5
+    ],
+    "lifetimeMs": [
+      300,
+      800
+    ],
+    "restrainedException": "One glint or no particles where personality suits.",
+    "bounds": "Contained, clear of faces, hand actions and teaching content."
+  },
+  "signatureBatch": {
+    "date": "2026-12-01",
+    "count": 10,
+    "sourceGeneration": "complete",
+    "localFinishing": "complete",
+    "repositoryMediaUpload": "interrupted_by_workspace_disconnect",
+    "manifest": "signature-generation-batch.json",
+    "runtimeIntegrated": false
+  }
 }

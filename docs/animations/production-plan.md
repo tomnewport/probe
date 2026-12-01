@@ -1,6 +1,6 @@
 # Probe animation production plan
 
-Status: production brief and proposed asset list. Character identities come from [the existing references](../characters/). The matching [production manifest](production-plan.json) records cast, intent, acting and review state. It is not loaded by the app and does not generate media by itself.
+Status: ten signature performances have been generated and locally finished; their repository media upload was interrupted. Scenes and common-reaction pilots remain proposed. Character identities come from [the existing references](../characters/). The matching [production manifest](production-plan.json) records cast, intent, acting and review state. It is not loaded by the app and does not generate media by itself.
 
 ## Two asset families
 
@@ -10,6 +10,12 @@ Status: production brief and proposed asset list. Character identities come from
 | Reaction | A small cue within the app | Almost chibi: large head, tiny body, simple shapes and at most one identifying prop | About 1 second | Real transparency, readable on light and dark backgrounds |
 
 Brief the motion as a **moving illustration**. Each scene has one physical action, one clear reaction and a short hold. Select the movements that tell that story: a bow, hand gesture, glance, eyebrow lift or head tilt. Avoid continuous generic facial performance. Supporting spectators provide context with restrained movement.
+
+## Physical energy and particle effects
+
+Use anticipation, a readable main action and a settle. Jumps, two-step shuffles, tiptoe springs and prop flourishes should suit the character: Berger and Ben can be exuberant, while Frau Klose stays restrained. A held mouth follows the moving head; it does not freeze the body.
+
+Finish with consistent flat music notes, lightning, bulbs, hearts or small glints in the cast palette. A typical short burst has two to five symbols that rise and fade in roughly 300–800 ms; one glint or no particles may suit a restrained cue. Keep effects clear of faces, important gestures and teaching content, inside export bounds and with alpha preserved. The signature batch composites this graphic layer separately over generated body performance.
 
 ## Mouth acting is authored per character
 
@@ -70,22 +76,24 @@ Teaching has explicit screen coordinates: character anchored low on the right; t
 
 ## A signature reaction for every character
 
-`signature` is a fifth reaction intent. The first production set therefore proposes four common-reaction pilots plus ten character signatures. Extending all four common intents across every character can follow style approval; it is not an automatic batch-generation request.
+All ten signature performances have been generated from the canonical neutral references. Four common-reaction pilots remain proposed. See the [generation checkpoint](signature-generation-batch.json) for source task IDs, references, finishing and per-character review notes.
 
-| Character | Signature move | Mouth plan |
-| --- | --- | --- |
-| Frau Klose | Raise opera glasses, inspect, lower with a critical eyebrow | Held asymmetric closed smile |
-| Herr Berger | Two delighted claps, programme tucked under an arm | Held warm closed smile |
-| Alex | Flip a large stage-control switch; a small indicator lights | Held deadpan closed smile |
-| Maestra Vera | A clear baton upbeat and decisive cut-off | Held focused closed smile |
-| Mira | Lift the chest and sustain one high operatic note | Open once, hold one rounded vowel, close once |
-| Ben | Settle the stance and sustain one resonant bass note | Open once, hold one rounded vowel, close once |
-| Nico | One exuberant flourish with the oversized pencil | Held curious closed smile |
-| Ines | Listen at the headset, then give a precise standby finger cue | Held neutral closed mouth |
-| Karl | Swing the key ring once and give a welcoming nod | Held friendly closed smile |
-| Toni | Peek over the score and turn one page | Held small closed smile |
+| Character | Signature motion phrase | Effect | Mouth plan |
+| --- | --- | --- | --- |
+| Frau Klose | Raise opera glasses with a small shoulder sway, inspect and lower with a critical eyebrow. | One subtle glint. | Held closed shape throughout. |
+| Herr Berger | Delighted two-step shuffle and two claps with the programme tucked under an arm. | Small heart burst. | Held closed shape throughout. |
+| Alex | Flip the stage-control switch and make a satisfied small hop as its indicator lights. | Two lightning bolts. | Held closed shape throughout. |
+| Maestra Vera | Buoyant conductor bounce, baton upbeat and decisive cut-off. | Two music notes. | Held closed shape throughout. |
+| Mira | Bounce onto tiptoes, lift the chest and sustain one high operatic note. | Three rising music notes. | Open once, hold one sung vowel, close once. |
+| Ben | Plant the feet with a body bounce, puff the chest and sustain one bass note. | Three broad rising music notes. | Open once, hold one sung vowel, close once. |
+| Nico | One small joyful leap with an oversized-pencil flourish. | One light bulb and two sparkles. | Held closed shape throughout. |
+| Ines | Brisk weight shift, listen at the headset and raise a precise standby finger. | None. | Held closed shape throughout. |
+| Karl | Welcoming bounce, one key-ring swing and a nod. | Two small key glints. | Held closed shape throughout. |
+| Toni | Pop up over the open score and turn one page. | One small light bulb. | Held closed shape throughout. |
 
-Singing is intentional mouth acting, not a conversational exception for the other clips. A visual signature can suggest a loud note without an audio track. Any eventual sung sound is a separately authored asset; no synthetic speech generation is requested by this plan.
+The local exports are silent, one-second 512 × 512 VP9 WebMs with real alpha, transparent PNG posters and metadata. Their format, alpha and bounds checks passed before the workspace disconnected during upload. The binary files and finishing script have **not yet been attached to this branch**. Resume the local upload; do not regenerate the source performances to recover delivery.
+
+Known revisions: Berger opens his mouth during the dance; Ben ends with his sung vowel still open; Nico's pencil briefly doubles. Mira's single singing phrase starts later and uses a wider vowel than the precise O-vowel brief. Complete playback and almost-chibi style acceptance remain pending for the set. No candidate is approved for runtime use.
 
 ## Generation and acceptance
 
