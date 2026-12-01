@@ -393,3 +393,50 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .place-drill-highlight { position: absolute; pointer-events: none; }
 .place-drill-answer { background: var(--accent-soft); outline: 3px solid var(--accent); outline-offset: -3px; }
 .place-drill-tapped { outline: 3px dashed currentColor; outline-offset: -6px; }
+
+/* Dispo-Uhr (minigame) */
+.dispo-level { margin: 0; opacity: 0.75; }
+/* The slip falls from the top of the lane to the bottom as its time runs out (--fall: 0 to 1). */
+.dispo-lane { position: relative; height: 11rem; border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; }
+.dispo-slip {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  top: calc(var(--fall, 0) * (100% - 3.5rem) + 0.5rem);
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: Canvas;
+  color: CanvasText;
+}
+.dispo-time { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dispo-slip[data-outcome='correct'] { outline: 3px solid var(--accent); }
+.dispo-slip[data-outcome='missed'] { border-style: dashed; }
+.dispo-timer { margin: 0; font-variant-numeric: tabular-nums; }
+.dispo-said { margin: 0; min-height: 1.5em; font-size: 1.25rem; }
+.dispo-tiles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dispo-tile { min-height: 48px; min-width: 48px; padding: 0 1rem; font-size: 1.125rem; }
+.dispo-tile[data-used='true'] { opacity: 0.4; }
+.dispo-tile[data-wrong='true'] { text-decoration: line-through; }
+.dispo-tile[data-lesson] { outline: 3px solid var(--accent); background: var(--accent-soft); opacity: 1; }
+.dispo-status { margin: 0; min-height: 1.5em; }
+.dispo-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dispo-actions button { min-height: 48px; }
+@media (prefers-reduced-motion: reduce) {
+  /* No falling: the slip stays put and the lane's bottom edge fills up instead. */
+  .dispo-slip { top: 0.5rem; }
+  .dispo-lane { height: auto; min-height: 4rem; }
+  .dispo-lane::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 0.375rem;
+    width: calc(var(--fall, 0) * 100%);
+    background: var(--accent);
+  }
+}

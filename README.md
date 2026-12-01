@@ -149,6 +149,13 @@ Speed-mode bonus games live in `src/minigames/`. A game implements the `Minigame
 - `runMinigame()` (`runner.ts`) runs a round: it shows the score, and when the game calls `end()` it calls the reward hook (`onReward`, given to `mountSpeed()`) once with `{ gameId, score, endedAt }`, then shows the final score with Play again. Leaving mid-game stops the round without a reward. A round marks the lesson active, so the reload prompt waits.
 - `pickDistractors(answer, candidates, count)` (`distractors.ts`) picks decoys for multiple-choice games: the candidates closest to the answer by Levenshtein distance, after the typed-answer normalisation. The answer itself (in any spelling the grading rules accept) and repeated texts are never offered; ties are broken at random. Pass `text` to compare records (e.g. `(item) => item.de`).
 
+### Dispo-Uhr
+
+`dispoUhr` (`src/minigames/dispo-uhr/`, route `#/speed/dispo-uhr`): calls from a Tagesplan fall down the screen one at a time, a time and what it is for (a rehearsal or appointment from the content's vocab, `CALL_VOCAB_IDS`), and the learner taps the words of the time in the order they are said (`Viertel vor elf`) before the slip lands (`SLIP_MS`, 15 s). A call answered in time scores `SLIP_POINTS` (10) plus one per full second left, and the time is played. A wrong word or a slip that lands misses the call: it is replayed slowly as the lesson (the slip falls again while the answer's words light up in order, `LESSON_WORD_MS` apart, and the time is played at `SLOW_RATE`), then Listen again or Continue. Under reduced motion the slip stays put and a bar fills instead.
+
+- `clock.ts` reads times aloud: the everyday way on a 12-hour clock (`zehn Uhr`, `Viertel nach zehn`, `halb elf`, `Viertel vor elf`; 18:00 is `sechs Uhr`) and the 24-hour way (`achtzehn Uhr dreißig`). A round has three levels of `SLIPS_PER_LEVEL` (4) calls between 09:00 and 22:00, each level's calls in the order of the day: full hours, then quarters and halves (both everyday), then the 24-hour clock. Each call's tiles are its words plus two decoys (the hour either side, the other preposition, another minute), never ones that would make another correct reading of the time.
+- Times are put together in code, so they have no clips: they are played through the shared audio player (`createAudioPlayer`), which falls back to German speech synthesis, at normal speed or slowly.
+
 ## Phrasebook
 
 `src/phrasebook/` renders the Phrasebook screen: every vocab item in `content/bundle.json` (words, set phrases, roles, departments), nouns shown with their article, in German alphabetical order.
