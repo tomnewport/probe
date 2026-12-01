@@ -99,6 +99,16 @@ describe('Probe track', () => {
     }
   })
 
+  it('only has the conductor confirm ("Ja, genau, …") what the learner\'s reply actually said', () => {
+    const [tree] = ofType('conversation')
+    for (const id of tree.itemIds) {
+      for (const reply of conversations.get(id)!.replies ?? []) {
+        const confirmed = /^Ja, genau, ([^.]+)\./.exec(conversations.get(reply.next)!.prompt)?.[1]
+        if (confirmed) expect(reply.label, `${id} -> ${reply.next}`).toContain(confirmed)
+      }
+    }
+  })
+
   it('has listening items for the final rehearsals, a musical rehearsal and a staging rehearsal', () => {
     const listening = ofType('story').flatMap((l) => l.itemIds.map((id) => stories.get(id)!))
     expect(listening.map((s) => s.id)).toEqual([

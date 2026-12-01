@@ -275,7 +275,7 @@
         "vocab.figur",
         "vocab.position",
         "vocab.licht",
-        "vocab.requisite",
+        "vocab.requisit",
         "vocab.zuschauer"
       ],
       "nativeCheck": {
@@ -372,7 +372,7 @@
       "id": "probe.ausgabe.gespraech",
       "title": "Which edition?",
       "type": "conversation",
-      "itemIds": ["conv.probe.ausgabe", "conv.probe.ausgabe-ziffer", "conv.probe.ausgabe-seite"],
+      "itemIds": ["conv.probe.ausgabe", "conv.probe.ausgabe-ziffer", "conv.probe.ausgabe-seite", "conv.probe.ausgabe-takt"],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
@@ -771,7 +771,7 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Orchesterhauptproben",
-      "notes": "OHP on the Dispo: a run with orchestra, costume, make-up and lighting before the GP."
+      "notes": "OHP on the Dispo: a run with orchestra, costume, make-up and lighting before the GP. Many houses write just HP (Hauptprobe)."
     },
     {
       "id": "vocab.generalprobe",
@@ -991,13 +991,13 @@
       "notes": "Im Licht bleiben: to stay in your light."
     },
     {
-      "id": "vocab.requisite",
-      "de": "Requisite",
+      "id": "vocab.requisit",
+      "de": "Requisit",
       "en": ["prop"],
       "partOfSpeech": "noun",
-      "article": "die",
+      "article": "das",
       "plural": "Requisiten",
-      "notes": "Both a single prop and the props department."
+      "notes": "Die Requisite is the props department."
     },
     {
       "id": "vocab.zuschauer",
@@ -1533,7 +1533,7 @@
         "Bei mir gibt es keinen Buchstaben C. Auf welcher Seite ist das?"
       ],
       "replies": [
-        { "label": "Ich habe eine andere Ausgabe.", "next": "conv.probe.ausgabe-ziffer" },
+        { "label": "Ich habe eine andere Ausgabe. Ist das bei Ziffer 17?", "next": "conv.probe.ausgabe-ziffer" },
         { "label": "Auf welcher Seite ist das?", "next": "conv.probe.ausgabe-seite" }
       ]
     },
@@ -1550,7 +1550,14 @@
       "prompt": "Seite 54, zweites System, der dritte Takt.",
       "translation": "Page 54, second system, the third bar.",
       "modelAnswers": ["Danke, ich hab es.", "Ah ja, bei mir ist das Takt 109."],
-      "replies": [{ "label": "Bei mir ist das Takt 109.", "next": "conv.probe.ausgabe-ziffer" }]
+      "replies": [{ "label": "Bei mir ist das Takt 109.", "next": "conv.probe.ausgabe-takt" }]
+    },
+    {
+      "id": "conv.probe.ausgabe-takt",
+      "speaker": "Dirigent",
+      "prompt": "Ja, genau, Takt 109. Bei Ihnen dann ab dem Auftakt zu 109.",
+      "translation": "Yes, exactly, bar 109. So for you, from the upbeat to 109.",
+      "modelAnswers": ["Alles klar, danke.", "Gut, ab dem Auftakt zu 109. Danke."]
     }
   ],
   "stories": [
@@ -1638,7 +1645,7 @@
       "id": "story.probe.musikalisch",
       "title": "Noch einmal ab 12",
       "paragraphs": [
-        "Gut, danke. Wir machen das noch einmal, ab Ziffer 12, zwei Takte danach. Bitte nicht schleppen, das ist im Tempo. Vor „Nacht“ keine Luft, binden Sie bitte durch. Und auf mich schauen, ich gebe Ihnen den Einsatz."
+        "Gut, danke. Wir machen das noch einmal, zwei Takte nach 12. Bitte nicht schleppen, das ist im Tempo. Vor „Nacht“ keine Luft, binden Sie bitte durch. Und auf mich schauen, ich gebe Ihnen den Einsatz."
       ],
       "audioId": "audio.story.probe.musikalisch",
       "questions": [
@@ -1715,7 +1722,7 @@
       "id": "audio.story.probe.musikalisch",
       "file": "audio/probe/musikalisch.mp3",
       "source": "tts",
-      "transcript": "Gut, danke. Wir machen das noch einmal, ab Ziffer 12, zwei Takte danach. Bitte nicht schleppen, das ist im Tempo. Vor „Nacht“ keine Luft, binden Sie bitte durch. Und auf mich schauen, ich gebe Ihnen den Einsatz."
+      "transcript": "Gut, danke. Wir machen das noch einmal, zwei Takte nach 12. Bitte nicht schleppen, das ist im Tempo. Vor „Nacht“ keine Luft, binden Sie bitte durch. Und auf mich schauen, ich gebe Ihnen den Einsatz."
     },
     {
       "id": "audio.story.probe.szenisch",
