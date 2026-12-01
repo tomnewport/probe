@@ -52,21 +52,35 @@ const Example = z.strictObject({
   audioId: Id.optional(),
 })
 
-/** A single grammar pattern: worked examples, then prompts for the learner's own variations. */
+/** How many worked examples a grammar pattern shows. */
+export const PATTERN_EXAMPLES = { min: 2, max: 4 } as const
+/** How many variation prompts a grammar pattern asks. */
+export const PATTERN_VARIATIONS = { min: 6, max: 10 } as const
+
+/**
+ * A single grammar pattern: 2–4 worked examples, then 6–10 prompts for the learner's own
+ * variations.
+ */
 export const GrammarPattern = z.strictObject({
   id: Id,
   title: Text,
   explanation: Text.optional(),
-  examples: z.array(Example).min(1),
+  examples: z.array(Example).min(PATTERN_EXAMPLES.min).max(PATTERN_EXAMPLES.max),
   variations: z
     .array(
       z.strictObject({
+        /**
+         * Unique within the pattern and never changed once published: review history is
+         * keyed by `<pattern id>:<variation id>`, so it survives reordering variations.
+         */
+        id: Id,
         prompt: Text,
         /** Any of these is accepted as correct. */
         answers: Texts,
       }),
     )
-    .min(1),
+    .min(PATTERN_VARIATIONS.min)
+    .max(PATTERN_VARIATIONS.max),
 })
 
 /** One prompt in a conversation tree, with model answers and optional branches. */
@@ -119,12 +133,30 @@ export const ScoreExcerpt = z.strictObject({
 
 export const LessonType = z.enum(['vocab', 'grammar', 'conversation', 'story', 'score'])
 
+/**
+ * Whether a native speaker has checked a lesson's German. `pending` until someone has;
+ * `checked` records who checked it and when.
+ */
+export const NativeCheck = z
+  .strictObject({
+    status: z.enum(['pending', 'checked']),
+    /** Who checked it (name or initials). Required once checked. */
+    by: Text.optional(),
+    /** When it was checked, as `YYYY-MM-DD`. Required once checked. */
+    date: z.iso.date().optional(),
+    notes: Text.optional(),
+  })
+  .refine((c) => c.status !== 'checked' || (c.by !== undefined && c.date !== undefined), {
+    message: 'a checked lesson needs "by" and "date"',
+  })
+
 /** A lesson: an ordered list of records of the kind its type names. */
 export const Lesson = z.strictObject({
   id: Id,
   title: Text,
   type: LessonType,
   itemIds: z.array(Id).min(1),
+  nativeCheck: NativeCheck.optional(),
 })
 
 /** A track (scenario or grammar strand): an ordered list of lessons. */
@@ -155,6 +187,7 @@ export type ConversationNode = z.infer<typeof ConversationNode>
 export type Story = z.infer<typeof Story>
 export type ScoreExcerpt = z.infer<typeof ScoreExcerpt>
 export type LessonType = z.infer<typeof LessonType>
+export type NativeCheck = z.infer<typeof NativeCheck>
 export type Lesson = z.infer<typeof Lesson>
 export type Track = z.infer<typeof Track>
 export type ContentBundle = z.infer<typeof ContentBundle>

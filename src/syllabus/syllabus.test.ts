@@ -29,6 +29,10 @@ class MemoryRepo implements SyllabusRepository {
   }
 }
 
+// Expected overall line, worked out like summary.ts so content changes don't touch these tests.
+const overallText = (done: number, total: number) =>
+  `${Math.floor((done / total) * 100)}% of the course done (${done} of ${total} lessons done)`
+
 const settle = async () => {
   for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0))
 }
@@ -61,7 +65,7 @@ describe('Syllabus screen', () => {
       repo: new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed' }]),
     })
     await settle()
-    expect(text(root().querySelector('.syllabus-overall')!)).toBe('50% of the course done (1 of 2 lessons done)')
+    expect(text(root().querySelector('.syllabus-overall')!)).toBe(overallText(1, bundle.lessons.length))
     const links = trackLinks()
     expect(links.map((a) => a.getAttribute('href'))).toEqual(bundle.tracks.map((t) => `#/syllabus/${t.id}`))
     expect(text(links[0])).toContain('Ankommen')
@@ -88,11 +92,12 @@ describe('Syllabus screen', () => {
     await settle()
     expect(trackLinks().map((a) => a.querySelector('.syllabus-title')!.textContent)).toEqual([
       'Ankommen',
+      'Grammatik',
       'Probe',
       'Grammar',
     ])
-    expect(text(trackLinks()[2])).toContain('1 of 2 lessons done')
-    expect(text(root().querySelector('.syllabus-overall')!)).toBe('20% of the course done (1 of 5 lessons done)')
+    expect(text(trackLinks()[3])).toContain('1 of 2 lessons done')
+    expect(text(root().querySelector('.syllabus-overall')!)).toBe(overallText(1, bundle.lessons.length + 3))
   })
 
   it('tapping a track lists its lessons with their status and focuses the track heading', async () => {

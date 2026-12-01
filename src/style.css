@@ -203,6 +203,11 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .flashcards-card { display: flex; flex-direction: column; gap: 0.5rem; }
 .flashcards-continue { align-self: flex-start; min-height: 48px; }
 .flashcards-listen { align-self: flex-start; min-height: 48px; }
+.pattern-title { margin: 0; font-size: 1.25rem; }
+.pattern-examples ul { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+.pattern-example-de { font-weight: 600; }
+.pattern-example-en { opacity: 0.75; }
+.pattern-start { min-height: 48px; }
 .multiple-choice { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0; border: 0; min-width: 0; }
 .multiple-choice legend { padding: 0; margin-bottom: 0.5rem; }
 .multiple-choice-option { min-height: 48px; text-align: start; }
