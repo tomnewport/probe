@@ -29,11 +29,11 @@
       </section>
       <section data-screen="phrasebook" aria-labelledby="screen-phrasebook-title" hidden>
         <h1 id="screen-phrasebook-title" tabindex="-1">Phrasebook</h1>
-        <p>Words and phrases for reference will appear here.</p>
+        <div id="phrasebook"><p>Loading…</p></div>
       </section>
       <section data-screen="progress" aria-labelledby="screen-progress-title" hidden>
         <h1 id="screen-progress-title" tabindex="-1">Progress</h1>
-        <p>Your progress will appear here.</p>
+        <div id="progress"><p>Loading…</p></div>
       </section>
       <section id="screen-settings" data-screen="settings" aria-labelledby="screen-settings-title" hidden>
         <h1 id="screen-settings-title" tabindex="-1">Settings</h1>
@@ -46,6 +46,8 @@
         <p id="packs-status" role="status">Loading…</p>
         <p id="packs-announcer" class="visually-hidden" role="status"></p>
         <ul id="packs"></ul>
+        <h2>Your progress</h2>
+        <div id="backup"></div>
       </section>
     </main>
     <nav class="tabs" aria-label="Main">

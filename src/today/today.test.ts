@@ -106,7 +106,7 @@ describe('Today screen', () => {
     const titles = [...root().querySelectorAll('.today-card h2')].map((h) => h.textContent)
     expect(titles).toEqual(['Today’s goal', 'Learn', 'Speed drill', 'Reviews'])
     expect(cardText('goal')).toBe(
-      'Today’s goal 1 of 3 done Learn 2 lessons 0 of 2 Clear due reviews Done Tomorrow: Do 10 listening drills',
+      'Today’s goal 1 of 8 done Learn 7 lessons 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
     )
     expect(cardText('learn')).toBe('Learn At the stage door Ankommen · Vocabulary Start')
     expect(cardText('speed')).toBe('Speed drill Speed drills are coming.')
@@ -129,7 +129,7 @@ describe('Today screen', () => {
     mount(new MemoryRepo([], [NOW - 1, NOW, NOW + 1]))
     await settle()
     expect(cardText('reviews')).toBe('Reviews 2 reviews due Review sessions are coming.')
-    expect(cardText('goal')).toContain('0 of 3 done')
+    expect(cardText('goal')).toContain('0 of 8 done')
     expect(cardText('goal')).toContain('Clear due reviews Not yet')
   })
 
@@ -146,15 +146,15 @@ describe('Today screen', () => {
     mount(new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - DAY }]))
     await settle()
     expect(cardText('goal')).toBe(
-      'Today’s goal 1 of 2 done Finish Ankommen Not yet Clear due reviews Done Tomorrow: Do 10 listening drills',
+      'Today’s goal 1 of 8 done Finish Ankommen 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
     )
   })
 
   it('sizes the goal to the daily minutes setting', async () => {
     mount(new MemoryRepo().minutes(60))
     await settle()
-    // The bundle has 2 lessons, so the lessons goal is capped there; listening shows the sizing.
-    expect(cardText('goal')).toContain('Learn 2 lessons 0 of 2')
+    // 60 minutes is 15 lessons, capped at the 12 the bundle has; listening shows the full sizing.
+    expect(cardText('goal')).toContain('Learn 12 lessons 0 of 12')
     expect(cardText('goal')).toContain('Tomorrow: Do 20 listening drills')
   })
 
@@ -164,7 +164,7 @@ describe('Today screen', () => {
     await settle()
     // 25 answers today make 2 whole drills; yesterday's don't count.
     expect(cardText('goal')).toBe(
-      'Today’s goal 3 of 11 done Do 10 listening drills 2 of 10 Clear due reviews Done Tomorrow: Learn 2 lessons',
+      'Today’s goal 3 of 11 done Do 10 listening drills 2 of 10 Clear due reviews Done Tomorrow: Learn 7 lessons',
     )
   })
 
@@ -228,7 +228,7 @@ describe('Today screen', () => {
     setVisibility('visible')
     await settle()
     expect(cardText('goal')).toBe(
-      'Today’s goal 0 of 2 done Do 1 listening drill Not yet Clear due reviews Not yet Tomorrow: Finish Ankommen',
+      'Today’s goal 0 of 2 done Do 1 listening drill Not yet Clear due reviews Not yet Tomorrow: Learn 1 lesson',
     )
     expect(cardText('reviews')).toBe('Reviews 1 review due Review sessions are coming.')
   })
