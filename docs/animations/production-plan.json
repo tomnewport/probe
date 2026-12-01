@@ -1,0 +1,766 @@
+{
+  "schemaVersion": 1,
+  "planStatus": "proposed",
+  "purpose": "Authored animation briefs and render-review requirements. These fields are not native Runway parameters or runtime mouth controls.",
+  "characterReferenceDirectory": "../characters",
+  "familyDefaults": {
+    "scene": {
+      "durationMs": 3000,
+      "transparentBackground": false,
+      "audio": false,
+      "camera": "fixed",
+      "principalCharacterCount": 2,
+      "style": "Moving reward illustration with one physical action, one reaction and a brief hold.",
+      "delivery": "webm_with_poster_and_metadata"
+    },
+    "reaction": {
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "principalCharacterCount": 1,
+      "style": "Almost chibi; large head, tiny body, block colours, one readable gesture and at most one identifying prop.",
+      "reviewHeightPx": [
+        64,
+        96
+      ],
+      "delivery": "alpha_webm_with_poster_and_metadata"
+    }
+  },
+  "mouthModes": {
+    "held_closed": "Hold one drawn closed-mouth contour throughout. It travels with the head; lips, jaw, smile width, teeth and tongue do not independently animate.",
+    "sustained_vowel": "For intentional singing only: open once, hold one vowel shape, close once. No repeated jaw cycles, phoneme sequence or dialogue-like articulation."
+  },
+  "acceptance": {
+    "productionStates": [
+      "proposed",
+      "rendered_needs_review",
+      "needs_revision",
+      "approved"
+    ],
+    "successfulGenerationMeansApproved": false,
+    "approvedStillMeansMotionApproved": false,
+    "mouthReview": "Watch the complete actual render at normal and reduced speed, including background faces. A held-mouth brief must be visually satisfied before export approval.",
+    "singingReview": "Exactly one open-hold-close cycle for one note, without syllabic lip motion.",
+    "reactionReview": "Recognisable at small size; real alpha tested on light and dark; safe gesture bounds; teaching points viewer-upper-left.",
+    "appIntegration": "Select only approved exports with actual media paths. This planning file is not an app asset registry."
+  },
+  "currentPrototype": {
+    "sceneId": "performance-ben-frau-klose-001",
+    "approvedFrameAssetId": "7903a286-8f19-4b68-a86a-2e62085eb477",
+    "approvedFrame": true,
+    "lastRenderTaskId": "6a779c7e-093e-416c-8c11-cd5b0b64007f",
+    "renderedDurationSeconds": 3.041667,
+    "productionStatus": "needs_revision",
+    "mouthReview": "failed",
+    "reviewBasis": "The user reports persistent speech-like mouth movement in the completed render.",
+    "nextSource": "approved_still",
+    "nextMotionReference": "none",
+    "nextAction": "Prepare a fresh image-to-video brief with per-character held mouth shapes and limited physical acting; review before accepting another render."
+  },
+  "scenePlans": [
+    {
+      "id": "performance-ben-frau-klose-001",
+      "family": "scene",
+      "status": "needs_revision",
+      "setting": "performance",
+      "mood": "comedic",
+      "durationMs": 3000,
+      "transparentBackground": false,
+      "loop": false,
+      "audio": false,
+      "story": "Ben makes one self-satisfied bow; Frau Klose gives a delayed dry eyebrow lift or tiny head tilt.",
+      "characters": [
+        {
+          "characterId": "ben",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "self-satisfied closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "frau-klose",
+          "role": "reactor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small asymmetric closed smirk",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "backgroundExtras": {
+        "role": "audience",
+        "principalCast": false,
+        "movement": "Restrained watching and occasional blink.",
+        "mouthPlan": {
+          "mode": "held_closed",
+          "shape": "neutral closed mouths",
+          "independentLipMotion": false,
+          "independentJawMotion": false,
+          "holdMs": [
+            0,
+            3000
+          ]
+        }
+      }
+    },
+    {
+      "id": "rehearsal-vera-mira-001",
+      "family": "scene",
+      "status": "proposed",
+      "setting": "rehearsal",
+      "mood": "triumphant",
+      "durationMs": 3000,
+      "transparentBackground": false,
+      "loop": false,
+      "audio": false,
+      "story": "Vera gives a precise cue; Mira catches it and they exchange satisfied looks.",
+      "characters": [
+        {
+          "characterId": "maestra-vera",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "focused closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "mira",
+          "role": "reactor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "pleased closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "backgroundExtras": null
+    },
+    {
+      "id": "technical-alex-ines-001",
+      "family": "scene",
+      "status": "proposed",
+      "setting": "technical_rehearsal",
+      "mood": "triumphant",
+      "durationMs": 3000,
+      "transparentBackground": false,
+      "loop": false,
+      "audio": false,
+      "story": "Alex restores the spotlight; Ines gives a discreet fist pump.",
+      "characters": [
+        {
+          "characterId": "alex",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "deadpan closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "ines",
+          "role": "reactor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small pleased closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "backgroundExtras": null
+    },
+    {
+      "id": "meeting-nico-ines-001",
+      "family": "scene",
+      "status": "proposed",
+      "setting": "meeting",
+      "mood": "comedic",
+      "durationMs": 3000,
+      "transparentBackground": false,
+      "loop": false,
+      "audio": false,
+      "story": "Nico unrolls an enormous staging plan; Ines checks her watch.",
+      "characters": [
+        {
+          "characterId": "nico",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "curious closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "ines",
+          "role": "reactor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "neutral closed line",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "backgroundExtras": null
+    },
+    {
+      "id": "fitting-ben-nico-001",
+      "family": "scene",
+      "status": "proposed",
+      "setting": "costume_fitting",
+      "mood": "comedic",
+      "durationMs": 3000,
+      "transparentBackground": false,
+      "loop": false,
+      "audio": false,
+      "story": "Ben's crown slips over his eyes; Nico considers it thoughtfully.",
+      "characters": [
+        {
+          "characterId": "ben",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "self-satisfied closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "nico",
+          "role": "reactor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small asymmetric closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "backgroundExtras": null
+    },
+    {
+      "id": "dressing-toni-mira-001",
+      "family": "scene",
+      "status": "proposed",
+      "setting": "dressing_room",
+      "mood": "triumphant",
+      "durationMs": 3000,
+      "transparentBackground": false,
+      "loop": false,
+      "audio": false,
+      "story": "Toni produces the missing score; Mira visibly relaxes.",
+      "characters": [
+        {
+          "characterId": "toni",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small encouraging closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "mira",
+          "role": "reactor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "relieved closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "backgroundExtras": null
+    },
+    {
+      "id": "dinner-berger-ben-001",
+      "family": "scene",
+      "status": "proposed",
+      "setting": "dinner",
+      "mood": "comedic",
+      "durationMs": 3000,
+      "transparentBackground": false,
+      "loop": false,
+      "audio": false,
+      "story": "Herr Berger raises a toast; seated Ben attempts a grand bow.",
+      "characters": [
+        {
+          "characterId": "herr-berger",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "warm closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "ben",
+          "role": "reactor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "self-satisfied closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "backgroundExtras": null
+    },
+    {
+      "id": "arrival-karl-mira-001",
+      "family": "scene",
+      "status": "proposed",
+      "setting": "stage_door",
+      "mood": "triumphant",
+      "durationMs": 3000,
+      "transparentBackground": false,
+      "loop": false,
+      "audio": false,
+      "story": "Karl produces the right key; Mira gives a relieved thumbs-up.",
+      "characters": [
+        {
+          "characterId": "karl",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "friendly closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "mira",
+          "role": "reactor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "relieved closed smile",
+            "independentLipMotion": false,
+            "independentJawMotion": false,
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "backgroundExtras": null
+    }
+  ],
+  "reactionPilots": [
+    {
+      "family": "reaction",
+      "status": "proposed",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "id": "reaction-vera-approval-001",
+      "characterId": "maestra-vera",
+      "intent": "approval",
+      "action": "One small nod and restrained thumbs-up.",
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "warm approving closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "family": "reaction",
+      "status": "proposed",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "id": "reaction-klose-disapproval-001",
+      "characterId": "frau-klose",
+      "intent": "disapproval",
+      "action": "Raise one eyebrow and give one gentle head shake.",
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small asymmetric closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "family": "reaction",
+      "status": "proposed",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "id": "reaction-ines-time-ticking-001",
+      "characterId": "ines",
+      "intent": "time_ticking",
+      "action": "Glance at wrist, then make two small wrist taps.",
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm neutral closed line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "family": "reaction",
+      "status": "proposed",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "id": "reaction-nico-teaching-001",
+      "characterId": "nico",
+      "intent": "teaching",
+      "action": "Point or tap twice with the oversized pencil toward the viewer's upper-left.",
+      "loop": true,
+      "screenAnchor": "bottom_right",
+      "gestureDirection": "viewer_upper_left",
+      "contentSpace": "above and to the left of the character",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    }
+  ],
+  "signaturePlans": [
+    {
+      "id": "reaction-frau-klose-signature-001",
+      "family": "reaction",
+      "status": "proposed",
+      "characterId": "frau-klose",
+      "intent": "signature",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "Raise opera glasses, inspect, lower with a critical eyebrow.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small asymmetric closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "reaction-herr-berger-signature-001",
+      "family": "reaction",
+      "status": "proposed",
+      "characterId": "herr-berger",
+      "intent": "signature",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "Make two delighted claps with the programme tucked under an arm.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "reaction-alex-signature-001",
+      "family": "reaction",
+      "status": "proposed",
+      "characterId": "alex",
+      "intent": "signature",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "Flip one large stage-control switch; a small indicator lights.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "deadpan closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-signature-001",
+      "family": "reaction",
+      "status": "proposed",
+      "characterId": "maestra-vera",
+      "intent": "signature",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "Give one clear baton upbeat and decisive cut-off.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "focused closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "reaction-mira-signature-001",
+      "family": "reaction",
+      "status": "proposed",
+      "characterId": "mira",
+      "intent": "signature",
+      "durationMs": 1200,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "Lift the chest and sustain one high operatic note.",
+      "mouthPlan": {
+        "mode": "sustained_vowel",
+        "shape": "one rounded O vowel",
+        "independentLipArticulation": false,
+        "timeline": [
+          {
+            "phase": "open_once",
+            "fromMs": 0,
+            "toMs": 150
+          },
+          {
+            "phase": "hold_one_shape",
+            "fromMs": 150,
+            "toMs": 1050
+          },
+          {
+            "phase": "close_once",
+            "fromMs": 1050,
+            "toMs": 1200
+          }
+        ]
+      }
+    },
+    {
+      "id": "reaction-ben-signature-001",
+      "family": "reaction",
+      "status": "proposed",
+      "characterId": "ben",
+      "intent": "signature",
+      "durationMs": 1200,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "Settle the stance and sustain one resonant bass note.",
+      "mouthPlan": {
+        "mode": "sustained_vowel",
+        "shape": "one rounded O vowel",
+        "independentLipArticulation": false,
+        "timeline": [
+          {
+            "phase": "open_once",
+            "fromMs": 0,
+            "toMs": 150
+          },
+          {
+            "phase": "hold_one_shape",
+            "fromMs": 150,
+            "toMs": 1050
+          },
+          {
+            "phase": "close_once",
+            "fromMs": 1050,
+            "toMs": 1200
+          }
+        ]
+      }
+    },
+    {
+      "id": "reaction-nico-signature-001",
+      "family": "reaction",
+      "status": "proposed",
+      "characterId": "nico",
+      "intent": "signature",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "Make one exuberant flourish with the oversized pencil.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "curious closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "reaction-ines-signature-001",
+      "family": "reaction",
+      "status": "proposed",
+      "characterId": "ines",
+      "intent": "signature",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "Listen at the headset, then give a precise standby finger cue.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "neutral closed line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "reaction-karl-signature-001",
+      "family": "reaction",
+      "status": "proposed",
+      "characterId": "karl",
+      "intent": "signature",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "Swing the key ring once and give a welcoming nod.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "friendly closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "reaction-toni-signature-001",
+      "family": "reaction",
+      "status": "proposed",
+      "characterId": "toni",
+      "intent": "signature",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "Peek over the score and turn one page.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      }
+    }
+  ],
+  "productionOrder": [
+    "Rebrief and review the Ben/Frau Klose theatre scene.",
+    "Review one almost-chibi style frame.",
+    "Make the four common-reaction pilots.",
+    "Make one signature reaction for each of the ten characters.",
+    "Consider extending the common intents across the whole cast after pilot approval."
+  ]
+}
