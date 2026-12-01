@@ -194,6 +194,7 @@ describe('score excerpt output', () => {
     bars: [{ id: 'm1', n: '1', box: [0, 0, 100, 50], beats: [{ beat: 1, box: [0, 0, 100, 50] }] }],
     rehearsalMarks: [],
     markings: [],
+    words: [],
   }
   const score = { id: 's.a', title: 'A', composer: 'Probe', work: 'A', source: 'Original', rights: 'Original work' }
   const write = (name: string, scores: object[], files: Record<string, string>) => {
