@@ -1,9 +1,9 @@
 import type { Plugin } from 'vite'
 import { readFileSync, statSync } from 'node:fs'
 import { dirname, relative, resolve, isAbsolute } from 'node:path'
-import { loadContentFile } from './validate'
+import { defaultCastDir, loadContentFile } from './validate'
 import { buildPackManifest, contentUrl } from './packs'
-import { loadCast } from '../tts/cast'
+import { appCast, loadCast } from '../tts/cast'
 import { applyGeneratedAudio, FALLBACK_VOICES, planClips } from '../tts/plan'
 import { ScoreMap } from '../score/map'
 
@@ -21,9 +21,6 @@ const isFile = (path: string | undefined) => {
     return false
   }
 }
-
-/** Default cast location: `docs/characters` next to the content folder. */
-const defaultCastDir = (file: string) => resolve(dirname(file), '../docs/characters')
 
 /**
  * Collects every file the app needs from the content folder, keyed by URL relative to the app
@@ -91,11 +88,13 @@ export function collectContentOutput(file: string, castDir = defaultCastDir(file
       json.set(map.url, JSON.stringify(parsed.data))
     }
   })
+  // The validated cast (names, roles, aliases, voices, poses), for showing who speaks.
+  json.set('content/cast.json', JSON.stringify(appCast(cast)))
   return { json, audioPaths, svgPaths, missing }
 }
 
 /**
- * Emits the content bundle, the audio pack manifest, the engraved score excerpts and the audio files into the build
+ * Emits the content bundle, the audio pack manifest, the cast, the engraved score excerpts and the audio files into the build
  * (and serves them from the dev server). JSON is precached by the service worker; audio
  * is only cached when the learner downloads a pack.
  */

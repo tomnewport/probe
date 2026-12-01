@@ -1,5 +1,9 @@
 import { readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
 import { ContentBundle, type LessonType } from './schema'
+import { checkSpeakers } from './cast'
+import { loadCast, type Cast } from '../tts/cast'
+import { FALLBACK_VOICES } from '../tts/plan'
 
 export type ValidationResult =
   | { ok: true; bundle: ContentBundle }
@@ -85,4 +89,20 @@ export function loadContentFile(file: string): ContentBundle {
     throw new Error(`Invalid content in ${file}:\n${result.errors.map((e) => `  - ${e}`).join('\n')}`)
   }
   return result.bundle
+}
+
+/** Default cast location: `docs/characters` next to the content folder. */
+export const defaultCastDir = (file: string) => resolve(dirname(file), '../docs/characters')
+
+/**
+ * Reads and validates the content bundle and the cast sheets, then checks every speaker
+ * against the cast. Throws on invalid content, an invalid cast or an unknown `characterId`;
+ * returns warnings for speakers with no cast match.
+ */
+export function loadContentWithCast(file: string, castDir = defaultCastDir(file)): { bundle: ContentBundle; cast: Cast; warnings: string[] } {
+  const cast = loadCast(castDir, FALLBACK_VOICES.map((v) => v.name))
+  const bundle = loadContentFile(file)
+  const { errors, warnings } = checkSpeakers(bundle, cast)
+  if (errors.length) throw new Error(`Invalid content in ${file}:\n${errors.map((e) => `  - ${e}`).join('\n')}`)
+  return { bundle, cast, warnings }
 }

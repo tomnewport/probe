@@ -98,6 +98,24 @@ describe('renderConversation', () => {
     expect(player.played).toEqual([{ audioId: 'audio.anmelden', text: 'Guten Morgen! Zu wem möchten Sie?' }])
   })
 
+  it('shows a mapped speaker as the character’s name and role, and others as authored', () => {
+    const cast = [
+      {
+        characterId: 'karl',
+        name: 'Karl',
+        role: 'Pförtner',
+        speakerAliases: ['Pförtner'],
+        voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
+        poses: ['neutral'],
+      },
+    ]
+    render({ cast })
+    expect(q('.conversation-speaker').textContent).toBe('Karl · Pförtner')
+    container.replaceChildren()
+    render({ cast, nodes: [{ ...anmelden, speaker: 'KBB', replies: undefined }] })
+    expect(q('.conversation-speaker').textContent).toBe('KBB')
+  })
+
   it('replays the prompt on request, stopping the earlier playing first', () => {
     render()
     expect(player.stop).toHaveBeenCalledOnce()

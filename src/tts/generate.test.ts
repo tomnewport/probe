@@ -13,8 +13,10 @@ const cast: CastMember[] = [
   {
     characterId: 'karl',
     name: 'Karl',
+    role: 'Pförtner',
     speakerAliases: ['Pförtner'],
     voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
+    poses: ['neutral'],
     auditionLine: 'Guten Morgen!',
   },
 ]
