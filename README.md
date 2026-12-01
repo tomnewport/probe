@@ -86,3 +86,11 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 ## Pattern variations
 
 `renderPatternLesson()` in `src/learn/pattern-variation.ts` runs a grammar lesson for one `GrammarPattern`. It opens on the pattern's title, explanation and its examples (German with English); "Start variations" replaces them with the variation prompts, one at a time in the typed-answer field (German). Any of a variation's listed `answers` is accepted. Each variation has an `id`, unique within its pattern and never changed once published; its card id is `<pattern id>:<variation id>`, so review history stays with the right variation when variations are added, removed or reordered. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the answer is shown until Continue (or Enter) and the prompt comes back `REQUEUE_GAP` (3) prompts later, using the flashcards' `FlashcardQueue`. The lesson ends only when every variation has been answered correctly. Content validation requires each grammar pattern to have 2–4 examples and 6–10 variations (`PATTERN_EXAMPLES`, `PATTERN_VARIATIONS` in `src/content/schema.ts`). It is not yet mounted in a lesson route.
+
+## Phrasebook
+
+`src/phrasebook/` renders the Phrasebook screen: every vocab item in `content/bundle.json` (words, set phrases, roles, departments), nouns shown with their article, in German alphabetical order.
+
+- Search matches German (with article and plural) and any English meaning, ignoring case and whitespace. It is umlaut-insensitive: `Pförtner`, `Pfoertner` and `Pfortner` all match, as does `ss` for `ß` (`searchForms()` in `src/phrasebook/search.ts`).
+- Entries whose `audioId` names a clip in the bundle have a Play button, using the flashcards' audio player (the downloaded pack when offline, speech synthesis if the clip can't be played).
+- "Add to review" (`addToReview()` in `src/phrasebook/deck.ts`) adds the item's flashcard cards (`<item id>:de-en` and `<item id>:en-de`) to the review deck, due straight away, so they count in the Today screen's reviews due. Cards already in the deck keep their schedule, and the entry shows "In review".
