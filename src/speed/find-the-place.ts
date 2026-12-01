@@ -65,7 +65,9 @@ export function isAuftakt(map: ScoreMap, index: number): boolean {
  * - `rehearsal`: `Buchstabe A` / `Ziffer 12`, and up to three bars after or two before it
  *   (`Zwei Takte nach Buchstabe A`), never counting into an Auftakt;
  * - `auftakt`: `Vom Auftakt`, if the excerpt opens with one;
- * - `word`: `Bei „Licht“`, for words sung in one bar that occur only once in the excerpt.
+ * - `word`: `Bei „Licht“`, for words sung in only one bar of the excerpt: every time the word
+ *   is sung (in any staff or verse), it lies within that same bar. So several voices singing the
+ *   same word together still give a word anchor.
  */
 export function buildPlaceQuestions(map: ScoreMap): Record<AnchorKind, PlaceQuestion[]> {
   const bars = map.bars
@@ -90,11 +92,17 @@ export function buildPlaceQuestions(map: ScoreMap): Record<AnchorKind, PlaceQues
 
   const auftakt = first === 1 ? [{ kind: 'auftakt' as const, text: 'Vom Auftakt', barId: bars[0].id }] : []
 
-  const seen = new Map<string, number>()
-  for (const w of map.words) seen.set(w.text.toLowerCase(), (seen.get(w.text.toLowerCase()) ?? 0) + 1)
-  const word = map.words
-    .filter((w) => w.bars.length === 1 && seen.get(w.text.toLowerCase()) === 1 && indexOf.has(w.bars[0]))
-    .map((w) => ({ kind: 'word' as const, text: `Bei „${w.text}“`, barId: bars[indexOf.get(w.bars[0])!].id }))
+  // For each word (ignoring case): its first spelling, and every bar any occurrence touches.
+  const sung = new Map<string, { text: string; bars: Set<string> }>()
+  for (const w of map.words) {
+    const key = w.text.toLowerCase()
+    const entry = sung.get(key) ?? { text: w.text, bars: new Set<string>() }
+    for (const n of w.bars) entry.bars.add(n)
+    sung.set(key, entry)
+  }
+  const word = [...sung.values()]
+    .filter((w) => w.bars.size === 1 && indexOf.has([...w.bars][0]))
+    .map((w) => ({ kind: 'word' as const, text: `Bei „${w.text}“`, barId: bars[indexOf.get([...w.bars][0])!].id }))
 
   return { bar, rehearsal, auftakt, word }
 }
@@ -222,6 +230,11 @@ export interface FindThePlaceOptions {
    */
   playInstruction?: (question: PlaceQuestion) => Promise<boolean | void> | boolean | void
   /**
+   * Stops an instruction that is still playing, when the drill is destroyed. Defaults to
+   * cancelling the browser's speech synthesis.
+   */
+  stopInstruction?: () => void
+  /**
    * Where each answer is stored as an attempt: `itemId` is `placeItemId(score.id, asked bar)`,
    * `exerciseType` is `placeExerciseType(kind)` and `answer` is the tapped bar's number.
    */
@@ -240,7 +253,7 @@ export interface FindThePlaceDrill {
   root: HTMLElement
   questions: readonly PlaceQuestion[]
   answers(): readonly PlaceAnswer[]
-  /** Stops the running timer, e.g. when the drill's screen is left. */
+  /** Stops the running timer and any instruction still playing, e.g. when the drill's screen is left. */
   destroy(): void
 }
 
@@ -262,6 +275,7 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
   const now = opts.now ?? (() => performance.now())
   const clock = opts.clock ?? Date.now
   const playInstruction = opts.playInstruction ?? ((q: PlaceQuestion) => speakInstruction(q.text))
+  const stopInstruction = opts.stopInstruction ?? (() => globalThis.speechSynthesis?.cancel())
   const answers: PlaceAnswer[] = []
   const [vx, vy, vw, vh] = map.viewBox
 
@@ -447,8 +461,11 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
       }
     }
 
-    // Replays don't hide the excerpt or reset the timer once it is running.
+    // Replays don't hide the excerpt or reset the timer once it is running. Only the first play
+    // can write the instruction out: a replay that "fails" was usually cut off by the next
+    // "Listen again" (cancelling speech fires `error`), and the learner has heard it by then.
     const play = () => {
+      const first = startedAt === undefined
       void Promise.resolve()
         .then(() => playInstruction(question))
         .then(
@@ -456,7 +473,7 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
           () => false,
         )
         .then((heard) => {
-          if (!heard) showWritten()
+          if (!heard && first) showWritten()
           reveal()
         })
     }
@@ -486,6 +503,11 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
     destroy: () => {
       destroyed = true
       stopTimer()
+      try {
+        stopInstruction()
+      } catch {
+        // Nothing to stop.
+      }
     },
   }
 }

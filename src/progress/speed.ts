@@ -69,6 +69,10 @@ const KNOWN_TYPES: Record<string, string> = {
   'flashcard-de-en': 'Flashcards, German to English',
   'flashcard-en-de': 'Flashcards, English to German',
   listening: 'Listening',
+  'find-the-place:bar': 'Find the place, bar number',
+  'find-the-place:rehearsal': 'Find the place, rehearsal mark',
+  'find-the-place:auftakt': 'Find the place, Auftakt',
+  'find-the-place:word': 'Find the place, word',
 }
 
 /** A readable name for an exercise type: known types by name, others from their id (`speed-drill` → `Speed drill`). */

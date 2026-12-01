@@ -105,6 +105,16 @@ describe('buildPlaceQuestions', () => {
     }
   })
 
+  it('keeps word anchors when several staves sing the same words together', () => {
+    // A second voice singing the same text in the same bars, as in a choral score.
+    const twoStaves: ScoreMap = { ...map, words: [...map.words, ...map.words.map((w) => ({ ...w }))] }
+    expect(pairs(buildPlaceQuestions(twoStaves).word)).toEqual(pairs(all.word))
+    // A word sung in two different bars, by any voice, is still ambiguous.
+    const licht = map.words.find((w) => w.text === 'Licht')!
+    const moved: ScoreMap = { ...map, words: [...map.words, { ...licht, bars: ['5'] }] }
+    expect(pairs(buildPlaceQuestions(moved).word).map(([t]) => t)).not.toContain('Bei „Licht“')
+  })
+
   it('says Ziffer for numbered marks and never counts into an Auftakt', () => {
     expect(markName('12')).toBe('Ziffer 12')
     expect(markName('A')).toBe('Buchstabe A')
@@ -381,6 +391,45 @@ describe('renderFindThePlaceDrill', () => {
     await flush()
     tap(...centre(bar('7')))
     expect(attempts[0].responseMs).toBe(2000)
+  })
+
+  it('does not write the instruction out when a replay is cut off by another replay', async () => {
+    const results: ((heard: boolean) => void)[] = []
+    render({ playInstruction: () => new Promise<boolean>((resolve) => results.push(resolve)) })
+    await flush()
+    results[0](true)
+    await flush()
+    const listen = container.querySelector<HTMLButtonElement>('.place-drill-listen')!
+    listen.click()
+    listen.click()
+    await flush()
+    expect(results).toHaveLength(3)
+    // Cancelling the first replay makes it report failure; the second one finishes.
+    results[1](false)
+    results[2](true)
+    await flush()
+    expect(container.querySelector('.place-drill-said')).toBeNull()
+  })
+
+  it('stops the instruction when the drill is destroyed', async () => {
+    const stopInstruction = vi.fn()
+    const drill = render({ stopInstruction })
+    await flush()
+    drill.destroy()
+    expect(stopInstruction).toHaveBeenCalledOnce()
+  })
+
+  it('cancels speech synthesis on destroy by default', async () => {
+    const cancel = vi.fn()
+    vi.stubGlobal('speechSynthesis', { cancel, speak: () => {} })
+    try {
+      const drill = render()
+      await flush()
+      drill.destroy()
+      expect(cancel).toHaveBeenCalledOnce()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('shows the excerpt even if the instruction fails to play', async () => {
