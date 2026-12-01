@@ -114,7 +114,7 @@ describe('Weg zur Bühne', () => {
     expect(spoken).toHaveLength(2)
   })
 
-  it('scores the right door once walked to it, with a bonus for the time left, then goes on to the next route', () => {
+  it('scores the correct door once walked to it, with a bonus for the time left, then goes on to the next route', () => {
     start()
     // A door has to be reached before it can be tapped.
     door('maske').dispatchEvent(new MouseEvent('click', { bubbles: true }))
@@ -219,6 +219,59 @@ describe('Weg zur Bühne', () => {
     walkTo(doorPoint('maske'))
     tap('maske')
     expect(score()).toBe(ARRIVAL_POINTS + SECONDS)
+  })
+
+  it('drags on from a door hit area under the learner without opening the door', () => {
+    start()
+    map().getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: HOUSE.width * 10, height: HOUSE.height * 10 }) as DOMRect
+    walkTo('gang-1')
+    // The learner's own point lies under the Kantine door's hit area. A touch drag sends
+    // every event to the element it went down on (implicit capture), then a click there.
+    const hit = door('kantine').querySelector('.wzb-door-hit')!
+    const pointer = (type: string, x: number, y: number) =>
+      hit.dispatchEvent(new MouseEvent(type, { clientX: x * 10, clientY: y * 10, bubbles: true }))
+    pointer('pointerdown', 7, 2.5)
+    expect(at()).toBe('gang-1')
+    for (let x = 7; x <= 10.5; x += 0.5) pointer('pointermove', x, 2.5)
+    pointer('pointerup', 10.5, 2.5)
+    pointer('click', 10.5, 2.5)
+    expect(at()).toBe('gang-2')
+    expect(lives()).toBe(`Lives: ${LIVES}`)
+    expect(message()).toBe('Doors here: Maske.')
+    // A drag that wanders off and comes back to the door it started on doesn't open it either.
+    walkTo('gang-1')
+    pointer('pointerdown', 7, 2.5)
+    pointer('pointermove', 7, 3.5)
+    pointer('pointermove', 7, 2.5)
+    pointer('pointerup', 7, 2.5)
+    pointer('click', 7, 2.5)
+    expect(at()).toBe('gang-1')
+    expect(lives()).toBe(`Lives: ${LIVES}`)
+    // A still tap there (or a jitter of a few pixels) opens it.
+    pointer('pointerdown', 7, 2.5)
+    pointer('pointermove', 7.2, 2.4)
+    pointer('pointerup', 7.2, 2.4)
+    pointer('click', 7.2, 2.4)
+    expect(message()).toMatch(/^Wrong door: Kantine/)
+    expect(lives()).toBe('Lives: 2')
+  })
+
+  it('does not walk the learner to a distant door on a tap with a slight jitter', () => {
+    start()
+    map().getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: HOUSE.width * 10, height: HOUSE.height * 10 }) as DOMRect
+    const d = doorPosition(HOUSE, HOUSE.rooms.find((r) => r.id === 'maske')!)
+    const hit = door('maske').querySelector('.wzb-door-hit')!
+    const pointer = (type: string, x: number, y: number) =>
+      hit.dispatchEvent(new MouseEvent(type, { clientX: x * 10, clientY: y * 10, bubbles: true }))
+    pointer('pointerdown', d.x, d.y)
+    pointer('pointermove', d.x + 0.2, d.y + 0.1)
+    pointer('pointerup', d.x + 0.2, d.y + 0.1)
+    pointer('click', d.x + 0.2, d.y + 0.1)
+    expect(at()).toBe(HOUSE.start)
+    expect(message()).toBe('Walk to the door first: Maske.')
+    expect(lives()).toBe(`Lives: ${LIVES}`)
   })
 
   it('gives each door a hit area of at least 2.4 map units', () => {

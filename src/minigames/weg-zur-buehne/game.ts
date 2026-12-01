@@ -7,7 +7,7 @@ import { doorPosition, dragTo, stepInDirection } from './map'
 export const LIVES = 3
 /** Seconds from the Inspizient's call to reach the door. */
 export const SECONDS = 30
-/** Points for reaching the right door, plus one per whole second left. */
+/** Points for reaching the correct door, plus one per whole second left. */
 export const ARRIVAL_POINTS = 10
 /** Points taken away the first time a phrase is tapped for its translation. */
 export const TRANSLATION_COST = 2
@@ -46,6 +46,8 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
 const SVG = 'http://www.w3.org/2000/svg'
 /** Side of a door's square hit area, in map units. */
 const DOOR_HIT = 2.4
+/** How far (map units) a pointer that went down on a door must move before it drags. */
+const DOOR_DRAG_START = 0.5
 const KEYS: Record<string, [number, number]> = {
   ArrowUp: [0, -1],
   ArrowDown: [0, 1],
@@ -55,7 +57,7 @@ const KEYS: Record<string, [number, number]> = {
 
 /**
  * Weg zur Bühne: the Inspizient calls you somewhere in the house and the Pförtner tells
- * you the way. Drag along the corridors (or use the arrow keys) and tap the right door
+ * you the way. Drag along the corridors (or use the arrow keys) and tap the correct door
  * before the countdown runs out. A later level gives stage directions "von der Bühne aus
  * gesehen".
  */
@@ -87,6 +89,9 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
   let timer: ReturnType<typeof setInterval> | undefined
   let over = false
   let dragging = false
+  // A drag that starts on a door: where the pointer went down and where the learner stood,
+  // so a jitter doesn't walk and a drag that ends back on the door doesn't open it.
+  let doorDrag: { x: number; y: number; from: string; started: boolean } | null = null
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string) => {
     const node = doc.createElement(tag)
@@ -175,7 +180,12 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
         height: d.vertical ? 1 : 0.3,
       }),
     )
-    door.addEventListener('click', () => tapDoor(room.id))
+    door.addEventListener('click', () => {
+      // The end of a drag that started on this door is not a tap on it.
+      const moved = doorDrag !== null && (doorDrag.started || doorDrag.from !== position)
+      doorDrag = null
+      if (!moved) tapDoor(room.id)
+    })
     door.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault()
@@ -340,14 +350,26 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
   }
   const follow = (e: PointerEvent) => {
     const p = toMap(e)
-    if (p) moveTo(dragTo(house, position, p.x, p.y))
+    if (!p) return
+    if (doorDrag && !doorDrag.started) {
+      // A still tap on a door must not walk the learner there: follow only a real drag.
+      if (Math.hypot(p.x - doorDrag.x, p.y - doorDrag.y) < DOOR_DRAG_START) return
+      doorDrag.started = true
+    }
+    moveTo(dragTo(house, position, p.x, p.y))
   }
   svg.addEventListener('pointerdown', (e) => {
     if (over) return
-    // A tap on a door only opens it: it must not walk the learner there. (Capturing the
-    // pointer would also send the click to the map instead of the door.)
-    if (e.target instanceof Element && e.target.closest('.wzb-door')) return
     dragging = true
+    doorDrag = null
+    if (e.target instanceof Element && e.target.closest('.wzb-door')) {
+      // Every corridor point but the stage door lies under a door's hit area, so a drag
+      // often starts on one. Don't walk on the down (a tap only opens the door) and don't
+      // capture the pointer (that would send the click to the map instead of the door).
+      const p = toMap(e)
+      doorDrag = { x: p?.x ?? 0, y: p?.y ?? 0, from: position, started: !p }
+      return
+    }
     try {
       svg.setPointerCapture?.(e.pointerId)
     } catch {
