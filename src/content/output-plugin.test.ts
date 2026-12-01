@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { build, type Rollup } from 'vite'
 import { collectContentOutput, contentOutput } from './output-plugin'
 
@@ -127,20 +128,6 @@ describe('generated TTS clips in the build', async () => {
     return { assets, pf, vocab }
   }
 
-  it('emits the validated cast, without the generator-only audition lines', async () => {
-    const { assets } = await buildTts(tts)
-    const cast = JSON.parse(String(assets.get('content/cast.json')))
-    expect(cast).toHaveLength(10)
-    expect(cast.find((c: { characterId: string }) => c.characterId === 'karl')).toEqual({
-      characterId: 'karl',
-      name: 'Karl',
-      role: 'Pförtner',
-      speakerAliases: ['Karl', 'Pförtner', 'Pfoertner', 'Porter', 'Stage door keeper'],
-      voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
-      poses: ['neutral', 'action', 'reward'],
-    })
-  })
-
   it('puts generated clips into the track pack as tts, next to recordings', async () => {
     const { assets, pf, vocab } = await buildTts(tts)
     expect(JSON.parse(String(assets.get('content/packs.json'))).packs[0].files).toEqual(
@@ -218,5 +205,21 @@ describe('score excerpt output', () => {
     expect(() => collectContentOutput(invalid)).toThrow(/scores\.0\.map: invalid score map/)
     const malformed = write('malformed', [{ ...score, map: 'scores/a/map.json' }], { 'scores/a/map.json': '{"bars": [' })
     expect(() => collectContentOutput(malformed)).toThrow(/scores\.0\.map: invalid JSON in scores\/a\/map\.json/)
+  })
+})
+
+describe('the cast in the build output', () => {
+  it('emits the validated cast as content/cast.json, without the generator-only audition lines', () => {
+    const { json } = collectContentOutput(fileURLToPath(new URL('../../content/bundle.json', import.meta.url)))
+    const cast = JSON.parse(json.get('content/cast.json')!)
+    expect(cast).toHaveLength(10)
+    expect(cast.find((c: { characterId: string }) => c.characterId === 'karl')).toEqual({
+      characterId: 'karl',
+      name: 'Karl',
+      role: 'Pförtner',
+      speakerAliases: ['Karl', 'Pförtner', 'Pfoertner', 'Porter', 'Stage door keeper'],
+      voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
+      poses: ['neutral', 'action', 'reward'],
+    })
   })
 })
