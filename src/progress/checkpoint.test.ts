@@ -5,6 +5,7 @@ import type { SyllabusContent } from '../syllabus/syllabus'
 import {
   CHORD_HZ,
   PULSE_PATTERN,
+  browserRewardEnvironment,
   buildCheckpoint,
   createRewards,
   formatSeconds,
@@ -176,6 +177,43 @@ describe('createRewards', () => {
       },
     )
     expect(() => (broken.chord(), broken.pulse())).not.toThrow()
+  })
+})
+
+describe('browserRewardEnvironment', () => {
+  it('calls navigator.vibrate with navigator as `this`, through createRewards', () => {
+    const navigator = {
+      vibrate: vi.fn(function (this: unknown, _pattern: number[]) {
+        // The real method throws "Illegal invocation" when detached from navigator.
+        if (this !== navigator) throw new TypeError('Illegal invocation')
+        return true
+      }),
+    }
+    const win = { navigator } as unknown as Window
+    const env = browserRewardEnvironment(win)
+    createRewards({ sound: false, haptics: true }, env).pulse()
+    expect(navigator.vibrate).toHaveBeenCalledTimes(1)
+    expect(navigator.vibrate.mock.contexts[0]).toBe(navigator)
+    expect(navigator.vibrate).toHaveBeenCalledWith([...PULSE_PATTERN])
+  })
+
+  it('builds the audio context from window.AudioContext', () => {
+    const audio = fakeAudio()
+    const AudioContext = vi.fn(function () {
+      return audio.create()
+    })
+    const win = { AudioContext, navigator: {} } as unknown as Window
+    const env = browserRewardEnvironment(win)
+    expect(AudioContext).not.toHaveBeenCalled()
+    createRewards({ sound: true, haptics: false }, env).chord()
+    expect(AudioContext).toHaveBeenCalledTimes(1)
+    expect(audio.oscillators).toHaveLength(CHORD_HZ.length)
+  })
+
+  it('leaves both fields undefined when the APIs are missing', () => {
+    const env = browserRewardEnvironment({ navigator: {} } as unknown as Window)
+    expect(env.createAudioContext).toBeUndefined()
+    expect(env.vibrate).toBeUndefined()
   })
 })
 
