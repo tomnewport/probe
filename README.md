@@ -67,9 +67,10 @@ New versions are not activated automatically: the app shows a "Reload" prompt so
 
 ## Today
 
-`src/today/` renders the Today screen each time it is shown: progress on today's goal, then one card each for the next Learn lesson, a Speed drill and the reviews due. `planToday()` (`src/today/plan.ts`) works the plan out from the content bundle, the progress records and `dueCount()`, taking the time as an argument.
+`src/today/` renders the Today screen each time it is shown: progress on today's goal and tomorrow's, then one card each for the next Learn lesson, a Speed drill and the reviews due. `planToday()` (`src/today/plan.ts`) works the plan out from the content bundle, the progress records, `dueCount()`, the daily minutes and today's listening answers, taking the time as an argument.
 
-- Until rotating goals (#21) exist, the goal is fixed: one Learn lesson (a lesson whose `completedAt` falls on today, local time) plus clearing the reviews due. The Speed drill joins it once drills exist (#35).
+- The goal rotates daily (`src/today/goals.ts`): days alternate, by local calendar date, between a number of Learn lessons and a number of listening drills, so tomorrow's goal (shown under today's) is the alternative. On a lessons day, if a started track's remaining lessons fit in the day and fill at least half of it, the goal is "Finish <track>" instead. A lessons goal never asks for more lessons than the course has left. Clearing the reviews due is part of every day's goal. The goal is fixed from progress at the start of the day, so it doesn't change while the learner works through it.
+- Goals are sized to the daily minutes setting (`dailyMinutes`, chosen in Settings: 15, 30, 45 or 60; default 30, the low end of the 30–60 min/day target), at `LESSON_MINUTES` (4) per lesson and `LISTENING_DRILL_MINUTES` (3) per drill, at least one. A lesson counts when its `completedAt` falls on today (local time); a listening drill is every `LISTENING_DRILL_ANSWERS` (10) listening answers (attempts with `exerciseType: 'listening'`) today.
 - The Learn card offers the first lesson in course order (track order, then lesson order) that isn't completed, and starts or continues it in one tap through `#/syllabus/<lesson id>`.
 - Speed drills and review sessions aren't built yet, so those cards say so instead of offering a start; the review count is real.
 
@@ -145,7 +146,7 @@ Variation prompts are in English, with the words to use in brackets, so that the
 
 ## Checkpoint
 
-`renderCheckpoint()` in `src/progress/checkpoint.ts` renders the short break screen shown after a lesson: "Lesson complete", the correct count (correct answers out of all answers given), the average response time over those answers, progress on today's goal (from `planToday()`, so it counts the lesson just completed) and a one-tap link to the next lesson. `loadCheckpoint(content, repo, attempts, now)` builds its data from the lesson's attempts and the learner's progress and reviews due; mark the lesson completed first.
+`renderCheckpoint()` in `src/progress/checkpoint.ts` renders the short break screen shown after a lesson: "Lesson complete", the correct count (correct answers out of all answers given), the average response time over those answers, progress on today's goal (from `planToday()`, so it counts the lesson just completed) and a one-tap link to the next lesson. `loadCheckpoint(content, repo, attempts, now)` builds its data from the lesson's attempts and the learner's progress, reviews due and `dailyMinutes` setting, so the goal matches the Today screen's; mark the lesson completed first.
 
 It enters with a short animation (skipped under `prefers-reduced-motion`) and plays a reward through a `Rewards` object: a soft major chord (Web Audio) and a short haptic pulse (Vibration API). `createRewards(settings, browserRewardEnvironment())` makes each a silent no-op when its toggle is off or the API is missing. `loadRewardSettings(repo)` reads the toggles from the `sound` and `haptics` settings; each is on unless stored as `false`. The Settings toggles and the shared haptics and sound helper come with #17. Like the lesson types, the checkpoint is not yet mounted after a lesson.
 

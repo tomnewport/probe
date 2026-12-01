@@ -9,6 +9,7 @@ import { mountPhrasebook } from './phrasebook/phrasebook'
 import { mountProgress } from './progress/progress'
 import { mountSyllabus } from './syllabus/syllabus'
 import { mountToday } from './today/today'
+import { mountDailyMinutesSetting } from './today/daily-minutes-setting'
 import { AUDIO_CACHE } from './offline/audio-packs'
 import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
@@ -87,6 +88,9 @@ installBtn.addEventListener('click', async () => {
 addEventListener('appinstalled', () => {
   installBtn.hidden = true
 })
+
+// Settings: daily practice minutes, which size Today's goal.
+void mountDailyMinutesSetting($('daily-minutes'), repo)
 
 // Settings: ask the browser not to evict cached content under storage pressure, and show the result.
 requestPersistence(navigator.storage).then((result) => {
