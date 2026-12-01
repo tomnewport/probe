@@ -83,6 +83,26 @@ describe('createAudioPlayer', () => {
     expect(speak).toHaveBeenCalledWith('die Probebühne')
   })
 
+  it('stops what is playing on stop(), settling its promise without falling back to speech', async () => {
+    const speak = vi.fn()
+    const stop = vi.fn()
+    const rejects: ((e: Error) => void)[] = []
+    const play = createAudioPlayer({
+      clips: [clip],
+      base: '/',
+      playUrl: () => new Promise<void>((_, reject) => rejects.push(reject)),
+      speak,
+      stop,
+    })
+    const playing = play({ audioId: clip.id, text: 'der Pförtner' })
+    play.stop()
+    expect(stop).toHaveBeenCalledTimes(2)
+    await expect(playing).resolves.toBeUndefined()
+    rejects[0](new Error('aborted'))
+    await Promise.resolve()
+    expect(speak).not.toHaveBeenCalled()
+  })
+
   it('by default pauses the previous audio element and cancels speech', async () => {
     const played: FakeAudio[] = []
     class FakeAudio extends EventTarget {

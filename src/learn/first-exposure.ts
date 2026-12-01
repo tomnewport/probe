@@ -13,6 +13,12 @@ import type { TypedAnswerResult } from './typed-answer'
  */
 export type PlayAudio = (word: { audioId?: string; text: string }) => void | Promise<void>
 
+/** What `createAudioPlayer` returns: a `PlayAudio` that also stops whatever is playing. */
+export type AudioPlayer = ((word: { audioId?: string; text: string }) => Promise<void>) & {
+  /** Stops the clip or speech that is playing and settles its promise, without a fallback. */
+  stop(): void
+}
+
 /** The parts of `speechSynthesis` used here, injectable for tests. */
 export interface SpeechLike {
   cancel(): void
@@ -65,9 +71,9 @@ export interface AudioPlayerOptions {
  * downloaded audio pack when offline), and falls back to speech synthesis when the word
  * has no clip or the clip can't be played (e.g. its pack isn't downloaded and the app is
  * offline). It returns a promise that resolves when the word has finished playing, or
- * as soon as a newer word stops it; it never rejects.
+ * as soon as a newer word (or `stop()`) stops it; it never rejects.
  */
-export function createAudioPlayer(opts: AudioPlayerOptions): (word: { audioId?: string; text: string }) => Promise<void> {
+export function createAudioPlayer(opts: AudioPlayerOptions): AudioPlayer {
   const clips = new Map(opts.clips.map((c) => [c.id, c]))
   let audio: HTMLAudioElement | undefined
   const playUrl =
@@ -96,7 +102,7 @@ export function createAudioPlayer(opts: AudioPlayerOptions): (word: { audioId?: 
   let latest = 0
   // Settles the previous word's promise when a newer word stops it.
   let supersede: () => void = () => {}
-  return ({ audioId, text }) => {
+  const play = ({ audioId, text }: { audioId?: string; text: string }) => {
     const request = ++latest
     supersede()
     stop()
@@ -109,6 +115,13 @@ export function createAudioPlayer(opts: AudioPlayerOptions): (word: { audioId?: 
       : Promise.resolve(speak(text))
     return Promise.race([playing.then(() => undefined), superseded]).catch(() => undefined)
   }
+  return Object.assign(play, {
+    stop() {
+      latest++
+      supersede()
+      stop()
+    },
+  })
 }
 
 export interface MultipleChoiceOptions {

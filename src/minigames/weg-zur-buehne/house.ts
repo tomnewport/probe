@@ -5,6 +5,10 @@
  * The plan has the audience (Zuschauerraum) at the bottom, so a singer on stage faces
  * down the map: their left, "von der Bühne aus gesehen", is the map's right.
  *
+ * The spoken lines (the Inspizient's calls and the Pförtner's directions) are in the content
+ * bundle (`lines` in `content/bundle.json`), so they get generated voices like other content;
+ * routes refer to them by id.
+ *
  * German text here needs a native-speaker check, as all content does (#6).
  */
 
@@ -59,10 +63,10 @@ export interface Route {
   level: number
   /** The room whose door ends the route. */
   target: string
-  /** The Inspizient's call over the backstage speakers. */
-  call: Phrase
-  /** The Pförtner's directions, in order. */
-  directions: readonly Phrase[]
+  /** The Inspizient's call over the backstage speakers: a spoken line id in the content bundle. */
+  call: string
+  /** The Pförtner's directions, in order: spoken line ids in the content bundle. */
+  directions: readonly string[]
 }
 
 /** What each level after the first practises, shown when it starts. */
@@ -112,13 +116,9 @@ export const HOUSE: HouseMap = {
   ],
 }
 
-const toStage: Phrase = { de: 'Frau Neumann, bitte zur Bühne!', en: 'Ms Neumann to the stage, please!' }
-const leftToTheEnd: Phrase = {
-  de: 'Gehen Sie hier links den Gang entlang bis zum Ende.',
-  en: 'Go left along the corridor here, all the way to the end.',
-}
-const thenRight: Phrase = { de: 'Dann biegen Sie rechts ab.', en: 'Then turn right.' }
-const straightOn: Phrase = { de: 'Gehen Sie hier geradeaus.', en: 'Go straight on here.' }
+/** Spoken line ids in the content bundle. */
+const call = (slug: string) => `weg-zur-buehne.call.${slug}`
+const direction = (slug: string) => `weg-zur-buehne.direction.${slug}`
 
 /**
  * Every route starts at the stage door, where you come in facing down the map: the
@@ -129,91 +129,56 @@ export const ROUTES: readonly Route[] = [
     id: 'maske',
     level: 1,
     target: 'maske',
-    call: { de: 'Frau Neumann, bitte in die Maske!', en: 'Ms Neumann to make-up, please!' },
-    directions: [
-      { de: 'Gehen Sie hier links den Gang entlang.', en: 'Go left along the corridor here.' },
-      { de: 'Die Maske ist die zweite Tür links.', en: 'Make-up is the second door on the left.' },
-    ],
+    call: call('maske'),
+    directions: [direction('links-gang'), direction('maske-zweite-links')],
   },
   {
     id: 'probebuehne',
     level: 1,
     target: 'probebuehne',
-    call: { de: 'Frau Neumann, bitte zur Probebühne!', en: 'Ms Neumann to the rehearsal stage, please!' },
-    directions: [
-      leftToTheEnd,
-      { de: 'Die Probebühne ist dort auf der linken Seite.', en: 'The rehearsal stage is there on the left.' },
-    ],
+    call: call('probebuehne'),
+    directions: [direction('links-bis-ende'), direction('probebuehne-links')],
   },
   {
     id: 'schneiderei',
     level: 1,
     target: 'schneiderei',
-    call: {
-      de: 'Frau Neumann, bitte zur Anprobe in die Schneiderei!',
-      en: 'Ms Neumann to the costume workshop for a fitting, please!',
-    },
-    directions: [
-      leftToTheEnd,
-      thenRight,
-      { de: 'Die Schneiderei ist die erste Tür links.', en: 'The costume workshop is the first door on the left.' },
-    ],
+    call: call('schneiderei'),
+    directions: [direction('links-bis-ende'), direction('dann-rechts'), direction('schneiderei-erste-links')],
   },
   {
     id: 'ballettsaal',
     level: 1,
     target: 'ballettsaal',
-    call: { de: 'Frau Neumann, bitte in den Ballettsaal!', en: 'Ms Neumann to the ballet studio, please!' },
-    directions: [
-      leftToTheEnd,
-      thenRight,
-      { de: 'Der Ballettsaal ist die zweite Tür links.', en: 'The ballet studio is the second door on the left.' },
-    ],
+    call: call('ballettsaal'),
+    directions: [direction('links-bis-ende'), direction('dann-rechts'), direction('ballettsaal-zweite-links')],
   },
   {
     id: 'requisite',
     level: 1,
     target: 'requisite',
-    call: { de: 'Frau Neumann, bitte in die Requisite!', en: 'Ms Neumann to the props department, please!' },
-    directions: [
-      straightOn,
-      { de: 'Die Requisite ist die zweite Tür rechts.', en: 'The props department is the second door on the right.' },
-    ],
+    call: call('requisite'),
+    directions: [direction('geradeaus'), direction('requisite-zweite-rechts')],
   },
   {
     id: 'buehne',
     level: 1,
     target: 'auftritt-a',
-    call: toStage,
-    directions: [
-      straightOn,
-      { de: 'Der Auftritt ist die erste Tür links.', en: 'The stage entrance is the first door on the left.' },
-    ],
+    call: call('buehne'),
+    directions: [direction('geradeaus'), direction('auftritt-erste-links')],
   },
   {
     id: 'auftritt-von-links',
     level: 2,
     target: 'auftritt-b',
-    call: toStage,
-    directions: [
-      {
-        de: 'Sie treten von links auf, von der Bühne aus gesehen.',
-        en: 'You make your entrance from the left, as seen from the stage.',
-      },
-      { de: 'Also links, wenn Sie zum Publikum schauen.', en: 'So on your left when you face the audience.' },
-    ],
+    call: call('buehne'),
+    directions: [direction('von-links'), direction('also-links')],
   },
   {
     id: 'auftritt-von-rechts',
     level: 2,
     target: 'auftritt-a',
-    call: toStage,
-    directions: [
-      {
-        de: 'Sie treten von rechts auf, von der Bühne aus gesehen.',
-        en: 'You make your entrance from the right, as seen from the stage.',
-      },
-      { de: 'Also rechts, wenn Sie zum Publikum schauen.', en: 'So on your right when you face the audience.' },
-    ],
+    call: call('buehne'),
+    directions: [direction('von-rechts'), direction('also-rechts')],
   },
 ]

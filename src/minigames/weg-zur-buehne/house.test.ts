@@ -1,6 +1,17 @@
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { loadContentFile } from '../../content/validate'
+import { loadCast } from '../../tts/cast'
+import { FALLBACK_VOICES, planClips } from '../../tts/plan'
 import { HOUSE, LEVEL_TITLES, ROUTES } from './house'
 import { doorPosition, dragTo, neighbours, stepInDirection } from './map'
+
+const bundle = loadContentFile(fileURLToPath(new URL('../../../content/bundle.json', import.meta.url)))
+const line = (id: string) => {
+  const found = bundle.lines.find((l) => l.id === id)
+  if (!found) throw new Error(`no spoken line "${id}" in content/bundle.json`)
+  return found
+}
 
 describe('Weg zur Bühne house', () => {
   const pointIds = HOUSE.points.map((p) => p.id)
@@ -33,8 +44,9 @@ describe('Weg zur Bühne house', () => {
     expect(new Set(ids).size).toBe(ids.length)
     for (const route of ROUTES) {
       expect(HOUSE.rooms.map((r) => r.id)).toContain(route.target)
-      expect(route.call.de && route.call.en).toBeTruthy()
+      expect(line(route.call).de && line(route.call).en).toBeTruthy()
       expect(route.directions.length).toBeGreaterThan(0)
+      for (const id of route.directions) expect(line(id).de && line(id).en).toBeTruthy()
     }
   })
 
@@ -48,14 +60,43 @@ describe('Weg zur Bühne house', () => {
     expect(audience.y).toBeGreaterThan(stage.y)
     const middle = stage.x + stage.w / 2
     for (const route of level2) {
-      expect(route.directions.some((d) => d.de.includes('von der Bühne aus gesehen'))).toBe(true)
+      expect(route.directions.some((d) => line(d).de.includes('von der Bühne aus gesehen'))).toBe(true)
       const room = HOUSE.rooms.find((r) => r.id === route.target)!
       expect(room.de).toBe('Auftritt')
-      const side = route.directions[0].de.includes('von links') ? 'left' : 'right'
+      const side = line(route.directions[0]).de.includes('von links') ? 'left' : 'right'
       expect(room.x + room.w / 2 > middle ? 'left' : 'right').toBe(side)
     }
     // Both stage entrances look the same on the map: only the directions tell them apart.
     expect(HOUSE.rooms.filter((r) => r.de === 'Auftritt')).toHaveLength(2)
+  })
+})
+
+describe('Weg zur Bühne spoken lines', () => {
+  const calls = new Set(ROUTES.map((r) => r.call))
+  const directions = new Set(ROUTES.flatMap((r) => r.directions))
+  const audio = new Map(bundle.audio.map((a) => [a.id, a]))
+
+  it('has every call spoken by the Inspizient and every direction by the Pförtner, each with its own generated clip', () => {
+    for (const id of calls) expect(line(id).speaker).toBe('Inspizient')
+    for (const id of directions) expect(line(id).speaker).toBe('Pförtner')
+    const audioIds = [...calls, ...directions].map((id) => line(id).audioId)
+    expect(new Set(audioIds).size).toBe(audioIds.length)
+    for (const id of audioIds) expect(audio.get(id!)?.source).toBe('tts')
+  })
+
+  it('has no spoken lines for the game that no route uses', () => {
+    const used = new Set([...calls, ...directions])
+    expect(bundle.lines.filter((l) => l.id.startsWith('weg-zur-buehne.') && !used.has(l.id))).toEqual([])
+  })
+
+  it('gets Ines’s voice for the calls and Karl’s for the directions when the audio is generated', () => {
+    const cast = loadCast(
+      fileURLToPath(new URL('../../../docs/characters', import.meta.url)),
+      FALLBACK_VOICES.map((v) => v.name),
+    )
+    const clips = new Map(planClips(bundle, cast).clips.map((c) => [c.audioId, c]))
+    for (const id of calls) expect(clips.get(line(id).audioId!)).toMatchObject({ characterId: 'ines', text: line(id).de })
+    for (const id of directions) expect(clips.get(line(id).audioId!)).toMatchObject({ characterId: 'karl', text: line(id).de })
   })
 })
 

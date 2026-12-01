@@ -1,4 +1,5 @@
-import { speakGerman } from '../../learn/first-exposure'
+import type { AudioClip, SpokenLine } from '../../content/schema'
+import { createAudioPlayer, type AudioPlayer } from '../../learn/first-exposure'
 import type { Minigame, MinigameContext, MinigameSession } from '../minigame'
 import { HOUSE, LEVEL_TITLES, ROUTES, type HouseMap, type Phrase, type Route } from './house'
 import { doorPosition, dragTo, stepInDirection } from './map'
@@ -17,10 +18,11 @@ export const ROUTES_PER_LEVEL = 3
 export interface WegZurBuehneOptions {
   house?: HouseMap
   routes?: readonly Route[]
-  /** Speaks German text; defaults to the browser's speech synthesis. */
-  speak?: (text: string) => void
-  /** Stops speech; defaults to cancelling speech synthesis. */
-  stopSpeech?: () => void
+  /**
+   * Makes the player for the spoken lines from the bundle's audio clips. Defaults to the
+   * app's audio player: the line's clip, or speech synthesis when there is none or it can't play.
+   */
+  createPlayer?: (clips: readonly AudioClip[]) => AudioPlayer
   /** The clock in ms, for the countdown. */
   now?: () => number
 }
@@ -64,24 +66,29 @@ const KEYS: Record<string, [number, number]> = {
 export function createWegZurBuehne({
   house = HOUSE,
   routes = ROUTES,
-  speak = (text) => speakGerman(text),
-  stopSpeech = () => globalThis.speechSynthesis?.cancel(),
+  createPlayer = (clips) => createAudioPlayer({ clips, base: import.meta.env.BASE_URL }),
   now = Date.now,
 }: WegZurBuehneOptions = {}): Minigame {
   return {
     id: 'weg-zur-buehne',
     title: 'Weg zur Bühne',
     description: 'Follow the Pförtner’s directions through the house before your call.',
-    start: (ctx) => play(ctx, { house, routes, speak, stopSpeech, now }),
+    start: (ctx) => play(ctx, { house, routes, createPlayer, now }),
   }
 }
 
 export const wegZurBuehne: Minigame = createWegZurBuehne()
 
 function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): MinigameSession {
-  const { house, speak, stopSpeech, now } = opts
+  const { house, now } = opts
   const doc = ctx.root.ownerDocument
-  const tasks = planRound(opts.routes, ctx.random)
+  // The calls and directions are spoken lines in the content bundle. A route whose lines
+  // aren't all there is left out rather than shown half-empty.
+  const lines = new Map(ctx.content.lines.map((l) => [l.id, l]))
+  const linesOf = (r: Route) => [r.call, ...r.directions].map((id) => lines.get(id))
+  const tasks = planRound(opts.routes.filter((r) => linesOf(r).every(Boolean)), ctx.random)
+  const player = opts.createPlayer(ctx.content.audio)
+  const line = (id: string) => lines.get(id)!
   let index = -1
   let lives = LIVES
   let position = house.start
@@ -112,7 +119,6 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
   const levelEl = el('p', 'wzb-level')
   const callEl = el('div', 'wzb-call')
   const directionsEl = el('ol', 'wzb-directions')
-  directionsEl.setAttribute('aria-label', 'Pförtner')
   const hint = el('p', 'wzb-hint', `Tap a phrase for its English (−${TRANSLATION_COST} points).`)
   const again = el('button', 'wzb-again', 'Hear again')
   again.type = 'button'
@@ -238,12 +244,18 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
   }
 
   const route = () => tasks[index]
-  const speakRoute = () => {
-    const r = route()
-    speak([r.call.de, ...r.directions.map((d) => d.de)].join(' '))
+  // Plays the call, then each direction, each in its speaker's voice. Starting again (or
+  // a new route) stops the lines still to come.
+  let playing = 0
+  const speakRoute = async () => {
+    const run = ++playing
+    for (const l of linesOf(route()) as SpokenLine[]) {
+      if (run !== playing || over) return
+      await player({ audioId: l.audioId, text: l.de })
+    }
   }
   again.addEventListener('click', () => {
-    if (!over) speakRoute()
+    if (!over) void speakRoute()
   })
 
   const moveTo = (id: string) => {
@@ -293,9 +305,12 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
       t.lang = 'de'
       levelEl.append(': ', t)
     }
-    callEl.replaceChildren(el('span', 'wzb-speaker', 'Inspizient'), phrase(r.call))
+    const callLine = line(r.call)
+    callEl.replaceChildren(el('span', 'wzb-speaker', callLine.speaker), phrase(callLine))
+    const directions = r.directions.map(line)
+    directionsEl.setAttribute('aria-label', directions[0].speaker)
     directionsEl.replaceChildren(
-      ...r.directions.map((d) => {
+      ...directions.map((d) => {
         const li = el('li')
         li.append(phrase(d))
         return li
@@ -306,7 +321,7 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
     me.setAttribute('cy', String(start.y))
     if (levelUp) before = `${before} Level ${r.level}${title ? `: ${title.de}` : ''}.`.trim()
     say(before)
-    speakRoute()
+    void speakRoute()
     deadline = now() + SECONDS * 1000
     showTime()
     stopTimer()
@@ -377,12 +392,19 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
     }
     follow(e)
   })
-  svg.addEventListener('pointermove', (e) => {
-    if (dragging && !over) follow(e)
-  })
   const endDrag = () => {
     dragging = false
   }
+  svg.addEventListener('pointermove', (e) => {
+    if (!dragging || over) return
+    // A drag that started on a door isn't captured, so with a mouse its pointerup can land
+    // off the map. Once no button is held, the drag is over: hovering mustn't walk.
+    if (e.buttons === 0) {
+      endDrag()
+      return
+    }
+    follow(e)
+  })
   svg.addEventListener('pointerup', endDrag)
   svg.addEventListener('pointercancel', endDrag)
   svg.addEventListener('keydown', (e) => {
@@ -400,7 +422,7 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
     stop() {
       over = true
       stopTimer()
-      stopSpeech()
+      player.stop()
     },
   }
 }

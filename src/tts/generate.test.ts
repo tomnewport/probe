@@ -28,6 +28,7 @@ const base: ContentBundle = {
   conversations: [{ id: 'c.a', speaker: 'Pförtner', prompt: 'Guten Morgen!', modelAnswers: ['Hallo.'] }],
   stories: [],
   scores: [],
+  lines: [],
   audio: [{ id: 'a.pf', file: 'audio/pf.mp3', source: 'tts', transcript: 'der Pförtner' }],
 }
 

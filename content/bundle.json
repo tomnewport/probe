@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "tracks": [
     {
       "id": "ankommen",
@@ -2156,6 +2156,148 @@
       "map": "scores/abendlied/map.json"
     }
   ],
+  "lines": [
+    {
+      "id": "weg-zur-buehne.call.maske",
+      "speaker": "Inspizient",
+      "de": "Frau Neumann, bitte in die Maske!",
+      "en": "Ms Neumann to make-up, please!",
+      "audioId": "audio.weg-zur-buehne.call.maske"
+    },
+    {
+      "id": "weg-zur-buehne.call.probebuehne",
+      "speaker": "Inspizient",
+      "de": "Frau Neumann, bitte zur Probebühne!",
+      "en": "Ms Neumann to the rehearsal stage, please!",
+      "audioId": "audio.weg-zur-buehne.call.probebuehne"
+    },
+    {
+      "id": "weg-zur-buehne.call.schneiderei",
+      "speaker": "Inspizient",
+      "de": "Frau Neumann, bitte zur Anprobe in die Schneiderei!",
+      "en": "Ms Neumann to the costume workshop for a fitting, please!",
+      "audioId": "audio.weg-zur-buehne.call.schneiderei"
+    },
+    {
+      "id": "weg-zur-buehne.call.ballettsaal",
+      "speaker": "Inspizient",
+      "de": "Frau Neumann, bitte in den Ballettsaal!",
+      "en": "Ms Neumann to the ballet studio, please!",
+      "audioId": "audio.weg-zur-buehne.call.ballettsaal"
+    },
+    {
+      "id": "weg-zur-buehne.call.requisite",
+      "speaker": "Inspizient",
+      "de": "Frau Neumann, bitte in die Requisite!",
+      "en": "Ms Neumann to the props department, please!",
+      "audioId": "audio.weg-zur-buehne.call.requisite"
+    },
+    {
+      "id": "weg-zur-buehne.call.buehne",
+      "speaker": "Inspizient",
+      "de": "Frau Neumann, bitte zur Bühne!",
+      "en": "Ms Neumann to the stage, please!",
+      "audioId": "audio.weg-zur-buehne.call.buehne"
+    },
+    {
+      "id": "weg-zur-buehne.direction.links-gang",
+      "speaker": "Pförtner",
+      "de": "Gehen Sie hier links den Gang entlang.",
+      "en": "Go left along the corridor here.",
+      "audioId": "audio.weg-zur-buehne.direction.links-gang"
+    },
+    {
+      "id": "weg-zur-buehne.direction.maske-zweite-links",
+      "speaker": "Pförtner",
+      "de": "Die Maske ist die zweite Tür links.",
+      "en": "Make-up is the second door on the left.",
+      "audioId": "audio.weg-zur-buehne.direction.maske-zweite-links"
+    },
+    {
+      "id": "weg-zur-buehne.direction.links-bis-ende",
+      "speaker": "Pförtner",
+      "de": "Gehen Sie hier links den Gang entlang bis zum Ende.",
+      "en": "Go left along the corridor here, all the way to the end.",
+      "audioId": "audio.weg-zur-buehne.direction.links-bis-ende"
+    },
+    {
+      "id": "weg-zur-buehne.direction.probebuehne-links",
+      "speaker": "Pförtner",
+      "de": "Die Probebühne ist dort auf der linken Seite.",
+      "en": "The rehearsal stage is there on the left.",
+      "audioId": "audio.weg-zur-buehne.direction.probebuehne-links"
+    },
+    {
+      "id": "weg-zur-buehne.direction.dann-rechts",
+      "speaker": "Pförtner",
+      "de": "Dann biegen Sie rechts ab.",
+      "en": "Then turn right.",
+      "audioId": "audio.weg-zur-buehne.direction.dann-rechts"
+    },
+    {
+      "id": "weg-zur-buehne.direction.schneiderei-erste-links",
+      "speaker": "Pförtner",
+      "de": "Die Schneiderei ist die erste Tür links.",
+      "en": "The costume workshop is the first door on the left.",
+      "audioId": "audio.weg-zur-buehne.direction.schneiderei-erste-links"
+    },
+    {
+      "id": "weg-zur-buehne.direction.ballettsaal-zweite-links",
+      "speaker": "Pförtner",
+      "de": "Der Ballettsaal ist die zweite Tür links.",
+      "en": "The ballet studio is the second door on the left.",
+      "audioId": "audio.weg-zur-buehne.direction.ballettsaal-zweite-links"
+    },
+    {
+      "id": "weg-zur-buehne.direction.geradeaus",
+      "speaker": "Pförtner",
+      "de": "Gehen Sie hier geradeaus.",
+      "en": "Go straight on here.",
+      "audioId": "audio.weg-zur-buehne.direction.geradeaus"
+    },
+    {
+      "id": "weg-zur-buehne.direction.requisite-zweite-rechts",
+      "speaker": "Pförtner",
+      "de": "Die Requisite ist die zweite Tür rechts.",
+      "en": "The props department is the second door on the right.",
+      "audioId": "audio.weg-zur-buehne.direction.requisite-zweite-rechts"
+    },
+    {
+      "id": "weg-zur-buehne.direction.auftritt-erste-links",
+      "speaker": "Pförtner",
+      "de": "Der Auftritt ist die erste Tür links.",
+      "en": "The stage entrance is the first door on the left.",
+      "audioId": "audio.weg-zur-buehne.direction.auftritt-erste-links"
+    },
+    {
+      "id": "weg-zur-buehne.direction.von-links",
+      "speaker": "Pförtner",
+      "de": "Sie treten von links auf, von der Bühne aus gesehen.",
+      "en": "You make your entrance from the left, as seen from the stage.",
+      "audioId": "audio.weg-zur-buehne.direction.von-links"
+    },
+    {
+      "id": "weg-zur-buehne.direction.also-links",
+      "speaker": "Pförtner",
+      "de": "Also links, wenn Sie zum Publikum schauen.",
+      "en": "So on your left when you face the audience.",
+      "audioId": "audio.weg-zur-buehne.direction.also-links"
+    },
+    {
+      "id": "weg-zur-buehne.direction.von-rechts",
+      "speaker": "Pförtner",
+      "de": "Sie treten von rechts auf, von der Bühne aus gesehen.",
+      "en": "You make your entrance from the right, as seen from the stage.",
+      "audioId": "audio.weg-zur-buehne.direction.von-rechts"
+    },
+    {
+      "id": "weg-zur-buehne.direction.also-rechts",
+      "speaker": "Pförtner",
+      "de": "Also rechts, wenn Sie zum Publikum schauen.",
+      "en": "So on your right when you face the audience.",
+      "audioId": "audio.weg-zur-buehne.direction.also-rechts"
+    }
+  ],
   "audio": [
     {
       "id": "audio.vocab.pfoertner",
@@ -2193,6 +2335,106 @@
       "file": "audio/probe/szenisch.mp3",
       "source": "tts",
       "transcript": "Okay, wir machen das noch einmal von Ihrem Auftritt. Sie kommen von links hinten, von der Bühne aus gesehen. Gehen Sie langsam bis zur Rampe und bleiben Sie im Licht. Bei Takt 48 drehen Sie sich zum Publikum. Danach machen wir zehn Minuten Pause."
+    },
+    {
+      "id": "audio.weg-zur-buehne.call.maske",
+      "file": "audio/weg-zur-buehne/call-maske.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.call.probebuehne",
+      "file": "audio/weg-zur-buehne/call-probebuehne.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.call.schneiderei",
+      "file": "audio/weg-zur-buehne/call-schneiderei.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.call.ballettsaal",
+      "file": "audio/weg-zur-buehne/call-ballettsaal.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.call.requisite",
+      "file": "audio/weg-zur-buehne/call-requisite.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.call.buehne",
+      "file": "audio/weg-zur-buehne/call-buehne.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.links-gang",
+      "file": "audio/weg-zur-buehne/direction-links-gang.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.maske-zweite-links",
+      "file": "audio/weg-zur-buehne/direction-maske-zweite-links.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.links-bis-ende",
+      "file": "audio/weg-zur-buehne/direction-links-bis-ende.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.probebuehne-links",
+      "file": "audio/weg-zur-buehne/direction-probebuehne-links.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.dann-rechts",
+      "file": "audio/weg-zur-buehne/direction-dann-rechts.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.schneiderei-erste-links",
+      "file": "audio/weg-zur-buehne/direction-schneiderei-erste-links.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.ballettsaal-zweite-links",
+      "file": "audio/weg-zur-buehne/direction-ballettsaal-zweite-links.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.geradeaus",
+      "file": "audio/weg-zur-buehne/direction-geradeaus.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.requisite-zweite-rechts",
+      "file": "audio/weg-zur-buehne/direction-requisite-zweite-rechts.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.auftritt-erste-links",
+      "file": "audio/weg-zur-buehne/direction-auftritt-erste-links.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.von-links",
+      "file": "audio/weg-zur-buehne/direction-von-links.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.also-links",
+      "file": "audio/weg-zur-buehne/direction-also-links.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.von-rechts",
+      "file": "audio/weg-zur-buehne/direction-von-rechts.mp3",
+      "source": "tts"
+    },
+    {
+      "id": "audio.weg-zur-buehne.direction.also-rechts",
+      "file": "audio/weg-zur-buehne/direction-also-rechts.mp3",
+      "source": "tts"
     }
   ]
 }
