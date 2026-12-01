@@ -1,0 +1,76 @@
+{
+  "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending.",
+  "runtimeApproved": false,
+  "reactions": [
+    {
+      "id": "reaction-vera-approval-001",
+      "sourceTaskId": "2a18fe3f-0d4b-492f-8045-b156e5947cf6",
+      "observedAction": "Vera bends, makes a small approving hop, lands and holds a clear thumbs-up.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-klose-disapproval-001",
+      "sourceTaskId": "76453391-7551-4a5a-b036-f1b680f2e02f",
+      "observedAction": "Klose raises an eyebrow, makes a restrained head/body shift and holds a dry sideways glance.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The rendered head action is a sideways tilt/glance rather than a full left-right shake. Review whether the disapproval is strong enough."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-ines-time-ticking-001",
+      "sourceTaskId": "867af51a-9042-4723-83e8-3347a61a88d2",
+      "observedAction": "Ines points and taps at the cream band on her left wrist, with small foot/weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The wrist gesture is clearer in the corrected take. Review the two tap beats and repeat join in full playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-nico-teaching-001",
+      "sourceTaskId": "0819a7b0-8d3b-45ab-848e-b5093de5f1fb",
+      "observedAction": "Nico makes two small pencil/arm pointing movements toward viewer-upper-left and returns close to the starting teaching pose.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The corrected pencil stays head-sized and the full figure is readable at 64 px. Review the repeat join before enabling continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      }
+    }
+  ]
+}

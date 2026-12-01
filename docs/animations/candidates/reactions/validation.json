@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "file": "reaction-vera-approval-001.webm",
+      "passed": true,
+      "codec": "vp9",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "unionOpaqueBounds": [
+        159,
+        69,
+        466,
+        461
+      ],
+      "sha256": "7df4e8da64814dd343be05ed178a054c74701851802ca7bb1c0212eefbc4f098"
+    },
+    {
+      "file": "reaction-klose-disapproval-001.webm",
+      "passed": true,
+      "codec": "vp9",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "unionOpaqueBounds": [
+        141,
+        69,
+        370,
+        461
+      ],
+      "sha256": "052dd0fc2161da0fc2a30b0b59b6ebe3f39ba6ca784120463a1e9a8746fe58c9"
+    },
+    {
+      "file": "reaction-ines-time-ticking-001.webm",
+      "passed": true,
+      "codec": "vp9",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "unionOpaqueBounds": [
+        155,
+        69,
+        465,
+        461
+      ],
+      "sha256": "a03f2b3cffbc2372faf30c361bb881b12b20bae6c07c8b3d391c1e90f9faea79"
+    },
+    {
+      "file": "reaction-nico-teaching-001.webm",
+      "passed": true,
+      "codec": "vp9",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "unionOpaqueBounds": [
+        160,
+        69,
+        473,
+        461
+      ],
+      "sha256": "1ab7a4e72f2565467fcfcb75ea8e2c50dfe32f111c604dadac7c962bca445051"
+    }
+  ],
+  "scope": "Encoded format, audio absence, decoded alpha and bounds. Acting, exact mouth contours and loop seams are separately reviewed."
+}

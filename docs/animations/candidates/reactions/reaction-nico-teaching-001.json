@@ -1,0 +1,103 @@
+{
+  "id": "reaction-nico-teaching-001",
+  "characterId": "nico",
+  "intent": "teaching",
+  "loop": true,
+  "sourceTaskId": "0819a7b0-8d3b-45ab-848e-b5093de5f1fb",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
+  "promptText": "A one-second LOOP of this exact small teaching illustration. Lock the camera, framing, identity, drawing style and uniform pale-grey background to the supplied image. Nico's entire face, closed smile, glasses, hair, clothes and feet stay unchanged. Keep the pencil its current short, head-sized length, ONE rigid object. Nico gives two gentle pointing pulses of the hand and pencil toward the VIEWER'S UPPER-LEFT: first at .20s, second at .60s. The tip stays diagonally up-left for the entire clip. Each pulse extends the whole pencil by a small distance and returns it to its exact original position; the pencil does not spin, grow or split. A tiny coordinated shoulder/body bounce, not a leap. .0s neutral original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. Last image matches the first image in hands, pencil, feet, face, gaze and body position. Mouth is the same small CLOSED ink smile in every frame, with motion only in body and hand. No particles, letters, other props, scenery, camera movement or vocal performance.",
+  "action": "Nico: lanky adult with light olive skin, messy charcoal hair, round dark glasses, loose plum jacket, coral scarf, teal trousers and charcoal shoes. Their sole prop is ONE oversized mustard-yellow pencil with one dark graphite tip; omit the notebook. Place Nico in the LOWER-RIGHT area of the square with empty space ABOVE AND TO THE VIEWER'S LEFT. Hold the single pencil diagonally up-left: graphite tip points toward the TOP-LEFT CORNER OF THE IMAGE, pencil's eraser toward their body at lower-right. All of the pencil stays inside the frame. Encourage the learner with one tiny body bounce and TWO small pointing pulses of the pencil toward viewer-upper-left: .0-.15s anticipation, .15-.35s first pulse, .4-.65s second pulse, .65-1s settle back to exactly the initial teaching pose, gaze and pencil angle for a gentle repeat. Keep the pencil one rigid, continuous object throughout. Eyes look toward the upper-left tip. Hold one small encouraging CLOSED smile fixed in all frames. Avoid a full pencil flourish or spin.",
+  "particleCue": "bulb",
+  "keyframeTaskId": "25b7493d-b900-457d-a03e-5d86d00e09d3",
+  "keyframePrompt": "Create one square opening frame for a tiny Probe UI character animation, using @character for exact identity and outfit. Clean almost-chibi full-body illustration: large expressive head, compact tiny body, thick charcoal outlines, flat block colours, narrow pale outer rim. Nico has light olive skin, messy charcoal hair, round dark glasses, plum jacket, coral scarf, teal trousers, charcoal shoes and one small encouraging CLOSED smile. No notebook. Pose Nico at lower-right, head centred at 67% across and 46% down, feet at 84% down. Their entire body is about 63% of the image height, with a large head about one-third of that height. ONE mustard pencil is in the hand closest to the viewer's left. The pencil is short enough to be readable beside their face: its total length is only about 30% of their total body height, about as long as the head, NOT a giant pole. Point the graphite tip diagonally toward viewer-upper-left: tip at 38% across and 35% down, eraser at 59% across and 59% down. The other hand rests at their side. Eyes look toward the pencil tip. Leave generous empty space above-left. Uniform pale-grey background; no shadow, ground, scenery, particles or text. All parts stay inside the image.",
+  "previousRenderTaskIds": [
+    "bc89f234-147a-492c-bbe2-e96fa062774f"
+  ],
+  "previousRenderNotes": [
+    "Rejected: pencil too large for small-size character recognition."
+  ],
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "small encouraging closed smile",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-nico-teaching-001.webm",
+  "poster": "reaction-nico-teaching-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "229d4e6ec9ba790e7eba0afd036b519ec078a6850f721d793731af14d398b84c",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.5701754385964912,
+    "sourceUnionBox": [
+      296,
+      196,
+      842,
+      880
+    ],
+    "targetSize": [
+      311,
+      390
+    ],
+    "offset": [
+      161,
+      70
+    ],
+    "particleLayer": [
+      [
+        "bulb",
+        451,
+        117,
+        0.24,
+        0.55,
+        0,
+        -25,
+        39
+      ]
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "pending_user_playback",
+    "smallSizeAndAlpha": "light_dark_64px_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "The corrected pencil stays head-sized and the full figure is readable at 64 px. Review the repeat join before enabling continuous playback."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "1ab7a4e72f2565467fcfcb75ea8e2c50dfe32f111c604dadac7c962bca445051",
+    "posterSha256": "5838f8b8bdb99b741ded6c8f789ef199058fbe0ff9bc6f3a4c30b5f5c1860af8"
+  },
+  "screenAnchor": "bottom_right",
+  "gestureDirection": "viewer_upper_left",
+  "contentSpace": "above and to the left of the character",
+  "observedAction": "Nico makes two small pencil/arm pointing movements toward viewer-upper-left and returns close to the starting teaching pose.",
+  "keyframe": "reaction-nico-teaching-001-keyframe.png"
+}

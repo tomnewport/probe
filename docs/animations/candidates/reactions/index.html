@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probe — common character reactions</title><style>
+:root{color-scheme:light;font:16px/1.5 system-ui,sans-serif;color:#263238;background:#eeeae2}
+body{max-width:1100px;margin:0 auto;padding:24px}h1{line-height:1.15}h2{font-size:20px}small{font-size:14px;color:#52646e}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+article{padding:18px;border:1px solid #c6c9c5;border-radius:12px;background:#fffdf6}.stage{display:grid;place-items:center;min-height:270px;border-radius:8px;background:#fff8eb}
+video{display:block;width:256px;height:256px;object-fit:contain}body.dark .stage{background:#172934}body.checker .stage{background:repeating-conic-gradient(#cdd2d0 0 25%,#f7f4ec 0 50%) 50%/24px 24px}
+button,select{font:inherit;padding:6px 10px}button{cursor:pointer}a{color:#075e72}.note{font-size:14px;color:#52646e}
+</style><h1>Four common character reactions</h1><p>One-second silent reactions with real transparency. These are review candidates. Check the mouth shape, the gesture and the repeat at the intended small size.</p>
+<div class="controls"><button id="play-all">Play all</button><button id="pause">Pause</button>
+<label>Background <select id="background"><option value="light">Light</option><option value="dark">Dark</option><option value="checker">Checkerboard</option></select></label>
+<label>Height <select id="size"><option value="256">256 px</option><option value="96">96 px</option><option value="64">64 px</option></select></label>
+<label>Speed <select id="speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></label></div>
+<main class="grid"><article><h2>Maestra Vera <small>Approval</small></h2>
+<div class="stage"><video muted playsinline preload="metadata" poster="reaction-vera-approval-001.png" >
+<source src="reaction-vera-approval-001.webm" type="video/webm"></video></div>
+<p>An approving hop into a thumbs-up.</p><p>Play once and settle · Review candidate</p>
+<p class="note"></p><button class="play">Play</button>
+<a href="reaction-vera-approval-001.webm">Alpha WebM</a> · <a href="reaction-vera-approval-001.png">Poster</a> ·
+<a href="reaction-vera-approval-001.json">Metadata</a></article><article><h2>Frau Klose <small>Disapproval</small></h2>
+<div class="stage"><video muted playsinline preload="metadata" poster="reaction-klose-disapproval-001.png" >
+<source src="reaction-klose-disapproval-001.webm" type="video/webm"></video></div>
+<p>A dry eyebrow lift and a restrained head movement.</p><p>Play once and settle · Review candidate</p>
+<p class="note">The rendered head action is a sideways tilt/glance rather than a full left-right shake. Review whether the disapproval is strong enough.</p><button class="play">Play</button>
+<a href="reaction-klose-disapproval-001.webm">Alpha WebM</a> · <a href="reaction-klose-disapproval-001.png">Poster</a> ·
+<a href="reaction-klose-disapproval-001.json">Metadata</a></article><article><h2>Ines <small>Time ticking</small></h2>
+<div class="stage"><video muted playsinline preload="metadata" poster="reaction-ines-time-ticking-001.png" loop>
+<source src="reaction-ines-time-ticking-001.webm" type="video/webm"></video></div>
+<p>Two wrist taps and a small foot beat.</p><p>Gentle repeat · Review candidate</p>
+<p class="note">The wrist gesture is clearer in the corrected take. Review the two tap beats and repeat join in full playback.</p><button class="play">Play</button>
+<a href="reaction-ines-time-ticking-001.webm">Alpha WebM</a> · <a href="reaction-ines-time-ticking-001.png">Poster</a> ·
+<a href="reaction-ines-time-ticking-001.json">Metadata</a></article><article><h2>Nico <small>Teaching</small></h2>
+<div class="stage"><video muted playsinline preload="metadata" poster="reaction-nico-teaching-001.png" loop>
+<source src="reaction-nico-teaching-001.webm" type="video/webm"></video></div>
+<p>A short pencil points toward the viewer’s upper-left.</p><p>Gentle repeat · Review candidate</p>
+<p class="note">The corrected pencil stays head-sized and the full figure is readable at 64 px. Review the repeat join before enabling continuous playback.</p><button class="play">Play</button>
+<a href="reaction-nico-teaching-001.webm">Alpha WebM</a> · <a href="reaction-nico-teaching-001.png">Poster</a> ·
+<a href="reaction-nico-teaching-001.json">Metadata</a></article></main><p><a href="README.md">Review notes</a> · <a href="batch.json">Batch manifest</a> · <a href="validation.json">Format checks</a></p>
+<script>const videos=[...document.querySelectorAll('video')];const play=v=>{v.currentTime=0;v.play().catch(()=>{});};document.querySelectorAll('article').forEach(card=>card.querySelector('.play').onclick=()=>play(card.querySelector('video')));document.querySelector('#play-all').onclick=()=>videos.forEach(play);document.querySelector('#pause').onclick=()=>videos.forEach(v=>v.pause());document.querySelector('#background').onchange=e=>document.body.className=e.target.value;document.querySelector('#size').onchange=e=>videos.forEach(v=>{v.style.width=e.target.value+'px';v.style.height=e.target.value+'px';});document.querySelector('#speed').onchange=e=>videos.forEach(v=>v.playbackRate=Number(e.target.value));</script></html>

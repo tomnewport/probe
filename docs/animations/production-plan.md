@@ -1,6 +1,6 @@
 # Probe animation production plan
 
-Status: ten signature candidates and ten full-scene reward candidates are rendered for review. The scene set contains five triumphant and five comedic clips; common-reaction pilots remain proposed. Character identities come from [the existing references](../characters/). The matching [production manifest](production-plan.json) records cast, intent, acting and review state. It is not loaded by the app and does not generate media by itself.
+Status: ten signature candidates and ten full-scene reward candidates are rendered for review. The scene set contains five triumphant and five comedic clips; the four common-reaction pilots are now rendered for review. Character identities come from [the existing references](../characters/). The matching [production manifest](production-plan.json) records cast, intent, acting and review state. It is not loaded by the app and does not generate media by itself.
 
 ## Two asset families
 
@@ -84,7 +84,7 @@ Teaching has explicit screen coordinates: character anchored low on the right; t
 
 ## A signature reaction for every character
 
-`signature` is a fifth reaction intent. The first production set contains ten rendered signature candidates and four proposed common-reaction pilots. Extending all four common intents across every character can follow style approval; it is not an automatic batch-generation request.
+`signature` is a fifth reaction intent. The first production set contains ten rendered signature candidates and four rendered common-reaction pilots. Extending all four common intents across every character can follow style approval; it is not an automatic batch-generation request.
 
 | Character | Signature motion phrase | Effect | Mouth plan |
 | --- | --- | --- | --- |
@@ -124,13 +124,19 @@ The source clips contain 25 frames over roughly 1.04 seconds. Finishing samples 
 | Ben | Holds a single sung vowel but ends with his mouth open; needs the closing beat. |
 | Nico | The pencil briefly doubles during the flourish. |
 
-The remaining candidates need user playback and style review. All assets remain outside the app runtime. Per-character metadata records generation references, task IDs, finishing, file hashes and review notes; generation success does not mark a clip approved. No approval/disapproval/timing/teaching batch was generated in this step.
+The remaining candidates need user playback and style review. All assets remain outside the app runtime. Per-character metadata records generation references, task IDs, finishing, file hashes and review notes; generation success does not mark a clip approved. The separate [common-reaction batch](candidates/reactions/README.md) now contains the four approval/disapproval/timing/teaching pilots.
 
 ## Rendered full-scene set
 
 All ten full-scene candidates are 1280 × 720, 24 fps, exactly three seconds, opaque and silent. The [gallery](candidates/scenes/index.html) supports mood filtering and slow playback; [triumphant](candidates/scenes/triumphant-preview.gif) and [comedic](candidates/scenes/comedic-preview.gif) GIF overviews provide inline review. GIFs loop for review; individual assets play once.
 
 Generation starts from composed closed-mouth frames derived from the character references. The triumphant clips receive small separately composited particle accents. Native source audio is discarded; body and mouth pixels are not manually deformed. Format/hash checks are separate from sampled visual inspection and user acceptance. Per-scene metadata and [review notes](candidates/scenes/review.json) identify the exact source tasks and all recorded limitations.
+
+## Rendered common-reaction set
+
+The [four common-reaction pilots](candidates/reactions/README.md) now have one-second silent alpha WebMs, transparent posters and metadata. The [gallery](candidates/reactions/index.html) supports light/dark/checkerboard backgrounds, 64/96/256 px and normal/slow playback. [Generation history](reaction-generation-batch.json) preserves the canonical references and both corrected takes.
+
+Vera gives an approving hop and thumbs-up; Klose supplies a dry eyebrow and sideways response; Ines taps at a cream wristband; Nico points a readable small pencil toward the viewer’s upper-left. All mouths remain closed in the inspected frame sequence. Exact mouth-contour acceptance, full playback/style approval and the two intended repeat joins remain pending. Klose's head turn is a variation on the authored head shake. No candidate is runtime-approved, and no full-cast expansion of the common intents has been generated.
 
 ## App build hand-off
 
