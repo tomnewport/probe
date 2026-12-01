@@ -106,7 +106,7 @@ describe('Today screen', () => {
     const titles = [...root().querySelectorAll('.today-card h2')].map((h) => h.textContent)
     expect(titles).toEqual(['Today’s goal', 'Learn', 'Speed drill', 'Reviews'])
     expect(cardText('goal')).toBe(
-      'Today’s goal 1 of 8 done Learn 7 lessons 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
+      'Today’s goal 1 of 3 done Learn 2 lessons 0 of 2 Clear due reviews Done Tomorrow: Do 10 listening drills',
     )
     expect(cardText('learn')).toBe('Learn At the stage door Ankommen · Vocabulary Start')
     expect(cardText('speed')).toBe('Speed drill Speed drills are coming.')
@@ -129,7 +129,7 @@ describe('Today screen', () => {
     mount(new MemoryRepo([], [NOW - 1, NOW, NOW + 1]))
     await settle()
     expect(cardText('reviews')).toBe('Reviews 2 reviews due Review sessions are coming.')
-    expect(cardText('goal')).toContain('0 of 8 done')
+    expect(cardText('goal')).toContain('0 of 3 done')
     expect(cardText('goal')).toContain('Clear due reviews Not yet')
   })
 
@@ -153,7 +153,8 @@ describe('Today screen', () => {
   it('sizes the goal to the daily minutes setting', async () => {
     mount(new MemoryRepo().minutes(60))
     await settle()
-    expect(cardText('goal')).toContain('Learn 15 lessons 0 of 15')
+    // The bundle has 2 lessons, so the lessons goal is capped there; listening shows the sizing.
+    expect(cardText('goal')).toContain('Learn 2 lessons 0 of 2')
     expect(cardText('goal')).toContain('Tomorrow: Do 20 listening drills')
   })
 
@@ -163,7 +164,7 @@ describe('Today screen', () => {
     await settle()
     // 25 answers today make 2 whole drills; yesterday's don't count.
     expect(cardText('goal')).toBe(
-      'Today’s goal 3 of 11 done Do 10 listening drills 2 of 10 Clear due reviews Done Tomorrow: Learn 7 lessons',
+      'Today’s goal 3 of 11 done Do 10 listening drills 2 of 10 Clear due reviews Done Tomorrow: Learn 2 lessons',
     )
   })
 

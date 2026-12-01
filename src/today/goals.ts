@@ -8,7 +8,9 @@ import type { Attempt, LearnerRepository, Progress, SettingValue } from '../lear
  * - `lessons`: complete a number of Learn lessons;
  * - `listening`: do a number of listening drills;
  * - `module`: finish a track, offered instead of a lessons day when the track's
- *   remaining lessons fit in the day's minutes.
+ *   remaining lessons fit in the day's minutes and fill at least half of them.
+ *
+ * A lessons goal never asks for more lessons than the course has left.
  *
  * Days alternate between lessons and listening (by local calendar date), so the
  * goal changes from one day to the next and tomorrow's is always the
@@ -77,18 +79,22 @@ export function goalForDay(
   now: number,
 ): DailyGoal {
   const lessonIds = new Set(content.lessons.map((l) => l.id))
-  const remaining = (track: Track) =>
-    new Set(track.lessonIds.filter((id) => lessonIds.has(id) && !completedBefore.has(id))).size
-  const anyLeft = content.tracks.some((t) => remaining(t) > 0)
+  const inCourse = (track: Track) => new Set(track.lessonIds.filter((id) => lessonIds.has(id)))
+  const remaining = (track: Track) => [...inCourse(track)].filter((id) => !completedBefore.has(id)).length
+  const totalLeft = new Set(content.tracks.flatMap((t) => [...inCourse(t)].filter((id) => !completedBefore.has(id)))).size
   const listeningDay = dayNumber(now) % 2 === 1
 
-  if (listeningDay || !anyLeft) return { kind: 'listening', target: drillBudget(minutes) }
+  if (listeningDay || totalLeft === 0) return { kind: 'listening', target: drillBudget(minutes) }
 
-  const budget = lessonBudget(minutes)
+  // Never ask for more lessons than the course has left.
+  const budget = Math.min(lessonBudget(minutes), totalLeft)
   for (const track of content.tracks) {
     const left = remaining(track)
     // Only a started track: finishing one you haven't begun isn't "close".
-    if (left > 0 && left <= budget && left < new Set(track.lessonIds.filter((id) => lessonIds.has(id))).size) {
+    const started = left < inCourse(track).size
+    // Sized to the day: at least half the day's lessons, unless it is all the course has left.
+    const sized = left >= Math.ceil(budget / 2)
+    if (left > 0 && left <= budget && started && sized) {
       return { kind: 'module', target: left, track: { id: track.id, title: track.title } }
     }
   }

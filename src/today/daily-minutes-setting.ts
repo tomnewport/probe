@@ -32,7 +32,17 @@ export async function mountDailyMinutesSetting(
   select.replaceChildren(...choices.map(option))
   select.value = String(current)
   select.disabled = false
+  let stored = current
   select.addEventListener('change', () => {
-    void learner.setSetting(DAILY_MINUTES_SETTING, Number(select.value))
+    const value = Number(select.value)
+    learner.setSetting(DAILY_MINUTES_SETTING, value).then(
+      () => {
+        stored = value
+      },
+      () => {
+        // Not stored: show the value that is, unless the learner has picked another since.
+        if (Number(select.value) === value) select.value = String(stored)
+      },
+    )
   })
 }

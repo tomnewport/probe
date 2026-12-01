@@ -69,7 +69,7 @@ describe('goalForDay', () => {
 
   it('sizes lessons and listening goals to the daily minutes', () => {
     expect(goalForDay(content, ids(), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 7 })
-    expect(goalForDay(content, ids(), 60, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 15 })
+    expect(goalForDay(content, ids(), 45, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 11 })
     expect(goalForDay(content, ids(), 30, LISTENING_DAY)).toEqual({ kind: 'listening', target: 10 })
     expect(goalForDay(content, ids(), 45, LISTENING_DAY)).toEqual({ kind: 'listening', target: 15 })
   })
@@ -84,16 +84,41 @@ describe('goalForDay', () => {
       target: 7,
       track: { id: 'a', title: 'Ankommen' },
     })
-    expect(goalForDay(content, doneA(9), 30, LESSONS_DAY)).toMatchObject({ kind: 'module', target: 1 })
     // Never on a listening day.
-    expect(goalForDay(content, doneA(9), 30, LISTENING_DAY).kind).toBe('listening')
+    expect(goalForDay(content, doneA(3), 30, LISTENING_DAY).kind).toBe('listening')
     // A track not yet started isn't "close", however short.
-    expect(goalForDay(content, doneA(10), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 7 })
+    expect(goalForDay(content, doneA(10), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 3 })
     expect(goalForDay(content, ids(...doneA(10), 'b.1'), 30, LESSONS_DAY)).toMatchObject({
       kind: 'module',
       target: 2,
       track: { id: 'b' },
     })
+  })
+
+  it('offers finishing a track only when it fills at least half the day', () => {
+    const doneA = (n: number) => ids(...content.tracks[0].lessonIds.slice(0, n))
+    // 30 minutes is 7 lessons: 4 left in track a is enough.
+    expect(goalForDay(content, doneA(6), 30, LESSONS_DAY)).toMatchObject({ kind: 'module', target: 4 })
+    // 2 left is under half of the 5 the day can hold (all the course has left).
+    expect(goalForDay(content, doneA(8), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 5 })
+    // 1 lesson left in track a among 4 in the course: a lessons goal for all 4, not "Finish Ankommen".
+    expect(goalForDay(content, doneA(9), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 4 })
+    expect(goalForDay(content, doneA(9), 60, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 4 })
+    // When the track holds every lesson left, finishing it is the whole day's work.
+    expect(goalForDay(content, ids(...doneA(10), 'b.1', 'b.2'), 60, LESSONS_DAY)).toMatchObject({
+      kind: 'module',
+      target: 1,
+      track: { id: 'b' },
+    })
+  })
+
+  it('never asks for more lessons than the course has left', () => {
+    const doneA = (n: number) => ids(...content.tracks[0].lessonIds.slice(0, n))
+    expect(goalForDay(content, doneA(10), 60, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 3 })
+    // 60 minutes is 15 lessons, but the course has 13.
+    expect(goalForDay(content, ids(), 60, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 13 })
+    const small = { tracks: [content.tracks[1]], lessons: content.lessons.filter((l) => l.id.startsWith('b.')) }
+    expect(goalForDay(small, ids(), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 3 })
   })
 
   it('falls back to listening once every lesson is done', () => {

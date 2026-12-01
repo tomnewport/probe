@@ -45,6 +45,20 @@ describe('daily minutes setting', () => {
     expect(select.value).toBe('20')
   })
 
+  it('shows the stored value again if a change can’t be saved', async () => {
+    const repo = new Settings()
+    repo.values.set('dailyMinutes', 45)
+    repo.setSetting = async () => {
+      throw new Error('quota')
+    }
+    await mountDailyMinutesSetting(select, Promise.resolve(repo))
+    select.value = '60'
+    select.dispatchEvent(new Event('change'))
+    for (let i = 0; i < 3; i++) await Promise.resolve()
+    expect(select.value).toBe('45')
+    expect(repo.values.get('dailyMinutes')).toBe(45)
+  })
+
   it('stays disabled when storage is unavailable', async () => {
     await mountDailyMinutesSetting(select, Promise.reject(new Error('no IndexedDB')))
     expect(select.disabled).toBe(true)

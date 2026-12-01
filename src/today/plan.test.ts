@@ -65,15 +65,16 @@ describe('planToday', () => {
   it('sizes the goal to the daily minutes, plus one for clearing reviews', () => {
     const lessonsDay = NOON + DAY
     expect(planToday(content, [], 2, lessonsDay).goal).toMatchObject({
-      main: { kind: 'lessons', target: 7 },
+      main: { kind: 'lessons', target: 3 },
       mainDone: 0,
       done: 0,
-      total: 8,
+      total: 4,
     })
+    // 60 minutes would be 15 lessons, capped at the 3 in the course.
     expect(planToday(content, [], 0, lessonsDay, { dailyMinutes: 60 }).goal).toMatchObject({
-      main: { kind: 'lessons', target: 15 },
+      main: { kind: 'lessons', target: 3 },
       done: 1,
-      total: 16,
+      total: 4,
     })
     expect(planToday(content, [], 0, NOON, { dailyMinutes: 45, listeningAnswersToday: 999 }).goal).toMatchObject({
       main: { kind: 'listening', target: 15 },
@@ -84,7 +85,7 @@ describe('planToday', () => {
   })
 
   it('shows tomorrow’s alternative goal, counting what is done today', () => {
-    expect(planToday(content, [], 0, NOON).goal.tomorrow).toEqual({ kind: 'lessons', target: 7 })
+    expect(planToday(content, [], 0, NOON).goal.tomorrow).toEqual({ kind: 'lessons', target: 3 })
     // Today is a lessons day; tomorrow is a listening day.
     expect(planToday(content, [], 0, NOON + DAY).goal.tomorrow).toEqual({ kind: 'listening', target: 10 })
     // A lesson done today brings track A close enough to finish on the next lessons day.
