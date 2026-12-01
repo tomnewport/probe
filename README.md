@@ -134,3 +134,9 @@ The `grammatik` track teaches one pattern per lesson (a `grammar` lesson of one 
 9. Passive and zu-infinitives in schedules and notices, not yet written
 
 Variation prompts are in English, with the words to use in brackets, so that the expected answer is predictable. Every answer is also listed without its final punctuation. No native speaker has checked these lessons yet, so each lesson's `nativeCheck` is `pending`.
+
+## Checkpoint
+
+`renderCheckpoint()` in `src/progress/checkpoint.ts` renders the short break screen shown after a lesson: "Lesson complete", the correct count (correct answers out of all answers given), the average response time over those answers, progress on today's goal (from `planToday()`, so it counts the lesson just completed) and a one-tap link to the next lesson. `loadCheckpoint(content, repo, attempts, now)` builds its data from the lesson's attempts and the learner's progress and reviews due; mark the lesson completed first.
+
+It enters with a short animation (skipped under `prefers-reduced-motion`) and plays a reward through a `Rewards` object: a soft major chord (Web Audio) and a short haptic pulse (Vibration API). `createRewards(settings, browserRewardEnvironment())` makes each a silent no-op when its toggle is off or the API is missing. `loadRewardSettings(repo)` reads the toggles from the `sound` and `haptics` settings; each is on unless stored as `false`. The Settings toggles and the shared haptics and sound helper come with #17. Like the lesson types, the checkpoint is not yet mounted after a lesson.
