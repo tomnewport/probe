@@ -155,6 +155,45 @@ describe('Speed screen', () => {
     expect(onReward).not.toHaveBeenCalled()
   })
 
+  it('starts a game opened from another screen once, with focus on the game', async () => {
+    const game = testGame()
+    const { win } = mount('/probe/', [game])
+    await settle()
+    expect(game.starts).toBe(0)
+
+    // Today's Bonus card links straight to a game. In a browser, promise callbacks run
+    // between Speed's hashchange listener and the shell's, so dispatch like one.
+    await win.followHashAsync('#/speed/test-game')
+    await settle()
+    expect(screen().hidden).toBe(false)
+    expect(game.starts).toBe(1)
+    expect(game.stops).toBe(0)
+    expect(document.activeElement).toBe(root().querySelector('h2'))
+    expect(isLessonActive()).toBe(true)
+
+    // Back to Today, then to the list and a game from there: still one start per Play.
+    win.history.back()
+    await settle()
+    expect(game.stops).toBe(1)
+    win.followHash('#/speed')
+    await settle()
+    expect(game.starts).toBe(1)
+    expect(document.activeElement).toBe(screen().querySelector('h1'))
+    win.followHash('#/speed/test-game')
+    await settle()
+    expect(game.starts).toBe(2)
+    expect(game.stops).toBe(1)
+  })
+
+  it('starts a deep-linked game once, without moving focus at start-up', async () => {
+    const game = testGame()
+    mount('/probe/#/speed/test-game', [game])
+    await settle()
+    expect(game.starts).toBe(1)
+    expect(game.stops).toBe(0)
+    expect(document.activeElement).not.toBe(root().querySelector('h2'))
+  })
+
   it('says so for a game that does not exist or cannot start', async () => {
     mount('/probe/#/speed/nope', [])
     await settle()

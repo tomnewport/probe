@@ -47,6 +47,11 @@ export function mountSpeed({
   let token = 0
   let run: MinigameRun | null = null
   let renderedHash: string | null = null
+  // Whether Speed is the screen the shell is showing. Until it is, a hash change to
+  // `#/speed…` is the shell's to handle: it then calls onScreen, which renders once.
+  let shown = false
+  // Whether the shell has shown any screen yet (start-up moves no focus).
+  let started = false
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) => {
     const node = doc.createElement(tag)
@@ -135,7 +140,12 @@ export function mountSpeed({
     return null
   }
 
-  async function render(focus: boolean): Promise<void> {
+  /**
+   * `focus`: 'target' moves focus to the view's heading (the game's `h2`, or the screen's
+   * `h1` otherwise); 'game' moves it only to a game's `h2`, leaving the shell's focus on
+   * the `h1` for the other views; 'none' leaves focus alone.
+   */
+  async function render(focus: 'target' | 'game' | 'none'): Promise<void> {
     const mine = ++token
     stopRun()
     renderedHash = win.location.hash
@@ -155,7 +165,8 @@ export function mountSpeed({
       setTitle()
       target = null
     }
-    if (focus) {
+    if (focus === 'game' && target) target.focus()
+    else if (focus === 'target') {
       const h = target ?? root.closest('section')?.querySelector<HTMLElement>('h1')
       if (h) {
         h.tabIndex = -1
@@ -166,16 +177,23 @@ export function mountSpeed({
 
   // Links between the list and a game, and back/forward between them.
   const onLocation = () => {
-    if (parseHash(win.location.hash) !== SCREEN || win.location.hash === renderedHash) return
-    void render(true)
+    if (!shown || parseHash(win.location.hash) !== SCREEN || win.location.hash === renderedHash) return
+    void render('target')
   }
   win.addEventListener('popstate', onLocation)
   win.addEventListener('hashchange', onLocation)
 
   return {
     onScreen(screen) {
-      if (screen === SCREEN) return render(false)
+      const initial = !started
+      started = true
+      if (screen === SCREEN) {
+        shown = true
+        // Arriving at a game from another screen focuses the game, as a Play from the list does.
+        return render(initial ? 'none' : 'game')
+      }
       // Leaving Speed stops any round in progress.
+      shown = false
       token++
       renderedHash = null
       if (run) stopRun()
