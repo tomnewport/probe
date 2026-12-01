@@ -14,33 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Choose authentication method
-        id: auth-kind
-        env:
-          TTS_CREDENTIAL: ${{ secrets.GCP_TTS_KEY }}
+      - name: Install Google authentication library
         run: |
-          if [[ -z "$TTS_CREDENTIAL" ]]; then
-            echo "::error::GCP_TTS_KEY is unavailable to this workflow."
-            exit 1
-          fi
-          if [[ "$TTS_CREDENTIAL" =~ ^[[:space:]]*\{ ]]; then
-            echo "service_account=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Authenticate service account
-        id: google-auth
-        if: steps.auth-kind.outputs.service_account == 'true'
-        uses: google-github-actions/auth@v3
-        with:
-          credentials_json: ${{ secrets.GCP_TTS_KEY }}
-          token_format: access_token
-          create_credentials_file: false
-          export_environment_variables: false
+          python3 -m venv "$RUNNER_TEMP/probe-tts"
+          "$RUNNER_TEMP/probe-tts/bin/python" -m pip install --quiet 'google-auth[requests]>=2,<3'
       - name: Synthesise rehearsal phrase
         env:
           TTS_CREDENTIAL: ${{ secrets.GCP_TTS_KEY }}
-          TTS_ACCESS_TOKEN: ${{ steps.google-auth.outputs.access_token }}
         run: |
-          python3 - <<'PY'
+          "$RUNNER_TEMP/probe-tts/bin/python" - <<'PY'
           import base64
           import json
           import os
@@ -54,11 +36,26 @@ jobs:
               "audioConfig": {"audioEncoding": "MP3"},
           }
           headers = {"Content-Type": "application/json"}
-          token = os.environ.get("TTS_ACCESS_TOKEN")
-          if token:
-              headers["Authorization"] = f"Bearer {token}"
+          credential = os.environ["TTS_CREDENTIAL"].strip()
+          if not credential:
+              raise SystemExit("GCP_TTS_KEY is unavailable to this workflow.")
+          if credential.startswith("{"):
+              from google.auth.transport.requests import Request
+              from google.oauth2 import service_account
+
+              try:
+                  account = service_account.Credentials.from_service_account_info(
+                      json.loads(credential),
+                      scopes=["https://www.googleapis.com/auth/cloud-platform"],
+                  )
+                  account.refresh(Request())
+              except Exception as error:
+                  raise SystemExit(
+                      f"Google service account authentication failed: {type(error).__name__}"
+                  ) from None
+              headers["Authorization"] = f"Bearer {account.token}"
           else:
-              headers["X-Goog-Api-Key"] = os.environ["TTS_CREDENTIAL"].strip()
+              headers["X-Goog-Api-Key"] = credential
 
           request = urllib.request.Request(
               "https://texttospeech.googleapis.com/v1/text:synthesize",
