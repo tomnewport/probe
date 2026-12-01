@@ -2,8 +2,8 @@
  * Dispo-Uhr: calls from a Tagesplan fall down the screen one at a time, and the learner
  * taps the words of each call's time in the order they are said (`Viertel vor elf`)
  * before it lands. Levels go from full hours to quarters and halves to the 24-hour
- * clock. A missed call is replayed slowly as the lesson: the slip falls again while the
- * words light up in order and the time is spoken slowly.
+ * clock. A missed call is replayed slowly as the lesson: the slip falls again in step with
+ * the answer's words lighting up one by one, and the time is spoken slowly.
  */
 import type { AudioClip, ContentBundle } from '../../content/schema'
 import { createAudioPlayer } from '../../learn/first-exposure'
@@ -189,7 +189,6 @@ function startRound(ctx: MinigameContext, options: DispoUhrOptions): MinigameSes
   said.lang = 'de'
   const tilesEl = el('div', 'dispo-tiles')
   tilesEl.setAttribute('role', 'group')
-  tilesEl.setAttribute('aria-label', 'Words, in the order they are said')
   const status = el('p', 'dispo-status')
   status.setAttribute('role', 'status')
   const actions = el('div', 'dispo-actions')
@@ -201,6 +200,7 @@ function startRound(ctx: MinigameContext, options: DispoUhrOptions): MinigameSes
 
   const nextSlip = () => {
     clearTimers()
+    stopAudio()
     index++
     if (index >= slips.length) {
       ctx.end()
@@ -212,6 +212,8 @@ function startRound(ctx: MinigameContext, options: DispoUhrOptions): MinigameSes
     levelLine.textContent = `Level ${slip.level.number} of ${LEVELS.length}: ${slip.level.title}`
     status.textContent = newLevel ? `Level ${slip.level.number}: ${slip.level.title}` : ''
     showSlip(slip)
+    // Focus lands on the first tile, so the group's label is what tells a screen reader the time.
+    tilesEl.setAttribute('aria-label', `Words for ${slipLabel(slip)}, in the order they are said`)
     said.textContent = ''
     actions.replaceChildren()
     delete slipEl.dataset.outcome
@@ -268,14 +270,18 @@ function startRound(ctx: MinigameContext, options: DispoUhrOptions): MinigameSes
     interval = setInterval(tick, TICK_MS)
   }
 
+  const slipLabel = (slip: Slip) => (slip.call ? `${formatTime(slip.time)}, ${slip.call}` : formatTime(slip.time))
+
   const showSlip = (slip: Slip) => {
     timeEl.textContent = formatTime(slip.time)
     callEl.textContent = slip.call ?? ''
-    slipEl.setAttribute('aria-label', slip.call ? `${formatTime(slip.time)}, ${slip.call}` : formatTime(slip.time))
     setFall(0)
   }
 
-  /** The lesson: the slip falls again slowly, the answer's words light up in order and the time is spoken slowly. */
+  /**
+   * The lesson: the answer's words light up in order, `LESSON_WORD_MS` apart, while the slip falls
+   * again in step with them (one word's worth of fall per word), and the time is spoken slowly.
+   */
   const miss = (slip: Slip, tiles: HTMLButtonElement[], why: string) => {
     clearTimers()
     stopAudio()

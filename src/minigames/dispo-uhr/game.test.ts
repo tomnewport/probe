@@ -82,6 +82,11 @@ describe('Dispo-Uhr', () => {
     expect(g.tiles().map((b) => b.textContent)).toEqual(slip.tiles)
     expect(g.tiles().every((b) => b.lang === 'de' && b.type === 'button')).toBe(true)
     expect(g.q('.dispo-tiles')!.getAttribute('role')).toBe('group')
+    // The tiles' group label names the call, so it is read when focus lands on a tile.
+    expect(g.q('.dispo-tiles')!.getAttribute('aria-label')).toBe(
+      `Words for ${text(g.q('.dispo-time'))}, ${slip.call}, in the order they are said`,
+    )
+    expect(g.q('.dispo-slip')!.hasAttribute('aria-label')).toBe(false)
     expect(g.q('.dispo-timer')!.getAttribute('role')).toBe('timer')
     expect(text(g.q('.dispo-timer'))).toBe(`${SLIP_MS / 1000} s`)
     expect(g.fall()).toBe(0)
@@ -108,6 +113,10 @@ describe('Dispo-Uhr', () => {
     await flush()
     expect(g.tiles().map((b) => b.textContent)).toEqual(g.slips[1].tiles)
     expect(document.activeElement).toBe(g.tiles()[0])
+    // The label moves on with the call, so the new time is announced with the focused tile.
+    expect(g.q('.dispo-tiles')!.getAttribute('aria-label')).toBe(
+      `Words for ${text(g.q('.dispo-time'))}${g.slips[1].call ? `, ${g.slips[1].call}` : ''}, in the order they are said`,
+    )
   })
 
   it('replays a call missed by a wrong tap slowly, as the lesson', async () => {
@@ -124,7 +133,7 @@ describe('Dispo-Uhr', () => {
     expect(g.playTime).toHaveBeenCalledWith({ text: slip.answer.join(' ') }, { slow: true })
     expect(g.tiles().every((b) => b.getAttribute('aria-disabled') === 'true')).toBe(true)
 
-    // The slip falls again, slowly, while the answer's words light up in spoken order.
+    // The slip falls again, in step with the words, while the answer's words light up in spoken order.
     expect(text(g.q('.dispo-said'))).toBe(slip.answer[0])
     expect(g.fall()).toBe(0)
     for (let i = 1; i < slip.answer.length; i++) {
@@ -149,7 +158,10 @@ describe('Dispo-Uhr', () => {
     g.button('Listen again')!.click()
     expect(g.playTime).toHaveBeenLastCalledWith({ text: slip.answer.join(' ') }, { slow: true })
 
+    const stops = g.stopTime.mock.calls.length
     cont.click()
+    // A replay still playing is stopped before the next call falls.
+    expect(g.stopTime.mock.calls.length).toBe(stops + 1)
     expect(g.tiles().map((b) => b.textContent)).toEqual(g.slips[1].tiles)
     expect(g.q<HTMLElement>('.dispo-slip')!.dataset.outcome).toBeUndefined()
     expect(g.button('Continue')).toBeUndefined()
