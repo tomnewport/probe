@@ -5,6 +5,7 @@ import { createUpdatePrompt } from './shell/update-prompt'
 import type { PackManifest } from './content/packs'
 import type { ContentBundle } from './content/schema'
 import { openLearnerRepository } from './learner/idb'
+import { mountSpeed } from './minigames/speed'
 import { mountSyllabus } from './syllabus/syllabus'
 import { mountToday } from './today/today'
 import { AUDIO_CACHE } from './offline/audio-packs'
@@ -26,10 +27,14 @@ const syllabus = mountSyllabus({ root: $('syllabus'), win: window, content, repo
 // Today: the goal, the next Learn lesson, a Speed drill and the reviews due.
 const today = mountToday({ root: $('today'), content, repo })
 
-// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, and hash routes.
+// Speed: the minigames, reading the same content bundle. Reached from Today.
+const speed = mountSpeed({ root: $('speed'), win: window, content })
+
+// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, and hash routes.
 mountShell(document, window, (screen) => {
   void today.onScreen(screen)
   void syllabus.onScreen(screen)
+  void speed.onScreen(screen)
 })
 
 // Connectivity indicator

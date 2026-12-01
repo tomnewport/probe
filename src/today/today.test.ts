@@ -7,6 +7,8 @@ import type { Progress, ReviewSchedule, Writable } from '../learner/repository'
 import { FakeWindow } from '../shell/fake-window'
 import { setLessonActive } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
+import type { Minigame } from '../minigames/minigame'
+import { mountSpeed } from '../minigames/speed'
 import { mountSyllabus, type SyllabusContent } from '../syllabus/syllabus'
 import { mountToday, type TodayRepository } from './today'
 
@@ -56,19 +58,31 @@ const tab = (name: string) =>
 const click = (el: HTMLElement) =>
   el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }))
 
+const game = (id: string, title: string): Minigame => ({ id, title, description: `${title} practice.`, start() {} })
+const GAMES = [game('weg', 'Weg zur Bühne'), game('dispo', 'Dispo-Uhr')]
+
 function mount(
   repo = new MemoryRepo(),
-  { url = '/probe/', content = Promise.resolve(bundle as SyllabusContent), now = () => NOW } = {},
+  {
+    url = '/probe/',
+    content = Promise.resolve(bundle as SyllabusContent),
+    now = () => NOW,
+    games = GAMES as readonly Minigame[],
+    random = (() => 0.75) as () => number,
+  } = {},
 ) {
   const win = new FakeWindow(url)
-  const today = mountToday({ root: root(), content, repo: Promise.resolve(repo), now })
+  const today = mountToday({ root: root(), content, repo: Promise.resolve(repo), now, games, random })
   const syllabus = mountSyllabus({ root: document.getElementById('syllabus')!, win, content, repo: Promise.resolve(repo) })
+  const speed = mountSpeed({ root: document.getElementById('speed')!, win, content: content as Promise<ContentBundle>, games })
   mountShell(document, win, (screen) => {
     void today.onScreen(screen)
     void syllabus.onScreen(screen)
+    void speed.onScreen(screen)
   })
   return { win, repo }
 }
+const DONE_TODAY = { id: 'ankommen.pfoertner.vocab', status: 'completed' as const, completedAt: NOW - 1000 }
 
 describe('Today screen', () => {
   beforeEach(() => {
@@ -86,7 +100,8 @@ describe('Today screen', () => {
     expect(titles).toEqual(['Today’s goal', 'Learn', 'Speed drill', 'Reviews'])
     expect(cardText('goal')).toBe('Today’s goal 1 of 2 done Learn one lesson Not yet Clear due reviews Done')
     expect(cardText('learn')).toBe('Learn At the stage door Ankommen · Vocabulary Start')
-    expect(cardText('speed')).toBe('Speed drill Speed drills are coming.')
+    expect(cardText('speed')).toBe('Speed drill Speed drills are coming. Games')
+    expect(document.getElementById('today-bonus-title')).toBeNull()
     expect(cardText('reviews')).toBe('Reviews No reviews due.')
     for (const card of root().querySelectorAll('section')) {
       expect(document.getElementById(card.getAttribute('aria-labelledby')!)).not.toBeNull()
@@ -117,6 +132,67 @@ describe('Today screen', () => {
     expect(cardText('learn')).toBe('Learn Signing in Ankommen · Conversation Start')
   })
 
+  it('offers a random bonus game once the goal is reached, and keeps it for the day', async () => {
+    const DAY = 24 * 3600 * 1000
+    let now = NOW
+    let r = 0.75
+    mount(new MemoryRepo([DONE_TODAY]), { now: () => now, random: () => r })
+    await settle()
+    const titles = [...root().querySelectorAll('.today-card h2')].map((h) => h.textContent)
+    expect(titles).toEqual(['Today’s goal', 'Bonus game', 'Learn', 'Speed drill', 'Reviews'])
+    expect(cardText('bonus')).toBe('Bonus game Dispo-Uhr Dispo-Uhr practice. Play')
+    const play = document.getElementById('today-bonus-title')!.closest('section')!.querySelector('a')!
+    expect(play.getAttribute('href')).toBe('#/speed/dispo')
+    expect(play.getAttribute('aria-label')).toBe('Play: Dispo-Uhr')
+
+    // The same game on every visit that day, whatever the random source says.
+    r = 0
+    setVisibility('hidden')
+    setVisibility('visible')
+    await settle()
+    expect(cardText('bonus')).toContain('Dispo-Uhr')
+
+    // A new pick the next day, once that day's goal is reached.
+    now = NOW + DAY
+    document.body.innerHTML = body
+    mount(new MemoryRepo([{ ...DONE_TODAY, completedAt: now - 1000 }]), { now: () => now, random: () => r })
+    await settle()
+    expect(cardText('bonus')).toContain('Weg zur Bühne')
+  })
+
+  it('offers no bonus game when there are no games', async () => {
+    mount(new MemoryRepo([DONE_TODAY]), { games: [] })
+    await settle()
+    expect(cardText('goal')).toContain('Goal reached')
+    expect(document.getElementById('today-bonus-title')).toBeNull()
+  })
+
+  it('opens the bonus game in one tap, and any game from the Speed screen', async () => {
+    const { win } = mount(new MemoryRepo([DONE_TODAY]))
+    await settle()
+    win.followHash('#/speed/dispo')
+    await settle()
+    const speed = document.querySelector<HTMLElement>('section[data-screen="speed"]')!
+    expect(speed.hidden).toBe(false)
+    expect(speed.querySelector('h2')!.textContent).toBe('Dispo-Uhr')
+    win.history.back()
+    await settle()
+    expect(win.location.hash).toBe('')
+
+    const games = [...root().querySelectorAll<HTMLAnchorElement>('a')].find((a) => text(a) === 'Games')!
+    expect(games.getAttribute('href')).toBe('#/speed')
+    expect(games.getAttribute('aria-label')).toBe('Games: play any bonus game')
+    win.followHash('#/speed')
+    await settle()
+    expect([...speed.querySelectorAll('.minigame-play')].map((a) => a.getAttribute('aria-label'))).toEqual([
+      'Play: Weg zur Bühne',
+      'Play: Dispo-Uhr',
+    ])
+    win.history.back()
+    await settle()
+    expect(document.querySelector<HTMLElement>('section[data-screen="today"]')!.hidden).toBe(false)
+  })
+
   it('does not count a lesson completed on an earlier day', async () => {
     mount(new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - 24 * 3600 * 1000 }]))
     await settle()
@@ -135,7 +211,7 @@ describe('Today screen', () => {
     )
     await settle()
     expect(cardText('learn')).toBe('Learn You’ve done every lesson in the course.')
-    expect(root().querySelector('.today-action')).toBeNull()
+    expect(document.getElementById('today-learn-title')!.closest('section')!.querySelector('.today-action')).toBeNull()
   })
 
   it('starts the Learn lesson in one tap, and back returns to Today', async () => {

@@ -1,8 +1,11 @@
 import type { LearnerRepository } from '../learner/repository'
 import { dueCount } from '../learner/scheduler'
+import type { Minigame } from '../minigames/minigame'
+import { MINIGAMES, pickRandomGame } from '../minigames/registry'
+import { gameHash, speedHash } from '../minigames/speed'
 import type { ScreenId } from '../shell/routes'
 import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
-import { planToday, type TodayPlan } from './plan'
+import { planToday, startOfDay, type TodayPlan } from './plan'
 
 export type TodayRepository = Pick<LearnerRepository, 'listProgress' | 'listDueReviews'>
 
@@ -13,6 +16,10 @@ export interface TodayOptions {
   repo: Promise<TodayRepository>
   /** The clock, in epoch ms (tests pass a fixed one). */
   now?: () => number
+  /** The minigames a bonus game is picked from. */
+  games?: readonly Minigame[]
+  /** A random source in [0, 1), for picking the bonus game. */
+  random?: () => number
 }
 
 export interface Today {
@@ -25,7 +32,8 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 /**
  * The Today screen: progress on today's goal, then one card each for the next
- * Learn lesson, a Speed drill and the reviews due.
+ * Learn lesson, a Speed drill and the reviews due. Once the goal is reached, a
+ * bonus card offers a minigame picked at random (the same one all day).
  *
  * The Learn card starts (or continues) its lesson in one tap, through the
  * Syllabus lesson route. Speed drills (#35) and review sessions don't exist
@@ -36,10 +44,19 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  * usually resumed, not reopened), so the plan follows the learner's progress
  * and the date.
  */
-export function mountToday({ root, content, repo, now = Date.now }: TodayOptions): Today {
+export function mountToday({
+  root,
+  content,
+  repo,
+  now = Date.now,
+  games = MINIGAMES,
+  random = Math.random,
+}: TodayOptions): Today {
   const doc = root.ownerDocument
   let token = 0
   let current: ScreenId | undefined
+  // Today's bonus game, picked once a day so it doesn't change on every visit.
+  let bonus: { day: number; game: Minigame | null } | null = null
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) => {
     const node = doc.createElement(tag)
@@ -93,7 +110,30 @@ export function mountToday({ root, content, repo, now = Date.now }: TodayOptions
     )
   }
 
-  const speedView = () => card('speed', 'Speed drill', el('p', 'Speed drills are coming.'))
+  const speedView = () => {
+    const allGames = el('a', 'Games', 'today-action')
+    allGames.href = speedHash
+    allGames.setAttribute('aria-label', 'Games: play any bonus game')
+    return card('speed', 'Speed drill', el('p', 'Speed drills are coming.'), allGames)
+  }
+
+  const bonusView = (plan: TodayPlan, at: number) => {
+    if (plan.goal.done !== plan.goal.total) return null
+    const day = startOfDay(at)
+    if (bonus?.day !== day) bonus = { day, game: pickRandomGame(games, random) }
+    const { game } = bonus
+    if (!game) return null
+    const play = el('a', 'Play', 'today-action')
+    play.href = gameHash(game.id)
+    play.setAttribute('aria-label', `Play: ${game.title}`)
+    return card(
+      'bonus',
+      'Bonus game',
+      el('p', game.title, 'today-item-title'),
+      el('p', game.description, 'today-item-detail'),
+      play,
+    )
+  }
 
   const reviewsView = ({ reviewsDue }: TodayPlan) =>
     reviewsDue === 0
@@ -113,7 +153,14 @@ export function mountToday({ root, content, repo, now = Date.now }: TodayOptions
       const [progress, due] = await Promise.all([learner.listProgress(), dueCount(learner, at)])
       if (mine !== token) return
       const plan = planToday(bundle, progress, due, at)
-      root.replaceChildren(goalView(plan), learnView(plan), speedView(), reviewsView(plan))
+      const bonusCard = bonusView(plan, at)
+      root.replaceChildren(
+        goalView(plan),
+        ...(bonusCard ? [bonusCard] : []),
+        learnView(plan),
+        speedView(),
+        reviewsView(plan),
+      )
     } catch {
       if (mine !== token) return
       root.replaceChildren(el('p', 'Today’s plan is unavailable right now.'))
