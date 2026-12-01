@@ -91,7 +91,9 @@ export function mountProgress({ root, repo, now = Date.now }: ProgressOptions): 
     const t = el('table', undefined, 'speed-table')
     t.append(el('caption', 'Median seconds per correct answer (lower is better)'))
     const head = el('tr')
-    head.append(el('th', 'Day'))
+    const dayHeader = el('th', 'Day')
+    dayHeader.scope = 'col'
+    head.append(dayHeader)
     for (const s of series) {
       const th = el('th', exerciseTypeLabel(s.exerciseType))
       th.scope = 'col'

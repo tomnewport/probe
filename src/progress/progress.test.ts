@@ -101,6 +101,7 @@ describe('Progress screen: speed', () => {
     expect(rows[0]).toEqual(['Monday', '2.0 s', '–'])
     expect(rows[1]).toEqual(['Tuesday', '–', '4.0 s'])
     expect(rows).toHaveLength(7)
+    expect([...table.querySelectorAll('thead th')].map((th) => th.getAttribute('scope'))).toEqual(['col', 'col', 'col'])
     expect(table.querySelector('tbody th')!.getAttribute('scope')).toBe('row')
   })
 
