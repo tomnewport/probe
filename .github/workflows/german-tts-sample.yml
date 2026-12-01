@@ -1,0 +1,104 @@
+name: German TTS sample
+
+on:
+  push:
+    branches:
+      - codex/german-tts-sample
+    paths:
+      - .github/workflows/german-tts-sample.yml
+
+permissions: {}
+
+jobs:
+  synthesise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Choose authentication method
+        id: auth-kind
+        env:
+          TTS_CREDENTIAL: ${{ secrets.GCP_TTS_KEY }}
+        run: |
+          if [[ -z "$TTS_CREDENTIAL" ]]; then
+            echo "::error::GCP_TTS_KEY is unavailable to this workflow."
+            exit 1
+          fi
+          if [[ "$TTS_CREDENTIAL" =~ ^[[:space:]]*\{ ]]; then
+            echo "service_account=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Authenticate service account
+        id: google-auth
+        if: steps.auth-kind.outputs.service_account == 'true'
+        uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.GCP_TTS_KEY }}
+          token_format: access_token
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Synthesise rehearsal phrase
+        env:
+          TTS_CREDENTIAL: ${{ secrets.GCP_TTS_KEY }}
+          TTS_ACCESS_TOKEN: ${{ steps.google-auth.outputs.access_token }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import pathlib
+          import urllib.error
+          import urllib.request
+
+          payload = {
+              "input": {"text": "Noch einmal von Takt zwölf, bitte."},
+              "voice": {"languageCode": "de-DE", "name": "de-DE-Neural2-G"},
+              "audioConfig": {"audioEncoding": "MP3"},
+          }
+          headers = {"Content-Type": "application/json"}
+          token = os.environ.get("TTS_ACCESS_TOKEN")
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+          else:
+              headers["X-Goog-Api-Key"] = os.environ["TTS_CREDENTIAL"].strip()
+
+          request = urllib.request.Request(
+              "https://texttospeech.googleapis.com/v1/text:synthesize",
+              data=json.dumps(payload).encode(),
+              headers=headers,
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  result = json.load(response)
+          except urllib.error.HTTPError as error:
+              try:
+                  details = json.load(error).get("error", {})
+              except ValueError:
+                  details = {}
+              known_statuses = {
+                  "INVALID_ARGUMENT", "UNAUTHENTICATED", "PERMISSION_DENIED",
+                  "RESOURCE_EXHAUSTED", "NOT_FOUND", "UNAVAILABLE",
+              }
+              known_reasons = {
+                  "API_KEY_INVALID", "API_KEY_SERVICE_BLOCKED", "SERVICE_DISABLED",
+                  "BILLING_DISABLED", "API_KEY_HTTP_REFERRER_BLOCKED",
+                  "API_KEY_IP_ADDRESS_BLOCKED", "ACCESS_TOKEN_SCOPE_INSUFFICIENT",
+              }
+              codes = [details.get("status"), *(
+                  item.get("reason") for item in details.get("details", [])
+              )]
+              diagnostic = ", ".join(
+                  code for code in codes if code in known_statuses | known_reasons
+              )
+              raise SystemExit(f"Cloud TTS returned HTTP {error.code} {diagnostic}") from None
+          audio = base64.b64decode(result["audioContent"], validate=True)
+          if not audio:
+              raise SystemExit("Cloud TTS returned empty audio.")
+          pathlib.Path("probe-german-sample.mp3").write_bytes(audio)
+          print(f"Generated {len(audio)} bytes of MP3 audio.")
+          PY
+      - name: Upload MP3
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-german-sample
+          path: probe-german-sample.mp3
+          if-no-files-found: error
+          retention-days: 7
