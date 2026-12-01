@@ -13,6 +13,11 @@ import { mountPhrasebook, type PhrasebookContent } from './phrasebook'
 const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
 const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).replace(/<script[\s\S]*?<\/script>/g, '')
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
+// Every vocab item as shown (nouns with their article), in German alphabetical order ignoring articles.
+const collator = new Intl.Collator('de', { sensitivity: 'base' })
+const ALL = [...bundle.vocab]
+  .sort((a, b) => collator.compare(a.de, b.de))
+  .map((item) => (item.article ? `${item.article} ${item.de}` : item.de))
 
 class MemoryDeck implements DeckRepository {
   reviews = new Map<string, ReviewSchedule>()
@@ -73,13 +78,14 @@ describe('Phrasebook screen', () => {
   it('lists every vocab item from content with a labelled search field', async () => {
     mount()
     await settle()
-    expect(visible()).toEqual(['der Pförtner', 'die Probebühne'])
-    expect(count()).toBe('2 entries')
+    expect(ALL).toEqual(expect.arrayContaining(['der Pförtner', 'die Probebühne']))
+    expect(visible()).toEqual(ALL)
+    expect(count()).toBe(`${ALL.length} entries`)
     const field = input()
     expect(root().querySelector(`label[for="${field.id}"]`)?.textContent).toBe('Search German or English')
     expect(field.closest('[role="search"]')).not.toBeNull()
     expect(root().querySelector('.phrasebook-de')?.getAttribute('lang')).toBe('de')
-    expect(text(rows()[0])).toContain('stage door keeper; porter')
+    expect(text(rows()[ALL.indexOf('der Pförtner')])).toContain('stage door keeper; porter')
   })
 
   it('searches German and English, umlaut-insensitively', async () => {
@@ -89,18 +95,18 @@ describe('Phrasebook screen', () => {
     expect(visible()).toEqual(['der Pförtner'])
     expect(count()).toBe('1 entry')
     search('Probebuehne')
-    expect(visible()).toEqual(['die Probebühne'])
+    expect(visible()).toEqual(['die Probebühne', 'Wo finde ich die Probebühne'])
     search('Probebühne')
-    expect(visible()).toEqual(['die Probebühne'])
-    search('rehearsal')
-    expect(visible()).toEqual(['die Probebühne'])
+    expect(visible()).toEqual(['die Probebühne', 'Wo finde ich die Probebühne'])
+    search('rehearsal stage')
+    expect(visible()).toEqual(['die Probebühne', 'Wo finde ich die Probebühne'])
     search('PORTER')
     expect(visible()).toEqual(['der Pförtner'])
     search('Intendant')
     expect(visible()).toEqual([])
     expect(count()).toBe('No entries match “Intendant”.')
     search('')
-    expect(visible()).toHaveLength(2)
+    expect(visible()).toEqual(ALL)
   })
 
   it('offers audio only for entries that have a clip, and plays it', async () => {
@@ -169,7 +175,7 @@ describe('Phrasebook screen', () => {
     expect(text(root())).toBe('Loading…')
     click(tab('Phrasebook'))
     await settle()
-    expect(rows()).toHaveLength(2)
+    expect(rows()).toHaveLength(ALL.length)
   })
 
   it('still lists, searches and plays entries when the learner store can’t be opened', async () => {
@@ -183,7 +189,7 @@ describe('Phrasebook screen', () => {
       now: () => NOW,
     })
     await phrasebook.onScreen('phrasebook')
-    expect(visible()).toEqual(['der Pförtner', 'die Probebühne'])
+    expect(visible()).toEqual(ALL)
     search('porter')
     expect(visible()).toEqual(['der Pförtner'])
     click(button('Play: der Pförtner'))
