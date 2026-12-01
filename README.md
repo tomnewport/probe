@@ -28,6 +28,13 @@ Progress, review schedules, attempts (with response times) and settings are stor
 - Every record has an `id` and an `updatedAt` (epoch ms, set on every write) so a later sync or import can merge record by record.
 - Schema changes are append-only migrations in `MIGRATIONS` (`src/learner/idb.ts`); the database version is the number of migrations.
 
+### Export and import
+
+Settings → Your progress exports every learner record to a JSON file (`probe-progress-<date>.json`) and imports one, e.g. when changing phones before sync exists. The file format is in `src/learner/backup.ts`: `format: "probe-progress"`, a format `version` (increase it, and keep reading older versions, whenever the file's shape changes), `exportedAt` and the records of each store.
+
+- Import validates the whole file first (`parseBackup`) and writes nothing until the learner confirms: **Merge** keeps the more recent copy of each record by `updatedAt` (this device's on a tie) plus records found on only one side; **Replace** deletes this device's records first.
+- Imported records keep their `updatedAt`. `LearnerRepository.importRecords` writes them in one transaction, so a failed import changes nothing.
+
 ### Review scheduling
 
 `src/learner/scheduler.ts` schedules reviews with SM-2 (not FSRS: attempts are only right or wrong, and there is no history to fit FSRS to yet). A correct answer gives intervals of 1 day, 6 days, then the previous interval times the card's ease; a wrong one makes the card due again straight away and lowers its ease (once per forgetting: missing it again while it is relearning doesn't lower it further). Each card (e.g. `<item id>:de-en`) has its own `ReviewSchedule`.
