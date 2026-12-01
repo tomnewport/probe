@@ -1,0 +1,1374 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "counts": {
+    "characters": 10,
+    "commonReactions": 40,
+    "signatures": 10,
+    "totalClips": 50,
+    "intendedLoops": 20
+  },
+  "scope": "Encoded format, duration, audio absence, decoded alpha, safe bounds and file hashes. Motion and exact mouth contours require separate review.",
+  "checks": [
+    {
+      "id": "reaction-frau-klose-approval-001",
+      "characterId": "frau-klose",
+      "intent": "approval",
+      "video": "candidates/reactions/reaction-frau-klose-approval-001.webm",
+      "passed": true,
+      "sha256": "d4198a22a44e8fc8d69adf4c755e82974fe966a74f2153c997d879c72bb5566e",
+      "posterSha256": "65f010705b3dfb2f29da150040610a23512b09311e8c02ba589fbfede210f93a",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2115,
+        0.2474
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-klose-disapproval-001",
+      "characterId": "frau-klose",
+      "intent": "disapproval",
+      "video": "candidates/reactions/reaction-klose-disapproval-001.webm",
+      "passed": true,
+      "sha256": "052dd0fc2161da0fc2a30b0b59b6ebe3f39ba6ca784120463a1e9a8746fe58c9",
+      "posterSha256": "0612184090d1ab77e6827575b89a16e218e1136aebe476cf6a168057220fc5ea",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2488,
+        0.2504
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-frau-klose-time-ticking-001",
+      "characterId": "frau-klose",
+      "intent": "time_ticking",
+      "video": "candidates/reactions/reaction-frau-klose-time-ticking-001.webm",
+      "passed": true,
+      "sha256": "26a297759287bd515faef76d340d4bdb193a6747b1e19a5f7bc8d4be2e3e2353",
+      "posterSha256": "4faa2a56703128282af6c7b5f25feb4024c3403787791c03b77c2fc9bcd8ad65",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2439,
+        0.2482
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.032964,
+        "medianAdjacentDifference": 0.003772
+      }
+    },
+    {
+      "id": "reaction-frau-klose-teaching-001",
+      "characterId": "frau-klose",
+      "intent": "teaching",
+      "video": "candidates/reactions/reaction-frau-klose-teaching-001.webm",
+      "passed": true,
+      "sha256": "c23e4493215d922e7f113c7cf56060a27f28a92e5b5a0da3cdea2bf2e041116b",
+      "posterSha256": "2386bea111a2047575237dde2fc932464da5602ca27472a52f45b076426ff1bd",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2634,
+        0.272
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.067622,
+        "medianAdjacentDifference": 0.014861
+      }
+    },
+    {
+      "id": "reaction-frau-klose-signature-001",
+      "characterId": "frau-klose",
+      "intent": "signature",
+      "video": "candidates/signatures/frau-klose-signature.webm",
+      "passed": true,
+      "sha256": "8cb0d96eea025bb87dac14e5878c1ae901918bdf3739b568bbf11fb1530dce39",
+      "posterSha256": "7d7f15e8aba59056ef326da0e6b91cb2b03de6d0592fbafde65b7f77d7acaffc",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2633,
+        0.2772
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-herr-berger-approval-001",
+      "characterId": "herr-berger",
+      "intent": "approval",
+      "video": "candidates/reactions/reaction-herr-berger-approval-001.webm",
+      "passed": true,
+      "sha256": "500443aea0181178921399f59bf8d80ff0b45fc94a1d6173c7d39bcc3f7730fb",
+      "posterSha256": "a995eb54308138016c79a100c5f152780ead50e6d252e7a2d1d3f02a2299ba94",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1847,
+        0.199
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-herr-berger-disapproval-001",
+      "characterId": "herr-berger",
+      "intent": "disapproval",
+      "video": "candidates/reactions/reaction-herr-berger-disapproval-001.webm",
+      "passed": true,
+      "sha256": "c94a77c9cc30b6a44931620cf986acc425db679bb8917e1f2ca123d651e02203",
+      "posterSha256": "52b81d02066e177758aab85b5deffcabe660ab3288fdf5a7315bfb80cea6f593",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1969,
+        0.2034
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-herr-berger-time-ticking-001",
+      "characterId": "herr-berger",
+      "intent": "time_ticking",
+      "video": "candidates/reactions/reaction-herr-berger-time-ticking-001.webm",
+      "passed": true,
+      "sha256": "a11e2d1b44a1bfc53f6350214e7b5196532af6345b9254548a4ac2ebd967fcb9",
+      "posterSha256": "a3735d251a2d9f1ba009d1dedb2db05be86e31dee5a6cf3c13473ea4199c466e",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1691,
+        0.1749
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.017537,
+        "medianAdjacentDifference": 0.002082
+      }
+    },
+    {
+      "id": "reaction-herr-berger-teaching-001",
+      "characterId": "herr-berger",
+      "intent": "teaching",
+      "video": "candidates/reactions/reaction-herr-berger-teaching-001.webm",
+      "passed": true,
+      "sha256": "32850c021708f40e6c6bc512f5cbef1d810cb9b7285ed35ec75d58e884fcaf9c",
+      "posterSha256": "397cc53ac189e9b9fb13ffe1701ca645c811e84a5fead00d21af08c46cba7c49",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2235,
+        0.2297
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.054298,
+        "medianAdjacentDifference": 0.015385
+      }
+    },
+    {
+      "id": "reaction-herr-berger-signature-002",
+      "characterId": "herr-berger",
+      "intent": "signature",
+      "video": "candidates/signatures/herr-berger-signature.webm",
+      "passed": true,
+      "sha256": "38cfbd319a4043cd9195fb88b5f23e68598cb8103d2265c5e3866281882dca75",
+      "posterSha256": "ea7ed938855b3e381432fa2ffb6313f40df3127c8c0711f188e52df6574f5246",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1811,
+        0.1911
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-alex-approval-001",
+      "characterId": "alex",
+      "intent": "approval",
+      "video": "candidates/reactions/reaction-alex-approval-001.webm",
+      "passed": true,
+      "sha256": "4293b360749ce001317889d794fc28aef765d30855f2f73d63554981d8f4864c",
+      "posterSha256": "1b7206c8f84871b4b6576d292122843ae8007f8b84bcaa1307a710901cfb6d18",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2361,
+        0.2541
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-alex-disapproval-001",
+      "characterId": "alex",
+      "intent": "disapproval",
+      "video": "candidates/reactions/reaction-alex-disapproval-001.webm",
+      "passed": true,
+      "sha256": "16052798567f5847e159e9b8ccbba715017121fc3a26e701c74ccbc834f45a8c",
+      "posterSha256": "489ece693c63e63c2ccae2490f369872a74a6a3d032f033e7edfbd2e024b200e",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2488,
+        0.2629
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-alex-time-ticking-001",
+      "characterId": "alex",
+      "intent": "time_ticking",
+      "video": "candidates/reactions/reaction-alex-time-ticking-001.webm",
+      "passed": true,
+      "sha256": "c28662799181965fbbe68d3f5266154339c77df728298d9b80955426895223a2",
+      "posterSha256": "2d7d616bafb8c3758a78157191394cb4c3387935ebde332f9c4e78ba27af1417",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2221,
+        0.2278
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.02772,
+        "medianAdjacentDifference": 0.006475
+      }
+    },
+    {
+      "id": "reaction-alex-teaching-001",
+      "characterId": "alex",
+      "intent": "teaching",
+      "video": "candidates/reactions/reaction-alex-teaching-001.webm",
+      "passed": true,
+      "sha256": "c7954d3f7a877440a6c7944e9c65804ed0a260862b14f13f5ec0f0038f465c3c",
+      "posterSha256": "684b7223754a88c22305fdadaa67c8e00f5e03a8bad045fd4b0ae21c0a6c030f",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2407,
+        0.2446
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.026434,
+        "medianAdjacentDifference": 0.016907
+      }
+    },
+    {
+      "id": "reaction-alex-signature-001",
+      "characterId": "alex",
+      "intent": "signature",
+      "video": "candidates/signatures/alex-signature.webm",
+      "passed": true,
+      "sha256": "797c93a010a5f73248009d281f3ec74b63e34b69d1f8e100a7ba55b9619dac5b",
+      "posterSha256": "d5e7f11bdc4b30c610dc641293b28c6762f8e08e7b6d1bbcdfa6f37bf3341d59",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2283,
+        0.2434
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-vera-approval-001",
+      "characterId": "maestra-vera",
+      "intent": "approval",
+      "video": "candidates/reactions/reaction-vera-approval-001.webm",
+      "passed": true,
+      "sha256": "7df4e8da64814dd343be05ed178a054c74701851802ca7bb1c0212eefbc4f098",
+      "posterSha256": "01c7a151c2311cafa3a216d1e22abf7f351205f435e238d02d4d4102ba9069e6",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1454,
+        0.1627
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-maestra-vera-disapproval-001",
+      "characterId": "maestra-vera",
+      "intent": "disapproval",
+      "video": "candidates/reactions/reaction-maestra-vera-disapproval-001.webm",
+      "passed": true,
+      "sha256": "1e461240ee6ead9bbedd0b7ac4a3d0fe8a57f9205064413ef149eec7e9191f4f",
+      "posterSha256": "aaa9e779c2046a26d9925e303ce409e91dcf84509eb9798d97faa59b46813028",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1629,
+        0.1716
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-maestra-vera-time-ticking-001",
+      "characterId": "maestra-vera",
+      "intent": "time_ticking",
+      "video": "candidates/reactions/reaction-maestra-vera-time-ticking-001.webm",
+      "passed": true,
+      "sha256": "0b58abe502a81db8886ecf7bc4a9818165b9e66212832e76057916f277754ecf",
+      "posterSha256": "ed89552c97567e9cbc22e578a66bb1f56fbcd70bca1f2d54b465757f1d4ee763",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1492,
+        0.1527
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.031583,
+        "medianAdjacentDifference": 0.00141
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-teaching-001",
+      "characterId": "maestra-vera",
+      "intent": "teaching",
+      "video": "candidates/reactions/reaction-maestra-vera-teaching-001.webm",
+      "passed": true,
+      "sha256": "b1c903cc2b882bfd52bb35ae2f7fcecbb38d56c1aeb7873bb661df3f94ae494b",
+      "posterSha256": "2f2d92c38bc2e6ad792c7050048ac66f29126f4c18b37763f2024564c622ac9d",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1872,
+        0.1937
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.003513,
+        "medianAdjacentDifference": 0.012479
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-signature-001",
+      "characterId": "maestra-vera",
+      "intent": "signature",
+      "video": "candidates/signatures/maestra-vera-signature.webm",
+      "passed": true,
+      "sha256": "e9ebaccaacdbf78f9195ed0e86a217c9b59ed7f75d85e6a60193524fe66f133a",
+      "posterSha256": "037282b94b0fb936d6c1da062c194a16dcad0790fe67e11711d0434efcb96e80",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1171,
+        0.1333
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-mira-approval-001",
+      "characterId": "mira",
+      "intent": "approval",
+      "video": "candidates/reactions/reaction-mira-approval-001.webm",
+      "passed": true,
+      "sha256": "70e6063509677d7e77ad26e65cd3e191b150406ffec7c522e1294aadb3f34e19",
+      "posterSha256": "1766d24f31018ed69cbfadc8d528e00ffb6f9f49d14e98b15e747f7c8a8c5734",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1915,
+        0.2066
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-mira-disapproval-001",
+      "characterId": "mira",
+      "intent": "disapproval",
+      "video": "candidates/reactions/reaction-mira-disapproval-001.webm",
+      "passed": true,
+      "sha256": "611b9764cb04d0080baee66eea8be6d1b0bd7e615bf9cd9b4eef9468ecfff182",
+      "posterSha256": "0819e0979455a9254f8f1709944382e392fd8c6031fc613c5da6adc49447ace3",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1876,
+        0.1977
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-mira-time-ticking-001",
+      "characterId": "mira",
+      "intent": "time_ticking",
+      "video": "candidates/reactions/reaction-mira-time-ticking-001.webm",
+      "passed": true,
+      "sha256": "b44f0b3e02c1e2aff567903756162f4be7f049cbe87b63877f284ffa3c83c9fc",
+      "posterSha256": "cc7ce1dd1d81cf3f14bc6b496add12c6e96eb9d58662af79d44ee3e660b02e37",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1749,
+        0.1991
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.031064,
+        "medianAdjacentDifference": 0.009038
+      }
+    },
+    {
+      "id": "reaction-mira-teaching-001",
+      "characterId": "mira",
+      "intent": "teaching",
+      "video": "candidates/reactions/reaction-mira-teaching-001.webm",
+      "passed": true,
+      "sha256": "8feb737bec69507370519085bdcfdc440ea760157dc883cbb320dc23f0d725ac",
+      "posterSha256": "9c9728684871c508f462dfb72584c50a84acc6d583425f520241f7837d76ac64",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2028,
+        0.2086
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.035115,
+        "medianAdjacentDifference": 0.018528
+      }
+    },
+    {
+      "id": "reaction-mira-signature-001",
+      "characterId": "mira",
+      "intent": "signature",
+      "video": "candidates/signatures/mira-signature.webm",
+      "passed": true,
+      "sha256": "691f31792db275431ad6a500047647a10bd8f9aecbf93ec5dbc3f2a7d81b4a3e",
+      "posterSha256": "987eb39cf47a1dcc97cb62fc6a886f60d9364853241e56527be9a20f4a4959f3",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1219,
+        0.154
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-ben-approval-001",
+      "characterId": "ben",
+      "intent": "approval",
+      "video": "candidates/reactions/reaction-ben-approval-001.webm",
+      "passed": true,
+      "sha256": "f913011d0071c7c5ee4062983adc364f935e0078fc427f1c5b15f3779a541f32",
+      "posterSha256": "53bbfa6bae1865c5e463f9d0804a0209fc08a9a0563b7bfeb20155269a7863d8",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2317,
+        0.2619
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-ben-disapproval-001",
+      "characterId": "ben",
+      "intent": "disapproval",
+      "video": "candidates/reactions/reaction-ben-disapproval-001.webm",
+      "passed": true,
+      "sha256": "8ee1ca8c7ed503395ad4583c438e832cf021dae80ec469dea9b58eebf5b7054c",
+      "posterSha256": "debceb299612819acf6f75d1db6b7d4be80adc2fbb8e6a8d4b9047d15c848480",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2552,
+        0.277
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-ben-time-ticking-001",
+      "characterId": "ben",
+      "intent": "time_ticking",
+      "video": "candidates/reactions/reaction-ben-time-ticking-001.webm",
+      "passed": true,
+      "sha256": "7b5499b5ad9799e2f6873ada0bdaa7b92284288baba5a2017691005b953f2b91",
+      "posterSha256": "3a839eecc56e230b7e0a012455410b58263887a626ca91aac8db9b49dd0b34f9",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2207,
+        0.2266
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.027678,
+        "medianAdjacentDifference": 0.009945
+      }
+    },
+    {
+      "id": "reaction-ben-teaching-001",
+      "characterId": "ben",
+      "intent": "teaching",
+      "video": "candidates/reactions/reaction-ben-teaching-001.webm",
+      "passed": true,
+      "sha256": "488d8cc4bb579afe6e73e36a287c03cfed450ee5b3a6ad3aaa37d5b21b03faa1",
+      "posterSha256": "a4d0ef1f687a9ec0ba61b0049a291abb4d70a7d79c952c65d70575e2f8c9676e",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1817,
+        0.1925
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.033217,
+        "medianAdjacentDifference": 0.028608
+      }
+    },
+    {
+      "id": "reaction-ben-signature-002",
+      "characterId": "ben",
+      "intent": "signature",
+      "video": "candidates/signatures/ben-signature.webm",
+      "passed": true,
+      "sha256": "4570c94bea89afe12cceec51bc57b76c77e2dfa8976f78b4dc4c3882530be9ce",
+      "posterSha256": "e4c3b6277e28dad702c30070b5e05d5d2bd5f196f6ea52c962d9d13d8b19c39e",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2265,
+        0.2471
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-nico-approval-001",
+      "characterId": "nico",
+      "intent": "approval",
+      "video": "candidates/reactions/reaction-nico-approval-001.webm",
+      "passed": true,
+      "sha256": "43a13c86d1a93e2f8d9d1158fcdc5bce077b06655bed9095cfce3b26ba30a6ec",
+      "posterSha256": "f67634ad379d0b7ad49e8fb1fc133ca8e22714f6f8fad6524c56073bc6355a01",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1838,
+        0.2266
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-nico-disapproval-001",
+      "characterId": "nico",
+      "intent": "disapproval",
+      "video": "candidates/reactions/reaction-nico-disapproval-001.webm",
+      "passed": true,
+      "sha256": "a07e0366261ebec198d77689ef56948693b18d949a0b65a1afc2ca52f94d719b",
+      "posterSha256": "14fe97ba5f54494355196a6cd74ba21555f7d013b5f90abb7f7d3f904b5ba936",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2135,
+        0.2336
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-nico-time-ticking-001",
+      "characterId": "nico",
+      "intent": "time_ticking",
+      "video": "candidates/reactions/reaction-nico-time-ticking-001.webm",
+      "passed": true,
+      "sha256": "991d99cecab1c080a7b72ae2122f09798501336c7510c8788d6e6510519a5b1f",
+      "posterSha256": "dc869fc434fcf2c72359c408e15211c7a90a3f023fc3742f2a1bbbfa2992f86b",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1877,
+        0.192
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.031273,
+        "medianAdjacentDifference": 0.002515
+      }
+    },
+    {
+      "id": "reaction-nico-teaching-001",
+      "characterId": "nico",
+      "intent": "teaching",
+      "video": "candidates/reactions/reaction-nico-teaching-001.webm",
+      "passed": true,
+      "sha256": "1ab7a4e72f2565467fcfcb75ea8e2c50dfe32f111c604dadac7c962bca445051",
+      "posterSha256": "5838f8b8bdb99b741ded6c8f789ef199058fbe0ff9bc6f3a4c30b5f5c1860af8",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2085,
+        0.2177
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.029436,
+        "medianAdjacentDifference": 0.020249
+      }
+    },
+    {
+      "id": "reaction-nico-signature-002",
+      "characterId": "nico",
+      "intent": "signature",
+      "video": "candidates/signatures/nico-signature.webm",
+      "passed": true,
+      "sha256": "59109525c35f40896d0322a746ba9fd407f72f7560858121187a21f27ea70700",
+      "posterSha256": "e236de5f1dcc5c9b5c63079bfda7f0a85aa6220428e695d7f8a01ef275ae90ea",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1775,
+        0.2113
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-ines-approval-001",
+      "characterId": "ines",
+      "intent": "approval",
+      "video": "candidates/reactions/reaction-ines-approval-001.webm",
+      "passed": true,
+      "sha256": "f490d7ef85b5dd427bb426fd67efdeaf7924c392fd3dde128a0fc6fdc5fe45ed",
+      "posterSha256": "ff6a7f985e7048dd779c2cbaed38af2ca7eef31b78c8af100de7028e89f31812",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1873,
+        0.2196
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-ines-disapproval-001",
+      "characterId": "ines",
+      "intent": "disapproval",
+      "video": "candidates/reactions/reaction-ines-disapproval-001.webm",
+      "passed": true,
+      "sha256": "50c3af0650bde9a80eba71c33369d05dc39cbb07d553d737c16089bc14de3fbc",
+      "posterSha256": "7810052f803fd9f9c797fc1c21826d18365430e6c3e14ca8f3070107ef3eeaaf",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2066,
+        0.2332
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-ines-time-ticking-001",
+      "characterId": "ines",
+      "intent": "time_ticking",
+      "video": "candidates/reactions/reaction-ines-time-ticking-001.webm",
+      "passed": true,
+      "sha256": "a03f2b3cffbc2372faf30c361bb881b12b20bae6c07c8b3d391c1e90f9faea79",
+      "posterSha256": "18a98fb2dcbf7eaa96a4f849c174ddcae008b0d2865f4b2e8cb3563454111901",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2056,
+        0.2114
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.014672,
+        "medianAdjacentDifference": 0.001875
+      }
+    },
+    {
+      "id": "reaction-ines-teaching-001",
+      "characterId": "ines",
+      "intent": "teaching",
+      "video": "candidates/reactions/reaction-ines-teaching-001.webm",
+      "passed": true,
+      "sha256": "3c9dd3d4611fc38b2eb3b61b5494ef2e5a90784b1568e85cd5cc8af4491fbc4c",
+      "posterSha256": "b53ab8ac2fb1a7800e45c1f4f49c5cb4664e69391f39ce755ebfbda3f9aeec5a",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2355,
+        0.2389
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.040351,
+        "medianAdjacentDifference": 0.000925
+      }
+    },
+    {
+      "id": "reaction-ines-signature-001",
+      "characterId": "ines",
+      "intent": "signature",
+      "video": "candidates/signatures/ines-signature.webm",
+      "passed": true,
+      "sha256": "6ca7a3b03674f5f43f295ec0e6401f2c80912820349939885b08504d1987565e",
+      "posterSha256": "fd7f1ad01e9790e18e1eb9b3100d0686beb0bd2b05aa4253f834d768beaf7104",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2633,
+        0.2772
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-karl-approval-001",
+      "characterId": "karl",
+      "intent": "approval",
+      "video": "candidates/reactions/reaction-karl-approval-001.webm",
+      "passed": true,
+      "sha256": "6a396b5b394a30bb9dc8ebec2891c037159d2ca1e78cab6d61d7973990027e27",
+      "posterSha256": "867f3390218831a0ce44d39c2b72b963ad1666127959e8ebe64ffbe0f4442793",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2247,
+        0.2639
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-karl-disapproval-001",
+      "characterId": "karl",
+      "intent": "disapproval",
+      "video": "candidates/reactions/reaction-karl-disapproval-001.webm",
+      "passed": true,
+      "sha256": "9c9aefcdbd276b6996c75b50bdd54e0474ba09aee81222786b60242eb9db7408",
+      "posterSha256": "c7abce145e34d0f2eab949868d46784b475d9d49bf05596d92a3adb6acc7424c",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2592,
+        0.2769
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-karl-time-ticking-001",
+      "characterId": "karl",
+      "intent": "time_ticking",
+      "video": "candidates/reactions/reaction-karl-time-ticking-001.webm",
+      "passed": true,
+      "sha256": "a9289cd7468fc7263c95a7e605d9c1177fe8f66d28962bac9ba3737643968bcf",
+      "posterSha256": "92ae22de93574a1aa383a3ab00903e72a535e476a55ffdedc3555b7fd2556c1c",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2412,
+        0.2456
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.009609,
+        "medianAdjacentDifference": 0.002626
+      }
+    },
+    {
+      "id": "reaction-karl-teaching-001",
+      "characterId": "karl",
+      "intent": "teaching",
+      "video": "candidates/reactions/reaction-karl-teaching-001.webm",
+      "passed": true,
+      "sha256": "96a51f1936f42a5c3df23162031c7efd891b5a0855d1b8298036831f0dc093d3",
+      "posterSha256": "e9e6f353dd7fca96185b07fd0ecb48554342614284b82032459c98cd9059b730",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2736,
+        0.276
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.002478,
+        "medianAdjacentDifference": 0.008311
+      }
+    },
+    {
+      "id": "reaction-karl-signature-001",
+      "characterId": "karl",
+      "intent": "signature",
+      "video": "candidates/signatures/karl-signature.webm",
+      "passed": true,
+      "sha256": "f8aa5fe21c668bb3a77444a78d519b0618d9361dc07d03167bd28a8c8ce6da51",
+      "posterSha256": "2cd123d3aa90ddcac9afb4c9c6635ac03cead73bfd974ea58ac54a16d20b36ae",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2244,
+        0.2526
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-toni-approval-001",
+      "characterId": "toni",
+      "intent": "approval",
+      "video": "candidates/reactions/reaction-toni-approval-001.webm",
+      "passed": true,
+      "sha256": "f26a0b3c4e887fb92cdae7149896a9ee5954d713b89d1d58860c2b3207a41fc8",
+      "posterSha256": "2434401d6fcde95f83166ae4e6f1ada00e1761f8640687b20620a18b937e3342",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1942,
+        0.2133
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-toni-disapproval-001",
+      "characterId": "toni",
+      "intent": "disapproval",
+      "video": "candidates/reactions/reaction-toni-disapproval-001.webm",
+      "passed": true,
+      "sha256": "f98b1b75918d3178f39a22678dd324d004bfe803f01eb4fe3f15d563c0a1e1d8",
+      "posterSha256": "2c4a2eb2c06137cb10c7f740120bb518c54011ffcba55cbc0c667332d9e5b962",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.214,
+        0.2296
+      ],
+      "loopJoinMetrics": null
+    },
+    {
+      "id": "reaction-toni-time-ticking-001",
+      "characterId": "toni",
+      "intent": "time_ticking",
+      "video": "candidates/reactions/reaction-toni-time-ticking-001.webm",
+      "passed": true,
+      "sha256": "e39b6c4c0a878bf0b0ac5103b8ebe6332b1ed2cbbdce75f26bbc263195fbe8d0",
+      "posterSha256": "cbb35b0142b71ceeaa4dc1936a765a3c17a1c1a81ac9749ae5e1cf84fc0de3db",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2104,
+        0.2152
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.026704,
+        "medianAdjacentDifference": 0.004358
+      }
+    },
+    {
+      "id": "reaction-toni-teaching-001",
+      "characterId": "toni",
+      "intent": "teaching",
+      "video": "candidates/reactions/reaction-toni-teaching-001.webm",
+      "passed": true,
+      "sha256": "ad92cb0ca2934175640372cd1a2878881fcc9e68826cdd66ee942bde5ce5c513",
+      "posterSha256": "4edfc294ac76d2d4f2ce57ad336c968c8cb2458ace052c805e2b1088f25042d8",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.2314,
+        0.2417
+      ],
+      "loopJoinMetrics": {
+        "meanPremultipliedDifference": 0.05322,
+        "medianAdjacentDifference": 0.013682
+      }
+    },
+    {
+      "id": "reaction-toni-signature-001",
+      "characterId": "toni",
+      "intent": "signature",
+      "video": "candidates/signatures/toni-signature.webm",
+      "passed": true,
+      "sha256": "71cfa5a2162b5a0353dccb35953f51c472d278acbe564d37c37cd7af47425832",
+      "posterSha256": "a5fdc17c0b694faaeb057e821f71901c93ccda6d4cfe5405902e46caaa804aa6",
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "audio": false,
+      "alphaDecodedWith": "libvpx-vp9",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentBorderPx": 8,
+      "alphaCoverageRange": [
+        0.1669,
+        0.2027
+      ],
+      "loopJoinMetrics": null
+    }
+  ]
+}

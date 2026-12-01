@@ -1,0 +1,100 @@
+{
+  "id": "prompt-desk-alex-toni-001",
+  "title": "A little more reading light",
+  "mood": "comedic",
+  "setting": "prompter_corner",
+  "characters": [
+    {
+      "characterId": "alex",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "deadpan closed half-smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "toni",
+      "role": "reactor",
+      "comicFoil": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small knowing closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "alex",
+  "reactor": "toni",
+  "action": "Alex flips one switch with a confident little flourish. The desk lamp throws an unexpectedly grand but controlled theatrical cone of light onto Toni. Toni, the deadpan foil, slowly lifts the score to shade her eyes and peeks over its edge with one eyebrow raised. Keep her body and coral glasses intact; do not wash out the scene. Both mouths remain closed and unchanged.",
+  "extras": "No extra people; curtains, boards and layered prompt-desk equipment make a full theatre setting.",
+  "keyframeTaskId": "ab8d1a59-da8d-4eab-bdc5-70c9d282d9e1",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "b2e997c5-c137-452a-8b52-6ec153f28489",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second, single-shot moving reward illustration. Use the supplied opening image exactly for the two principal characters, all clothes and props, the full German opera-house setting and the flat block-colour drawing style. Locked camera; preserve the composition and background throughout. Tell one simple physical story with one acting character and one reacting character. 0.0\u20130.45 seconds: a small anticipation. 0.45\u20131.65 seconds: the main action. 1.65\u20132.55 seconds: the reaction. 2.55\u20133.0 seconds: a readable final settle.\nACTING: Alex flips one switch with a confident little flourish. The desk lamp throws an unexpectedly grand but controlled theatrical cone of light onto Toni. Toni, the deadpan foil, slowly lifts the score to shade her eyes and peeks over its edge with one eyebrow raised. Keep her body and coral glasses intact; do not wash out the scene. Both mouths remain closed and unchanged.\nMOUTH DRAWINGS: alex has one deadpan closed half-smile; toni has one small knowing closed smile. These are fixed ink strokes, anchored to the moving heads. Keep exactly the same closed mouth drawings from the first frame for all three seconds. Animate eyes, eyebrows, posture, hands and props only. The characters' mouths and jaws stay still. Background people and their mouth drawings remain entirely still.\nSCENE SUPPORT: No extra people; curtains, boards and layered prompt-desk equipment make a full theatre setting.\nKeep props as single solid consistent objects. No camera cuts, pans or zooms; no text, captions, labels or speech bubbles. Only a little incidental room/cloth sound if any; no vocal performance. No extra floating particle symbols in the source render; those are a separate finishing layer. End with the action complete and the character contrast clear.",
+  "family": "scene",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "prompt-desk-alex-toni-001.webm",
+  "compatibleVideo": "prompt-desk-alex-toni-001.mp4",
+  "poster": "prompt-desk-alex-toni-001-poster.png",
+  "keyframe": "prompt-desk-alex-toni-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "b3799bec015f22b5ef3709b6c10859c55719e2e032f1654dbb1f87890eaeacb6"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed_variation",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "Toni shades her eyes with her hand rather than lifting the score; the action/foil story still reads."
+    ],
+    "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+  },
+  "hashes": {
+    "webmSha256": "862001873091c887e9c903414af23e92a994f2797c2d62e9681dd9caaf895186",
+    "mp4Sha256": "85c6710f2a641c23011ae571a032d89d0c36ed03d8f56e97c07e0a7541c4730f",
+    "posterSha256": "1fd3d3b55108c38df4a286501cf5d983e24610dedb2921e55cfbb54069965a36",
+    "keyframeSha256": "d79c65ad9b76dd740c62a65062058655fd891f36b7e97efdd18f930396e2f9ab"
+  },
+  "characterReferences": [
+    {
+      "characterId": "alex",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/alex-neutral.png"
+    },
+    {
+      "characterId": "toni",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/toni-neutral.png"
+    }
+  ],
+  "observedAction": "Alex activates the reading light; Toni squints and shades her forehead with a hand over the open score."
+}

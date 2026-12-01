@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "family": "scene",
+  "status": "rendered_needs_review",
+  "runtimeApproved": false,
+  "counts": {
+    "triumphant": 5,
+    "comedic": 5
+  },
+  "durationMs": 3000,
+  "audio": false,
+  "transparentBackground": false,
+  "scenes": [
+    {
+      "id": "rehearsal-vera-mira-001",
+      "title": "The perfect entrance",
+      "mood": "triumphant",
+      "setting": "rehearsal_room",
+      "characters": [
+        {
+          "characterId": "maestra-vera",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "focused closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "mira",
+          "role": "reactor",
+          "comicFoil": false,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small confident closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "productionStatus": "rendered_needs_review",
+      "durationMs": 3000,
+      "video": "rehearsal-vera-mira-001.webm",
+      "compatibleVideo": "rehearsal-vera-mira-001.mp4",
+      "poster": "rehearsal-vera-mira-001-poster.png",
+      "keyframe": "rehearsal-vera-mira-001-keyframe.png",
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+      }
+    },
+    {
+      "id": "technical-alex-ines-001",
+      "title": "The cue lands",
+      "mood": "triumphant",
+      "setting": "technical_rehearsal",
+      "characters": [
+        {
+          "characterId": "alex",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "deadpan closed half-smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "ines",
+          "role": "reactor",
+          "comicFoil": false,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "neutral closed line",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "productionStatus": "rendered_needs_review",
+      "durationMs": 3000,
+      "video": "technical-alex-ines-001.webm",
+      "compatibleVideo": "technical-alex-ines-001.mp4",
+      "poster": "technical-alex-ines-001-poster.png",
+      "keyframe": "technical-alex-ines-001-keyframe.png",
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_contour_changes",
+        "physicalStory": "needs_attitude_review",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Ines's mouth remains closed but changes from a smile to a frown; her reaction reads more critical than the intended warm triumph. Review attitude and exact mouth-contour consistency before approval."
+        ],
+        "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+      }
+    },
+    {
+      "id": "dressing-room-toni-mira-001",
+      "title": "Found the missing score",
+      "mood": "triumphant",
+      "setting": "dressing_room",
+      "characters": [
+        {
+          "characterId": "toni",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small knowing closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "mira",
+          "role": "reactor",
+          "comicFoil": false,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small confident closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "productionStatus": "rendered_needs_review",
+      "durationMs": 3000,
+      "video": "dressing-room-toni-mira-001.webm",
+      "compatibleVideo": "dressing-room-toni-mira-001.mp4",
+      "poster": "dressing-room-toni-mira-001-poster.png",
+      "keyframe": "dressing-room-toni-mira-001-keyframe.png",
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+      }
+    },
+    {
+      "id": "stage-door-karl-vera-001",
+      "title": "The right key",
+      "mood": "triumphant",
+      "setting": "stage_door",
+      "characters": [
+        {
+          "characterId": "karl",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "friendly closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "maestra-vera",
+          "role": "reactor",
+          "comicFoil": false,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "focused closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "productionStatus": "rendered_needs_review",
+      "durationMs": 3000,
+      "video": "stage-door-karl-vera-001.webm",
+      "compatibleVideo": "stage-door-karl-vera-001.mp4",
+      "poster": "stage-door-karl-vera-001-poster.png",
+      "keyframe": "stage-door-karl-vera-001-keyframe.png",
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+      }
+    },
+    {
+      "id": "balcony-klose-berger-001",
+      "title": "A rare seal of approval",
+      "mood": "triumphant",
+      "setting": "audience_balcony",
+      "characters": [
+        {
+          "characterId": "frau-klose",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small asymmetric closed smirk",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "herr-berger",
+          "role": "reactor",
+          "comicFoil": false,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "warm closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "productionStatus": "rendered_needs_review",
+      "durationMs": 3000,
+      "video": "balcony-klose-berger-001.webm",
+      "compatibleVideo": "balcony-klose-berger-001.mp4",
+      "poster": "balcony-klose-berger-001-poster.png",
+      "keyframe": "balcony-klose-berger-001-keyframe.png",
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "A more restrained hand gesture replaces the rejected open-mouth clapping take."
+        ],
+        "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+      }
+    },
+    {
+      "id": "performance-ben-frau-klose-002",
+      "title": "The magnificent bow",
+      "mood": "comedic",
+      "setting": "performance",
+      "characters": [
+        {
+          "characterId": "ben",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "self-satisfied closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "frau-klose",
+          "role": "reactor",
+          "comicFoil": true,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small asymmetric closed smirk",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "productionStatus": "rendered_needs_review",
+      "durationMs": 3000,
+      "video": "performance-ben-frau-klose-002.webm",
+      "compatibleVideo": "performance-ben-frau-klose-002.mp4",
+      "poster": "performance-ben-frau-klose-002-poster.png",
+      "keyframe": "performance-ben-frau-klose-002-keyframe.png",
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+      }
+    },
+    {
+      "id": "meeting-nico-ines-001",
+      "title": "A very small staging plan",
+      "mood": "comedic",
+      "setting": "production_meeting",
+      "characters": [
+        {
+          "characterId": "nico",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "curious closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "ines",
+          "role": "reactor",
+          "comicFoil": true,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "neutral closed line",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "productionStatus": "rendered_needs_review",
+      "durationMs": 3000,
+      "video": "meeting-nico-ines-001.webm",
+      "compatibleVideo": "meeting-nico-ines-001.mp4",
+      "poster": "meeting-nico-ines-001-poster.png",
+      "keyframe": "meeting-nico-ines-001-keyframe.png",
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+      }
+    },
+    {
+      "id": "costume-fitting-ben-nico-001",
+      "title": "An excellent fit",
+      "mood": "comedic",
+      "setting": "costume_fitting",
+      "characters": [
+        {
+          "characterId": "ben",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "self-satisfied closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "nico",
+          "role": "reactor",
+          "comicFoil": true,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "curious closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "productionStatus": "needs_revision",
+      "durationMs": 3000,
+      "video": "costume-fitting-ben-nico-001.webm",
+      "compatibleVideo": "costume-fitting-ben-nico-001.mp4",
+      "poster": "costume-fitting-ben-nico-001-poster.png",
+      "keyframe": "costume-fitting-ben-nico-001-keyframe.png",
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "needs_revision",
+        "physicalStory": "needs_final_beat_review",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Ben opens a surprised O mouth during the hop and again near the end; this violates the held-closed mouth brief. The crown also rises again after slipping, so the final comic hold could be clearer."
+        ],
+        "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+      }
+    },
+    {
+      "id": "dinner-berger-karl-001",
+      "title": "A modest toast",
+      "mood": "comedic",
+      "setting": "dinner_afterwards",
+      "characters": [
+        {
+          "characterId": "herr-berger",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "warm closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "karl",
+          "role": "reactor",
+          "comicFoil": true,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "friendly closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "productionStatus": "rendered_needs_review",
+      "durationMs": 3000,
+      "video": "dinner-berger-karl-001.webm",
+      "compatibleVideo": "dinner-berger-karl-001.mp4",
+      "poster": "dinner-berger-karl-001-poster.png",
+      "keyframe": "dinner-berger-karl-001-keyframe.png",
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+      }
+    },
+    {
+      "id": "prompt-desk-alex-toni-001",
+      "title": "A little more reading light",
+      "mood": "comedic",
+      "setting": "prompter_corner",
+      "characters": [
+        {
+          "characterId": "alex",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "deadpan closed half-smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "toni",
+          "role": "reactor",
+          "comicFoil": true,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small knowing closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "productionStatus": "rendered_needs_review",
+      "durationMs": 3000,
+      "video": "prompt-desk-alex-toni-001.webm",
+      "compatibleVideo": "prompt-desk-alex-toni-001.mp4",
+      "poster": "prompt-desk-alex-toni-001-poster.png",
+      "keyframe": "prompt-desk-alex-toni-001-keyframe.png",
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Toni shades her eyes with her hand rather than lifting the score; the action/foil story still reads."
+        ],
+        "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+      }
+    }
+  ]
+}

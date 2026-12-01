@@ -1,0 +1,121 @@
+{
+  "id": "balcony-klose-berger-001",
+  "title": "A rare seal of approval",
+  "mood": "triumphant",
+  "setting": "audience_balcony",
+  "characters": [
+    {
+      "characterId": "frau-klose",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small asymmetric closed smirk",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "herr-berger",
+      "role": "reactor",
+      "comicFoil": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "warm closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "frau-klose",
+  "reactor": "herr-berger",
+  "action": "Frau Klose gives one small approving nod. Herr Berger responds with a small seated upper-body bounce and one clear, measured thumbs-up; his programme stays at his lap. Both maintain their original closed mouth curves.",
+  "extras": "Several small anonymous seated audience members fill stalls and balcony; their faces and closed mouths stay completely still.",
+  "keyframeTaskId": "38c83f35-95ec-44f4-8a45-d0154ea060f9",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "7d13a190-6759-4403-89b5-177eecad3639",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second moving illustration from the supplied image. Keep the same full opera-house balcony, populated stalls, seated Frau Klose at left and seated Herr Berger at right. Camera and background audience stay completely fixed. Both characters keep exactly the small CLOSED mouth line drawn in the first image for the entire clip: these little ink strokes travel with their heads unchanged. Their jaw positions and mouth contours are constant. A restrained warm success beat, performed entirely by head and hand movement. First Frau Klose makes one small approving nod, lifting her chin slightly and settling. Then Herr Berger makes one small upper-body bounce while remaining seated, raises one hand into a clear measured thumbs-up toward her, and holds it. His programme stays resting against his lap/arm. He keeps the original small closed smile and steady face while the thumb moves. Frau Klose's eyes and one eyebrow carry her satisfied response; her mouth stays identical. 0-.5s establish, .5-1.5s her nod, 1.5-2.5s his thumb gesture, 2.5-3s settle and hold. Preserve both identities and all outfits, props and architecture. Background people are a still painting. No camera movement, cuts, text, captions, floating symbols or vocal performance.",
+  "family": "scene",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "balcony-klose-berger-001.webm",
+  "compatibleVideo": "balcony-klose-berger-001.mp4",
+  "poster": "balcony-klose-berger-001-poster.png",
+  "keyframe": "balcony-klose-berger-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "651e4cdc447462cddc987da5b42b15ec5ab6701e36d3c41f0d0f1b150e65370a"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "paddedFrames": 0,
+    "particleLayer": [
+      {
+        "motif": "heart",
+        "x": 0.85,
+        "y": 0.58,
+        "startMs": 2000,
+        "durationMs": 650
+      },
+      {
+        "motif": "heart",
+        "x": 0.89,
+        "y": 0.49,
+        "startMs": 2150,
+        "durationMs": 600
+      }
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "A more restrained hand gesture replaces the rejected open-mouth clapping take."
+    ],
+    "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+  },
+  "hashes": {
+    "webmSha256": "54b5ec8268746bc48dfcfa44a1d9e7ed0959f1620b1f4609c5fdacf0adb31b4d",
+    "mp4Sha256": "f0128c5cf3ea11fa95e456d306bb8592237d71779e59efd2f69c98c36d18f059",
+    "posterSha256": "bf417a9dfa2dbf5dc7d2798a240e76cf4eb582a336452697dfda6d7583000316",
+    "keyframeSha256": "4d586e804775ef838dc5f3935e3b123be41325a92d364a7c30265c81f771613d"
+  },
+  "previousKeyframeTaskIds": [
+    "2db685ab-85fc-4319-9871-f38fcb46a412"
+  ],
+  "characterReferences": [
+    {
+      "characterId": "frau-klose",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/frau-klose-neutral.png"
+    },
+    {
+      "characterId": "herr-berger",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png"
+    }
+  ],
+  "observedAction": "Klose gives a small approving nod; Berger answers with a seated bounce and a thumbs-up.",
+  "previousRenderTaskIds": [
+    "5944d9cd-8311-4ff6-86ec-b53b789310b4"
+  ]
+}

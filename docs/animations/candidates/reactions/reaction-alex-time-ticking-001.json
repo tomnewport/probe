@@ -1,0 +1,118 @@
+{
+  "id": "reaction-alex-time-ticking-001",
+  "characterId": "alex",
+  "intent": "time_ticking",
+  "loop": true,
+  "sourceTaskId": "d9a0385e-6e6a-476a-9bca-0bda4d82927c",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/alex-neutral.png",
+  "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+  "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+  "particleCue": "clock",
+  "keyframeTaskId": "fb3abff4-c3c0-49f3-b74f-1c22729e1453",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Alex. Stocky, rounded build; medium brown skin, short dark curls and a mustard beanie. Charcoal headset and shirt, teal overalls with grey buckles, tool pocket and charcoal work boots. Signature prop: coiled coral cable with dark plug; a mustard-handled tool sits in the pocket. Personality: practical, patient and quietly deadpan. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+  "bodyEnergy": "practical, patient and quietly deadpan",
+  "name": "Alex",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "calm small closed mouth line",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-alex-time-ticking-001.webm",
+  "poster": "reaction-alex-time-ticking-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "53b98ad57626e50d90693dda8f9f0963f3fbac61b80640c004d6dee91bb8ccd7",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.4401805869074492,
+    "sourceUnionBox": [
+      246,
+      32,
+      723,
+      918
+    ],
+    "targetSize": [
+      210,
+      390
+    ],
+    "offset": [
+      151,
+      70
+    ],
+    "particleLayer": [
+      [
+        "clock",
+        420,
+        202,
+        0.2,
+        0.43,
+        4,
+        -28,
+        33
+      ],
+      [
+        "clock",
+        454,
+        161,
+        0.43,
+        0.43,
+        -4,
+        -26,
+        28
+      ]
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "pending_user_playback",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "c28662799181965fbbe68d3f5266154339c77df728298d9b80955426895223a2",
+    "posterSha256": "2d7d616bafb8c3758a78157191394cb4c3387935ebde332f9c4e78ba27af1417"
+  },
+  "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+  "generationHistory": [],
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "c28662799181965fbbe68d3f5266154339c77df728298d9b80955426895223a2",
+    "posterSha256": "2d7d616bafb8c3758a78157191394cb4c3387935ebde332f9c4e78ba27af1417"
+  }
+}
