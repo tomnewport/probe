@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "tracks": [
     {
       "id": "ankommen",
@@ -14,6 +14,24 @@
         "ankommen.kbb.anruf",
         "ankommen.phrasen",
         "ankommen.hoeren"
+      ]
+    },
+    {
+      "id": "probe",
+      "title": "Probe",
+      "description": "Musical and staging rehearsals: the rehearsal stages, the conductor and the director, and finding your place in the score.",
+      "lessonIds": [
+        "probe.ablauf.vocab",
+        "probe.leute.vocab",
+        "probe.dirigent.vocab",
+        "probe.dirigent.phrasen",
+        "probe.regie.vocab",
+        "probe.regie.phrasen",
+        "probe.partitur.vocab",
+        "probe.partitur.striche",
+        "probe.partitur.phrasen",
+        "probe.ausgabe.gespraech",
+        "probe.hoeren"
       ]
     }
   ],
@@ -157,6 +175,214 @@
       "title": "Listening: first day",
       "type": "story",
       "itemIds": ["story.ankommen.pforte", "story.ankommen.mailbox"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "probe.ablauf.vocab",
+      "title": "Rehearsal stages",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.musikalische-probe",
+        "vocab.szenische-probe",
+        "vocab.stellprobe",
+        "vocab.sitzprobe",
+        "vocab.klavierhauptprobe",
+        "vocab.buehnenorchesterprobe",
+        "vocab.orchesterhauptprobe",
+        "vocab.generalprobe",
+        "vocab.premiere",
+        "vocab.durchlauf"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check the order of KHP, BO and OHP, which varies between houses."
+      }
+    },
+    {
+      "id": "probe.leute.vocab",
+      "title": "Who runs the rehearsal",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.dirigent",
+        "vocab.regisseur",
+        "vocab.regieassistenz",
+        "vocab.korrepetitor",
+        "vocab.studienleiter",
+        "vocab.inspizient",
+        "vocab.orchestergraben"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "probe.dirigent.vocab",
+      "title": "The conductor's words",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.einsatz",
+        "vocab.abnehmen",
+        "vocab.schleppen",
+        "vocab.eilen",
+        "vocab.breiter",
+        "vocab.zurueckhalten",
+        "vocab.leiser",
+        "vocab.binden",
+        "vocab.markieren",
+        "vocab.aussingen"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "probe.dirigent.phrasen",
+      "title": "Conductor's phrases",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.noch-einmal-ab-d",
+        "phrase.anfangen-takt-48",
+        "phrase.nicht-schleppen",
+        "phrase.nicht-eilen",
+        "phrase.auf-mich-schauen",
+        "phrase.einsatz-geben",
+        "phrase.ich-nehme-ab",
+        "phrase.keine-luft",
+        "phrase.zurueckhalten",
+        "phrase.markieren",
+        "phrase.im-tempo"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "probe.regie.vocab",
+      "title": "The director's words",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.auftritt",
+        "vocab.abgang",
+        "vocab.rampe",
+        "vocab.hinten",
+        "vocab.vorne",
+        "vocab.figur",
+        "vocab.position",
+        "vocab.licht",
+        "vocab.requisite",
+        "vocab.zuschauer"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "probe.regie.phrasen",
+      "title": "Director's phrases",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.links-hinten",
+        "phrase.von-der-buehne",
+        "phrase.im-licht",
+        "phrase.zur-rampe",
+        "phrase.weiter-vorne",
+        "phrase.zum-publikum",
+        "phrase.was-will-die-figur",
+        "phrase.von-ihrem-auftritt",
+        "phrase.ihre-position",
+        "phrase.kurze-pause"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check whether links and rechts are usually given from the stage or the audience."
+      }
+    },
+    {
+      "id": "probe.partitur.vocab",
+      "title": "Finding the place",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.takt",
+        "vocab.taktzahl",
+        "vocab.ziffer",
+        "vocab.buchstabe",
+        "vocab.auftakt",
+        "vocab.schlag",
+        "vocab.seite",
+        "vocab.system",
+        "vocab.klavierauszug",
+        "vocab.ausgabe"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "probe.partitur.striche",
+      "title": "Marking the score",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.strich",
+        "vocab.aufmachen",
+        "vocab.fermate",
+        "vocab.atemzeichen",
+        "vocab.zaesur",
+        "vocab.wiederholung",
+        "vocab.eintragen-partitur",
+        "vocab.radieren"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "probe.partitur.phrasen",
+      "title": "Score references",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.zwei-vor-12",
+        "phrase.drei-nach-f",
+        "phrase.auftakt-zu-12",
+        "phrase.ab-takt-48",
+        "phrase.seite-system",
+        "phrase.auf-drei",
+        "phrase.nach-der-fermate",
+        "phrase.ohne-wiederholung",
+        "phrase.mit-strich",
+        "phrase.ab-wo",
+        "phrase.andere-ausgabe",
+        "phrase.welche-seite",
+        "phrase.bei-mir-takt"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "probe.ausgabe.gespraech",
+      "title": "Which edition?",
+      "type": "conversation",
+      "itemIds": ["conv.probe.ausgabe", "conv.probe.ausgabe-ziffer", "conv.probe.ausgabe-seite"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "probe.hoeren",
+      "title": "Listening: in rehearsal",
+      "type": "story",
+      "itemIds": ["story.probe.endproben", "story.probe.musikalisch", "story.probe.szenisch"],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
@@ -483,6 +709,656 @@
       "de": "Könnten Sie das bitte wiederholen",
       "en": ["Could you repeat that, please", "Could you please repeat that", "Could you repeat that please"],
       "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.musikalische-probe",
+      "de": "musikalische Probe",
+      "en": ["musical rehearsal", "music rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "musikalische Proben",
+      "notes": "With the conductor or a répétiteur at the piano, without staging."
+    },
+    {
+      "id": "vocab.szenische-probe",
+      "de": "szenische Probe",
+      "en": ["staging rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "szenische Proben",
+      "notes": "Rehearsing the staging with the director, usually with piano."
+    },
+    {
+      "id": "vocab.stellprobe",
+      "de": "Stellprobe",
+      "en": ["blocking rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Stellproben",
+      "notes": "Setting positions and moves on stage."
+    },
+    {
+      "id": "vocab.sitzprobe",
+      "de": "Sitzprobe",
+      "en": ["sitzprobe", "seated rehearsal with orchestra"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Sitzproben",
+      "notes": "Singers and orchestra together for the first time, seated, without staging."
+    },
+    {
+      "id": "vocab.klavierhauptprobe",
+      "de": "Klavierhauptprobe",
+      "en": ["piano dress rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Klavierhauptproben",
+      "notes": "KHP on the Dispo: a run on stage in costume and make-up, with piano instead of the orchestra."
+    },
+    {
+      "id": "vocab.buehnenorchesterprobe",
+      "de": "Bühnenorchesterprobe",
+      "en": ["stage and orchestra rehearsal", "stage orchestra rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Bühnenorchesterproben",
+      "notes": "BO on the Dispo: the first rehearsals on stage with the orchestra in the pit."
+    },
+    {
+      "id": "vocab.orchesterhauptprobe",
+      "de": "Orchesterhauptprobe",
+      "en": ["orchestra dress rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Orchesterhauptproben",
+      "notes": "OHP on the Dispo: a run with orchestra, costume, make-up and lighting before the GP."
+    },
+    {
+      "id": "vocab.generalprobe",
+      "de": "Generalprobe",
+      "en": ["final dress rehearsal", "general rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Generalproben",
+      "notes": "GP on the Dispo: the last run before the premiere, often with an invited audience."
+    },
+    {
+      "id": "vocab.premiere",
+      "de": "Premiere",
+      "en": ["opening night", "premiere"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Premieren"
+    },
+    {
+      "id": "vocab.durchlauf",
+      "de": "Durchlauf",
+      "en": ["run-through", "complete run"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Durchläufe"
+    },
+    {
+      "id": "vocab.dirigent",
+      "de": "Dirigent",
+      "en": ["conductor"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Dirigenten",
+      "notes": "A woman is die Dirigentin. Den Dirigenten in the accusative."
+    },
+    {
+      "id": "vocab.regisseur",
+      "de": "Regisseur",
+      "en": ["director", "stage director"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Regisseure",
+      "notes": "A woman is die Regisseurin."
+    },
+    {
+      "id": "vocab.regieassistenz",
+      "de": "Regieassistenz",
+      "en": ["assistant director"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Regieassistenzen",
+      "notes": "The role, used for anyone in it; the person is der Regieassistent or die Regieassistentin."
+    },
+    {
+      "id": "vocab.korrepetitor",
+      "de": "Korrepetitor",
+      "en": ["repetiteur", "répétiteur", "coach-pianist"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Korrepetitoren",
+      "notes": "A woman is die Korrepetitorin."
+    },
+    {
+      "id": "vocab.studienleiter",
+      "de": "Studienleiter",
+      "en": ["head of music staff", "chief repetiteur"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Studienleiter",
+      "notes": "A woman is die Studienleiterin."
+    },
+    {
+      "id": "vocab.inspizient",
+      "de": "Inspizient",
+      "en": ["stage manager"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Inspizienten",
+      "notes": "Calls cues and entrances from the prompt desk. A woman is die Inspizientin."
+    },
+    {
+      "id": "vocab.orchestergraben",
+      "de": "Orchestergraben",
+      "en": ["orchestra pit", "pit"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Orchestergräben"
+    },
+    {
+      "id": "vocab.einsatz",
+      "de": "Einsatz",
+      "en": ["entry", "cue"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Einsätze",
+      "notes": "Ich gebe Ihnen den Einsatz: I'll cue you."
+    },
+    {
+      "id": "vocab.abnehmen",
+      "de": "abnehmen",
+      "en": ["to cut off", "to release"],
+      "partOfSpeech": "verb",
+      "notes": "Of a held note. Separable: Ich nehme hier ab."
+    },
+    {
+      "id": "vocab.schleppen",
+      "de": "schleppen",
+      "en": ["to drag"],
+      "partOfSpeech": "verb",
+      "notes": "Nicht schleppen: don't drag."
+    },
+    {
+      "id": "vocab.eilen",
+      "de": "eilen",
+      "en": ["to rush", "to hurry"],
+      "partOfSpeech": "verb",
+      "notes": "Nicht eilen: don't rush."
+    },
+    {
+      "id": "vocab.breiter",
+      "de": "breiter",
+      "en": ["broader", "more broadly"],
+      "partOfSpeech": "adverb",
+      "notes": "Of tempo: Hier bitte breiter."
+    },
+    {
+      "id": "vocab.zurueckhalten",
+      "de": "zurückhalten",
+      "en": ["to hold back"],
+      "partOfSpeech": "verb",
+      "notes": "Of tempo. Separable: Hier etwas zurückhalten."
+    },
+    { "id": "vocab.leiser", "de": "leiser", "en": ["quieter", "softer"], "partOfSpeech": "adverb" },
+    {
+      "id": "vocab.binden",
+      "de": "binden",
+      "en": ["to sing legato", "to connect"],
+      "partOfSpeech": "verb",
+      "notes": "Keine Luft hier, binden: no breath here, keep it legato."
+    },
+    {
+      "id": "vocab.markieren",
+      "de": "markieren",
+      "en": ["to mark", "to sing at half voice"],
+      "partOfSpeech": "verb",
+      "notes": "To save the voice by singing lightly or an octave down."
+    },
+    {
+      "id": "vocab.aussingen",
+      "de": "aussingen",
+      "en": ["to sing out", "to sing at full voice"],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Singen Sie bitte aus."
+    },
+    {
+      "id": "vocab.auftritt",
+      "de": "Auftritt",
+      "en": ["entrance"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Auftritte"
+    },
+    {
+      "id": "vocab.abgang",
+      "de": "Abgang",
+      "en": ["exit"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Abgänge"
+    },
+    {
+      "id": "vocab.rampe",
+      "de": "Rampe",
+      "en": ["front edge of the stage", "downstage edge"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Rampen",
+      "notes": "An der Rampe: right at the front of the stage."
+    },
+    {
+      "id": "vocab.hinten",
+      "de": "hinten",
+      "en": ["upstage", "at the back"],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab.vorne",
+      "de": "vorne",
+      "en": ["downstage", "at the front"],
+      "partOfSpeech": "adverb",
+      "notes": "Also vorn."
+    },
+    {
+      "id": "vocab.figur",
+      "de": "Figur",
+      "en": ["character"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Figuren",
+      "notes": "The character as written; die Rolle is the part you sing."
+    },
+    {
+      "id": "vocab.position",
+      "de": "Position",
+      "en": ["position", "mark"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Positionen"
+    },
+    {
+      "id": "vocab.licht",
+      "de": "Licht",
+      "en": ["light"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Lichter",
+      "notes": "Im Licht bleiben: to stay in your light."
+    },
+    {
+      "id": "vocab.requisite",
+      "de": "Requisite",
+      "en": ["prop"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Requisiten",
+      "notes": "Both a single prop and the props department."
+    },
+    {
+      "id": "vocab.zuschauer",
+      "de": "Zuschauer",
+      "en": ["audience member", "spectator"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Zuschauer",
+      "notes": "Das Publikum is the audience as a whole."
+    },
+    {
+      "id": "vocab.takt",
+      "de": "Takt",
+      "en": ["bar", "measure"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Takte",
+      "notes": "Also the beat pattern: im Takt bleiben, to stay in time."
+    },
+    {
+      "id": "vocab.taktzahl",
+      "de": "Taktzahl",
+      "en": ["bar number"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Taktzahlen"
+    },
+    {
+      "id": "vocab.ziffer",
+      "de": "Ziffer",
+      "en": ["rehearsal figure", "rehearsal number"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Ziffern",
+      "notes": "Also die Studierziffer. German editions often number rehearsal marks; spoken just as the number: ab 12."
+    },
+    {
+      "id": "vocab.buchstabe",
+      "de": "Buchstabe",
+      "en": ["rehearsal letter", "letter"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Buchstaben"
+    },
+    {
+      "id": "vocab.auftakt",
+      "de": "Auftakt",
+      "en": ["upbeat", "pickup", "anacrusis"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Auftakte",
+      "notes": "Ab dem Auftakt zu 12: from the upbeat into figure 12."
+    },
+    {
+      "id": "vocab.schlag",
+      "de": "Schlag",
+      "en": ["beat"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Schläge",
+      "notes": "Auf drei: on the third beat."
+    },
+    {
+      "id": "vocab.seite",
+      "de": "Seite",
+      "en": ["page"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Seiten"
+    },
+    {
+      "id": "vocab.system",
+      "de": "System",
+      "en": ["system", "line of music"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Systeme",
+      "notes": "Counted down the page: zweites System, second system."
+    },
+    {
+      "id": "vocab.klavierauszug",
+      "de": "Klavierauszug",
+      "en": ["vocal score", "piano-vocal score"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Klavierauszüge"
+    },
+    {
+      "id": "vocab.ausgabe",
+      "de": "Ausgabe",
+      "en": ["edition"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Ausgaben",
+      "notes": "Editions number bars and rehearsal marks differently."
+    },
+    {
+      "id": "vocab.strich",
+      "de": "Strich",
+      "en": ["cut"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Striche",
+      "notes": "Also a pencil line. Mit Strich: with the cut."
+    },
+    {
+      "id": "vocab.aufmachen",
+      "de": "aufmachen",
+      "en": ["to reopen a cut", "to open a cut"],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Wir machen den Strich auf."
+    },
+    {
+      "id": "vocab.fermate",
+      "de": "Fermate",
+      "en": ["fermata", "pause"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Fermaten"
+    },
+    {
+      "id": "vocab.atemzeichen",
+      "de": "Atemzeichen",
+      "en": ["breath mark"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Atemzeichen"
+    },
+    {
+      "id": "vocab.zaesur",
+      "de": "Zäsur",
+      "en": ["caesura"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Zäsuren"
+    },
+    {
+      "id": "vocab.wiederholung",
+      "de": "Wiederholung",
+      "en": ["repeat"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Wiederholungen"
+    },
+    {
+      "id": "vocab.eintragen-partitur",
+      "de": "eintragen",
+      "en": ["to write in", "to pencil in"],
+      "partOfSpeech": "verb",
+      "notes": "In the score: Tragen Sie das bitte ein. Not sich eintragen (to sign in)."
+    },
+    {
+      "id": "vocab.radieren",
+      "de": "radieren",
+      "en": ["to rub out", "to erase"],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "phrase.noch-einmal-ab-d",
+      "de": "Noch einmal ab Buchstabe D",
+      "en": ["Once more from letter D", "Again from letter D"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.anfangen-takt-48",
+      "de": "Wir fangen bei Takt 48 an",
+      "en": ["We'll start at bar 48", "We start at bar 48", "Let's start at bar 48"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.nicht-schleppen",
+      "de": "Nicht schleppen",
+      "en": ["Don't drag", "Do not drag"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.nicht-eilen",
+      "de": "Nicht eilen",
+      "en": ["Don't rush", "Do not rush"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.auf-mich-schauen",
+      "de": "Bitte auf mich schauen",
+      "en": ["Please watch me", "Please look at me", "Watch me, please"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.einsatz-geben",
+      "de": "Ich gebe Ihnen den Einsatz",
+      "en": ["I'll give you the cue", "I'll give you your entry", "I'll cue you"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.ich-nehme-ab",
+      "de": "Ich nehme hier ab",
+      "en": ["I'll cut off here", "I'll cut you off here"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.keine-luft",
+      "de": "Keine Luft hier, binden",
+      "en": ["No breath here, legato", "Don't breathe here, keep it legato"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.zurueckhalten",
+      "de": "Hier bitte etwas zurückhalten",
+      "en": ["Hold back a little here, please", "Please hold back a little here"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.markieren",
+      "de": "Sie können gerne markieren",
+      "en": ["Feel free to mark", "You can mark"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.im-tempo",
+      "de": "Das ist im Tempo",
+      "en": ["That's in tempo", "That is in tempo"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.links-hinten",
+      "de": "Sie kommen von links hinten",
+      "en": ["You come on from the back left", "You enter at the back on the left"],
+      "partOfSpeech": "phrase",
+      "notes": "Whether links means the singer's left or the audience's varies: ask which side."
+    },
+    {
+      "id": "phrase.von-der-buehne",
+      "de": "Von der Bühne aus gesehen",
+      "en": ["As seen from the stage", "Seen from the stage"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.im-licht",
+      "de": "Bleiben Sie im Licht",
+      "en": ["Stay in the light", "Stay in your light"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.zur-rampe",
+      "de": "Gehen Sie bitte zur Rampe",
+      "en": ["Please go down to the front of the stage", "Please go downstage"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.weiter-vorne",
+      "de": "Etwas weiter nach vorne",
+      "en": ["A little further downstage", "A bit further forward"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.zum-publikum",
+      "de": "Drehen Sie sich zum Publikum",
+      "en": ["Turn to the audience", "Turn towards the audience"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.was-will-die-figur",
+      "de": "Was will die Figur hier",
+      "en": ["What does the character want here", "What does the character want at this point"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.von-ihrem-auftritt",
+      "de": "Noch einmal von Ihrem Auftritt",
+      "en": ["Again from your entrance", "Once more from your entrance"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.ihre-position",
+      "de": "Das ist Ihre Position",
+      "en": ["This is your position", "This is your mark"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kurze-pause",
+      "de": "Wir machen eine kurze Pause",
+      "en": ["We'll take a short break", "Let's take a short break", "We are taking a short break"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.zwei-vor-12",
+      "de": "Zwei Takte vor Ziffer 12",
+      "en": ["Two bars before figure 12", "Two bars before rehearsal number 12"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.drei-nach-f",
+      "de": "Drei nach Buchstabe F",
+      "en": ["Three bars after letter F", "Three after letter F"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.auftakt-zu-12",
+      "de": "Ab dem Auftakt zu Ziffer 12",
+      "en": ["From the upbeat to figure 12", "From the pickup to figure 12"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.ab-takt-48",
+      "de": "Ab Takt 48",
+      "en": ["From bar 48", "From measure 48"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.seite-system",
+      "de": "Seite 37, zweites System",
+      "en": ["Page 37, second system", "Page 37, second line"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.auf-drei",
+      "de": "Auf drei",
+      "en": ["On three", "On beat three"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.nach-der-fermate",
+      "de": "Nach der Fermate",
+      "en": ["After the fermata", "After the pause"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.ohne-wiederholung",
+      "de": "Ohne Wiederholung",
+      "en": ["Without the repeat", "No repeat"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.mit-strich",
+      "de": "Mit Strich",
+      "en": ["With the cut", "Observing the cut"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.ab-wo",
+      "de": "Ab wo, bitte",
+      "en": ["From where, please", "Where from, please"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.andere-ausgabe",
+      "de": "Ich habe eine andere Ausgabe",
+      "en": ["I have a different edition", "I've got a different edition"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.welche-seite",
+      "de": "Auf welcher Seite",
+      "en": ["Which page", "On which page"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.bei-mir-takt",
+      "de": "Bei mir ist das Takt 109",
+      "en": ["In my score that's bar 109", "In my copy that is bar 109", "For me that's bar 109"],
+      "partOfSpeech": "phrase"
     }
   ],
   "grammar": [],
@@ -646,6 +1522,35 @@
         "Wunderbar, vielen Dank!",
         "Alles klar. Auf welcher Bühne ist die Probe?"
       ]
+    },
+    {
+      "id": "conv.probe.ausgabe",
+      "speaker": "Dirigent",
+      "prompt": "Wir fangen bei Takt 112 an, Buchstabe C.",
+      "translation": "We'll start at bar 112, letter C.",
+      "modelAnswers": [
+        "Entschuldigung, ich habe eine andere Ausgabe. Ist das bei Ziffer 17?",
+        "Bei mir gibt es keinen Buchstaben C. Auf welcher Seite ist das?"
+      ],
+      "replies": [
+        { "label": "Ich habe eine andere Ausgabe.", "next": "conv.probe.ausgabe-ziffer" },
+        { "label": "Auf welcher Seite ist das?", "next": "conv.probe.ausgabe-seite" }
+      ]
+    },
+    {
+      "id": "conv.probe.ausgabe-ziffer",
+      "speaker": "Dirigent",
+      "prompt": "Ja, genau, Ziffer 17. Bei Ihnen dann ab dem Auftakt zu 17.",
+      "translation": "Yes, exactly, figure 17. So for you, from the upbeat to 17.",
+      "modelAnswers": ["Alles klar, danke.", "Gut, ab dem Auftakt zu 17. Danke."]
+    },
+    {
+      "id": "conv.probe.ausgabe-seite",
+      "speaker": "Dirigent",
+      "prompt": "Seite 54, zweites System, der dritte Takt.",
+      "translation": "Page 54, second system, the third bar.",
+      "modelAnswers": ["Danke, ich hab es.", "Ah ja, bei mir ist das Takt 109."],
+      "replies": [{ "label": "Bei mir ist das Takt 109.", "next": "conv.probe.ausgabe-ziffer" }]
     }
   ],
   "stories": [
@@ -698,6 +1603,86 @@
           "answers": ["Call her back."]
         }
       ]
+    },
+    {
+      "id": "story.probe.endproben",
+      "title": "Die Endprobenwoche",
+      "paragraphs": [
+        "Hallo zusammen, hier ist der Plan für die Endprobenwoche. Am Montag um 18 Uhr ist Klavierhauptprobe, in Kostüm und Maske. Am Dienstag und am Mittwoch haben wir BO, jeweils um zehn Uhr. Am Donnerstag um 18 Uhr ist die Orchesterhauptprobe. Die Generalprobe ist am Freitag um elf, mit Publikum. Und am Samstag um halb acht ist Premiere. Toi, toi, toi!"
+      ],
+      "audioId": "audio.story.probe.endproben",
+      "questions": [
+        {
+          "prompt": "On which day is the piano dress rehearsal (KHP)?",
+          "kind": "short",
+          "answers": ["Monday", "on Monday"]
+        },
+        {
+          "prompt": "How many stage and orchestra rehearsals (BO) are there?",
+          "kind": "short",
+          "answers": ["2", "two"]
+        },
+        {
+          "prompt": "On which day is the final dress rehearsal (GP)?",
+          "kind": "short",
+          "answers": ["Friday", "on Friday"]
+        },
+        {
+          "prompt": "What do you wear at the KHP, and which rehearsal has an audience?",
+          "kind": "open",
+          "answers": ["Costume and make-up; the GP on Friday has an audience."]
+        }
+      ]
+    },
+    {
+      "id": "story.probe.musikalisch",
+      "title": "Noch einmal ab 12",
+      "paragraphs": [
+        "Gut, danke. Wir machen das noch einmal, ab Ziffer 12, zwei Takte danach. Bitte nicht schleppen, das ist im Tempo. Vor „Nacht“ keine Luft, binden Sie bitte durch. Und auf mich schauen, ich gebe Ihnen den Einsatz."
+      ],
+      "audioId": "audio.story.probe.musikalisch",
+      "questions": [
+        {
+          "prompt": "Which rehearsal figure does the conductor count from?",
+          "kind": "short",
+          "answers": ["12", "twelve"]
+        },
+        {
+          "prompt": "How many bars after it do you start?",
+          "kind": "short",
+          "answers": ["2", "two"]
+        },
+        {
+          "prompt": "What should you not do before \"Nacht\", and what does the conductor say about the tempo?",
+          "kind": "open",
+          "answers": [
+            "Don't breathe before \"Nacht\"; sing legato through it. Don't drag: it's in tempo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story.probe.szenisch",
+      "title": "Von Ihrem Auftritt",
+      "paragraphs": [
+        "Okay, wir machen das noch einmal von Ihrem Auftritt. Sie kommen von links hinten, von der Bühne aus gesehen. Gehen Sie langsam bis zur Rampe und bleiben Sie im Licht. Bei Takt 48 drehen Sie sich zum Publikum. Danach machen wir zehn Minuten Pause."
+      ],
+      "audioId": "audio.story.probe.szenisch",
+      "questions": [
+        {
+          "prompt": "At which bar do you turn to the audience?",
+          "kind": "short",
+          "answers": ["48", "forty-eight", "forty eight"]
+        },
+        { "prompt": "How many minutes is the break?", "kind": "short", "answers": ["10", "ten"] },
+        {
+          "prompt": "Where do you come on, and where do you walk to?",
+          "kind": "open",
+          "answers": [
+            "From the back on the left, as seen from the stage, slowly down to the front edge of the stage."
+          ]
+        }
+      ]
     }
   ],
   "scores": [],
@@ -719,6 +1704,24 @@
       "file": "audio/ankommen/mailbox.mp3",
       "source": "tts",
       "transcript": "Guten Tag, hier spricht Anna Weber vom KBB. Eine kurze Änderung für morgen: Die Bühnenprobe beginnt nicht um zehn, sondern erst um halb elf. Um 15 Uhr haben Sie dann Kostümanprobe. Rufen Sie mich bitte kurz zurück. Danke und tschüss!"
+    },
+    {
+      "id": "audio.story.probe.endproben",
+      "file": "audio/probe/endproben.mp3",
+      "source": "tts",
+      "transcript": "Hallo zusammen, hier ist der Plan für die Endprobenwoche. Am Montag um 18 Uhr ist Klavierhauptprobe, in Kostüm und Maske. Am Dienstag und am Mittwoch haben wir BO, jeweils um zehn Uhr. Am Donnerstag um 18 Uhr ist die Orchesterhauptprobe. Die Generalprobe ist am Freitag um elf, mit Publikum. Und am Samstag um halb acht ist Premiere. Toi, toi, toi!"
+    },
+    {
+      "id": "audio.story.probe.musikalisch",
+      "file": "audio/probe/musikalisch.mp3",
+      "source": "tts",
+      "transcript": "Gut, danke. Wir machen das noch einmal, ab Ziffer 12, zwei Takte danach. Bitte nicht schleppen, das ist im Tempo. Vor „Nacht“ keine Luft, binden Sie bitte durch. Und auf mich schauen, ich gebe Ihnen den Einsatz."
+    },
+    {
+      "id": "audio.story.probe.szenisch",
+      "file": "audio/probe/szenisch.mp3",
+      "source": "tts",
+      "transcript": "Okay, wir machen das noch einmal von Ihrem Auftritt. Sie kommen von links hinten, von der Bühne aus gesehen. Gehen Sie langsam bis zur Rampe und bleiben Sie im Licht. Bei Takt 48 drehen Sie sich zum Publikum. Danach machen wir zehn Minuten Pause."
     }
   ]
 }

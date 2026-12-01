@@ -80,12 +80,12 @@ describe('Syllabus screen', () => {
     const content: SyllabusContent = {
       tracks: [
         ...bundle.tracks,
-        { id: 'probe', title: 'Probe', lessonIds: ['probe.1'] },
+        { id: 'buehne', title: 'Bühne', lessonIds: ['buehne.1'] },
         { id: 'grammar', title: 'Grammar', lessonIds: ['grammar.1', 'grammar.2'] },
       ],
       lessons: [
         ...bundle.lessons,
-        { id: 'probe.1', title: 'Musical rehearsal', type: 'vocab', itemIds: ['x'] },
+        { id: 'buehne.1', title: 'Stage and orchestra', type: 'vocab', itemIds: ['x'] },
         { id: 'grammar.1', title: 'Sie-imperative', type: 'grammar', itemIds: ['x'] },
         { id: 'grammar.2', title: 'Dative', type: 'grammar', itemIds: ['x'] },
       ],
@@ -93,11 +93,11 @@ describe('Syllabus screen', () => {
     mount('/probe/#/syllabus', { content, repo: new MemoryRepo([{ id: 'grammar.1', status: 'completed' }]) })
     await settle()
     expect(trackLinks().map((a) => a.querySelector('.syllabus-title')!.textContent)).toEqual([
-      'Ankommen',
-      'Probe',
+      ...bundle.tracks.map((t) => t.title),
+      'Bühne',
       'Grammar',
     ])
-    expect(text(trackLinks()[2])).toContain('1 of 2 lessons done')
+    expect(text(trackLinks().at(-1)!)).toContain('1 of 2 lessons done')
     expect(text(root().querySelector('.syllabus-overall')!)).toBe(overallText(1, bundle.lessons.length + 3))
   })
 

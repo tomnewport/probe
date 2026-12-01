@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import { loadContentFile } from './validate'
 import type { ConversationNode, Lesson } from './schema'
-import { normaliseAnswer } from '../learn/grading'
+import { prefixPairs, reachableNodes } from './track-helpers'
 
 // The Ankommen track (#61): vocab, phrases, conversation trees and listening items for the first day.
 const bundle = loadContentFile(fileURLToPath(new URL('../../content/bundle.json', import.meta.url)))
@@ -15,27 +15,7 @@ const stories = new Map(bundle.stories.map((s) => [s.id, s]))
 const audio = new Map(bundle.audio.map((a) => [a.id, a]))
 const vocabItems = ofType('vocab').flatMap((l) => l.itemIds.map((id) => vocab.get(id)!))
 
-/**
- * Pairs of accepted answers for one item where one is a strict prefix of the other, after
- * normalisation. A typed answer is accepted on the keystroke that matches, so the longer form
- * could never be typed in full: the rest would spill into the next card.
- */
-function prefixPairs(answers: readonly string[]): string[] {
-  const norm = answers.map(normaliseAnswer)
-  return norm.flatMap((a) => norm.filter((b) => b !== a && b.startsWith(a)).map((b) => `${a} < ${b}`))
-}
-
-/** Node ids reachable from `root` through replies, `root` first. */
-function reachable(root: string): string[] {
-  const seen: string[] = []
-  const visit = (id: string) => {
-    if (seen.includes(id)) return
-    seen.push(id)
-    for (const r of conversations.get(id)?.replies ?? []) visit(r.next)
-  }
-  visit(root)
-  return seen
-}
+const reachable = (root: string) => reachableNodes(conversations, root)
 
 describe('Ankommen track', () => {
   it('starts with the stage door and covers the stage door, the Dispo and the KBB', () => {
