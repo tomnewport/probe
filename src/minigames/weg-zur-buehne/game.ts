@@ -44,6 +44,8 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
 }
 
 const SVG = 'http://www.w3.org/2000/svg'
+/** Side of a door's square hit area, in map units. */
+const DOOR_HIT = 2.4
 const KEYS: Record<string, [number, number]> = {
   ArrowUp: [0, -1],
   ArrowDown: [0, 1],
@@ -133,7 +135,9 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
   }
   // The stage door: where every route starts.
   const start = pointById.get(house.start)!
-  const entrance = svgEl('text', { class: 'wzb-entrance', x: start.x, y: start.y - 1.3, lang: 'de' })
+  // Anchored at its end, so the arrow sits over the stage door and the text runs off to
+  // the left, clear of the rooms along the corridor.
+  const entrance = svgEl('text', { class: 'wzb-entrance', x: start.x + 0.25, y: start.y - 1.3, lang: 'de' })
   entrance.textContent = 'Bühneneingang ↓'
   svg.append(entrance)
 
@@ -153,9 +157,16 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
       'aria-label': `Door: ${room.de}`,
       'data-room': room.id,
     })
-    // A generous hit area around the door for fingers, with the door drawn on the wall.
+    // A generous hit area around the door for fingers (about 47px on a phone), with the
+    // door drawn on the wall.
     door.append(
-      svgEl('rect', { class: 'wzb-door-hit', x: d.x - 1, y: d.y - 1, width: 2, height: 2 }),
+      svgEl('rect', {
+        class: 'wzb-door-hit',
+        x: d.x - DOOR_HIT / 2,
+        y: d.y - DOOR_HIT / 2,
+        width: DOOR_HIT,
+        height: DOOR_HIT,
+      }),
       svgEl('rect', {
         class: 'wzb-door-mark',
         x: d.x - (d.vertical ? 0.15 : 0.5),
@@ -298,7 +309,7 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
     if (now() < deadline) return
     stopTimer()
     const target = house.rooms.find((r) => r.id === route().target)!
-    if (loseLife(`Time’s up. Right door: ${target.de}.`)) nextTask(message.textContent ?? '')
+    if (loseLife(`Time’s up. Correct door: ${target.de}.`)) nextTask(message.textContent ?? '')
   }
 
   function tapDoor(roomId: string) {
@@ -312,7 +323,7 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
       const points = ARRIVAL_POINTS + secondsLeft()
       ctx.addScore(points)
       stopTimer()
-      nextTask(`Right door! +${points}.`)
+      nextTask(`Correct door! +${points}.`)
       return
     }
     loseLife(`Wrong door: ${room.de} (${room.en}).`)
@@ -333,11 +344,12 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
   }
   svg.addEventListener('pointerdown', (e) => {
     if (over) return
+    // A tap on a door only opens it: it must not walk the learner there. (Capturing the
+    // pointer would also send the click to the map instead of the door.)
+    if (e.target instanceof Element && e.target.closest('.wzb-door')) return
     dragging = true
-    // Capturing the pointer would send the click to the map instead of a door.
-    const onDoor = e.target instanceof Element && e.target.closest('.wzb-door')
     try {
-      if (!onDoor) svg.setPointerCapture?.(e.pointerId)
+      svg.setPointerCapture?.(e.pointerId)
     } catch {
       // Not every pointer can be captured (e.g. synthetic events); dragging still works.
     }

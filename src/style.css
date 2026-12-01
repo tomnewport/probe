@@ -282,7 +282,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .wzb-area-label { font-size: 0.6px; text-anchor: middle; fill: currentColor; opacity: 0.7; }
 .wzb-room { fill: Canvas; stroke: currentColor; stroke-width: 0.06; }
 .wzb-room-label { font-size: 0.45px; text-anchor: middle; dominant-baseline: central; fill: currentColor; }
-.wzb-entrance { font-size: 0.45px; text-anchor: middle; fill: currentColor; }
+.wzb-entrance { font-size: 0.45px; text-anchor: end; fill: currentColor; }
 .wzb-corridor { stroke: var(--line); stroke-width: 1; stroke-linecap: round; }
 .wzb-doorway { stroke: var(--line); stroke-width: 0.5; }
 .wzb-door { cursor: pointer; outline: none; }

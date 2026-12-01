@@ -8,7 +8,7 @@ import { MINIGAMES } from '../registry'
 import { runMinigame, type MinigameRun } from '../runner'
 import { ARRIVAL_POINTS, LIVES, SECONDS, TRANSLATION_COST, createWegZurBuehne, planRound, wegZurBuehne } from './game'
 import { HOUSE, ROUTES, type Route } from './house'
-import { neighbours } from './map'
+import { doorPosition, neighbours } from './map'
 
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../../content/bundle.json'), 'utf8')) as ContentBundle
 const text = (el: Element | null) => el?.textContent?.replace(/\s+/g, ' ').trim()
@@ -152,7 +152,7 @@ describe('Weg zur Bühne', () => {
     key('ArrowRight')
     vi.advanceTimersByTime(SECONDS * 1000)
     expect(lives()).toBe('Lives: 2')
-    expect(message()).toBe('Time’s up. Right door: Maske. 2 lives left. Level 2: von der Bühne aus gesehen.')
+    expect(message()).toBe('Time’s up. Correct door: Maske. 2 lives left. Level 2: von der Bühne aus gesehen.')
     expect(at()).toBe(HOUSE.start)
     expect(time()).toBe(`Time: ${SECONDS} s`)
   })
@@ -195,13 +195,47 @@ describe('Weg zur Bühne', () => {
     expect(score()).toBe(ARRIVAL_POINTS + SECONDS)
   })
 
+  it('does not walk the learner to a door that is tapped from a distance', () => {
+    start()
+    map().getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: HOUSE.width * 10, height: HOUSE.height * 10 }) as DOMRect
+    // A real tap: pointerdown and pointerup on the door's hit area, then the click.
+    const tap = (room: string) => {
+      const d = doorPosition(HOUSE, HOUSE.rooms.find((r) => r.id === room)!)
+      const at = { clientX: d.x * 10, clientY: d.y * 10, bubbles: true }
+      const hit = door(room).querySelector('.wzb-door-hit')!
+      hit.dispatchEvent(new MouseEvent('pointerdown', at))
+      hit.dispatchEvent(new MouseEvent('pointerup', at))
+      hit.dispatchEvent(new MouseEvent('click', at))
+    }
+    for (const room of ['maske', 'kantine', 'probebuehne', 'garderoben', 'requisite']) {
+      tap(room)
+      expect(at()).toBe(HOUSE.start)
+      expect(message()).toMatch(/^Walk to the door first: /)
+    }
+    expect(lives()).toBe(`Lives: ${LIVES}`)
+    expect(score()).toBe(0)
+    // Once walked there, the same tap opens the door.
+    walkTo(doorPoint('maske'))
+    tap('maske')
+    expect(score()).toBe(ARRIVAL_POINTS + SECONDS)
+  })
+
+  it('gives each door a hit area of at least 2.4 map units', () => {
+    start()
+    for (const hit of root.querySelectorAll('.wzb-door-hit')) {
+      expect(Number(hit.getAttribute('width'))).toBeGreaterThanOrEqual(2.4)
+      expect(Number(hit.getAttribute('height'))).toBeGreaterThanOrEqual(2.4)
+    }
+  })
+
   it('moves on to a later level with stage directions seen from the stage', () => {
     start()
     expect(text(root.querySelector('.wzb-level'))).toBe('Level 1')
     walkTo('gang-2')
     door('maske').dispatchEvent(new MouseEvent('click', { bubbles: true }))
     expect(text(root.querySelector('.wzb-level'))).toBe('Level 2: von der Bühne aus gesehen')
-    expect(message()).toBe(`Right door! +${ARRIVAL_POINTS + SECONDS}. Level 2: von der Bühne aus gesehen.`)
+    expect(message()).toBe(`Correct door! +${ARRIVAL_POINTS + SECONDS}. Level 2: von der Bühne aus gesehen.`)
     expect(phrases().map(text)).toContain('Sie treten von links auf, von der Bühne aus gesehen.')
     // Stage left from the stage is the map's right: the entrance by the ballet studio.
     walkTo(doorPoint('auftritt-a'))
