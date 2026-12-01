@@ -94,10 +94,11 @@ describe('Syllabus screen', () => {
     await settle()
     expect(trackLinks().map((a) => a.querySelector('.syllabus-title')!.textContent)).toEqual([
       'Ankommen',
+      'Grammatik',
       'Probe',
       'Grammar',
     ])
-    expect(text(trackLinks()[2])).toContain('1 of 2 lessons done')
+    expect(text(trackLinks()[3])).toContain('1 of 2 lessons done')
     expect(text(root().querySelector('.syllabus-overall')!)).toBe(overallText(1, bundle.lessons.length + 3))
   })
 
