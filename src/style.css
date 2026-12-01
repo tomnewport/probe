@@ -31,7 +31,8 @@ main,
 }
 main { padding-bottom: 1rem; }
 h1:focus,
-h2:focus { outline: none; }
+h2:focus,
+.conversation-yours:focus { outline: none; }
 h1:focus-visible,
 h2:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 a:focus-visible,
@@ -137,8 +138,11 @@ button,
   }
 }
 
+#daily-minutes { font: inherit; padding: 0.25rem 0.5rem; margin-left: 0.5rem; }
 #packs { list-style: none; padding: 0; margin: 0; }
 #packs li { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.5rem 0; }
+.backup-controls,
+.backup-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
 button:disabled,
 button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .visually-hidden {
@@ -213,6 +217,24 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .multiple-choice-option[data-answer="true"] { border-width: 3px; font-weight: 700; opacity: 1; }
 .multiple-choice-option[data-chosen="true"]:not([data-answer="true"]) { text-decoration: line-through; }
 .multiple-choice-feedback { margin: 0; min-height: 1.5em; }
+.conversation-speaker { margin: 0; opacity: 0.75; }
+.conversation-reply { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.conversation-reply label { flex-basis: 100%; }
+.conversation-reply input { flex: 1 1 12rem; min-height: 48px; padding: 0 0.75rem; border-radius: 0.5rem; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; }
+.conversation-send, .conversation-record { min-height: 48px; }
+.conversation-record { align-self: flex-start; }
+.conversation-record[aria-pressed="true"] { font-weight: 700; }
+.conversation-record-status { margin: 0; min-height: 1.5em; }
+.conversation-yours p, .conversation-translation { margin: 0; }
+.conversation-your-text { font-weight: 600; }
+.conversation-translation { opacity: 0.75; }
+.conversation-models { margin: 0; padding-left: 1.25rem; }
+.listening-drill { display: flex; flex-direction: column; gap: 0.75rem; }
+.listening-drill-progress, .listening-drill-stats { margin: 0; opacity: 0.75; }
+.listening-drill-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.listening-drill-timer { margin: 0; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.listening-drill-said { margin: 0; font-weight: 600; }
+.listening-drill-listen, .listening-drill-continue { align-self: flex-start; min-height: 48px; }
 
 /* Today */
 #today { display: flex; flex-direction: column; gap: 1rem; }
@@ -221,6 +243,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .today-card p { margin: 0.25rem 0; }
 .today-card progress { display: block; width: 100%; height: 0.5rem; accent-color: var(--accent); }
 .today-goal-summary { font-weight: 600; }
+.today-card .today-goal-tomorrow { font-size: 0.875rem; margin-top: 0.5rem; }
 .today-goal-parts { list-style: none; padding: 0; margin: 0.5rem 0 0; }
 .today-goal-parts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.25rem 0; }
 .today-part-status { font-size: 0.875rem; }
@@ -237,6 +260,80 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   border: 1px solid currentColor;
   color: inherit;
   text-decoration: none;
+}
+
+/* Phrasebook */
+.phrasebook-search { display: flex; flex-direction: column; gap: 0.25rem; }
+.phrasebook-search input {
+  font: inherit;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+}
+.phrasebook-count { margin: 0.5rem 0 0; font-size: 0.875rem; }
+.phrasebook-entries { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.phrasebook-entries li { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; padding: 0.75rem 0; }
+.phrasebook-entries li[hidden] { display: none; }
+/* Divide visible rows only, so a filtered list never starts with a stray border. */
+.phrasebook-entries li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid var(--line); }
+.phrasebook-text { display: flex; flex-direction: column; min-width: 0; }
+.phrasebook-de { font-weight: 600; }
+.phrasebook-detail { font-size: 0.875rem; }
+.phrasebook-actions { display: flex; gap: 0.5rem; }
+.phrasebook-actions button { min-height: 48px; }
+
+/* Progress: speed metric */
+.speed h2 { font-size: 1.125rem; margin: 0.75rem 0 0.25rem; }
+.speed p { margin: 0.25rem 0; }
+.speed-figure { margin: 1rem 0 0; }
+.speed-figure figcaption { font-weight: 600; margin-bottom: 0.25rem; }
+.speed-chart { display: block; width: 100%; max-width: 24rem; height: auto; overflow: visible; }
+.speed-bar { fill: var(--accent); }
+.speed-baseline { stroke: var(--line); stroke-width: 1; }
+.speed-value,
+.speed-day { fill: currentColor; font-size: 11px; text-anchor: middle; }
+.speed-day { opacity: 0.75; }
+.speed-details { margin-top: 1rem; }
+.speed-details summary { padding-block: 0.75rem; cursor: pointer; }
+.speed-table-wrap { overflow-x: auto; }
+.speed-table { border-collapse: collapse; font-size: 0.875rem; }
+.speed-table caption { text-align: start; padding-bottom: 0.25rem; }
+.speed-table th,
+.speed-table td { padding: 0.25rem 0.75rem 0.25rem 0; text-align: start; border-bottom: 1px solid var(--line); }
+.speed-table td { font-variant-numeric: tabular-nums; }
+
+/* Checkpoint (after a lesson). The entrance animation is skipped under reduced motion. */
+.checkpoint { display: flex; flex-direction: column; gap: 1rem; animation: checkpoint-in 400ms ease-out; }
+.checkpoint h2 { margin: 0.5rem 0 0; }
+.checkpoint h3 { font-size: 1.125rem; margin: 0 0 0.25rem; }
+.checkpoint p { margin: 0.25rem 0; }
+.checkpoint-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.checkpoint-stats div { border: 1px solid var(--line); border-radius: 0.75rem; padding: 0.75rem 1rem; }
+.checkpoint-stats dt { font-size: 0.875rem; }
+.checkpoint-stats dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.checkpoint-goal progress { display: block; width: 100%; height: 0.5rem; accent-color: var(--accent); }
+.checkpoint-goal-summary, .checkpoint-next-lesson { font-weight: 600; }
+.checkpoint-next-detail { font-size: 0.875rem; }
+.checkpoint-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 0.5rem;
+  padding: 0 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid currentColor;
+  color: inherit;
+  text-decoration: none;
+}
+@keyframes checkpoint-in {
+  from { opacity: 0; transform: translateY(0.75rem) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .checkpoint { animation: none; }
 }
 
 /* Find the place (score drill) */
