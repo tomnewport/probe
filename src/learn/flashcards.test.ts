@@ -390,7 +390,9 @@ describe('renderFlashcardLesson first exposure', () => {
       items,
       isSeen,
       random: () => 0,
-      playAudio: (word) => played.push(word),
+      playAudio: (word) => {
+        played.push(word)
+      },
       onAnswer: (a) => answers.push(a),
       now: () => 0,
     })

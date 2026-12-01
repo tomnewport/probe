@@ -6,11 +6,13 @@ import type { PackManifest } from './content/packs'
 import type { ContentBundle } from './content/schema'
 import { openLearnerRepository } from './learner/idb'
 import { mountPhrasebook } from './phrasebook/phrasebook'
+import { mountProgress } from './progress/progress'
 import { mountSyllabus } from './syllabus/syllabus'
 import { mountToday } from './today/today'
 import { AUDIO_CACHE } from './offline/audio-packs'
 import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
+import { mountBackup } from './settings/backup'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 
@@ -30,11 +32,15 @@ const today = mountToday({ root: $('today'), content, repo })
 // Phrasebook: every vocab item, searchable by German or English, with audio and "Add to review".
 const phrasebook = mountPhrasebook({ root: $('phrasebook'), content, repo, base })
 
+// Progress: the speed metric, worked out from the attempts stored on the device.
+const progress = mountProgress({ root: $('progress'), repo })
+
 // App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, and hash routes.
 mountShell(document, window, (screen) => {
   void today.onScreen(screen)
   void syllabus.onScreen(screen)
   void phrasebook.onScreen(screen)
+  void progress.onScreen(screen)
 })
 
 // Connectivity indicator
@@ -111,3 +117,6 @@ async function renderPacks() {
   }
 }
 renderPacks()
+
+// Settings: export progress to a file and import it (e.g. on a new phone), until sync exists.
+mountBackup({ root: $('backup'), repo })
