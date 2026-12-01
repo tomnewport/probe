@@ -38,6 +38,16 @@ describe('service worker', async () => {
     expect(precached.filter((url) => url.includes('characters') || url.endsWith('.webp'))).toEqual([])
     expect(readdirSync(join(outDir, 'characters'))).toContain('karl-reward.webp')
     expect(sw).toMatch(/"?cacheName"?:\s*["']probe-images["']/)
-    expect(sw).toContain('/characters/')
+  })
+
+  it('routes versioned character image URLs, and nothing else, to the image cache', () => {
+    // The route's RegExp is serialised into sw.js as a literal; pull it out and try it on real URLs.
+    const m = sw.match(/registerRoute\(\/(.+?)\/,\s*new \w+\.CacheFirst\(\{\s*"?cacheName"?:\s*["']probe-images["']/)
+    expect(m).not.toBeNull()
+    const pattern = new RegExp(m![1])
+    expect(pattern.test('https://x.example/probe/characters/karl-reward.webp?v=0123abcd')).toBe(true)
+    expect(pattern.test('https://x.example/characters/karl-avatar.webp')).toBe(true)
+    expect(pattern.test('https://x.example/probe/characters/karl/notes.json')).toBe(false)
+    expect(pattern.test('https://x.example/probe/content/characters/karl.mp3')).toBe(false)
   })
 })

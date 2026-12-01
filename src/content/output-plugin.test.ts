@@ -1,10 +1,11 @@
 import { afterAll, describe, expect, it } from 'vitest'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build, type Rollup } from 'vite'
-import { collectContentOutput, contentOutput } from './output-plugin'
+import { createHash } from 'node:crypto'
+import { collectContentOutput, contentOutput, publicFileVersion } from './output-plugin'
 
 const dir = mkdtempSync(join(tmpdir(), 'probe-output-'))
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
@@ -229,5 +230,25 @@ describe('the cast in the build output', () => {
         },
       },
     })
+  })
+
+  it('versions each image URL with a hash of its content, which changes when the image is regenerated', () => {
+    const file = fileURLToPath(new URL('../../content/bundle.json', import.meta.url))
+    const publicDir = fileURLToPath(new URL('../../public', import.meta.url))
+    const { json } = collectContentOutput(file, undefined, publicDir)
+    const karl = JSON.parse(json.get('content/cast.json')!).find((c: { characterId: string }) => c.characterId === 'karl')
+    const hash = (f: string) => createHash('sha256').update(readFileSync(join(publicDir, f))).digest('hex').slice(0, 8)
+    expect(karl.images.avatar).toEqual({ src: `characters/karl-avatar.webp?v=${hash('characters/karl-avatar.webp')}`, alt: 'Karl' })
+    expect(karl.images.poses.reward.src).toBe(`characters/karl-reward.webp?v=${hash('characters/karl-reward.webp')}`)
+    expect(karl.images.poses.reward.src).toMatch(/^characters\/karl-reward\.webp\?v=[0-9a-f]{8}$/)
+
+    const pub = join(dir, 'public')
+    mkdirSync(join(pub, 'characters'), { recursive: true })
+    writeFileSync(join(pub, 'characters', 'x.webp'), 'old')
+    const before = publicFileVersion(pub, 'characters/x.webp')
+    writeFileSync(join(pub, 'characters', 'x.webp'), 'new')
+    expect(publicFileVersion(pub, 'characters/x.webp')).not.toBe(before)
+    expect(publicFileVersion(pub, 'characters/missing.webp')).toBeUndefined()
+    expect(publicFileVersion(pub, '../outside.webp')).toBeUndefined()
   })
 })

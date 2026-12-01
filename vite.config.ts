@@ -54,9 +54,11 @@ export default defineConfig({
             },
           },
           {
-            // Character images: cache first, stored the first time each one is shown.
-            // The function is copied into sw.js, so it can't refer to CHARACTER_IMAGE_DIR.
-            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/characters/'),
+            // Character images: cache first, stored the first time each one is shown. Their URLs in
+            // content/cast.json carry a content hash (?v=), so a regenerated image is fetched
+            // afresh while every cached copy keeps working offline (no expiry).
+            // Workbox matches a RegExp on same-origin URLs only, unless it matches from the start.
+            urlPattern: new RegExp(`/${CHARACTER_IMAGE_DIR}/[^/?#]+\\.webp(\\?v=[0-9a-f]+)?$`),
             handler: 'CacheFirst',
             options: {
               cacheName: IMAGE_CACHE,

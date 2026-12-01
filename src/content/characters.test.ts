@@ -16,4 +16,15 @@ describe('character image paths', () => {
       },
     })
   })
+
+  it('adds a content hash to each src, so a regenerated image gets a new URL', () => {
+    const versions: Record<string, string> = { 'characters/karl-avatar.webp': '0123abcd', 'characters/karl-neutral.webp': 'ffee0011' }
+    expect(characterImages({ characterId: 'karl', name: 'Karl', poses: ['neutral', 'reward'] }, (p) => versions[p])).toEqual({
+      avatar: { src: 'characters/karl-avatar.webp?v=0123abcd', alt: 'Karl' },
+      poses: {
+        neutral: { src: 'characters/karl-neutral.webp?v=ffee0011', alt: 'Karl, neutral pose' },
+        reward: { src: 'characters/karl-reward.webp', alt: 'Karl, reward pose' },
+      },
+    })
+  })
 })

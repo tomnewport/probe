@@ -104,5 +104,9 @@ export function loadCast(dir: string, reservedVoices: readonly string[] = []): C
   return cast
 }
 
-/** The cast as the app sees it (`content/cast.json`): everything but the generator-only audition line, plus the web-sized images. */
-export const appCast = (cast: Cast): CastEntry[] => cast.map(({ auditionLine: _, ...c }) => ({ ...c, images: characterImages(c) }))
+/**
+ * The cast as the app sees it (`content/cast.json`): everything but the generator-only audition
+ * line, plus the web-sized images (`imageVersion` gives each image's content hash).
+ */
+export const appCast = (cast: Cast, imageVersion?: (path: string) => string | undefined): CastEntry[] =>
+  cast.map(({ auditionLine: _, ...c }) => ({ ...c, images: characterImages(c, imageVersion) }))
