@@ -255,8 +255,9 @@ describe('Today screen', () => {
   it('sizes the goal to the daily minutes setting', async () => {
     mount(new MemoryRepo().minutes(60))
     await settle()
-    // 60 minutes is 15 lessons, capped at the 12 the bundle has; listening shows the full sizing.
-    expect(cardText('goal')).toContain('Learn 12 lessons 0 of 12')
+    // 60 minutes is 15 lessons, capped at the number the bundle has; listening shows the full sizing.
+    const lessons = Math.min(15, bundle.lessons.length)
+    expect(cardText('goal')).toContain(`Learn ${lessons} lessons 0 of ${lessons}`)
     expect(cardText('goal')).toContain('Tomorrow: Do 20 listening drills')
   })
 

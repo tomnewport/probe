@@ -148,6 +148,15 @@ The `ankommen` track covers a guest singer's first day: the stage door (Pförtne
 - Listening items are `story` records with TTS audio whose transcript is the story text. The audio files aren't generated yet (#73), so the build warns that they are missing.
 - No native speaker has checked this track yet, so each lesson's `nativeCheck` is `pending`.
 
+## Probe track
+
+The `probe` track follows Ankommen and covers musical and staging rehearsals. Its lessons, in order: the rehearsal stages, who runs the rehearsal, the conductor's words and phrases, the director's words and phrases, finding the place in the score, marking the score, score references (phrases), a "Which edition?" conversation, and three listening items (the final rehearsal week, a musical rehearsal, a staging rehearsal).
+
+- The rehearsal stages include the Dispo abbreviations BO (Bühnenorchesterprobe), KHP (Klavierhauptprobe), OHP (Orchesterhauptprobe) and GP (Generalprobe), each explained in the item's `notes`.
+- Score references are vocab items and phrases with varied anchors (bar number, rehearsal figure or letter, upbeat, beat, page and system), for the score drills to reuse. There are no `scores` records yet: excerpts need the engraving pipeline (#42).
+- It follows the Ankommen conventions above: phrases, conversation trees, listening items and the shared test helpers in `src/content/track-helpers.ts`. Its audio files aren't generated yet either.
+- No native speaker has checked this track yet, so each lesson's `nativeCheck` is `pending`; two lessons' notes name points to check (the order of KHP, BO and OHP, and whether *links*/*rechts* are given from the stage or the audience).
+
 ## Grammar track
 
 The `grammatik` track teaches one pattern per lesson (a `grammar` lesson of one `GrammarPattern`), in theatre sentences, for learners with secure A2 German (#5). Concepts are ordered by what rehearsals need first:
