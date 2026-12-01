@@ -4,7 +4,9 @@ import { mountShell } from './shell/shell'
 import { createUpdatePrompt } from './shell/update-prompt'
 import type { PackManifest } from './content/packs'
 import type { ContentBundle } from './content/schema'
+import { bindFeedbackToggles, browserFeedbackEnvironment, createFeedback, createFeedbackSettings } from './feedback/feedback'
 import { openLearnerRepository } from './learner/idb'
+import { mountSpeed } from './minigames/speed'
 import { mountPhrasebook } from './phrasebook/phrasebook'
 import { mountProgress } from './progress/progress'
 import { mountSyllabus } from './syllabus/syllabus'
@@ -27,6 +29,12 @@ const content = fetch(`${base}content/bundle.json`).then((response) => {
 const repo = openLearnerRepository()
 const syllabus = mountSyllabus({ root: $('syllabus'), win: window, content, repo })
 
+// Haptics and sound: one helper for every reward, following the Settings toggles.
+// Screens that play rewards are given `feedback`: the checkpoint, once it is mounted after a
+// lesson, gets `createRewards(feedback)`.
+const feedbackSettings = createFeedbackSettings(repo)
+const feedback = createFeedback(browserFeedbackEnvironment(window), feedbackSettings.get)
+
 // Today: the goal, the next Learn lesson, a Speed drill and the reviews due.
 const today = mountToday({ root: $('today'), content, repo })
 
@@ -36,12 +44,16 @@ const phrasebook = mountPhrasebook({ root: $('phrasebook'), content, repo, base 
 // Progress: the speed metric, worked out from the attempts stored on the device.
 const progress = mountProgress({ root: $('progress'), repo })
 
-// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, and hash routes.
+// Speed: the minigames, reading the same content bundle. Reached from Today.
+const speed = mountSpeed({ root: $('speed'), win: window, content })
+
+// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, and hash routes.
 mountShell(document, window, (screen) => {
   void today.onScreen(screen)
   void syllabus.onScreen(screen)
   void phrasebook.onScreen(screen)
   void progress.onScreen(screen)
+  void speed.onScreen(screen)
 })
 
 // Connectivity indicator
@@ -121,6 +133,23 @@ async function renderPacks() {
   }
 }
 renderPacks()
+
+// Settings: sound and haptics toggles.
+const toggleNames = { sound: 'Sound effects', haptics: 'Vibration' }
+const togglesAnnouncer = $('toggles-announcer')
+void bindFeedbackToggles(
+  { sound: $<HTMLInputElement>('setting-sound'), haptics: $<HTMLInputElement>('setting-haptics') },
+  feedbackSettings,
+  {
+    // Cleared on every change, so a stale error goes and a repeated failure is announced again.
+    onChange: () => {
+      togglesAnnouncer.textContent = ''
+    },
+    onError: (kind) => {
+      togglesAnnouncer.textContent = `${toggleNames[kind]} could not be saved. It is ${feedbackSettings.get()[kind] ? 'on' : 'off'} until you close the app.`
+    },
+  },
+)
 
 // Settings: export progress to a file and import it (e.g. on a new phone), until sync exists.
 mountBackup({ root: $('backup'), repo })

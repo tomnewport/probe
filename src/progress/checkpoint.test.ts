@@ -1,20 +1,19 @@
 // @vitest-environment happy-dom
 import { describe, expect, it, vi } from 'vitest'
+import { createFeedback } from '../feedback/feedback'
 import type { Progress, ReviewSchedule, SettingValue } from '../learner/repository'
 import type { SyllabusContent } from '../syllabus/syllabus'
 import {
   CHORD_HZ,
+  CHORD_SECONDS,
   PULSE_PATTERN,
-  browserRewardEnvironment,
   buildCheckpoint,
   createRewards,
   formatSeconds,
   loadCheckpoint,
-  loadRewardSettings,
   renderCheckpoint,
   summariseAttempts,
   type CheckpointRepository,
-  type RewardEnvironment,
 } from './checkpoint'
 
 const content: SyllabusContent = {
@@ -105,119 +104,29 @@ describe('loadCheckpoint', () => {
   })
 })
 
-describe('loadRewardSettings', () => {
-  it('turns sound and haptics on unless stored as false', async () => {
-    expect(await loadRewardSettings(new MemoryRepo())).toEqual({ sound: true, haptics: true })
-    expect(await loadRewardSettings(new MemoryRepo([], [], { sound: false, haptics: true }))).toEqual({
-      sound: false,
-      haptics: true,
-    })
-    expect(await loadRewardSettings(new MemoryRepo([], [], { sound: true, haptics: false }))).toEqual({
-      sound: true,
-      haptics: false,
-    })
-  })
-})
-
-function fakeAudio() {
-  const oscillators: { frequency: { value: number }; start: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn>; onended: null | (() => void) }[] = []
-  const close = vi.fn(async () => {})
-  const ctx = {
-    currentTime: 0,
-    destination: {},
-    close,
-    createGain: () => ({
-      gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
-      connect: vi.fn(),
-    }),
-    createOscillator: () => {
-      const osc = { type: '', frequency: { value: 0 }, connect: vi.fn(), start: vi.fn(), stop: vi.fn(), onended: null }
-      oscillators.push(osc)
-      return osc
-    },
-  }
-  const create = vi.fn(() => ctx as unknown as ReturnType<NonNullable<RewardEnvironment['createAudioContext']>>)
-  return { create, oscillators, close }
-}
-
 describe('createRewards', () => {
-  it('plays a three-note chord and closes the audio context when it ends', () => {
-    const audio = fakeAudio()
-    createRewards({ sound: true, haptics: true }, { createAudioContext: audio.create }).chord()
-    expect(audio.oscillators.map((o) => o.frequency.value)).toEqual([...CHORD_HZ])
-    expect(audio.oscillators.every((o) => o.start.mock.calls.length === 1 && o.stop.mock.calls.length === 1)).toBe(true)
-    for (const o of audio.oscillators) o.onended?.()
-    expect(audio.close).toHaveBeenCalledTimes(1)
-  })
-
-  it('pulses with the Vibration API', () => {
-    const vibrate = vi.fn(() => true)
-    createRewards({ sound: true, haptics: true }, { vibrate }).pulse()
-    expect(vibrate).toHaveBeenCalledWith([...PULSE_PATTERN])
+  it('plays the chord and pulse through the shared helper', () => {
+    const feedback = { sound: vi.fn(), vibrate: vi.fn() }
+    const rewards = createRewards(feedback)
+    rewards.chord()
+    expect(feedback.sound).toHaveBeenCalledWith({ frequencies: CHORD_HZ, seconds: CHORD_SECONDS })
+    expect(feedback.vibrate).not.toHaveBeenCalled()
+    rewards.pulse()
+    expect(feedback.vibrate).toHaveBeenCalledWith(PULSE_PATTERN)
   })
 
   it('respects the toggles', () => {
-    const audio = fakeAudio()
     const vibrate = vi.fn(() => true)
-    const rewards = createRewards({ sound: false, haptics: false }, { createAudioContext: audio.create, vibrate })
+    const createAudioContext = vi.fn()
+    const settings = { sound: false, haptics: false }
+    const rewards = createRewards(createFeedback({ vibrate, createAudioContext }, () => settings))
     rewards.chord()
     rewards.pulse()
-    expect(audio.create).not.toHaveBeenCalled()
+    expect(createAudioContext).not.toHaveBeenCalled()
     expect(vibrate).not.toHaveBeenCalled()
-  })
-
-  it('is a silent no-op without the APIs, and never throws', () => {
-    const rewards = createRewards({ sound: true, haptics: true }, {})
-    expect(() => (rewards.chord(), rewards.pulse())).not.toThrow()
-    const broken = createRewards(
-      { sound: true, haptics: true },
-      {
-        createAudioContext: () => {
-          throw new Error('blocked')
-        },
-        vibrate: () => {
-          throw new Error('blocked')
-        },
-      },
-    )
-    expect(() => (broken.chord(), broken.pulse())).not.toThrow()
-  })
-})
-
-describe('browserRewardEnvironment', () => {
-  it('calls navigator.vibrate with navigator as `this`, through createRewards', () => {
-    const navigator = {
-      vibrate: vi.fn(function (this: unknown, _pattern: number[]) {
-        // The real method throws "Illegal invocation" when detached from navigator.
-        if (this !== navigator) throw new TypeError('Illegal invocation')
-        return true
-      }),
-    }
-    const win = { navigator } as unknown as Window
-    const env = browserRewardEnvironment(win)
-    createRewards({ sound: false, haptics: true }, env).pulse()
-    expect(navigator.vibrate).toHaveBeenCalledTimes(1)
-    expect(navigator.vibrate.mock.contexts[0]).toBe(navigator)
-    expect(navigator.vibrate).toHaveBeenCalledWith([...PULSE_PATTERN])
-  })
-
-  it('builds the audio context from window.AudioContext', () => {
-    const audio = fakeAudio()
-    const AudioContext = vi.fn(function () {
-      return audio.create()
-    })
-    const win = { AudioContext, navigator: {} } as unknown as Window
-    const env = browserRewardEnvironment(win)
-    expect(AudioContext).not.toHaveBeenCalled()
-    createRewards({ sound: true, haptics: false }, env).chord()
-    expect(AudioContext).toHaveBeenCalledTimes(1)
-    expect(audio.oscillators).toHaveLength(CHORD_HZ.length)
-  })
-
-  it('leaves both fields undefined when the APIs are missing', () => {
-    const env = browserRewardEnvironment({ navigator: {} } as unknown as Window)
-    expect(env.createAudioContext).toBeUndefined()
-    expect(env.vibrate).toBeUndefined()
+    settings.haptics = true
+    rewards.pulse()
+    expect(vibrate).toHaveBeenCalledWith([...PULSE_PATTERN])
   })
 })
 

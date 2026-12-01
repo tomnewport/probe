@@ -15,6 +15,8 @@ describe('routes', () => {
     ['#/phrasebook', 'phrasebook'],
     ['#/progress', 'progress'],
     ['#/settings', 'settings'],
+    ['#/speed', 'speed'],
+    ['#/speed/dispo-uhr', 'speed'],
     ['#/syllabus/lesson-1', 'syllabus'],
     ['#/progress?x=1', 'progress'],
     ['#/nowhere', null],
@@ -27,7 +29,7 @@ describe('routes', () => {
   })
 
   it('round-trips every screen through its hash', () => {
-    for (const screen of [...TABS, 'settings'] as const) {
+    for (const screen of [...TABS, 'settings', 'speed'] as const) {
       expect(parseHash(hashFor(screen))).toBe(screen)
     }
     expect(hashFor('today')).toBe('')

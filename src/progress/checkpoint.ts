@@ -4,6 +4,7 @@
  * goal and the next lesson, plus a small reward (animation, chord and haptic
  * pulse) that respects the learner's sound and haptics settings.
  */
+import type { Feedback } from '../feedback/feedback'
 import type { Attempt, LearnerRepository, Progress } from '../learner/repository'
 import { dueCount } from '../learner/scheduler'
 import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
@@ -64,22 +65,6 @@ export async function loadCheckpoint(
   return buildCheckpoint(content, progress, due, attempts, now, { dailyMinutes })
 }
 
-/** Whether sound and haptic rewards are on. */
-export interface RewardSettings {
-  sound: boolean
-  haptics: boolean
-}
-
-/** Setting keys for the sound and haptics toggles (the Settings UI comes with #17). */
-export const SOUND_SETTING = 'sound'
-export const HAPTICS_SETTING = 'haptics'
-
-/** Reads the toggles. Each is on unless it has been stored as `false`. */
-export async function loadRewardSettings(repo: Pick<LearnerRepository, 'getSetting'>): Promise<RewardSettings> {
-  const [sound, haptics] = await Promise.all([repo.getSetting(SOUND_SETTING), repo.getSetting(HAPTICS_SETTING)])
-  return { sound: sound !== false, haptics: haptics !== false }
-}
-
 /** The checkpoint's sound and haptic reward. */
 export interface Rewards {
   /** A short chord, if sound is on and the browser can play it. */
@@ -94,66 +79,15 @@ export const CHORD_SECONDS = 0.6
 /** Vibration pattern in ms: two short taps. */
 export const PULSE_PATTERN: readonly number[] = [40, 60, 40]
 
-type AudioContextLike = Pick<AudioContext, 'currentTime' | 'destination' | 'createOscillator' | 'createGain' | 'close'>
-
-export interface RewardEnvironment {
-  /** Creates an audio context, or is absent when Web Audio isn't available. */
-  createAudioContext?: () => AudioContextLike
-  /** `navigator.vibrate`, or absent when the Vibration API isn't available. */
-  vibrate?: (pattern: number[]) => boolean
-}
-
-/** The browser's Web Audio and Vibration APIs, where they exist. */
-export function browserRewardEnvironment(win: Window = window): RewardEnvironment {
-  const Ctx = (win as Window & { AudioContext?: typeof AudioContext }).AudioContext
-  const nav = win.navigator
-  return {
-    createAudioContext: Ctx ? () => new Ctx() : undefined,
-    vibrate: typeof nav?.vibrate === 'function' ? (pattern) => nav.vibrate(pattern) : undefined,
-  }
-}
-
 /**
- * Rewards that respect the toggles: each is a silent no-op when its toggle is
- * off or the browser lacks the API, and never throws.
+ * The checkpoint's rewards, played through the shared haptics and sound helper,
+ * so they follow the Sound and Haptics toggles and are silent no-ops where the
+ * browser lacks the API.
  */
-export function createRewards(settings: RewardSettings, env: RewardEnvironment): Rewards {
+export function createRewards(feedback: Feedback): Rewards {
   return {
-    chord() {
-      if (!settings.sound || !env.createAudioContext) return
-      try {
-        const ctx = env.createAudioContext()
-        const start = ctx.currentTime
-        const end = start + CHORD_SECONDS
-        const gain = ctx.createGain()
-        gain.gain.setValueAtTime(0.0001, start)
-        gain.gain.exponentialRampToValueAtTime(0.15, start + 0.02)
-        gain.gain.exponentialRampToValueAtTime(0.0001, end)
-        gain.connect(ctx.destination)
-        let left = CHORD_HZ.length
-        for (const hz of CHORD_HZ) {
-          const osc = ctx.createOscillator()
-          osc.type = 'sine'
-          osc.frequency.value = hz
-          osc.connect(gain)
-          osc.onended = () => {
-            if (--left === 0) void ctx.close()
-          }
-          osc.start(start)
-          osc.stop(end)
-        }
-      } catch {
-        // No sound is better than a broken checkpoint.
-      }
-    },
-    pulse() {
-      if (!settings.haptics || !env.vibrate) return
-      try {
-        env.vibrate([...PULSE_PATTERN])
-      } catch {
-        // As above.
-      }
-    },
+    chord: () => feedback.sound({ frequencies: CHORD_HZ, seconds: CHORD_SECONDS }),
+    pulse: () => feedback.vibrate(PULSE_PATTERN),
   }
 }
 
