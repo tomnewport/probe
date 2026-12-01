@@ -1,7 +1,7 @@
 import type { LearnerRepository } from '../learner/repository'
 import { dueCount } from '../learner/scheduler'
 import type { Minigame } from '../minigames/minigame'
-import { MINIGAMES, pickRandomGame } from '../minigames/registry'
+import { MINIGAMES, pickRandomGame, seededRandom } from '../minigames/registry'
 import { gameHash, speedHash } from '../minigames/speed'
 import type { ScreenId } from '../shell/routes'
 import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
@@ -18,7 +18,11 @@ export interface TodayOptions {
   now?: () => number
   /** The minigames a bonus game is picked from. */
   games?: readonly Minigame[]
-  /** A random source in [0, 1), for picking the bonus game. */
+  /**
+   * A random source in [0, 1), for picking the bonus game. By default the source
+   * is seeded by the local date, so the pick is the same all day, even after a
+   * reload or relaunch, with nothing stored.
+   */
   random?: () => number
 }
 
@@ -28,6 +32,11 @@ export interface Today {
 }
 
 const SCREEN: ScreenId = 'today'
+// The local date as a number, e.g. 20261130, to seed the day's bonus pick.
+const dateSeed = (at: number) => {
+  const d = new Date(at)
+  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()
+}
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 /**
@@ -50,12 +59,13 @@ export function mountToday({
   repo,
   now = Date.now,
   games = MINIGAMES,
-  random = Math.random,
+  random,
 }: TodayOptions): Today {
   const doc = root.ownerDocument
   let token = 0
   let current: ScreenId | undefined
-  // Today's bonus game, picked once a day so it doesn't change on every visit.
+  // Today's bonus game, picked once a day so it doesn't change on every visit
+  // (and, with the default date-seeded source, not on a reload either).
   let bonus: { day: number; game: Minigame | null } | null = null
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) => {
@@ -120,7 +130,7 @@ export function mountToday({
   const bonusView = (plan: TodayPlan, at: number) => {
     if (plan.goal.done !== plan.goal.total) return null
     const day = startOfDay(at)
-    if (bonus?.day !== day) bonus = { day, game: pickRandomGame(games, random) }
+    if (bonus?.day !== day) bonus = { day, game: pickRandomGame(games, random ?? seededRandom(dateSeed(at))) }
     const { game } = bonus
     if (!game) return null
     const play = el('a', 'Play', 'today-action')

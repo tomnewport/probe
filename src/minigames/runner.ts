@@ -93,6 +93,8 @@ export function runMinigame({
 
   try {
     session = game.start(ctx)
+    // A game that ended inside start() finished before its session existed.
+    if (ended) session?.stop?.()
   } catch {
     ended = true
     const p = doc.createElement('p')

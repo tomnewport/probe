@@ -136,7 +136,7 @@ describe('Today screen', () => {
     const DAY = 24 * 3600 * 1000
     let now = NOW
     let r = 0.75
-    mount(new MemoryRepo([DONE_TODAY]), { now: () => now, random: () => r })
+    const { repo } = mount(new MemoryRepo([DONE_TODAY]), { now: () => now, random: () => r })
     await settle()
     const titles = [...root().querySelectorAll('.today-card h2')].map((h) => h.textContent)
     expect(titles).toEqual(['Today’s goal', 'Bonus game', 'Learn', 'Speed drill', 'Reviews'])
@@ -152,12 +152,44 @@ describe('Today screen', () => {
     await settle()
     expect(cardText('bonus')).toContain('Dispo-Uhr')
 
-    // A new pick the next day, once that day's goal is reached.
+    // A new pick the next day in the same running app (left open overnight),
+    // once that day's goal is reached.
+    repo.progress.set('ankommen.pfoertner.gespraech', {
+      id: 'ankommen.pfoertner.gespraech',
+      status: 'completed',
+      completedAt: NOW + DAY - 1000,
+      updatedAt: 1,
+    })
+    setVisibility('hidden')
     now = NOW + DAY
-    document.body.innerHTML = body
-    mount(new MemoryRepo([{ ...DONE_TODAY, completedAt: now - 1000 }]), { now: () => now, random: () => r })
+    setVisibility('visible')
     await settle()
+    expect(cardText('goal')).toContain('Goal reached')
     expect(cardText('bonus')).toContain('Weg zur Bühne')
+  })
+
+  it('keeps the day’s bonus game across a reload by default, with nothing stored', async () => {
+    const DAY = 24 * 3600 * 1000
+    const pick = async (at: number) => {
+      document.body.innerHTML = body
+      const today = mountToday({
+        root: root(),
+        content: Promise.resolve(bundle as SyllabusContent),
+        repo: Promise.resolve(new MemoryRepo([{ ...DONE_TODAY, completedAt: at - 1000 }])),
+        now: () => at,
+        games: GAMES,
+      })
+      await today.onScreen('today')
+      return cardText('bonus')
+    }
+    // Two launches on the same day, hours apart, pick the same game.
+    const first = await pick(NOW)
+    expect(first).toMatch(/^Bonus game /)
+    expect(await pick(NOW + 3 * 3600 * 1000)).toBe(first)
+    // Over a few weeks, the pick varies from day to day.
+    const picks = new Set<string | undefined>()
+    for (let d = 1; d <= 21; d++) picks.add(await pick(NOW + d * DAY))
+    expect(picks.size).toBe(GAMES.length)
   })
 
   it('offers no bonus game when there are no games', async () => {

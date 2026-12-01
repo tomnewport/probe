@@ -7,6 +7,7 @@ import { FakeWindow } from '../shell/fake-window'
 import { isLessonActive, setLessonActive } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
 import type { Minigame, MinigameContext, MinigameResult } from './minigame'
+import { MINIGAMES } from './registry'
 import { runMinigame } from './runner'
 import { mountSpeed } from './speed'
 
@@ -213,6 +214,19 @@ describe('runMinigame', () => {
     expect(onEnd).toHaveBeenCalledTimes(1)
   })
 
+  it('stops a game that ends the round inside start()', () => {
+    const game = testGame()
+    const start = game.start
+    game.start = (ctx) => {
+      const session = start(ctx)
+      ctx.end()
+      return session
+    }
+    const run = runMinigame({ root: area(), game, content: bundle })
+    expect(run.ended).toBe(true)
+    expect(game.stops).toBe(1)
+  })
+
   it('passes its random source to the game', () => {
     const game = testGame()
     const random = () => 0.25
@@ -241,5 +255,12 @@ describe('runMinigame', () => {
     again.ctx!.end()
     await settle()
     expect(onEnd2).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('MINIGAMES', () => {
+  it('gives every game a unique id, since ids are routes', () => {
+    const ids = MINIGAMES.map((g) => g.id)
+    expect(new Set(ids).size).toBe(ids.length)
   })
 })
