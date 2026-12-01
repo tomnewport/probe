@@ -20,6 +20,17 @@ All course content lives in `content/bundle.json`, shaped by the schema in `src/
 - Every record has an `id` that is unique across the bundle. Never change or reuse an id once published: learner progress refers to it.
 - `version` is the content version. Increase it whenever published content changes.
 
+## Score excerpts
+
+Score drills use pre-engraved excerpts: an SVG plus a JSON map of where each bar, beat, rehearsal mark and marking is, so phones only display an image and hit-test taps. Nothing is engraved on the device.
+
+- Each excerpt lives in `content/scores/<name>/`: the source `excerpt.mei` (MEI 5), and the generated `excerpt.svg` and `map.json`, which are checked in. Its record in the bundle's `scores` points at the SVG and map and records the excerpt's `source` and `rights` (only public-domain or original material).
+- `npm run engrave` engraves every excerpt (`scripts/engrave.ts`, `src/score/engrave.ts`); `npm run build` runs it before `vite build`. A test fails if the checked-in output differs from a fresh engraving, and the build fails if a referenced SVG or map is missing or invalid. Both files are precached.
+- The map's shape is `ScoreMap` in `src/score/map.ts`. Boxes are `[x, y, width, height]` in the SVG's `viewBox` units. Bars tile each system (barline to barline, the first bar including the clef; vertically halfway to the next system, so lyrics count), and beats tile their bar from each beat's first note; a beat inside a long note is placed proportionally. An incomplete first bar is an Auftakt and its beats are numbered from the end of the bar (beat 4 in 4/4). Markings are `tempo`, `dir`, `dynam`, `fermata`, `hairpin` and `breath` elements, with their MEI text.
+- Measures, rehearsal marks (`reh`) and markings need an `xml:id` in the MEI: the map and SVG use it, so later content can refer to it. One meter per excerpt for now.
+
+**Why Verovio, not LilyPond:** Verovio is an npm package (WebAssembly), so it runs in Node with `npm ci`, locally and in CI, with no system install. It reads MEI (and MusicXML) and keeps each element's `xml:id` in the SVG, and it reports bounding boxes and a timemap, which is what the bar/beat map is built from. LilyPond needs a native binary and its SVG doesn't carry element ids or musical timing, so the map would have to be reconstructed. The Verovio version is pinned exactly, because a new version can change the engraving.
+
 ## Learner state
 
 Progress, review schedules, attempts (with response times) and settings are stored in IndexedDB. UI code uses the `LearnerRepository` interface in `src/learner/repository.ts`, never IndexedDB directly; `openLearnerRepository()` in `src/learner/idb.ts` returns the IndexedDB implementation.
