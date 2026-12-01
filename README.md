@@ -95,3 +95,10 @@ Speed-mode bonus games live in `src/minigames/`. A game implements the `Minigame
 - Register a game by adding it to `MINIGAMES` in `registry.ts`. `pickRandomGame()` picks the bonus game.
 - `runMinigame()` (`runner.ts`) runs a round: it shows the score, and when the game calls `end()` it calls the reward hook (`onReward`, given to `mountSpeed()`) once with `{ gameId, score, endedAt }`, then shows the final score with Play again. Leaving mid-game stops the round without a reward. A round marks the lesson active, so the reload prompt waits.
 - `pickDistractors(answer, candidates, count)` (`distractors.ts`) picks decoys for multiple-choice games: the candidates closest to the answer by Levenshtein distance, after the typed-answer normalisation. The answer itself (in any spelling the grading rules accept) and repeated texts are never offered; ties are broken at random. Pass `text` to compare records (e.g. `(item) => item.de`).
+
+### Weg zur Bühne
+
+The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somewhere in the house (`Frau Neumann, bitte in die Maske!`), which starts a `SECONDS` (30) countdown, and the Pförtner's directions are spoken (browser speech synthesis, as for words without a clip) and shown. Drag along the corridors of the floor plan (or use the arrow keys on the map) and tap the right door. The right door scores `ARRIVAL_POINTS` (10) plus a point per second left; a wrong door or running out of time costs one of `LIVES` (3). Tapping a phrase shows its English and costs `TRANSLATION_COST` (2) points the first time. A round plays up to `ROUTES_PER_LEVEL` (3) routes from each level, level 1 first; level 2 gives stage directions "von der Bühne aus gesehen" (the audience is at the bottom of the plan, so the stage's left is the plan's right).
+
+- The floor plan and routes are in `house.ts`, not the content bundle: the schema has no record kind for maps yet. Their German needs a native-speaker check.
+
