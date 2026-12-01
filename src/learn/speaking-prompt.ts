@@ -115,8 +115,10 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
     let recording = false
     // Set while `recorder.start()` is pending (e.g. the permission prompt is open).
     let starting = false
+    // Set while `recorder.stop()` is pending, so a double tap on Stop can't start a new recording.
+    let stopping = false
     record.addEventListener('click', async () => {
-      if (compared || starting) return
+      if (compared || starting || stopping) return
       if (!recording) {
         starting = true
         try {
@@ -141,8 +143,17 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
         return
       }
       recording = false
+      stopping = true
       stopRecording = undefined
-      const audio = await recorder.stop()
+      record.setAttribute('aria-disabled', 'true')
+      let audio: Blob | undefined
+      try {
+        audio = await recorder.stop()
+      } catch {
+        // The recording was lost: compare without it.
+      } finally {
+        stopping = false
+      }
       compare(audio)
     })
     card.append(record, status)
@@ -157,6 +168,8 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
     root.dataset.phase = 'grade'
 
     const children: HTMLElement[] = []
+    // The first block of the comparison, focused so a screen reader reads on through it.
+    let first: HTMLElement | undefined
     if (recording) {
       const yours = document.createElement('div')
       yours.className = 'speaking-yours'
@@ -169,6 +182,7 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
       audio.src = recordingUrl
       yours.append(label, audio)
       children.push(yours)
+      first = yours
     }
 
     const model = document.createElement('div')
@@ -212,7 +226,9 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
 
     // Keep the prompt on screen above the comparison.
     card.replaceChildren(prompt, ...children)
-    play.focus()
+    first ??= model
+    first.tabIndex = -1
+    first.focus()
   }
 
   return {

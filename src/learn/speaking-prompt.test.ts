@@ -105,6 +105,19 @@ describe('renderSpeakingPrompt', () => {
     expect(start).toHaveBeenCalledOnce()
   })
 
+  it('ignores Stop while the recording is stopping', async () => {
+    const { recorder, start, stop } = fakeRecorder()
+    render({ recorder })
+    q('.speaking-record')!.click()
+    await flush()
+    q('.speaking-record')!.click()
+    q('.speaking-record')!.click()
+    await flush()
+    expect(start).toHaveBeenCalledOnce()
+    expect(stop).toHaveBeenCalledOnce()
+    expect(q('.speaking-your-audio')).not.toBeNull()
+  })
+
   it('plays back my recording and offers the model next to it', async () => {
     const { recorder, recording } = fakeRecorder()
     const objectUrl = vi.fn(() => 'blob:mine')
@@ -117,7 +130,8 @@ describe('renderSpeakingPrompt', () => {
     expect(q('.speaking-model-text')!.textContent).toBe('der Pförtner')
     expect(q('.speaking-model-text')!.lang).toBe('de')
     expect(q('.speaking-prompt')!.textContent).toBe('the porter')
-    expect(document.activeElement).toBe(q('.speaking-play-model'))
+    // Focus moves to the start of the comparison, so a screen reader reads on through it.
+    expect(document.activeElement).toBe(q('.speaking-yours'))
   })
 
   it("plays the model's recording, stopping an earlier play first", async () => {
@@ -159,6 +173,7 @@ describe('renderSpeakingPrompt', () => {
     q('.speaking-compare')!.click()
     expect(q('.speaking-your-audio')).toBeNull()
     expect(q('.speaking-model-text')!.textContent).toBe('der Pförtner')
+    expect(document.activeElement).toBe(q('.speaking-model'))
     grade('Wrong')
     expect(answers).toEqual([{ item, grade: 'wrong' }])
   })
