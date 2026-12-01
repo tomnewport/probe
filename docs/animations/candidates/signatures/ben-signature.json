@@ -1,0 +1,81 @@
+{
+  "sourceDurationSeconds": 1.041667,
+  "sourceSha256": "8e9a6a19ee3a6ccb7fcc9360ee733c77a7297a92ec875c2d58a584adb3062996",
+  "outputSha256": "98da628eae7452ff5bac054b9fe4632f089a205cdbb24faa227e680eeab05afd",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "audio": false,
+  "transparentBackground": true,
+  "particleMotifs": [
+    "note",
+    "note",
+    "note"
+  ],
+  "matting": "edge-connected-neutral-background-v1",
+  "characterPixelDeformation": false,
+  "characterId": "ben",
+  "intent": "signature",
+  "loop": false,
+  "productionStatus": "needs_revision",
+  "sourceTaskId": "0b4612e2-6484-43ce-82bb-2ad63b85f178",
+  "alphaAttemptTaskId": "a6286f56-499a-43e0-bbc5-5affe75fdfa0",
+  "alphaAttemptUsed": false,
+  "id": "reaction-ben-signature-001",
+  "family": "reaction",
+  "name": "Ben",
+  "action": "He plants his feet with one small body bounce, puffs his chest and opens into ONE resonant bass note, then settles proudly. Keep the crown tucked safely under his arm.",
+  "bodyEnergy": "exuberant",
+  "mouthPlan": {
+    "mode": "sustained_vowel",
+    "shape": "one rounded O vowel",
+    "independentLipArticulation": false,
+    "timeline": [
+      {
+        "phase": "open_once",
+        "fromMs": 0,
+        "toMs": 150
+      },
+      {
+        "phase": "hold_one_shape",
+        "fromMs": 150,
+        "toMs": 850
+      },
+      {
+        "phase": "close_once",
+        "fromMs": 850,
+        "toMs": 1000
+      }
+    ]
+  },
+  "runtimeApproved": false,
+  "generation": {
+    "model": "grok-imagine-1.5",
+    "promptText": "Create a ONE-SECOND single-character animated reward illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. The exact same drawing style must hold across the clip. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for jumping and extended props; no scenery, floor line or cast shadow. Keep all action within frame. The animation has a tiny anticipation, one readable energetic motion phrase, a soft settle, and a final held pose. Eyes and brows can react; mouth behaviour is specified separately below. Do not add particles in this source render; they will be composited consistently during finishing. No written words, captions, speech bubbles or extra characters. Any source audio will be removed from the final app asset.\nCharacter: Ben. Broad round bass with fair skin, ginger hair and a rounded ginger beard, mustard jumper, cobalt trousers and cream casual shoes; a plum-and-gold prop crown held under one arm.\nPhysical signature: He plants his feet with one small body bounce, puffs his chest and opens into ONE resonant bass note, then settles proudly. Keep the crown tucked safely under his arm.\nMOUTH ACTING: One deliberate singing cycle only: open once into ONE rounded O vowel during the first 0.15 seconds, hold that exact O through 0.85 seconds, then close once by the end. Keep the vowel shape steady during the body motion.",
+    "referenceImages": [
+      {
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png",
+        "tag": "character"
+      }
+    ]
+  },
+  "review": {
+    "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+    "format": "passed",
+    "transparency": "passed",
+    "mouth": "needs_revision",
+    "props": "frame_sequence_checked_pending_playback",
+    "style": "needs_user_review",
+    "notes": [
+      "One sung vowel is sustained, but the final frame still has an open mouth; closing beat is missing."
+    ]
+  },
+  "video": "ben-signature.webm",
+  "poster": "ben-signature.png",
+  "alphaCoverageRange": [
+    0.2052,
+    0.2422
+  ]
+}
