@@ -11,6 +11,7 @@ import { mountToday } from './today/today'
 import { AUDIO_CACHE } from './offline/audio-packs'
 import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
+import { mountBackup } from './settings/backup'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 
@@ -111,3 +112,6 @@ async function renderPacks() {
   }
 }
 renderPacks()
+
+// Settings: export progress to a file and import it (e.g. on a new phone), until sync exists.
+mountBackup({ root: $('backup'), repo })
