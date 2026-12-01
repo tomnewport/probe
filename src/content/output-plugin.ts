@@ -52,7 +52,13 @@ export function collectContentOutput(file: string) {
     if (svg) svgPaths.set(svg.url, svg.path)
     const map = read('map')
     if (map) {
-      const parsed = ScoreMap.safeParse(JSON.parse(readFileSync(map.path, 'utf8')))
+      let data: unknown
+      try {
+        data = JSON.parse(readFileSync(map.path, 'utf8'))
+      } catch (e) {
+        throw new Error(`scores.${i}.map: invalid JSON in ${score.map}: ${(e as Error).message}`)
+      }
+      const parsed = ScoreMap.safeParse(data)
       if (!parsed.success) throw new Error(`scores.${i}.map: invalid score map ${score.map}: ${parsed.error.message}`)
       json.set(map.url, JSON.stringify(parsed.data))
     }

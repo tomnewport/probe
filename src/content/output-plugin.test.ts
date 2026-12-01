@@ -106,7 +106,7 @@ describe('score excerpt output', () => {
     expect([...svgPaths.keys()]).toEqual(['content/scores/a/excerpt.svg'])
   })
 
-  it('fails on a missing SVG, a map outside the content folder or an invalid map', () => {
+  it('fails on a missing SVG, a map outside the content folder, an invalid map or malformed JSON', () => {
     const missing = write('missing', [{ ...score, svg: 'scores/a/excerpt.svg' }], {})
     expect(() => collectContentOutput(missing)).toThrow(/scores\.0\.svg: file not found/)
     const outside = write('outside', [{ ...score, map: '../map.json' }], { 'scores/a/map.json': JSON.stringify(map) })
@@ -116,5 +116,7 @@ describe('score excerpt output', () => {
       'scores/a/map.json': JSON.stringify({ ...map, bars: [] }),
     })
     expect(() => collectContentOutput(invalid)).toThrow(/scores\.0\.map: invalid score map/)
+    const malformed = write('malformed', [{ ...score, map: 'scores/a/map.json' }], { 'scores/a/map.json': '{"bars": [' })
+    expect(() => collectContentOutput(malformed)).toThrow(/scores\.0\.map: invalid JSON in scores\/a\/map\.json/)
   })
 })

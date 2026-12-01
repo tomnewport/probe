@@ -149,7 +149,8 @@ export function engrave(toolkit: VerovioToolkit, mei: string): Engraving {
     }
 
     // Systems tile the page vertically: each one's band runs to halfway between its content
-    // (lyrics included) and the next system's, so every tap on the page lands in a bar.
+    // (lyrics included) and the next system's. Horizontally, the first and last bar of each
+    // system reach the page edges, so every tap on the page lands in a bar.
     const systems = [...root.querySelectorAll('g.system:not(.bounding-box)')]
     const extents = systems.map((system) => {
       const lyrics = [...system.querySelectorAll('g.syl:not(.bounding-box) > text')].map((t) => {
@@ -163,6 +164,8 @@ export function engrave(toolkit: VerovioToolkit, mei: string): Engraving {
     })
     const pageTop = innerBox[1] - ty
     const pageBottom = innerBox[1] + innerBox[3] - ty
+    const pageLeft = innerBox[0] - tx
+    const pageRight = innerBox[0] + innerBox[2] - tx
     const bands = extents.map((r, i) => ({
       y0: i === 0 ? pageTop : (extents[i - 1].y1 + r.y0) / 2,
       y1: i === extents.length - 1 ? pageBottom : (r.y1 + extents[i + 1].y0) / 2,
@@ -171,14 +174,19 @@ export function engrave(toolkit: VerovioToolkit, mei: string): Engraving {
     const beatLength = 4 / meter.unit
     let index = 0
     const bars: Bar[] = systems.flatMap((system, s) =>
-      [...system.querySelectorAll('g.measure:not(.bounding-box)')].map((measure) => {
+      [...system.querySelectorAll('g.measure:not(.bounding-box)')].map((measure, m, measures) => {
         const id = measure.getAttribute('id') ?? ''
         requireId(id, 'measure')
         const staves = [...measure.querySelectorAll(':scope > g.staff:not(.bounding-box)')].flatMap((st) => rectsIn(st, true))
         const staff = union(staves)
         if (!staff) throw new Error(`Measure ${id} has no staff`)
-        // Barline to barline (the first bar of a system includes the clef and key), across the system's band.
-        const bar: Rect = { x0: staff.x0, x1: staff.x1, ...bands[s] }
+        // Barline to barline (the first bar of a system includes the clef and key), across the system's band;
+        // the first and last bar of a system extend to the page edges (margins and the staff label).
+        const bar: Rect = {
+          x0: m === 0 ? pageLeft : staff.x0,
+          x1: m === measures.length - 1 ? pageRight : staff.x1,
+          ...bands[s],
+        }
 
         const timing = starts.findIndex((st) => st.id === id)
         if (timing < 0) throw new Error(`Measure ${id} is missing from Verovio's timemap`)
@@ -195,8 +203,9 @@ export function engrave(toolkit: VerovioToolkit, mei: string): Engraving {
           const x = union(o.ids.flatMap((n) => rectsIn(byId(n), true)))?.x0
           if (x !== undefined) anchors.set(o.q, Math.min(x, anchors.get(o.q) ?? Infinity))
         }
-        if (!anchors.has(start)) anchors.set(start, bar.x0)
-        anchors.set(stop, bar.x1)
+        // Interpolate between the barlines, not the page edges, so beats inside long notes stay in place.
+        if (!anchors.has(start)) anchors.set(start, staff.x0)
+        anchors.set(stop, staff.x1)
         const points = [...anchors].sort((a, b) => a[0] - b[0])
         const xAt = (q: number) => {
           const exact = anchors.get(q)
@@ -206,7 +215,7 @@ export function engrave(toolkit: VerovioToolkit, mei: string): Engraving {
           const [q1, x1] = points[after]
           return x0 + ((q - q0) / (q1 - q0)) * (x1 - x0)
         }
-        // Beats tile the bar: each runs from its onset to the next beat's (the first from the barline).
+        // Beats tile the bar: each runs from its onset to the next beat's (the first from the bar's left edge).
         const edges = Array.from({ length: count + 1 }, (_, i) =>
           i === 0 ? bar.x0 : i === count ? bar.x1 : xAt(start + i * beatLength),
         )

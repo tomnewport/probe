@@ -114,6 +114,26 @@ describe('engrave (Abendlied)', () => {
     )
   })
 
+  it('covers the whole page with bars, margins and staff label included', () => {
+    const [, , width, height] = map.viewBox
+    const systems = new Map<number, Bar[]>()
+    for (const bar of map.bars) systems.set(bar.box[1], [...(systems.get(bar.box[1]) ?? []), bar])
+    expect(systems.size).toBeGreaterThan(1)
+    for (const row of systems.values()) {
+      expect(row[0].box[0]).toBeCloseTo(0, 0)
+      expect(right(row.at(-1)!.box)).toBeCloseTo(width, 0)
+      // No gap between neighbours (they may share a barline).
+      row.slice(1).forEach((bar, i) => {
+        expect(bar.box[0]).toBeLessThanOrEqual(right(row[i].box) + 0.1)
+        expect(right(row[i].box) - bar.box[0]).toBeLessThan(3)
+      })
+    }
+    const rows = [...systems.values()].map((row) => row[0].box)
+    expect(rows[0][1]).toBeCloseTo(0, 0)
+    expect(bottom(rows.at(-1)!)).toBeCloseTo(height, 0)
+    rows.slice(1).forEach((box, i) => expect(box[1]).toBeCloseTo(bottom(rows[i]), 0))
+  })
+
   it('places a beat box over the note that starts the beat', () => {
     // Bar 1 is four quarter notes: each note's head lies inside its beat.
     const heads = [...svg.matchAll(/<g id="n1-(\d)" class="note">[\s\S]*?translate\(([\d.]+), /g)]
