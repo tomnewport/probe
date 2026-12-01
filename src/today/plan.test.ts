@@ -17,6 +17,7 @@ const content: Pick<ContentBundle, 'tracks' | 'lessons'> = {
 // Noon, local time, on a fixed day.
 const NOON = new Date(2026, 10, 30, 12).getTime()
 const HOUR = 60 * 60 * 1000
+const DAY = 24 * HOUR
 
 describe('planToday', () => {
   it('offers the first lesson in course order when nothing is done', () => {
@@ -46,14 +47,14 @@ describe('planToday', () => {
     expect(planToday(content, progress, 0, NOON).nextLesson).toBeNull()
   })
 
-  it('counts a lesson toward the goal only if it was completed today (local time)', () => {
+  it('counts a lesson toward a lessons goal only if it was completed today (local time)', () => {
+    // NOON is a listening day; the day after is a lessons day.
     const at = (completedAt: number) =>
-      planToday(content, [{ id: 'a.1', status: 'completed', completedAt }], 0, NOON).goal.lessonDone
-    expect(at(startOfDay(NOON))).toBe(true)
-    expect(at(NOON - HOUR)).toBe(true)
-    expect(at(startOfDay(NOON) - 1)).toBe(false)
-    expect(at(endOfDay(NOON))).toBe(false)
-    expect(planToday(content, [{ id: 'a.1', status: 'started' }], 0, NOON).goal.lessonDone).toBe(false)
+      planToday(content, [{ id: 'b.1', status: 'completed', completedAt }], 0, NOON + DAY).goal
+    expect(at(startOfDay(NOON + DAY))).toMatchObject({ main: { kind: 'lessons' }, mainDone: 1 })
+    expect(at(NOON + DAY - HOUR)).toMatchObject({ mainDone: 1 })
+    expect(at(endOfDay(NOON + DAY))).toMatchObject({ mainDone: 0 })
+    expect(planToday(content, [{ id: 'a.1', status: 'started' }], 0, NOON + DAY).goal.mainDone).toBe(0)
   })
 
   it('treats due reviews as cleared only when none are due', () => {
@@ -61,11 +62,38 @@ describe('planToday', () => {
     expect(planToday(content, [], 3, NOON)).toMatchObject({ reviewsDue: 3, goal: { reviewsCleared: false } })
   })
 
-  it('sizes the interim goal as one lesson plus clearing due reviews', () => {
-    expect(planToday(content, [], 2, NOON).goal).toEqual({ lessonDone: false, reviewsCleared: false, done: 0, total: 2 })
-    expect(planToday(content, [], 0, NOON).goal).toMatchObject({ done: 1, total: 2 })
-    const done = [{ id: 'a.1', status: 'completed' as const, completedAt: NOON - HOUR }]
-    expect(planToday(content, done, 0, NOON).goal).toMatchObject({ done: 2, total: 2 })
+  it('sizes the goal to the daily minutes, plus one for clearing reviews', () => {
+    const lessonsDay = NOON + DAY
+    expect(planToday(content, [], 2, lessonsDay).goal).toMatchObject({
+      main: { kind: 'lessons', target: 3 },
+      mainDone: 0,
+      done: 0,
+      total: 4,
+    })
+    // 60 minutes would be 15 lessons, capped at the 3 in the course.
+    expect(planToday(content, [], 0, lessonsDay, { dailyMinutes: 60 }).goal).toMatchObject({
+      main: { kind: 'lessons', target: 3 },
+      done: 1,
+      total: 4,
+    })
+    expect(planToday(content, [], 0, NOON, { dailyMinutes: 45, listeningAnswersToday: 999 }).goal).toMatchObject({
+      main: { kind: 'listening', target: 15 },
+      mainDone: 15,
+      done: 16,
+      total: 16,
+    })
+  })
+
+  it('shows tomorrow’s alternative goal, counting what is done today', () => {
+    expect(planToday(content, [], 0, NOON).goal.tomorrow).toEqual({ kind: 'lessons', target: 3 })
+    // Today is a lessons day; tomorrow is a listening day.
+    expect(planToday(content, [], 0, NOON + DAY).goal.tomorrow).toEqual({ kind: 'listening', target: 10 })
+    // A lesson done today brings track A close enough to finish on the next lessons day.
+    const doneToday = [{ id: 'a.1', status: 'completed' as const, completedAt: NOON - HOUR }]
+    expect(planToday(content, doneToday, 0, NOON).goal).toMatchObject({
+      main: { kind: 'listening' },
+      tomorrow: { kind: 'module', target: 1, track: { id: 'a', title: 'A' } },
+    })
   })
 })
 

@@ -5,9 +5,10 @@ import { MINIGAMES, pickRandomGame, seededRandom } from '../minigames/registry'
 import { gameHash, speedHash } from '../minigames/speed'
 import type { ScreenId } from '../shell/routes'
 import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
-import { planToday, startOfDay, type TodayPlan } from './plan'
+import { goalLabel, listeningAnswers, readDailyMinutes } from './goals'
+import { endOfDay, planToday, startOfDay, type TodayPlan } from './plan'
 
-export type TodayRepository = Pick<LearnerRepository, 'listProgress' | 'listDueReviews'>
+export type TodayRepository = Pick<LearnerRepository, 'listProgress' | 'listDueReviews' | 'listAttempts' | 'getSetting'>
 
 export interface TodayOptions {
   /** The element inside the Today screen, below its `h1`, that the plan renders into. */
@@ -40,7 +41,8 @@ const dateSeed = (at: number) => {
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 /**
- * The Today screen: progress on today's goal, then one card each for the next
+ * The Today screen: progress on today's rotating goal (sized to the daily
+ * minutes setting, with tomorrow's goal underneath), then one card each for the next
  * Learn lesson, a Speed drill and the reviews due. Once the goal is reached, a
  * bonus card offers a minigame picked at random (the same one all day).
  *
@@ -90,15 +92,18 @@ export function mountToday({
     progress.value = goal.done
     progress.setAttribute('aria-hidden', 'true')
     const list = el('ul', undefined, 'today-goal-parts')
-    const part = (label: string, done: boolean) => {
+    const part = (label: string, done: boolean, status = done ? 'Done' : 'Not yet') => {
       const li = el('li', undefined, done ? 'today-done' : undefined)
-      li.append(el('span', label), ' ', el('span', done ? 'Done' : 'Not yet', 'today-part-status'))
+      li.append(el('span', label), ' ', el('span', status, 'today-part-status'))
       list.append(li)
     }
-    part('Learn one lesson', goal.lessonDone)
+    const { main, mainDone } = goal
+    const mainComplete = mainDone >= main.target
+    part(goalLabel(main), mainComplete, mainComplete || main.target === 1 ? undefined : `${mainDone} of ${main.target}`)
     part('Clear due reviews', goal.reviewsCleared)
     const summary = el('p', goal.done === goal.total ? 'Goal reached' : `${goal.done} of ${goal.total} done`, 'today-goal-summary')
-    return card('goal', 'Today’s goal', summary, progress, list)
+    const tomorrow = el('p', `Tomorrow: ${goalLabel(goal.tomorrow)}`, 'today-goal-tomorrow')
+    return card('goal', 'Today’s goal', summary, progress, list, tomorrow)
   }
 
   const learnView = ({ nextLesson }: TodayPlan) => {
@@ -160,9 +165,14 @@ export function mountToday({
     try {
       const at = now()
       const [bundle, learner] = await Promise.all([content, repo])
-      const [progress, due] = await Promise.all([learner.listProgress(), dueCount(learner, at)])
+      const [progress, due, attempts, dailyMinutes] = await Promise.all([
+        learner.listProgress(),
+        dueCount(learner, at),
+        learner.listAttempts({ from: startOfDay(at), to: endOfDay(at) }),
+        readDailyMinutes(learner),
+      ])
       if (mine !== token) return
-      const plan = planToday(bundle, progress, due, at)
+      const plan = planToday(bundle, progress, due, at, { dailyMinutes, listeningAnswersToday: listeningAnswers(attempts) })
       const bonusCard = bonusView(plan, at)
       root.replaceChildren(
         goalView(plan),

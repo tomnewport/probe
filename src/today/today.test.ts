@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { ContentBundle } from '../content/schema'
-import type { Progress, ReviewSchedule, Writable } from '../learner/repository'
+import type { Attempt, Progress, ReviewSchedule, SettingValue, Writable } from '../learner/repository'
 import { FakeWindow } from '../shell/fake-window'
 import { setLessonActive } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
@@ -17,11 +17,15 @@ const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
 const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).replace(/<script[\s\S]*?<\/script>/g, '')
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
 
-const NOW = new Date(2026, 10, 30, 12).getTime()
+// Noon on 1 Dec 2026, a lessons day (the day after is a listening day).
+const NOW = new Date(2026, 11, 1, 12).getTime()
+const DAY = 24 * 3600 * 1000
 
 class MemoryRepo implements TodayRepository {
   progress = new Map<string, Progress>()
   reviews: ReviewSchedule[]
+  attempts: Attempt[] = []
+  settings = new Map<string, SettingValue>()
   constructor(progress: Writable<Progress>[] = [], dues: number[] = []) {
     for (const p of progress) this.progress.set(p.id, { ...p, updatedAt: 1 })
     this.reviews = dues.map((due, i) => ({ id: `card${i}`, due, reps: 1, lapses: 0, params: {}, updatedAt: 1 }))
@@ -36,6 +40,23 @@ class MemoryRepo implements TodayRepository {
   }
   async listDueReviews(now: number) {
     return this.reviews.filter((r) => r.due <= now)
+  }
+  async listAttempts({ from = -Infinity, to = Infinity }: { from?: number; to?: number } = {}) {
+    return this.attempts.filter((a) => a.at >= from && a.at < to)
+  }
+  async getSetting(key: string) {
+    return this.settings.get(key)
+  }
+  /** Daily minutes of 5 make each goal a single lesson or drill. */
+  minutes(n: number) {
+    this.settings.set('dailyMinutes', n)
+    return this
+  }
+  listen(count: number, at: number) {
+    for (let i = 0; i < count; i++) {
+      this.attempts.push({ id: `a${this.attempts.length}`, itemId: 'x', exerciseType: 'listening', correct: true, responseMs: 900, at, updatedAt: 1 })
+    }
+    return this
   }
 }
 
@@ -98,7 +119,9 @@ describe('Today screen', () => {
     await settle()
     const titles = [...root().querySelectorAll('.today-card h2')].map((h) => h.textContent)
     expect(titles).toEqual(['Today’s goal', 'Learn', 'Speed drill', 'Reviews'])
-    expect(cardText('goal')).toBe('Today’s goal 1 of 2 done Learn one lesson Not yet Clear due reviews Done')
+    expect(cardText('goal')).toBe(
+      'Today’s goal 1 of 8 done Learn 7 lessons 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
+    )
     expect(cardText('learn')).toBe('Learn At the stage door Ankommen · Vocabulary Start')
     expect(cardText('speed')).toBe('Speed drill Speed drills are coming. Games')
     expect(document.getElementById('today-bonus-title')).toBeNull()
@@ -121,22 +144,23 @@ describe('Today screen', () => {
     mount(new MemoryRepo([], [NOW - 1, NOW, NOW + 1]))
     await settle()
     expect(cardText('reviews')).toBe('Reviews 2 reviews due Review sessions are coming.')
-    expect(cardText('goal')).toContain('0 of 2 done')
+    expect(cardText('goal')).toContain('0 of 8 done')
     expect(cardText('goal')).toContain('Clear due reviews Not yet')
   })
 
   it('marks the goal reached when a lesson was completed today and no reviews are due', async () => {
-    mount(new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - 1000 }]))
+    mount(new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - 1000 }]).minutes(5))
     await settle()
-    expect(cardText('goal')).toBe('Today’s goal Goal reached Learn one lesson Done Clear due reviews Done')
+    expect(cardText('goal')).toBe(
+      'Today’s goal Goal reached Learn 1 lesson Done Clear due reviews Done Tomorrow: Do 1 listening drill',
+    )
     expect(cardText('learn')).toBe('Learn Signing in Ankommen · Conversation Start')
   })
 
   it('offers a random bonus game once the goal is reached, and keeps it for the day', async () => {
-    const DAY = 24 * 3600 * 1000
     let now = NOW
     let r = 0.75
-    const { repo } = mount(new MemoryRepo([DONE_TODAY]), { now: () => now, random: () => r })
+    const { repo } = mount(new MemoryRepo([DONE_TODAY]).minutes(5), { now: () => now, random: () => r })
     await settle()
     const titles = [...root().querySelectorAll('.today-card h2')].map((h) => h.textContent)
     expect(titles).toEqual(['Today’s goal', 'Bonus game', 'Learn', 'Speed drill', 'Reviews'])
@@ -153,13 +177,8 @@ describe('Today screen', () => {
     expect(cardText('bonus')).toContain('Dispo-Uhr')
 
     // A new pick the next day in the same running app (left open overnight),
-    // once that day's goal is reached.
-    repo.progress.set('ankommen.pfoertner.gespraech', {
-      id: 'ankommen.pfoertner.gespraech',
-      status: 'completed',
-      completedAt: NOW + DAY - 1000,
-      updatedAt: 1,
-    })
+    // once that day's goal (a listening day: one drill of 10 answers) is reached.
+    repo.listen(10, NOW + DAY - 1000)
     setVisibility('hidden')
     now = NOW + DAY
     setVisibility('visible')
@@ -169,13 +188,13 @@ describe('Today screen', () => {
   })
 
   it('keeps the day’s bonus game across a reload by default, with nothing stored', async () => {
-    const DAY = 24 * 3600 * 1000
     const pick = async (at: number) => {
       document.body.innerHTML = body
       const today = mountToday({
         root: root(),
         content: Promise.resolve(bundle as SyllabusContent),
-        repo: Promise.resolve(new MemoryRepo([{ ...DONE_TODAY, completedAt: at - 1000 }])),
+        // Reach the goal on lessons days and listening days alike.
+        repo: Promise.resolve(new MemoryRepo([{ ...DONE_TODAY, completedAt: at - 1000 }]).minutes(5).listen(10, at - 1000)),
         now: () => at,
         games: GAMES,
       })
@@ -193,14 +212,14 @@ describe('Today screen', () => {
   })
 
   it('offers no bonus game when there are no games', async () => {
-    mount(new MemoryRepo([DONE_TODAY]), { games: [] })
+    mount(new MemoryRepo([DONE_TODAY]).minutes(5), { games: [] })
     await settle()
     expect(cardText('goal')).toContain('Goal reached')
     expect(document.getElementById('today-bonus-title')).toBeNull()
   })
 
   it('opens the bonus game in one tap, and any game from the Speed screen', async () => {
-    const { win } = mount(new MemoryRepo([DONE_TODAY]))
+    const { win } = mount(new MemoryRepo([DONE_TODAY]).minutes(5))
     await settle()
     win.followHash('#/speed/dispo')
     await settle()
@@ -225,10 +244,30 @@ describe('Today screen', () => {
     expect(document.querySelector<HTMLElement>('section[data-screen="today"]')!.hidden).toBe(false)
   })
 
-  it('does not count a lesson completed on an earlier day', async () => {
-    mount(new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - 24 * 3600 * 1000 }]))
+  it('does not count a lesson completed on an earlier day, and offers to finish a module that is close', async () => {
+    mount(new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - DAY }]))
     await settle()
-    expect(cardText('goal')).toContain('Learn one lesson Not yet')
+    expect(cardText('goal')).toBe(
+      'Today’s goal 1 of 8 done Finish Ankommen 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
+    )
+  })
+
+  it('sizes the goal to the daily minutes setting', async () => {
+    mount(new MemoryRepo().minutes(60))
+    await settle()
+    // 60 minutes is 15 lessons, capped at the 12 the bundle has; listening shows the full sizing.
+    expect(cardText('goal')).toContain('Learn 12 lessons 0 of 12')
+    expect(cardText('goal')).toContain('Tomorrow: Do 20 listening drills')
+  })
+
+  it('counts listening drills done today on a listening day', async () => {
+    const repo = new MemoryRepo().listen(25, NOW + DAY - 1000).listen(30, NOW)
+    mount(repo, { now: () => NOW + DAY })
+    await settle()
+    // 25 answers today make 2 whole drills; yesterday's don't count.
+    expect(cardText('goal')).toBe(
+      'Today’s goal 3 of 11 done Do 10 listening drills 2 of 10 Clear due reviews Done Tomorrow: Learn 7 lessons',
+    )
   })
 
   it('offers to continue a lesson in progress, and says when every lesson is done', async () => {
@@ -278,9 +317,8 @@ describe('Today screen', () => {
   })
 
   it('re-renders for the new day when the app is resumed on Today', async () => {
-    const DAY = 24 * 3600 * 1000
     let now = NOW
-    const repo = new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - 1000 }], [NOW + DAY / 2])
+    const repo = new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - 1000 }], [NOW + DAY / 2]).minutes(5)
     mount(repo, { now: () => now })
     await settle()
     expect(cardText('goal')).toContain('Goal reached')
@@ -291,7 +329,9 @@ describe('Today screen', () => {
     now = NOW + DAY
     setVisibility('visible')
     await settle()
-    expect(cardText('goal')).toBe('Today’s goal 0 of 2 done Learn one lesson Not yet Clear due reviews Not yet')
+    expect(cardText('goal')).toBe(
+      'Today’s goal 0 of 2 done Do 1 listening drill Not yet Clear due reviews Not yet Tomorrow: Learn 1 lesson',
+    )
     expect(cardText('reviews')).toBe('Reviews 1 review due Review sessions are coming.')
   })
 

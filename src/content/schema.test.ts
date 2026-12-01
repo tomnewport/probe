@@ -40,8 +40,8 @@ function validBundle(): ContentBundle {
       },
     ],
     conversations: [
-      { id: 'conv.a', speaker: 'KBB', prompt: 'Haben Sie morgen Zeit?', modelAnswers: ['Ja, gern.'], replies: [{ label: 'Nein', next: 'conv.b' }] },
-      { id: 'conv.b', speaker: 'KBB', prompt: 'Und übermorgen?', modelAnswers: ['Ja, das geht.'] },
+      { id: 'conv.a', speaker: 'KBB', prompt: 'Haben Sie morgen Zeit?', modelAnswers: ['Ja, gern.', 'Ja, das passt.'], replies: [{ label: 'Nein', next: 'conv.b' }] },
+      { id: 'conv.b', speaker: 'KBB', prompt: 'Und übermorgen?', modelAnswers: ['Ja, das geht.', 'Ja, kein Problem.'] },
     ],
     stories: [
       {
@@ -100,6 +100,12 @@ describe('content schema', () => {
     expect(errorsFor((b) => delete b.vocab[0].article)).toEqual(['vocab.0.article: nouns must have an article'])
   })
 
+  it('requires at least two model answers on a conversation prompt', () => {
+    expect(errorsFor((b) => (b.conversations[0].modelAnswers = ['Ja, gern.']))).toEqual([
+      expect.stringMatching(/^conversations\.0\.modelAnswers:/),
+    ])
+  })
+
   it('requires model answers, examples and questions to be non-empty', () => {
     expect(errorsFor((b) => (b.conversations[0].modelAnswers = []))).toHaveLength(1)
     expect(errorsFor((b) => (b.grammar[0].examples = []))).toHaveLength(1)
@@ -133,6 +139,18 @@ describe('content schema', () => {
     ])
     // Scoped to the pattern: a variation id may match another record's id.
     expect(errorsFor((b) => (b.grammar[0].variations[0].id = 'vocab.atmen'))).toEqual([])
+  })
+
+  it('notes a native-speaker check on a lesson as pending, or checked by someone on a date', () => {
+    const check = (nativeCheck: unknown) => errorsFor((b) => Object.assign(b.lessons[1], { nativeCheck }))
+    expect(check({ status: 'pending' })).toEqual([])
+    expect(check({ status: 'pending', notes: 'Waiting for a reviewer.' })).toEqual([])
+    expect(check({ status: 'checked', by: 'AB', date: '2026-12-01' })).toEqual([])
+    expect(check({ status: 'checked', by: 'AB' })).toEqual(['lessons.1.nativeCheck: a checked lesson needs "by" and "date"'])
+    expect(check({ status: 'checked', by: 'AB', date: '1 Dec 2026' })).toEqual([
+      expect.stringMatching(/^lessons\.1\.nativeCheck\.date:/),
+    ])
+    expect(check({ status: 'done' })).toEqual([expect.stringMatching(/^lessons\.1\.nativeCheck\.status:/)])
   })
 
   it('marks audio as tts or recorded', () => {
