@@ -138,6 +138,9 @@ button,
 }
 
 #packs { list-style: none; padding: 0; margin: 0; }
+.toggles { list-style: none; padding: 0; margin: 0; }
+.toggles label { display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem; }
+.toggles input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); }
 #packs li { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.5rem 0; }
 button:disabled,
 button[aria-disabled="true"] { opacity: 0.6; cursor: default; }

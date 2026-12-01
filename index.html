@@ -37,6 +37,12 @@
       </section>
       <section id="screen-settings" data-screen="settings" aria-labelledby="screen-settings-title" hidden>
         <h1 id="screen-settings-title" tabindex="-1">Settings</h1>
+        <h2>Sound and haptics</h2>
+        <ul class="toggles">
+          <li><label><input type="checkbox" id="setting-sound" disabled /> Sound effects</label></li>
+          <li><label><input type="checkbox" id="setting-haptics" disabled /> Vibration</label></li>
+        </ul>
+        <p id="toggles-announcer" class="visually-hidden" role="status"></p>
         <h2>Offline storage</h2>
         <p id="persistence" role="status">Checking…</p>
         <h2>Audio packs</h2>

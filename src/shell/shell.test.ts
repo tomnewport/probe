@@ -97,14 +97,24 @@ describe('app shell', () => {
     expect(document.getElementById('update')!.contains(announcer)).toBe(false)
   })
 
-  it('shows the offline storage and audio pack settings on the Settings screen', () => {
+  it('shows the sound and haptics, offline storage and audio pack settings on the Settings screen', () => {
     mountShell(document, win)
     const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!
-    for (const id of ['persistence', 'packs-status', 'packs', 'packs-announcer']) {
+    for (const id of ['setting-sound', 'setting-haptics', 'toggles-announcer', 'persistence', 'packs-status', 'packs', 'packs-announcer']) {
       expect(settings.querySelector(`#${id}`), id).not.toBeNull()
     }
     expect([...settings.querySelectorAll('h1')].map((h) => h.textContent)).toEqual(['Settings'])
-    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Offline storage', 'Audio packs'])
+    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Sound and haptics', 'Offline storage', 'Audio packs'])
+  })
+
+  it('labels the sound and haptics toggles, disabled until the stored values load', () => {
+    const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!
+    const toggles = [...settings.querySelectorAll<HTMLInputElement>('.toggles input')]
+    expect(toggles.map((input) => [input.id, input.type, input.closest('label')?.textContent?.trim(), input.disabled])).toEqual([
+      ['setting-sound', 'checkbox', 'Sound effects', true],
+      ['setting-haptics', 'checkbox', 'Vibration', true],
+    ])
+    expect(document.getElementById('toggles-announcer')!.getAttribute('role')).toBe('status')
   })
 
   it('goes back to Today from a tab chosen while Settings is open', () => {
