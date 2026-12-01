@@ -1,6 +1,6 @@
 /**
  * Screens of the app shell. The four tabs appear in the bottom navigation;
- * Settings is reached from the header.
+ * Settings is reached from the header, and Speed (the minigames) from Today.
  *
  * Routes live in the URL hash (`#/syllabus`), so every deep link loads the same
  * precached index.html: this works offline and on GitHub Pages, which has no
@@ -8,10 +8,10 @@
  */
 export const TABS = ['today', 'syllabus', 'phrasebook', 'progress'] as const
 export type TabId = (typeof TABS)[number]
-export type ScreenId = TabId | 'settings'
+export type ScreenId = TabId | 'settings' | 'speed'
 
 export const START: ScreenId = 'today'
-const SCREENS: readonly ScreenId[] = [...TABS, 'settings']
+const SCREENS: readonly ScreenId[] = [...TABS, 'settings', 'speed']
 
 export const isTab = (screen: ScreenId): screen is TabId => (TABS as readonly string[]).includes(screen)
 

@@ -29,14 +29,21 @@
       </section>
       <section data-screen="phrasebook" aria-labelledby="screen-phrasebook-title" hidden>
         <h1 id="screen-phrasebook-title" tabindex="-1">Phrasebook</h1>
-        <p>Words and phrases for reference will appear here.</p>
+        <div id="phrasebook"><p>Loading…</p></div>
       </section>
       <section data-screen="progress" aria-labelledby="screen-progress-title" hidden>
         <h1 id="screen-progress-title" tabindex="-1">Progress</h1>
-        <p>Your progress will appear here.</p>
+        <div id="progress"><p>Loading…</p></div>
+      </section>
+      <section data-screen="speed" aria-labelledby="screen-speed-title" hidden>
+        <h1 id="screen-speed-title" tabindex="-1">Speed</h1>
+        <div id="speed"><p>Loading…</p></div>
       </section>
       <section id="screen-settings" data-screen="settings" aria-labelledby="screen-settings-title" hidden>
         <h1 id="screen-settings-title" tabindex="-1">Settings</h1>
+        <h2>Daily practice</h2>
+        <p><label for="daily-minutes">Minutes a day</label><select id="daily-minutes" aria-describedby="daily-minutes-hint" disabled></select></p>
+        <p id="daily-minutes-hint">Today’s goal is sized to this.</p>
         <h2>Sound and haptics</h2>
         <ul class="toggles">
           <li><label><input type="checkbox" id="setting-sound" disabled /> Sound effects</label></li>

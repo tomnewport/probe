@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { build, type Rollup } from 'vite'
-import { contentOutput } from './output-plugin'
+import { collectContentOutput, contentOutput } from './output-plugin'
 
 const dir = mkdtempSync(join(tmpdir(), 'probe-output-'))
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
@@ -74,5 +74,49 @@ describe('vite build with the content output plugin', async () => {
 
   it('warns about missing audio files', () => {
     expect(warnings.join('\n')).toMatch(/audio\/gone\.mp3/)
+  })
+})
+
+describe('score excerpt output', () => {
+  const scoreDir = mkdtempSync(join(tmpdir(), 'probe-scores-'))
+  afterAll(() => rmSync(scoreDir, { recursive: true, force: true }))
+  const map = {
+    viewBox: [0, 0, 100, 50],
+    bars: [{ id: 'm1', n: '1', box: [0, 0, 100, 50], beats: [{ beat: 1, box: [0, 0, 100, 50] }] }],
+    rehearsalMarks: [],
+    markings: [],
+  }
+  const score = { id: 's.a', title: 'A', composer: 'Probe', work: 'A', source: 'Original', rights: 'Original work' }
+  const write = (name: string, scores: object[], files: Record<string, string>) => {
+    const root = join(scoreDir, name)
+    mkdirSync(join(root, 'scores', 'a'), { recursive: true })
+    for (const [f, text] of Object.entries(files)) writeFileSync(join(root, f), text)
+    const file = join(root, 'bundle.json')
+    writeFileSync(file, JSON.stringify({ ...bundle, scores }))
+    return file
+  }
+
+  it('emits each excerpt’s SVG and map at its content URL', () => {
+    const file = write('ok', [{ ...score, svg: 'scores/a/excerpt.svg', map: 'scores/a/map.json' }], {
+      'scores/a/excerpt.svg': '<svg viewBox="0 0 100 50"></svg>',
+      'scores/a/map.json': JSON.stringify(map),
+    })
+    const { json, svgPaths } = collectContentOutput(file)
+    expect(JSON.parse(json.get('content/scores/a/map.json')!)).toEqual(map)
+    expect([...svgPaths.keys()]).toEqual(['content/scores/a/excerpt.svg'])
+  })
+
+  it('fails on a missing SVG, a map outside the content folder, an invalid map or malformed JSON', () => {
+    const missing = write('missing', [{ ...score, svg: 'scores/a/excerpt.svg' }], {})
+    expect(() => collectContentOutput(missing)).toThrow(/scores\.0\.svg: file not found/)
+    const outside = write('outside', [{ ...score, map: '../map.json' }], { 'scores/a/map.json': JSON.stringify(map) })
+    writeFileSync(join(scoreDir, 'map.json'), JSON.stringify(map))
+    expect(() => collectContentOutput(outside)).toThrow(/scores\.0\.map: file not found/)
+    const invalid = write('invalid', [{ ...score, map: 'scores/a/map.json' }], {
+      'scores/a/map.json': JSON.stringify({ ...map, bars: [] }),
+    })
+    expect(() => collectContentOutput(invalid)).toThrow(/scores\.0\.map: invalid score map/)
+    const malformed = write('malformed', [{ ...score, map: 'scores/a/map.json' }], { 'scores/a/map.json': '{"bars": [' })
+    expect(() => collectContentOutput(malformed)).toThrow(/scores\.0\.map: invalid JSON in scores\/a\/map\.json/)
   })
 })

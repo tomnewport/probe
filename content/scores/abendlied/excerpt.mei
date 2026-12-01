@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://music-encoding.org/schema/5.0/mei-CMN.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
+  <meiHead>
+    <fileDesc>
+      <titleStmt>
+        <title>Abendlied</title>
+        <composer>Probe</composer>
+      </titleStmt>
+      <pubStmt>
+        <availability>
+          <useRestrict>Original excerpt composed for Probe; no third-party material.</useRestrict>
+        </availability>
+      </pubStmt>
+    </fileDesc>
+  </meiHead>
+  <music>
+    <body>
+      <mdiv>
+        <score>
+          <scoreDef meter.count="4" meter.unit="4" key.sig="1s">
+            <staffGrp>
+              <staffDef n="1" lines="5" clef.shape="G" clef.line="2">
+                <label>Sopran</label>
+              </staffDef>
+            </staffGrp>
+          </scoreDef>
+          <section>
+            <measure n="0" metcon="false" xml:id="m0">
+              <staff n="1"><layer n="1">
+                <note xml:id="n0-1" pname="d" oct="4" dur="4"><verse n="1"><syl>Wenn</syl></verse></note>
+              </layer></staff>
+              <tempo xml:id="tempo-ruhig" staff="1" startid="#n0-1" place="above">Ruhig</tempo>
+            </measure>
+            <measure n="1" xml:id="m1">
+              <staff n="1"><layer n="1">
+                <note xml:id="n1-1" pname="g" oct="4" dur="4"><verse n="1"><syl>der</syl></verse></note>
+                <note xml:id="n1-2" pname="g" oct="4" dur="4"><verse n="1"><syl wordpos="i" con="d">A</syl></verse></note>
+                <note xml:id="n1-3" pname="a" oct="4" dur="4"><verse n="1"><syl wordpos="t">bend</syl></verse></note>
+                <note xml:id="n1-4" pname="b" oct="4" dur="4"><verse n="1"><syl wordpos="i" con="d">lei</syl></verse></note>
+              </layer></staff>
+              <dynam xml:id="dynam-p" staff="1" startid="#n1-1" place="below">p</dynam>
+            </measure>
+            <measure n="2" xml:id="m2">
+              <staff n="1"><layer n="1">
+                <note xml:id="n2-1" pname="a" oct="4" dur="4"><verse n="1"><syl wordpos="t">se</syl></verse></note>
+                <note xml:id="n2-2" pname="g" oct="4" dur="2"><verse n="1"><syl>sinkt,</syl></verse></note>
+                <note xml:id="n2-3" pname="d" oct="4" dur="4"><verse n="1"><syl>und</syl></verse></note>
+              </layer></staff>
+            </measure>
+            <measure n="3" xml:id="m3">
+              <staff n="1"><layer n="1">
+                <note xml:id="n3-1" pname="e" oct="4" dur="4"><verse n="1"><syl>das</syl></verse></note>
+                <note xml:id="n3-2" pname="g" oct="4" dur="4"><verse n="1"><syl>Licht</syl></verse></note>
+                <note xml:id="n3-3" pname="b" oct="4" dur="4"><verse n="1"><syl>im</syl></verse></note>
+                <note xml:id="n3-4" pname="a" oct="4" dur="4"><verse n="1"><syl wordpos="i" con="d">Fen</syl></verse></note>
+              </layer></staff>
+              <dir xml:id="dir-cresc" staff="1" startid="#n3-1" place="below">cresc.</dir>
+            </measure>
+            <measure n="4" xml:id="m4">
+              <staff n="1"><layer n="1">
+                <note xml:id="n4-1" pname="g" oct="4" dur="4"><verse n="1"><syl wordpos="t">ster</syl></verse></note>
+                <note xml:id="n4-2" pname="f" oct="4" accid.ges="s" dur="2"><verse n="1"><syl>blinkt,</syl></verse></note>
+                <note xml:id="n4-3" pname="d" oct="4" dur="4"><verse n="1"><syl>sing</syl></verse></note>
+              </layer></staff>
+            </measure>
+            <measure n="5" xml:id="m5">
+              <staff n="1"><layer n="1">
+                <note xml:id="n5-1" pname="g" oct="4" dur="4"><verse n="1"><syl>ich</syl></verse></note>
+                <note xml:id="n5-2" pname="b" oct="4" dur="4"><verse n="1"><syl>dir</syl></verse></note>
+                <note xml:id="n5-3" pname="d" oct="5" dur="4"><verse n="1"><syl>ein</syl></verse></note>
+                <note xml:id="n5-4" pname="c" oct="5" dur="4"><verse n="1"><syl wordpos="i" con="d">klei</syl></verse></note>
+              </layer></staff>
+              <reh xml:id="reh-a" staff="1" startid="#n5-1" place="above"><rend rend="box">A</rend></reh>
+              <dynam xml:id="dynam-mf" staff="1" startid="#n5-1" place="below">mf</dynam>
+            </measure>
+            <measure n="6" xml:id="m6">
+              <staff n="1"><layer n="1">
+                <note xml:id="n6-1" pname="b" oct="4" dur="4"><verse n="1"><syl wordpos="t">nes</syl></verse></note>
+                <note xml:id="n6-2" pname="a" oct="4" dur="2"><verse n="1"><syl>Lied,</syl></verse></note>
+                <note xml:id="n6-3" pname="a" oct="4" dur="4"><verse n="1"><syl>bis</syl></verse></note>
+              </layer></staff>
+            </measure>
+            <measure n="7" xml:id="m7">
+              <staff n="1"><layer n="1">
+                <note xml:id="n7-1" pname="b" oct="4" dur="4"><verse n="1"><syl>der</syl></verse></note>
+                <note xml:id="n7-2" pname="c" oct="5" dur="4"><verse n="1"><syl>Tag</syl></verse></note>
+                <note xml:id="n7-3" pname="b" oct="4" dur="4"><verse n="1"><syl>nach</syl></verse></note>
+                <note xml:id="n7-4" pname="a" oct="4" dur="4"><verse n="1"><syl wordpos="i" con="d">Hau</syl></verse></note>
+              </layer></staff>
+              <dir xml:id="dir-zurueckhaltend" staff="1" startid="#n7-1" place="above">zurückhaltend</dir>
+            </measure>
+            <measure n="8" right="end" xml:id="m8">
+              <staff n="1"><layer n="1">
+                <note xml:id="n8-1" pname="a" oct="4" dur="4"><verse n="1"><syl wordpos="t">se</syl></verse></note>
+                <note xml:id="n8-2" pname="g" oct="4" dur="2" dots="1"><verse n="1"><syl>zieht.</syl></verse></note>
+              </layer></staff>
+              <fermata xml:id="fermata-end" staff="1" startid="#n8-2" place="above"/>
+            </measure>
+          </section>
+        </score>
+      </mdiv>
+    </body>
+  </music>
+</mei>

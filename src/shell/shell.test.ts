@@ -97,14 +97,17 @@ describe('app shell', () => {
     expect(document.getElementById('update')!.contains(announcer)).toBe(false)
   })
 
-  it('shows the sound and haptics, offline storage and audio pack settings on the Settings screen', () => {
+  it('shows the daily practice, sound and haptics, offline storage, audio pack and backup settings on the Settings screen', () => {
     mountShell(document, win)
     const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!
-    for (const id of ['setting-sound', 'setting-haptics', 'toggles-announcer', 'persistence', 'packs-status', 'packs', 'packs-announcer', 'backup']) {
+    for (const id of ['daily-minutes', 'setting-sound', 'setting-haptics', 'toggles-announcer', 'persistence', 'packs-status', 'packs', 'packs-announcer', 'backup']) {
       expect(settings.querySelector(`#${id}`), id).not.toBeNull()
     }
     expect([...settings.querySelectorAll('h1')].map((h) => h.textContent)).toEqual(['Settings'])
-    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Sound and haptics', 'Offline storage', 'Audio packs', 'Your progress'])
+    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Daily practice', 'Sound and haptics', 'Offline storage', 'Audio packs', 'Your progress'])
+    const minutes = settings.querySelector<HTMLSelectElement>('#daily-minutes')!
+    expect(minutes.labels?.[0]?.textContent).toBe('Minutes a day')
+    expect(minutes.disabled).toBe(true)
   })
 
   it('labels the sound and haptics toggles, disabled until the stored values load', () => {

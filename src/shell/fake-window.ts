@@ -58,6 +58,17 @@ export class FakeWindow implements NavWindow {
     this.fire('hashchange')
   }
 
+  /**
+   * Like `followHash`, but as a browser dispatches its own events: pending promise
+   * callbacks run after each listener returns (a microtask checkpoint), before the
+   * next listener is called. Use it when the order of async work across listeners matters.
+   */
+  async followHashAsync(hash: string) {
+    this.history.pushState(null, '', `${this.location.pathname}${hash}`)
+    if (this.deferBack) await this.fireAsync('popstate')
+    await this.fireAsync('hashchange')
+  }
+
   /** Run the traversals queued by `back()` in deferred mode, one at a time. */
   flush() {
     while (this.queued > 0) {
@@ -85,6 +96,13 @@ export class FakeWindow implements NavWindow {
 
   private fire(type: string) {
     for (const listener of this.listeners[type] ?? []) listener()
+  }
+
+  private async fireAsync(type: string) {
+    for (const listener of [...(this.listeners[type] ?? [])]) {
+      listener()
+      for (let i = 0; i < 20; i++) await Promise.resolve()
+    }
   }
 
   private setLocation(url: string) {
