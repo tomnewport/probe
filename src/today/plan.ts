@@ -1,5 +1,13 @@
 import type { ContentBundle } from '../content/schema'
 import type { Progress } from '../learner/repository'
+import {
+  DEFAULT_DAILY_MINUTES,
+  completedBefore,
+  completedBetween,
+  goalDone,
+  goalForDay,
+  type DailyGoal,
+} from './goals'
 import { summariseSyllabus, type LessonSummary, type TrackSummary } from '../syllabus/summary'
 
 /** The next Learn lesson: the first lesson in course order that isn't completed. */
@@ -10,17 +18,28 @@ export interface NextLesson {
 }
 
 /**
- * Today's goal. Until rotating goals (#21) exist this is a fixed, effort-based
- * interim goal: one Learn lesson plus clearing the reviews that are due. The
- * Speed drill joins the goal once drills exist (#35).
+ * Today's goal: the day's rotating main goal (see `./goals.ts`) plus clearing
+ * the reviews that are due. `done` and `total` count units: the main goal's
+ * lessons or drills, plus one for the reviews.
  */
 export interface TodayGoal {
-  /** A lesson was completed today (local time). */
-  lessonDone: boolean
+  main: DailyGoal
+  /** Units of the main goal done today, at most `main.target`. */
+  mainDone: number
   /** No reviews are due now. */
   reviewsCleared: boolean
   done: number
   total: number
+  /** Tomorrow's main goal (the alternative kind), as things stand now. */
+  tomorrow: DailyGoal
+}
+
+/** What the goal is sized and measured from, beyond progress and reviews. */
+export interface GoalInputs {
+  /** The learner's daily practice time (default `DEFAULT_DAILY_MINUTES`). */
+  dailyMinutes?: number
+  /** Listening-drill answers given today (local time). */
+  listeningAnswersToday?: number
 }
 
 export interface TodayPlan {
@@ -46,14 +65,16 @@ export function endOfDay(now: number): number {
 }
 
 /**
- * Today's plan, from the content bundle, the learner's progress records and the
- * number of reviews due. `now` is epoch ms; nothing here reads the clock.
+ * Today's plan, from the content bundle, the learner's progress records, the
+ * number of reviews due and the goal inputs. `now` is epoch ms; nothing here
+ * reads the clock.
  */
 export function planToday(
   content: Pick<ContentBundle, 'tracks' | 'lessons'>,
   progress: readonly Pick<Progress, 'id' | 'status' | 'completedAt'>[],
   reviewsDue: number,
   now: number,
+  { dailyMinutes = DEFAULT_DAILY_MINUTES, listeningAnswersToday = 0 }: GoalInputs = {},
 ): TodayPlan {
   const summary = summariseSyllabus(content, progress)
   let nextLesson: NextLesson | null = null
@@ -68,14 +89,20 @@ export function planToday(
 
   const from = startOfDay(now)
   const to = endOfDay(now)
-  const lessonDone = progress.some(
-    (p) => p.status === 'completed' && p.completedAt !== undefined && p.completedAt >= from && p.completedAt < to,
-  )
+  const main = goalForDay(content, completedBefore(progress, from), dailyMinutes, now)
+  const mainDone = goalDone(main, content, completedBetween(progress, from, to), listeningAnswersToday)
+  const tomorrow = goalForDay(content, completedBefore(progress, to), dailyMinutes, to)
   const reviewsCleared = reviewsDue === 0
-  const parts = [lessonDone, reviewsCleared]
   return {
     nextLesson,
     reviewsDue,
-    goal: { lessonDone, reviewsCleared, done: parts.filter(Boolean).length, total: parts.length },
+    goal: {
+      main,
+      mainDone,
+      reviewsCleared,
+      done: mainDone + (reviewsCleared ? 1 : 0),
+      total: main.target + 1,
+      tomorrow,
+    },
   }
 }
