@@ -298,6 +298,34 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .minigame-result { margin: 0; font-size: 1.25rem; font-weight: 600; }
 .minigame-again { align-self: flex-start; min-height: 48px; }
 
+/* Weg zur Bühne */
+.wzb-status { margin: 0; display: flex; gap: 1rem; font-weight: 600; }
+.wzb-level { margin: 0; }
+.wzb-call,
+.wzb-directions { display: flex; flex-direction: column; gap: 0.25rem; margin: 0; }
+.wzb-directions { padding-left: 1.5rem; }
+.wzb-speaker { font-size: 0.875rem; font-weight: 600; }
+.wzb-phrase-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+.wzb-phrase { min-height: 44px; padding: 0.25rem 0.75rem; background: none; font: inherit; text-align: left; }
+.wzb-translation { font-size: 0.875rem; font-style: italic; }
+.wzb-hint { margin: 0; font-size: 0.875rem; }
+.wzb-again { align-self: flex-start; min-height: 48px; padding: 0 1rem; background: none; font: inherit; }
+.wzb-message { margin: 0; min-height: 1.5em; }
+.wzb-map { width: 100%; height: auto; aspect-ratio: 18.2 / 13.6; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wzb-map:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.wzb-area { fill: var(--accent-soft); stroke: var(--line); stroke-width: 0.05; }
+.wzb-area-label { font-size: 0.6px; text-anchor: middle; fill: currentColor; opacity: 0.7; }
+.wzb-room { fill: Canvas; stroke: currentColor; stroke-width: 0.06; }
+.wzb-room-label { font-size: 0.45px; text-anchor: middle; dominant-baseline: central; fill: currentColor; }
+.wzb-entrance { font-size: 0.45px; text-anchor: end; fill: currentColor; }
+.wzb-corridor { stroke: var(--line); stroke-width: 1; stroke-linecap: round; }
+.wzb-doorway { stroke: var(--line); stroke-width: 0.5; }
+.wzb-door { cursor: pointer; outline: none; }
+.wzb-door-hit { fill: transparent; }
+.wzb-door-mark { fill: currentColor; }
+.wzb-door:focus-visible .wzb-door-hit { stroke: currentColor; stroke-width: 0.08; }
+.wzb-me { fill: #d97706; stroke: Canvas; stroke-width: 0.1; pointer-events: none; }
+
 /* Phrasebook */
 .phrasebook-search { display: flex; flex-direction: column; gap: 0.25rem; }
 .phrasebook-search input {

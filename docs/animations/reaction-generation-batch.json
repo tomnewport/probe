@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "sourceReferenceCommit": "be2bc62b925f24e08bb57ec43f54c5442dff7d79",
+  "generationModel": "grok-imagine-1.5",
+  "keyframeModel": "grok-imagine-image-2",
+  "reactions": [
+    {
+      "id": "reaction-vera-approval-001",
+      "characterId": "maestra-vera",
+      "intent": "approval",
+      "loop": false,
+      "sourceTaskId": "2a18fe3f-0d4b-492f-8045-b156e5947cf6",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/maestra-vera-neutral.png",
+      "promptText": "Create a ONE-SECOND single-character animated UI reaction illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. Match Probe's existing signature reaction drawing style. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for movement and extended props; no scenery, floor line or cast shadow. Keep every hand, foot and prop fully inside frame. Mouth is one CLOSED drawn ink contour attached to the head, constant in shape and width in every frame. Animate eyes, eyebrows, hands, posture and body, while lips and jaw stay still. No teeth, tongue, open mouth, talking or vocal acting. No particles in this source render; those are a separate finishing layer. No written words, captions, speech bubbles or extra characters. Maestra Vera: slender conductor with pale skin, swept-up silver quiff, gold stud earrings, cobalt tailcoat and cropped trousers, cream shirt, coral socks, charcoal shoes. Her sole prop is the slim cream baton, kept lowered in one hand. Warm approving CLOSED smile remains the same throughout. One small joyful approving hop into a clear large thumbs-up with her free hand: 0-.15s slight knee bend, .15-.45s a short buoyant hop and lift the thumb, .45-.7s land softly, .7-1s hold the unmistakable thumbs-up and proud upright pose. One hop only; final pose held.",
+      "action": "Maestra Vera: slender conductor with pale skin, swept-up silver quiff, gold stud earrings, cobalt tailcoat and cropped trousers, cream shirt, coral socks, charcoal shoes. Her sole prop is the slim cream baton, kept lowered in one hand. Warm approving CLOSED smile remains the same throughout. One small joyful approving hop into a clear large thumbs-up with her free hand: 0-.15s slight knee bend, .15-.45s a short buoyant hop and lift the thumb, .45-.7s land softly, .7-1s hold the unmistakable thumbs-up and proud upright pose. One hop only; final pose held.",
+      "particleCue": "heart",
+      "family": "reaction",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "warm approving closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "video": "reaction-vera-approval-001.webm",
+      "poster": "reaction-vera-approval-001.png",
+      "source": {
+        "durationSeconds": 1.041667,
+        "frameCount": 25,
+        "sha256": "49949ed921cf3c43263cfcf71a4b79d78612b600520e806c6c0d230a34f293a5",
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true
+      },
+      "finishing": {
+        "method": "edge-connected-adaptive-neutral-background-v1",
+        "characterPixelDeformation": false,
+        "mouthPixelsRedrawn": false,
+        "timing": "24 samples across the complete source, including the final frame",
+        "scale": 0.5918057663125948,
+        "sourceUnionBox": [
+          178,
+          15,
+          503,
+          674
+        ],
+        "targetSize": [
+          192,
+          390
+        ],
+        "offset": [
+          160,
+          70
+        ],
+        "particleLayer": [
+          [
+            "heart",
+            424,
+            206,
+            0.35,
+            0.55,
+            4,
+            -45,
+            34
+          ],
+          [
+            "heart",
+            455,
+            166,
+            0.44,
+            0.5,
+            -4,
+            -35,
+            27
+          ]
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      },
+      "hashes": {
+        "webmSha256": "7df4e8da64814dd343be05ed178a054c74701851802ca7bb1c0212eefbc4f098",
+        "posterSha256": "01c7a151c2311cafa3a216d1e22abf7f351205f435e238d02d4d4102ba9069e6"
+      },
+      "observedAction": "Vera bends, makes a small approving hop, lands and holds a clear thumbs-up."
+    },
+    {
+      "id": "reaction-klose-disapproval-001",
+      "characterId": "frau-klose",
+      "intent": "disapproval",
+      "loop": false,
+      "sourceTaskId": "76453391-7551-4a5a-b036-f1b680f2e02f",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/frau-klose-neutral.png",
+      "promptText": "Create a ONE-SECOND single-character animated UI reaction illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. Match Probe's existing signature reaction drawing style. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for movement and extended props; no scenery, floor line or cast shadow. Keep every hand, foot and prop fully inside frame. Mouth is one CLOSED drawn ink contour attached to the head, constant in shape and width in every frame. Animate eyes, eyebrows, hands, posture and body, while lips and jaw stay still. No teeth, tongue, open mouth, talking or vocal acting. No particles in this source render; those are a separate finishing layer. No written words, captions, speech bubbles or extra characters. Frau Klose: short rounded older woman, pale skin, neat silver bob, plum glasses and evening dress, teal scarf, cream pearls, gold earrings, black low shoes. Her only prop is a single pair of small gold opera glasses, held still low at her waist. Keep one small asymmetric CLOSED smile fixed throughout. A restrained, dry disapproval: .0-.15s lift one critical eyebrow; .15-.65s one gentle left-right head shake with a tiny coordinated body rock; .65-1s settle back to centre and hold the raised eyebrow. Her eye direction and eyebrow carry the disapproval; her mouth does not frown or change.",
+      "action": "Frau Klose: short rounded older woman, pale skin, neat silver bob, plum glasses and evening dress, teal scarf, cream pearls, gold earrings, black low shoes. Her only prop is a single pair of small gold opera glasses, held still low at her waist. Keep one small asymmetric CLOSED smile fixed throughout. A restrained, dry disapproval: .0-.15s lift one critical eyebrow; .15-.65s one gentle left-right head shake with a tiny coordinated body rock; .65-1s settle back to centre and hold the raised eyebrow. Her eye direction and eyebrow carry the disapproval; her mouth does not frown or change.",
+      "particleCue": null,
+      "family": "reaction",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small asymmetric closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "video": "reaction-klose-disapproval-001.webm",
+      "poster": "reaction-klose-disapproval-001.png",
+      "source": {
+        "durationSeconds": 1.041667,
+        "frameCount": 25,
+        "sha256": "8299354b0fc210386b1b5e7a2cc6974640497e64dc976b347f299c09fd5c988d",
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true
+      },
+      "finishing": {
+        "method": "edge-connected-adaptive-neutral-background-v1",
+        "characterPixelDeformation": false,
+        "mouthPixelsRedrawn": false,
+        "timing": "24 samples across the complete source, including the final frame",
+        "scale": 0.6587837837837838,
+        "sourceUnionBox": [
+          187,
+          72,
+          531,
+          664
+        ],
+        "targetSize": [
+          227,
+          390
+        ],
+        "offset": [
+          142,
+          70
+        ],
+        "particleLayer": []
+      },
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The rendered head action is a sideways tilt/glance rather than a full left-right shake. Review whether the disapproval is strong enough."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      },
+      "hashes": {
+        "webmSha256": "052dd0fc2161da0fc2a30b0b59b6ebe3f39ba6ca784120463a1e9a8746fe58c9",
+        "posterSha256": "0612184090d1ab77e6827575b89a16e218e1136aebe476cf6a168057220fc5ea"
+      },
+      "observedAction": "Klose raises an eyebrow, makes a restrained head/body shift and holds a dry sideways glance."
+    },
+    {
+      "id": "reaction-ines-time-ticking-001",
+      "characterId": "ines",
+      "intent": "time_ticking",
+      "loop": true,
+      "sourceTaskId": "867af51a-9042-4723-83e8-3347a61a88d2",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ines-neutral.png",
+      "promptText": "A one-second LOOP of the exact character and CHECK-THE-TIME pose in the supplied still. Locked camera and framing, same flat block-colour drawing and uniform pale-grey background. Ines's left forearm and cream wristband stay still. Her right index fingertip lowers from just above the band to touch the TOP OF THE WRISTBAND twice, at .20 seconds and .60 seconds, returning just above it after each tap. Retain the exact anatomy and hands of the image: her right finger taps her left wrist, not her other fingers or palm. One small repeated foot tap accompanies each wrist tap. Weight stays centred. No full jump. .0s exact starting pose, .2s first tap, .4s starting pose, .6s second tap, .85-1s exact starting pose held. Last image matches the first image in foot placement, wrists, hands, head, body, face and gaze. The tiny CLOSED mouth ink curve is unchanged in shape and width throughout. Only finger, foot and slight coordinated body bounce move; identity, hair, headset, outfit and wristband remain stable. No particles, text, dialogue, clipboard, other props, extra limbs, scenery or camera movement.",
+      "action": "Ines: sturdy middle-aged woman, medium brown skin, short dark undercut swept sideways, gold earrings, charcoal headset with boom microphone, teal utility jacket, charcoal top and cargo trousers, work boots. Omit the clipboard so both hands are free. Hold her left forearm horizontally across her chest. Her right index finger points at the TOP of her left wrist, indicating time. Calm neutral CLOSED mouth line fixed throughout. One lively one-second loop: .0-.15s slight weight shift, .15-.35s first precise finger tap on the wrist and foot tap, .4-.65s second finger tap on the same wrist and second foot tap, .65-1s return to the exact starting pose, feet placement, hands, gaze and body position. Brisk but reassuring, never angry; small motion suitable for continuous gentle repeat. Finger taps the wrist, not the palm or elbow. No additional loose prop.",
+      "particleCue": "clock",
+      "keyframeTaskId": "e27c8eb9-8fb4-4bc8-9361-86e6854e26f9",
+      "keyframePrompt": "Create one square opening frame for a tiny Probe UI character animation, using @character for exact identity and outfit. Clean almost-chibi full-body illustration: oversized head, tiny compact body, thick charcoal outlines, flat block colours, narrow pale outer rim. Ines has medium brown skin, short dark swept undercut, charcoal headset and boom mic, teal utility jacket, charcoal top, cargo trousers, work boots, gold studs. Keep one calm neutral CLOSED mouth line. Remove the clipboard. Make a very clear CHECKING-THE-TIME pose: her LEFT forearm lies HORIZONTALLY across her chest, extending from elbow on viewer-left toward her LEFT HAND on viewer-right. Left hand is palm-down, fingers together, relaxed and visibly separated from the other hand. One simple cream watchband sits around her LEFT WRIST just before that hand. Her RIGHT arm bends upward; right INDEX finger descends from ABOVE and is poised just above the cream watchband, ready to tap it. The fingertip points down at the watchband, not at her other fingertip or her palm. Both arms have correct continuous anatomy. One boot is slightly poised for a small foot tap. Figure about 72% of image height and centred, with generous margins. Uniform pale-grey background; no cast shadow, floor line, scenery, particles, labels or text.",
+      "previousRenderTaskIds": [
+        "07a57cc8-ff0a-4c92-b7a9-39a4a78fa763"
+      ],
+      "previousRenderNotes": [
+        "Rejected: the fingertips touch rather than clearly tapping the wrist."
+      ],
+      "family": "reaction",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm neutral closed line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "video": "reaction-ines-time-ticking-001.webm",
+      "poster": "reaction-ines-time-ticking-001.png",
+      "source": {
+        "durationSeconds": 1.041667,
+        "frameCount": 25,
+        "sha256": "2a950df63b8252b834b3ed456ec681e61d77dfe49a0823a14ec9b037aa62b70b",
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true
+      },
+      "finishing": {
+        "method": "edge-connected-adaptive-neutral-background-v1",
+        "characterPixelDeformation": false,
+        "mouthPixelsRedrawn": false,
+        "timing": "24 samples across the complete source, including the final frame",
+        "scale": 0.44982698961937717,
+        "sourceUnionBox": [
+          270,
+          41,
+          714,
+          908
+        ],
+        "targetSize": [
+          200,
+          390
+        ],
+        "offset": [
+          156,
+          70
+        ],
+        "particleLayer": [
+          [
+            "clock",
+            420,
+            202,
+            0.2,
+            0.43,
+            4,
+            -28,
+            33
+          ],
+          [
+            "clock",
+            454,
+            161,
+            0.43,
+            0.43,
+            -4,
+            -26,
+            28
+          ]
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The wrist gesture is clearer in the corrected take. Review the two tap beats and repeat join in full playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      },
+      "hashes": {
+        "webmSha256": "a03f2b3cffbc2372faf30c361bb881b12b20bae6c07c8b3d391c1e90f9faea79",
+        "posterSha256": "18a98fb2dcbf7eaa96a4f849c174ddcae008b0d2865f4b2e8cb3563454111901"
+      },
+      "observedAction": "Ines points and taps at the cream band on her left wrist, with small foot/weight beats.",
+      "keyframe": "reaction-ines-time-ticking-001-keyframe.png"
+    },
+    {
+      "id": "reaction-nico-teaching-001",
+      "characterId": "nico",
+      "intent": "teaching",
+      "loop": true,
+      "sourceTaskId": "0819a7b0-8d3b-45ab-848e-b5093de5f1fb",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
+      "promptText": "A one-second LOOP of this exact small teaching illustration. Lock the camera, framing, identity, drawing style and uniform pale-grey background to the supplied image. Nico's entire face, closed smile, glasses, hair, clothes and feet stay unchanged. Keep the pencil its current short, head-sized length, ONE rigid object. Nico gives two gentle pointing pulses of the hand and pencil toward the VIEWER'S UPPER-LEFT: first at .20s, second at .60s. The tip stays diagonally up-left for the entire clip. Each pulse extends the whole pencil by a small distance and returns it to its exact original position; the pencil does not spin, grow or split. A tiny coordinated shoulder/body bounce, not a leap. .0s neutral original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. Last image matches the first image in hands, pencil, feet, face, gaze and body position. Mouth is the same small CLOSED ink smile in every frame, with motion only in body and hand. No particles, letters, other props, scenery, camera movement or vocal performance.",
+      "action": "Nico: lanky adult with light olive skin, messy charcoal hair, round dark glasses, loose plum jacket, coral scarf, teal trousers and charcoal shoes. Their sole prop is ONE oversized mustard-yellow pencil with one dark graphite tip; omit the notebook. Place Nico in the LOWER-RIGHT area of the square with empty space ABOVE AND TO THE VIEWER'S LEFT. Hold the single pencil diagonally up-left: graphite tip points toward the TOP-LEFT CORNER OF THE IMAGE, pencil's eraser toward their body at lower-right. All of the pencil stays inside the frame. Encourage the learner with one tiny body bounce and TWO small pointing pulses of the pencil toward viewer-upper-left: .0-.15s anticipation, .15-.35s first pulse, .4-.65s second pulse, .65-1s settle back to exactly the initial teaching pose, gaze and pencil angle for a gentle repeat. Keep the pencil one rigid, continuous object throughout. Eyes look toward the upper-left tip. Hold one small encouraging CLOSED smile fixed in all frames. Avoid a full pencil flourish or spin.",
+      "particleCue": "bulb",
+      "keyframeTaskId": "25b7493d-b900-457d-a03e-5d86d00e09d3",
+      "keyframePrompt": "Create one square opening frame for a tiny Probe UI character animation, using @character for exact identity and outfit. Clean almost-chibi full-body illustration: large expressive head, compact tiny body, thick charcoal outlines, flat block colours, narrow pale outer rim. Nico has light olive skin, messy charcoal hair, round dark glasses, plum jacket, coral scarf, teal trousers, charcoal shoes and one small encouraging CLOSED smile. No notebook. Pose Nico at lower-right, head centred at 67% across and 46% down, feet at 84% down. Their entire body is about 63% of the image height, with a large head about one-third of that height. ONE mustard pencil is in the hand closest to the viewer's left. The pencil is short enough to be readable beside their face: its total length is only about 30% of their total body height, about as long as the head, NOT a giant pole. Point the graphite tip diagonally toward viewer-upper-left: tip at 38% across and 35% down, eraser at 59% across and 59% down. The other hand rests at their side. Eyes look toward the pencil tip. Leave generous empty space above-left. Uniform pale-grey background; no shadow, ground, scenery, particles or text. All parts stay inside the image.",
+      "previousRenderTaskIds": [
+        "bc89f234-147a-492c-bbe2-e96fa062774f"
+      ],
+      "previousRenderNotes": [
+        "Rejected: pencil too large for small-size character recognition."
+      ],
+      "family": "reaction",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "width": 512,
+      "height": 512,
+      "fps": 24,
+      "frameCount": 24,
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "video": "reaction-nico-teaching-001.webm",
+      "poster": "reaction-nico-teaching-001.png",
+      "source": {
+        "durationSeconds": 1.041667,
+        "frameCount": 25,
+        "sha256": "229d4e6ec9ba790e7eba0afd036b519ec078a6850f721d793731af14d398b84c",
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true
+      },
+      "finishing": {
+        "method": "edge-connected-adaptive-neutral-background-v1",
+        "characterPixelDeformation": false,
+        "mouthPixelsRedrawn": false,
+        "timing": "24 samples across the complete source, including the final frame",
+        "scale": 0.5701754385964912,
+        "sourceUnionBox": [
+          296,
+          196,
+          842,
+          880
+        ],
+        "targetSize": [
+          311,
+          390
+        ],
+        "offset": [
+          161,
+          70
+        ],
+        "particleLayer": [
+          [
+            "bulb",
+            451,
+            117,
+            0.24,
+            0.55,
+            0,
+            -25,
+            39
+          ]
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The corrected pencil stays head-sized and the full figure is readable at 64 px. Review the repeat join before enabling continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      },
+      "hashes": {
+        "webmSha256": "1ab7a4e72f2565467fcfcb75ea8e2c50dfe32f111c604dadac7c962bca445051",
+        "posterSha256": "5838f8b8bdb99b741ded6c8f789ef199058fbe0ff9bc6f3a4c30b5f5c1860af8"
+      },
+      "screenAnchor": "bottom_right",
+      "gestureDirection": "viewer_upper_left",
+      "contentSpace": "above and to the left of the character",
+      "observedAction": "Nico makes two small pencil/arm pointing movements toward viewer-upper-left and returns close to the starting teaching pose.",
+      "keyframe": "reaction-nico-teaching-001-keyframe.png"
+    }
+  ],
+  "purpose": "Generation, finishing and review record for the four common-reaction pilots; not a runtime asset registry.",
+  "sourceGeneration": "complete",
+  "finishingStatus": "complete",
+  "repositoryMediaUpload": "complete",
+  "runtimeApproved": false,
+  "status": "rendered_needs_review",
+  "generationHistory": [
+    {
+      "reactionId": "reaction-vera-approval-001",
+      "taskId": "2a18fe3f-0d4b-492f-8045-b156e5947cf6",
+      "model": "grok-imagine-1.5",
+      "role": "first_render",
+      "selected": true,
+      "promptText": "Create a ONE-SECOND single-character animated UI reaction illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. Match Probe's existing signature reaction drawing style. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for movement and extended props; no scenery, floor line or cast shadow. Keep every hand, foot and prop fully inside frame. Mouth is one CLOSED drawn ink contour attached to the head, constant in shape and width in every frame. Animate eyes, eyebrows, hands, posture and body, while lips and jaw stay still. No teeth, tongue, open mouth, talking or vocal acting. No particles in this source render; those are a separate finishing layer. No written words, captions, speech bubbles or extra characters. Maestra Vera: slender conductor with pale skin, swept-up silver quiff, gold stud earrings, cobalt tailcoat and cropped trousers, cream shirt, coral socks, charcoal shoes. Her sole prop is the slim cream baton, kept lowered in one hand. Warm approving CLOSED smile remains the same throughout. One small joyful approving hop into a clear large thumbs-up with her free hand: 0-.15s slight knee bend, .15-.45s a short buoyant hop and lift the thumb, .45-.7s land softly, .7-1s hold the unmistakable thumbs-up and proud upright pose. One hop only; final pose held."
+    },
+    {
+      "reactionId": "reaction-klose-disapproval-001",
+      "taskId": "76453391-7551-4a5a-b036-f1b680f2e02f",
+      "model": "grok-imagine-1.5",
+      "role": "first_render",
+      "selected": true,
+      "promptText": "Create a ONE-SECOND single-character animated UI reaction illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. Match Probe's existing signature reaction drawing style. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for movement and extended props; no scenery, floor line or cast shadow. Keep every hand, foot and prop fully inside frame. Mouth is one CLOSED drawn ink contour attached to the head, constant in shape and width in every frame. Animate eyes, eyebrows, hands, posture and body, while lips and jaw stay still. No teeth, tongue, open mouth, talking or vocal acting. No particles in this source render; those are a separate finishing layer. No written words, captions, speech bubbles or extra characters. Frau Klose: short rounded older woman, pale skin, neat silver bob, plum glasses and evening dress, teal scarf, cream pearls, gold earrings, black low shoes. Her only prop is a single pair of small gold opera glasses, held still low at her waist. Keep one small asymmetric CLOSED smile fixed throughout. A restrained, dry disapproval: .0-.15s lift one critical eyebrow; .15-.65s one gentle left-right head shake with a tiny coordinated body rock; .65-1s settle back to centre and hold the raised eyebrow. Her eye direction and eyebrow carry the disapproval; her mouth does not frown or change."
+    },
+    {
+      "reactionId": "reaction-ines-time-ticking-001",
+      "taskId": "07a57cc8-ff0a-4c92-b7a9-39a4a78fa763",
+      "model": "grok-imagine-1.5",
+      "role": "first_render",
+      "selected": false,
+      "promptText": "Create a ONE-SECOND single-character animated UI reaction illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. Match Probe's existing signature reaction drawing style. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for movement and extended props; no scenery, floor line or cast shadow. Keep every hand, foot and prop fully inside frame. Mouth is one CLOSED drawn ink contour attached to the head, constant in shape and width in every frame. Animate eyes, eyebrows, hands, posture and body, while lips and jaw stay still. No teeth, tongue, open mouth, talking or vocal acting. No particles in this source render; those are a separate finishing layer. No written words, captions, speech bubbles or extra characters. Ines: sturdy middle-aged woman, medium brown skin, short dark undercut swept sideways, gold earrings, charcoal headset with boom microphone, teal utility jacket, charcoal top and cargo trousers, work boots. Omit the clipboard so both hands are free. Hold her left forearm horizontally across her chest. Her right index finger points at the TOP of her left wrist, indicating time. Calm neutral CLOSED mouth line fixed throughout. One lively one-second loop: .0-.15s slight weight shift, .15-.35s first precise finger tap on the wrist and foot tap, .4-.65s second finger tap on the same wrist and second foot tap, .65-1s return to the exact starting pose, feet placement, hands, gaze and body position. Brisk but reassuring, never angry; small motion suitable for continuous gentle repeat. Finger taps the wrist, not the palm or elbow. No additional loose prop."
+    },
+    {
+      "reactionId": "reaction-nico-teaching-001",
+      "taskId": "bc89f234-147a-492c-bbe2-e96fa062774f",
+      "model": "grok-imagine-1.5",
+      "role": "first_render",
+      "selected": false,
+      "promptText": "Create a ONE-SECOND single-character animated UI reaction illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. Match Probe's existing signature reaction drawing style. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for movement and extended props; no scenery, floor line or cast shadow. Keep every hand, foot and prop fully inside frame. Mouth is one CLOSED drawn ink contour attached to the head, constant in shape and width in every frame. Animate eyes, eyebrows, hands, posture and body, while lips and jaw stay still. No teeth, tongue, open mouth, talking or vocal acting. No particles in this source render; those are a separate finishing layer. No written words, captions, speech bubbles or extra characters. Nico: lanky adult with light olive skin, messy charcoal hair, round dark glasses, loose plum jacket, coral scarf, teal trousers and charcoal shoes. Their sole prop is ONE oversized mustard-yellow pencil with one dark graphite tip; omit the notebook. Place Nico in the LOWER-RIGHT area of the square with empty space ABOVE AND TO THE VIEWER'S LEFT. Hold the single pencil diagonally up-left: graphite tip points toward the TOP-LEFT CORNER OF THE IMAGE, pencil's eraser toward their body at lower-right. All of the pencil stays inside the frame. Encourage the learner with one tiny body bounce and TWO small pointing pulses of the pencil toward viewer-upper-left: .0-.15s anticipation, .15-.35s first pulse, .4-.65s second pulse, .65-1s settle back to exactly the initial teaching pose, gaze and pencil angle for a gentle repeat. Keep the pencil one rigid, continuous object throughout. Eyes look toward the upper-left tip. Hold one small encouraging CLOSED smile fixed in all frames. Avoid a full pencil flourish or spin."
+    },
+    {
+      "reactionId": "reaction-ines-time-ticking-001",
+      "taskId": "e27c8eb9-8fb4-4bc8-9361-86e6854e26f9",
+      "model": "grok-imagine-image-2",
+      "role": "corrected_opening_still",
+      "selected": true,
+      "promptText": "Create one square opening frame for a tiny Probe UI character animation, using @character for exact identity and outfit. Clean almost-chibi full-body illustration: oversized head, tiny compact body, thick charcoal outlines, flat block colours, narrow pale outer rim. Ines has medium brown skin, short dark swept undercut, charcoal headset and boom mic, teal utility jacket, charcoal top, cargo trousers, work boots, gold studs. Keep one calm neutral CLOSED mouth line. Remove the clipboard. Make a very clear CHECKING-THE-TIME pose: her LEFT forearm lies HORIZONTALLY across her chest, extending from elbow on viewer-left toward her LEFT HAND on viewer-right. Left hand is palm-down, fingers together, relaxed and visibly separated from the other hand. One simple cream watchband sits around her LEFT WRIST just before that hand. Her RIGHT arm bends upward; right INDEX finger descends from ABOVE and is poised just above the cream watchband, ready to tap it. The fingertip points down at the watchband, not at her other fingertip or her palm. Both arms have correct continuous anatomy. One boot is slightly poised for a small foot tap. Figure about 72% of image height and centred, with generous margins. Uniform pale-grey background; no cast shadow, floor line, scenery, particles, labels or text."
+    },
+    {
+      "reactionId": "reaction-ines-time-ticking-001",
+      "taskId": "867af51a-9042-4723-83e8-3347a61a88d2",
+      "model": "grok-imagine-1.5",
+      "role": "corrected_render",
+      "selected": true,
+      "promptText": "A one-second LOOP of the exact character and CHECK-THE-TIME pose in the supplied still. Locked camera and framing, same flat block-colour drawing and uniform pale-grey background. Ines's left forearm and cream wristband stay still. Her right index fingertip lowers from just above the band to touch the TOP OF THE WRISTBAND twice, at .20 seconds and .60 seconds, returning just above it after each tap. Retain the exact anatomy and hands of the image: her right finger taps her left wrist, not her other fingers or palm. One small repeated foot tap accompanies each wrist tap. Weight stays centred. No full jump. .0s exact starting pose, .2s first tap, .4s starting pose, .6s second tap, .85-1s exact starting pose held. Last image matches the first image in foot placement, wrists, hands, head, body, face and gaze. The tiny CLOSED mouth ink curve is unchanged in shape and width throughout. Only finger, foot and slight coordinated body bounce move; identity, hair, headset, outfit and wristband remain stable. No particles, text, dialogue, clipboard, other props, extra limbs, scenery or camera movement."
+    },
+    {
+      "reactionId": "reaction-nico-teaching-001",
+      "taskId": "25b7493d-b900-457d-a03e-5d86d00e09d3",
+      "model": "grok-imagine-image-2",
+      "role": "corrected_opening_still",
+      "selected": true,
+      "promptText": "Create one square opening frame for a tiny Probe UI character animation, using @character for exact identity and outfit. Clean almost-chibi full-body illustration: large expressive head, compact tiny body, thick charcoal outlines, flat block colours, narrow pale outer rim. Nico has light olive skin, messy charcoal hair, round dark glasses, plum jacket, coral scarf, teal trousers, charcoal shoes and one small encouraging CLOSED smile. No notebook. Pose Nico at lower-right, head centred at 67% across and 46% down, feet at 84% down. Their entire body is about 63% of the image height, with a large head about one-third of that height. ONE mustard pencil is in the hand closest to the viewer's left. The pencil is short enough to be readable beside their face: its total length is only about 30% of their total body height, about as long as the head, NOT a giant pole. Point the graphite tip diagonally toward viewer-upper-left: tip at 38% across and 35% down, eraser at 59% across and 59% down. The other hand rests at their side. Eyes look toward the pencil tip. Leave generous empty space above-left. Uniform pale-grey background; no shadow, ground, scenery, particles or text. All parts stay inside the image."
+    },
+    {
+      "reactionId": "reaction-nico-teaching-001",
+      "taskId": "0819a7b0-8d3b-45ab-848e-b5093de5f1fb",
+      "model": "grok-imagine-1.5",
+      "role": "corrected_render",
+      "selected": true,
+      "promptText": "A one-second LOOP of this exact small teaching illustration. Lock the camera, framing, identity, drawing style and uniform pale-grey background to the supplied image. Nico's entire face, closed smile, glasses, hair, clothes and feet stay unchanged. Keep the pencil its current short, head-sized length, ONE rigid object. Nico gives two gentle pointing pulses of the hand and pencil toward the VIEWER'S UPPER-LEFT: first at .20s, second at .60s. The tip stays diagonally up-left for the entire clip. Each pulse extends the whole pencil by a small distance and returns it to its exact original position; the pencil does not spin, grow or split. A tiny coordinated shoulder/body bounce, not a leap. .0s neutral original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. Last image matches the first image in hands, pencil, feet, face, gaze and body position. Mouth is the same small CLOSED ink smile in every frame, with motion only in body and hand. No particles, letters, other props, scenery, camera movement or vocal performance."
+    }
+  ],
+  "review": {
+    "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending.",
+    "userPlaybackAndStyle": "pending"
+  },
+  "delivery": {
+    "directory": "docs/animations/candidates/reactions",
+    "gallery": "candidates/reactions/index.html",
+    "preview": "candidates/reactions/reactions-preview.gif",
+    "finishingScript": "tools/finish_reactions.py"
+  }
+}

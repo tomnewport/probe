@@ -1,0 +1,111 @@
+{
+  "id": "reaction-maestra-vera-teaching-001",
+  "characterId": "maestra-vera",
+  "intent": "teaching",
+  "loop": true,
+  "sourceTaskId": "047dfab7-9221-4983-be61-1466886aa9d5",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/maestra-vera-neutral.png",
+  "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+  "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+  "particleCue": "bulb",
+  "keyframeTaskId": "78f0cefc-6ca6-484b-99ae-c7eb71901ebf",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Maestra Vera. Slender silhouette; pale skin, dramatic swept-up silver quiff and gold stud earrings. Cobalt tailcoat and cropped trousers, cream buttoned shirt, coral socks and charcoal dress shoes. Signature prop: slim cream baton with a dark outline. Preserve the exaggerated hair silhouette. Personality: precise, buoyant and warmly demanding. Mouth: one small encouraging closed smile, held unchanged. Use ONLY one short cream baton, about head-sized in length, with its tip pointing viewer-upper-left. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+  "bodyEnergy": "precise, buoyant and warmly demanding",
+  "name": "Maestra Vera",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "small encouraging closed smile",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-maestra-vera-teaching-001.webm",
+  "poster": "reaction-maestra-vera-teaching-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "9a2c43eec8774ecf63f380657aac2618377909d1b7d9bd9229a1d373b1e5a923",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.6610169491525424,
+    "sourceUnionBox": [
+      366,
+      311,
+      821,
+      901
+    ],
+    "targetSize": [
+      301,
+      390
+    ],
+    "offset": [
+      171,
+      70
+    ],
+    "particleLayer": [
+      [
+        "bulb",
+        451,
+        117,
+        0.24,
+        0.55,
+        0,
+        -25,
+        39
+      ]
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "pending_user_playback",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "b1c903cc2b882bfd52bb35ae2f7fcecbb38d56c1aeb7873bb661df3f94ae494b",
+    "posterSha256": "2f2d92c38bc2e6ad792c7050048ac66f29126f4c18b37763f2024564c622ac9d"
+  },
+  "screenAnchor": "bottom_right",
+  "gestureDirection": "viewer_upper_left",
+  "contentSpace": "above and to the left of the character",
+  "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+  "generationHistory": [],
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "b1c903cc2b882bfd52bb35ae2f7fcecbb38d56c1aeb7873bb661df3f94ae494b",
+    "posterSha256": "2f2d92c38bc2e6ad792c7050048ac66f29126f4c18b37763f2024564c622ac9d"
+  }
+}

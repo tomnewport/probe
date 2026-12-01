@@ -41,6 +41,7 @@ const bundle: ContentBundle = {
   conversations: [{ id: 'c.a', speaker: 'KBB', prompt: 'Hallo!', modelAnswers: ['Hallo!'], audioId: 'a.hallo' }],
   stories: [],
   scores: [],
+  lines: [],
   audio: [
     { id: 'a.probe', file: 'audio/probe.mp3', source: 'tts' },
     { id: 'a.missing', file: 'audio/missing.mp3', source: 'tts' },

@@ -1,0 +1,85 @@
+{
+  "id": "reaction-klose-disapproval-001",
+  "characterId": "frau-klose",
+  "intent": "disapproval",
+  "loop": false,
+  "sourceTaskId": "76453391-7551-4a5a-b036-f1b680f2e02f",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/frau-klose-neutral.png",
+  "promptText": "Create a ONE-SECOND single-character animated UI reaction illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. Match Probe's existing signature reaction drawing style. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for movement and extended props; no scenery, floor line or cast shadow. Keep every hand, foot and prop fully inside frame. Mouth is one CLOSED drawn ink contour attached to the head, constant in shape and width in every frame. Animate eyes, eyebrows, hands, posture and body, while lips and jaw stay still. No teeth, tongue, open mouth, talking or vocal acting. No particles in this source render; those are a separate finishing layer. No written words, captions, speech bubbles or extra characters. Frau Klose: short rounded older woman, pale skin, neat silver bob, plum glasses and evening dress, teal scarf, cream pearls, gold earrings, black low shoes. Her only prop is a single pair of small gold opera glasses, held still low at her waist. Keep one small asymmetric CLOSED smile fixed throughout. A restrained, dry disapproval: .0-.15s lift one critical eyebrow; .15-.65s one gentle left-right head shake with a tiny coordinated body rock; .65-1s settle back to centre and hold the raised eyebrow. Her eye direction and eyebrow carry the disapproval; her mouth does not frown or change.",
+  "action": "Frau Klose: short rounded older woman, pale skin, neat silver bob, plum glasses and evening dress, teal scarf, cream pearls, gold earrings, black low shoes. Her only prop is a single pair of small gold opera glasses, held still low at her waist. Keep one small asymmetric CLOSED smile fixed throughout. A restrained, dry disapproval: .0-.15s lift one critical eyebrow; .15-.65s one gentle left-right head shake with a tiny coordinated body rock; .65-1s settle back to centre and hold the raised eyebrow. Her eye direction and eyebrow carry the disapproval; her mouth does not frown or change.",
+  "particleCue": null,
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "small asymmetric closed smile",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-klose-disapproval-001.webm",
+  "poster": "reaction-klose-disapproval-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "8299354b0fc210386b1b5e7a2cc6974640497e64dc976b347f299c09fd5c988d",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.6587837837837838,
+    "sourceUnionBox": [
+      187,
+      72,
+      531,
+      664
+    ],
+    "targetSize": [
+      227,
+      390
+    ],
+    "offset": [
+      142,
+      70
+    ],
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "not_applicable",
+    "smallSizeAndAlpha": "light_dark_64px_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "The rendered head action is a sideways tilt/glance rather than a full left-right shake. Review whether the disapproval is strong enough."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "052dd0fc2161da0fc2a30b0b59b6ebe3f39ba6ca784120463a1e9a8746fe58c9",
+    "posterSha256": "0612184090d1ab77e6827575b89a16e218e1136aebe476cf6a168057220fc5ea"
+  },
+  "observedAction": "Klose raises an eyebrow, makes a restrained head/body shift and holds a dry sideways glance.",
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "052dd0fc2161da0fc2a30b0b59b6ebe3f39ba6ca784120463a1e9a8746fe58c9",
+    "posterSha256": "0612184090d1ab77e6827575b89a16e218e1136aebe476cf6a168057220fc5ea"
+  }
+}

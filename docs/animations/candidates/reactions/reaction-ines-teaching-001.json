@@ -1,0 +1,150 @@
+{
+  "id": "reaction-ines-teaching-001",
+  "characterId": "ines",
+  "intent": "teaching",
+  "loop": true,
+  "sourceTaskId": "db384a89-f6be-44f0-87ab-fe23b26c99ca",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ines-neutral.png",
+  "promptText": "ONE SECOND. Animate the exact supplied character drawing with exactly the same hands, body, face, outfit and any existing held item. The raised pointing hand is EMPTY. Its extended INDEX FINGER is a peach/brown body part and holds NOTHING throughout. Keep that one finger aimed diagonally toward the VIEWER'S UPPER-LEFT in every frame, just as in the starting image. Make TWO TINY forearm-and-finger pointing pulses at .20s and .60s: extend the EMPTY HAND a little up-left, then retract it to its exact original position. Minimal coordinated body bounce; feet remain planted. At .85-1.0 seconds hold the exact starting body, head, hand, finger direction and gaze. The last frame matches the first. The pointing hand remains fully visible and empty with the same five fingers and skin colour in every frame. Keep the original CLOSED mouth ink curve unchanged in shape and width. Face expression and jaw are still. Keep the camera, grey background, framing and flat illustration style fixed. Keep all movement within the frame. Draw no additional objects, no extra limbs, no floating graphics and no text. This is a small silent physical cue, without dialogue or singing.",
+  "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+  "particleCue": "bulb",
+  "keyframeTaskId": "85fc2cc0-8a75-4f04-ad6d-96700f688df2",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Ines. Sturdy middle-aged woman; medium brown skin, neat short dark undercut swept to one side and gold stud earrings. Charcoal headset with boom mic, teal utility jacket, charcoal top, cargo trousers and work boots. Signature prop: coral clipboard with cream clip. Keep her expression alert and approachable. Personality: brisk, attentive and reassuring. Mouth: one small encouraging closed smile, held unchanged. Use ONLY one clear reassuring pointing index finger. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+  "previousRenderTaskIds": [
+    "67a99081-da1c-4eed-9b08-edcf61534843"
+  ],
+  "previousRenderNotes": [
+    "First teaching take invented a pointing stick; corrected with an explicitly empty-hand index-finger performance."
+  ],
+  "bodyEnergy": "brisk, attentive and reassuring",
+  "name": "Ines",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "small encouraging closed smile",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-ines-teaching-001.webm",
+  "poster": "reaction-ines-teaching-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "c1359b15c7be48b9ff5b770795bd4f2774571e46ba03ed250793a78dd08d8010",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "sourceFrameIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "scale": 0.5794947994056464,
+    "sourceUnionBox": [
+      369,
+      215,
+      878,
+      888
+    ],
+    "targetSize": [
+      295,
+      390
+    ],
+    "offset": [
+      177,
+      70
+    ],
+    "particleLayer": [
+      [
+        "bulb",
+        451,
+        117,
+        0.24,
+        0.55,
+        0,
+        -25,
+        39
+      ]
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "pending_user_playback",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "3c9dd3d4611fc38b2eb3b61b5494ef2e5a90784b1568e85cd5cc8af4491fbc4c",
+    "posterSha256": "b53ab8ac2fb1a7800e45c1f4f49c5cb4664e69391f39ce755ebfbda3f9aeec5a"
+  },
+  "screenAnchor": "bottom_right",
+  "gestureDirection": "viewer_upper_left",
+  "contentSpace": "above and to the left of the character",
+  "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+  "generationHistory": [
+    {
+      "taskId": "67a99081-da1c-4eed-9b08-edcf61534843",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "selected": false,
+      "reason": "Unexpected pointing stick grows into the originally empty hand."
+    }
+  ],
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "3c9dd3d4611fc38b2eb3b61b5494ef2e5a90784b1568e85cd5cc8af4491fbc4c",
+    "posterSha256": "b53ab8ac2fb1a7800e45c1f4f49c5cb4664e69391f39ce755ebfbda3f9aeec5a"
+  }
+}

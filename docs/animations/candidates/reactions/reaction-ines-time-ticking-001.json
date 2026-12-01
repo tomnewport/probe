@@ -1,0 +1,115 @@
+{
+  "id": "reaction-ines-time-ticking-001",
+  "characterId": "ines",
+  "intent": "time_ticking",
+  "loop": true,
+  "sourceTaskId": "867af51a-9042-4723-83e8-3347a61a88d2",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ines-neutral.png",
+  "promptText": "A one-second LOOP of the exact character and CHECK-THE-TIME pose in the supplied still. Locked camera and framing, same flat block-colour drawing and uniform pale-grey background. Ines's left forearm and cream wristband stay still. Her right index fingertip lowers from just above the band to touch the TOP OF THE WRISTBAND twice, at .20 seconds and .60 seconds, returning just above it after each tap. Retain the exact anatomy and hands of the image: her right finger taps her left wrist, not her other fingers or palm. One small repeated foot tap accompanies each wrist tap. Weight stays centred. No full jump. .0s exact starting pose, .2s first tap, .4s starting pose, .6s second tap, .85-1s exact starting pose held. Last image matches the first image in foot placement, wrists, hands, head, body, face and gaze. The tiny CLOSED mouth ink curve is unchanged in shape and width throughout. Only finger, foot and slight coordinated body bounce move; identity, hair, headset, outfit and wristband remain stable. No particles, text, dialogue, clipboard, other props, extra limbs, scenery or camera movement.",
+  "action": "Ines: sturdy middle-aged woman, medium brown skin, short dark undercut swept sideways, gold earrings, charcoal headset with boom microphone, teal utility jacket, charcoal top and cargo trousers, work boots. Omit the clipboard so both hands are free. Hold her left forearm horizontally across her chest. Her right index finger points at the TOP of her left wrist, indicating time. Calm neutral CLOSED mouth line fixed throughout. One lively one-second loop: .0-.15s slight weight shift, .15-.35s first precise finger tap on the wrist and foot tap, .4-.65s second finger tap on the same wrist and second foot tap, .65-1s return to the exact starting pose, feet placement, hands, gaze and body position. Brisk but reassuring, never angry; small motion suitable for continuous gentle repeat. Finger taps the wrist, not the palm or elbow. No additional loose prop.",
+  "particleCue": "clock",
+  "keyframeTaskId": "e27c8eb9-8fb4-4bc8-9361-86e6854e26f9",
+  "keyframePrompt": "Create one square opening frame for a tiny Probe UI character animation, using @character for exact identity and outfit. Clean almost-chibi full-body illustration: oversized head, tiny compact body, thick charcoal outlines, flat block colours, narrow pale outer rim. Ines has medium brown skin, short dark swept undercut, charcoal headset and boom mic, teal utility jacket, charcoal top, cargo trousers, work boots, gold studs. Keep one calm neutral CLOSED mouth line. Remove the clipboard. Make a very clear CHECKING-THE-TIME pose: her LEFT forearm lies HORIZONTALLY across her chest, extending from elbow on viewer-left toward her LEFT HAND on viewer-right. Left hand is palm-down, fingers together, relaxed and visibly separated from the other hand. One simple cream watchband sits around her LEFT WRIST just before that hand. Her RIGHT arm bends upward; right INDEX finger descends from ABOVE and is poised just above the cream watchband, ready to tap it. The fingertip points down at the watchband, not at her other fingertip or her palm. Both arms have correct continuous anatomy. One boot is slightly poised for a small foot tap. Figure about 72% of image height and centred, with generous margins. Uniform pale-grey background; no cast shadow, floor line, scenery, particles, labels or text.",
+  "previousRenderTaskIds": [
+    "07a57cc8-ff0a-4c92-b7a9-39a4a78fa763"
+  ],
+  "previousRenderNotes": [
+    "Rejected: the fingertips touch rather than clearly tapping the wrist."
+  ],
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "calm neutral closed line",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-ines-time-ticking-001.webm",
+  "poster": "reaction-ines-time-ticking-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "2a950df63b8252b834b3ed456ec681e61d77dfe49a0823a14ec9b037aa62b70b",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.44982698961937717,
+    "sourceUnionBox": [
+      270,
+      41,
+      714,
+      908
+    ],
+    "targetSize": [
+      200,
+      390
+    ],
+    "offset": [
+      156,
+      70
+    ],
+    "particleLayer": [
+      [
+        "clock",
+        420,
+        202,
+        0.2,
+        0.43,
+        4,
+        -28,
+        33
+      ],
+      [
+        "clock",
+        454,
+        161,
+        0.43,
+        0.43,
+        -4,
+        -26,
+        28
+      ]
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "pending_user_playback",
+    "smallSizeAndAlpha": "light_dark_64px_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "The wrist gesture is clearer in the corrected take. Review the two tap beats and repeat join in full playback."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "a03f2b3cffbc2372faf30c361bb881b12b20bae6c07c8b3d391c1e90f9faea79",
+    "posterSha256": "18a98fb2dcbf7eaa96a4f849c174ddcae008b0d2865f4b2e8cb3563454111901"
+  },
+  "observedAction": "Ines points and taps at the cream band on her left wrist, with small foot/weight beats.",
+  "keyframe": "reaction-ines-time-ticking-001-keyframe.png",
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "a03f2b3cffbc2372faf30c361bb881b12b20bae6c07c8b3d391c1e90f9faea79",
+    "posterSha256": "18a98fb2dcbf7eaa96a4f849c174ddcae008b0d2865f4b2e8cb3563454111901"
+  }
+}

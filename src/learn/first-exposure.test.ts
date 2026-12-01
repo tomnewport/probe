@@ -36,6 +36,23 @@ describe('createAudioPlayer', () => {
     await vi.waitFor(() => expect(speak).toHaveBeenCalledWith('der Pförtner'))
   })
 
+  it('calls onPlayed with the clip URL once the clip has played', async () => {
+    const onPlayed = vi.fn()
+    const play = createAudioPlayer({ clips: [clip], base: '/probe/', playUrl: () => Promise.resolve(), speak: vi.fn(), onPlayed })
+    await play({ audioId: clip.id, text: 'der Pförtner' })
+    expect(onPlayed).toHaveBeenCalledWith('/probe/content/audio/vocab/pfoertner.mp3')
+  })
+
+  it("doesn't call onPlayed when the clip can't be played or there is no clip", async () => {
+    const onPlayed = vi.fn()
+    const speak = vi.fn()
+    const play = createAudioPlayer({ clips: [clip], base: '/', playUrl: () => Promise.reject(new Error('offline')), speak, onPlayed })
+    await play({ audioId: clip.id, text: 'der Pförtner' })
+    await play({ text: 'proben' })
+    expect(speak.mock.calls).toEqual([['der Pförtner'], ['proben']])
+    expect(onPlayed).not.toHaveBeenCalled()
+  })
+
   it('stops the previous clip or speech before playing the next word', async () => {
     const log: string[] = []
     const play = createAudioPlayer({
@@ -81,6 +98,26 @@ describe('createAudioPlayer', () => {
     rejects[1](new Error('offline'))
     await vi.waitFor(() => expect(speak).toHaveBeenCalledTimes(1))
     expect(speak).toHaveBeenCalledWith('die Probebühne')
+  })
+
+  it('stops what is playing on stop(), settling its promise without falling back to speech', async () => {
+    const speak = vi.fn()
+    const stop = vi.fn()
+    const rejects: ((e: Error) => void)[] = []
+    const play = createAudioPlayer({
+      clips: [clip],
+      base: '/',
+      playUrl: () => new Promise<void>((_, reject) => rejects.push(reject)),
+      speak,
+      stop,
+    })
+    const playing = play({ audioId: clip.id, text: 'der Pförtner' })
+    play.stop()
+    expect(stop).toHaveBeenCalledTimes(2)
+    await expect(playing).resolves.toBeUndefined()
+    rejects[0](new Error('aborted'))
+    await Promise.resolve()
+    expect(speak).not.toHaveBeenCalled()
   })
 
   it('by default pauses the previous audio element and cancels speech', async () => {

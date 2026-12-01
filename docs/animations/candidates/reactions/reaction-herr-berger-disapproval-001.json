@@ -1,0 +1,95 @@
+{
+  "id": "reaction-herr-berger-disapproval-001",
+  "characterId": "herr-berger",
+  "intent": "disapproval",
+  "loop": false,
+  "sourceTaskId": "67b20366-f82f-4104-a5a2-26c08b3c3b3e",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
+  "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed warm and exuberant: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+  "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+  "particleCue": null,
+  "keyframeTaskId": "44b4faba-d10f-46dc-a2b7-28cc3f89824f",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Herr Berger. Tall, narrow silhouette; warm peach skin, bald head with fluffy grey side tufts and a large curled grey moustache. Cobalt suit and waistcoat, cream shirt, mustard bow tie and charcoal shoes. Signature prop: closed coral programme. Keep the programme with him when his hands are free to clap. Personality: warm and exuberant. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only one closed coral programme tucked firmly under the other arm. ",
+  "bodyEnergy": "warm and exuberant",
+  "name": "Herr Berger",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "small level closed mouth line",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-herr-berger-disapproval-001.webm",
+  "poster": "reaction-herr-berger-disapproval-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "cc5fd3d80df1f9b8a10db1d7d644b7168fd0d118583be3dad4c779d279ff6b40",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.4738760631834751,
+    "sourceUnionBox": [
+      258,
+      62,
+      770,
+      885
+    ],
+    "targetSize": [
+      243,
+      390
+    ],
+    "offset": [
+      134,
+      70
+    ],
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "not_applicable",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "c94a77c9cc30b6a44931620cf986acc425db679bb8917e1f2ca123d651e02203",
+    "posterSha256": "52b81d02066e177758aab85b5deffcabe660ab3288fdf5a7315bfb80cea6f593"
+  },
+  "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+  "generationHistory": [],
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "c94a77c9cc30b6a44931620cf986acc425db679bb8917e1f2ca123d651e02203",
+    "posterSha256": "52b81d02066e177758aab85b5deffcabe660ab3288fdf5a7315bfb80cea6f593"
+  }
+}
