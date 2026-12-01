@@ -116,10 +116,17 @@ renderPacks()
 
 // Settings: sound and haptics toggles.
 const toggleNames = { sound: 'Sound effects', haptics: 'Vibration' }
+const togglesAnnouncer = $('toggles-announcer')
 void bindFeedbackToggles(
   { sound: $<HTMLInputElement>('setting-sound'), haptics: $<HTMLInputElement>('setting-haptics') },
   feedbackSettings,
-  (kind) => {
-    $('toggles-announcer').textContent = `${toggleNames[kind]} could not be saved.`
+  {
+    // Cleared on every change, so a stale error goes and a repeated failure is announced again.
+    onChange: () => {
+      togglesAnnouncer.textContent = ''
+    },
+    onError: (kind) => {
+      togglesAnnouncer.textContent = `${toggleNames[kind]} could not be saved. It is ${feedbackSettings.get()[kind] ? 'on' : 'off'} until you close the app.`
+    },
   },
 )

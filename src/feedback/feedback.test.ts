@@ -189,13 +189,14 @@ describe('createFeedbackSettings', () => {
     expect(store.get()).toEqual(OFF)
   })
 
-  it('leaves the toggle unchanged when the write fails', async () => {
+  it('still applies the change for the session when the write fails', async () => {
     const repo = new MemorySettings()
     const store = createFeedbackSettings(repo)
     await store.ready
     repo.failWrites = true
     await expect(store.set('sound', false)).rejects.toThrow()
-    expect(store.get()).toEqual(ON)
+    expect(store.get()).toEqual({ sound: false, haptics: true })
+    expect(repo.values).toEqual({})
   })
 
   it('accepts a promise of the repository, as openLearnerRepository() returns', async () => {
@@ -219,6 +220,28 @@ describe('createFeedbackSettings', () => {
     await store.ready
     expect(store.get()).toEqual(ON)
   })
+
+  it('can still be turned off when the settings can be neither read nor stored', async () => {
+    const store = createFeedbackSettings({
+      getSetting: async () => {
+        throw new Error('blocked')
+      },
+      setSetting: async () => {
+        throw new Error('blocked')
+      },
+    })
+    await store.ready
+    await expect(store.set('sound', false)).rejects.toThrow()
+    await expect(store.set('haptics', false)).rejects.toThrow()
+    expect(store.get()).toEqual(OFF)
+    const vibrate = vi.fn(() => true)
+    const audio = fakeAudio()
+    const feedback = createFeedback({ vibrate, createAudioContext: audio.create }, store.get)
+    feedback.vibrate([20])
+    feedback.sound(TONE)
+    expect(vibrate).not.toHaveBeenCalled()
+    expect(audio.create).not.toHaveBeenCalled()
+  })
 })
 
 describe('bindFeedbackToggles', () => {
@@ -231,8 +254,17 @@ describe('bindFeedbackToggles', () => {
       input.type = 'checkbox'
       input.disabled = true
     }
+    const onChange = vi.fn()
     const onError = vi.fn()
-    return { repo, store, sound, haptics, onError, bound: bindFeedbackToggles({ sound, haptics }, store, onError) }
+    return {
+      repo,
+      store,
+      sound,
+      haptics,
+      onChange,
+      onError,
+      bound: bindFeedbackToggles({ sound, haptics }, store, { onChange, onError }),
+    }
   }
   const flush = () => new Promise((resolve) => setTimeout(resolve, 0))
   /** What a tap does: flip the box, then fire `change`. */
@@ -271,14 +303,34 @@ describe('bindFeedbackToggles', () => {
     expect(vibrate).toHaveBeenCalledTimes(1)
   })
 
-  it('flips the box back and reports when storing fails', async () => {
+  it('keeps the learner\'s choice and reports when storing fails', async () => {
     const { repo, store, sound, onError, bound } = setup()
     await bound
     repo.failWrites = true
     toggle(sound)
     await flush()
-    expect(sound.checked).toBe(true)
-    expect(store.get().sound).toBe(true)
+    expect(sound.checked).toBe(false)
+    expect(store.get().sound).toBe(false)
     expect(onError).toHaveBeenCalledWith('sound')
+  })
+
+  it('calls onChange before each store, so a status message can be cleared', async () => {
+    const { repo, sound, onChange, onError, bound } = setup()
+    await bound
+    repo.failWrites = true
+    toggle(sound)
+    expect(onChange).toHaveBeenCalledWith('sound')
+    expect(onError).not.toHaveBeenCalled()
+    await flush()
+    expect(onError).toHaveBeenCalledTimes(1)
+    toggle(sound)
+    expect(onChange).toHaveBeenCalledTimes(2)
+    await flush()
+    expect(onError).toHaveBeenCalledTimes(2)
+    repo.failWrites = false
+    toggle(sound)
+    await flush()
+    expect(onChange).toHaveBeenCalledTimes(3)
+    expect(onError).toHaveBeenCalledTimes(2)
   })
 })

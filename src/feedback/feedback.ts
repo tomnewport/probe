@@ -35,7 +35,11 @@ export interface FeedbackSettingsStore {
   get(): FeedbackSettings
   /** Resolves once the stored values have loaded. */
   ready: Promise<void>
-  /** Turns one toggle on or off and stores it. Rejects (leaving it unchanged) if the write fails. */
+  /**
+   * Turns one toggle on or off at once and stores it. The change applies for
+   * this session even if storing it fails; the promise then rejects so the
+   * caller can say it wasn't saved.
+   */
   set(kind: FeedbackKind, on: boolean): Promise<void>
 }
 
@@ -60,8 +64,9 @@ export function createFeedbackSettings(repository: SettingsRepository | Promise<
     ready,
     async set(kind, on) {
       await ready
-      await (await repo).setSetting(SETTING_KEY[kind], on)
+      // Apply first: a learner who unticks Sound expects silence even if saving fails.
       current = { ...current, [kind]: on }
+      await (await repo).setSetting(SETTING_KEY[kind], on)
     },
   }
 }
@@ -147,15 +152,24 @@ export function createFeedback(env: FeedbackEnvironment, settings: () => Feedbac
   }
 }
 
+/** Callbacks for `bindFeedbackToggles`, e.g. to update a status region. */
+export interface FeedbackToggleCallbacks {
+  /** A box was changed and its value is being stored (clear any earlier message here). */
+  onChange?: (kind: FeedbackKind) => void
+  /** Storing a change failed. The change still applies for this session. */
+  onError?: (kind: FeedbackKind) => void
+}
+
 /**
  * Wires the Settings checkboxes to the store: they show the stored values and
- * are enabled once loaded (start them `disabled`), and each change is stored. If storing fails the box flips back and
+ * are enabled once loaded (start them `disabled`), and each change applies at
+ * once and is stored. If storing fails the box keeps the learner's choice and
  * `onError` is told.
  */
 export async function bindFeedbackToggles(
   inputs: Record<FeedbackKind, HTMLInputElement>,
   store: FeedbackSettingsStore,
-  onError: (kind: FeedbackKind) => void = () => {},
+  { onChange, onError }: FeedbackToggleCallbacks = {},
 ): Promise<void> {
   await store.ready
   const settings = store.get()
@@ -164,12 +178,11 @@ export async function bindFeedbackToggles(
     input.checked = settings[kind]
     input.disabled = false
     input.addEventListener('change', async () => {
-      const on = input.checked
+      onChange?.(kind)
       try {
-        await store.set(kind, on)
+        await store.set(kind, input.checked)
       } catch {
-        input.checked = store.get()[kind]
-        onError(kind)
+        onError?.(kind)
       }
     })
   }
