@@ -7,7 +7,8 @@
 import type { Attempt, LearnerRepository, Progress } from '../learner/repository'
 import { dueCount } from '../learner/scheduler'
 import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
-import { planToday, type NextLesson, type TodayGoal } from '../today/plan'
+import { readDailyMinutes } from '../today/goals'
+import { planToday, type GoalInputs, type NextLesson, type TodayGoal } from '../today/plan'
 
 export interface LessonResult {
   /** Answers that were correct. */
@@ -36,6 +37,7 @@ export function summariseAttempts(attempts: readonly Pick<Attempt, 'correct' | '
  * Everything the checkpoint shows. `progress` should already include the lesson
  * just finished as completed, so it counts toward today's goal and isn't offered
  * as the next lesson. `now` is epoch ms; nothing here reads the clock.
+ * `goalInputs` size and measure the goal as on the Today screen.
  */
 export function buildCheckpoint(
   content: SyllabusContent,
@@ -43,22 +45,23 @@ export function buildCheckpoint(
   reviewsDue: number,
   attempts: readonly Pick<Attempt, 'correct' | 'responseMs'>[],
   now: number,
+  goalInputs: GoalInputs = {},
 ): CheckpointData {
-  const plan = planToday(content, progress, reviewsDue, now)
+  const plan = planToday(content, progress, reviewsDue, now, goalInputs)
   return { result: summariseAttempts(attempts), goal: plan.goal, nextLesson: plan.nextLesson }
 }
 
 export type CheckpointRepository = Pick<LearnerRepository, 'listProgress' | 'listDueReviews' | 'getSetting'>
 
-/** Reads the progress and reviews due, then builds the checkpoint for a lesson's attempts. */
+/** Reads the progress, reviews due and daily minutes, then builds the checkpoint for a lesson's attempts. */
 export async function loadCheckpoint(
   content: SyllabusContent,
   repo: CheckpointRepository,
   attempts: readonly Pick<Attempt, 'correct' | 'responseMs'>[],
   now: number,
 ): Promise<CheckpointData> {
-  const [progress, due] = await Promise.all([repo.listProgress(), dueCount(repo, now)])
-  return buildCheckpoint(content, progress, due, attempts, now)
+  const [progress, due, dailyMinutes] = await Promise.all([repo.listProgress(), dueCount(repo, now), readDailyMinutes(repo)])
+  return buildCheckpoint(content, progress, due, attempts, now, { dailyMinutes })
 }
 
 /** Whether sound and haptic rewards are on. */

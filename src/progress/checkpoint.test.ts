@@ -29,7 +29,8 @@ const content: SyllabusContent = {
   ],
 }
 
-const NOON = new Date(2026, 10, 30, 12).getTime()
+// Noon on 1 Dec 2026, a lessons day for the rotating daily goal.
+const NOON = new Date(2026, 11, 1, 12).getTime()
 const attempts = [
   { correct: true, responseMs: 2000 },
   { correct: false, responseMs: 4000 },
@@ -57,7 +58,8 @@ describe('buildCheckpoint', () => {
   it('counts the lesson just completed toward the goal and offers the next lesson', () => {
     const data = buildCheckpoint(content, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 2, attempts, NOON)
     expect(data.result).toEqual({ correct: 2, answered: 3, averageMs: 3000 })
-    expect(data.goal).toMatchObject({ lessonDone: true, reviewsCleared: false, done: 1, total: 2 })
+    // 30 minutes by default: 7 lessons, capped at the 3 the course has, plus clearing reviews.
+    expect(data.goal).toMatchObject({ main: { kind: 'lessons', target: 3 }, mainDone: 1, reviewsCleared: false, done: 1, total: 4 })
     expect(data.nextLesson).toMatchObject({ lesson: { id: 'a.2' }, status: 'not-started' })
   })
 
@@ -65,7 +67,7 @@ describe('buildCheckpoint', () => {
     const progress = ['a.1', 'a.2', 'b.1'].map((id) => ({ id, status: 'completed' as const, completedAt: NOON }))
     const data = buildCheckpoint(content, progress, 0, attempts, NOON)
     expect(data.nextLesson).toBeNull()
-    expect(data.goal).toMatchObject({ done: 2, total: 2 })
+    expect(data.goal).toMatchObject({ done: 4, total: 4 })
   })
 })
 
@@ -87,16 +89,18 @@ class MemoryRepo implements CheckpointRepository {
 }
 
 describe('loadCheckpoint', () => {
-  it('reads progress and reviews due from the repository', async () => {
+  it('reads progress, reviews due and daily minutes from the repository', async () => {
     const repo = new MemoryRepo(
       [{ id: 'a.1', status: 'completed', completedAt: NOON, updatedAt: 1 }],
       [
         { id: 'c1', due: NOON - 1, reps: 1, lapses: 0, params: {}, updatedAt: 1 },
         { id: 'c2', due: NOON + 1, reps: 1, lapses: 0, params: {}, updatedAt: 1 },
       ],
+      // 5 minutes a day makes the goal a single lesson.
+      { dailyMinutes: 5 },
     )
     const data = await loadCheckpoint(content, repo, attempts, NOON)
-    expect(data.goal).toMatchObject({ lessonDone: true, reviewsCleared: false, done: 1, total: 2 })
+    expect(data.goal).toMatchObject({ main: { kind: 'lessons', target: 1 }, mainDone: 1, reviewsCleared: false, done: 1, total: 2 })
     expect(data.nextLesson?.lesson.id).toBe('a.2')
   })
 })
@@ -231,9 +235,9 @@ describe('renderCheckpoint', () => {
     expect(heading.tabIndex).toBe(-1)
     expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('2 of 3')
     expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('3.0 s')
-    expect(root.querySelector('.checkpoint-goal-summary')?.textContent).toBe('1 of 2 done')
+    expect(root.querySelector('.checkpoint-goal-summary')?.textContent).toBe('1 of 4 done')
     const bar = root.querySelector('progress')!
-    expect([bar.value, bar.max]).toEqual([1, 2])
+    expect([bar.value, bar.max]).toEqual([1, 4])
     expect(root.querySelector('.checkpoint-next-lesson')?.textContent).toBe('Meeting the director')
     expect(root.querySelector('.checkpoint-next-detail')?.textContent).toBe('Ankommen · Conversation')
     const action = root.querySelector<HTMLAnchorElement>('.checkpoint-action')!

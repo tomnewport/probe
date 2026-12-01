@@ -21,6 +21,17 @@ All course content lives in `content/bundle.json`, shaped by the schema in `src/
 - `version` is the content version. Increase it whenever published content changes.
 - A lesson's optional `nativeCheck` notes whether a native speaker has checked its German: `pending`, or `checked` with `by` and `date` (`YYYY-MM-DD`).
 
+## Score excerpts
+
+Score drills use pre-engraved excerpts: an SVG plus a JSON map of where each bar, beat, rehearsal mark and marking is, so phones only display an image and hit-test taps. Nothing is engraved on the device.
+
+- Each excerpt lives in `content/scores/<name>/`: the source `excerpt.mei` (MEI 5), and the generated `excerpt.svg` and `map.json`, which are checked in. Its record in the bundle's `scores` points at the SVG and map and records the excerpt's `source` and `rights` (only public-domain or original material).
+- `npm run engrave` engraves every excerpt (`scripts/engrave.ts`, `src/score/engrave.ts`); `npm run build` runs it before `vite build`. A test fails if the checked-in output differs from a fresh engraving, and the build fails if a referenced SVG or map is missing or invalid. Both files are precached.
+- The map's shape is `ScoreMap` in `src/score/map.ts`. Boxes are `[x, y, width, height]` in the SVG's `viewBox` units. Bars tile the page: each system's bars run barline to barline, with the first bar reaching the left page edge (margin, staff label and clef) and the last reaching the right edge, and vertically halfway to the next system, so lyrics count and every tap lands in exactly one bar, and beats tile their bar from each beat's first note; a beat inside a long note is placed proportionally. An incomplete first bar is an Auftakt and its beats are numbered from the end of the bar (beat 4 in 4/4). Markings are `tempo`, `dir`, `dynam`, `fermata`, `hairpin` and `breath` elements, with their MEI text.
+- Measures, rehearsal marks (`reh`) and markings need an `xml:id` in the MEI: the map and SVG use it, so later content can refer to it. One meter per excerpt for now.
+
+**Why Verovio, not LilyPond:** Verovio is an npm package (WebAssembly), so it runs in Node with `npm ci`, locally and in CI, with no system install. It reads MEI (and MusicXML) and keeps each element's `xml:id` in the SVG, and it reports bounding boxes and a timemap, which is what the bar/beat map is built from. LilyPond needs a native binary and its SVG doesn't carry element ids or musical timing, so the map would have to be reconstructed. The Verovio version is pinned exactly, because a new version can change the engraving.
+
 ## Learner state
 
 Progress, review schedules, attempts (with response times) and settings are stored in IndexedDB. UI code uses the `LearnerRepository` interface in `src/learner/repository.ts`, never IndexedDB directly; `openLearnerRepository()` in `src/learner/idb.ts` returns the IndexedDB implementation.
@@ -77,7 +88,7 @@ Manual dispatch with mode `audition` synthesises each cast member's audition lin
 
 ## App shell
 
-The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus, Phrasebook and Progress. Settings opens from the header. Screens are `section[data-screen]` elements in `index.html`; `src/shell/` shows the right one for the URL.
+The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus, Phrasebook and Progress. Settings opens from the header, and Speed (the minigames, `#/speed`) from Today. Like Settings, Speed is not a tab: it is pushed on top, so back returns to Today. Screens are `section[data-screen]` elements in `index.html`; `src/shell/` shows the right one for the URL.
 
 - Routes are in the URL hash (`#/syllabus`, `#/settings`; Today has none), so deep links load the precached `index.html` and work offline and on GitHub Pages. Only the first segment picks the screen, leaving room for nested routes such as `#/syllabus/<lesson id>`.
 - Back button, Android style: switching tabs replaces the history entry, so back from any tab goes to Today and back from Today leaves the app. Settings is pushed on top. A deep link gets Today inserted underneath it.
@@ -92,11 +103,13 @@ New versions are not activated automatically: the app shows a "Reload" prompt so
 
 ## Today
 
-`src/today/` renders the Today screen each time it is shown: progress on today's goal, then one card each for the next Learn lesson, a Speed drill and the reviews due. `planToday()` (`src/today/plan.ts`) works the plan out from the content bundle, the progress records and `dueCount()`, taking the time as an argument.
+`src/today/` renders the Today screen each time it is shown: progress on today's goal and tomorrow's, then one card each for the next Learn lesson, a Speed drill and the reviews due. `planToday()` (`src/today/plan.ts`) works the plan out from the content bundle, the progress records, `dueCount()`, the daily minutes and today's listening answers, taking the time as an argument.
 
-- Until rotating goals (#21) exist, the goal is fixed: one Learn lesson (a lesson whose `completedAt` falls on today, local time) plus clearing the reviews due. The Speed drill joins it once drills exist (#35).
+- The goal rotates daily (`src/today/goals.ts`): days alternate, by local calendar date, between a number of Learn lessons and a number of listening drills, so tomorrow's goal (shown under today's) is the alternative. On a lessons day, if a started track's remaining lessons fit in the day and fill at least half of it, the goal is "Finish <track>" instead. A lessons goal never asks for more lessons than the course has left. Clearing the reviews due is part of every day's goal. The goal is fixed from progress at the start of the day, so it doesn't change while the learner works through it.
+- Goals are sized to the daily minutes setting (`dailyMinutes`, chosen in Settings: 15, 30, 45 or 60; default 30, the low end of the 30–60 min/day target), at `LESSON_MINUTES` (4) per lesson and `LISTENING_DRILL_MINUTES` (3) per drill, at least one. A lesson counts when its `completedAt` falls on today (local time); a listening drill is every `LISTENING_DRILL_ANSWERS` (10) listening answers (attempts with `exerciseType: 'listening'`) today.
 - The Learn card offers the first lesson in course order (track order, then lesson order) that isn't completed, and starts or continues it in one tap through `#/syllabus/<lesson id>`.
 - Speed drills and review sessions aren't built yet, so those cards say so instead of offering a start; the review count is real.
+- Once the goal is reached, a Bonus game card offers a minigame picked at random, kept for the rest of the day. The Speed drill card links to the Speed screen, where any game can be played.
 
 ## Typed answers
 
@@ -120,6 +133,14 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 
 `renderPatternLesson()` in `src/learn/pattern-variation.ts` runs a grammar lesson for one `GrammarPattern`. It opens on the pattern's title, explanation and its examples (German with English); "Start variations" replaces them with the variation prompts, one at a time in the typed-answer field (German). Any of a variation's listed `answers` is accepted. Each variation has an `id`, unique within its pattern and never changed once published; its card id is `<pattern id>:<variation id>`, so review history stays with the right variation when variations are added, removed or reordered. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the answer is shown until Continue (or Enter) and the prompt comes back `REQUEUE_GAP` (3) prompts later, using the flashcards' `FlashcardQueue`. The lesson ends only when every variation has been answered correctly. Content validation requires each grammar pattern to have 2–4 examples and 6–10 variations (`PATTERN_EXAMPLES`, `PATTERN_VARIATIONS` in `src/content/schema.ts`). It is not yet mounted in a lesson route.
 
+## Minigames
+
+Speed-mode bonus games live in `src/minigames/`. A game implements the `Minigame` interface (`minigame.ts`): an `id` (used in `#/speed/<id>`; never change it once published), a `title`, a `description`, and `start(ctx)`, which renders into `ctx.root` and returns an optional session whose `stop()` is called if the learner leaves mid-game. The context gives the game the shared content bundle (`ctx.content`, the same `content/bundle.json` the lessons use, so games need no content of their own), a `random` source, `addScore(points)` (negative to take points away) and `end()`.
+
+- Register a game by adding it to `MINIGAMES` in `registry.ts`. `pickRandomGame()` picks the bonus game.
+- `runMinigame()` (`runner.ts`) runs a round: it shows the score, and when the game calls `end()` it calls the reward hook (`onReward`, given to `mountSpeed()`) once with `{ gameId, score, endedAt }`, then shows the final score with Play again. Leaving mid-game stops the round without a reward. A round marks the lesson active, so the reload prompt waits.
+- `pickDistractors(answer, candidates, count)` (`distractors.ts`) picks decoys for multiple-choice games: the candidates closest to the answer by Levenshtein distance, after the typed-answer normalisation. The answer itself (in any spelling the grading rules accept) and repeated texts are never offered; ties are broken at random. Pass `text` to compare records (e.g. `(item) => item.de`).
+
 ## Phrasebook
 
 `src/phrasebook/` renders the Phrasebook screen: every vocab item in `content/bundle.json` (words, set phrases, roles, departments), nouns shown with their article, in German alphabetical order.
@@ -131,6 +152,10 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 ## Conversation trees
 
 `renderConversation()` in `src/learn/conversation.ts` runs a Speed-mode conversation over `ConversationNode`s, starting at a given node. Each prompt shows the speaker and German text and plays its audio (`createPromptPlayer()` plays the clip to the end, falling back to speech synthesis). The learner replies in their own words, typed (Send or Enter) or recorded (Record, then Stop; only offered when a `Recorder` is passed, e.g. `createMediaRecorder()`). The reply is timed from the end of the prompt audio's first playing (from when the prompt was shown, if they reply before it ends) to when it is sent. Their reply is then shown (or played back) with the translation and the model answers, and they grade it Missed, Understood or Natural; `onAnswer` gets the node, reply, grade and response time. If the prompt has authored `replies`, the learner chooses which one to continue with and the tree follows its `next`; a prompt without replies ends the conversation. Content validation requires each conversation node to have at least 2 model answers (`MODEL_ANSWERS` in `src/content/schema.ts`). It is not yet mounted in a lesson route.
+
+## Speaking prompts
+
+`renderSpeakingPrompt()` in `src/learn/speaking-prompt.ts` is the offline speaking flow: the learner records their answer (Record, then Stop, with a `Recorder` such as `createMediaRecorder()`), then plays back their recording next to the model answer's text and Play model (`createPromptPlayer()` plays the model's clip from the downloaded audio pack, falling back to speech synthesis), and grades themselves Wrong or Good enough; `onAnswer` gets the item, grade and recording. It makes no network requests, so it works in airplane mode. Where the browser can't record or the microphone can't be used, the learner says the answer aloud and compares without a recording. `dispose()` releases the microphone and the recording. It is not yet mounted in a lesson route.
 
 ## Listening drill
 
@@ -152,6 +177,15 @@ The `ankommen` track covers a guest singer's first day: the stage door (Pförtne
 - Listening items are `story` records with TTS audio whose transcript is the story text. The audio files aren't generated yet (#73), so the build warns that they are missing.
 - No native speaker has checked this track yet, so each lesson's `nativeCheck` is `pending`.
 
+## Probe track
+
+The `probe` track follows Ankommen and covers musical and staging rehearsals. Its lessons, in order: the rehearsal stages, who runs the rehearsal, the conductor's words and phrases, the director's words and phrases, finding the place in the score, marking the score, score references (phrases), a "Which edition?" conversation, and three listening items (the final rehearsal week, a musical rehearsal, a staging rehearsal).
+
+- The rehearsal stages include the Dispo abbreviations BO (Bühnenorchesterprobe), KHP (Klavierhauptprobe), OHP (Orchesterhauptprobe) and GP (Generalprobe), each explained in the item's `notes`.
+- Score references are vocab items and phrases with varied anchors (bar number, rehearsal figure or letter, upbeat, beat, page and system), for the score drills to reuse. There are no `scores` records yet: excerpts need the engraving pipeline (#42).
+- It follows the Ankommen conventions above: phrases, conversation trees, listening items and the shared test helpers in `src/content/track-helpers.ts`. Its audio files aren't generated yet either.
+- No native speaker has checked this track yet, so each lesson's `nativeCheck` is `pending`; two lessons' notes name points to check (the order of KHP, BO and OHP, and whether *links*/*rechts* are given from the stage or the audience).
+
 ## Grammar track
 
 The `grammatik` track teaches one pattern per lesson (a `grammar` lesson of one `GrammarPattern`), in theatre sentences, for learners with secure A2 German (#5). Concepts are ordered by what rehearsals need first:
@@ -170,7 +204,7 @@ Variation prompts are in English, with the words to use in brackets, so that the
 
 ## Checkpoint
 
-`renderCheckpoint()` in `src/progress/checkpoint.ts` renders the short break screen shown after a lesson: "Lesson complete", the correct count (correct answers out of all answers given), the average response time over those answers, progress on today's goal (from `planToday()`, so it counts the lesson just completed) and a one-tap link to the next lesson. `loadCheckpoint(content, repo, attempts, now)` builds its data from the lesson's attempts and the learner's progress and reviews due; mark the lesson completed first.
+`renderCheckpoint()` in `src/progress/checkpoint.ts` renders the short break screen shown after a lesson: "Lesson complete", the correct count (correct answers out of all answers given), the average response time over those answers, progress on today's goal (from `planToday()`, so it counts the lesson just completed) and a one-tap link to the next lesson. `loadCheckpoint(content, repo, attempts, now)` builds its data from the lesson's attempts and the learner's progress, reviews due and `dailyMinutes` setting, so the goal matches the Today screen's; mark the lesson completed first.
 
 It enters with a short animation (skipped under `prefers-reduced-motion`) and plays a reward through a `Rewards` object: a soft major chord (Web Audio) and a short haptic pulse (Vibration API). `createRewards(settings, browserRewardEnvironment())` makes each a silent no-op when its toggle is off or the API is missing. `loadRewardSettings(repo)` reads the toggles from the `sound` and `haptics` settings; each is on unless stored as `false`. The Settings toggles and the shared haptics and sound helper come with #17. Like the lesson types, the checkpoint is not yet mounted after a lesson.
 

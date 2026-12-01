@@ -5,10 +5,12 @@ import { createUpdatePrompt } from './shell/update-prompt'
 import type { PackManifest } from './content/packs'
 import type { ContentBundle } from './content/schema'
 import { openLearnerRepository } from './learner/idb'
+import { mountSpeed } from './minigames/speed'
 import { mountPhrasebook } from './phrasebook/phrasebook'
 import { mountProgress } from './progress/progress'
 import { mountSyllabus } from './syllabus/syllabus'
 import { mountToday } from './today/today'
+import { mountDailyMinutesSetting } from './today/daily-minutes-setting'
 import { AUDIO_CACHE } from './offline/audio-packs'
 import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
@@ -35,12 +37,16 @@ const phrasebook = mountPhrasebook({ root: $('phrasebook'), content, repo, base 
 // Progress: the speed metric, worked out from the attempts stored on the device.
 const progress = mountProgress({ root: $('progress'), repo })
 
-// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, and hash routes.
+// Speed: the minigames, reading the same content bundle. Reached from Today.
+const speed = mountSpeed({ root: $('speed'), win: window, content })
+
+// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, and hash routes.
 mountShell(document, window, (screen) => {
   void today.onScreen(screen)
   void syllabus.onScreen(screen)
   void phrasebook.onScreen(screen)
   void progress.onScreen(screen)
+  void speed.onScreen(screen)
 })
 
 // Connectivity indicator
@@ -87,6 +93,9 @@ installBtn.addEventListener('click', async () => {
 addEventListener('appinstalled', () => {
   installBtn.hidden = true
 })
+
+// Settings: daily practice minutes, which size Today's goal.
+void mountDailyMinutesSetting($('daily-minutes'), repo)
 
 // Settings: ask the browser not to evict cached content under storage pressure, and show the result.
 requestPersistence(navigator.storage).then((result) => {
