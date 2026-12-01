@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending.",
+  "runtimeApproved": false,
+  "scenes": [
+    {
+      "id": "rehearsal-vera-mira-001",
+      "sourceTaskId": "46ffe14a-47b3-47f7-b10e-ca73fc17f5d7",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed",
+      "observed": "Vera sweeps the baton; Mira steps into the cue and gives a compact fist pump.",
+      "notes": []
+    },
+    {
+      "id": "technical-alex-ines-001",
+      "sourceTaskId": "8dd34cac-79f5-4b41-a1be-6712a1e52368",
+      "mouths": "closed_contour_changes",
+      "story": "needs_attitude_review",
+      "observed": "Alex operates the console and the spotlight brightens; Ines raises a clenched hand with a stern expression.",
+      "notes": [
+        "Ines's mouth remains closed but changes from a smile to a frown; her reaction reads more critical than the intended warm triumph. Review attitude and exact mouth-contour consistency before approval."
+      ]
+    },
+    {
+      "id": "dressing-room-toni-mira-001",
+      "sourceTaskId": "62894cb4-475d-494f-b562-75ae0c85998b",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed",
+      "observed": "Toni presents and opens the score; Mira relaxes and gives a thumbs-up.",
+      "notes": []
+    },
+    {
+      "id": "stage-door-karl-vera-001",
+      "sourceTaskId": "6ba6d722-0763-4246-8b99-34a657afd350",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed",
+      "observed": "Karl turns the key, opens the door and bounces; Vera responds with a thumbs-up.",
+      "notes": []
+    },
+    {
+      "id": "balcony-klose-berger-001",
+      "sourceTaskId": "7d13a190-6759-4403-89b5-177eecad3639",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed",
+      "observed": "Klose gives a small approving nod; Berger answers with a seated bounce and a thumbs-up.",
+      "notes": [
+        "A more restrained hand gesture replaces the rejected open-mouth clapping take."
+      ]
+    },
+    {
+      "id": "performance-ben-frau-klose-002",
+      "sourceTaskId": "49a8064d-95da-4187-83c3-9a6c54f03464",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed",
+      "observed": "Ben makes a grand bow with the crown held out; Klose gives a small dry eyebrow/head response.",
+      "notes": []
+    },
+    {
+      "id": "meeting-nico-ines-001",
+      "sourceTaskId": "b3b6c16d-4e0d-415a-a2f0-666337bc345f",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed",
+      "observed": "Nico unfurls a staging scroll; Ines checks and taps her watch before returning to the clipboard.",
+      "notes": []
+    },
+    {
+      "id": "costume-fitting-ben-nico-001",
+      "sourceTaskId": "cd0a93ae-8838-4806-89cd-8dbd642a3aa1",
+      "mouths": "needs_revision",
+      "story": "needs_final_beat_review",
+      "observed": "Ben hops and the crown drops over his eyes, then rises again; Nico considers the result with a chin stroke.",
+      "notes": [
+        "Ben opens a surprised O mouth during the hop and again near the end; this violates the held-closed mouth brief. The crown also rises again after slipping, so the final comic hold could be clearer."
+      ]
+    },
+    {
+      "id": "dinner-berger-karl-001",
+      "sourceTaskId": "1e7675fe-35b2-458e-aead-ed2ae8d1d150",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed",
+      "observed": "Berger raises his enormous stein; Karl calmly answers with a tiny espresso cup.",
+      "notes": []
+    },
+    {
+      "id": "prompt-desk-alex-toni-001",
+      "sourceTaskId": "b2e997c5-c137-452a-8b52-6ec153f28489",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "observed": "Alex activates the reading light; Toni squints and shades her forehead with a hand over the open score.",
+      "notes": [
+        "Toni shades her eyes with her hand rather than lifting the score; the action/foil story still reads."
+      ]
+    }
+  ]
+}

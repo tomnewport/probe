@@ -1,0 +1,100 @@
+{
+  "id": "costume-fitting-ben-nico-001",
+  "title": "An excellent fit",
+  "mood": "comedic",
+  "setting": "costume_fitting",
+  "characters": [
+    {
+      "characterId": "ben",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "self-satisfied closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "nico",
+      "role": "reactor",
+      "comicFoil": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "curious closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "ben",
+  "reactor": "nico",
+  "action": "Ben puffs his chest with a tiny proud body bounce; the oversized crown slips once down over his eyes. Nico considers the result with one measured chin stroke and a thoughtful eyebrow lift. Ben freezes in misplaced dignity. The crown remains one solid object; mouths retain the opening-frame closed contour.",
+  "extras": "No additional people; racks, dress form and mirror fill the costume room.",
+  "keyframeTaskId": "331c2e46-8d0c-405e-8cf1-baae3b533607",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "cd0a93ae-8838-4806-89cd-8dbd642a3aa1",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second, single-shot moving reward illustration. Use the supplied opening image exactly for the two principal characters, all clothes and props, the full German opera-house setting and the flat block-colour drawing style. Locked camera; preserve the composition and background throughout. Tell one simple physical story with one acting character and one reacting character. 0.0\u20130.45 seconds: a small anticipation. 0.45\u20131.65 seconds: the main action. 1.65\u20132.55 seconds: the reaction. 2.55\u20133.0 seconds: a readable final settle.\nACTING: Ben puffs his chest with a tiny proud body bounce; the oversized crown slips once down over his eyes. Nico considers the result with one measured chin stroke and a thoughtful eyebrow lift. Ben freezes in misplaced dignity. The crown remains one solid object; mouths retain the opening-frame closed contour.\nMOUTH DRAWINGS: ben has one self-satisfied closed smile; nico has one curious closed smile. These are fixed ink strokes, anchored to the moving heads. Keep exactly the same closed mouth drawings from the first frame for all three seconds. Animate eyes, eyebrows, posture, hands and props only. The characters' mouths and jaws stay still. Background people and their mouth drawings remain entirely still.\nSCENE SUPPORT: No additional people; racks, dress form and mirror fill the costume room.\nKeep props as single solid consistent objects. No camera cuts, pans or zooms; no text, captions, labels or speech bubbles. Only a little incidental room/cloth sound if any; no vocal performance. No extra floating particle symbols in the source render; those are a separate finishing layer. End with the action complete and the character contrast clear.",
+  "family": "scene",
+  "productionStatus": "needs_revision",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "costume-fitting-ben-nico-001.webm",
+  "compatibleVideo": "costume-fitting-ben-nico-001.mp4",
+  "poster": "costume-fitting-ben-nico-001-poster.png",
+  "keyframe": "costume-fitting-ben-nico-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "637753f63e6f85587c55517ab84b48b804e9159f8aa3a9f4860fa42837255b3d"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "needs_revision",
+    "physicalStory": "needs_final_beat_review",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "Ben opens a surprised O mouth during the hop and again near the end; this violates the held-closed mouth brief. The crown also rises again after slipping, so the final comic hold could be clearer."
+    ],
+    "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+  },
+  "hashes": {
+    "webmSha256": "e5853ac242cb794b074bcbb96c82b3b13c785413ade00e909aff949bfd9f39c9",
+    "mp4Sha256": "5550e1fe478f1f305452274238246a7cc96c292b6d4dd88c5de58fabb9a095cf",
+    "posterSha256": "605364aee49ca252ba6c7755c7594810f65213de6045b5dbccb819781cedb4ee",
+    "keyframeSha256": "b8f32f6a53ebc4e547b40212e23df6d2b2ec9dbab9135d552eb6e45394f6ac0e"
+  },
+  "characterReferences": [
+    {
+      "characterId": "ben",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png"
+    },
+    {
+      "characterId": "nico",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png"
+    }
+  ],
+  "observedAction": "Ben hops and the crown drops over his eyes, then rises again; Nico considers the result with a chin stroke."
+}

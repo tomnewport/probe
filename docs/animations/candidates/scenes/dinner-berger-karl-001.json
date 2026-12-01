@@ -1,0 +1,98 @@
+{
+  "id": "dinner-berger-karl-001",
+  "title": "A modest toast",
+  "mood": "comedic",
+  "setting": "dinner_afterwards",
+  "characters": [
+    {
+      "characterId": "herr-berger",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "warm closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "karl",
+      "role": "reactor",
+      "comicFoil": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "friendly closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "herr-berger",
+  "reactor": "karl",
+  "action": "Herr Berger uses a grand two-handed flourish to lift the absurdly large stein in a silent celebratory toast. Karl looks at it, then calmly lifts his tiny espresso cup a few centimetres with one dry eyebrow lift. Hold the huge-versus-tiny contrast. No drinking, spills, mouth opening or lip motion.",
+  "extras": "A few small anonymous background diners with entirely static closed-mouth faces provide canteen atmosphere.",
+  "keyframeTaskId": "83a9cdfc-90dc-4315-992b-abc9db0d3f83",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "1e7675fe-35b2-458e-aead-ed2ae8d1d150",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second, single-shot moving reward illustration. Use the supplied opening image exactly for the two principal characters, all clothes and props, the full German opera-house setting and the flat block-colour drawing style. Locked camera; preserve the composition and background throughout. Tell one simple physical story with one acting character and one reacting character. 0.0\u20130.45 seconds: a small anticipation. 0.45\u20131.65 seconds: the main action. 1.65\u20132.55 seconds: the reaction. 2.55\u20133.0 seconds: a readable final settle.\nACTING: Herr Berger uses a grand two-handed flourish to lift the absurdly large stein in a silent celebratory toast. Karl looks at it, then calmly lifts his tiny espresso cup a few centimetres with one dry eyebrow lift. Hold the huge-versus-tiny contrast. No drinking, spills, mouth opening or lip motion.\nMOUTH DRAWINGS: herr-berger has one warm closed smile; karl has one friendly closed smile. These are fixed ink strokes, anchored to the moving heads. Keep exactly the same closed mouth drawings from the first frame for all three seconds. Animate eyes, eyebrows, posture, hands and props only. The characters' mouths and jaws stay still. Background people and their mouth drawings remain entirely still.\nSCENE SUPPORT: A few small anonymous background diners with entirely static closed-mouth faces provide canteen atmosphere.\nKeep props as single solid consistent objects. No camera cuts, pans or zooms; no text, captions, labels or speech bubbles. Only a little incidental room/cloth sound if any; no vocal performance. No extra floating particle symbols in the source render; those are a separate finishing layer. End with the action complete and the character contrast clear.",
+  "family": "scene",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "dinner-berger-karl-001.webm",
+  "compatibleVideo": "dinner-berger-karl-001.mp4",
+  "poster": "dinner-berger-karl-001-poster.png",
+  "keyframe": "dinner-berger-karl-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "a429c125703391e5f36bcd98ac2fde48b2d50eb58b0662741abc2397cb3ad038"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+  },
+  "hashes": {
+    "webmSha256": "28830f7b431d364d59da8de2f832bd27e0212fc95d859759bf6c18c81f9ca763",
+    "mp4Sha256": "97494c58efccc400f91cc57ae0c50598ae3fdb19cdd0596dd0b885324041c8a0",
+    "posterSha256": "14dea019371f631f2cf11cadf9c31bbebcf132156bd564adc406ca56793ab621",
+    "keyframeSha256": "0afe55919f48cdc73dfeabd55b09181bc6124746f8b2c10c6f38a5403ea14e7c"
+  },
+  "characterReferences": [
+    {
+      "characterId": "herr-berger",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png"
+    },
+    {
+      "characterId": "karl",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/karl-neutral.png"
+    }
+  ],
+  "observedAction": "Berger raises his enormous stein; Karl calmly answers with a tiny espresso cup."
+}
