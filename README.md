@@ -63,7 +63,7 @@ The app also requests persistent storage (`navigator.storage.persist()`) and sho
 
 ## App shell
 
-The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus, Phrasebook and Progress. Settings opens from the header. Screens are `section[data-screen]` elements in `index.html`; `src/shell/` shows the right one for the URL.
+The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus, Phrasebook and Progress. Settings opens from the header, and Speed (the minigames, `#/speed`) from Today. Like Settings, Speed is not a tab: it is pushed on top, so back returns to Today. Screens are `section[data-screen]` elements in `index.html`; `src/shell/` shows the right one for the URL.
 
 - Routes are in the URL hash (`#/syllabus`, `#/settings`; Today has none), so deep links load the precached `index.html` and work offline and on GitHub Pages. Only the first segment picks the screen, leaving room for nested routes such as `#/syllabus/<lesson id>`.
 - Back button, Android style: switching tabs replaces the history entry, so back from any tab goes to Today and back from Today leaves the app. Settings is pushed on top. A deep link gets Today inserted underneath it.
@@ -84,6 +84,7 @@ New versions are not activated automatically: the app shows a "Reload" prompt so
 - Goals are sized to the daily minutes setting (`dailyMinutes`, chosen in Settings: 15, 30, 45 or 60; default 30, the low end of the 30–60 min/day target), at `LESSON_MINUTES` (4) per lesson and `LISTENING_DRILL_MINUTES` (3) per drill, at least one. A lesson counts when its `completedAt` falls on today (local time); a listening drill is every `LISTENING_DRILL_ANSWERS` (10) listening answers (attempts with `exerciseType: 'listening'`) today.
 - The Learn card offers the first lesson in course order (track order, then lesson order) that isn't completed, and starts or continues it in one tap through `#/syllabus/<lesson id>`.
 - Speed drills and review sessions aren't built yet, so those cards say so instead of offering a start; the review count is real.
+- Once the goal is reached, a Bonus game card offers a minigame picked at random, kept for the rest of the day. The Speed drill card links to the Speed screen, where any game can be played.
 
 ## Typed answers
 
@@ -106,6 +107,14 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 ## Pattern variations
 
 `renderPatternLesson()` in `src/learn/pattern-variation.ts` runs a grammar lesson for one `GrammarPattern`. It opens on the pattern's title, explanation and its examples (German with English); "Start variations" replaces them with the variation prompts, one at a time in the typed-answer field (German). Any of a variation's listed `answers` is accepted. Each variation has an `id`, unique within its pattern and never changed once published; its card id is `<pattern id>:<variation id>`, so review history stays with the right variation when variations are added, removed or reordered. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the answer is shown until Continue (or Enter) and the prompt comes back `REQUEUE_GAP` (3) prompts later, using the flashcards' `FlashcardQueue`. The lesson ends only when every variation has been answered correctly. Content validation requires each grammar pattern to have 2–4 examples and 6–10 variations (`PATTERN_EXAMPLES`, `PATTERN_VARIATIONS` in `src/content/schema.ts`). It is not yet mounted in a lesson route.
+
+## Minigames
+
+Speed-mode bonus games live in `src/minigames/`. A game implements the `Minigame` interface (`minigame.ts`): an `id` (used in `#/speed/<id>`; never change it once published), a `title`, a `description`, and `start(ctx)`, which renders into `ctx.root` and returns an optional session whose `stop()` is called if the learner leaves mid-game. The context gives the game the shared content bundle (`ctx.content`, the same `content/bundle.json` the lessons use, so games need no content of their own), a `random` source, `addScore(points)` (negative to take points away) and `end()`.
+
+- Register a game by adding it to `MINIGAMES` in `registry.ts`. `pickRandomGame()` picks the bonus game.
+- `runMinigame()` (`runner.ts`) runs a round: it shows the score, and when the game calls `end()` it calls the reward hook (`onReward`, given to `mountSpeed()`) once with `{ gameId, score, endedAt }`, then shows the final score with Play again. Leaving mid-game stops the round without a reward. A round marks the lesson active, so the reload prompt waits.
+- `pickDistractors(answer, candidates, count)` (`distractors.ts`) picks decoys for multiple-choice games: the candidates closest to the answer by Levenshtein distance, after the typed-answer normalisation. The answer itself (in any spelling the grading rules accept) and repeated texts are never offered; ties are broken at random. Pass `text` to compare records (e.g. `(item) => item.de`).
 
 ## Phrasebook
 

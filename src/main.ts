@@ -5,6 +5,7 @@ import { createUpdatePrompt } from './shell/update-prompt'
 import type { PackManifest } from './content/packs'
 import type { ContentBundle } from './content/schema'
 import { openLearnerRepository } from './learner/idb'
+import { mountSpeed } from './minigames/speed'
 import { mountPhrasebook } from './phrasebook/phrasebook'
 import { mountProgress } from './progress/progress'
 import { mountSyllabus } from './syllabus/syllabus'
@@ -36,12 +37,16 @@ const phrasebook = mountPhrasebook({ root: $('phrasebook'), content, repo, base 
 // Progress: the speed metric, worked out from the attempts stored on the device.
 const progress = mountProgress({ root: $('progress'), repo })
 
-// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, and hash routes.
+// Speed: the minigames, reading the same content bundle. Reached from Today.
+const speed = mountSpeed({ root: $('speed'), win: window, content })
+
+// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, and hash routes.
 mountShell(document, window, (screen) => {
   void today.onScreen(screen)
   void syllabus.onScreen(screen)
   void phrasebook.onScreen(screen)
   void progress.onScreen(screen)
+  void speed.onScreen(screen)
 })
 
 // Connectivity indicator
