@@ -139,6 +139,8 @@ button,
 
 #packs { list-style: none; padding: 0; margin: 0; }
 #packs li { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.5rem 0; }
+.backup-controls,
+.backup-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
 button:disabled,
 button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .visually-hidden {

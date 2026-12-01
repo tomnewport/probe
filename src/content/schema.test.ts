@@ -135,6 +135,18 @@ describe('content schema', () => {
     expect(errorsFor((b) => (b.grammar[0].variations[0].id = 'vocab.atmen'))).toEqual([])
   })
 
+  it('notes a native-speaker check on a lesson as pending, or checked by someone on a date', () => {
+    const check = (nativeCheck: unknown) => errorsFor((b) => Object.assign(b.lessons[1], { nativeCheck }))
+    expect(check({ status: 'pending' })).toEqual([])
+    expect(check({ status: 'pending', notes: 'Waiting for a reviewer.' })).toEqual([])
+    expect(check({ status: 'checked', by: 'AB', date: '2026-12-01' })).toEqual([])
+    expect(check({ status: 'checked', by: 'AB' })).toEqual(['lessons.1.nativeCheck: a checked lesson needs "by" and "date"'])
+    expect(check({ status: 'checked', by: 'AB', date: '1 Dec 2026' })).toEqual([
+      expect.stringMatching(/^lessons\.1\.nativeCheck\.date:/),
+    ])
+    expect(check({ status: 'done' })).toEqual([expect.stringMatching(/^lessons\.1\.nativeCheck\.status:/)])
+  })
+
   it('marks audio as tts or recorded', () => {
     expect(errorsFor((b) => Object.assign(b.audio[0], { source: 'synth' }))).toEqual([
       expect.stringMatching(/^audio\.0\.source:/),

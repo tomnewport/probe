@@ -19,6 +19,7 @@ All course content lives in `content/bundle.json`, shaped by the schema in `src/
 
 - Every record has an `id` that is unique across the bundle. Never change or reuse an id once published: learner progress refers to it.
 - `version` is the content version. Increase it whenever published content changes.
+- A lesson's optional `nativeCheck` notes whether a native speaker has checked its German: `pending`, or `checked` with `by` and `date` (`YYYY-MM-DD`).
 
 ## Learner state
 
@@ -26,6 +27,13 @@ Progress, review schedules, attempts (with response times) and settings are stor
 
 - Every record has an `id` and an `updatedAt` (epoch ms, set on every write) so a later sync or import can merge record by record.
 - Schema changes are append-only migrations in `MIGRATIONS` (`src/learner/idb.ts`); the database version is the number of migrations.
+
+### Export and import
+
+Settings → Your progress exports every learner record to a JSON file (`probe-progress-<date>.json`) and imports one, e.g. when changing phones before sync exists. The file format is in `src/learner/backup.ts`: `format: "probe-progress"`, a format `version` (increase it, and keep reading older versions, whenever the file's shape changes), `exportedAt` and the records of each store.
+
+- Import validates the whole file first (`parseBackup`) and writes nothing until the learner confirms: **Merge** keeps the more recent copy of each record by `updatedAt` (this device's on a tie) plus records found on only one side; **Replace** deletes this device's records first.
+- Imported records keep their `updatedAt`. `LearnerRepository.importRecords` writes them in one transaction, so a failed import changes nothing.
 
 ### Review scheduling
 
@@ -67,7 +75,7 @@ New versions are not activated automatically: the app shows a "Reload" prompt so
 
 ## Typed answers
 
-Learn mode's typed answers use `renderTypedAnswer()` in `src/learn/typed-answer.ts`. The field has autocomplete, autocorrect, autocapitalize and spellcheck off, has no Submit button (the answer is accepted on the keystroke that makes it correct), and offers "I don't know" to reveal the answer. Tolerance rules are a pluggable `Matcher` returning `correct`, `almost` or `wrong`; only `correct` accepts while typing, and Enter commits the field and reports the matcher's verdict (`almost` or `wrong`), showing the answer. The default is the shared grading rules below.
+Learn mode's typed answers use `renderTypedAnswer()` in `src/learn/typed-answer.ts`. The field has autocomplete, autocorrect, autocapitalize and spellcheck off, has no Submit button (the answer is accepted on the keystroke that makes it correct), and offers "I don't know" to reveal the answer. A field holding only `.`, `!`, `?` or spaces is cleared as it is typed (text being edited is never rewritten), so the final punctuation of an answer that was already accepted (answers are listed with and without it) doesn't spill into the next card's field. Tolerance rules are a pluggable `Matcher` returning `correct`, `almost` or `wrong`; only `correct` accepts while typing, and Enter commits the field and reports the matcher's verdict (`almost` or `wrong`), showing the answer. The default is the shared grading rules below.
 
 ### Grading rules
 
@@ -96,3 +104,29 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 - The timer needs to know when the audio ends: `createAudioPlayer()` (and `speakGerman()`) return a promise that resolves when the word has finished playing, or when a newer word stops it.
 
 It is not yet mounted in a route or on the Today screen.
+
+## Ankommen track
+
+The `ankommen` track covers a guest singer's first day: the stage door (Pförtner), reading the Dispo and dealing with the KBB, in person and on the phone. Its lessons, in order: stage-door words, the stage-door conversation, Dispo words, KBB words, two KBB conversations (at the office, on the phone), first-day phrases, and two listening items.
+
+- Words and phrases are `vocab` items; phrases have `partOfSpeech: 'phrase'`, ids starting `phrase.`, and no final punctuation in German or English, so the typed answer is accepted as it is typed.
+- No accepted answer of an item may be a prefix of another (e.g. *guest* and *guest artist*): typed answers are accepted on the matching keystroke, so the longer form could never be typed in full. Only final punctuation may be added (grammar answers list `…Moment!` and `…Moment`), since the typed-answer field clears punctuation typed after an accepted answer. A test checks this across the whole bundle.
+- Each conversation lesson lists every node of one tree, root first; replies branch to the other nodes.
+- Listening items are `story` records with TTS audio whose transcript is the story text. The audio files aren't generated yet (#73), so the build warns that they are missing.
+- No native speaker has checked this track yet, so each lesson's `nativeCheck` is `pending`.
+
+## Grammar track
+
+The `grammatik` track teaches one pattern per lesson (a `grammar` lesson of one `GrammarPattern`), in theatre sentences, for learners with secure A2 German (#5). Concepts are ordered by what rehearsals need first:
+
+1. Sie-imperative (`grammatik.sie-imperativ`)
+2. Polite requests with Konjunktiv II: Könnten Sie …? Würden Sie …? Ich hätte gern … (`grammatik.hoefliche-bitten`)
+3. Dative after aus, bei, mit, nach, seit, von, zu (`grammatik.dativ-praepositionen`)
+4. Two-way prepositions with stage positions: auf die Bühne / auf der Bühne (`grammatik.wechselpraepositionen`)
+5. Indirect questions and subordinate clauses (Wissen Sie, wo …? weil, dass, wenn), not yet written
+6. Separable and reflexive verbs in instructions, not yet written
+7. Adjective endings in descriptions, not yet written
+8. Präteritum of common verbs, as used in notes and stories, not yet written
+9. Passive and zu-infinitives in schedules and notices, not yet written
+
+Variation prompts are in English, with the words to use in brackets, so that the expected answer is predictable. Every answer is also listed without its final punctuation. No native speaker has checked these lessons yet, so each lesson's `nativeCheck` is `pending`.
