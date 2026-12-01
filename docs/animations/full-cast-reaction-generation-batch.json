@@ -1,0 +1,1332 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "status": "generating",
+  "purpose": "Complete four common reaction intents across all ten Probe characters and correct three signature takes.",
+  "sourceReferenceCommit": "be2bc62b925f24e08bb57ec43f54c5442dff7d79",
+  "startingPRHead": "70ca9c73999c541ac87a41d276fdb837f21bcda2",
+  "keyframeModel": "grok-imagine-image-2",
+  "generationModel": "grok-imagine-1.5",
+  "expectedNewCommonReactions": 36,
+  "expectedSignatureCorrections": 3,
+  "runtimeApproved": false,
+  "existingPilots": [
+    {
+      "id": "reaction-vera-approval-001",
+      "characterId": "maestra-vera",
+      "intent": "approval"
+    },
+    {
+      "id": "reaction-klose-disapproval-001",
+      "characterId": "frau-klose",
+      "intent": "disapproval"
+    },
+    {
+      "id": "reaction-ines-time-ticking-001",
+      "characterId": "ines",
+      "intent": "time_ticking"
+    },
+    {
+      "id": "reaction-nico-teaching-001",
+      "characterId": "nico",
+      "intent": "teaching"
+    }
+  ],
+  "reactions": [
+    {
+      "id": "reaction-frau-klose-approval-001",
+      "family": "reaction",
+      "characterId": "frau-klose",
+      "name": "Frau Klose",
+      "intent": "approval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "a tiny heel lift, small approving nod and measured thumbs-up.",
+      "bodyEnergy": "restrained and dryly amused",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "heart",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/frau-klose-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Frau Klose. Short, rounded, pear-shaped silhouette; pale skin and a neat silver bob. Plum glasses and evening dress, teal scarf, gold earrings, cream pearls and black low shoes. Signature prop: small gold opera glasses. Keep her eyebrow and restrained smile recognisable. Personality: restrained and dryly amused. Mouth: one small warm closed smile, held unchanged. Figure centred, about 72% of image height. Feet planted, knees slightly ready to bend, free hand held as a relaxed fist near the waist ready to become a thumbs-up. Retain only one pair of gold opera glasses held motionless low at the waist. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a tiny heel lift, small approving nod and measured thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "43585de2-41f1-4edf-8236-156e14a6548d",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:32:29.201Z"
+    },
+    {
+      "id": "reaction-frau-klose-time-ticking-001",
+      "family": "reaction",
+      "characterId": "frau-klose",
+      "name": "Frau Klose",
+      "intent": "time_ticking",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+      "bodyEnergy": "restrained and dryly amused",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "clock",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/frau-klose-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Frau Klose. Short, rounded, pear-shaped silhouette; pale skin and a neat silver bob. Plum glasses and evening dress, teal scarf, gold earrings, cream pearls and black low shoes. Signature prop: small gold opera glasses. Keep her eyebrow and restrained smile recognisable. Personality: restrained and dryly amused. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "25701dcc-161c-4f92-8fc7-17bae1ceeae2",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:32:35.741Z"
+    },
+    {
+      "id": "reaction-frau-klose-teaching-001",
+      "family": "reaction",
+      "characterId": "frau-klose",
+      "name": "Frau Klose",
+      "intent": "teaching",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+      "bodyEnergy": "restrained and dryly amused",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "bulb",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/frau-klose-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Frau Klose. Short, rounded, pear-shaped silhouette; pale skin and a neat silver bob. Plum glasses and evening dress, teal scarf, gold earrings, cream pearls and black low shoes. Signature prop: small gold opera glasses. Keep her eyebrow and restrained smile recognisable. Personality: restrained and dryly amused. Mouth: one small encouraging closed smile, held unchanged. Use ONLY one precise pointing index finger. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "8938fef6-ea2e-4941-8f3d-a878eba648f2",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:32:39.589Z"
+    },
+    {
+      "id": "reaction-herr-berger-approval-001",
+      "family": "reaction",
+      "characterId": "herr-berger",
+      "name": "Herr Berger",
+      "intent": "approval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "a joyful small knee-bounce into an enthusiastic thumbs-up.",
+      "bodyEnergy": "warm and exuberant",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "heart",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Herr Berger. Tall, narrow silhouette; warm peach skin, bald head with fluffy grey side tufts and a large curled grey moustache. Cobalt suit and waistcoat, cream shirt, mustard bow tie and charcoal shoes. Signature prop: closed coral programme. Keep the programme with him when his hands are free to clap. Personality: warm and exuberant. Mouth: one small warm closed smile, held unchanged. Figure centred, about 72% of image height. Feet planted, knees slightly ready to bend, free hand held as a relaxed fist near the waist ready to become a thumbs-up. Retain only one closed coral programme tucked firmly under the other arm. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a joyful small knee-bounce into an enthusiastic thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "45ff0e3f-993b-4a08-ae6c-a7bb42b872fb",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:32:43.564Z"
+    },
+    {
+      "id": "reaction-herr-berger-disapproval-001",
+      "family": "reaction",
+      "characterId": "herr-berger",
+      "name": "Herr Berger",
+      "intent": "disapproval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+      "bodyEnergy": "warm and exuberant",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": null,
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Herr Berger. Tall, narrow silhouette; warm peach skin, bald head with fluffy grey side tufts and a large curled grey moustache. Cobalt suit and waistcoat, cream shirt, mustard bow tie and charcoal shoes. Signature prop: closed coral programme. Keep the programme with him when his hands are free to clap. Personality: warm and exuberant. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only one closed coral programme tucked firmly under the other arm. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed warm and exuberant: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "44b4faba-d10f-46dc-a2b7-28cc3f89824f",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:32:46.972Z"
+    },
+    {
+      "id": "reaction-herr-berger-time-ticking-001",
+      "family": "reaction",
+      "characterId": "herr-berger",
+      "name": "Herr Berger",
+      "intent": "time_ticking",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+      "bodyEnergy": "warm and exuberant",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "clock",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Herr Berger. Tall, narrow silhouette; warm peach skin, bald head with fluffy grey side tufts and a large curled grey moustache. Cobalt suit and waistcoat, cream shirt, mustard bow tie and charcoal shoes. Signature prop: closed coral programme. Keep the programme with him when his hands are free to clap. Personality: warm and exuberant. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "56eefabd-9d2b-4603-a39d-59e9df864f92",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:32:51.211Z"
+    },
+    {
+      "id": "reaction-herr-berger-teaching-001",
+      "family": "reaction",
+      "characterId": "herr-berger",
+      "name": "Herr Berger",
+      "intent": "teaching",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+      "bodyEnergy": "warm and exuberant",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "bulb",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Herr Berger. Tall, narrow silhouette; warm peach skin, bald head with fluffy grey side tufts and a large curled grey moustache. Cobalt suit and waistcoat, cream shirt, mustard bow tie and charcoal shoes. Signature prop: closed coral programme. Keep the programme with him when his hands are free to clap. Personality: warm and exuberant. Mouth: one small encouraging closed smile, held unchanged. Use ONLY a friendly pointing index finger. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "d6cbbf2a-3cde-450e-92cd-065f7370192a",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:32:54.761Z"
+    },
+    {
+      "id": "reaction-alex-approval-001",
+      "family": "reaction",
+      "characterId": "alex",
+      "name": "Alex",
+      "intent": "approval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "a short satisfied body bounce, one nod and a decisive thumbs-up.",
+      "bodyEnergy": "practical, patient and quietly deadpan",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "heart",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/alex-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Alex. Stocky, rounded build; medium brown skin, short dark curls and a mustard beanie. Charcoal headset and shirt, teal overalls with grey buckles, tool pocket and charcoal work boots. Signature prop: coiled coral cable with dark plug; a mustard-handled tool sits in the pocket. Personality: practical, patient and quietly deadpan. Mouth: one small warm closed smile, held unchanged. Figure centred, about 72% of image height. Feet planted, knees slightly ready to bend, free hand held as a relaxed fist near the waist ready to become a thumbs-up. Retain only no loose hand-held prop; keep the mustard beanie, headset and overall tool pocket. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a short satisfied body bounce, one nod and a decisive thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "81ee1ce3-1cb7-4bcd-a653-384e108be680",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:32:58.732Z"
+    },
+    {
+      "id": "reaction-alex-disapproval-001",
+      "family": "reaction",
+      "characterId": "alex",
+      "name": "Alex",
+      "intent": "disapproval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+      "bodyEnergy": "practical, patient and quietly deadpan",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": null,
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/alex-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Alex. Stocky, rounded build; medium brown skin, short dark curls and a mustard beanie. Charcoal headset and shirt, teal overalls with grey buckles, tool pocket and charcoal work boots. Signature prop: coiled coral cable with dark plug; a mustard-handled tool sits in the pocket. Personality: practical, patient and quietly deadpan. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only no loose hand-held prop; keep the mustard beanie, headset and overall tool pocket. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed practical, patient and quietly deadpan: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "93ddc210-bd1a-452c-907c-24e958bdbfd6",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:02.298Z"
+    },
+    {
+      "id": "reaction-alex-time-ticking-001",
+      "family": "reaction",
+      "characterId": "alex",
+      "name": "Alex",
+      "intent": "time_ticking",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+      "bodyEnergy": "practical, patient and quietly deadpan",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "clock",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/alex-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Alex. Stocky, rounded build; medium brown skin, short dark curls and a mustard beanie. Charcoal headset and shirt, teal overalls with grey buckles, tool pocket and charcoal work boots. Signature prop: coiled coral cable with dark plug; a mustard-handled tool sits in the pocket. Personality: practical, patient and quietly deadpan. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "fb3abff4-c3c0-49f3-b74f-1c22729e1453",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:05.951Z"
+    },
+    {
+      "id": "reaction-alex-teaching-001",
+      "family": "reaction",
+      "characterId": "alex",
+      "name": "Alex",
+      "intent": "teaching",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+      "bodyEnergy": "practical, patient and quietly deadpan",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "bulb",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/alex-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Alex. Stocky, rounded build; medium brown skin, short dark curls and a mustard beanie. Charcoal headset and shirt, teal overalls with grey buckles, tool pocket and charcoal work boots. Signature prop: coiled coral cable with dark plug; a mustard-handled tool sits in the pocket. Personality: practical, patient and quietly deadpan. Mouth: one small encouraging closed smile, held unchanged. Use ONLY one practical pointing index finger. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "f14d44c4-bde9-40d5-bbc8-fe8d0befecac",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:09.814Z"
+    },
+    {
+      "id": "reaction-maestra-vera-disapproval-001",
+      "family": "reaction",
+      "characterId": "maestra-vera",
+      "name": "Maestra Vera",
+      "intent": "disapproval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+      "bodyEnergy": "precise, buoyant and warmly demanding",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": null,
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/maestra-vera-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Maestra Vera. Slender silhouette; pale skin, dramatic swept-up silver quiff and gold stud earrings. Cobalt tailcoat and cropped trousers, cream buttoned shirt, coral socks and charcoal dress shoes. Signature prop: slim cream baton with a dark outline. Preserve the exaggerated hair silhouette. Personality: precise, buoyant and warmly demanding. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only one short cream baton held still in the lowered other hand. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed precise, buoyant and warmly demanding: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "86a16117-af7f-4a05-b6f9-108cd7f78ab0",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:13.690Z"
+    },
+    {
+      "id": "reaction-maestra-vera-time-ticking-001",
+      "family": "reaction",
+      "characterId": "maestra-vera",
+      "name": "Maestra Vera",
+      "intent": "time_ticking",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+      "bodyEnergy": "precise, buoyant and warmly demanding",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "clock",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/maestra-vera-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Maestra Vera. Slender silhouette; pale skin, dramatic swept-up silver quiff and gold stud earrings. Cobalt tailcoat and cropped trousers, cream buttoned shirt, coral socks and charcoal dress shoes. Signature prop: slim cream baton with a dark outline. Preserve the exaggerated hair silhouette. Personality: precise, buoyant and warmly demanding. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "c2ea25a1-c4e0-47f6-93ea-decbebda0d25",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:17.072Z"
+    },
+    {
+      "id": "reaction-maestra-vera-teaching-001",
+      "family": "reaction",
+      "characterId": "maestra-vera",
+      "name": "Maestra Vera",
+      "intent": "teaching",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+      "bodyEnergy": "precise, buoyant and warmly demanding",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "bulb",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/maestra-vera-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Maestra Vera. Slender silhouette; pale skin, dramatic swept-up silver quiff and gold stud earrings. Cobalt tailcoat and cropped trousers, cream buttoned shirt, coral socks and charcoal dress shoes. Signature prop: slim cream baton with a dark outline. Preserve the exaggerated hair silhouette. Personality: precise, buoyant and warmly demanding. Mouth: one small encouraging closed smile, held unchanged. Use ONLY one short cream baton, about head-sized in length, with its tip pointing viewer-upper-left. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "78f0cefc-6ca6-484b-99ae-c7eb71901ebf",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:22.918Z"
+    },
+    {
+      "id": "reaction-mira-approval-001",
+      "family": "reaction",
+      "characterId": "mira",
+      "name": "Mira",
+      "intent": "approval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "a light tiptoe bounce and a confident thumbs-up.",
+      "bodyEnergy": "prepared, quick-witted and approachable",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "heart",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/mira-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Mira. Young Black woman with dark brown skin, a large dark bun and gold stud earrings. Coral rehearsal top, mustard scarf, wide teal trousers and cream trainers with charcoal trim. Signature prop: plum vocal score with cream page edges. Keep her in everyday rehearsal clothes. Personality: prepared, quick-witted and approachable. Mouth: one small warm closed smile, held unchanged. Figure centred, about 72% of image height. Feet planted, knees slightly ready to bend, free hand held as a relaxed fist near the waist ready to become a thumbs-up. Retain only one closed plum vocal score tucked firmly under the other arm. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a light tiptoe bounce and a confident thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "7357ca9d-357e-4723-b7cf-5f602be72631",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:27.643Z"
+    },
+    {
+      "id": "reaction-mira-disapproval-001",
+      "family": "reaction",
+      "characterId": "mira",
+      "name": "Mira",
+      "intent": "disapproval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+      "bodyEnergy": "prepared, quick-witted and approachable",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": null,
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/mira-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Mira. Young Black woman with dark brown skin, a large dark bun and gold stud earrings. Coral rehearsal top, mustard scarf, wide teal trousers and cream trainers with charcoal trim. Signature prop: plum vocal score with cream page edges. Keep her in everyday rehearsal clothes. Personality: prepared, quick-witted and approachable. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only one closed plum vocal score tucked firmly under the other arm. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed prepared, quick-witted and approachable: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "7a277a1f-f7c9-4e93-a946-0aabe7de98f6",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:33.189Z"
+    },
+    {
+      "id": "reaction-mira-time-ticking-001",
+      "family": "reaction",
+      "characterId": "mira",
+      "name": "Mira",
+      "intent": "time_ticking",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+      "bodyEnergy": "prepared, quick-witted and approachable",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "clock",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/mira-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Mira. Young Black woman with dark brown skin, a large dark bun and gold stud earrings. Coral rehearsal top, mustard scarf, wide teal trousers and cream trainers with charcoal trim. Signature prop: plum vocal score with cream page edges. Keep her in everyday rehearsal clothes. Personality: prepared, quick-witted and approachable. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "fa54198b-3626-4a84-8a36-affae3ab6496",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:37.914Z"
+    },
+    {
+      "id": "reaction-mira-teaching-001",
+      "family": "reaction",
+      "characterId": "mira",
+      "name": "Mira",
+      "intent": "teaching",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+      "bodyEnergy": "prepared, quick-witted and approachable",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "bulb",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/mira-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Mira. Young Black woman with dark brown skin, a large dark bun and gold stud earrings. Coral rehearsal top, mustard scarf, wide teal trousers and cream trainers with charcoal trim. Signature prop: plum vocal score with cream page edges. Keep her in everyday rehearsal clothes. Personality: prepared, quick-witted and approachable. Mouth: one small encouraging closed smile, held unchanged. Use ONLY an encouraging pointing index finger. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "b4c63cad-ffa9-4662-a971-dfbae525a714",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:41.251Z"
+    },
+    {
+      "id": "reaction-ben-approval-001",
+      "family": "reaction",
+      "characterId": "ben",
+      "name": "Ben",
+      "intent": "approval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "a small warm chest-and-knee bounce into a broad gentle thumbs-up.",
+      "bodyEnergy": "gentle, dependable and warmly theatrical",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "heart",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Ben. Broad, round middle-aged man; fair peach skin, short ginger hair and a large rounded ginger beard. Mustard jumper, cobalt trousers and cream casual shoes with charcoal trim. Signature prop: absurdly large, lightweight opera crown with plum panels and simple gold trim. Personality: gentle, dependable and warmly theatrical. Mouth: one small warm closed smile, held unchanged. Figure centred, about 72% of image height. Feet planted, knees slightly ready to bend, free hand held as a relaxed fist near the waist ready to become a thumbs-up. Retain only one plum-and-gold opera crown safely tucked under the other arm. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a small warm chest-and-knee bounce into a broad gentle thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "5e9d8a64-987c-4ae7-98be-9138859c540d",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:45.982Z"
+    },
+    {
+      "id": "reaction-ben-disapproval-001",
+      "family": "reaction",
+      "characterId": "ben",
+      "name": "Ben",
+      "intent": "disapproval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+      "bodyEnergy": "gentle, dependable and warmly theatrical",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": null,
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Ben. Broad, round middle-aged man; fair peach skin, short ginger hair and a large rounded ginger beard. Mustard jumper, cobalt trousers and cream casual shoes with charcoal trim. Signature prop: absurdly large, lightweight opera crown with plum panels and simple gold trim. Personality: gentle, dependable and warmly theatrical. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only one plum-and-gold opera crown safely tucked under the other arm. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed gentle, dependable and warmly theatrical: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "d0645232-b6cb-4f31-8bbb-976ff7acad92",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:49.732Z"
+    },
+    {
+      "id": "reaction-ben-time-ticking-001",
+      "family": "reaction",
+      "characterId": "ben",
+      "name": "Ben",
+      "intent": "time_ticking",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+      "bodyEnergy": "gentle, dependable and warmly theatrical",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "clock",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Ben. Broad, round middle-aged man; fair peach skin, short ginger hair and a large rounded ginger beard. Mustard jumper, cobalt trousers and cream casual shoes with charcoal trim. Signature prop: absurdly large, lightweight opera crown with plum panels and simple gold trim. Personality: gentle, dependable and warmly theatrical. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "a60294cc-0dad-4704-8391-5f1cb925f5da",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:53.490Z"
+    },
+    {
+      "id": "reaction-ben-teaching-001",
+      "family": "reaction",
+      "characterId": "ben",
+      "name": "Ben",
+      "intent": "teaching",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+      "bodyEnergy": "gentle, dependable and warmly theatrical",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "bulb",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Ben. Broad, round middle-aged man; fair peach skin, short ginger hair and a large rounded ginger beard. Mustard jumper, cobalt trousers and cream casual shoes with charcoal trim. Signature prop: absurdly large, lightweight opera crown with plum panels and simple gold trim. Personality: gentle, dependable and warmly theatrical. Mouth: one small encouraging closed smile, held unchanged. Use ONLY one gentle pointing index finger. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "1d23e09e-d839-4a38-8116-ab1a757df71b",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:33:56.830Z"
+    },
+    {
+      "id": "reaction-nico-approval-001",
+      "family": "reaction",
+      "characterId": "nico",
+      "name": "Nico",
+      "intent": "approval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "a small curious bounce into an eager thumbs-up.",
+      "bodyEnergy": "curious, imaginative and lively",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "heart",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Nico. Lanky, slightly stooped adult; light olive skin, messy charcoal hair and round dark glasses. Loose plum jacket, coral scarf, teal trousers and charcoal shoes. Signature props: oversized mustard pencil and tiny cream spiral rehearsal notebook. Personality: curious, imaginative and lively. Mouth: one small warm closed smile, held unchanged. Figure centred, about 72% of image height. Feet planted, knees slightly ready to bend, free hand held as a relaxed fist near the waist ready to become a thumbs-up. Retain only ONE mustard pencil about head-sized in length, held still low in the other hand; omit the notebook. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a small curious bounce into an eager thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "e06a6229-5d97-486c-b47b-4cbfb9a7775c",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:00.881Z"
+    },
+    {
+      "id": "reaction-nico-disapproval-001",
+      "family": "reaction",
+      "characterId": "nico",
+      "name": "Nico",
+      "intent": "disapproval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+      "bodyEnergy": "curious, imaginative and lively",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": null,
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Nico. Lanky, slightly stooped adult; light olive skin, messy charcoal hair and round dark glasses. Loose plum jacket, coral scarf, teal trousers and charcoal shoes. Signature props: oversized mustard pencil and tiny cream spiral rehearsal notebook. Personality: curious, imaginative and lively. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only ONE mustard pencil about head-sized in length, held still low in the other hand; omit the notebook. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed curious, imaginative and lively: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "dbf16f51-06fa-42ef-af24-45ac23d7e6d4",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:04.481Z"
+    },
+    {
+      "id": "reaction-nico-time-ticking-001",
+      "family": "reaction",
+      "characterId": "nico",
+      "name": "Nico",
+      "intent": "time_ticking",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+      "bodyEnergy": "curious, imaginative and lively",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "clock",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Nico. Lanky, slightly stooped adult; light olive skin, messy charcoal hair and round dark glasses. Loose plum jacket, coral scarf, teal trousers and charcoal shoes. Signature props: oversized mustard pencil and tiny cream spiral rehearsal notebook. Personality: curious, imaginative and lively. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "f4992181-5509-44c5-bda3-a82a8af6cb1c",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:08.134Z"
+    },
+    {
+      "id": "reaction-ines-approval-001",
+      "family": "reaction",
+      "characterId": "ines",
+      "name": "Ines",
+      "intent": "approval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "a compact proud nod and small triumphant thumbs-up.",
+      "bodyEnergy": "brisk, attentive and reassuring",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "heart",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ines-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Ines. Sturdy middle-aged woman; medium brown skin, neat short dark undercut swept to one side and gold stud earrings. Charcoal headset with boom mic, teal utility jacket, charcoal top, cargo trousers and work boots. Signature prop: coral clipboard with cream clip. Keep her expression alert and approachable. Personality: brisk, attentive and reassuring. Mouth: one small warm closed smile, held unchanged. Figure centred, about 72% of image height. Feet planted, knees slightly ready to bend, free hand held as a relaxed fist near the waist ready to become a thumbs-up. Retain only one coral clipboard held still low in the other hand. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a compact proud nod and small triumphant thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "f649921c-0c9a-4803-a1a4-03f6d47859ad",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:12.263Z"
+    },
+    {
+      "id": "reaction-ines-disapproval-001",
+      "family": "reaction",
+      "characterId": "ines",
+      "name": "Ines",
+      "intent": "disapproval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+      "bodyEnergy": "brisk, attentive and reassuring",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": null,
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ines-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Ines. Sturdy middle-aged woman; medium brown skin, neat short dark undercut swept to one side and gold stud earrings. Charcoal headset with boom mic, teal utility jacket, charcoal top, cargo trousers and work boots. Signature prop: coral clipboard with cream clip. Keep her expression alert and approachable. Personality: brisk, attentive and reassuring. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only one coral clipboard held still low in the other hand. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed brisk, attentive and reassuring: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "53a4c48c-1bd6-4b93-9be6-adf2b6a9eb44",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:15.831Z"
+    },
+    {
+      "id": "reaction-ines-teaching-001",
+      "family": "reaction",
+      "characterId": "ines",
+      "name": "Ines",
+      "intent": "teaching",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+      "bodyEnergy": "brisk, attentive and reassuring",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "bulb",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ines-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Ines. Sturdy middle-aged woman; medium brown skin, neat short dark undercut swept to one side and gold stud earrings. Charcoal headset with boom mic, teal utility jacket, charcoal top, cargo trousers and work boots. Signature prop: coral clipboard with cream clip. Keep her expression alert and approachable. Personality: brisk, attentive and reassuring. Mouth: one small encouraging closed smile, held unchanged. Use ONLY one clear reassuring pointing index finger. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "85fc2cc0-8a75-4f04-ad6d-96700f688df2",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:19.121Z"
+    },
+    {
+      "id": "reaction-karl-approval-001",
+      "family": "reaction",
+      "characterId": "karl",
+      "name": "Karl",
+      "intent": "approval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "a small welcoming bounce and a friendly thumbs-up.",
+      "bodyEnergy": "friendly, discreet and gently amused",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "heart",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/karl-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Karl. Short, round older man; fair peach skin, bald head with white side tufts and a broad white moustache. Cobalt buttoned cardigan, cream shirt, mustard tie, charcoal trousers and charcoal shoes. Signature prop: large mustard-gold ring holding three keys. His half-closed eyes convey amused warmth. Personality: friendly, discreet and gently amused. Mouth: one small warm closed smile, held unchanged. Figure centred, about 72% of image height. Feet planted, knees slightly ready to bend, free hand held as a relaxed fist near the waist ready to become a thumbs-up. Retain only one gold ring with three keys held still low in the other hand. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a small welcoming bounce and a friendly thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "f1dd8662-5509-4846-bdc9-59451562f012",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:24.101Z"
+    },
+    {
+      "id": "reaction-karl-disapproval-001",
+      "family": "reaction",
+      "characterId": "karl",
+      "name": "Karl",
+      "intent": "disapproval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+      "bodyEnergy": "friendly, discreet and gently amused",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": null,
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/karl-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Karl. Short, round older man; fair peach skin, bald head with white side tufts and a broad white moustache. Cobalt buttoned cardigan, cream shirt, mustard tie, charcoal trousers and charcoal shoes. Signature prop: large mustard-gold ring holding three keys. His half-closed eyes convey amused warmth. Personality: friendly, discreet and gently amused. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only one gold ring with three keys held still low in the other hand. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed friendly, discreet and gently amused: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "67ba7fed-eab5-45f2-9d2c-d3f3d311ce71",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:27.665Z"
+    },
+    {
+      "id": "reaction-karl-time-ticking-001",
+      "family": "reaction",
+      "characterId": "karl",
+      "name": "Karl",
+      "intent": "time_ticking",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+      "bodyEnergy": "friendly, discreet and gently amused",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "clock",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/karl-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Karl. Short, round older man; fair peach skin, bald head with white side tufts and a broad white moustache. Cobalt buttoned cardigan, cream shirt, mustard tie, charcoal trousers and charcoal shoes. Signature prop: large mustard-gold ring holding three keys. His half-closed eyes convey amused warmth. Personality: friendly, discreet and gently amused. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "4be3dbc3-2718-476d-b626-f498847b60f2",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:31.334Z"
+    },
+    {
+      "id": "reaction-karl-teaching-001",
+      "family": "reaction",
+      "characterId": "karl",
+      "name": "Karl",
+      "intent": "teaching",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+      "bodyEnergy": "friendly, discreet and gently amused",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "bulb",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/karl-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Karl. Short, round older man; fair peach skin, bald head with white side tufts and a broad white moustache. Cobalt buttoned cardigan, cream shirt, mustard tie, charcoal trousers and charcoal shoes. Signature prop: large mustard-gold ring holding three keys. His half-closed eyes convey amused warmth. Personality: friendly, discreet and gently amused. Mouth: one small encouraging closed smile, held unchanged. Use ONLY one patient pointing index finger. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "a651c940-e7a2-4b33-886d-7ba0f489211d",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:34.967Z"
+    },
+    {
+      "id": "reaction-toni-approval-001",
+      "family": "reaction",
+      "characterId": "toni",
+      "name": "Toni",
+      "intent": "approval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "a playful little bounce, approving wink and thumbs-up.",
+      "bodyEnergy": "quick, tactful and quietly mischievous",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "heart",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/toni-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Toni. Short young adult woman; light brown skin, short wavy dark brown hair and oversized coral round glasses. Plum top, teal trousers and cream shoes with charcoal trim. Signature prop: large open mustard-edged vocal score with cream pages. Her face can peek above its top edge. Personality: quick, tactful and quietly mischievous. Mouth: one small warm closed smile, held unchanged. Figure centred, about 72% of image height. Feet planted, knees slightly ready to bend, free hand held as a relaxed fist near the waist ready to become a thumbs-up. Retain only one closed mustard-edged vocal score tucked firmly under the other arm. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a playful little bounce, approving wink and thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "2372711d-7152-485d-920a-f311585e1458",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:39.496Z"
+    },
+    {
+      "id": "reaction-toni-disapproval-001",
+      "family": "reaction",
+      "characterId": "toni",
+      "name": "Toni",
+      "intent": "disapproval",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+      "bodyEnergy": "quick, tactful and quietly mischievous",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": null,
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/toni-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Toni. Short young adult woman; light brown skin, short wavy dark brown hair and oversized coral round glasses. Plum top, teal trousers and cream shoes with charcoal trim. Signature prop: large open mustard-edged vocal score with cream pages. Her face can peek above its top edge. Personality: quick, tactful and quietly mischievous. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only one closed mustard-edged vocal score tucked firmly under the other arm. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed quick, tactful and quietly mischievous: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "9b51b056-b5bc-4a68-9c41-d87ab8efb81e",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:42.913Z"
+    },
+    {
+      "id": "reaction-toni-time-ticking-001",
+      "family": "reaction",
+      "characterId": "toni",
+      "name": "Toni",
+      "intent": "time_ticking",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+      "bodyEnergy": "quick, tactful and quietly mischievous",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "clock",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/toni-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Toni. Short young adult woman; light brown skin, short wavy dark brown hair and oversized coral round glasses. Plum top, teal trousers and cream shoes with charcoal trim. Signature prop: large open mustard-edged vocal score with cream pages. Her face can peek above its top edge. Personality: quick, tactful and quietly mischievous. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "7df6dc31-bf53-45ee-85fb-c603d5a323df",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:46.486Z"
+    },
+    {
+      "id": "reaction-toni-teaching-001",
+      "family": "reaction",
+      "characterId": "toni",
+      "name": "Toni",
+      "intent": "teaching",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": true,
+      "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+      "bodyEnergy": "quick, tactful and quietly mischievous",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "bulb",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/toni-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Toni. Short young adult woman; light brown skin, short wavy dark brown hair and oversized coral round glasses. Plum top, teal trousers and cream shoes with charcoal trim. Signature prop: large open mustard-edged vocal score with cream pages. Her face can peek above its top edge. Personality: quick, tactful and quietly mischievous. Mouth: one small encouraging closed smile, held unchanged. Use ONLY one knowing pointing index finger. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "outputDirectory": "candidates/reactions",
+      "keyframeTaskId": "187c144c-bf56-4495-8835-7ad40c2322af",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:49.883Z"
+    },
+    {
+      "id": "reaction-herr-berger-signature-002",
+      "family": "reaction",
+      "characterId": "herr-berger",
+      "name": "Herr Berger",
+      "intent": "signature",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A joyful compact two-step shuffle and two clear claps, with a fixed closed smile and a held final pose.",
+      "bodyEnergy": "warm and exuberant",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "small heart burst",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Herr Berger. Tall, narrow silhouette; warm peach skin, bald head with fluffy grey side tufts and a large curled grey moustache. Cobalt suit and waistcoat, cream shirt, mustard bow tie and charcoal shoes. Signature prop: closed coral programme. Keep the programme with him when his hands are free to clap. Centred full figure, knees slightly ready to bounce, both hands apart in front of the chest ready to clap. One closed coral programme stays securely tucked under an upper arm. One small warm CLOSED smile line sits below the moustache; this shape is fixed. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A joyful but compact two-step shuffle with two precise claps: .0-.1s anticipation; .15-.35s first knee/foot beat and one clap; .4-.6s second knee/foot beat and one clap; .65-1s settle and hold. Programme remains tucked under one arm. The moustache and warm closed mouth curve remain unchanged in every frame, including both claps. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "previousRenderTaskIds": [
+        "7a3428ea-5deb-4a17-a789-d530b0c3a40d"
+      ],
+      "previousRenderNotes": [
+        "Previous take opened the mouth during the dance."
+      ],
+      "outputDirectory": "candidates/signatures",
+      "outputBasename": "herr-berger-signature",
+      "posterFrameIndex": 18,
+      "keyframeTaskId": "1ddfcc0e-1a85-4457-ab4f-3c6df2a156d1",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:53.289Z"
+    },
+    {
+      "id": "reaction-ben-signature-002",
+      "family": "reaction",
+      "characterId": "ben",
+      "name": "Ben",
+      "intent": "signature",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "A planted body bounce, chest lift and ONE sustained rounded singing vowel, closing visibly before the final hold.",
+      "bodyEnergy": "gentle, dependable and warmly theatrical",
+      "mouthPlan": {
+        "mode": "sustained_vowel",
+        "shape": "one rounded O vowel",
+        "independentLipArticulation": false,
+        "timeline": [
+          {
+            "phase": "closed_start",
+            "fromMs": 0,
+            "toMs": 100
+          },
+          {
+            "phase": "open_once",
+            "fromMs": 100,
+            "toMs": 200
+          },
+          {
+            "phase": "hold_one_shape",
+            "fromMs": 200,
+            "toMs": 550
+          },
+          {
+            "phase": "close_once",
+            "fromMs": 550,
+            "toMs": 750
+          },
+          {
+            "phase": "closed_final_hold",
+            "fromMs": 750,
+            "toMs": 1000
+          }
+        ]
+      },
+      "particleCue": "three broad rising music notes",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Ben. Broad, round middle-aged man; fair peach skin, short ginger hair and a large rounded ginger beard. Mustard jumper, cobalt trousers and cream casual shoes with charcoal trim. Signature prop: absurdly large, lightweight opera crown with plum panels and simple gold trim. Centred broad full figure, feet firmly planted, chest ready to lift. One plum-and-gold crown is securely tucked under one arm. START with one small self-satisfied CLOSED smile inside the ginger beard, NO open mouth. Free hand relaxed. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Exactly ONE visual singing note, with a visible closing beat. .0-.1s the mouth is CLOSED while Ben plants his feet and lifts his chest. .1-.2s open ONCE into ONE rounded O vowel. .2-.55s HOLD that identical O for the sustained note: no jaw cycles or syllables. .55-.75s close the mouth ONCE back into the small closed smile. .75-1s HOLD the mouth fully CLOSED and the proud planted final pose. The final quarter-second must clearly show the CLOSED mouth. One simple body bounce only; crown stays a single solid object under the arm. No dialogue-like articulation, repeated mouth openings or extra gestures.",
+      "previousRenderTaskIds": [
+        "0b4612e2-6484-43ce-82bb-2ad63b85f178"
+      ],
+      "previousRenderNotes": [
+        "Previous take ended with the singing mouth still open."
+      ],
+      "outputDirectory": "candidates/signatures",
+      "outputBasename": "ben-signature",
+      "posterFrameIndex": 23,
+      "keyframeTaskId": "1d310dc9-e590-42bb-820e-90bb01dcf95d",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:34:56.841Z"
+    },
+    {
+      "id": "reaction-nico-signature-002",
+      "family": "reaction",
+      "characterId": "nico",
+      "name": "Nico",
+      "intent": "signature",
+      "status": "generating",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "action": "One small joyful hop and a short controlled pencil flourish, with exactly one rigid pencil and a closed smile.",
+      "bodyEnergy": "curious, imaginative and lively",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "curious closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "particleCue": "one light bulb and two small sparkles",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
+      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Nico. Lanky, slightly stooped adult; light olive skin, messy charcoal hair and round dark glasses. Loose plum jacket, coral scarf, teal trousers and charcoal shoes. Signature props: oversized mustard pencil and tiny cream spiral rehearsal notebook. Centred full figure with slightly bent knees ready for ONE little hop. One mustard pencil about head-sized in length is held in one hand, one graphite tip and one eraser clearly visible. Omit the notebook. The other hand rests at the side. One small curious CLOSED smile; pencil and face large enough to read at 64 px. ",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. One small joyful hop with ONE controlled 15-degree upward pencil flourish, then land and hold. .0-.15s slight knee anticipation; .15-.4s short hop and raise the pencil hand a little; .4-.65s soft landing; .65-1s hold the pleased stable final pose. Pencil remains ONE solid short object with ONE tip and ONE eraser. Do not spin, wave rapidly, duplicate, split or grow it. Keep the pencil separate from the face and fully inside the frame. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "previousRenderTaskIds": [
+        "eeca7585-28a6-4224-8a49-af0d578dd1b2"
+      ],
+      "previousRenderNotes": [
+        "Previous take briefly doubled the pencil."
+      ],
+      "outputDirectory": "candidates/signatures",
+      "outputBasename": "nico-signature",
+      "posterFrameIndex": 18,
+      "keyframeTaskId": "b5ceff00-91e4-40f1-bbf9-4aaf9a9b6f89",
+      "phase": "keyframe",
+      "keyframeSubmittedAt": "2026-12-01T21:35:00.355Z"
+    }
+  ],
+  "phase": "keyframes_queued"
+}
