@@ -62,8 +62,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a tiny heel lift, small approving nod and measured thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "43585de2-41f1-4edf-8236-156e14a6548d",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:32:29.201Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:32:29.201Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "ecc58a69-c1a8-4e6a-8e04-f193175e4126",
+      "motionSubmittedAt": "2026-12-01T21:38:35.490Z"
     },
     {
       "id": "reaction-frau-klose-time-ticking-001",
@@ -94,8 +102,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "25701dcc-161c-4f92-8fc7-17bae1ceeae2",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:32:35.741Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:32:35.741Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "a9d6cda6-6fe2-400c-a0b7-f81071c66bb0",
+      "motionSubmittedAt": "2026-12-01T21:38:39.784Z"
     },
     {
       "id": "reaction-frau-klose-teaching-001",
@@ -126,8 +142,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "8938fef6-ea2e-4941-8f3d-a878eba648f2",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:32:39.589Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:32:39.589Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "c2ff8b5b-9d0a-4bd7-8e47-3d6eb28f0f7d",
+      "motionSubmittedAt": "2026-12-01T21:38:43.326Z"
     },
     {
       "id": "reaction-herr-berger-approval-001",
@@ -158,8 +182,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a joyful small knee-bounce into an enthusiastic thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "45ff0e3f-993b-4a08-ae6c-a7bb42b872fb",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:32:43.564Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:32:43.564Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "c2a70c9a-e8b3-42b2-8751-98ac7008aff6",
+      "motionSubmittedAt": "2026-12-01T21:38:47.108Z"
     },
     {
       "id": "reaction-herr-berger-disapproval-001",
@@ -190,8 +222,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed warm and exuberant: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "44b4faba-d10f-46dc-a2b7-28cc3f89824f",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:32:46.972Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:32:46.972Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "67b20366-f82f-4104-a5a2-26c08b3c3b3e",
+      "motionSubmittedAt": "2026-12-01T21:38:50.622Z"
     },
     {
       "id": "reaction-herr-berger-time-ticking-001",
@@ -222,8 +262,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "56eefabd-9d2b-4603-a39d-59e9df864f92",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:32:51.211Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:32:51.211Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "1086bd5d-ed68-42da-83e1-cc844d00f49c",
+      "motionSubmittedAt": "2026-12-01T21:38:54.145Z"
     },
     {
       "id": "reaction-herr-berger-teaching-001",
@@ -254,8 +302,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "d6cbbf2a-3cde-450e-92cd-065f7370192a",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:32:54.761Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:32:54.761Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "ebd90d07-2a94-45fc-9b86-2b3ae5422461",
+      "motionSubmittedAt": "2026-12-01T21:38:57.768Z"
     },
     {
       "id": "reaction-alex-approval-001",
@@ -286,8 +342,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a short satisfied body bounce, one nod and a decisive thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "81ee1ce3-1cb7-4bcd-a653-384e108be680",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:32:58.732Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:32:58.732Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "5381ce1a-bb1b-49fd-bfd8-b35eda0d89c3",
+      "motionSubmittedAt": "2026-12-01T21:39:01.417Z"
     },
     {
       "id": "reaction-alex-disapproval-001",
@@ -318,8 +382,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed practical, patient and quietly deadpan: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "93ddc210-bd1a-452c-907c-24e958bdbfd6",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:02.298Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:02.298Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "493d20e3-99b3-40a8-8e5c-bba7fdcee9f6",
+      "motionSubmittedAt": "2026-12-01T21:39:05.303Z"
     },
     {
       "id": "reaction-alex-time-ticking-001",
@@ -350,8 +422,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "fb3abff4-c3c0-49f3-b74f-1c22729e1453",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:05.951Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:05.951Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "d9a0385e-6e6a-476a-9bca-0bda4d82927c",
+      "motionSubmittedAt": "2026-12-01T21:39:08.948Z"
     },
     {
       "id": "reaction-alex-teaching-001",
@@ -382,8 +462,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "f14d44c4-bde9-40d5-bbc8-fe8d0befecac",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:09.814Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:09.814Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "30e10a8d-310b-4da1-bdae-0f1976dfb873",
+      "motionSubmittedAt": "2026-12-01T21:39:12.669Z"
     },
     {
       "id": "reaction-maestra-vera-disapproval-001",
@@ -414,8 +502,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed precise, buoyant and warmly demanding: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "86a16117-af7f-4a05-b6f9-108cd7f78ab0",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:13.690Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:13.690Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "52c4b789-bc07-49de-bbfd-619c959fb721",
+      "motionSubmittedAt": "2026-12-01T21:39:16.097Z"
     },
     {
       "id": "reaction-maestra-vera-time-ticking-001",
@@ -446,8 +542,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "c2ea25a1-c4e0-47f6-93ea-decbebda0d25",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:17.072Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:17.072Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "963a71de-f5a3-4ff4-a550-18e39b8a2234",
+      "motionSubmittedAt": "2026-12-01T21:39:19.610Z"
     },
     {
       "id": "reaction-maestra-vera-teaching-001",
@@ -478,8 +582,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "78f0cefc-6ca6-484b-99ae-c7eb71901ebf",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:22.918Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:22.918Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "047dfab7-9221-4983-be61-1466886aa9d5",
+      "motionSubmittedAt": "2026-12-01T21:39:23.129Z"
     },
     {
       "id": "reaction-mira-approval-001",
@@ -510,8 +622,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a light tiptoe bounce and a confident thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "7357ca9d-357e-4723-b7cf-5f602be72631",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:27.643Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:27.643Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "325150c2-36d6-4fbd-9c1c-3f835fcd4335",
+      "motionSubmittedAt": "2026-12-01T21:39:26.787Z"
     },
     {
       "id": "reaction-mira-disapproval-001",
@@ -542,8 +662,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed prepared, quick-witted and approachable: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "7a277a1f-f7c9-4e93-a946-0aabe7de98f6",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:33.189Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:33.189Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "796efc08-984a-4427-bc25-1fc9089e49c5",
+      "motionSubmittedAt": "2026-12-01T21:39:31.153Z"
     },
     {
       "id": "reaction-mira-time-ticking-001",
@@ -574,8 +702,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "fa54198b-3626-4a84-8a36-affae3ab6496",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:37.914Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:37.914Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "20d3c747-d957-4860-a09c-e60ac19f1b24",
+      "motionSubmittedAt": "2026-12-01T21:39:34.742Z"
     },
     {
       "id": "reaction-mira-teaching-001",
@@ -606,8 +742,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "b4c63cad-ffa9-4662-a971-dfbae525a714",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:41.251Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:41.251Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "1a14b6b9-86b7-4411-bece-a7dd5a305756",
+      "motionSubmittedAt": "2026-12-01T21:39:38.575Z"
     },
     {
       "id": "reaction-ben-approval-001",
@@ -638,8 +782,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a small warm chest-and-knee bounce into a broad gentle thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "5e9d8a64-987c-4ae7-98be-9138859c540d",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:45.982Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:45.982Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "d8498af2-2663-4c3e-a087-1509a2b652a5",
+      "motionSubmittedAt": "2026-12-01T21:39:42.068Z"
     },
     {
       "id": "reaction-ben-disapproval-001",
@@ -670,8 +822,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed gentle, dependable and warmly theatrical: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "d0645232-b6cb-4f31-8bbb-976ff7acad92",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:49.732Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:49.732Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "45624036-d5ef-4bc8-a08f-8917bd76fc67",
+      "motionSubmittedAt": "2026-12-01T21:39:45.468Z"
     },
     {
       "id": "reaction-ben-time-ticking-001",
@@ -702,8 +862,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "a60294cc-0dad-4704-8391-5f1cb925f5da",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:53.490Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:53.490Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "f2824870-e487-4f48-a11b-b8a80c3526c9",
+      "motionSubmittedAt": "2026-12-01T21:39:51.518Z"
     },
     {
       "id": "reaction-ben-teaching-001",
@@ -734,8 +902,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "1d23e09e-d839-4a38-8116-ab1a757df71b",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:33:56.830Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:33:56.830Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "d615705a-846c-458f-881a-314b31ff9ed4",
+      "motionSubmittedAt": "2026-12-01T21:39:55.306Z"
     },
     {
       "id": "reaction-nico-approval-001",
@@ -766,8 +942,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a small curious bounce into an eager thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "e06a6229-5d97-486c-b47b-4cbfb9a7775c",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:00.881Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:00.881Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "9ce7bd06-688f-4539-b47d-eb82f74016ae",
+      "motionSubmittedAt": "2026-12-01T21:39:58.878Z"
     },
     {
       "id": "reaction-nico-disapproval-001",
@@ -798,8 +982,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed curious, imaginative and lively: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "dbf16f51-06fa-42ef-af24-45ac23d7e6d4",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:04.481Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:04.481Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "e44bdcfe-920f-4862-89bb-9d0eddf85e6f",
+      "motionSubmittedAt": "2026-12-01T21:40:02.523Z"
     },
     {
       "id": "reaction-nico-time-ticking-001",
@@ -830,8 +1022,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "f4992181-5509-44c5-bda3-a82a8af6cb1c",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:08.134Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:08.134Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "7aa93b0b-cb25-48aa-9832-42808492ee45",
+      "motionSubmittedAt": "2026-12-01T21:40:06.534Z"
     },
     {
       "id": "reaction-ines-approval-001",
@@ -862,8 +1062,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a compact proud nod and small triumphant thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "f649921c-0c9a-4803-a1a4-03f6d47859ad",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:12.263Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:12.263Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "c9f25a89-b9b5-46f5-bc6d-6aca5ab4b559",
+      "motionSubmittedAt": "2026-12-01T21:40:10.184Z"
     },
     {
       "id": "reaction-ines-disapproval-001",
@@ -894,8 +1102,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed brisk, attentive and reassuring: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "53a4c48c-1bd6-4b93-9be6-adf2b6a9eb44",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:15.831Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:15.831Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "b78fd5e4-7c96-476a-8338-67ef3990126a",
+      "motionSubmittedAt": "2026-12-01T21:40:13.998Z"
     },
     {
       "id": "reaction-ines-teaching-001",
@@ -926,8 +1142,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "85fc2cc0-8a75-4f04-ad6d-96700f688df2",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:19.121Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:19.121Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "67a99081-da1c-4eed-9b08-edcf61534843",
+      "motionSubmittedAt": "2026-12-01T21:40:17.901Z"
     },
     {
       "id": "reaction-karl-approval-001",
@@ -958,8 +1182,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a small welcoming bounce and a friendly thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "f1dd8662-5509-4846-bdc9-59451562f012",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:24.101Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:24.101Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "be73053e-42d0-4c15-b5ac-f18f7d7a6c4b",
+      "motionSubmittedAt": "2026-12-01T21:40:22.189Z"
     },
     {
       "id": "reaction-karl-disapproval-001",
@@ -990,8 +1222,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed friendly, discreet and gently amused: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "67ba7fed-eab5-45f2-9d2c-d3f3d311ce71",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:27.665Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:27.665Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "178db438-cf07-41ac-83bd-035bd611cd26",
+      "motionSubmittedAt": "2026-12-01T21:40:25.832Z"
     },
     {
       "id": "reaction-karl-time-ticking-001",
@@ -1022,8 +1262,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "4be3dbc3-2718-476d-b626-f498847b60f2",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:31.334Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:31.334Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "06b2583c-d16d-4a5d-bd13-f12bb1cac203",
+      "motionSubmittedAt": "2026-12-01T21:40:29.628Z"
     },
     {
       "id": "reaction-karl-teaching-001",
@@ -1054,8 +1302,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "a651c940-e7a2-4b33-886d-7ba0f489211d",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:34.967Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:34.967Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "7418f1f2-b988-432e-9387-ab7cb99c9fc5",
+      "motionSubmittedAt": "2026-12-01T21:40:33.933Z"
     },
     {
       "id": "reaction-toni-approval-001",
@@ -1086,8 +1342,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a playful little bounce, approving wink and thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "2372711d-7152-485d-920a-f311585e1458",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:39.496Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:39.496Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "6dbc7f12-f0a7-4090-be63-91ecd7d16976",
+      "motionSubmittedAt": "2026-12-01T21:40:38.731Z"
     },
     {
       "id": "reaction-toni-disapproval-001",
@@ -1118,8 +1382,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed quick, tactful and quietly mischievous: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "9b51b056-b5bc-4a68-9c41-d87ab8efb81e",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:42.913Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:42.913Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "786208cc-6312-4a7d-a359-89516a2cdc9d",
+      "motionSubmittedAt": "2026-12-01T21:40:42.581Z"
     },
     {
       "id": "reaction-toni-time-ticking-001",
@@ -1150,8 +1422,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "7df6dc31-bf53-45ee-85fb-c603d5a323df",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:46.486Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:46.486Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "abfc2359-a5f3-45b6-a3a1-54b765a93de2",
+      "motionSubmittedAt": "2026-12-01T21:40:46.421Z"
     },
     {
       "id": "reaction-toni-teaching-001",
@@ -1182,8 +1462,16 @@
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "outputDirectory": "candidates/reactions",
       "keyframeTaskId": "187c144c-bf56-4495-8835-7ad40c2322af",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:49.883Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:49.883Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "e3d51325-dfde-433f-bbba-7f6d7de0268d",
+      "motionSubmittedAt": "2026-12-01T21:40:50.927Z"
     },
     {
       "id": "reaction-herr-berger-signature-002",
@@ -1210,7 +1498,7 @@
       },
       "particleCue": "small heart burst",
       "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
-      "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Herr Berger. Tall, narrow silhouette; warm peach skin, bald head with fluffy grey side tufts and a large curled grey moustache. Cobalt suit and waistcoat, cream shirt, mustard bow tie and charcoal shoes. Signature prop: closed coral programme. Keep the programme with him when his hands are free to clap. Centred full figure, knees slightly ready to bounce, both hands apart in front of the chest ready to clap. One closed coral programme stays securely tucked under an upper arm. One small warm CLOSED smile line sits below the moustache; this shape is fixed. ",
+      "keyframePrompt": "Edit @input ONLY in the hands and placement of the coral programme. Keep exactly the same character, face, bald head, grey side tufts, moustache, closed smile, outfit, proportions, full-body composition and flat drawing. Tuck the CLOSED CORAL PROGRAMME firmly UNDER HIS LEFT UPPER ARM, pressed between the upper arm and the side of his ribs. The programme is NOT held in either hand. Both hands are EMPTY and visibly free, raised apart in front of his chest with palms facing each other, ready to clap. There is a clear gap between the two hands. Exactly two arms and two hands. Keep the mouth one small fixed closed smile under the moustache. Same perfectly uniform pale-grey backdrop. Do not add text, particles or other props.",
       "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A joyful but compact two-step shuffle with two precise claps: .0-.1s anticipation; .15-.35s first knee/foot beat and one clap; .4-.6s second knee/foot beat and one clap; .65-1s settle and hold. Programme remains tucked under one arm. The moustache and warm closed mouth curve remain unchanged in every frame, including both claps. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
       "previousRenderTaskIds": [
         "7a3428ea-5deb-4a17-a789-d530b0c3a40d"
@@ -1221,9 +1509,27 @@
       "outputDirectory": "candidates/signatures",
       "outputBasename": "herr-berger-signature",
       "posterFrameIndex": 18,
-      "keyframeTaskId": "1ddfcc0e-1a85-4457-ab4f-3c6df2a156d1",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:53.289Z"
+      "keyframeTaskId": "44161edb-a5a6-4881-bc44-eb3f220280e2",
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:53.289Z",
+      "previousKeyframeTaskIds": [
+        "1ddfcc0e-1a85-4457-ab4f-3c6df2a156d1"
+      ],
+      "keyframeCorrectionPrompt": "Edit @input ONLY in the hands and placement of the coral programme. Keep exactly the same character, face, bald head, grey side tufts, moustache, closed smile, outfit, proportions, full-body composition and flat drawing. Tuck the CLOSED CORAL PROGRAMME firmly UNDER HIS LEFT UPPER ARM, pressed between the upper arm and the side of his ribs. The programme is NOT held in either hand. Both hands are EMPTY and visibly free, raised apart in front of his chest with palms facing each other, ready to clap. There is a clear gap between the two hands. Exactly two arms and two hands. Keep the mouth one small fixed closed smile under the moustache. Same perfectly uniform pale-grey backdrop. Do not add text, particles or other props.",
+      "initialKeyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Herr Berger. Tall, narrow silhouette; warm peach skin, bald head with fluffy grey side tufts and a large curled grey moustache. Cobalt suit and waistcoat, cream shirt, mustard bow tie and charcoal shoes. Signature prop: closed coral programme. Keep the programme with him when his hands are free to clap. Centred full figure, knees slightly ready to bounce, both hands apart in front of the chest ready to clap. One closed coral programme stays securely tucked under an upper arm. One small warm CLOSED smile line sits below the moustache; this shape is fixed. ",
+      "keyframeInputs": [
+        {
+          "taskId": "1ddfcc0e-1a85-4457-ab4f-3c6df2a156d1",
+          "tag": "input"
+        }
+      ],
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Enlarged review of corrected programme-under-upper-arm pose, both empty hands, identity and closed mouth.",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "b98eea39-6881-4dde-8035-9430c1e18419",
+      "motionSubmittedAt": "2026-12-01T21:43:39.068Z"
     },
     {
       "id": "reaction-ben-signature-002",
@@ -1284,8 +1590,16 @@
       "outputBasename": "ben-signature",
       "posterFrameIndex": 23,
       "keyframeTaskId": "1d310dc9-e590-42bb-820e-90bb01dcf95d",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:34:56.841Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:34:56.841Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "f5144cae-25a3-46ef-8e07-5e6572234597",
+      "motionSubmittedAt": "2026-12-01T21:40:54.973Z"
     },
     {
       "id": "reaction-nico-signature-002",
@@ -1324,9 +1638,17 @@
       "outputBasename": "nico-signature",
       "posterFrameIndex": 18,
       "keyframeTaskId": "b5ceff00-91e4-40f1-bbf9-4aaf9a9b6f89",
-      "phase": "keyframe",
-      "keyframeSubmittedAt": "2026-12-01T21:35:00.355Z"
+      "phase": "motion",
+      "keyframeSubmittedAt": "2026-12-01T21:35:00.355Z",
+      "keyframeReview": {
+        "status": "agent_pose_reviewed",
+        "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+        "mouth": "closed_starting_contour",
+        "userStyleAcceptance": "pending"
+      },
+      "sourceTaskId": "2c234f8c-14c8-4b9d-bd6c-10beeb7d8e4a",
+      "motionSubmittedAt": "2026-12-01T21:40:59.253Z"
     }
   ],
-  "phase": "keyframes_queued"
+  "phase": "motion_queued"
 }
