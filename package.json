@@ -9,7 +9,8 @@
     "engrave": "node scripts/engrave.ts",
     "test": "vitest run",
     "preview": "vite preview",
-    "icons": "pwa-assets-generator"
+    "icons": "pwa-assets-generator",
+    "tts": "node scripts/tts.mjs"
   },
   "engines": {
     "node": ">=22.18.0"

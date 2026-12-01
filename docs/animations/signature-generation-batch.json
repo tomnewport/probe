@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "purpose": "Generation, finishing and review record for ten candidate signatures. This is not a runtime asset registry.",
+  "sourceGeneration": "complete",
+  "repositoryMediaUpload": "complete",
+  "runtimeApproved": false,
+  "generationModel": "grok-imagine-1.5",
+  "sourceReferenceCommit": "be2bc62b925f24e08bb57ec43f54c5442dff7d79",
+  "formatVerifiedBeforeDisconnect": {
+    "count": 10,
+    "width": 512,
+    "height": 512,
+    "durationMs": 1000,
+    "fps": 24,
+    "frameCount": 24,
+    "codec": "vp9",
+    "transparentBackground": true,
+    "audio": false,
+    "alphaDecoded": true,
+    "bounds": "Contained subject and particle bounds on all frames."
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "method": "edge-connected-neutral-background-v1",
+    "normalization": "Whole-frame scale and placement only.",
+    "particles": "Separately composited flat illustrated symbols.",
+    "alphaAttemptsUsed": false,
+    "alphaAttemptNotes": "Several automatic cutouts lost subjects or props. Final local exports instead matte the intact neutral-background source frames."
+  },
+  "review": {
+    "method": "Frame-sequence and light/dark composite inspection; complete human playback and style acceptance pending.",
+    "knownRevisionCharacterIds": [
+      "herr-berger",
+      "ben",
+      "nico"
+    ],
+    "mouthOrStyleNotes": "Mira uses a wider vowel with later onset than the exact O-vowel brief. Review the rest at 64\u201396 px before approval."
+  },
+  "characters": [
+    {
+      "characterId": "frau-klose",
+      "name": "Frau Klose",
+      "sourceTaskId": "74991a89-746a-4800-93cd-4800b84c4f18",
+      "alphaAttemptTaskId": "267f1d2c-8475-4fa4-ba7d-8bd894bb907b",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/frau-klose-neutral.png",
+      "action": "Raise opera glasses with a small shoulder sway, inspect and lower with a critical eyebrow.",
+      "bodyEnergy": "restrained",
+      "particleCue": "One subtle glint.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small asymmetric closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "status": "rendered_needs_review",
+      "reviewNotes": [],
+      "video": "candidates/signatures/frau-klose-signature.webm",
+      "poster": "candidates/signatures/frau-klose-signature.png",
+      "metadata": "candidates/signatures/frau-klose-signature.json"
+    },
+    {
+      "characterId": "herr-berger",
+      "name": "Herr Berger",
+      "sourceTaskId": "7a3428ea-5deb-4a17-a789-d530b0c3a40d",
+      "alphaAttemptTaskId": "7b5cedf7-c7ad-4d64-ae7a-c1727ba9aeea",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
+      "action": "Delighted two-step shuffle and two claps with the programme tucked under an arm.",
+      "bodyEnergy": "exuberant",
+      "particleCue": "Small heart burst.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "status": "needs_revision",
+      "reviewNotes": [
+        "Mouth opens during the dance; fails the held-closed policy."
+      ],
+      "video": "candidates/signatures/herr-berger-signature.webm",
+      "poster": "candidates/signatures/herr-berger-signature.png",
+      "metadata": "candidates/signatures/herr-berger-signature.json"
+    },
+    {
+      "characterId": "alex",
+      "name": "Alex",
+      "sourceTaskId": "7e52f4c0-2fbc-4cc3-9e09-18225bf55f00",
+      "alphaAttemptTaskId": "62cd43f1-3844-4de9-bbcd-fe4fa85f3a16",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/alex-neutral.png",
+      "action": "Flip the stage-control switch and make a satisfied small hop as its indicator lights.",
+      "bodyEnergy": "lively",
+      "particleCue": "Two lightning bolts.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "deadpan closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "status": "rendered_needs_review",
+      "reviewNotes": [],
+      "video": "candidates/signatures/alex-signature.webm",
+      "poster": "candidates/signatures/alex-signature.png",
+      "metadata": "candidates/signatures/alex-signature.json"
+    },
+    {
+      "characterId": "maestra-vera",
+      "name": "Maestra Vera",
+      "sourceTaskId": "811a1f30-cba4-49d0-9bba-f03ed7a7e658",
+      "alphaAttemptTaskId": "f5ad4a6c-d175-4510-b34d-e0c2b3bdc027",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/maestra-vera-neutral.png",
+      "action": "Buoyant conductor bounce, baton upbeat and decisive cut-off.",
+      "bodyEnergy": "buoyant",
+      "particleCue": "Two music notes.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "focused closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "status": "rendered_needs_review",
+      "reviewNotes": [],
+      "video": "candidates/signatures/maestra-vera-signature.webm",
+      "poster": "candidates/signatures/maestra-vera-signature.png",
+      "metadata": "candidates/signatures/maestra-vera-signature.json"
+    },
+    {
+      "characterId": "mira",
+      "name": "Mira",
+      "sourceTaskId": "c32be35a-f52a-4e4a-8d44-3bfb5d1d38b0",
+      "alphaAttemptTaskId": "882c3e6d-4745-440a-b998-86c5eecd94f8",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/mira-neutral.png",
+      "action": "Bounce onto tiptoes, lift the chest and sustain one high operatic note.",
+      "bodyEnergy": "buoyant",
+      "particleCue": "Three rising music notes.",
+      "mouthPlan": {
+        "mode": "sustained_vowel",
+        "shape": "one rounded O vowel",
+        "independentLipArticulation": false,
+        "timeline": [
+          {
+            "phase": "open_once",
+            "fromMs": 0,
+            "toMs": 150
+          },
+          {
+            "phase": "hold_one_shape",
+            "fromMs": 150,
+            "toMs": 850
+          },
+          {
+            "phase": "close_once",
+            "fromMs": 850,
+            "toMs": 1000
+          }
+        ]
+      },
+      "status": "rendered_needs_review",
+      "reviewNotes": [
+        "One open-hold-close singing phrase, with later onset and a wider vowel than the precisely rounded O brief."
+      ],
+      "video": "candidates/signatures/mira-signature.webm",
+      "poster": "candidates/signatures/mira-signature.png",
+      "metadata": "candidates/signatures/mira-signature.json"
+    },
+    {
+      "characterId": "ben",
+      "name": "Ben",
+      "sourceTaskId": "0b4612e2-6484-43ce-82bb-2ad63b85f178",
+      "alphaAttemptTaskId": "a6286f56-499a-43e0-bbc5-5affe75fdfa0",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png",
+      "action": "Plant the feet with a body bounce, puff the chest and sustain one bass note.",
+      "bodyEnergy": "exuberant",
+      "particleCue": "Three broad rising music notes.",
+      "mouthPlan": {
+        "mode": "sustained_vowel",
+        "shape": "one rounded O vowel",
+        "independentLipArticulation": false,
+        "timeline": [
+          {
+            "phase": "open_once",
+            "fromMs": 0,
+            "toMs": 150
+          },
+          {
+            "phase": "hold_one_shape",
+            "fromMs": 150,
+            "toMs": 850
+          },
+          {
+            "phase": "close_once",
+            "fromMs": 850,
+            "toMs": 1000
+          }
+        ]
+      },
+      "status": "needs_revision",
+      "reviewNotes": [
+        "Sustains one sung vowel but the last frame is still open; closing beat is missing."
+      ],
+      "video": "candidates/signatures/ben-signature.webm",
+      "poster": "candidates/signatures/ben-signature.png",
+      "metadata": "candidates/signatures/ben-signature.json"
+    },
+    {
+      "characterId": "nico",
+      "name": "Nico",
+      "sourceTaskId": "eeca7585-28a6-4224-8a49-af0d578dd1b2",
+      "alphaAttemptTaskId": "7bf2d1ff-419f-46b2-aed3-7980ada3e4a3",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
+      "action": "One small joyful leap with an oversized-pencil flourish.",
+      "bodyEnergy": "exuberant",
+      "particleCue": "One light bulb and two sparkles.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "curious closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "status": "needs_revision",
+      "reviewNotes": [
+        "Pencil briefly doubles during the flourish."
+      ],
+      "video": "candidates/signatures/nico-signature.webm",
+      "poster": "candidates/signatures/nico-signature.png",
+      "metadata": "candidates/signatures/nico-signature.json"
+    },
+    {
+      "characterId": "ines",
+      "name": "Ines",
+      "sourceTaskId": "e05fd7a5-1d7e-4713-8afd-0983ef79b6a8",
+      "alphaAttemptTaskId": "05bac778-40e7-4e29-b8be-92e78e3727ee",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ines-neutral.png",
+      "action": "Brisk weight shift, listen at the headset and raise a precise standby finger.",
+      "bodyEnergy": "brisk",
+      "particleCue": "None.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "neutral closed line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "status": "rendered_needs_review",
+      "reviewNotes": [],
+      "video": "candidates/signatures/ines-signature.webm",
+      "poster": "candidates/signatures/ines-signature.png",
+      "metadata": "candidates/signatures/ines-signature.json"
+    },
+    {
+      "characterId": "karl",
+      "name": "Karl",
+      "sourceTaskId": "da1a10fb-2bac-45bb-89b7-f753c0bad296",
+      "alphaAttemptTaskId": "8da85cfb-889e-424e-ad82-c78783b32e14",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/karl-neutral.png",
+      "action": "Welcoming bounce, one key-ring swing and a nod.",
+      "bodyEnergy": "buoyant",
+      "particleCue": "Two small key glints.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "friendly closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "status": "rendered_needs_review",
+      "reviewNotes": [],
+      "video": "candidates/signatures/karl-signature.webm",
+      "poster": "candidates/signatures/karl-signature.png",
+      "metadata": "candidates/signatures/karl-signature.json"
+    },
+    {
+      "characterId": "toni",
+      "name": "Toni",
+      "sourceTaskId": "375cd1e2-7f8c-412f-a972-8bbe20e13bae",
+      "alphaAttemptTaskId": "2054dd00-f93f-41f7-ba0b-7c456e638819",
+      "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/toni-neutral.png",
+      "action": "Pop up over the open score and turn one page.",
+      "bodyEnergy": "lively",
+      "particleCue": "One small light bulb.",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "status": "rendered_needs_review",
+      "reviewNotes": [],
+      "video": "candidates/signatures/toni-signature.webm",
+      "poster": "candidates/signatures/toni-signature.png",
+      "metadata": "candidates/signatures/toni-signature.json"
+    }
+  ],
+  "finishingStatus": "complete",
+  "delivery": {
+    "directory": "docs/animations/candidates/signatures",
+    "gallery": "candidates/signatures/index.html",
+    "preview": "candidates/signatures/signature-moves-preview.mp4",
+    "batchIndex": "candidates/signatures/batch.json",
+    "finishingScript": "tools/finish_signatures.py",
+    "filesPerCharacter": [
+      "<characterId>-signature.webm",
+      "<characterId>-signature.png",
+      "<characterId>-signature.json"
+    ]
+  }
+}

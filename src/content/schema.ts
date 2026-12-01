@@ -23,8 +23,13 @@ export const AudioClip = z.strictObject({
   /** Path relative to the content root, e.g. `audio/ankommen/pfoertner-01.mp3`. */
   file: Text,
   source: z.enum(['tts', 'recorded']),
-  /** What is said, in German. */
+  /** What is said, in German. For `tts` clips, the text the generator speaks. */
   transcript: Text.optional(),
+  /**
+   * Who speaks a `tts` clip (e.g. an authored spoken reward): a cast character id from
+   * `docs/characters`. Picks that character's voice.
+   */
+  characterId: Id.optional(),
 })
 
 /** A vocabulary item or set phrase, practised as typed flashcards in both directions. */
@@ -89,8 +94,10 @@ export const MODEL_ANSWERS = { min: 2 } as const
 /** One prompt in a conversation tree, with model answers and optional branches. */
 export const ConversationNode = z.strictObject({
   id: Id,
-  /** Who is speaking, e.g. "KBB", "Pförtner". */
+  /** Who is speaking, e.g. "KBB", "Pförtner". Matched against the cast's speaker aliases for the voice. */
   speaker: Text,
+  /** The cast character speaking (`docs/characters`), when the speaker label alone shouldn't decide the voice. */
+  characterId: Id.optional(),
   prompt: Text,
   translation: Text.optional(),
   audioId: Id.optional(),

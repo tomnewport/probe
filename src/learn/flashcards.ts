@@ -6,6 +6,7 @@
  */
 import type { VocabItem } from '../content/schema'
 import type { Attempt } from '../learner/repository'
+import { germanForm } from './german-form'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from './first-exposure'
 import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
 
@@ -32,10 +33,7 @@ export const cardId = (itemId: string, direction: Direction): string => `${itemI
 /** Every review card for a vocab item: one per direction. */
 export const DIRECTIONS: readonly Direction[] = ['de-en', 'en-de']
 
-/** The German form with its article for nouns (`der Pförtner`), otherwise as written. */
-export function germanForm(item: VocabItem): string {
-  return item.partOfSpeech === 'noun' && item.article ? `${item.article} ${item.de}` : item.de
-}
+export { germanForm }
 
 /**
  * Two cards per item. All DE→EN cards come first (recognition), then all EN→DE cards

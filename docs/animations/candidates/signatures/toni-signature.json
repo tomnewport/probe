@@ -1,0 +1,65 @@
+{
+  "sourceDurationSeconds": 1.041667,
+  "sourceSha256": "33bca1204e1dca621a4a7fc1ec06cca8b35d27f46a61956bb66ac0cfc5a051bd",
+  "outputSha256": "71cfa5a2162b5a0353dccb35953f51c472d278acbe564d37c37cd7af47425832",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "audio": false,
+  "transparentBackground": true,
+  "particleMotifs": [
+    "bulb"
+  ],
+  "matting": "edge-connected-neutral-background-v1",
+  "characterPixelDeformation": false,
+  "characterId": "toni",
+  "intent": "signature",
+  "loop": false,
+  "productionStatus": "rendered_needs_review",
+  "sourceTaskId": "375cd1e2-7f8c-412f-a972-8bbe20e13bae",
+  "alphaAttemptTaskId": "2054dd00-f93f-41f7-ba0b-7c456e638819",
+  "alphaAttemptUsed": false,
+  "id": "reaction-toni-signature-001",
+  "family": "reaction",
+  "name": "Toni",
+  "action": "She pops up playfully over the open score, turns ONE page, then peers knowingly over it and settles. Keep the score as the only large prop.",
+  "bodyEnergy": "lively",
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "small closed smile",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "runtimeApproved": false,
+  "generation": {
+    "model": "grok-imagine-1.5",
+    "promptText": "Create a ONE-SECOND single-character animated reward illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. The exact same drawing style must hold across the clip. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for jumping and extended props; no scenery, floor line or cast shadow. Keep all action within frame. The animation has a tiny anticipation, one readable energetic motion phrase, a soft settle, and a final held pose. Eyes and brows can react; mouth behaviour is specified separately below. Do not add particles in this source render; they will be composited consistently during finishing. No written words, captions, speech bubbles or extra characters. Any source audio will be removed from the final app asset.\nCharacter: Toni. Short prompter with light brown skin, short wavy dark hair, oversized coral glasses, plum top, teal trousers and a large mustard-edged vocal score.\nPhysical signature: She pops up playfully over the open score, turns ONE page, then peers knowingly over it and settles. Keep the score as the only large prop.\nMOUTH ACTING: Hold one small CLOSED smile for every frame; her mouth contour remains unchanged while she peeks and turns the page.",
+    "referenceImages": [
+      {
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/toni-neutral.png",
+        "tag": "character"
+      }
+    ]
+  },
+  "review": {
+    "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+    "format": "passed",
+    "transparency": "passed",
+    "mouth": "frame_sequence_checked_pending_playback",
+    "props": "frame_sequence_checked_pending_playback",
+    "style": "needs_user_review",
+    "notes": []
+  },
+  "video": "toni-signature.webm",
+  "poster": "toni-signature.png",
+  "alphaCoverageRange": [
+    0.1688,
+    0.205
+  ]
+}

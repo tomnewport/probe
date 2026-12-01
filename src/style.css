@@ -32,7 +32,9 @@ main,
 main { padding-bottom: 1rem; }
 h1:focus,
 h2:focus,
-.conversation-yours:focus { outline: none; }
+.conversation-yours:focus,
+.speaking-yours:focus,
+.speaking-model:focus { outline: none; }
 h1:focus-visible,
 h2:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 a:focus-visible,
@@ -229,6 +231,13 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .conversation-your-text { font-weight: 600; }
 .conversation-translation { opacity: 0.75; }
 .conversation-models { margin: 0; padding-left: 1.25rem; }
+.speaking-instruction, .speaking-yours p, .speaking-model p { margin: 0; }
+.speaking-record, .speaking-compare { min-height: 48px; align-self: flex-start; }
+.speaking-record[aria-pressed="true"] { font-weight: 700; }
+.speaking-status { margin: 0; min-height: 1.5em; }
+.speaking-model-text { font-weight: 600; }
+/* A self-grade has no right answer, so the chosen grade is marked like a revealed answer, never struck through like a wrong pick. */
+.speaking-grades .speaking-grade[data-chosen="true"] { text-decoration: none; border-width: 3px; font-weight: 700; opacity: 1; }
 .listening-drill { display: flex; flex-direction: column; gap: 0.75rem; }
 .listening-drill-progress, .listening-drill-stats { margin: 0; opacity: 0.75; }
 .listening-drill-card { display: flex; flex-direction: column; gap: 0.5rem; }
