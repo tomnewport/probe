@@ -2144,7 +2144,18 @@
       ]
     }
   ],
-  "scores": [],
+  "scores": [
+    {
+      "id": "score.abendlied",
+      "title": "Abendlied, bars 0–8",
+      "composer": "Probe (original)",
+      "work": "Abendlied",
+      "source": "Original excerpt written for Probe, encoded directly as MEI (scores/abendlied/excerpt.mei); not taken from any edition.",
+      "rights": "Original work created for Probe (music and German text); no third-party material, so it may be shown and redistributed with the app.",
+      "svg": "scores/abendlied/excerpt.svg",
+      "map": "scores/abendlied/map.json"
+    }
+  ],
   "audio": [
     {
       "id": "audio.vocab.pfoertner",

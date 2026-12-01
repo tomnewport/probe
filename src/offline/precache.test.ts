@@ -20,6 +20,12 @@ describe('service worker', async () => {
     }
   })
 
+  it('precaches engraved score excerpts, so score drills work offline', () => {
+    for (const url of ['content/scores/abendlied/excerpt.svg', 'content/scores/abendlied/map.json']) {
+      expect(sw).toMatch(new RegExp(`"?url"?:\\s*["']${url.replace(/\./g, '\\.')}["']`))
+    }
+  })
+
   it('does not precache audio, and serves downloaded audio from the pack cache', () => {
     expect(sw).not.toMatch(/"?url"?:\s*["'][^"']*\.(mp3|m4a|ogg|opus|wav)["']/)
     expect(sw).toMatch(/"?cacheName"?:\s*["']probe-audio["']/)

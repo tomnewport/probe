@@ -6,8 +6,12 @@ import type { AudioClip } from '../content/schema'
 import { contentUrl } from '../content/packs'
 import type { TypedAnswerResult } from './typed-answer'
 
-/** Plays a German word: its recorded or generated clip if it has one, otherwise `text`. */
-export type PlayAudio = (word: { audioId?: string; text: string }) => void
+/**
+ * Plays a German word: its recorded or generated clip if it has one, otherwise `text`.
+ * May return a promise that settles when playback has finished (or was stopped), for
+ * callers that time from the end of the audio, such as the listening drill.
+ */
+export type PlayAudio = (word: { audioId?: string; text: string }) => void | Promise<void>
 
 /** The parts of `speechSynthesis` used here, injectable for tests. */
 export interface SpeechLike {
@@ -17,14 +21,20 @@ export interface SpeechLike {
 
 /**
  * Speaks German text with the browser's speech synthesis, for words without an audio clip.
- * Does nothing where speech synthesis is unavailable.
+ * Resolves when the speech ends (or fails); does nothing and resolves straight away where
+ * speech synthesis is unavailable.
  */
-export function speakGerman(text: string, synth: SpeechLike | undefined = globalThis.speechSynthesis): void {
-  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return
+export function speakGerman(text: string, synth: SpeechLike | undefined = globalThis.speechSynthesis): Promise<void> {
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return Promise.resolve()
   const utterance = new SpeechSynthesisUtterance(text)
   utterance.lang = 'de-DE'
+  const ended = new Promise<void>((resolve) => {
+    utterance.onend = () => resolve()
+    utterance.onerror = () => resolve()
+  })
   synth.cancel()
   synth.speak(utterance)
+  return ended
 }
 
 export interface AudioPlayerOptions {
@@ -32,10 +42,16 @@ export interface AudioPlayerOptions {
   clips: readonly AudioClip[]
   /** App base URL (`import.meta.env.BASE_URL`). */
   base: string
-  /** Plays a URL; defaults to an `<audio>` element. Rejects if it can't play. */
+  /**
+   * Plays a URL; defaults to an `<audio>` element. Resolves when playback ends or is paused;
+   * rejects if it can't play.
+   */
   playUrl?: (url: string) => Promise<void>
-  /** Fallback when there is no clip or it can't be played; defaults to `speakGerman`. */
-  speak?: (text: string) => void
+  /**
+   * Fallback when there is no clip or it can't be played; defaults to `speakGerman`. May
+   * return a promise that resolves when the speech ends.
+   */
+  speak?: (text: string) => void | Promise<void>
   /**
    * Stops whatever is still playing, called before each word so clips and speech don't
    * overlap. Defaults to pausing the last clip started by the default `playUrl` and
@@ -48,16 +64,25 @@ export interface AudioPlayerOptions {
  * A `PlayAudio` that plays the word's clip from the content folder (served from the
  * downloaded audio pack when offline), and falls back to speech synthesis when the word
  * has no clip or the clip can't be played (e.g. its pack isn't downloaded and the app is
- * offline).
+ * offline). It returns a promise that resolves when the word has finished playing, or
+ * as soon as a newer word stops it; it never rejects.
  */
-export function createAudioPlayer(opts: AudioPlayerOptions): PlayAudio {
+export function createAudioPlayer(opts: AudioPlayerOptions): (word: { audioId?: string; text: string }) => Promise<void> {
   const clips = new Map(opts.clips.map((c) => [c.id, c]))
   let audio: HTMLAudioElement | undefined
   const playUrl =
     opts.playUrl ??
     ((url: string) => {
-      audio = new Audio(url)
-      return audio.play()
+      const element = new Audio(url)
+      audio = element
+      const finished = new Promise<void>((resolve, reject) => {
+        element.addEventListener('ended', () => resolve())
+        element.addEventListener('pause', () => resolve())
+        element.addEventListener('error', () => reject(new Error('audio error')))
+      })
+      // If play() rejects, nothing awaits `finished`; keep its rejection handled.
+      finished.catch(() => undefined)
+      return element.play().then(() => finished)
     })
   const speak = opts.speak ?? ((text: string) => speakGerman(text))
   const stop =
@@ -69,17 +94,20 @@ export function createAudioPlayer(opts: AudioPlayerOptions): PlayAudio {
     })
   // Only the latest word may fall back to speech: a clip stopped by a newer word rejects.
   let latest = 0
+  // Settles the previous word's promise when a newer word stops it.
+  let supersede: () => void = () => {}
   return ({ audioId, text }) => {
     const request = ++latest
+    supersede()
     stop()
+    const superseded = new Promise<void>((resolve) => (supersede = resolve))
     const clip = audioId ? clips.get(audioId) : undefined
-    if (!clip) {
-      speak(text)
-      return
-    }
-    playUrl(`${opts.base.replace(/\/?$/, '/')}${contentUrl(clip.file)}`).catch(() => {
-      if (request === latest) speak(text)
-    })
+    const playing = clip
+      ? playUrl(`${opts.base.replace(/\/?$/, '/')}${contentUrl(clip.file)}`).catch(() => {
+          if (request === latest) return speak(text)
+        })
+      : Promise.resolve(speak(text))
+    return Promise.race([playing.then(() => undefined), superseded]).catch(() => undefined)
   }
 }
 
