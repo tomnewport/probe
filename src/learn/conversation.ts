@@ -4,6 +4,7 @@
  * the model answers and grades it themselves. Where replies are authored, the learner's
  * choice of reply picks the next prompt.
  */
+import { speakerLabel, type Cast } from '../content/cast'
 import { MODEL_ANSWERS, type AudioClip, type ConversationNode } from '../content/schema'
 import { contentUrl } from '../content/packs'
 
@@ -164,6 +165,8 @@ export interface ConversationOptions {
   nodes: readonly ConversationNode[]
   /** Id of the first prompt. */
   startId: string
+  /** The cast (`content/cast.json`): a mapped speaker is shown as "Karl · Pförtner". Others show as authored. */
+  cast?: Cast
   /** Plays a prompt; defaults to speech synthesis only. */
   playPrompt?: PlayPrompt
   /** Records spoken replies; `undefined` (the default) offers typed replies only. */
@@ -253,7 +256,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
 
     const speaker = document.createElement('p')
     speaker.className = 'conversation-speaker'
-    speaker.textContent = node.speaker
+    speaker.textContent = speakerLabel(opts.cast ?? [], node)
     const prompt = document.createElement('p')
     prompt.className = 'flashcards-prompt conversation-prompt'
     prompt.lang = 'de'

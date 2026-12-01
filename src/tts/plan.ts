@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { AudioClip, ContentBundle } from '../content/schema'
 import { germanForm } from '../learn/german-form'
-import { findCharacter, normaliseSpeaker, type Cast, type Voice } from './cast'
+import { normaliseSpeaker, resolveSpeaker, type Cast, type Voice } from './cast'
 
 /** Folder (relative to the content root) for generated clips and their manifest. Owned by the `tts` workflow. */
 export const TTS_DIR = 'tts'
@@ -62,8 +62,8 @@ export const clipFile = (key: string) => `${TTS_DIR}/${key.slice(0, 32)}.mp3`
 const fallback = (seed: string) => FALLBACK_VOICES[parseInt(sha256(seed).slice(0, 8), 16) % FALLBACK_VOICES.length]
 
 /**
- * Picks the voice. An explicit character id must be in the cast; otherwise a speaker label
- * that matches a cast id or alias gets that character's voice. Unmatched speakers keep a
+ * Picks the voice for the character `resolveSpeaker` finds. An explicit character id must be
+ * in the cast; otherwise a speaker label that matches a cast id or alias gets that character's voice. Unmatched speakers keep a
  * fallback voice chosen from their label; narration (no speaker) picks one from `seed`.
  */
 export function resolveVoice(
@@ -71,16 +71,10 @@ export function resolveVoice(
   who: { characterId?: string; speaker?: string },
   seed: string,
 ): { voice: Voice; characterId?: string } {
-  if (who.characterId !== undefined) {
-    const c = cast.find((m) => m.characterId === who.characterId)
-    if (!c) throw new Error(`characterId "${who.characterId}" is not in the cast (docs/characters)`)
-    return { voice: c.voice, characterId: c.characterId }
-  }
-  if (who.speaker !== undefined) {
-    const c = findCharacter(cast, who.speaker)
-    if (c) return { voice: c.voice, characterId: c.characterId }
-    return { voice: fallback(`speaker:${normaliseSpeaker(who.speaker)}`) }
-  }
+  const c = resolveSpeaker(cast, who)
+  if (c) return { voice: c.voice, characterId: c.characterId }
+  if (who.characterId !== undefined) throw new Error(`characterId "${who.characterId}" is not in the cast (docs/characters)`)
+  if (who.speaker !== undefined) return { voice: fallback(`speaker:${normaliseSpeaker(who.speaker)}`) }
   return { voice: fallback(`item:${seed}`) }
 }
 

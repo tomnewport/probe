@@ -7,15 +7,19 @@ const cast: CastMember[] = [
   {
     characterId: 'karl',
     name: 'Karl',
+    role: 'Pförtner',
     speakerAliases: ['Karl', 'Pförtner'],
     voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
+    poses: ['neutral'],
     auditionLine: 'Guten Morgen!',
   },
   {
     characterId: 'maestra-vera',
     name: 'Maestra Vera',
+    role: 'Conductor',
     speakerAliases: ['Maestra Vera', 'Dirigent'],
     voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Kore' },
+    poses: ['neutral'],
     auditionLine: 'Sehr gut.',
   },
 ]
@@ -132,6 +136,11 @@ describe('planClips', () => {
     expect(planClips(renamed, cast)).toEqual(plan)
     const explicit = { ...bundle, conversations: bundle.conversations.map((c) => (c.id === 'c.pf' ? { ...c, speaker: 'Der Pförtner Karl', characterId: 'karl' } : c)) }
     expect(planClips(explicit, cast)).toEqual(plan)
+  })
+
+  it('keeps every audio key when a character is renamed in the cast', () => {
+    const renamedCast = cast.map((c) => (c.characterId === 'karl' ? { ...c, name: 'Karl Huber', role: 'Portier' } : c))
+    expect(planClips(bundle, renamedCast)).toEqual(plan)
   })
 
   it('uses the referencing conversation text and speaker for a TTS clip without a transcript', () => {

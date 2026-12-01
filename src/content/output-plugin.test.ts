@@ -127,6 +127,20 @@ describe('generated TTS clips in the build', async () => {
     return { assets, pf, vocab }
   }
 
+  it('emits the validated cast, without the generator-only audition lines', async () => {
+    const { assets } = await buildTts(tts)
+    const cast = JSON.parse(String(assets.get('content/cast.json')))
+    expect(cast).toHaveLength(10)
+    expect(cast.find((c: { characterId: string }) => c.characterId === 'karl')).toEqual({
+      characterId: 'karl',
+      name: 'Karl',
+      role: 'Pförtner',
+      speakerAliases: ['Karl', 'Pförtner', 'Pfoertner', 'Porter', 'Stage door keeper'],
+      voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
+      poses: ['neutral', 'action', 'reward'],
+    })
+  })
+
   it('puts generated clips into the track pack as tts, next to recordings', async () => {
     const { assets, pf, vocab } = await buildTts(tts)
     expect(JSON.parse(String(assets.get('content/packs.json'))).packs[0].files).toEqual(
