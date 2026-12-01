@@ -106,5 +106,10 @@
     "posterSha256": "18a98fb2dcbf7eaa96a4f849c174ddcae008b0d2865f4b2e8cb3563454111901"
   },
   "observedAction": "Ines points and taps at the cream band on her left wrist, with small foot/weight beats.",
-  "keyframe": "reaction-ines-time-ticking-001-keyframe.png"
+  "keyframe": "reaction-ines-time-ticking-001-keyframe.png",
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "a03f2b3cffbc2372faf30c361bb881b12b20bae6c07c8b3d391c1e90f9faea79",
+    "posterSha256": "18a98fb2dcbf7eaa96a4f849c174ddcae008b0d2865f4b2e8cb3563454111901"
+  }
 }

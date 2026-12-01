@@ -1,6 +1,6 @@
 # Probe animation production plan
 
-Status: ten signature candidates and ten full-scene reward candidates are rendered for review. The scene set contains five triumphant and five comedic clips; the four common-reaction pilots are now rendered for review. Character identities come from [the existing references](../characters/). The matching [production manifest](production-plan.json) records cast, intent, acting and review state. It is not loaded by the app and does not generate media by itself.
+Status: ten signature candidates, ten full-scene reward candidates and all forty common character reactions are rendered for review. Every character has approval, disapproval, timing, teaching and a signature. Complete playback/style approval remains pending.
 
 ## Two asset families
 
@@ -84,7 +84,7 @@ Teaching has explicit screen coordinates: character anchored low on the right; t
 
 ## A signature reaction for every character
 
-`signature` is a fifth reaction intent. The first production set contains ten rendered signature candidates and four rendered common-reaction pilots. Extending all four common intents across every character can follow style approval; it is not an automatic batch-generation request.
+`signature` is a fifth reaction intent. The user explicitly requested the remaining full-cast reactions on 1 December 2026. The current set contains ten signatures and forty common reactions, with a complete 10 × 5 coverage inventory.
 
 | Character | Signature motion phrase | Effect | Mouth plan |
 | --- | --- | --- | --- |
@@ -114,17 +114,7 @@ Use `proposed`, `generating`, `finishing`, `rendered_needs_review`, `needs_revis
 
 ## Rendered signature batch
 
-The [candidate gallery](candidates/signatures/index.html) contains all ten one-second, 512 × 512, silent alpha WebMs, a transparent poster and metadata per character. The originals were generated from each canonical neutral reference. Their native audio is discarded. The automatic cutout attempts lost subjects or props in several clips, so the delivered candidates use an edge-connected neutral-background matte of the intact source frames instead. This retains the switch, programme, keys, crown and score.
-
-The source clips contain 25 frames over roughly 1.04 seconds. Finishing samples across the complete source, including the last frame, into 24 frames at 24 fps. The resulting files last exactly one second. Frame sequences and light/dark composites have been inspected; complete human playback acceptance remains pending.
-
-| Candidate | Recorded revision |
-| --- | --- |
-| Herr Berger | Opens his mouth during the dance; does not satisfy the held-closed policy. |
-| Ben | Holds a single sung vowel but ends with his mouth open; needs the closing beat. |
-| Nico | The pencil briefly doubles during the flourish. |
-
-The remaining candidates need user playback and style review. All assets remain outside the app runtime. Per-character metadata records generation references, task IDs, finishing, file hashes and review notes; generation success does not mark a clip approved. The separate [common-reaction batch](candidates/reactions/README.md) now contains the four approval/disapproval/timing/teaching pilots.
+All ten signature candidates have one-second silent alpha WebMs, transparent posters and metadata. The [signature gallery](candidates/reactions/index.html?intent=signature) uses the current media, including corrective Berger, Ben and Nico takes. Ben’s whole-frame forward/return edit completes one singing cycle and ends closed; Nico keeps one pencil. See the [current review notes](candidates/reactions/README.md) for any remaining flags. Mira’s wider-vowel note remains in her metadata. Complete user playback/style acceptance remains pending.
 
 ## Rendered full-scene set
 
@@ -132,11 +122,11 @@ All ten full-scene candidates are 1280 × 720, 24 fps, exactly three seconds, op
 
 Generation starts from composed closed-mouth frames derived from the character references. The triumphant clips receive small separately composited particle accents. Native source audio is discarded; body and mouth pixels are not manually deformed. Format/hash checks are separate from sampled visual inspection and user acceptance. Per-scene metadata and [review notes](candidates/scenes/review.json) identify the exact source tasks and all recorded limitations.
 
-## Rendered common-reaction set
+## Rendered full-cast reaction set
 
-The [four common-reaction pilots](candidates/reactions/README.md) now have one-second silent alpha WebMs, transparent posters and metadata. The [gallery](candidates/reactions/index.html) supports light/dark/checkerboard backgrounds, 64/96/256 px and normal/slow playback. [Generation history](reaction-generation-batch.json) preserves the canonical references and both corrected takes.
+The [unified gallery](candidates/reactions/index.html) now covers all ten characters and five intents: forty common reactions and ten signatures. It supports character/intent filters, 64/96/256 px, light/dark/checker backgrounds, slow playback and optional repeat. [Coverage](candidates/reactions/coverage.json) and [generation history](full-cast-reaction-generation-batch.json) tie every selected clip to its character, intent, source and review state.
 
-Vera gives an approving hop and thumbs-up; Klose supplies a dry eyebrow and sideways response; Ines taps at a cream wristband; Nico points a readable small pencil toward the viewer’s upper-left. All mouths remain closed in the inspected frame sequence. Exact mouth-contour acceptance, full playback/style approval and the two intended repeat joins remain pending. Klose's head turn is a variation on the authored head shake. No candidate is runtime-approved, and no full-cast expansion of the common intents has been generated.
+This adds the thirty-six missing common reactions and corrective takes for the three previously flagged signatures. All fifty files pass duration, no-audio, decoded-alpha, codec, frame-count and boundary checks. Actual frame sequences are reviewed separately from user acceptance. The twenty timing/teaching repeats, exact held-mouth contours, gesture tone/direction and style still require playback approval. No reaction is runtime-approved.
 
 ## App build hand-off
 

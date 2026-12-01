@@ -62,5 +62,10 @@
   "alphaCoverageRange": [
     0.2267,
     0.2557
-  ]
+  ],
+  "currentFormatVerification": {
+    "validationIndex": "../reactions/validation.json",
+    "webmSha256": "f8aa5fe21c668bb3a77444a78d519b0618d9361dc07d03167bd28a8c8ce6da51",
+    "posterSha256": "2cd123d3aa90ddcac9afb4c9c6635ac03cead73bfd974ea58ac54a16d20b36ae"
+  }
 }

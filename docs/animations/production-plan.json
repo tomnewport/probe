@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "planStatus": "signature_scene_and_common_reaction_batches_rendered_needs_review",
+  "planStatus": "full_cast_reactions_and_reward_scenes_rendered_needs_review",
   "purpose": "Authored animation briefs and render-review requirements. These fields are not native Runway parameters or runtime mouth controls.",
   "characterReferenceDirectory": "../characters",
   "familyDefaults": {
@@ -1094,16 +1094,16 @@
       }
     },
     {
-      "id": "reaction-herr-berger-signature-001",
+      "id": "reaction-herr-berger-signature-002",
       "family": "reaction",
-      "status": "needs_revision",
+      "status": "rendered_needs_review",
       "characterId": "herr-berger",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "He makes a joyful two-step shuffle with two clear claps, the programme tucked under an arm; his knees and shoulders bounce and he settles with delight.",
+      "action": "A joyful compact two-step shuffle and two clear claps, with a fixed closed smile and a held final pose.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "warm closed smile",
@@ -1117,17 +1117,34 @@
       "bodyEnergy": "exuberant",
       "particleCue": "small heart burst",
       "render": {
-        "sourceTaskId": "7a3428ea-5deb-4a17-a789-d530b0c3a40d",
-        "alphaAttemptTaskId": "7b5cedf7-c7ad-4d64-ae7a-c1727ba9aeea",
+        "sourceTaskId": "e79e02c3-aa12-479d-9a18-936fe939563c",
         "alphaAttemptUsed": false,
-        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "finishingMethod": "edge-connected-adaptive-neutral-background-v1",
         "sourceAudio": "native audio discarded",
         "file": "candidates/signatures/herr-berger-signature.webm",
         "poster": "candidates/signatures/herr-berger-signature.png",
         "metadata": "candidates/signatures/herr-berger-signature.json",
         "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "deliveryStatus": "candidate_uploaded"
+        "deliveryStatus": "candidate_uploaded",
+        "keyframeTaskId": "eb1bc432-4bbf-4871-944d-4debe9dea986",
+        "previousAlphaAttemptTaskIds": [
+          "7b5cedf7-c7ad-4d64-ae7a-c1727ba9aeea"
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The successful corrective take uses a composed face and less exuberant body acting than the original brief; mouth stays closed in the inspected frames."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
       }
     },
     {
@@ -1254,34 +1271,44 @@
       }
     },
     {
-      "id": "reaction-ben-signature-001",
+      "id": "reaction-ben-signature-002",
       "family": "reaction",
-      "status": "needs_revision",
+      "status": "rendered_needs_review",
       "characterId": "ben",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "He plants his feet with one small body bounce, puffs his chest and opens into ONE resonant bass note, then settles proudly. Keep the crown tucked safely under his arm.",
+      "action": "A planted body bounce, chest lift and ONE sustained rounded singing vowel, closing visibly before the final hold.",
       "mouthPlan": {
         "mode": "sustained_vowel",
         "shape": "one rounded O vowel",
         "independentLipArticulation": false,
         "timeline": [
           {
-            "phase": "open_once",
+            "phase": "closed_start",
             "fromMs": 0,
-            "toMs": 150
+            "toMs": 200
+          },
+          {
+            "phase": "open_once",
+            "fromMs": 200,
+            "toMs": 350
           },
           {
             "phase": "hold_one_shape",
-            "fromMs": 150,
-            "toMs": 850
+            "fromMs": 350,
+            "toMs": 650
           },
           {
             "phase": "close_once",
-            "fromMs": 850,
+            "fromMs": 650,
+            "toMs": 800
+          },
+          {
+            "phase": "closed_final_hold",
+            "fromMs": 800,
             "toMs": 1000
           }
         ]
@@ -1289,30 +1316,48 @@
       "bodyEnergy": "exuberant",
       "particleCue": "three broad rising music notes",
       "render": {
-        "sourceTaskId": "0b4612e2-6484-43ce-82bb-2ad63b85f178",
-        "alphaAttemptTaskId": "a6286f56-499a-43e0-bbc5-5affe75fdfa0",
+        "sourceTaskId": "f5144cae-25a3-46ef-8e07-5e6572234597",
         "alphaAttemptUsed": false,
-        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "finishingMethod": "edge-connected-adaptive-neutral-background-v1",
         "sourceAudio": "native audio discarded",
         "file": "candidates/signatures/ben-signature.webm",
         "poster": "candidates/signatures/ben-signature.png",
         "metadata": "candidates/signatures/ben-signature.json",
         "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "deliveryStatus": "candidate_uploaded"
+        "deliveryStatus": "candidate_uploaded",
+        "keyframeTaskId": "1d310dc9-e590-42bb-820e-90bb01dcf95d",
+        "previousAlphaAttemptTaskIds": [
+          "a6286f56-499a-43e0-bbc5-5affe75fdfa0"
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "mouths": "one_open_hold_close_cycle_in_inspected_frames",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The generated source changes into an open laugh in its second half. The delivered candidate uses the first twelve whole frames forward and in reverse to complete one singing cycle and end closed; no mouth pixels are edited.",
+          "A whole-frame forward/return edit replaces the source's open-laugh tail. Inspect the physical return in normal and slow playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
       }
     },
     {
-      "id": "reaction-nico-signature-001",
+      "id": "reaction-nico-signature-002",
       "family": "reaction",
-      "status": "needs_revision",
+      "status": "rendered_needs_review",
       "characterId": "nico",
       "intent": "signature",
       "durationMs": 1000,
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "They give one small joyful leap with an exuberant flourish of the oversized pencil, then land softly and hold a satisfied pose. The pencil is always clearly readable.",
+      "action": "One small joyful hop and a short controlled pencil flourish, with exactly one rigid pencil and a closed smile.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "curious closed smile",
@@ -1326,17 +1371,34 @@
       "bodyEnergy": "exuberant",
       "particleCue": "one light bulb and two small sparkles",
       "render": {
-        "sourceTaskId": "eeca7585-28a6-4224-8a49-af0d578dd1b2",
-        "alphaAttemptTaskId": "7bf2d1ff-419f-46b2-aed3-7980ada3e4a3",
+        "sourceTaskId": "2c234f8c-14c8-4b9d-bd6c-10beeb7d8e4a",
         "alphaAttemptUsed": false,
-        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "finishingMethod": "edge-connected-adaptive-neutral-background-v1",
         "sourceAudio": "native audio discarded",
         "file": "candidates/signatures/nico-signature.webm",
         "poster": "candidates/signatures/nico-signature.png",
         "metadata": "candidates/signatures/nico-signature.json",
         "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "deliveryStatus": "candidate_uploaded"
+        "deliveryStatus": "candidate_uploaded",
+        "keyframeTaskId": "b5ceff00-91e4-40f1-bbf9-4aaf9a9b6f89",
+        "previousAlphaAttemptTaskIds": [
+          "7bf2d1ff-419f-46b2-aed3-7980ada3e4a3"
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "One pencil remains visible in the inspected frame sequence; the earlier doubling defect is absent in this candidate."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
       }
     },
     {
@@ -1452,9 +1514,9 @@
     }
   ],
   "productionOrder": [
-    "Review the signature and full-scene candidates; resolve their recorded mouth/attitude defects.",
-    "Review the four rendered common-reaction pilots, including exact mouth contours and repeat joins.",
-    "Consider extending common intents across the full cast after style and playback approval."
+    "Review all 50 reaction candidates, including exact mouth contours and the twenty intended repeat joins.",
+    "Resolve flagged reaction or full-scene acting defects before approval.",
+    "Select approved exports with static reduced-motion fallbacks for app integration."
   ],
   "particlePolicy": {
     "style": "Flat illustrated notes, lightning, bulbs, hearts and sparkles in the cast palette; emoji are motif references only.",
@@ -1475,11 +1537,7 @@
     "count": 10,
     "status": "rendered_needs_review",
     "reviewIndex": "candidates/signatures/index.html",
-    "knownRevisionCharacterIds": [
-      "herr-berger",
-      "ben",
-      "nico"
-    ],
+    "knownRevisionCharacterIds": [],
     "runtimeIntegrated": false,
     "generationManifest": "signature-generation-batch.json",
     "repositoryMediaUpload": "complete"
@@ -1510,11 +1568,1014 @@
   },
   "reactionBatch": {
     "date": "2026-12-01",
-    "count": 4,
+    "count": 40,
     "status": "rendered_needs_review",
     "durationMs": 1000,
-    "manifest": "reaction-generation-batch.json",
+    "manifest": "full-cast-reaction-generation-batch.json",
     "gallery": "candidates/reactions/index.html",
-    "runtimeIntegrated": false
-  }
+    "runtimeIntegrated": false,
+    "coverage": "candidates/reactions/coverage.json"
+  },
+  "commonReactionPlans": [
+    {
+      "id": "reaction-frau-klose-approval-001",
+      "characterId": "frau-klose",
+      "intent": "approval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "ecc58a69-c1a8-4e6a-8e04-f193175e4126",
+        "file": "candidates/reactions/reaction-frau-klose-approval-001.webm",
+        "poster": "candidates/reactions/reaction-frau-klose-approval-001.png",
+        "metadata": "candidates/reactions/reaction-frau-klose-approval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-klose-disapproval-001",
+      "characterId": "frau-klose",
+      "intent": "disapproval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small asymmetric closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "76453391-7551-4a5a-b036-f1b680f2e02f",
+        "file": "candidates/reactions/reaction-klose-disapproval-001.webm",
+        "poster": "candidates/reactions/reaction-klose-disapproval-001.png",
+        "metadata": "candidates/reactions/reaction-klose-disapproval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-frau-klose-time-ticking-001",
+      "characterId": "frau-klose",
+      "intent": "time_ticking",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "a9d6cda6-6fe2-400c-a0b7-f81071c66bb0",
+        "file": "candidates/reactions/reaction-frau-klose-time-ticking-001.webm",
+        "poster": "candidates/reactions/reaction-frau-klose-time-ticking-001.png",
+        "metadata": "candidates/reactions/reaction-frau-klose-time-ticking-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-frau-klose-teaching-001",
+      "characterId": "frau-klose",
+      "intent": "teaching",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "07fc2a77-8932-45ff-9be3-24297942ac31",
+        "file": "candidates/reactions/reaction-frau-klose-teaching-001.webm",
+        "poster": "candidates/reactions/reaction-frau-klose-teaching-001.png",
+        "metadata": "candidates/reactions/reaction-frau-klose-teaching-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-herr-berger-approval-001",
+      "characterId": "herr-berger",
+      "intent": "approval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "c2a70c9a-e8b3-42b2-8751-98ac7008aff6",
+        "file": "candidates/reactions/reaction-herr-berger-approval-001.webm",
+        "poster": "candidates/reactions/reaction-herr-berger-approval-001.png",
+        "metadata": "candidates/reactions/reaction-herr-berger-approval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-herr-berger-disapproval-001",
+      "characterId": "herr-berger",
+      "intent": "disapproval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "67b20366-f82f-4104-a5a2-26c08b3c3b3e",
+        "file": "candidates/reactions/reaction-herr-berger-disapproval-001.webm",
+        "poster": "candidates/reactions/reaction-herr-berger-disapproval-001.png",
+        "metadata": "candidates/reactions/reaction-herr-berger-disapproval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-herr-berger-time-ticking-001",
+      "characterId": "herr-berger",
+      "intent": "time_ticking",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "1086bd5d-ed68-42da-83e1-cc844d00f49c",
+        "file": "candidates/reactions/reaction-herr-berger-time-ticking-001.webm",
+        "poster": "candidates/reactions/reaction-herr-berger-time-ticking-001.png",
+        "metadata": "candidates/reactions/reaction-herr-berger-time-ticking-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-herr-berger-teaching-001",
+      "characterId": "herr-berger",
+      "intent": "teaching",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "6c938649-7a7e-4fdc-b532-54817d72576a",
+        "file": "candidates/reactions/reaction-herr-berger-teaching-001.webm",
+        "poster": "candidates/reactions/reaction-herr-berger-teaching-001.png",
+        "metadata": "candidates/reactions/reaction-herr-berger-teaching-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-alex-approval-001",
+      "characterId": "alex",
+      "intent": "approval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "5381ce1a-bb1b-49fd-bfd8-b35eda0d89c3",
+        "file": "candidates/reactions/reaction-alex-approval-001.webm",
+        "poster": "candidates/reactions/reaction-alex-approval-001.png",
+        "metadata": "candidates/reactions/reaction-alex-approval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-alex-disapproval-001",
+      "characterId": "alex",
+      "intent": "disapproval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "493d20e3-99b3-40a8-8e5c-bba7fdcee9f6",
+        "file": "candidates/reactions/reaction-alex-disapproval-001.webm",
+        "poster": "candidates/reactions/reaction-alex-disapproval-001.png",
+        "metadata": "candidates/reactions/reaction-alex-disapproval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-alex-time-ticking-001",
+      "characterId": "alex",
+      "intent": "time_ticking",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "d9a0385e-6e6a-476a-9bca-0bda4d82927c",
+        "file": "candidates/reactions/reaction-alex-time-ticking-001.webm",
+        "poster": "candidates/reactions/reaction-alex-time-ticking-001.png",
+        "metadata": "candidates/reactions/reaction-alex-time-ticking-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-alex-teaching-001",
+      "characterId": "alex",
+      "intent": "teaching",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "30e10a8d-310b-4da1-bdae-0f1976dfb873",
+        "file": "candidates/reactions/reaction-alex-teaching-001.webm",
+        "poster": "candidates/reactions/reaction-alex-teaching-001.png",
+        "metadata": "candidates/reactions/reaction-alex-teaching-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-vera-approval-001",
+      "characterId": "maestra-vera",
+      "intent": "approval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "warm approving closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "2a18fe3f-0d4b-492f-8045-b156e5947cf6",
+        "file": "candidates/reactions/reaction-vera-approval-001.webm",
+        "poster": "candidates/reactions/reaction-vera-approval-001.png",
+        "metadata": "candidates/reactions/reaction-vera-approval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-disapproval-001",
+      "characterId": "maestra-vera",
+      "intent": "disapproval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "52c4b789-bc07-49de-bbfd-619c959fb721",
+        "file": "candidates/reactions/reaction-maestra-vera-disapproval-001.webm",
+        "poster": "candidates/reactions/reaction-maestra-vera-disapproval-001.png",
+        "metadata": "candidates/reactions/reaction-maestra-vera-disapproval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-time-ticking-001",
+      "characterId": "maestra-vera",
+      "intent": "time_ticking",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "963a71de-f5a3-4ff4-a550-18e39b8a2234",
+        "file": "candidates/reactions/reaction-maestra-vera-time-ticking-001.webm",
+        "poster": "candidates/reactions/reaction-maestra-vera-time-ticking-001.png",
+        "metadata": "candidates/reactions/reaction-maestra-vera-time-ticking-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-teaching-001",
+      "characterId": "maestra-vera",
+      "intent": "teaching",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "047dfab7-9221-4983-be61-1466886aa9d5",
+        "file": "candidates/reactions/reaction-maestra-vera-teaching-001.webm",
+        "poster": "candidates/reactions/reaction-maestra-vera-teaching-001.png",
+        "metadata": "candidates/reactions/reaction-maestra-vera-teaching-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-mira-approval-001",
+      "characterId": "mira",
+      "intent": "approval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "325150c2-36d6-4fbd-9c1c-3f835fcd4335",
+        "file": "candidates/reactions/reaction-mira-approval-001.webm",
+        "poster": "candidates/reactions/reaction-mira-approval-001.png",
+        "metadata": "candidates/reactions/reaction-mira-approval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-mira-disapproval-001",
+      "characterId": "mira",
+      "intent": "disapproval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "796efc08-984a-4427-bc25-1fc9089e49c5",
+        "file": "candidates/reactions/reaction-mira-disapproval-001.webm",
+        "poster": "candidates/reactions/reaction-mira-disapproval-001.png",
+        "metadata": "candidates/reactions/reaction-mira-disapproval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-mira-time-ticking-001",
+      "characterId": "mira",
+      "intent": "time_ticking",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "20d3c747-d957-4860-a09c-e60ac19f1b24",
+        "file": "candidates/reactions/reaction-mira-time-ticking-001.webm",
+        "poster": "candidates/reactions/reaction-mira-time-ticking-001.png",
+        "metadata": "candidates/reactions/reaction-mira-time-ticking-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-mira-teaching-001",
+      "characterId": "mira",
+      "intent": "teaching",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "1a14b6b9-86b7-4411-bece-a7dd5a305756",
+        "file": "candidates/reactions/reaction-mira-teaching-001.webm",
+        "poster": "candidates/reactions/reaction-mira-teaching-001.png",
+        "metadata": "candidates/reactions/reaction-mira-teaching-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-ben-approval-001",
+      "characterId": "ben",
+      "intent": "approval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "d8498af2-2663-4c3e-a087-1509a2b652a5",
+        "file": "candidates/reactions/reaction-ben-approval-001.webm",
+        "poster": "candidates/reactions/reaction-ben-approval-001.png",
+        "metadata": "candidates/reactions/reaction-ben-approval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-ben-disapproval-001",
+      "characterId": "ben",
+      "intent": "disapproval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "45624036-d5ef-4bc8-a08f-8917bd76fc67",
+        "file": "candidates/reactions/reaction-ben-disapproval-001.webm",
+        "poster": "candidates/reactions/reaction-ben-disapproval-001.png",
+        "metadata": "candidates/reactions/reaction-ben-disapproval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-ben-time-ticking-001",
+      "characterId": "ben",
+      "intent": "time_ticking",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "f2824870-e487-4f48-a11b-b8a80c3526c9",
+        "file": "candidates/reactions/reaction-ben-time-ticking-001.webm",
+        "poster": "candidates/reactions/reaction-ben-time-ticking-001.png",
+        "metadata": "candidates/reactions/reaction-ben-time-ticking-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-ben-teaching-001",
+      "characterId": "ben",
+      "intent": "teaching",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "d615705a-846c-458f-881a-314b31ff9ed4",
+        "file": "candidates/reactions/reaction-ben-teaching-001.webm",
+        "poster": "candidates/reactions/reaction-ben-teaching-001.png",
+        "metadata": "candidates/reactions/reaction-ben-teaching-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-nico-approval-001",
+      "characterId": "nico",
+      "intent": "approval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "9ce7bd06-688f-4539-b47d-eb82f74016ae",
+        "file": "candidates/reactions/reaction-nico-approval-001.webm",
+        "poster": "candidates/reactions/reaction-nico-approval-001.png",
+        "metadata": "candidates/reactions/reaction-nico-approval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-nico-disapproval-001",
+      "characterId": "nico",
+      "intent": "disapproval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "e44bdcfe-920f-4862-89bb-9d0eddf85e6f",
+        "file": "candidates/reactions/reaction-nico-disapproval-001.webm",
+        "poster": "candidates/reactions/reaction-nico-disapproval-001.png",
+        "metadata": "candidates/reactions/reaction-nico-disapproval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-nico-time-ticking-001",
+      "characterId": "nico",
+      "intent": "time_ticking",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "7aa93b0b-cb25-48aa-9832-42808492ee45",
+        "file": "candidates/reactions/reaction-nico-time-ticking-001.webm",
+        "poster": "candidates/reactions/reaction-nico-time-ticking-001.png",
+        "metadata": "candidates/reactions/reaction-nico-time-ticking-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-nico-teaching-001",
+      "characterId": "nico",
+      "intent": "teaching",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "0819a7b0-8d3b-45ab-848e-b5093de5f1fb",
+        "file": "candidates/reactions/reaction-nico-teaching-001.webm",
+        "poster": "candidates/reactions/reaction-nico-teaching-001.png",
+        "metadata": "candidates/reactions/reaction-nico-teaching-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-ines-approval-001",
+      "characterId": "ines",
+      "intent": "approval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "c9f25a89-b9b5-46f5-bc6d-6aca5ab4b559",
+        "file": "candidates/reactions/reaction-ines-approval-001.webm",
+        "poster": "candidates/reactions/reaction-ines-approval-001.png",
+        "metadata": "candidates/reactions/reaction-ines-approval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-ines-disapproval-001",
+      "characterId": "ines",
+      "intent": "disapproval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "b78fd5e4-7c96-476a-8338-67ef3990126a",
+        "file": "candidates/reactions/reaction-ines-disapproval-001.webm",
+        "poster": "candidates/reactions/reaction-ines-disapproval-001.png",
+        "metadata": "candidates/reactions/reaction-ines-disapproval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-ines-time-ticking-001",
+      "characterId": "ines",
+      "intent": "time_ticking",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm neutral closed line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "867af51a-9042-4723-83e8-3347a61a88d2",
+        "file": "candidates/reactions/reaction-ines-time-ticking-001.webm",
+        "poster": "candidates/reactions/reaction-ines-time-ticking-001.png",
+        "metadata": "candidates/reactions/reaction-ines-time-ticking-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-ines-teaching-001",
+      "characterId": "ines",
+      "intent": "teaching",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "db384a89-f6be-44f0-87ab-fe23b26c99ca",
+        "file": "candidates/reactions/reaction-ines-teaching-001.webm",
+        "poster": "candidates/reactions/reaction-ines-teaching-001.png",
+        "metadata": "candidates/reactions/reaction-ines-teaching-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-karl-approval-001",
+      "characterId": "karl",
+      "intent": "approval",
+      "status": "needs_revision",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "closed smile beneath the unchanged white moustache",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "be73053e-42d0-4c15-b5ac-f18f7d7a6c4b",
+        "file": "candidates/reactions/reaction-karl-approval-001.webm",
+        "poster": "candidates/reactions/reaction-karl-approval-001.png",
+        "metadata": "candidates/reactions/reaction-karl-approval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-karl-disapproval-001",
+      "characterId": "karl",
+      "intent": "disapproval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "178db438-cf07-41ac-83bd-035bd611cd26",
+        "file": "candidates/reactions/reaction-karl-disapproval-001.webm",
+        "poster": "candidates/reactions/reaction-karl-disapproval-001.png",
+        "metadata": "candidates/reactions/reaction-karl-disapproval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-karl-time-ticking-001",
+      "characterId": "karl",
+      "intent": "time_ticking",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "06b2583c-d16d-4a5d-bd13-f12bb1cac203",
+        "file": "candidates/reactions/reaction-karl-time-ticking-001.webm",
+        "poster": "candidates/reactions/reaction-karl-time-ticking-001.png",
+        "metadata": "candidates/reactions/reaction-karl-time-ticking-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-karl-teaching-001",
+      "characterId": "karl",
+      "intent": "teaching",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "2d5baad0-7453-4d88-a23a-1809936367ed",
+        "file": "candidates/reactions/reaction-karl-teaching-001.webm",
+        "poster": "candidates/reactions/reaction-karl-teaching-001.png",
+        "metadata": "candidates/reactions/reaction-karl-teaching-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-toni-approval-001",
+      "characterId": "toni",
+      "intent": "approval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "6dbc7f12-f0a7-4090-be63-91ecd7d16976",
+        "file": "candidates/reactions/reaction-toni-approval-001.webm",
+        "poster": "candidates/reactions/reaction-toni-approval-001.png",
+        "metadata": "candidates/reactions/reaction-toni-approval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-toni-disapproval-001",
+      "characterId": "toni",
+      "intent": "disapproval",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small level closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "786208cc-6312-4a7d-a359-89516a2cdc9d",
+        "file": "candidates/reactions/reaction-toni-disapproval-001.webm",
+        "poster": "candidates/reactions/reaction-toni-disapproval-001.png",
+        "metadata": "candidates/reactions/reaction-toni-disapproval-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-toni-time-ticking-001",
+      "characterId": "toni",
+      "intent": "time_ticking",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "calm small closed mouth line",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "abfc2359-a5f3-45b6-a3a1-54b765a93de2",
+        "file": "candidates/reactions/reaction-toni-time-ticking-001.webm",
+        "poster": "candidates/reactions/reaction-toni-time-ticking-001.png",
+        "metadata": "candidates/reactions/reaction-toni-time-ticking-001.json",
+        "runtimeApproved": false
+      }
+    },
+    {
+      "id": "reaction-toni-teaching-001",
+      "characterId": "toni",
+      "intent": "teaching",
+      "status": "rendered_needs_review",
+      "durationMs": 1000,
+      "loop": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small encouraging closed smile",
+        "independentLipMotion": false,
+        "independentJawMotion": false,
+        "holdMs": [
+          0,
+          1000
+        ]
+      },
+      "render": {
+        "sourceTaskId": "5de4aa52-07ae-4edb-9857-5414a0be75d7",
+        "file": "candidates/reactions/reaction-toni-teaching-001.webm",
+        "poster": "candidates/reactions/reaction-toni-teaching-001.png",
+        "metadata": "candidates/reactions/reaction-toni-teaching-001.json",
+        "runtimeApproved": false
+      }
+    }
+  ]
 }

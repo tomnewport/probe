@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finish Probe's four common-reaction pilots using the signature matte.
+"""Finish Probe's common reactions and corrected signatures.
 
 Usage: finish_reactions.py INPUT_ROOT OUTPUT_ROOT BATCH_JSON
 INPUT_ROOT/<reaction-id>/source.mp4 contains the untouched generated video.
@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
-from finish_signatures import decode, ICONS, INK, RIM
+from finish_signatures import decode, ICONS, INK, RIM, EFFECTS as SIGNATURE_EFFECTS
 
 SIZE, FPS, FRAMES = 512, 24, 24
 EFFECTS = {
@@ -71,8 +71,14 @@ def reaction_matte(rgb):
     return result
 
 
-def add_particles(frame, intent, t):
-    for kind, x, y, start, duration, dx, dy, size in EFFECTS[intent]:
+def effects_for(reaction):
+    if reaction['intent']=='signature':
+        return SIGNATURE_EFFECTS[reaction['characterId']]
+    return EFFECTS[reaction['intent']]
+
+
+def add_particles(frame, effects, t):
+    for kind, x, y, start, duration, dx, dy, size in effects:
         p = (t-start)/duration
         if not 0 <= p <= 1:
             continue
@@ -88,14 +94,17 @@ def encode(frames, destination):
         'ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba',
         '-s', f'{SIZE}x{SIZE}', '-r', str(FPS), '-i', '-', '-an',
         '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-crf', '24', '-b:v', '0',
-        '-deadline', 'good', '-cpu-used', '3', '-row-mt', '1', '-auto-alt-ref', '0',
+        '-deadline', 'good', '-cpu-used', '3', '-row-mt', '1', '-threads', '2', '-auto-alt-ref', '0',
         '-metadata:s:v:0', 'alpha_mode=1', str(destination)
     ], input=b''.join(f.tobytes() for f in frames), check=True)
 
 
 def finish(reaction, source, output_root):
     rgb, info = decode(source)
-    indices = np.linspace(0, len(rgb)-1, FRAMES).round().astype(int)
+    indices = np.asarray(reaction.get('sourceFrameIndices',
+        np.linspace(0, len(rgb)-1, FRAMES).round().astype(int)),dtype=int)
+    if len(indices)!=FRAMES or indices.min()<0 or indices.max()>=len(rgb):
+        raise ValueError(f'{reaction["id"]}: invalid whole-frame timing selection')
     cutouts = [reaction_matte(rgb[i]) for i in indices]
     boxes = [im.getchannel('A').getbbox() for im in cutouts]
     if not all(boxes):
@@ -109,6 +118,7 @@ def finish(reaction, source, output_root):
     offset = ((472-target[0]) if right_aligned else (SIZE-target[0])//2,
               460-target[1])
     frames = []
+    effects = effects_for(reaction)
     for i, cutout in enumerate(cutouts):
         character = cutout.crop(box).resize(target, Image.Resampling.LANCZOS)
         stage = Image.new('RGBA', (SIZE, SIZE))
@@ -116,25 +126,26 @@ def finish(reaction, source, output_root):
         rim = Image.new('RGBA', stage.size, RIM)
         rim.putalpha(stage.getchannel('A').filter(ImageFilter.MaxFilter(5)))
         rim.alpha_composite(stage)
-        add_particles(rim, reaction['intent'], i/FPS)
+        add_particles(rim, effects, i/FPS)
         frames.append(rim)
     output_root.mkdir(parents=True, exist_ok=True)
-    video = output_root/(reaction['id']+'.webm')
+    video = output_root/(reaction.get('outputBasename',reaction['id'])+'.webm')
     poster = video.with_suffix('.png')
     encode(frames, video)
-    frames[18].save(poster)
+    frames[reaction.get('posterFrameIndex',18)].save(poster,optimize=True)
     metadata = {k: reaction[k] for k in ['id', 'characterId', 'intent', 'loop',
                 'sourceTaskId', 'referenceUrl', 'promptText', 'action', 'particleCue']}
     for key in ['keyframeTaskId', 'keyframePrompt', 'previousRenderTaskIds',
-                'previousRenderNotes']:
+                'previousRenderNotes', 'bodyEnergy', 'name', 'keyframeReview',
+                'previousKeyframeTaskIds', 'keyframeCorrectionPrompt']:
         if key in reaction:
             metadata[key] = reaction[key]
     metadata.update(
         family='reaction', productionStatus='rendered_needs_review', runtimeApproved=False,
         width=SIZE, height=SIZE, fps=FPS, frameCount=FRAMES, durationMs=1000,
         transparentBackground=True, audio=False,
-        mouthPlan={'mode': 'held_closed', 'independentLipMotion': False,
-                   'independentJawMotion': False, 'holdMs': [0, 1000]},
+        mouthPlan=reaction.get('mouthPlan',{'mode': 'held_closed', 'independentLipMotion': False,
+                   'independentJawMotion': False, 'holdMs': [0, 1000]}),
         video=video.name, poster=poster.name,
         source={'durationSeconds': float(info['format']['duration']),
                 'frameCount': len(rgb), 'sha256': sha(source),
@@ -142,9 +153,10 @@ def finish(reaction, source, output_root):
                 'nativeAudioDiscarded': True},
         finishing={'method': 'edge-connected-adaptive-neutral-background-v1',
                    'characterPixelDeformation': False, 'mouthPixelsRedrawn': False,
-                   'timing': '24 samples across the complete source, including the final frame',
+                   'timing': reaction.get('sourceFrameOrder','24 samples across the complete source, including the final frame'),
+                   'sourceFrameIndices': indices.tolist(),
                    'scale': scale, 'sourceUnionBox': box, 'targetSize': target,
-                   'offset': offset, 'particleLayer': EFFECTS[reaction['intent']]},
+                   'offset': offset, 'particleLayer': effects},
         review={'format': 'pending', 'mouths': 'pending', 'gesture': 'pending',
                 'loopSeam': 'pending' if reaction['loop'] else 'not_applicable',
                 'smallSizeAndAlpha': 'pending', 'userPlaybackAndStyle': 'pending',

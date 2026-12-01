@@ -30,12 +30,8 @@
   },
   "review": {
     "method": "Frame-sequence and light/dark composite inspection; complete human playback and style acceptance pending.",
-    "knownRevisionCharacterIds": [
-      "herr-berger",
-      "ben",
-      "nico"
-    ],
-    "mouthOrStyleNotes": "Mira uses a wider vowel with later onset than the exact O-vowel brief. Review the rest at 64\u201396 px before approval."
+    "knownRevisionCharacterIds": [],
+    "mouthOrStyleNotes": "Mira uses a wider vowel with later onset than the exact O-vowel brief. Review the rest at 64–96 px before approval."
   },
   "characters": [
     {
@@ -66,10 +62,9 @@
     {
       "characterId": "herr-berger",
       "name": "Herr Berger",
-      "sourceTaskId": "7a3428ea-5deb-4a17-a789-d530b0c3a40d",
-      "alphaAttemptTaskId": "7b5cedf7-c7ad-4d64-ae7a-c1727ba9aeea",
+      "sourceTaskId": "e79e02c3-aa12-479d-9a18-936fe939563c",
       "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
-      "action": "Delighted two-step shuffle and two claps with the programme tucked under an arm.",
+      "action": "A joyful compact two-step shuffle and two clear claps, with a fixed closed smile and a held final pose.",
       "bodyEnergy": "exuberant",
       "particleCue": "Small heart burst.",
       "mouthPlan": {
@@ -82,13 +77,22 @@
           1000
         ]
       },
-      "status": "needs_revision",
+      "status": "rendered_needs_review",
       "reviewNotes": [
-        "Mouth opens during the dance; fails the held-closed policy."
+        "The successful corrective take uses a composed face and less exuberant body acting than the original brief; mouth stays closed in the inspected frames."
       ],
       "video": "candidates/signatures/herr-berger-signature.webm",
       "poster": "candidates/signatures/herr-berger-signature.png",
-      "metadata": "candidates/signatures/herr-berger-signature.json"
+      "metadata": "candidates/signatures/herr-berger-signature.json",
+      "previousRenderTaskIds": [
+        "7a3428ea-5deb-4a17-a789-d530b0c3a40d",
+        "b98eea39-6881-4dde-8035-9430c1e18419"
+      ],
+      "keyframeTaskId": "eb1bc432-4bbf-4871-944d-4debe9dea986",
+      "alphaAttemptUsed": false,
+      "previousAlphaAttemptTaskIds": [
+        "7b5cedf7-c7ad-4d64-ae7a-c1727ba9aeea"
+      ]
     },
     {
       "characterId": "alex",
@@ -182,10 +186,9 @@
     {
       "characterId": "ben",
       "name": "Ben",
-      "sourceTaskId": "0b4612e2-6484-43ce-82bb-2ad63b85f178",
-      "alphaAttemptTaskId": "a6286f56-499a-43e0-bbc5-5affe75fdfa0",
+      "sourceTaskId": "f5144cae-25a3-46ef-8e07-5e6572234597",
       "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png",
-      "action": "Plant the feet with a body bounce, puff the chest and sustain one bass note.",
+      "action": "A planted body bounce, chest lift and ONE sustained rounded singing vowel, closing visibly before the final hold.",
       "bodyEnergy": "exuberant",
       "particleCue": "Three broad rising music notes.",
       "mouthPlan": {
@@ -194,37 +197,55 @@
         "independentLipArticulation": false,
         "timeline": [
           {
-            "phase": "open_once",
+            "phase": "closed_start",
             "fromMs": 0,
-            "toMs": 150
+            "toMs": 200
+          },
+          {
+            "phase": "open_once",
+            "fromMs": 200,
+            "toMs": 350
           },
           {
             "phase": "hold_one_shape",
-            "fromMs": 150,
-            "toMs": 850
+            "fromMs": 350,
+            "toMs": 650
           },
           {
             "phase": "close_once",
-            "fromMs": 850,
+            "fromMs": 650,
+            "toMs": 800
+          },
+          {
+            "phase": "closed_final_hold",
+            "fromMs": 800,
             "toMs": 1000
           }
         ]
       },
-      "status": "needs_revision",
+      "status": "rendered_needs_review",
       "reviewNotes": [
-        "Sustains one sung vowel but the last frame is still open; closing beat is missing."
+        "The generated source changes into an open laugh in its second half. The delivered candidate uses the first twelve whole frames forward and in reverse to complete one singing cycle and end closed; no mouth pixels are edited.",
+        "A whole-frame forward/return edit replaces the source's open-laugh tail. Inspect the physical return in normal and slow playback."
       ],
       "video": "candidates/signatures/ben-signature.webm",
       "poster": "candidates/signatures/ben-signature.png",
-      "metadata": "candidates/signatures/ben-signature.json"
+      "metadata": "candidates/signatures/ben-signature.json",
+      "previousRenderTaskIds": [
+        "0b4612e2-6484-43ce-82bb-2ad63b85f178"
+      ],
+      "keyframeTaskId": "1d310dc9-e590-42bb-820e-90bb01dcf95d",
+      "alphaAttemptUsed": false,
+      "previousAlphaAttemptTaskIds": [
+        "a6286f56-499a-43e0-bbc5-5affe75fdfa0"
+      ]
     },
     {
       "characterId": "nico",
       "name": "Nico",
-      "sourceTaskId": "eeca7585-28a6-4224-8a49-af0d578dd1b2",
-      "alphaAttemptTaskId": "7bf2d1ff-419f-46b2-aed3-7980ada3e4a3",
+      "sourceTaskId": "2c234f8c-14c8-4b9d-bd6c-10beeb7d8e4a",
       "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
-      "action": "One small joyful leap with an oversized-pencil flourish.",
+      "action": "One small joyful hop and a short controlled pencil flourish, with exactly one rigid pencil and a closed smile.",
       "bodyEnergy": "exuberant",
       "particleCue": "One light bulb and two sparkles.",
       "mouthPlan": {
@@ -237,13 +258,21 @@
           1000
         ]
       },
-      "status": "needs_revision",
+      "status": "rendered_needs_review",
       "reviewNotes": [
-        "Pencil briefly doubles during the flourish."
+        "One pencil remains visible in the inspected frame sequence; the earlier doubling defect is absent in this candidate."
       ],
       "video": "candidates/signatures/nico-signature.webm",
       "poster": "candidates/signatures/nico-signature.png",
-      "metadata": "candidates/signatures/nico-signature.json"
+      "metadata": "candidates/signatures/nico-signature.json",
+      "previousRenderTaskIds": [
+        "eeca7585-28a6-4224-8a49-af0d578dd1b2"
+      ],
+      "keyframeTaskId": "b5ceff00-91e4-40f1-bbf9-4aaf9a9b6f89",
+      "alphaAttemptUsed": false,
+      "previousAlphaAttemptTaskIds": [
+        "7bf2d1ff-419f-46b2-aed3-7980ada3e4a3"
+      ]
     },
     {
       "characterId": "ines",
@@ -333,5 +362,6 @@
       "<characterId>-signature.png",
       "<characterId>-signature.json"
     ]
-  }
+  },
+  "latestCorrections": "full-cast-reaction-generation-batch.json"
 }

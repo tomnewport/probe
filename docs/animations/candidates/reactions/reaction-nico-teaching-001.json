@@ -99,5 +99,10 @@
   "gestureDirection": "viewer_upper_left",
   "contentSpace": "above and to the left of the character",
   "observedAction": "Nico makes two small pencil/arm pointing movements toward viewer-upper-left and returns close to the starting teaching pose.",
-  "keyframe": "reaction-nico-teaching-001-keyframe.png"
+  "keyframe": "reaction-nico-teaching-001-keyframe.png",
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "1ab7a4e72f2565467fcfcb75ea8e2c50dfe32f111c604dadac7c962bca445051",
+    "posterSha256": "5838f8b8bdb99b741ded6c8f789ef199058fbe0ff9bc6f3a4c30b5f5c1860af8"
+  }
 }

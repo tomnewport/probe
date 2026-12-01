@@ -95,5 +95,10 @@
     "webmSha256": "7df4e8da64814dd343be05ed178a054c74701851802ca7bb1c0212eefbc4f098",
     "posterSha256": "01c7a151c2311cafa3a216d1e22abf7f351205f435e238d02d4d4102ba9069e6"
   },
-  "observedAction": "Vera bends, makes a small approving hop, lands and holds a clear thumbs-up."
+  "observedAction": "Vera bends, makes a small approving hop, lands and holds a clear thumbs-up.",
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "7df4e8da64814dd343be05ed178a054c74701851802ca7bb1c0212eefbc4f098",
+    "posterSha256": "01c7a151c2311cafa3a216d1e22abf7f351205f435e238d02d4d4102ba9069e6"
+  }
 }

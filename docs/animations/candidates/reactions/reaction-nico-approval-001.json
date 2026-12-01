@@ -1,0 +1,116 @@
+{
+  "id": "reaction-nico-approval-001",
+  "characterId": "nico",
+  "intent": "approval",
+  "loop": false,
+  "sourceTaskId": "9ce7bd06-688f-4539-b47d-eb82f74016ae",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
+  "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Approval: a small curious bounce into an eager thumbs-up. .0-.15s slight anticipation; .15-.45s small bounce and raise the free hand; .45-.65s land/settle with the thumb clearly upright; .65-1s HOLD the large readable thumbs-up. The other arm and any prop stay steady. One coordinated motion phrase only, ending in a warm approving pose. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+  "action": "a small curious bounce into an eager thumbs-up.",
+  "particleCue": "heart",
+  "keyframeTaskId": "e06a6229-5d97-486c-b47b-4cbfb9a7775c",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Nico. Lanky, slightly stooped adult; light olive skin, messy charcoal hair and round dark glasses. Loose plum jacket, coral scarf, teal trousers and charcoal shoes. Signature props: oversized mustard pencil and tiny cream spiral rehearsal notebook. Personality: curious, imaginative and lively. Mouth: one small warm closed smile, held unchanged. Figure centred, about 72% of image height. Feet planted, knees slightly ready to bend, free hand held as a relaxed fist near the waist ready to become a thumbs-up. Retain only ONE mustard pencil about head-sized in length, held still low in the other hand; omit the notebook. ",
+  "bodyEnergy": "curious, imaginative and lively",
+  "name": "Nico",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "small warm closed smile",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-nico-approval-001.webm",
+  "poster": "reaction-nico-approval-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "bee19ebf8486b269efdf8d98f9d48647f61a6b9a3814f3f398b8dc5ee62e398d",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.4416761041902605,
+    "sourceUnionBox": [
+      130,
+      0,
+      764,
+      883
+    ],
+    "targetSize": [
+      280,
+      390
+    ],
+    "offset": [
+      116,
+      70
+    ],
+    "particleLayer": [
+      [
+        "heart",
+        424,
+        206,
+        0.35,
+        0.55,
+        4,
+        -45,
+        34
+      ],
+      [
+        "heart",
+        455,
+        166,
+        0.44,
+        0.5,
+        -4,
+        -35,
+        27
+      ]
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "not_applicable",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "43a13c86d1a93e2f8d9d1158fcdc5bce077b06655bed9095cfce3b26ba30a6ec",
+    "posterSha256": "f67634ad379d0b7ad49e8fb1fc133ca8e22714f6f8fad6524c56073bc6355a01"
+  },
+  "observedAction": "A small bounce or nod into a held thumbs-up.",
+  "generationHistory": [],
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "43a13c86d1a93e2f8d9d1158fcdc5bce077b06655bed9095cfce3b26ba30a6ec",
+    "posterSha256": "f67634ad379d0b7ad49e8fb1fc133ca8e22714f6f8fad6524c56073bc6355a01"
+  }
+}

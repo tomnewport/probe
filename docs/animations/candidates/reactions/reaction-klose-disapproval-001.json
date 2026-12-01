@@ -76,5 +76,10 @@
     "webmSha256": "052dd0fc2161da0fc2a30b0b59b6ebe3f39ba6ca784120463a1e9a8746fe58c9",
     "posterSha256": "0612184090d1ab77e6827575b89a16e218e1136aebe476cf6a168057220fc5ea"
   },
-  "observedAction": "Klose raises an eyebrow, makes a restrained head/body shift and holds a dry sideways glance."
+  "observedAction": "Klose raises an eyebrow, makes a restrained head/body shift and holds a dry sideways glance.",
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "052dd0fc2161da0fc2a30b0b59b6ebe3f39ba6ca784120463a1e9a8746fe58c9",
+    "posterSha256": "0612184090d1ab77e6827575b89a16e218e1136aebe476cf6a168057220fc5ea"
+  }
 }
