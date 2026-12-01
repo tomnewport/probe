@@ -226,6 +226,11 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .conversation-your-text { font-weight: 600; }
 .conversation-translation { opacity: 0.75; }
 .conversation-models { margin: 0; padding-left: 1.25rem; }
+.speaking-instruction, .speaking-yours p, .speaking-model p { margin: 0; }
+.speaking-record, .speaking-compare { min-height: 48px; align-self: flex-start; }
+.speaking-record[aria-pressed="true"] { font-weight: 700; }
+.speaking-status { margin: 0; min-height: 1.5em; }
+.speaking-model-text { font-weight: 600; }
 
 /* Today */
 #today { display: flex; flex-direction: column; gap: 1rem; }
