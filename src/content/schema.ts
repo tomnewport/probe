@@ -88,6 +88,9 @@ export const GrammarPattern = z.strictObject({
     .max(PATTERN_VARIATIONS.max),
 })
 
+/** How many model answers a conversation prompt shows, to compare the learner's reply with. */
+export const MODEL_ANSWERS = { min: 2 } as const
+
 /** One prompt in a conversation tree, with model answers and optional branches. */
 export const ConversationNode = z.strictObject({
   id: Id,
@@ -98,7 +101,7 @@ export const ConversationNode = z.strictObject({
   prompt: Text,
   translation: Text.optional(),
   audioId: Id.optional(),
-  modelAnswers: Texts,
+  modelAnswers: z.array(Text).min(MODEL_ANSWERS.min),
   /** Authored reply choices; each leads to another conversation node. */
   replies: z.array(z.strictObject({ label: Text, next: Id })).optional(),
 })
@@ -140,12 +143,30 @@ export const ScoreExcerpt = z.strictObject({
 
 export const LessonType = z.enum(['vocab', 'grammar', 'conversation', 'story', 'score'])
 
+/**
+ * Whether a native speaker has checked a lesson's German. `pending` until someone has;
+ * `checked` records who checked it and when.
+ */
+export const NativeCheck = z
+  .strictObject({
+    status: z.enum(['pending', 'checked']),
+    /** Who checked it (name or initials). Required once checked. */
+    by: Text.optional(),
+    /** When it was checked, as `YYYY-MM-DD`. Required once checked. */
+    date: z.iso.date().optional(),
+    notes: Text.optional(),
+  })
+  .refine((c) => c.status !== 'checked' || (c.by !== undefined && c.date !== undefined), {
+    message: 'a checked lesson needs "by" and "date"',
+  })
+
 /** A lesson: an ordered list of records of the kind its type names. */
 export const Lesson = z.strictObject({
   id: Id,
   title: Text,
   type: LessonType,
   itemIds: z.array(Id).min(1),
+  nativeCheck: NativeCheck.optional(),
 })
 
 /** A track (scenario or grammar strand): an ordered list of lessons. */
@@ -176,6 +197,7 @@ export type ConversationNode = z.infer<typeof ConversationNode>
 export type Story = z.infer<typeof Story>
 export type ScoreExcerpt = z.infer<typeof ScoreExcerpt>
 export type LessonType = z.infer<typeof LessonType>
+export type NativeCheck = z.infer<typeof NativeCheck>
 export type Lesson = z.infer<typeof Lesson>
 export type Track = z.infer<typeof Track>
 export type ContentBundle = z.infer<typeof ContentBundle>

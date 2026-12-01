@@ -29,6 +29,12 @@ class MemoryRepo implements SyllabusRepository {
   }
 }
 
+// Expected overall line, worked out like summary.ts so content changes don't touch these tests.
+const overallText = (done: number, total: number) =>
+  `${Math.floor((done / total) * 100)}% of the course done (${done} of ${total} lessons done)`
+const ankommen = bundle.tracks.find((t) => t.id === 'ankommen')!
+const firstLesson = bundle.lessons.find((l) => l.id === 'ankommen.pfoertner.vocab')!
+
 const settle = async () => {
   for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0))
 }
@@ -61,11 +67,11 @@ describe('Syllabus screen', () => {
       repo: new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed' }]),
     })
     await settle()
-    expect(text(root().querySelector('.syllabus-overall')!)).toBe('50% of the course done (1 of 2 lessons done)')
+    expect(text(root().querySelector('.syllabus-overall')!)).toBe(overallText(1, bundle.lessons.length))
     const links = trackLinks()
     expect(links.map((a) => a.getAttribute('href'))).toEqual(bundle.tracks.map((t) => `#/syllabus/${t.id}`))
     expect(text(links[0])).toContain('Ankommen')
-    expect(text(links[0])).toContain('1 of 2 lessons done')
+    expect(text(links[0])).toContain(`1 of ${ankommen.lessonIds.length} lessons done`)
     expect(root().querySelector('.syllabus-tracks')!.getAttribute('aria-label')).toBe('Tracks')
     for (const bar of root().querySelectorAll('progress')) expect(bar.getAttribute('aria-hidden')).toBe('true')
   })
@@ -88,11 +94,12 @@ describe('Syllabus screen', () => {
     await settle()
     expect(trackLinks().map((a) => a.querySelector('.syllabus-title')!.textContent)).toEqual([
       'Ankommen',
+      'Grammatik',
       'Probe',
       'Grammar',
     ])
-    expect(text(trackLinks()[2])).toContain('1 of 2 lessons done')
-    expect(text(root().querySelector('.syllabus-overall')!)).toBe('20% of the course done (1 of 5 lessons done)')
+    expect(text(trackLinks()[3])).toContain('1 of 2 lessons done')
+    expect(text(root().querySelector('.syllabus-overall')!)).toBe(overallText(1, bundle.lessons.length + 3))
   })
 
   it('tapping a track lists its lessons with their status and focuses the track heading', async () => {
@@ -107,12 +114,13 @@ describe('Syllabus screen', () => {
     expect(document.activeElement).toBe(h2)
     expect(document.title).toBe('Ankommen · Syllabus · Probe')
     const items = [...root().querySelectorAll('.syllabus-lessons li')]
-    expect(items.map((li) => text(li.querySelector('span')!))).toEqual([
+    expect(items).toHaveLength(ankommen.lessonIds.length)
+    expect(items.slice(0, 2).map((li) => text(li.querySelector('span')!))).toEqual([
       'At the stage door Vocabulary · Done',
       'Signing in Conversation · Not started',
     ])
     const actions = items.map((li) => li.querySelector<HTMLAnchorElement>('.syllabus-action')!)
-    expect(actions.map((a) => text(a))).toEqual(['Repeat: At the stage door', 'Start: Signing in'])
+    expect(actions.slice(0, 2).map((a) => text(a))).toEqual(['Repeat: At the stage door', 'Start: Signing in'])
     expect(actions[1].getAttribute('href')).toBe('#/syllabus/ankommen.pfoertner.gespraech')
   })
 
@@ -124,7 +132,9 @@ describe('Syllabus screen', () => {
     await settle()
     expect(root().querySelector('h2')!.textContent).toBe('At the stage door')
     expect(document.activeElement).toBe(root().querySelector('h2'))
-    expect(text(root())).toContain('Lesson 1 of 2 · Vocabulary · 2 items')
+    expect(text(root())).toContain(
+      `Lesson 1 of ${ankommen.lessonIds.length} · Vocabulary · ${firstLesson.itemIds.length} items`,
+    )
     expect(document.title).toBe('At the stage door · Syllabus · Probe')
     expect(repo.records.get('ankommen.pfoertner.vocab')?.status).toBe('started')
     expect(isLessonActive()).toBe(true)

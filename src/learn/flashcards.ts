@@ -26,6 +26,12 @@ export interface Flashcard {
   answerLang: 'de' | 'en'
 }
 
+/** The review card id for an item asked in one direction, e.g. `vocab.pfoertner:de-en`. */
+export const cardId = (itemId: string, direction: Direction): string => `${itemId}:${direction}`
+
+/** Every review card for a vocab item: one per direction. */
+export const DIRECTIONS: readonly Direction[] = ['de-en', 'en-de']
+
 /** The German form with its article for nouns (`der Pförtner`), otherwise as written. */
 export function germanForm(item: VocabItem): string {
   return item.partOfSpeech === 'noun' && item.article ? `${item.article} ${item.de}` : item.de
@@ -40,7 +46,7 @@ export function buildCards(items: readonly VocabItem[]): Flashcard[] {
   const deEn = items.map(
     (item): Flashcard => ({
       kind: 'typed',
-      id: `${item.id}:de-en`,
+      id: cardId(item.id, 'de-en'),
       itemId: item.id,
       direction: 'de-en',
       prompt: germanForm(item),
@@ -52,7 +58,7 @@ export function buildCards(items: readonly VocabItem[]): Flashcard[] {
   const enDe = items.map(
     (item): Flashcard => ({
       kind: 'typed',
-      id: `${item.id}:en-de`,
+      id: cardId(item.id, 'en-de'),
       itemId: item.id,
       direction: 'en-de',
       prompt: item.en[0],
