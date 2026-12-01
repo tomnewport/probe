@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "status": "rendered_needs_review",
+  "runtimeIntegrated": false,
+  "characters": [
+    {
+      "id": "reaction-frau-klose-signature-001",
+      "characterId": "frau-klose",
+      "name": "Frau Klose",
+      "productionStatus": "rendered_needs_review",
+      "video": "frau-klose-signature.webm",
+      "poster": "frau-klose-signature.png",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    },
+    {
+      "id": "reaction-herr-berger-signature-001",
+      "characterId": "herr-berger",
+      "name": "Herr Berger",
+      "productionStatus": "needs_revision",
+      "video": "herr-berger-signature.webm",
+      "poster": "herr-berger-signature.png",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "needs_revision",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": [
+          "Mouth opens during the dance; fails held-closed policy."
+        ]
+      }
+    },
+    {
+      "id": "reaction-alex-signature-001",
+      "characterId": "alex",
+      "name": "Alex",
+      "productionStatus": "rendered_needs_review",
+      "video": "alex-signature.webm",
+      "poster": "alex-signature.png",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-signature-001",
+      "characterId": "maestra-vera",
+      "name": "Maestra Vera",
+      "productionStatus": "rendered_needs_review",
+      "video": "maestra-vera-signature.webm",
+      "poster": "maestra-vera-signature.png",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    },
+    {
+      "id": "reaction-mira-signature-001",
+      "characterId": "mira",
+      "name": "Mira",
+      "productionStatus": "rendered_needs_review",
+      "video": "mira-signature.webm",
+      "poster": "mira-signature.png",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": [
+          "One visible open-hold-close singing phrase; onset is later than the authored timing and the vowel is wide rather than a precise rounded O."
+        ]
+      }
+    },
+    {
+      "id": "reaction-ben-signature-001",
+      "characterId": "ben",
+      "name": "Ben",
+      "productionStatus": "needs_revision",
+      "video": "ben-signature.webm",
+      "poster": "ben-signature.png",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "needs_revision",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": [
+          "One sung vowel is sustained, but the final frame still has an open mouth; closing beat is missing."
+        ]
+      }
+    },
+    {
+      "id": "reaction-nico-signature-001",
+      "characterId": "nico",
+      "name": "Nico",
+      "productionStatus": "needs_revision",
+      "video": "nico-signature.webm",
+      "poster": "nico-signature.png",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "needs_revision",
+        "style": "needs_user_review",
+        "notes": [
+          "Pencil briefly duplicates during the flourish; prop continuity needs revision."
+        ]
+      }
+    },
+    {
+      "id": "reaction-ines-signature-001",
+      "characterId": "ines",
+      "name": "Ines",
+      "productionStatus": "rendered_needs_review",
+      "video": "ines-signature.webm",
+      "poster": "ines-signature.png",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    },
+    {
+      "id": "reaction-karl-signature-001",
+      "characterId": "karl",
+      "name": "Karl",
+      "productionStatus": "rendered_needs_review",
+      "video": "karl-signature.webm",
+      "poster": "karl-signature.png",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    },
+    {
+      "id": "reaction-toni-signature-001",
+      "characterId": "toni",
+      "name": "Toni",
+      "productionStatus": "rendered_needs_review",
+      "video": "toni-signature.webm",
+      "poster": "toni-signature.png",
+      "durationMs": 1000,
+      "transparentBackground": true,
+      "audio": false,
+      "loop": false,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    }
+  ]
+}

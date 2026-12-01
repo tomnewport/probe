@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "planStatus": "signature_batch_generated_media_upload_pending",
+  "planStatus": "signature_batch_rendered_needs_review",
   "purpose": "Authored animation briefs and render-review requirements. These fields are not native Runway parameters or runtime mouth controls.",
   "characterReferenceDirectory": "../characters",
   "familyDefaults": {
@@ -23,7 +23,8 @@
         64,
         96
       ],
-      "delivery": "alpha_webm_with_poster_and_metadata"
+      "delivery": "alpha_webm_with_poster_and_metadata",
+      "bodyEnergy": "Personality-specific anticipation, dynamic main action and settle. The held mouth does not freeze the body."
     }
   },
   "mouthModes": {
@@ -44,7 +45,9 @@
     "mouthReview": "Watch the complete actual render at normal and reduced speed, including background faces. A held-mouth brief must be visually satisfied before export approval.",
     "singingReview": "Exactly one open-hold-close cycle for one note, without syllabic lip motion.",
     "reactionReview": "Recognisable at small size; real alpha tested on light and dark; safe gesture bounds; teaching points viewer-upper-left.",
-    "appIntegration": "Select only approved exports with actual media paths. This planning file is not an app asset registry."
+    "appIntegration": "Select only approved exports with actual media paths. This planning file is not an app asset registry.",
+    "particleReview": "Legible at small size, inside export bounds and clear of faces, gestures and UI content.",
+    "bodyReview": "Anticipation, readable main action and settle; energy suits the character."
   },
   "currentPrototype": {
     "sceneId": "performance-ben-frau-klose-001",
@@ -429,7 +432,7 @@
       "id": "reaction-vera-approval-001",
       "characterId": "maestra-vera",
       "intent": "approval",
-      "action": "One small nod and restrained thumbs-up.",
+      "action": "Small approving hop into a thumbs-up.",
       "loop": false,
       "mouthPlan": {
         "mode": "held_closed",
@@ -440,7 +443,9 @@
           0,
           1000
         ]
-      }
+      },
+      "bodyEnergy": "buoyant",
+      "particleCue": "heart"
     },
     {
       "family": "reaction",
@@ -451,7 +456,7 @@
       "id": "reaction-klose-disapproval-001",
       "characterId": "frau-klose",
       "intent": "disapproval",
-      "action": "Raise one eyebrow and give one gentle head shake.",
+      "action": "Raised eyebrow, gentle head shake and tiny body rock.",
       "loop": false,
       "mouthPlan": {
         "mode": "held_closed",
@@ -462,7 +467,9 @@
           0,
           1000
         ]
-      }
+      },
+      "bodyEnergy": "restrained",
+      "particleCue": null
     },
     {
       "family": "reaction",
@@ -473,7 +480,7 @@
       "id": "reaction-ines-time-ticking-001",
       "characterId": "ines",
       "intent": "time_ticking",
-      "action": "Glance at wrist, then make two small wrist taps.",
+      "action": "Lively foot tap and two wrist taps.",
       "loop": true,
       "mouthPlan": {
         "mode": "held_closed",
@@ -484,7 +491,9 @@
           0,
           1000
         ]
-      }
+      },
+      "bodyEnergy": "brisk",
+      "particleCue": "clock"
     },
     {
       "family": "reaction",
@@ -495,7 +504,7 @@
       "id": "reaction-nico-teaching-001",
       "characterId": "nico",
       "intent": "teaching",
-      "action": "Point or tap twice with the oversized pencil toward the viewer's upper-left.",
+      "action": "Small bounce into two pencil taps toward the viewer's upper-left.",
       "loop": true,
       "screenAnchor": "bottom_right",
       "gestureDirection": "viewer_upper_left",
@@ -509,7 +518,9 @@
           0,
           1000
         ]
-      }
+      },
+      "bodyEnergy": "lively",
+      "particleCue": "bulb"
     }
   ],
   "signaturePlans": [
@@ -523,7 +534,7 @@
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Raise opera glasses with a small shoulder sway, inspect and lower with a critical eyebrow.",
+      "action": "With a tiny shoulder sway, she raises her opera glasses to her eyes, inspects for a moment, lowers them and lifts one critical eyebrow. Her movement is restrained and dryly funny.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "small asymmetric closed smile",
@@ -535,21 +546,19 @@
         ]
       },
       "bodyEnergy": "restrained",
-      "particleCue": "One subtle glint.",
+      "particleCue": "one small glint by the opera glasses",
       "render": {
         "sourceTaskId": "74991a89-746a-4800-93cd-4800b84c4f18",
         "alphaAttemptTaskId": "267f1d2c-8475-4fa4-ba7d-8bd894bb907b",
         "alphaAttemptUsed": false,
-        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
-        "sourceAudio": "Native source audio discarded.",
-        "encodedDurationMs": 1000,
-        "width": 512,
-        "height": 512,
-        "fps": 24,
-        "frameCount": 24,
-        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "sourceAudio": "native audio discarded",
+        "file": "candidates/signatures/frau-klose-signature.webm",
+        "poster": "candidates/signatures/frau-klose-signature.png",
+        "metadata": "candidates/signatures/frau-klose-signature.json",
+        "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "reviewNotes": []
+        "deliveryStatus": "candidate_uploaded"
       }
     },
     {
@@ -562,7 +571,7 @@
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Delighted two-step shuffle and two claps with the programme tucked under an arm.",
+      "action": "He makes a joyful two-step shuffle with two clear claps, the programme tucked under an arm; his knees and shoulders bounce and he settles with delight.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "warm closed smile",
@@ -574,23 +583,19 @@
         ]
       },
       "bodyEnergy": "exuberant",
-      "particleCue": "Small heart burst.",
+      "particleCue": "small heart burst",
       "render": {
         "sourceTaskId": "7a3428ea-5deb-4a17-a789-d530b0c3a40d",
         "alphaAttemptTaskId": "7b5cedf7-c7ad-4d64-ae7a-c1727ba9aeea",
         "alphaAttemptUsed": false,
-        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
-        "sourceAudio": "Native source audio discarded.",
-        "encodedDurationMs": 1000,
-        "width": 512,
-        "height": 512,
-        "fps": 24,
-        "frameCount": 24,
-        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "sourceAudio": "native audio discarded",
+        "file": "candidates/signatures/herr-berger-signature.webm",
+        "poster": "candidates/signatures/herr-berger-signature.png",
+        "metadata": "candidates/signatures/herr-berger-signature.json",
+        "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "reviewNotes": [
-          "Mouth opens during the dance; fails the held-closed policy."
-        ]
+        "deliveryStatus": "candidate_uploaded"
       }
     },
     {
@@ -603,7 +608,7 @@
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Flip the stage-control switch and make a satisfied small hop as its indicator lights.",
+      "action": "Beside one big simple stage-control switch, they flip the switch decisively; its small indicator lights and they spring up in a short satisfied hop before settling.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "deadpan closed smile",
@@ -615,21 +620,19 @@
         ]
       },
       "bodyEnergy": "lively",
-      "particleCue": "Two lightning bolts.",
+      "particleCue": "small lightning burst by the switch",
       "render": {
         "sourceTaskId": "7e52f4c0-2fbc-4cc3-9e09-18225bf55f00",
         "alphaAttemptTaskId": "62cd43f1-3844-4de9-bbcd-fe4fa85f3a16",
         "alphaAttemptUsed": false,
-        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
-        "sourceAudio": "Native source audio discarded.",
-        "encodedDurationMs": 1000,
-        "width": 512,
-        "height": 512,
-        "fps": 24,
-        "frameCount": 24,
-        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "sourceAudio": "native audio discarded",
+        "file": "candidates/signatures/alex-signature.webm",
+        "poster": "candidates/signatures/alex-signature.png",
+        "metadata": "candidates/signatures/alex-signature.json",
+        "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "reviewNotes": []
+        "deliveryStatus": "candidate_uploaded"
       }
     },
     {
@@ -642,7 +645,7 @@
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Buoyant conductor bounce, baton upbeat and decisive cut-off.",
+      "action": "She makes a buoyant conductor bounce, gives one clean baton upbeat and a decisive cut-off, then lands and settles in a poised stance.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "focused closed smile",
@@ -653,22 +656,20 @@
           1000
         ]
       },
-      "bodyEnergy": "buoyant",
-      "particleCue": "Two music notes.",
+      "bodyEnergy": "lively",
+      "particleCue": "two rising music notes",
       "render": {
         "sourceTaskId": "811a1f30-cba4-49d0-9bba-f03ed7a7e658",
         "alphaAttemptTaskId": "f5ad4a6c-d175-4510-b34d-e0c2b3bdc027",
         "alphaAttemptUsed": false,
-        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
-        "sourceAudio": "Native source audio discarded.",
-        "encodedDurationMs": 1000,
-        "width": 512,
-        "height": 512,
-        "fps": 24,
-        "frameCount": 24,
-        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "sourceAudio": "native audio discarded",
+        "file": "candidates/signatures/maestra-vera-signature.webm",
+        "poster": "candidates/signatures/maestra-vera-signature.png",
+        "metadata": "candidates/signatures/maestra-vera-signature.json",
+        "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "reviewNotes": []
+        "deliveryStatus": "candidate_uploaded"
       }
     },
     {
@@ -681,7 +682,7 @@
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Bounce onto tiptoes, lift the chest and sustain one high operatic note.",
+      "action": "She bounces onto tiptoes, lifts her chest and opens into ONE sustained high operatic note, then settles with a pleased pose. Her scarf follows the upward bounce slightly.",
       "mouthPlan": {
         "mode": "sustained_vowel",
         "shape": "one rounded O vowel",
@@ -704,24 +705,20 @@
           }
         ]
       },
-      "bodyEnergy": "buoyant",
-      "particleCue": "Three rising music notes.",
+      "bodyEnergy": "lively",
+      "particleCue": "three rising music notes",
       "render": {
         "sourceTaskId": "c32be35a-f52a-4e4a-8d44-3bfb5d1d38b0",
         "alphaAttemptTaskId": "882c3e6d-4745-440a-b998-86c5eecd94f8",
         "alphaAttemptUsed": false,
-        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
-        "sourceAudio": "Native source audio discarded.",
-        "encodedDurationMs": 1000,
-        "width": 512,
-        "height": 512,
-        "fps": 24,
-        "frameCount": 24,
-        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "sourceAudio": "native audio discarded",
+        "file": "candidates/signatures/mira-signature.webm",
+        "poster": "candidates/signatures/mira-signature.png",
+        "metadata": "candidates/signatures/mira-signature.json",
+        "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "reviewNotes": [
-          "One open-hold-close singing phrase, with later onset and a wider vowel than the precisely rounded O brief."
-        ]
+        "deliveryStatus": "candidate_uploaded"
       }
     },
     {
@@ -734,7 +731,7 @@
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Plant the feet with a body bounce, puff the chest and sustain one bass note.",
+      "action": "He plants his feet with one small body bounce, puffs his chest and opens into ONE resonant bass note, then settles proudly. Keep the crown tucked safely under his arm.",
       "mouthPlan": {
         "mode": "sustained_vowel",
         "shape": "one rounded O vowel",
@@ -758,23 +755,19 @@
         ]
       },
       "bodyEnergy": "exuberant",
-      "particleCue": "Three broad rising music notes.",
+      "particleCue": "three broad rising music notes",
       "render": {
         "sourceTaskId": "0b4612e2-6484-43ce-82bb-2ad63b85f178",
         "alphaAttemptTaskId": "a6286f56-499a-43e0-bbc5-5affe75fdfa0",
         "alphaAttemptUsed": false,
-        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
-        "sourceAudio": "Native source audio discarded.",
-        "encodedDurationMs": 1000,
-        "width": 512,
-        "height": 512,
-        "fps": 24,
-        "frameCount": 24,
-        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "sourceAudio": "native audio discarded",
+        "file": "candidates/signatures/ben-signature.webm",
+        "poster": "candidates/signatures/ben-signature.png",
+        "metadata": "candidates/signatures/ben-signature.json",
+        "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "reviewNotes": [
-          "Sustains one sung vowel but the last frame is still open; closing beat is missing."
-        ]
+        "deliveryStatus": "candidate_uploaded"
       }
     },
     {
@@ -787,7 +780,7 @@
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "One small joyful leap with an oversized-pencil flourish.",
+      "action": "They give one small joyful leap with an exuberant flourish of the oversized pencil, then land softly and hold a satisfied pose. The pencil is always clearly readable.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "curious closed smile",
@@ -799,23 +792,19 @@
         ]
       },
       "bodyEnergy": "exuberant",
-      "particleCue": "One light bulb and two sparkles.",
+      "particleCue": "one light bulb and two small sparkles",
       "render": {
         "sourceTaskId": "eeca7585-28a6-4224-8a49-af0d578dd1b2",
         "alphaAttemptTaskId": "7bf2d1ff-419f-46b2-aed3-7980ada3e4a3",
         "alphaAttemptUsed": false,
-        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
-        "sourceAudio": "Native source audio discarded.",
-        "encodedDurationMs": 1000,
-        "width": 512,
-        "height": 512,
-        "fps": 24,
-        "frameCount": 24,
-        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "sourceAudio": "native audio discarded",
+        "file": "candidates/signatures/nico-signature.webm",
+        "poster": "candidates/signatures/nico-signature.png",
+        "metadata": "candidates/signatures/nico-signature.json",
+        "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "reviewNotes": [
-          "Pencil briefly doubles during the flourish."
-        ]
+        "deliveryStatus": "candidate_uploaded"
       }
     },
     {
@@ -828,7 +817,7 @@
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Brisk weight shift, listen at the headset and raise a precise standby finger.",
+      "action": "She makes a brisk weight shift, touches the headset earpiece as she listens, then raises one precise standby index finger and holds the cue.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "neutral closed line",
@@ -839,22 +828,20 @@
           1000
         ]
       },
-      "bodyEnergy": "brisk",
-      "particleCue": "None.",
+      "bodyEnergy": "lively",
+      "particleCue": "none",
       "render": {
         "sourceTaskId": "e05fd7a5-1d7e-4713-8afd-0983ef79b6a8",
         "alphaAttemptTaskId": "05bac778-40e7-4e29-b8be-92e78e3727ee",
         "alphaAttemptUsed": false,
-        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
-        "sourceAudio": "Native source audio discarded.",
-        "encodedDurationMs": 1000,
-        "width": 512,
-        "height": 512,
-        "fps": 24,
-        "frameCount": 24,
-        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "sourceAudio": "native audio discarded",
+        "file": "candidates/signatures/ines-signature.webm",
+        "poster": "candidates/signatures/ines-signature.png",
+        "metadata": "candidates/signatures/ines-signature.json",
+        "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "reviewNotes": []
+        "deliveryStatus": "candidate_uploaded"
       }
     },
     {
@@ -867,7 +854,7 @@
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Welcoming bounce, one key-ring swing and a nod.",
+      "action": "He gives one welcoming little bounce and swings his key ring once, then settles with a friendly head nod.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "friendly closed smile",
@@ -878,22 +865,20 @@
           1000
         ]
       },
-      "bodyEnergy": "buoyant",
-      "particleCue": "Two small key glints.",
+      "bodyEnergy": "lively",
+      "particleCue": "two small glints by the keys",
       "render": {
         "sourceTaskId": "da1a10fb-2bac-45bb-89b7-f753c0bad296",
         "alphaAttemptTaskId": "8da85cfb-889e-424e-ad82-c78783b32e14",
         "alphaAttemptUsed": false,
-        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
-        "sourceAudio": "Native source audio discarded.",
-        "encodedDurationMs": 1000,
-        "width": 512,
-        "height": 512,
-        "fps": 24,
-        "frameCount": 24,
-        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "sourceAudio": "native audio discarded",
+        "file": "candidates/signatures/karl-signature.webm",
+        "poster": "candidates/signatures/karl-signature.png",
+        "metadata": "candidates/signatures/karl-signature.json",
+        "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "reviewNotes": []
+        "deliveryStatus": "candidate_uploaded"
       }
     },
     {
@@ -906,7 +891,7 @@
       "transparentBackground": true,
       "audio": false,
       "loop": false,
-      "action": "Pop up over the open score and turn one page.",
+      "action": "She pops up playfully over the open score, turns ONE page, then peers knowingly over it and settles. Keep the score as the only large prop.",
       "mouthPlan": {
         "mode": "held_closed",
         "shape": "small closed smile",
@@ -918,58 +903,54 @@
         ]
       },
       "bodyEnergy": "lively",
-      "particleCue": "One small light bulb.",
+      "particleCue": "one small light bulb",
       "render": {
         "sourceTaskId": "375cd1e2-7f8c-412f-a972-8bbe20e13bae",
         "alphaAttemptTaskId": "2054dd00-f93f-41f7-ba0b-7c456e638819",
         "alphaAttemptUsed": false,
-        "finalFinishing": "Neutral-background edge-connected matte, whole-frame placement, pale rim and vector particle layer.",
-        "sourceAudio": "Native source audio discarded.",
-        "encodedDurationMs": 1000,
-        "width": 512,
-        "height": 512,
-        "fps": 24,
-        "frameCount": 24,
-        "deliveryStatus": "local_exports_validated_repository_upload_interrupted",
+        "finishingMethod": "edge-connected neutral backdrop matte, whole-frame normalization, pale rim and vector particles",
+        "sourceAudio": "native audio discarded",
+        "file": "candidates/signatures/toni-signature.webm",
+        "poster": "candidates/signatures/toni-signature.png",
+        "metadata": "candidates/signatures/toni-signature.json",
+        "actualDurationMs": 1000,
         "runtimeApproved": false,
-        "reviewNotes": []
+        "deliveryStatus": "candidate_uploaded"
       }
     }
   ],
   "productionOrder": [
-    "Recover and finish publishing the ten local signature candidates; review the recorded mouth and prop defects.",
+    "Review the ten rendered signature candidates and fix the recorded mouth/prop defects.",
     "Rebrief and review the Ben/Frau Klose theatre scene.",
-    "Make the four common-reaction pilots.",
-    "Consider extending the common intents after pilot approval."
+    "Make and review the four common-reaction pilots.",
+    "Consider extending the common intents across the whole cast after pilot approval."
   ],
   "particlePolicy": {
-    "layer": "Consistent flat illustrated symbols composited separately over generated body animation.",
-    "motifs": [
-      "music_note",
-      "lightning",
-      "light_bulb",
-      "heart",
-      "clock",
-      "sparkle"
-    ],
-    "typicalBurstCount": [
+    "style": "Flat illustrated notes, lightning, bulbs, hearts and sparkles in the cast palette; emoji are motif references only.",
+    "layer": "Separately composited graphics; generated character body pixels are not deformed.",
+    "burstCount": [
       2,
       5
     ],
+    "restrainedException": "One small glint or no particles may suit a restrained character.",
     "lifetimeMs": [
       300,
       800
     ],
-    "restrainedException": "One glint or no particles where personality suits.",
-    "bounds": "Contained, clear of faces, hand actions and teaching content."
+    "safeBounds": "Avoid faces, important gestures and teaching content; preserve alpha."
   },
   "signatureBatch": {
     "date": "2026-12-01",
     "count": 10,
-    "sourceGeneration": "complete",
-    "localFinishing": "complete",
-    "repositoryMediaUpload": "interrupted_by_workspace_disconnect",
-    "manifest": "signature-generation-batch.json",
-    "runtimeIntegrated": false
+    "status": "rendered_needs_review",
+    "reviewIndex": "candidates/signatures/index.html",
+    "knownRevisionCharacterIds": [
+      "herr-berger",
+      "ben",
+      "nico"
+    ],
+    "runtimeIntegrated": false,
+    "generationManifest": "signature-generation-batch.json",
+    "repositoryMediaUpload": "complete"
   }
 }

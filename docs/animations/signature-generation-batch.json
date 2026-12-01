@@ -1,10 +1,9 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-01",
-  "purpose": "Durable generation and review checkpoint. Finished media upload was interrupted; this is not a runtime asset registry.",
+  "purpose": "Generation, finishing and review record for ten candidate signatures. This is not a runtime asset registry.",
   "sourceGeneration": "complete",
-  "localFinishing": "complete",
-  "repositoryMediaUpload": "interrupted_by_workspace_disconnect",
+  "repositoryMediaUpload": "complete",
   "runtimeApproved": false,
   "generationModel": "grok-imagine-1.5",
   "sourceReferenceCommit": "be2bc62b925f24e08bb57ec43f54c5442dff7d79",
@@ -36,25 +35,7 @@
       "ben",
       "nico"
     ],
-    "mouthOrStyleNotes": "Mira uses a wider vowel with later onset than the exact O-vowel brief. Review the rest at 64–96 px before approval."
-  },
-  "recovery": {
-    "localStagedTreeBeforeDisconnect": "91ded3610cf06d1a83bdd98a993f99abc2079dec",
-    "mediaDirectory": "docs/animations/candidates/signatures",
-    "filesPerCharacter": [
-      "<characterId>-signature.webm",
-      "<characterId>-signature.png",
-      "<characterId>-signature.json"
-    ],
-    "additionalFiles": [
-      "batch.json",
-      "index.html",
-      "README.md",
-      "signature-moves-preview.mp4",
-      "signature-moves-preview.jpg"
-    ],
-    "finishingScript": "docs/animations/tools/finish_signatures.py",
-    "uploadProgress": "Twenty-one of twenty-two binary blob uploads were acknowledged before the execution runtime reset; the branch was not updated with those files. Verify and resume from local file hashes when the workspace is available."
+    "mouthOrStyleNotes": "Mira uses a wider vowel with later onset than the exact O-vowel brief. Review the rest at 64\u201396 px before approval."
   },
   "characters": [
     {
@@ -77,7 +58,10 @@
         ]
       },
       "status": "rendered_needs_review",
-      "reviewNotes": []
+      "reviewNotes": [],
+      "video": "candidates/signatures/frau-klose-signature.webm",
+      "poster": "candidates/signatures/frau-klose-signature.png",
+      "metadata": "candidates/signatures/frau-klose-signature.json"
     },
     {
       "characterId": "herr-berger",
@@ -101,7 +85,10 @@
       "status": "needs_revision",
       "reviewNotes": [
         "Mouth opens during the dance; fails the held-closed policy."
-      ]
+      ],
+      "video": "candidates/signatures/herr-berger-signature.webm",
+      "poster": "candidates/signatures/herr-berger-signature.png",
+      "metadata": "candidates/signatures/herr-berger-signature.json"
     },
     {
       "characterId": "alex",
@@ -123,7 +110,10 @@
         ]
       },
       "status": "rendered_needs_review",
-      "reviewNotes": []
+      "reviewNotes": [],
+      "video": "candidates/signatures/alex-signature.webm",
+      "poster": "candidates/signatures/alex-signature.png",
+      "metadata": "candidates/signatures/alex-signature.json"
     },
     {
       "characterId": "maestra-vera",
@@ -145,7 +135,10 @@
         ]
       },
       "status": "rendered_needs_review",
-      "reviewNotes": []
+      "reviewNotes": [],
+      "video": "candidates/signatures/maestra-vera-signature.webm",
+      "poster": "candidates/signatures/maestra-vera-signature.png",
+      "metadata": "candidates/signatures/maestra-vera-signature.json"
     },
     {
       "characterId": "mira",
@@ -181,7 +174,10 @@
       "status": "rendered_needs_review",
       "reviewNotes": [
         "One open-hold-close singing phrase, with later onset and a wider vowel than the precisely rounded O brief."
-      ]
+      ],
+      "video": "candidates/signatures/mira-signature.webm",
+      "poster": "candidates/signatures/mira-signature.png",
+      "metadata": "candidates/signatures/mira-signature.json"
     },
     {
       "characterId": "ben",
@@ -217,7 +213,10 @@
       "status": "needs_revision",
       "reviewNotes": [
         "Sustains one sung vowel but the last frame is still open; closing beat is missing."
-      ]
+      ],
+      "video": "candidates/signatures/ben-signature.webm",
+      "poster": "candidates/signatures/ben-signature.png",
+      "metadata": "candidates/signatures/ben-signature.json"
     },
     {
       "characterId": "nico",
@@ -241,7 +240,10 @@
       "status": "needs_revision",
       "reviewNotes": [
         "Pencil briefly doubles during the flourish."
-      ]
+      ],
+      "video": "candidates/signatures/nico-signature.webm",
+      "poster": "candidates/signatures/nico-signature.png",
+      "metadata": "candidates/signatures/nico-signature.json"
     },
     {
       "characterId": "ines",
@@ -263,7 +265,10 @@
         ]
       },
       "status": "rendered_needs_review",
-      "reviewNotes": []
+      "reviewNotes": [],
+      "video": "candidates/signatures/ines-signature.webm",
+      "poster": "candidates/signatures/ines-signature.png",
+      "metadata": "candidates/signatures/ines-signature.json"
     },
     {
       "characterId": "karl",
@@ -285,7 +290,10 @@
         ]
       },
       "status": "rendered_needs_review",
-      "reviewNotes": []
+      "reviewNotes": [],
+      "video": "candidates/signatures/karl-signature.webm",
+      "poster": "candidates/signatures/karl-signature.png",
+      "metadata": "candidates/signatures/karl-signature.json"
     },
     {
       "characterId": "toni",
@@ -307,7 +315,23 @@
         ]
       },
       "status": "rendered_needs_review",
-      "reviewNotes": []
+      "reviewNotes": [],
+      "video": "candidates/signatures/toni-signature.webm",
+      "poster": "candidates/signatures/toni-signature.png",
+      "metadata": "candidates/signatures/toni-signature.json"
     }
-  ]
+  ],
+  "finishingStatus": "complete",
+  "delivery": {
+    "directory": "docs/animations/candidates/signatures",
+    "gallery": "candidates/signatures/index.html",
+    "preview": "candidates/signatures/signature-moves-preview.mp4",
+    "batchIndex": "candidates/signatures/batch.json",
+    "finishingScript": "tools/finish_signatures.py",
+    "filesPerCharacter": [
+      "<characterId>-signature.webm",
+      "<characterId>-signature.png",
+      "<characterId>-signature.json"
+    ]
+  }
 }
