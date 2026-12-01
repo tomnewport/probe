@@ -1,81 +1,184 @@
 {
-  "sourceDurationSeconds": 1.041667,
-  "sourceSha256": "8e9a6a19ee3a6ccb7fcc9360ee733c77a7297a92ec875c2d58a584adb3062996",
-  "outputSha256": "98da628eae7452ff5bac054b9fe4632f089a205cdbb24faa227e680eeab05afd",
+  "id": "reaction-ben-signature-002",
+  "characterId": "ben",
+  "intent": "signature",
+  "loop": false,
+  "sourceTaskId": "f5144cae-25a3-46ef-8e07-5e6572234597",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png",
+  "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Exactly ONE visual singing note, with a visible closing beat. .0-.1s the mouth is CLOSED while Ben plants his feet and lifts his chest. .1-.2s open ONCE into ONE rounded O vowel. .2-.55s HOLD that identical O for the sustained note: no jaw cycles or syllables. .55-.75s close the mouth ONCE back into the small closed smile. .75-1s HOLD the mouth fully CLOSED and the proud planted final pose. The final quarter-second must clearly show the CLOSED mouth. One simple body bounce only; crown stays a single solid object under the arm. No dialogue-like articulation, repeated mouth openings or extra gestures.",
+  "action": "A planted body bounce, chest lift and ONE sustained rounded singing vowel, closing visibly before the final hold.",
+  "particleCue": "three broad rising music notes",
+  "keyframeTaskId": "1d310dc9-e590-42bb-820e-90bb01dcf95d",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Ben. Broad, round middle-aged man; fair peach skin, short ginger hair and a large rounded ginger beard. Mustard jumper, cobalt trousers and cream casual shoes with charcoal trim. Signature prop: absurdly large, lightweight opera crown with plum panels and simple gold trim. Centred broad full figure, feet firmly planted, chest ready to lift. One plum-and-gold crown is securely tucked under one arm. START with one small self-satisfied CLOSED smile inside the ginger beard, NO open mouth. Free hand relaxed. ",
+  "previousRenderTaskIds": [
+    "0b4612e2-6484-43ce-82bb-2ad63b85f178"
+  ],
+  "previousRenderNotes": [
+    "Previous take ended with the singing mouth still open."
+  ],
+  "bodyEnergy": "gentle, dependable and warmly theatrical",
+  "name": "Ben",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
   "width": 512,
   "height": 512,
   "fps": 24,
   "frameCount": 24,
   "durationMs": 1000,
-  "audio": false,
   "transparentBackground": true,
-  "particleMotifs": [
-    "note",
-    "note",
-    "note"
-  ],
-  "matting": "edge-connected-neutral-background-v1",
-  "characterPixelDeformation": false,
-  "characterId": "ben",
-  "intent": "signature",
-  "loop": false,
-  "productionStatus": "needs_revision",
-  "sourceTaskId": "0b4612e2-6484-43ce-82bb-2ad63b85f178",
-  "alphaAttemptTaskId": "a6286f56-499a-43e0-bbc5-5affe75fdfa0",
-  "alphaAttemptUsed": false,
-  "id": "reaction-ben-signature-001",
-  "family": "reaction",
-  "name": "Ben",
-  "action": "He plants his feet with one small body bounce, puffs his chest and opens into ONE resonant bass note, then settles proudly. Keep the crown tucked safely under his arm.",
-  "bodyEnergy": "exuberant",
+  "audio": false,
   "mouthPlan": {
     "mode": "sustained_vowel",
     "shape": "one rounded O vowel",
     "independentLipArticulation": false,
     "timeline": [
       {
-        "phase": "open_once",
+        "phase": "closed_start",
         "fromMs": 0,
-        "toMs": 150
+        "toMs": 200
+      },
+      {
+        "phase": "open_once",
+        "fromMs": 200,
+        "toMs": 350
       },
       {
         "phase": "hold_one_shape",
-        "fromMs": 150,
-        "toMs": 850
+        "fromMs": 350,
+        "toMs": 650
       },
       {
         "phase": "close_once",
-        "fromMs": 850,
+        "fromMs": 650,
+        "toMs": 800
+      },
+      {
+        "phase": "closed_final_hold",
+        "fromMs": 800,
         "toMs": 1000
       }
     ]
   },
-  "runtimeApproved": false,
-  "generation": {
-    "model": "grok-imagine-1.5",
-    "promptText": "Create a ONE-SECOND single-character animated reward illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. The exact same drawing style must hold across the clip. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for jumping and extended props; no scenery, floor line or cast shadow. Keep all action within frame. The animation has a tiny anticipation, one readable energetic motion phrase, a soft settle, and a final held pose. Eyes and brows can react; mouth behaviour is specified separately below. Do not add particles in this source render; they will be composited consistently during finishing. No written words, captions, speech bubbles or extra characters. Any source audio will be removed from the final app asset.\nCharacter: Ben. Broad round bass with fair skin, ginger hair and a rounded ginger beard, mustard jumper, cobalt trousers and cream casual shoes; a plum-and-gold prop crown held under one arm.\nPhysical signature: He plants his feet with one small body bounce, puffs his chest and opens into ONE resonant bass note, then settles proudly. Keep the crown tucked safely under his arm.\nMOUTH ACTING: One deliberate singing cycle only: open once into ONE rounded O vowel during the first 0.15 seconds, hold that exact O through 0.85 seconds, then close once by the end. Keep the vowel shape steady during the body motion.",
-    "referenceImages": [
-      {
-        "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png",
-        "tag": "character"
-      }
-    ]
-  },
-  "review": {
-    "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
-    "format": "passed",
-    "transparency": "passed",
-    "mouth": "needs_revision",
-    "props": "frame_sequence_checked_pending_playback",
-    "style": "needs_user_review",
-    "notes": [
-      "One sung vowel is sustained, but the final frame still has an open mouth; closing beat is missing."
-    ]
-  },
   "video": "ben-signature.webm",
   "poster": "ben-signature.png",
-  "alphaCoverageRange": [
-    0.2052,
-    0.2422
-  ]
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "00f420222b032812df20adf834a151adf6c45a53e5b06fa9952dbdbfae874f7b",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "First twelve generated frames play forward and then in reverse, completing one open-hold-close phrase and omitting the source's open-laugh tail. No body or mouth pixels are redrawn.",
+    "sourceFrameIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "scale": 0.4767726161369193,
+    "sourceUnionBox": [
+      198,
+      32,
+      768,
+      850
+    ],
+    "targetSize": [
+      272,
+      390
+    ],
+    "offset": [
+      120,
+      70
+    ],
+    "particleLayer": [
+      [
+        "note",
+        420,
+        295,
+        0.4,
+        0.55,
+        10,
+        -75,
+        36
+      ],
+      [
+        "note",
+        452,
+        225,
+        0.47,
+        0.49,
+        -4,
+        -60,
+        29
+      ],
+      [
+        "note",
+        410,
+        175,
+        0.53,
+        0.43,
+        9,
+        -55,
+        24
+      ]
+    ],
+    "temporalEdit": "First twelve generated frames play forward and then in reverse, completing one open-hold-close phrase and omitting the source's open-laugh tail. No body or mouth pixels are redrawn."
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "one_open_hold_close_cycle_in_inspected_frames",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "not_applicable",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "The generated source changes into an open laugh in its second half. The delivered candidate uses the first twelve whole frames forward and in reverse to complete one singing cycle and end closed; no mouth pixels are edited.",
+      "A whole-frame forward/return edit replaces the source's open-laugh tail. Inspect the physical return in normal and slow playback."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "4570c94bea89afe12cceec51bc57b76c77e2dfa8976f78b4dc4c3882530be9ce",
+    "posterSha256": "e4c3b6277e28dad702c30070b5e05d5d2bd5f196f6ea52c962d9d13d8b19c39e"
+  },
+  "observedAction": "One rounded vowel opens, holds and closes; the figure returns to a closed-mouth final pose.",
+  "generationHistory": [],
+  "currentFormatVerification": {
+    "validationIndex": "../reactions/validation.json",
+    "webmSha256": "4570c94bea89afe12cceec51bc57b76c77e2dfa8976f78b4dc4c3882530be9ce",
+    "posterSha256": "e4c3b6277e28dad702c30070b5e05d5d2bd5f196f6ea52c962d9d13d8b19c39e"
+  }
 }

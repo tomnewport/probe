@@ -1,0 +1,98 @@
+{
+  "id": "performance-ben-frau-klose-002",
+  "title": "The magnificent bow",
+  "mood": "comedic",
+  "setting": "performance",
+  "characters": [
+    {
+      "characterId": "ben",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "self-satisfied closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "frau-klose",
+      "role": "reactor",
+      "comicFoil": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small asymmetric closed smirk",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "ben",
+  "reactor": "frau-klose",
+  "action": "Ben makes one extravagantly self-satisfied bow and returns to a proud upright stance. After a comic delay Frau Klose gives one slow eyebrow lift and a tiny unimpressed head tilt. Her quiet response is the foil to his grand body movement. Neither mouth opens or changes its contour.",
+  "extras": "A full supporting audience of small anonymous seated spectators fills stalls and balconies; all faces and closed mouths remain static.",
+  "keyframeTaskId": "21c4d68b-c912-4b56-8230-4b9fc82615d8",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "49a8064d-95da-4187-83c3-9a6c54f03464",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second, single-shot moving reward illustration. Use the supplied opening image exactly for the two principal characters, all clothes and props, the full German opera-house setting and the flat block-colour drawing style. Locked camera; preserve the composition and background throughout. Tell one simple physical story with one acting character and one reacting character. 0.0\u20130.45 seconds: a small anticipation. 0.45\u20131.65 seconds: the main action. 1.65\u20132.55 seconds: the reaction. 2.55\u20133.0 seconds: a readable final settle.\nACTING: Ben makes one extravagantly self-satisfied bow and returns to a proud upright stance. After a comic delay Frau Klose gives one slow eyebrow lift and a tiny unimpressed head tilt. Her quiet response is the foil to his grand body movement. Neither mouth opens or changes its contour.\nMOUTH DRAWINGS: ben has one self-satisfied closed smile; frau-klose has one small asymmetric closed smirk. These are fixed ink strokes, anchored to the moving heads. Keep exactly the same closed mouth drawings from the first frame for all three seconds. Animate eyes, eyebrows, posture, hands and props only. The characters' mouths and jaws stay still. Background people and their mouth drawings remain entirely still.\nSCENE SUPPORT: A full supporting audience of small anonymous seated spectators fills stalls and balconies; all faces and closed mouths remain static.\nKeep props as single solid consistent objects. No camera cuts, pans or zooms; no text, captions, labels or speech bubbles. Only a little incidental room/cloth sound if any; no vocal performance. No extra floating particle symbols in the source render; those are a separate finishing layer. End with the action complete and the character contrast clear.",
+  "family": "scene",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "performance-ben-frau-klose-002.webm",
+  "compatibleVideo": "performance-ben-frau-klose-002.mp4",
+  "poster": "performance-ben-frau-klose-002-poster.png",
+  "keyframe": "performance-ben-frau-klose-002-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "a930b84e262f8ff8c99cc6c94f02c33bbec999ee29f4c2861d81d7c36c497d92"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+  },
+  "hashes": {
+    "webmSha256": "13e46f07622a3e541f191a93debbe90d586d72d85bdf71cbf81ae2bb963fdc17",
+    "mp4Sha256": "57fdcfd4e5a19db72bb8ece20aa3bb69147f4ae3bc467798a362bf9e036a8010",
+    "posterSha256": "c22fdf4eb8371ceb8265ae92b4b6ed8e08d0c6eae9e513ff153ebdae5c1cbbe2",
+    "keyframeSha256": "460cd37d9d79d993d8d92ed7d6a2286d624d7fbb716ef655f5768199232bf72b"
+  },
+  "characterReferences": [
+    {
+      "characterId": "ben",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ben-neutral.png"
+    },
+    {
+      "characterId": "frau-klose",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/frau-klose-neutral.png"
+    }
+  ],
+  "observedAction": "Ben makes a grand bow with the crown held out; Klose gives a small dry eyebrow/head response."
+}
