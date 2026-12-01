@@ -95,6 +95,16 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 
 `renderPatternLesson()` in `src/learn/pattern-variation.ts` runs a grammar lesson for one `GrammarPattern`. It opens on the pattern's title, explanation and its examples (German with English); "Start variations" replaces them with the variation prompts, one at a time in the typed-answer field (German). Any of a variation's listed `answers` is accepted. Each variation has an `id`, unique within its pattern and never changed once published; its card id is `<pattern id>:<variation id>`, so review history stays with the right variation when variations are added, removed or reordered. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the answer is shown until Continue (or Enter) and the prompt comes back `REQUEUE_GAP` (3) prompts later, using the flashcards' `FlashcardQueue`. The lesson ends only when every variation has been answered correctly. Content validation requires each grammar pattern to have 2–4 examples and 6–10 variations (`PATTERN_EXAMPLES`, `PATTERN_VARIATIONS` in `src/content/schema.ts`). It is not yet mounted in a lesson route.
 
+## Ankommen track
+
+The `ankommen` track covers a guest singer's first day: the stage door (Pförtner), reading the Dispo and dealing with the KBB, in person and on the phone. Its lessons, in order: stage-door words, the stage-door conversation, Dispo words, KBB words, two KBB conversations (at the office, on the phone), first-day phrases, and two listening items.
+
+- Words and phrases are `vocab` items; phrases have `partOfSpeech: 'phrase'`, ids starting `phrase.`, and no final punctuation in German or English, so the typed answer is accepted as it is typed.
+- No accepted answer of an item may be a prefix of another (e.g. *guest* and *guest artist*): typed answers are accepted on the matching keystroke, so the longer form could never be typed in full. Only final punctuation may be added (grammar answers list `…Moment!` and `…Moment`), since the typed-answer field clears punctuation typed after an accepted answer. A test checks this across the whole bundle.
+- Each conversation lesson lists every node of one tree, root first; replies branch to the other nodes.
+- Listening items are `story` records with TTS audio whose transcript is the story text. The audio files aren't generated yet (#73), so the build warns that they are missing.
+- No native speaker has checked this track yet, so each lesson's `nativeCheck` is `pending`.
+
 ## Grammar track
 
 The `grammatik` track teaches one pattern per lesson (a `grammar` lesson of one `GrammarPattern`), in theatre sentences, for learners with secure A2 German (#5). Concepts are ordered by what rehearsals need first:

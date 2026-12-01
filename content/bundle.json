@@ -1,11 +1,20 @@
 {
-  "version": 2,
+  "version": 3,
   "tracks": [
     {
       "id": "ankommen",
       "title": "Ankommen",
       "description": "Arriving at the theatre: stage door, Dispo and KBB.",
-      "lessonIds": ["ankommen.pfoertner.vocab", "ankommen.pfoertner.gespraech"]
+      "lessonIds": [
+        "ankommen.pfoertner.vocab",
+        "ankommen.pfoertner.gespraech",
+        "ankommen.dispo.vocab",
+        "ankommen.kbb.vocab",
+        "ankommen.kbb.gespraech",
+        "ankommen.kbb.anruf",
+        "ankommen.phrasen",
+        "ankommen.hoeren"
+      ]
     },
     {
       "id": "grammatik",
@@ -24,13 +33,145 @@
       "id": "ankommen.pfoertner.vocab",
       "title": "At the stage door",
       "type": "vocab",
-      "itemIds": ["vocab.pfoertner", "vocab.probebuehne"]
+      "itemIds": [
+        "vocab.pfoertner",
+        "vocab.buehneneingang",
+        "vocab.hausausweis",
+        "vocab.eintragen",
+        "vocab.garderobe",
+        "vocab.schluessel",
+        "vocab.postfach",
+        "vocab.probebuehne",
+        "vocab.aufzug",
+        "vocab.stock"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
     },
     {
       "id": "ankommen.pfoertner.gespraech",
       "title": "Signing in",
       "type": "conversation",
-      "itemIds": ["conv.pfoertner.anmelden"]
+      "itemIds": [
+        "conv.pfoertner.anmelden",
+        "conv.pfoertner.ausweis",
+        "conv.pfoertner.eintragen",
+        "conv.pfoertner.weg-probebuehne",
+        "conv.pfoertner.weg-kbb"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "ankommen.dispo.vocab",
+      "title": "Reading the Dispo",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.dispo",
+        "vocab.probenplan",
+        "vocab.probe",
+        "vocab.buehnenprobe",
+        "vocab.anprobe",
+        "vocab.maske",
+        "vocab.aushang",
+        "vocab.aenderung",
+        "vocab.eingeteilt",
+        "vocab.frei-haben"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "ankommen.kbb.vocab",
+      "title": "The KBB",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.kbb",
+        "vocab.gast",
+        "vocab.vertrag",
+        "vocab.unterkunft",
+        "vocab.handynummer",
+        "vocab.krankmelden",
+        "vocab.attest",
+        "vocab.zurueckrufen",
+        "vocab.absagen",
+        "vocab.bescheid-sagen"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "ankommen.kbb.gespraech",
+      "title": "At the KBB",
+      "type": "conversation",
+      "itemIds": [
+        "conv.kbb.begruessung",
+        "conv.kbb.ausweis",
+        "conv.kbb.dispo",
+        "conv.kbb.dispo-zeit"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "ankommen.kbb.anruf",
+      "title": "Calling the KBB",
+      "type": "conversation",
+      "itemIds": [
+        "conv.kbb.anruf",
+        "conv.kbb.krank",
+        "conv.kbb.gute-besserung",
+        "conv.kbb.frage",
+        "conv.kbb.eingeteilt"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "ankommen.phrasen",
+      "title": "First-day phrases",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.neu-hier",
+        "phrase.um-zehn-probe",
+        "phrase.wo-ist-das-kbb",
+        "phrase.wo-probebuehne",
+        "phrase.wo-garderobe",
+        "phrase.ausweis-abholen",
+        "phrase.dispo-raus",
+        "phrase.bin-ich-eingeteilt",
+        "phrase.wann-probe-morgen",
+        "phrase.wegen-probe-anrufen",
+        "phrase.krankmelden",
+        "phrase.zurueckrufen",
+        "phrase.wiederholen"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "ankommen.hoeren",
+      "title": "Listening: first day",
+      "type": "story",
+      "itemIds": ["story.ankommen.pforte", "story.ankommen.mailbox"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
     },
     {
       "id": "grammatik.sie-imperativ",
@@ -81,7 +222,57 @@
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Pförtner",
+      "notes": "A woman is die Pförtnerin. The stage door itself is often called die Pforte.",
       "audioId": "audio.vocab.pfoertner"
+    },
+    {
+      "id": "vocab.buehneneingang",
+      "de": "Bühneneingang",
+      "en": ["stage door", "artists' entrance"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Bühneneingänge"
+    },
+    {
+      "id": "vocab.hausausweis",
+      "de": "Hausausweis",
+      "en": ["staff pass", "pass", "ID card"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Hausausweise",
+      "notes": "Often just der Ausweis."
+    },
+    {
+      "id": "vocab.eintragen",
+      "de": "sich eintragen",
+      "en": ["to sign in", "to put one's name down"],
+      "partOfSpeech": "verb",
+      "notes": "Tragen Sie sich bitte hier ein: please sign in here."
+    },
+    {
+      "id": "vocab.garderobe",
+      "de": "Garderobe",
+      "en": ["dressing room"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Garderoben",
+      "notes": "Also the audience's cloakroom."
+    },
+    {
+      "id": "vocab.schluessel",
+      "de": "Schlüssel",
+      "en": ["key"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Schlüssel"
+    },
+    {
+      "id": "vocab.postfach",
+      "de": "Postfach",
+      "en": ["pigeonhole", "mailbox"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Postfächer"
     },
     {
       "id": "vocab.probebuehne",
@@ -90,6 +281,259 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Probebühnen"
+    },
+    {
+      "id": "vocab.aufzug",
+      "de": "Aufzug",
+      "en": ["lift", "elevator"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Aufzüge"
+    },
+    {
+      "id": "vocab.stock",
+      "de": "Stock",
+      "en": ["floor", "storey"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "im zweiten Stock: on the second floor. Floors are counted as in British English."
+    },
+    {
+      "id": "vocab.dispo",
+      "de": "Dispo",
+      "en": ["daily schedule", "schedule"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Dispos",
+      "notes": "Short for Disposition: who is called when and where. The Tagesdispo for the next day usually goes up in the afternoon."
+    },
+    {
+      "id": "vocab.probenplan",
+      "de": "Probenplan",
+      "en": ["rehearsal plan", "rehearsal schedule"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Probenpläne",
+      "notes": "The longer-term plan for the production; the Dispo has the final times."
+    },
+    {
+      "id": "vocab.probe",
+      "de": "Probe",
+      "en": ["rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Proben",
+      "notes": "Ich habe Probe: I have a rehearsal (no article)."
+    },
+    {
+      "id": "vocab.buehnenprobe",
+      "de": "Bühnenprobe",
+      "en": ["stage rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Bühnenproben"
+    },
+    {
+      "id": "vocab.anprobe",
+      "de": "Anprobe",
+      "en": ["fitting", "costume fitting"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Anproben",
+      "notes": "Also die Kostümanprobe."
+    },
+    {
+      "id": "vocab.maske",
+      "de": "Maske",
+      "en": ["make-up department", "makeup department"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "In die Maske gehen: to go to make-up."
+    },
+    {
+      "id": "vocab.aushang",
+      "de": "Aushang",
+      "en": ["notice", "posted notice"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Aushänge"
+    },
+    {
+      "id": "vocab.aenderung",
+      "de": "Änderung",
+      "en": ["change"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Änderungen"
+    },
+    {
+      "id": "vocab.eingeteilt",
+      "de": "eingeteilt",
+      "en": ["called", "scheduled"],
+      "partOfSpeech": "adjective",
+      "notes": "Bin ich morgen eingeteilt? Am I called tomorrow?"
+    },
+    {
+      "id": "vocab.frei-haben",
+      "de": "frei haben",
+      "en": ["to be free", "to have time off"],
+      "partOfSpeech": "verb",
+      "notes": "Heute Abend haben Sie frei: you're free this evening."
+    },
+    {
+      "id": "vocab.kbb",
+      "de": "KBB",
+      "en": ["artistic administration office", "KBB"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "notes": "Künstlerisches Betriebsbüro: plans rehearsals, publishes the Dispo, and handles guests' contracts, accommodation and sick calls."
+    },
+    {
+      "id": "vocab.gast",
+      "de": "Gast",
+      "en": ["guest artist", "visiting artist"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Gäste",
+      "notes": "der Gast for men and women alike."
+    },
+    {
+      "id": "vocab.vertrag",
+      "de": "Vertrag",
+      "en": ["contract"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Verträge"
+    },
+    {
+      "id": "vocab.unterkunft",
+      "de": "Unterkunft",
+      "en": ["accommodation"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Unterkünfte"
+    },
+    {
+      "id": "vocab.handynummer",
+      "de": "Handynummer",
+      "en": ["mobile number"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Handynummern"
+    },
+    {
+      "id": "vocab.krankmelden",
+      "de": "sich krankmelden",
+      "en": ["to call in sick", "to report sick"],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab.attest",
+      "de": "Attest",
+      "en": ["doctor's note", "sick note"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Atteste"
+    },
+    {
+      "id": "vocab.zurueckrufen",
+      "de": "zurückrufen",
+      "en": ["to call back", "to ring back"],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Ich rufe Sie zurück."
+    },
+    {
+      "id": "vocab.absagen",
+      "de": "absagen",
+      "en": ["to cancel", "to call off"],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Die Probe wird abgesagt."
+    },
+    {
+      "id": "vocab.bescheid-sagen",
+      "de": "Bescheid sagen",
+      "en": ["to let someone know", "to let know"],
+      "partOfSpeech": "verb",
+      "notes": "Ich sage der Regie Bescheid: I'll let the director's team know."
+    },
+    {
+      "id": "phrase.neu-hier",
+      "de": "Ich bin neu hier",
+      "en": ["I'm new here", "I am new here"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.um-zehn-probe",
+      "de": "Ich habe um zehn Probe",
+      "en": ["I have a rehearsal at ten", "I've got a rehearsal at ten", "I have rehearsal at ten"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wo-ist-das-kbb",
+      "de": "Wo ist das KBB",
+      "en": ["Where is the KBB", "Where's the KBB"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wo-probebuehne",
+      "de": "Wo finde ich die Probebühne",
+      "en": ["Where can I find the rehearsal stage", "Where do I find the rehearsal stage"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wo-garderobe",
+      "de": "Wo ist meine Garderobe",
+      "en": ["Where is my dressing room", "Where's my dressing room"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.ausweis-abholen",
+      "de": "Kann ich meinen Ausweis abholen",
+      "en": ["Can I collect my pass", "Can I pick up my pass"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.dispo-raus",
+      "de": "Ist die Dispo für morgen schon raus",
+      "en": ["Is tomorrow's schedule out yet", "Is the schedule for tomorrow out yet"],
+      "partOfSpeech": "phrase",
+      "notes": "raus (heraus) is everyday speech for published."
+    },
+    {
+      "id": "phrase.bin-ich-eingeteilt",
+      "de": "Bin ich morgen eingeteilt",
+      "en": ["Am I called tomorrow", "Am I scheduled tomorrow"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wann-probe-morgen",
+      "de": "Wann fängt die Probe morgen an",
+      "en": ["When does the rehearsal start tomorrow", "When does tomorrow's rehearsal start"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wegen-probe-anrufen",
+      "de": "Ich rufe wegen der Probe morgen an",
+      "en": ["I'm calling about tomorrow's rehearsal", "I am calling about tomorrow's rehearsal", "I'm calling about the rehearsal tomorrow"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.krankmelden",
+      "de": "Ich muss mich leider krankmelden",
+      "en": ["I'm afraid I have to call in sick", "Unfortunately I have to call in sick", "I have to call in sick"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.zurueckrufen",
+      "de": "Könnten Sie mich bitte zurückrufen",
+      "en": ["Could you call me back, please", "Could you please call me back", "Could you call me back please"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wiederholen",
+      "de": "Könnten Sie das bitte wiederholen",
+      "en": ["Could you repeat that, please", "Could you please repeat that", "Could you repeat that please"],
+      "partOfSpeech": "phrase"
     }
   ],
   "grammar": [
@@ -503,10 +947,211 @@
       "modelAnswers": [
         "Guten Morgen, ich bin die neue Sopranistin und habe um zehn Probe.",
         "Ich möchte zum KBB, bitte."
+      ],
+      "replies": [
+        { "label": "Ich habe um zehn Probe.", "next": "conv.pfoertner.ausweis" },
+        { "label": "Ich möchte zum KBB.", "next": "conv.pfoertner.weg-kbb" }
+      ]
+    },
+    {
+      "id": "conv.pfoertner.ausweis",
+      "speaker": "Pförtner",
+      "prompt": "Haben Sie schon einen Hausausweis?",
+      "translation": "Do you have a staff pass yet?",
+      "modelAnswers": [
+        "Nein, noch nicht. Ich bin heute zum ersten Mal hier.",
+        "Ja, hier ist er."
+      ],
+      "replies": [
+        { "label": "Nein, noch nicht.", "next": "conv.pfoertner.eintragen" },
+        { "label": "Ja, hier ist er.", "next": "conv.pfoertner.weg-probebuehne" }
+      ]
+    },
+    {
+      "id": "conv.pfoertner.eintragen",
+      "speaker": "Pförtner",
+      "prompt": "Dann tragen Sie sich bitte hier ein. Den Ausweis bekommen Sie im KBB.",
+      "translation": "Then please sign in here. You'll get your pass from the KBB.",
+      "modelAnswers": [
+        "Danke. Und wo ist das KBB?",
+        "Alles klar, vielen Dank."
+      ],
+      "replies": [{ "label": "Wo ist das KBB?", "next": "conv.pfoertner.weg-kbb" }]
+    },
+    {
+      "id": "conv.pfoertner.weg-probebuehne",
+      "speaker": "Pförtner",
+      "prompt": "Danke. Die Probebühne ist den Gang entlang, die zweite Tür rechts.",
+      "translation": "Thank you. The rehearsal stage is along the corridor, the second door on the right.",
+      "modelAnswers": [
+        "Die zweite Tür rechts. Vielen Dank!",
+        "Danke schön!"
+      ]
+    },
+    {
+      "id": "conv.pfoertner.weg-kbb",
+      "speaker": "Pförtner",
+      "prompt": "Das KBB ist im zweiten Stock. Nehmen Sie den Aufzug und gehen Sie dann links.",
+      "translation": "The KBB is on the second floor. Take the lift and then go left.",
+      "modelAnswers": [
+        "Im zweiten Stock, links. Vielen Dank!",
+        "Danke schön!"
+      ]
+    },
+    {
+      "id": "conv.kbb.begruessung",
+      "speaker": "KBB",
+      "prompt": "Guten Tag! Sie sind sicher unser neuer Gast. Herzlich willkommen!",
+      "translation": "Hello! You must be our new guest artist. Welcome!",
+      "modelAnswers": [
+        "Guten Tag, vielen Dank! Ich bin heute zum ersten Mal hier.",
+        "Danke! Ich brauche noch einen Hausausweis."
+      ],
+      "replies": [
+        { "label": "Ich brauche einen Ausweis.", "next": "conv.kbb.ausweis" },
+        { "label": "Wo finde ich die Dispo?", "next": "conv.kbb.dispo" }
+      ]
+    },
+    {
+      "id": "conv.kbb.ausweis",
+      "speaker": "KBB",
+      "prompt": "Gern. Haben Sie ein Passfoto dabei?",
+      "translation": "Of course. Do you have a passport photo with you?",
+      "modelAnswers": [
+        "Ja, hier, bitte.",
+        "Nein, leider nicht. Kann ich es morgen mitbringen?"
+      ]
+    },
+    {
+      "id": "conv.kbb.dispo",
+      "speaker": "KBB",
+      "prompt": "Die Dispo hängt am Schwarzen Brett neben der Pforte. Wir schicken sie Ihnen auch per E-Mail.",
+      "translation": "The schedule is on the notice board next to the stage door. We'll also send it to you by email.",
+      "modelAnswers": [
+        "Prima, danke! Und wann kommt die Dispo für morgen?",
+        "Vielen Dank, das ist sehr praktisch."
+      ],
+      "replies": [{ "label": "Wann kommt die Dispo für morgen?", "next": "conv.kbb.dispo-zeit" }]
+    },
+    {
+      "id": "conv.kbb.dispo-zeit",
+      "speaker": "KBB",
+      "prompt": "Meistens gegen 14 Uhr. Wenn sich danach noch etwas ändert, rufen wir Sie an.",
+      "translation": "Usually around 2 pm. If anything changes after that, we'll ring you.",
+      "modelAnswers": [
+        "Alles klar. Haben Sie meine Handynummer?",
+        "Gut, vielen Dank!"
+      ]
+    },
+    {
+      "id": "conv.kbb.anruf",
+      "speaker": "KBB",
+      "prompt": "Künstlerisches Betriebsbüro, Weber, guten Morgen.",
+      "translation": "Artistic administration, Weber speaking, good morning.",
+      "modelAnswers": [
+        "Guten Morgen, ich muss mich leider krankmelden.",
+        "Guten Morgen, ich rufe wegen der Probe heute Abend an."
+      ],
+      "replies": [
+        { "label": "Ich muss mich krankmelden.", "next": "conv.kbb.krank" },
+        { "label": "Ich habe eine Frage zur Probe.", "next": "conv.kbb.frage" }
+      ]
+    },
+    {
+      "id": "conv.kbb.krank",
+      "speaker": "KBB",
+      "prompt": "Oh, das tut mir leid. Was haben Sie denn?",
+      "translation": "Oh, I'm sorry to hear that. What's wrong?",
+      "modelAnswers": [
+        "Ich bin stark erkältet und habe keine Stimme.",
+        "Ich habe Fieber und kann heute nicht singen."
+      ],
+      "replies": [{ "label": "Ich habe keine Stimme.", "next": "conv.kbb.gute-besserung" }]
+    },
+    {
+      "id": "conv.kbb.gute-besserung",
+      "speaker": "KBB",
+      "prompt": "Gute Besserung! Ich sage der Regie Bescheid. Melden Sie sich bitte morgen früh wieder.",
+      "translation": "Get well soon! I'll let the director's team know. Please call again tomorrow morning.",
+      "modelAnswers": [
+        "Vielen Dank, das mache ich.",
+        "Danke. Brauchen Sie ein Attest?"
+      ]
+    },
+    {
+      "id": "conv.kbb.frage",
+      "speaker": "KBB",
+      "prompt": "Ja, bitte, worum geht es?",
+      "translation": "Yes, of course, what is it about?",
+      "modelAnswers": [
+        "Bin ich heute Abend eingeteilt? Ich sehe meinen Namen nicht auf der Dispo.",
+        "Fängt die Probe heute um zehn oder um halb elf an?"
+      ],
+      "replies": [{ "label": "Bin ich heute Abend eingeteilt?", "next": "conv.kbb.eingeteilt" }]
+    },
+    {
+      "id": "conv.kbb.eingeteilt",
+      "speaker": "KBB",
+      "prompt": "Moment, ich schaue nach … Nein, heute Abend haben Sie frei. Morgen um zehn haben Sie Bühnenprobe.",
+      "translation": "One moment, I'll check … No, you're free this evening. Tomorrow at ten you have a stage rehearsal.",
+      "modelAnswers": [
+        "Wunderbar, vielen Dank!",
+        "Alles klar. Auf welcher Bühne ist die Probe?"
       ]
     }
   ],
-  "stories": [],
+  "stories": [
+    {
+      "id": "story.ankommen.pforte",
+      "title": "An der Pforte",
+      "paragraphs": [
+        "Guten Morgen! Sie sind neu hier, oder? Ihr Ausweis ist noch nicht fertig, den holen Sie bitte im KBB ab. Das KBB ist im zweiten Stock. Ihre Garderobe hat die Nummer 214, den Schlüssel bekommen Sie bei mir. Und Ihre Post liegt in Ihrem Postfach, gleich hier links."
+      ],
+      "audioId": "audio.story.ankommen.pforte",
+      "questions": [
+        {
+          "prompt": "What is the number of your dressing room?",
+          "kind": "short",
+          "answers": ["214"]
+        },
+        {
+          "prompt": "Which floor is the KBB on?",
+          "kind": "short",
+          "answers": ["the second floor", "second floor", "2nd floor"]
+        },
+        {
+          "prompt": "Where do you collect your pass, and who gives you the key?",
+          "kind": "open",
+          "answers": ["The pass is collected from the KBB; the stage door keeper gives you the key."]
+        }
+      ]
+    },
+    {
+      "id": "story.ankommen.mailbox",
+      "title": "Eine Nachricht vom KBB",
+      "paragraphs": [
+        "Guten Tag, hier spricht Anna Weber vom KBB. Eine kurze Änderung für morgen: Die Bühnenprobe beginnt nicht um zehn, sondern erst um halb elf. Um 15 Uhr haben Sie dann Kostümanprobe. Rufen Sie mich bitte kurz zurück. Danke und tschüss!"
+      ],
+      "audioId": "audio.story.ankommen.mailbox",
+      "questions": [
+        {
+          "prompt": "What time does tomorrow's stage rehearsal start now?",
+          "kind": "short",
+          "answers": ["10:30", "10.30", "half past ten", "half ten", "halb elf", "um halb elf"]
+        },
+        {
+          "prompt": "What do you have at 3 pm?",
+          "kind": "short",
+          "answers": ["a costume fitting", "costume fitting", "a fitting", "fitting", "Kostümanprobe"]
+        },
+        {
+          "prompt": "What does Anna Weber ask you to do?",
+          "kind": "open",
+          "answers": ["Call her back."]
+        }
+      ]
+    }
+  ],
   "scores": [],
   "audio": [
     {
@@ -514,6 +1159,18 @@
       "file": "audio/vocab/pfoertner.mp3",
       "source": "tts",
       "transcript": "der Pförtner"
+    },
+    {
+      "id": "audio.story.ankommen.pforte",
+      "file": "audio/ankommen/pforte.mp3",
+      "source": "tts",
+      "transcript": "Guten Morgen! Sie sind neu hier, oder? Ihr Ausweis ist noch nicht fertig, den holen Sie bitte im KBB ab. Das KBB ist im zweiten Stock. Ihre Garderobe hat die Nummer 214, den Schlüssel bekommen Sie bei mir. Und Ihre Post liegt in Ihrem Postfach, gleich hier links."
+    },
+    {
+      "id": "audio.story.ankommen.mailbox",
+      "file": "audio/ankommen/mailbox.mp3",
+      "source": "tts",
+      "transcript": "Guten Tag, hier spricht Anna Weber vom KBB. Eine kurze Änderung für morgen: Die Bühnenprobe beginnt nicht um zehn, sondern erst um halb elf. Um 15 Uhr haben Sie dann Kostümanprobe. Rufen Sie mich bitte kurz zurück. Danke und tschüss!"
     }
   ]
 }
