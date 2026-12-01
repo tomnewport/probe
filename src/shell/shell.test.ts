@@ -97,17 +97,27 @@ describe('app shell', () => {
     expect(document.getElementById('update')!.contains(announcer)).toBe(false)
   })
 
-  it('shows the daily practice, offline storage, audio pack and backup settings on the Settings screen', () => {
+  it('shows the daily practice, sound and haptics, offline storage, audio pack and backup settings on the Settings screen', () => {
     mountShell(document, win)
     const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!
-    for (const id of ['daily-minutes', 'persistence', 'packs-status', 'packs', 'packs-announcer', 'backup']) {
+    for (const id of ['daily-minutes', 'setting-sound', 'setting-haptics', 'toggles-announcer', 'persistence', 'packs-status', 'packs', 'packs-announcer', 'backup']) {
       expect(settings.querySelector(`#${id}`), id).not.toBeNull()
     }
     expect([...settings.querySelectorAll('h1')].map((h) => h.textContent)).toEqual(['Settings'])
-    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Daily practice', 'Offline storage', 'Audio packs', 'Your progress'])
+    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Daily practice', 'Sound and haptics', 'Offline storage', 'Audio packs', 'Your progress'])
     const minutes = settings.querySelector<HTMLSelectElement>('#daily-minutes')!
     expect(minutes.labels?.[0]?.textContent).toBe('Minutes a day')
     expect(minutes.disabled).toBe(true)
+  })
+
+  it('labels the sound and haptics toggles, disabled until the stored values load', () => {
+    const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!
+    const toggles = [...settings.querySelectorAll<HTMLInputElement>('.toggles input')]
+    expect(toggles.map((input) => [input.id, input.type, input.closest('label')?.textContent?.trim(), input.disabled])).toEqual([
+      ['setting-sound', 'checkbox', 'Sound effects', true],
+      ['setting-haptics', 'checkbox', 'Vibration', true],
+    ])
+    expect(document.getElementById('toggles-announcer')!.getAttribute('role')).toBe('status')
   })
 
   it('goes back to Today from a tab chosen while Settings is open', () => {
