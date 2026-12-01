@@ -371,3 +371,25 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .checkpoint { animation: none; }
 }
+
+/* Find the place (score drill) */
+.place-drill { display: flex; flex-direction: column; gap: 0.75rem; }
+.place-drill-progress { margin: 0; opacity: 0.75; }
+.place-drill-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.place-drill-timer { margin: 0; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.place-drill-listen,
+.place-drill-continue { align-self: flex-start; min-height: 48px; }
+.place-drill-said { margin: 0; }
+/* The engraving is drawn in currentColor so it follows light and dark mode. */
+.place-drill-score { position: relative; color: CanvasText; background: Canvas; touch-action: manipulation; }
+.place-drill-score > svg { display: block; width: 100%; height: auto; fill: currentColor; }
+/* Verovio sets color="black" on its inner drawing; CSS overrides the attribute. */
+.place-drill-score > svg svg { color: inherit; }
+.place-drill-bars { position: absolute; inset: 0; }
+/* Taps go through to the score and are hit-tested against the map; the targets are for the keyboard. */
+.place-drill-bar { position: absolute; margin: 0; padding: 0; border: 0; background: transparent; pointer-events: none; }
+.place-drill-bar:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.place-drill-bar:disabled { opacity: 1; }
+.place-drill-highlight { position: absolute; pointer-events: none; }
+.place-drill-answer { background: var(--accent-soft); outline: 3px solid var(--accent); outline-offset: -3px; }
+.place-drill-tapped { outline: 3px dashed currentColor; outline-offset: -6px; }

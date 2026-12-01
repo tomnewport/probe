@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { VerovioToolkit } from 'verovio/esm'
 import { loadContentFile } from '../content/validate'
-import { engrave, meiText, readMeter } from './engrave'
+import { engrave, meiText, readMeter, readWords } from './engrave'
 import { excerptDirs, formatMap, MAP_FILE, SOURCE_FILE, SVG_FILE } from './files'
 import { ScoreMap, type Bar, type Box } from './map'
 import { createToolkit } from './toolkit'
@@ -179,6 +179,15 @@ describe('engrave (Abendlied)', () => {
     }
   })
 
+  it('lists the sung words with the bars they are sung in', () => {
+    expect(map.words.map((w) => w.text).join(' ')).toBe(
+      'Wenn der Abend leise sinkt und das Licht im Fenster blinkt sing ich dir ein kleines Lied bis der Tag nach Hause zieht',
+    )
+    expect(map.words.find((w) => w.text === 'Wenn')?.bars).toEqual(['0'])
+    expect(map.words.find((w) => w.text === 'Licht')?.bars).toEqual(['3'])
+    expect(map.words.find((w) => w.text === 'Fenster')?.bars).toEqual(['3', '4'])
+  })
+
   it('is deterministic', () => {
     const again = engrave(toolkit, readFileSync(join(contentRoot, 'scores/abendlied', SOURCE_FILE), 'utf8'))
     expect(again.svg).toBe(svg)
@@ -232,5 +241,29 @@ describe('meiText', () => {
     expect(meiText(src, 'd1')).toBe('molto rit. & dim.')
     expect(meiText(src, 'f1')).toBe('')
     expect(meiText(src, 'missing')).toBe('')
+  })
+})
+
+describe('readWords', () => {
+  const syl = (text: string, wordpos?: string) => `<syl${wordpos ? ` wordpos="${wordpos}"` : ''}>${text}</syl>`
+  const sung = (id: string, ...verses: string[]) =>
+    `<note xml:id="${id}" pname="g" oct="4" dur="4">${verses.map((v, i) => `<verse n="${i + 1}">${v}</verse>`).join('')}</note>`
+
+  it('joins syllables into words across barlines, per verse, without punctuation', () => {
+    const src = mei(
+      measure('w1', '1', sung('a', syl('Hal', 'i'), syl('„Gu', 'i')) + sung('b', syl('le', 'm'), syl('ten', 't')) + sung('c', syl('lu', 'm'), syl('Tag!“'))) +
+        measure('w2', '2', sung('d', syl('ja,', 't'), syl('du')) + sung('e', syl('Amen.'), syl('&amp;'))),
+    )
+    expect(readWords(src)).toEqual([
+      { text: 'Halleluja', bars: ['1', '2'] },
+      { text: 'Amen', bars: ['2'] },
+      { text: 'Guten', bars: ['1'] },
+      { text: 'Tag', bars: ['1'] },
+      { text: 'du', bars: ['2'] },
+    ])
+  })
+
+  it('returns no words for an excerpt without lyrics', () => {
+    expect(readWords(mei(measure('w3', '1', note('v1', '2.'))))).toEqual([])
   })
 })

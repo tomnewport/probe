@@ -20,7 +20,11 @@ export const Bar = z.strictObject({
   id: z.string().min(1),
   /** The bar number as printed/encoded (`0` for an Auftakt bar). */
   n: z.string().min(1),
-  /** The bar's area: the staff from barline to barline, extended to cover everything printed in the bar (lyrics, markings). */
+  /**
+   * The bar's tap area: barline to barline across its system's band (halfway to the neighbouring systems, so
+   * lyrics and markings count); the first and last bar of a system extend to the page edges. Neighbours share
+   * a barline, so a point exactly on one lies in both: hit-testing takes the first match.
+   */
   box: Box,
   /** The bar's beats, left to right, tiling the bar's box. */
   beats: z.array(Beat).min(1),
@@ -48,12 +52,21 @@ export const Marking = z.strictObject({
   box: Box,
 })
 
+export const Word = z.strictObject({
+  /** The word as sung, its syllables joined and surrounding punctuation removed, e.g. `Fenster`. */
+  text: z.string().min(1),
+  /** `n` of each bar the word's syllables are sung in, in order (one entry unless it crosses a barline). */
+  bars: z.array(z.string().min(1)).min(1),
+})
+
 export const ScoreMap = z.strictObject({
   /** `[minX, minY, width, height]` of the SVG's viewBox. */
   viewBox: Box,
   bars: z.array(Bar).min(1),
   rehearsalMarks: z.array(RehearsalMark),
   markings: z.array(Marking),
+  /** The sung text, word by word in the order it is sung (each staff and verse in turn). */
+  words: z.array(Word),
 })
 
 export type Box = z.infer<typeof Box>
@@ -62,4 +75,5 @@ export type Bar = z.infer<typeof Bar>
 export type RehearsalMark = z.infer<typeof RehearsalMark>
 export type MarkingType = z.infer<typeof MarkingType>
 export type Marking = z.infer<typeof Marking>
+export type Word = z.infer<typeof Word>
 export type ScoreMap = z.infer<typeof ScoreMap>

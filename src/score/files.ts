@@ -23,7 +23,9 @@ export function excerptDirs(contentRoot: string): string[] {
     .sort()
 }
 
-/** JSON for a map file: readable, with each box kept on one line. */
+/** JSON for a map file: readable, with each box and each list of bar numbers kept on one line. */
 export function formatMap(map: ScoreMap): string {
-  return `${JSON.stringify(map, null, 2).replace(/\[\s+([-\d.]+),\s+([-\d.]+),\s+([-\d.]+),\s+([-\d.]+)\s+\]/g, '[$1, $2, $3, $4]')}\n`
+  return `${JSON.stringify(map, null, 2)
+    .replace(/\[\s+([-\d.]+),\s+([-\d.]+),\s+([-\d.]+),\s+([-\d.]+)\s+\]/g, '[$1, $2, $3, $4]')
+    .replace(/\[\s+("[^"\n]*"(?:,\s+"[^"\n]*")*)\s+\]/g, (_, items: string) => `[${items.split(/,\s+/).join(', ')}]`)}\n`
 }

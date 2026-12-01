@@ -94,6 +94,10 @@ describe('exerciseTypeLabel', () => {
   it('names known exercise types', () => {
     expect(exerciseTypeLabel('flashcard-en-de')).toBe('Flashcards, English to German')
     expect(exerciseTypeLabel('first-exposure')).toBe('New words')
+    expect(exerciseTypeLabel('find-the-place:bar')).toBe('Find the place, bar number')
+    expect(exerciseTypeLabel('find-the-place:rehearsal')).toBe('Find the place, rehearsal mark')
+    expect(exerciseTypeLabel('find-the-place:auftakt')).toBe('Find the place, Auftakt')
+    expect(exerciseTypeLabel('find-the-place:word')).toBe('Find the place, word')
   })
   it('makes a readable name from other ids', () => {
     expect(exerciseTypeLabel('speed-drill')).toBe('Speed drill')

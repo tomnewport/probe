@@ -1,6 +1,6 @@
 import { Window, type Element as SvgNode } from 'happy-dom'
 import type { VerovioToolkit } from 'verovio/esm'
-import { ScoreMap, type Bar, type Box, type Marking, type MarkingType, type RehearsalMark } from './map.ts'
+import { ScoreMap, type Bar, type Box, type Marking, type MarkingType, type RehearsalMark, type Word } from './map.ts'
 
 /**
  * Engraving pipeline: MEI excerpt → SVG + bar/beat map, run at build time with Verovio
@@ -79,6 +79,43 @@ export function meiText(mei: string, id: string): string {
     .replace(/&(amp|lt|gt|quot|apos);/g, (_, e: string) => ENTITIES[e])
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+const attr = (attrs: string, name: string) => new RegExp(`\\b${name}="([^"]*)"`).exec(attrs)?.[1]
+
+/**
+ * The excerpt's sung words, for anchors such as "bei „Licht“". Syllables are joined by their
+ * `wordpos` (`i`nitial, `m`edial, `t`erminal; none for a one-syllable word), separately for each
+ * staff and verse, and surrounding punctuation is dropped. Each word lists the bars it is sung in.
+ */
+export function readWords(mei: string): Word[] {
+  const streams = new Map<string, { text: string; bars: string[]; open: boolean }[]>()
+  for (const [, measureAttrs, measure] of mei.matchAll(/<measure\b([^>]*)>([\s\S]*?)<\/measure>/g)) {
+    const bar = attr(measureAttrs, 'n') ?? ''
+    for (const [, staffAttrs, staff] of measure.matchAll(/<staff\b([^>]*)>([\s\S]*?)<\/staff>/g)) {
+      for (const [, verseAttrs, verse] of staff.matchAll(/<verse\b([^>]*)>([\s\S]*?)<\/verse>/g)) {
+        const key = `${attr(staffAttrs, 'n') ?? ''}/${attr(verseAttrs, 'n') ?? '1'}`
+        const words = streams.get(key) ?? []
+        streams.set(key, words)
+        for (const [, sylAttrs, syl] of verse.matchAll(/<syl\b([^>]*)>([\s\S]*?)<\/syl>/g)) {
+          const text = syl.replace(/<[^>]*>/g, '').replace(/&(amp|lt|gt|quot|apos);/g, (_, e: string) => ENTITIES[e]).trim()
+          const pos = attr(sylAttrs, 'wordpos')
+          const last = words.at(-1)
+          if ((pos === 'm' || pos === 't') && last?.open) {
+            last.text += text
+            if (last.bars.at(-1) !== bar) last.bars.push(bar)
+            last.open = pos === 'm'
+          } else {
+            words.push({ text, bars: [bar], open: pos === 'i' || pos === 'm' })
+          }
+        }
+      }
+    }
+  }
+  return [...streams.values()]
+    .flat()
+    .map(({ text, bars }) => ({ text: text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), bars }))
+    .filter((w) => w.text)
 }
 
 /** Engraves one MEI excerpt into a self-contained SVG and its bar/beat map. */
@@ -253,7 +290,7 @@ export function engrave(toolkit: VerovioToolkit, mei: string): Engraving {
       return { id, type, ...(text ? { text } : {}), bar: barOf(el), box: boxOf(el) }
     })
 
-    const map = ScoreMap.parse({ viewBox: outerBox, bars, rehearsalMarks, markings })
+    const map = ScoreMap.parse({ viewBox: outerBox, bars, rehearsalMarks, markings, words: readWords(mei) })
     return { svg, map }
   } finally {
     void window.happyDOM.close()

@@ -247,5 +247,99 @@
       "bar": "8",
       "box": [868.8, 558.5, 43.2, 23.2]
     }
+  ],
+  "words": [
+    {
+      "text": "Wenn",
+      "bars": ["0"]
+    },
+    {
+      "text": "der",
+      "bars": ["1"]
+    },
+    {
+      "text": "Abend",
+      "bars": ["1"]
+    },
+    {
+      "text": "leise",
+      "bars": ["1", "2"]
+    },
+    {
+      "text": "sinkt",
+      "bars": ["2"]
+    },
+    {
+      "text": "und",
+      "bars": ["2"]
+    },
+    {
+      "text": "das",
+      "bars": ["3"]
+    },
+    {
+      "text": "Licht",
+      "bars": ["3"]
+    },
+    {
+      "text": "im",
+      "bars": ["3"]
+    },
+    {
+      "text": "Fenster",
+      "bars": ["3", "4"]
+    },
+    {
+      "text": "blinkt",
+      "bars": ["4"]
+    },
+    {
+      "text": "sing",
+      "bars": ["4"]
+    },
+    {
+      "text": "ich",
+      "bars": ["5"]
+    },
+    {
+      "text": "dir",
+      "bars": ["5"]
+    },
+    {
+      "text": "ein",
+      "bars": ["5"]
+    },
+    {
+      "text": "kleines",
+      "bars": ["5", "6"]
+    },
+    {
+      "text": "Lied",
+      "bars": ["6"]
+    },
+    {
+      "text": "bis",
+      "bars": ["6"]
+    },
+    {
+      "text": "der",
+      "bars": ["7"]
+    },
+    {
+      "text": "Tag",
+      "bars": ["7"]
+    },
+    {
+      "text": "nach",
+      "bars": ["7"]
+    },
+    {
+      "text": "Hause",
+      "bars": ["7", "8"]
+    },
+    {
+      "text": "zieht",
+      "bars": ["8"]
+    }
   ]
 }
