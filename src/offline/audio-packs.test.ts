@@ -7,8 +7,8 @@ const pack: AudioPack = {
   title: 'Track',
   bytes: 300,
   files: [
-    { url: 'content/audio/a.mp3', bytes: 100 },
-    { url: 'content/audio/b.mp3', bytes: 200 },
+    { url: 'content/audio/a.mp3', bytes: 100, source: 'tts' },
+    { url: 'content/audio/b.mp3', bytes: 200, source: 'tts' },
   ],
 }
 

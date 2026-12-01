@@ -1,0 +1,159 @@
+name: Generate TTS audio
+
+# Generates German clips for content without recordings (src/tts/, README "Generated audio")
+# and publishes them through one bot-owned `tts` branch and at most one open `tts` → `main` PR.
+#
+# Credentials (see README "Generated audio" for the verification checklist):
+# - GCP_TTS_KEY (Actions secret): Google Cloud service-account key JSON (or API key). Only the
+#   "Generate clips" and "Audition cast voices" steps see it, and only runs with clips to
+#   synthesise use it at all.
+# - Opening/updating the PR uses GITHUB_TOKEN with contents + pull-requests write. That needs the
+#   repository setting Settings → Actions → General → Workflow permissions → "Allow GitHub Actions
+#   to create and approve pull requests". GitHub does not start workflows for pushes/PRs made with
+#   GITHUB_TOKEN, so PR checks would not run on the audio PR. Probe has no PR-triggered checks
+#   today; if some are added, store a GitHub App installation token or fine-grained PAT limited to
+#   this repository (Contents: read/write, Pull requests: read/write) as the TTS_PR_TOKEN secret and
+#   this workflow uses it instead.
+# - Automatic runs on `main` are off until the repository variable TTS_AUTO_GENERATE is `true`,
+#   so the cast voices can be auditioned first (run this workflow with mode "audition").
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'generate: update the tts branch and PR. audition: synthesise each cast audition line as an artifact.'
+        type: choice
+        options: [generate, audition]
+        default: generate
+
+permissions: {}
+
+# One generation at a time, never cancelled midway; a queued run always starts from the latest main.
+concurrency:
+  group: tts-audio
+  cancel-in-progress: false
+
+jobs:
+  audition:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'audition'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Audition cast voices
+        env:
+          GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
+        run: npm run tts -- --audition tts-audition
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-tts-audition
+          path: tts-audition/*.mp3
+          if-no-files-found: warn
+          retention-days: 14
+
+  generate:
+    if: >-
+      (github.event_name == 'push' && vars.TTS_AUTO_GENERATE == 'true') ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'generate')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.TTS_PR_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.TTS_PR_TOKEN || github.token }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      # The new tts commit has latest main as its tree (plus content/tts), and the pending tts
+      # branch as a second parent, so the push is always a fast-forward. Pending clips are
+      # overlaid onto main's so clips from both are reused; the generator prunes the rest.
+      - name: Start from latest main and the pending tts branch
+        id: base
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B tts origin/main
+          merging=0
+          if git ls-remote --exit-code --heads origin tts >/dev/null; then
+            git fetch --no-tags origin tts
+            if ! git merge-base --is-ancestor origin/tts origin/main; then
+              git merge -s ours --no-ff --no-commit origin/tts
+              merging=1
+            fi
+            if git cat-file -e origin/tts:content/tts 2>/dev/null; then
+              git checkout origin/tts -- content/tts
+            fi
+            echo "pending=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "pending=0" >> "$GITHUB_OUTPUT"
+          fi
+          echo "merging=$merging" >> "$GITHUB_OUTPUT"
+
+      - name: Plan
+        id: plan
+        run: npm run tts -- --plan
+
+      - name: Install ffmpeg
+        if: steps.plan.outputs.synthesize != '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      # Fails (naming the voice) before anything is pushed, so the existing audio PR stays as it was.
+      - name: Generate clips
+        env:
+          GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
+        run: npm run tts
+
+      - name: Update the tts branch and PR
+        env:
+          PENDING: ${{ steps.base.outputs.pending }}
+          MERGING: ${{ steps.base.outputs.merging }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git add -A content/tts
+          if [ "$PENDING" = 1 ] && git diff --cached --quiet origin/tts -- content/tts; then
+            echo "The tts branch already has this audio; nothing to update."
+            exit 0
+          fi
+          if [ "$MERGING" = 1 ] || ! git diff --cached --quiet; then
+            git commit -q -m "Update generated TTS audio" -m "From ${GITHUB_SHA} (${RUN_URL})."
+          fi
+          pr=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&head=${GITHUB_REPOSITORY_OWNER}:tts" --jq '.[0].number // empty')
+          if [ -z "$pr" ] && git diff --quiet origin/main HEAD -- content/tts; then
+            echo "No audio changes against main; no PR needed."
+            exit 0
+          fi
+          git push origin HEAD:refs/heads/tts
+          body="Generated German audio for content without recordings (#73). Clips, voices and texts are listed in \`content/tts/manifest.json\`. This PR is updated by every content merge to \`main\` until it is merged. Last updated by ${RUN_URL}."
+          if [ -z "$pr" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title='Generated TTS audio' -f head=tts -f base=main -f body="$body" --jq '"Opened PR #\(.number)"'
+          else
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${pr}" -f body="$body" --jq '"Updated PR #\(.number)"'
+          fi

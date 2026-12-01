@@ -9,10 +9,10 @@ const pack: AudioPack = {
   title: 'Ankommen',
   bytes: 400,
   files: [
-    { url: 'content/audio/a.mp3', bytes: 100 },
-    { url: 'content/audio/b.mp3', bytes: 100 },
-    { url: 'content/audio/c.mp3', bytes: 100 },
-    { url: 'content/audio/d.mp3', bytes: 100 },
+    { url: 'content/audio/a.mp3', bytes: 100, source: 'tts' },
+    { url: 'content/audio/b.mp3', bytes: 100, source: 'tts' },
+    { url: 'content/audio/c.mp3', bytes: 100, source: 'tts' },
+    { url: 'content/audio/d.mp3', bytes: 100, source: 'tts' },
   ],
 }
 
