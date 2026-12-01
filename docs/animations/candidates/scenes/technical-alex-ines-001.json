@@ -1,0 +1,115 @@
+{
+  "id": "technical-alex-ines-001",
+  "title": "The cue lands",
+  "mood": "triumphant",
+  "setting": "technical_rehearsal",
+  "characters": [
+    {
+      "characterId": "alex",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "deadpan closed half-smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "ines",
+      "role": "reactor",
+      "comicFoil": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "neutral closed line",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "alex",
+  "reactor": "ines",
+  "action": "Alex flips one large cue switch decisively and gives a tiny bounce as the warm stage spotlight comes on. Ines responds with one compact triumphant fist pump against her clipboard, then both settle. All mouth curves remain closed and unchanged.",
+  "extras": "No additional principal characters; stage equipment and layered curtains provide context.",
+  "keyframeTaskId": "25e4d18c-fc2f-41b1-884d-e9a8c3a16e65",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "8dd34cac-79f5-4b41-a1be-6712a1e52368",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second, single-shot moving reward illustration. Use the supplied opening image exactly for the two principal characters, all clothes and props, the full German opera-house setting and the flat block-colour drawing style. Locked camera; preserve the composition and background throughout. Tell one simple physical story with one acting character and one reacting character. 0.0\u20130.45 seconds: a small anticipation. 0.45\u20131.65 seconds: the main action. 1.65\u20132.55 seconds: the reaction. 2.55\u20133.0 seconds: a readable final settle.\nACTING: Alex flips one large cue switch decisively and gives a tiny bounce as the warm stage spotlight comes on. Ines responds with one compact triumphant fist pump against her clipboard, then both settle. All mouth curves remain closed and unchanged.\nMOUTH DRAWINGS: alex has one deadpan closed half-smile; ines has one neutral closed line. These are fixed ink strokes, anchored to the moving heads. Keep exactly the same closed mouth drawings from the first frame for all three seconds. Animate eyes, eyebrows, posture, hands and props only. The characters' mouths and jaws stay still. Background people and their mouth drawings remain entirely still.\nSCENE SUPPORT: No additional principal characters; stage equipment and layered curtains provide context.\nKeep props as single solid consistent objects. No camera cuts, pans or zooms; no text, captions, labels or speech bubbles. Only a little incidental room/cloth sound if any; no vocal performance. No extra floating particle symbols in the source render; those are a separate finishing layer. End with the action complete and the character contrast clear.",
+  "family": "scene",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "technical-alex-ines-001.webm",
+  "compatibleVideo": "technical-alex-ines-001.mp4",
+  "poster": "technical-alex-ines-001-poster.png",
+  "keyframe": "technical-alex-ines-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "336bc448ebb73922b6a906c07606a832df75c679f4415e9f13d71331843148c5"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "paddedFrames": 0,
+    "particleLayer": [
+      {
+        "motif": "bolt",
+        "x": 0.2,
+        "y": 0.49,
+        "startMs": 1200,
+        "durationMs": 600
+      },
+      {
+        "motif": "bolt",
+        "x": 0.25,
+        "y": 0.43,
+        "startMs": 1330,
+        "durationMs": 600
+      }
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_contour_changes",
+    "physicalStory": "needs_attitude_review",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "Ines's mouth remains closed but changes from a smile to a frown; her reaction reads more critical than the intended warm triumph. Review attitude and exact mouth-contour consistency before approval."
+    ],
+    "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+  },
+  "hashes": {
+    "webmSha256": "0c6155fe6e3d796f6e73bf1351c0012c5b503314b6f2e73b4438c4195c1bddcf",
+    "mp4Sha256": "df8b13ebe3900443188f7cacdbbef849298d03a1a7adebd1c6623f18443906e7",
+    "posterSha256": "d0f3a07fbae8bcd234c5d6aba7e353485c9d107aead17ca81215f4d0c1573a09",
+    "keyframeSha256": "1ff7c40c5eab68e20400586fc9e316c79bb9fb6b70b146b1b0a293c917abfe05"
+  },
+  "characterReferences": [
+    {
+      "characterId": "alex",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/alex-neutral.png"
+    },
+    {
+      "characterId": "ines",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ines-neutral.png"
+    }
+  ],
+  "observedAction": "Alex operates the console and the spotlight brightens; Ines raises a clenched hand with a stern expression."
+}

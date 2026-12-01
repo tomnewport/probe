@@ -1,0 +1,113 @@
+{
+  "id": "dressing-room-toni-mira-001",
+  "title": "Found the missing score",
+  "mood": "triumphant",
+  "setting": "dressing_room",
+  "characters": [
+    {
+      "characterId": "toni",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small knowing closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "mira",
+      "role": "reactor",
+      "comicFoil": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small confident closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "toni",
+  "reactor": "mira",
+  "action": "Toni produces the missing score with a quick little upward pop and offers it toward Mira. Mira relaxes her shoulders, bounces lightly onto her toes and gives one delighted thumbs-up. Hold that warm contrast for the last beat; their mouth shapes do not change.",
+  "extras": "No extra people; mirror, costumes, flowers and table detail give a complete room.",
+  "keyframeTaskId": "cd95407c-3ebb-441f-bd4e-540d4d412768",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "62894cb4-475d-494f-b562-75ae0c85998b",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second, single-shot moving reward illustration. Use the supplied opening image exactly for the two principal characters, all clothes and props, the full German opera-house setting and the flat block-colour drawing style. Locked camera; preserve the composition and background throughout. Tell one simple physical story with one acting character and one reacting character. 0.0\u20130.45 seconds: a small anticipation. 0.45\u20131.65 seconds: the main action. 1.65\u20132.55 seconds: the reaction. 2.55\u20133.0 seconds: a readable final settle.\nACTING: Toni produces the missing score with a quick little upward pop and offers it toward Mira. Mira relaxes her shoulders, bounces lightly onto her toes and gives one delighted thumbs-up. Hold that warm contrast for the last beat; their mouth shapes do not change.\nMOUTH DRAWINGS: toni has one small knowing closed smile; mira has one small confident closed smile. These are fixed ink strokes, anchored to the moving heads. Keep exactly the same closed mouth drawings from the first frame for all three seconds. Animate eyes, eyebrows, posture, hands and props only. The characters' mouths and jaws stay still. Background people and their mouth drawings remain entirely still.\nSCENE SUPPORT: No extra people; mirror, costumes, flowers and table detail give a complete room.\nKeep props as single solid consistent objects. No camera cuts, pans or zooms; no text, captions, labels or speech bubbles. Only a little incidental room/cloth sound if any; no vocal performance. No extra floating particle symbols in the source render; those are a separate finishing layer. End with the action complete and the character contrast clear.",
+  "family": "scene",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "dressing-room-toni-mira-001.webm",
+  "compatibleVideo": "dressing-room-toni-mira-001.mp4",
+  "poster": "dressing-room-toni-mira-001-poster.png",
+  "keyframe": "dressing-room-toni-mira-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "2d75faca3c0aae1d69d1dfa54f498f7fb108a7a6cf1a99eec17dc9a2ae9ac5df"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "paddedFrames": 0,
+    "particleLayer": [
+      {
+        "motif": "heart",
+        "x": 0.5,
+        "y": 0.43,
+        "startMs": 1950,
+        "durationMs": 650
+      },
+      {
+        "motif": "heart",
+        "x": 0.55,
+        "y": 0.34,
+        "startMs": 2100,
+        "durationMs": 600
+      }
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+  },
+  "hashes": {
+    "webmSha256": "d85ca6425e12ecf6e7e026e17bd6887ef0432643b6539d04223744978e70ede7",
+    "mp4Sha256": "5506479088e7ad5a72abca16980b4146c47fe24dd43b80f300b8a328e82cf0c3",
+    "posterSha256": "8947d0a470d694d56687859d4ae7d9b2b2ed7bcf38b50ec766547ffe48fa7118",
+    "keyframeSha256": "976d5ac97802e3e3b752e98775256dff691364d5792f4e89fd51061f1db3ac17"
+  },
+  "characterReferences": [
+    {
+      "characterId": "toni",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/toni-neutral.png"
+    },
+    {
+      "characterId": "mira",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/mira-neutral.png"
+    }
+  ],
+  "observedAction": "Toni presents and opens the score; Mira relaxes and gives a thumbs-up."
+}

@@ -1,6 +1,6 @@
 # Probe animation production plan
 
-Status: the ten signature candidates are rendered for review; scenes and common-reaction pilots remain proposed. Character identities come from [the existing references](../characters/). The matching [production manifest](production-plan.json) records cast, intent, acting and review state. It is not loaded by the app and does not generate media by itself.
+Status: ten signature candidates and ten full-scene reward candidates are rendered for review. The scene set contains five triumphant and five comedic clips; common-reaction pilots remain proposed. Character identities come from [the existing references](../characters/). The matching [production manifest](production-plan.json) records cast, intent, acting and review state. It is not loaded by the app and does not generate media by itself.
 
 ## Two asset families
 
@@ -46,7 +46,7 @@ These modes are **creative directions and acceptance criteria**, not native Runw
 
 The theatre-and-audience reference frame is approved. Keep the full setting: Ben on the raised wooden stage at right; Frau Klose in the foreground audience at left; supporting spectators in the stalls and balconies.
 
-The latest video render is **needs revision** because the user still sees speech-like mouth movement. Keep it out of the approved production set.
+The earlier speaking-looking render remains archived as **needs revision**. The new `performance-ben-frau-klose-002` take is included in the [ten-scene batch](candidates/scenes/README.md): it uses a fresh composed opening still, retains the full theatre/audience, and shows closed mouths in the inspected frame sequence. Complete user playback/style acceptance remains pending.
 
 | Participant | Physical acting | Mouth plan |
 | --- | --- | --- |
@@ -54,24 +54,20 @@ The latest video render is **needs revision** because the user still sees speech
 | Frau Klose, reactor and comic foil | A delayed eyebrow lift or tiny head tilt | Fixed small asymmetric closed smirk from start to finish |
 | Background audience | Watch Ben; minimal incidental movement | Fixed neutral closed mouths |
 
-For the next attempt, use the approved still as the image-to-video source and author only the required physical motion. The current speaking-looking take should not supply the motion reference. This changes the generation starting point; it is not another promise that adding "no dialogue" will solve the problem.
+The new take uses a composed opening still based on the canonical cast and the user-approved theatre style. It starts with closed mouth contours and authors the bow and small foil reaction from that image. The speaking-looking video was not used as a motion reference. The new still and motion are candidates, not an extension of the earlier style-frame approval.
 
-Suggested three-second beat: establish the two attitudes; Ben bows; Frau Klose reacts; hold the contrast briefly. Keep the camera fixed. Review the mouth contour throughout all of these beats.
+Three-second beat: establish the two attitudes; Ben bows; Frau Klose reacts; hold the contrast briefly. The camera stays fixed. Check the mouth contour throughout complete playback before approval.
 
-## Scene shortlist
+## Full-scene reward batch
 
-All are three-second proposals with full backgrounds, silent audio and held closed mouths. The arrow names actor then reactor; background extras are recorded separately.
+The [scene gallery](candidates/scenes/index.html) and [production record](reward-scene-batch.json) contain ten generated three-second candidates, five per mood. Each has two principal cast members with actor/reactor roles; each canonical character appears twice. Every scene retains its setting, and the theatre/audience scenes have supporting spectators.
 
-| Setting | Actor → reactor | Mood | One action and reaction |
-| --- | --- | --- | --- |
-| Performance | Ben → Frau Klose | Comedic | Ben's magnificent bow earns a dry, barely impressed reaction. |
-| Rehearsal | Maestra Vera → Mira | Triumphant | Mira catches a precise cue; the pair exchange satisfied looks. |
-| Technical rehearsal | Alex → Ines | Triumphant | Alex restores the spotlight; Ines gives a discreet fist pump. |
-| Meeting | Nico → Ines | Comedic | Nico unrolls an enormous staging plan; Ines checks her watch. |
-| Costume fitting | Ben → Nico | Comedic | Ben's crown slips over his eyes; Nico considers it thoughtfully. |
-| Dressing room | Toni → Mira | Triumphant | Toni produces the missing score; Mira relaxes with relief. |
-| Dinner afterwards | Herr Berger → Ben | Comedic | Berger raises a toast; seated Ben attempts a grand bow. |
-| Stage door | Karl → Mira | Triumphant | Karl produces the right key; Mira gives a relieved thumbs-up. |
+| Mood | Five scenes |
+| --- | --- |
+| Triumphant | Perfect rehearsal entrance; technical cue lands; missing score found; right stage-door key; rare audience approval. |
+| Comedic | Magnificent bow with a dry foil; enormous staging plan; crown fitting; huge-versus-tiny toast; excessive prompt-desk light. |
+
+Deliveries include silent WebM and MP4, a PNG poster, the composed opening frame and per-scene cast/mood/acting metadata. These are review candidates outside the app runtime. The fitting needs a held-mouth/final-beat correction; the technical cue needs review of Ines's stern expression and changing closed-mouth contour. The selected balcony take uses an approving nod and thumbs-up with closed mouths.
 
 ## Transparent reaction pilots
 
@@ -129,6 +125,12 @@ The source clips contain 25 frames over roughly 1.04 seconds. Finishing samples 
 | Nico | The pencil briefly doubles during the flourish. |
 
 The remaining candidates need user playback and style review. All assets remain outside the app runtime. Per-character metadata records generation references, task IDs, finishing, file hashes and review notes; generation success does not mark a clip approved. No approval/disapproval/timing/teaching batch was generated in this step.
+
+## Rendered full-scene set
+
+All ten full-scene candidates are 1280 × 720, 24 fps, exactly three seconds, opaque and silent. The [gallery](candidates/scenes/index.html) supports mood filtering and slow playback; [triumphant](candidates/scenes/triumphant-preview.gif) and [comedic](candidates/scenes/comedic-preview.gif) GIF overviews provide inline review. GIFs loop for review; individual assets play once.
+
+Generation starts from composed closed-mouth frames derived from the character references. The triumphant clips receive small separately composited particle accents. Native source audio is discarded; body and mouth pixels are not manually deformed. Format/hash checks are separate from sampled visual inspection and user acceptance. Per-scene metadata and [review notes](candidates/scenes/review.json) identify the exact source tasks and all recorded limitations.
 
 ## App build hand-off
 
