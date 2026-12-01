@@ -64,11 +64,12 @@ let nextId = 0
  * Suggestions are switched off with `autocomplete`, `autocorrect`, `autocapitalize` and
  * `spellcheck`. There is no Submit button: every `input` event (keystrokes, paste and IME
  * composition updates) is checked with the matcher, and the first `'correct'` ends the
- * question. Enter commits whatever is typed and reports the matcher's verdict (`almost` or
- * `wrong`); Enter on an empty field or mid-composition does nothing. Leading `.`, `!`, `?` and
- * spaces are dropped as they are typed, so punctuation typed after an answer that was already
- * accepted doesn't spill into the next card. The field then becomes
- * read-only rather than disabled, so focus and the on-screen keyboard stay put for the next card.
+ * question; the field then becomes read-only rather than disabled, so focus and the on-screen
+ * keyboard stay put for the next card. Enter commits whatever is typed and reports the matcher's
+ * verdict (`almost` or `wrong`); Enter on an empty field or mid-composition does nothing. A field
+ * holding only `.`, `!`, `?` or spaces is cleared (never mid-composition), so punctuation typed
+ * after an answer that was already accepted doesn't spill into the next card. Text being edited
+ * is left alone.
  */
 export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptions): TypedAnswer {
   if (opts.accepted.length === 0) throw new Error('renderTypedAnswer needs at least one accepted answer')

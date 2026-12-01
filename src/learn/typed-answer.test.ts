@@ -64,7 +64,7 @@ describe('renderTypedAnswer', () => {
     expect(root.querySelector('[role="status"]')?.textContent).toBe('Correct')
   })
 
-  it('drops leading punctuation typed into the field', () => {
+  it('clears a field holding only punctuation', () => {
     const { input } = render({ accepted: ['Warten Sie bitte', 'Warten Sie bitte!'] })
     type(input, '!')
     expect(input.value).toBe('')
