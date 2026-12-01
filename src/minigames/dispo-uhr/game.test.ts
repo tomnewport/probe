@@ -75,7 +75,7 @@ describe('Dispo-Uhr', () => {
     const g = setup()
     const slip = g.slips[0]
     expect(text(g.q('.dispo-level'))).toBe('Level 1 of 3: Full hours')
-    expect(text(g.q('.dispo-status'))).toBe('Level 1: Full hours')
+    expect(text(g.q('.dispo-status'))).toBe(`Level 1: Full hours. Next call: ${text(g.q('.dispo-time'))}, ${slip.call}`)
     expect(text(g.q('.dispo-time'))).toBe(`${String(Math.floor(slip.time / 60)).padStart(2, '0')}:00`)
     expect(text(g.q('.dispo-call'))).toBe(slip.call)
     expect(g.q('.dispo-call')!.getAttribute('lang')).toBe('de')
@@ -116,6 +116,11 @@ describe('Dispo-Uhr', () => {
     // The label moves on with the call, so the new time is announced with the focused tile.
     expect(g.q('.dispo-tiles')!.getAttribute('aria-label')).toBe(
       `Words for ${text(g.q('.dispo-time'))}${g.slips[1].call ? `, ${g.slips[1].call}` : ''}, in the order they are said`,
+    )
+    // Focus stays inside the group, so the live status line announces the new call.
+    const next = `Next call: ${text(g.q('.dispo-time'))}${g.slips[1].call ? `, ${g.slips[1].call}` : ''}`
+    expect(text(g.q('.dispo-status'))).toBe(
+      g.slips[1].level === slip.level ? next : `Level ${g.slips[1].level.number}: ${g.slips[1].level.title}. ${next}`,
     )
   })
 
@@ -193,7 +198,11 @@ describe('Dispo-Uhr', () => {
     const levels: string[] = []
     for (const [i, slip] of g.slips.entries()) {
       levels.push(text(g.q('.dispo-level'))!)
-      if (i % SLIPS_PER_LEVEL === 0) expect(text(g.q('.dispo-status'))).toBe(`Level ${slip.level.number}: ${slip.level.title}`)
+      // Every call is announced in the status line; the first of a level also names the level.
+      const next = `Next call: ${text(g.q('.dispo-time'))}${slip.call ? `, ${slip.call}` : ''}`
+      expect(text(g.q('.dispo-status'))).toBe(
+        i % SLIPS_PER_LEVEL === 0 ? `Level ${slip.level.number}: ${slip.level.title}. ${next}` : next,
+      )
       slip.answer.forEach((w) => g.tap(w))
       await flush()
     }
@@ -207,7 +216,7 @@ describe('Dispo-Uhr', () => {
     g.run.stop()
     expect(g.stopTime).toHaveBeenCalled()
     vi.advanceTimersByTime(SLIP_MS * 2)
-    expect(text(g.q('.dispo-status'))).toBe('Level 1: Full hours')
+    expect(text(g.q('.dispo-status'))).toMatch(/^Level 1: Full hours\. Next call: /)
     expect(vi.getTimerCount()).toBe(0)
   })
 

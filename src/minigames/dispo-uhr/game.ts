@@ -210,9 +210,11 @@ function startRound(ctx: MinigameContext, options: DispoUhrOptions): MinigameSes
     const first = index === 0
     const newLevel = first || slips[index - 1].level !== slip.level
     levelLine.textContent = `Level ${slip.level.number} of ${LEVELS.length}: ${slip.level.title}`
-    status.textContent = newLevel ? `Level ${slip.level.number}: ${slip.level.title}` : ''
+    // Focus stays inside the tiles group after a correct answer, so its label isn't re-read;
+    // the live status line announces each new call instead.
+    const nextCall = `Next call: ${slipLabel(slip)}`
+    status.textContent = newLevel ? `Level ${slip.level.number}: ${slip.level.title}. ${nextCall}` : nextCall
     showSlip(slip)
-    // Focus lands on the first tile, so the group's label is what tells a screen reader the time.
     tilesEl.setAttribute('aria-label', `Words for ${slipLabel(slip)}, in the order they are said`)
     said.textContent = ''
     actions.replaceChildren()
