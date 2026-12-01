@@ -64,9 +64,12 @@ let nextId = 0
  * Suggestions are switched off with `autocomplete`, `autocorrect`, `autocapitalize` and
  * `spellcheck`. There is no Submit button: every `input` event (keystrokes, paste and IME
  * composition updates) is checked with the matcher, and the first `'correct'` ends the
- * question. Enter commits whatever is typed and reports the matcher's verdict (`almost` or
- * `wrong`); Enter on an empty field or mid-composition does nothing. The field then becomes
- * read-only rather than disabled, so focus and the on-screen keyboard stay put for the next card.
+ * question; the field then becomes read-only rather than disabled, so focus and the on-screen
+ * keyboard stay put for the next card. Enter commits whatever is typed and reports the matcher's
+ * verdict (`almost` or `wrong`); Enter on an empty field or mid-composition does nothing. A field
+ * holding only `.`, `!`, `?` or spaces is cleared (never mid-composition), so punctuation typed
+ * after an answer that was already accepted doesn't spill into the next card. Text being edited
+ * is left alone.
  */
 export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptions): TypedAnswer {
   if (opts.accepted.length === 0) throw new Error('renderTypedAnswer needs at least one accepted answer')
@@ -126,8 +129,13 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   const answerFor = (verdict: Verdict) =>
     opts.accepted.find((a) => matcher(input.value, [a]) === verdict) ?? opts.accepted[0]
 
-  input.addEventListener('input', () => {
+  input.addEventListener('input', (e) => {
     if (done) return
+    // An answer is accepted on the keystroke that completes it, so final punctuation typed
+    // after it (`…Moment!`) lands in the next card's field. No answer starts with `.`, `!`
+    // or `?`, so clear a field that holds nothing else. Text being edited is never rewritten,
+    // so the caret and any IME composition are left alone.
+    if (!(e as InputEvent).isComposing && /^[\s.!?]+$/.test(input.value)) input.value = ''
     if (matcher(input.value, opts.accepted) !== 'correct') return
     feedback.textContent = 'Correct'
     finish('correct', answerFor('correct'))

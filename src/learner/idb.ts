@@ -1,5 +1,7 @@
 import type {
   Attempt,
+  ImportMode,
+  LearnerRecords,
   LearnerRepository,
   NewAttempt,
   Progress,
@@ -148,6 +150,46 @@ export class IdbLearnerRepository implements LearnerRepository {
     return this.put<Setting>(STORES.settings, { id: key, value })
   }
 
+  async exportRecords(): Promise<LearnerRecords> {
+    const [progress, reviews, attempts, settings] = await Promise.all([
+      this.listProgress(),
+      this.listReviews(),
+      this.listAttempts(),
+      this.listSettings(),
+    ])
+    return { progress, reviews, attempts, settings }
+  }
+
+  async importRecords(records: LearnerRecords, mode: ImportMode): Promise<void> {
+    const names = Object.values(STORES)
+    const tx = this.db.transaction(names, 'readwrite')
+    const result = committed(tx)
+    try {
+      for (const name of names) {
+        const store = tx.objectStore(name)
+        if (mode === 'replace') store.clear()
+        for (const record of latestById(records[name] as StoredRecord[])) {
+          if (mode === 'replace') {
+            store.put(record)
+            continue
+          }
+          // Every get is queued before any put (puts only start in onsuccess), so
+          // a get never sees this import's own writes; latestById makes ids unique.
+          const existing = store.get(record.id)
+          existing.onsuccess = () => {
+            const current = existing.result as StoredRecord | undefined
+            if (!current || current.updatedAt < record.updatedAt) store.put(record)
+          }
+        }
+      }
+    } catch (error) {
+      tx.abort()
+      await result.catch(() => {})
+      throw error
+    }
+    await result
+  }
+
   close() {
     this.db.close()
   }
@@ -168,4 +210,14 @@ export class IdbLearnerRepository implements LearnerRepository {
     await committed(tx)
     return stored
   }
+}
+
+/** One record per id: the one with the later `updatedAt` (the first on a tie), in first-seen order. */
+function latestById(records: StoredRecord[]): StoredRecord[] {
+  const byId = new Map<unknown, StoredRecord>()
+  for (const record of records) {
+    const kept = byId.get(record.id)
+    if (!kept || kept.updatedAt < record.updatedAt) byId.set(record.id, record)
+  }
+  return [...byId.values()]
 }

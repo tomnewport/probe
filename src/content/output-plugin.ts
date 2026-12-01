@@ -3,6 +3,7 @@ import { readFileSync, statSync } from 'node:fs'
 import { dirname, relative, resolve, isAbsolute } from 'node:path'
 import { loadContentFile } from './validate'
 import { buildPackManifest, contentUrl } from './packs'
+import { ScoreMap } from '../score/map'
 
 /** Resolves a content-relative path, refusing paths that escape the content root. */
 function resolveContentFile(root: string, file: string): string | undefined {
@@ -32,11 +33,41 @@ export function collectContentOutput(file: string) {
     ['content/bundle.json', JSON.stringify(bundle)],
     ['content/packs.json', JSON.stringify(manifest)],
   ])
-  return { json, audioPaths, missing }
+  // Engraved score excerpts (SVG + bar/beat map) are small and precached with the content.
+  // A missing file or an invalid map fails the build: a drill can't run without them.
+  const svgPaths = new Map<string, string>()
+  bundle.scores.forEach((score, i) => {
+    const read = (key: 'svg' | 'map') => {
+      const f = score[key]
+      if (f === undefined) return undefined
+      const path = resolveContentFile(root, f)
+      try {
+        if (path && statSync(path).isFile()) return { url: contentUrl(f), path }
+      } catch {
+        // reported below
+      }
+      throw new Error(`scores.${i}.${key}: file not found in the content folder: ${f}`)
+    }
+    const svg = read('svg')
+    if (svg) svgPaths.set(svg.url, svg.path)
+    const map = read('map')
+    if (map) {
+      let data: unknown
+      try {
+        data = JSON.parse(readFileSync(map.path, 'utf8'))
+      } catch (e) {
+        throw new Error(`scores.${i}.map: invalid JSON in ${score.map}: ${(e as Error).message}`)
+      }
+      const parsed = ScoreMap.safeParse(data)
+      if (!parsed.success) throw new Error(`scores.${i}.map: invalid score map ${score.map}: ${parsed.error.message}`)
+      json.set(map.url, JSON.stringify(parsed.data))
+    }
+  })
+  return { json, audioPaths, svgPaths, missing }
 }
 
 /**
- * Emits the content bundle, the audio pack manifest and the audio files into the build
+ * Emits the content bundle, the audio pack manifest, the engraved score excerpts and the audio files into the build
  * (and serves them from the dev server). JSON is precached by the service worker; audio
  * is only cached when the learner downloads a pack.
  */
@@ -48,9 +79,10 @@ export function contentOutput(file: string): Plugin {
       base = config.base
     },
     generateBundle() {
-      const { json, audioPaths, missing } = collectContentOutput(file)
+      const { json, audioPaths, svgPaths, missing } = collectContentOutput(file)
       for (const f of missing) this.warn(`audio file not found, left out of its pack: ${f}`)
       for (const [fileName, source] of json) this.emitFile({ type: 'asset', fileName, source })
+      for (const [fileName, path] of svgPaths) this.emitFile({ type: 'asset', fileName, source: readFileSync(path, 'utf8') })
       for (const [fileName, path] of audioPaths) this.emitFile({ type: 'asset', fileName, source: readFileSync(path) })
     },
     configureServer(server) {
@@ -58,10 +90,15 @@ export function contentOutput(file: string): Plugin {
         const path = req.url?.split('?')[0] ?? ''
         if (!path.startsWith(`${base}content/`)) return next()
         const key = decodeURIComponent(path.slice(base.length))
-        const { json, audioPaths } = collectContentOutput(file)
+        const { json, audioPaths, svgPaths } = collectContentOutput(file)
         if (json.has(key)) {
           res.setHeader('Content-Type', 'application/json')
           return res.end(json.get(key))
+        }
+        const svg = svgPaths.get(key)
+        if (svg) {
+          res.setHeader('Content-Type', 'image/svg+xml')
+          return res.end(readFileSync(svg))
         }
         const audio = audioPaths.get(key)
         if (audio) return res.end(readFileSync(audio))

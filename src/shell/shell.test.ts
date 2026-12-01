@@ -97,14 +97,17 @@ describe('app shell', () => {
     expect(document.getElementById('update')!.contains(announcer)).toBe(false)
   })
 
-  it('shows the offline storage and audio pack settings on the Settings screen', () => {
+  it('shows the daily practice, offline storage, audio pack and backup settings on the Settings screen', () => {
     mountShell(document, win)
     const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!
-    for (const id of ['persistence', 'packs-status', 'packs', 'packs-announcer']) {
+    for (const id of ['daily-minutes', 'persistence', 'packs-status', 'packs', 'packs-announcer', 'backup']) {
       expect(settings.querySelector(`#${id}`), id).not.toBeNull()
     }
     expect([...settings.querySelectorAll('h1')].map((h) => h.textContent)).toEqual(['Settings'])
-    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Offline storage', 'Audio packs'])
+    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Daily practice', 'Offline storage', 'Audio packs', 'Your progress'])
+    const minutes = settings.querySelector<HTMLSelectElement>('#daily-minutes')!
+    expect(minutes.labels?.[0]?.textContent).toBe('Minutes a day')
+    expect(minutes.disabled).toBe(true)
   })
 
   it('goes back to Today from a tab chosen while Settings is open', () => {
