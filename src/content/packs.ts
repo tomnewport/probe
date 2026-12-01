@@ -9,6 +9,8 @@ export interface PackFile {
   /** URL relative to the app base, e.g. `content/audio/vocab/pfoertner.mp3`. */
   url: string
   bytes: number
+  /** Generated speech (`tts`) or a native-speaker recording (`recorded`). */
+  source: 'tts' | 'recorded'
 }
 
 export interface AudioPack {
@@ -68,7 +70,7 @@ export function buildPackManifest(
       seen.add(clip.file)
       const bytes = sizeOf(clip.file)
       if (bytes === undefined) missing.add(clip.file)
-      else files.push({ url: contentUrl(clip.file), bytes })
+      else files.push({ url: contentUrl(clip.file), bytes, source: clip.source })
     }
     return { id: track.id, title: track.title, bytes: files.reduce((n, f) => n + f.bytes, 0), files }
   })

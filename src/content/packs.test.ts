@@ -71,8 +71,8 @@ describe('buildPackManifest', () => {
         title: 'Ankommen',
         bytes: 1040,
         files: [
-          { url: 'content/audio/probe.mp3', bytes: 1000 },
-          { url: 'content/audio/hallo.mp3', bytes: 40 },
+          { url: 'content/audio/probe.mp3', bytes: 1000, source: 'tts' },
+          { url: 'content/audio/hallo.mp3', bytes: 40, source: 'tts' },
         ],
       },
       {
@@ -80,8 +80,8 @@ describe('buildPackManifest', () => {
         title: 'Grammatik',
         bytes: 1250,
         files: [
-          { url: 'content/audio/muss.mp3', bytes: 250 },
-          { url: 'content/audio/probe.mp3', bytes: 1000 },
+          { url: 'content/audio/muss.mp3', bytes: 250, source: 'recorded' },
+          { url: 'content/audio/probe.mp3', bytes: 1000, source: 'tts' },
         ],
       },
       { id: 'leer', title: 'Leer', bytes: 0, files: [] },
