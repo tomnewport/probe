@@ -10,7 +10,7 @@ import { contentUrl } from '../content/packs'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
 import { ScoreMap, type Bar } from '../score/map'
 
-/** `exerciseType` of the attempts the drill stores. */
+/** Prefix of the `exerciseType` of the attempts the drill stores. */
 export const FIND_THE_PLACE_EXERCISE = 'find-the-place'
 
 /** Questions in a drill unless `count` says otherwise. */
@@ -39,6 +39,19 @@ const COUNTS = ['', 'Einen Takt', 'Zwei Takte', 'Drei Takte', 'Vier Takte']
 /** `Buchstabe A` for a letter, `Ziffer 12` for a number. */
 export function markName(label: string): string {
   return /^\d+$/.test(label) ? `Ziffer ${label}` : `Buchstabe ${label}`
+}
+
+/**
+ * `exerciseType` of an attempt at an instruction of this kind, e.g. `find-the-place:word`, so
+ * speed can be compared across anchor kinds.
+ */
+export function placeExerciseType(kind: AnchorKind): string {
+  return `${FIND_THE_PLACE_EXERCISE}:${kind}`
+}
+
+/** `itemId` of an attempt: the score's id and the asked bar's id, e.g. `score.abendlied#m7`. */
+export function placeItemId(scoreId: string, barId: string): string {
+  return `${scoreId}#${barId}`
 }
 
 /** The first bar is an Auftakt when it is incomplete: its first beat isn't beat 1. */
@@ -153,26 +166,27 @@ export interface SpeechLike {
 }
 
 /**
- * Speaks an instruction in German with the browser's speech synthesis and resolves when it has
- * finished (or failed). Resolves at once where speech synthesis is unavailable, and after a
- * time based on the text's length if the browser never reports the end, so a drill can't stall.
+ * Speaks an instruction in German with the browser's speech synthesis. Resolves `true` when the
+ * speech has finished, and `false` if it couldn't be heard: at once where speech synthesis is
+ * unavailable, on an error, or after a time based on the text's length if the browser never
+ * reports the end (so a drill can't stall).
  */
 export function speakInstruction(
   text: string,
   synth: SpeechLike | undefined = globalThis.speechSynthesis,
   timeoutMs = 2000 + 150 * text.length,
-): Promise<void> {
-  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return Promise.resolve()
+): Promise<boolean> {
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return Promise.resolve(false)
   return new Promise((resolve) => {
     const utterance = new SpeechSynthesisUtterance(text)
     utterance.lang = 'de-DE'
-    const timeout = setTimeout(resolve, timeoutMs)
-    const done = () => {
+    const timeout = setTimeout(() => resolve(false), timeoutMs)
+    const done = (heard: boolean) => () => {
       clearTimeout(timeout)
-      resolve()
+      resolve(heard)
     }
-    utterance.addEventListener('end', done)
-    utterance.addEventListener('error', done)
+    utterance.addEventListener('end', done(true))
+    utterance.addEventListener('error', done(false))
     synth.cancel()
     synth.speak(utterance)
   })
@@ -202,11 +216,15 @@ export interface FindThePlaceOptions {
   count?: number
   /**
    * Plays an instruction. The excerpt is shown, and the timer starts, when the promise it
-   * returns settles. Defaults to `speakInstruction` (speech synthesis) until instructions have
-   * recorded or pre-generated clips.
+   * returns settles. If it rejects or resolves `false` (the instruction couldn't be heard), the
+   * instruction is shown in writing first. Defaults to `speakInstruction` (speech synthesis)
+   * until instructions have recorded or pre-generated clips.
    */
-  playInstruction?: (question: PlaceQuestion) => Promise<void> | void
-  /** Where each answer is stored as an attempt (`exerciseType: 'find-the-place'`). */
+  playInstruction?: (question: PlaceQuestion) => Promise<boolean | void> | boolean | void
+  /**
+   * Where each answer is stored as an attempt: `itemId` is `placeItemId(score.id, asked bar)`,
+   * `exerciseType` is `placeExerciseType(kind)` and `answer` is the tapped bar's number.
+   */
   repo?: Pick<LearnerRepository, 'addAttempt'>
   onAnswer?: (answer: PlaceAnswer) => void
   /** Called once, after the last instruction. */
@@ -348,14 +366,32 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
 
     const timer = el('p', 'place-drill-timer', 'Listen…')
     timer.setAttribute('role', 'timer')
+    timer.tabIndex = -1
     const listen = el('button', 'place-drill-listen', 'Listen again')
     listen.type = 'button'
     listen.hidden = true
+    // Keep focus in the drill when the answered bar or Continue is removed.
+    const hadFocus = card.contains(doc.activeElement)
     card.replaceChildren(timer, listen)
+    if (hadFocus) timer.focus({ preventScroll: true })
+
+    let shownFigure: HTMLElement | undefined
+    let written: HTMLElement | undefined
+    /** Shows the instruction in writing, when it couldn't be heard. */
+    const showWritten = () => {
+      if (destroyed || asked !== index || answered || written) return
+      written = el('p', 'place-drill-said')
+      const text = doc.createElement('strong')
+      text.lang = 'de'
+      text.textContent = question.text
+      written.append('The conductor said: ', text, '.')
+      card.insertBefore(written, shownFigure ?? null)
+    }
 
     const reveal = () => {
       if (destroyed || asked !== index || startedAt !== undefined) return
       const { figure, buttons } = renderScore((bar) => answer(bar))
+      shownFigure = figure
       card.append(figure)
       listen.hidden = false
       startedAt = now()
@@ -388,6 +424,7 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
           return
         }
         status.textContent = ''
+        written?.remove()
         figure.dataset.outcome = 'wrong'
         const right = map.bars.find((b) => b.id === question.barId)
         highlight(figure, bar, 'tapped')
@@ -414,8 +451,14 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
     const play = () => {
       void Promise.resolve()
         .then(() => playInstruction(question))
-        .catch(() => undefined)
-        .then(reveal)
+        .then(
+          (heard) => heard !== false,
+          () => false,
+        )
+        .then((heard) => {
+          if (!heard) showWritten()
+          reveal()
+        })
     }
     listen.addEventListener('click', play)
     play()
@@ -424,8 +467,8 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
   function record(answer: PlaceAnswer, tapped: Bar) {
     if (!opts.repo) return
     const attempt: NewAttempt = {
-      itemId: opts.score.id,
-      exerciseType: FIND_THE_PLACE_EXERCISE,
+      itemId: placeItemId(opts.score.id, answer.question.barId),
+      exerciseType: placeExerciseType(answer.question.kind),
       correct: answer.correct,
       answer: tapped.n,
       responseMs: answer.responseMs,

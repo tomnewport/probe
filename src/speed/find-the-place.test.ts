@@ -178,11 +178,11 @@ describe('speakInstruction', () => {
     vi.unstubAllGlobals()
   })
 
-  it('speaks German and resolves when the speech ends', async () => {
+  it('speaks German and resolves true when the speech ends', async () => {
     const spoken: SpeechSynthesisUtterance[] = []
     const synth: SpeechLike = { cancel: vi.fn(), speak: (u) => spoken.push(u) }
     let done = false
-    const p = speakInstruction('Takt 5', synth).then(() => (done = true))
+    const p = speakInstruction('Takt 5', synth).then((heard) => (done = heard))
     expect(spoken).toHaveLength(1)
     expect(spoken[0].text).toBe('Takt 5')
     expect(spoken[0].lang).toBe('de-DE')
@@ -193,12 +193,17 @@ describe('speakInstruction', () => {
     expect(done).toBe(true)
   })
 
-  it('resolves at once without speech synthesis, and after a timeout if the end never comes', async () => {
-    await expect(speakInstruction('Takt 5', undefined)).resolves.toBeUndefined()
+  it('resolves false at once without speech synthesis, and after a timeout if the end never comes', async () => {
+    await expect(speakInstruction('Takt 5', undefined)).resolves.toBe(false)
     vi.useFakeTimers()
     const p = speakInstruction('Takt 5', { cancel: () => {}, speak: () => {} }, 1000)
     vi.advanceTimersByTime(1000)
-    await expect(p).resolves.toBeUndefined()
+    await expect(p).resolves.toBe(false)
+  })
+
+  it('resolves false when the speech fails', async () => {
+    const synth: SpeechLike = { cancel: () => {}, speak: (u) => u.dispatchEvent(new Event('error')) }
+    await expect(speakInstruction('Takt 5', synth)).resolves.toBe(false)
   })
 })
 
@@ -281,7 +286,14 @@ describe('renderFindThePlaceDrill', () => {
     tap(b7[0] + 3, b7[1] + b7[3] - 3)
     expect(answers).toEqual([{ question: questions[0], tappedBarId: bar('7').id, correct: true, responseMs: 1500 }])
     expect(attempts).toEqual([
-      { itemId: 'score.abendlied', exerciseType: FIND_THE_PLACE_EXERCISE, correct: true, answer: '7', responseMs: 1500, at: 42 },
+      {
+        itemId: `score.abendlied#${bar('7').id}`,
+        exerciseType: `${FIND_THE_PLACE_EXERCISE}:rehearsal`,
+        correct: true,
+        answer: '7',
+        responseMs: 1500,
+        at: 42,
+      },
     ])
     // Straight on to the next instruction, which plays before its excerpt shows.
     await flush()
@@ -297,7 +309,14 @@ describe('renderFindThePlaceDrill', () => {
     await flush()
     time = 3000
     tap(...centre(bar('6')))
-    expect(attempts[0]).toMatchObject({ correct: false, answer: '6', responseMs: 2000 })
+    // The attempt records the bar asked for as well as the bar tapped.
+    expect(attempts[0]).toMatchObject({
+      itemId: `score.abendlied#${bar('7').id}`,
+      exerciseType: 'find-the-place:rehearsal',
+      correct: false,
+      answer: '6',
+      responseMs: 2000,
+    })
     expect(container.querySelector('.place-drill-said')?.textContent).toContain('Zwei Takte nach Buchstabe A')
     expect(container.querySelector<HTMLElement>('.place-drill-answer')?.style.left).toBe(`${(bar('7').box[0] / map.viewBox[2]) * 100}%`)
     expect(container.querySelector('.place-drill-tapped')).not.toBeNull()
@@ -321,8 +340,27 @@ describe('renderFindThePlaceDrill', () => {
     expect(targets).toHaveLength(map.bars.length)
     expect(targets[0].getAttribute('aria-label')).toBe(`Bar position 1 of ${map.bars.length}`)
     expect(document.activeElement).toBe(targets[0])
+    targets[map.bars.indexOf(bar('7'))].focus()
     targets[map.bars.indexOf(bar('7'))].click()
     expect(answers[0]).toMatchObject({ correct: true, tappedBarId: bar('7').id })
+    // While the next instruction plays, focus stays in the drill, on the timer.
+    await flush()
+    expect(image()).toBeNull()
+    expect(document.activeElement).toBe(container.querySelector('.place-drill-timer'))
+  })
+
+  it('keeps focus on the timer after Continue while the next instruction plays', async () => {
+    render()
+    await flush()
+    ends[0]()
+    await flush()
+    tap(...centre(bar('6')))
+    const cont = container.querySelector<HTMLButtonElement>('.place-drill-continue')!
+    expect(document.activeElement).toBe(cont)
+    cont.click()
+    await flush()
+    expect(image()).toBeNull()
+    expect(document.activeElement).toBe(container.querySelector('.place-drill-timer'))
   })
 
   it('replays the instruction on "Listen again" while the timer keeps running', async () => {
@@ -349,6 +387,27 @@ describe('renderFindThePlaceDrill', () => {
     render({ playInstruction: () => Promise.reject(new Error('no audio')) })
     await flush()
     expect(image()).not.toBeNull()
+  })
+
+  it('shows the instruction in writing when it could not be heard', async () => {
+    for (const playInstruction of [() => Promise.reject(new Error('no audio')), () => Promise.resolve(false)]) {
+      document.body.replaceChildren(container)
+      container.replaceChildren()
+      render({ playInstruction })
+      await flush()
+      const said = container.querySelector('.place-drill-said')
+      expect(said?.textContent).toBe('The conductor said: Zwei Takte nach Buchstabe A.')
+      expect(said?.querySelector('strong')?.lang).toBe('de')
+      // Shown before the excerpt and the timer start.
+      expect(said?.nextElementSibling).toBe(container.querySelector('.place-drill-score'))
+    }
+  })
+
+  it('does not write the instruction out when it was heard', async () => {
+    render({ playInstruction: () => Promise.resolve(true) })
+    await flush()
+    expect(image()).not.toBeNull()
+    expect(container.querySelector('.place-drill-said')).toBeNull()
   })
 
   it('ends with a summary and keeps going if an attempt cannot be stored', async () => {
