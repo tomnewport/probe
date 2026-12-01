@@ -100,11 +100,11 @@ describe('app shell', () => {
   it('shows the sound and haptics, offline storage and audio pack settings on the Settings screen', () => {
     mountShell(document, win)
     const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!
-    for (const id of ['setting-sound', 'setting-haptics', 'toggles-announcer', 'persistence', 'packs-status', 'packs', 'packs-announcer']) {
+    for (const id of ['setting-sound', 'setting-haptics', 'toggles-announcer', 'persistence', 'packs-status', 'packs', 'packs-announcer', 'backup']) {
       expect(settings.querySelector(`#${id}`), id).not.toBeNull()
     }
     expect([...settings.querySelectorAll('h1')].map((h) => h.textContent)).toEqual(['Settings'])
-    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Sound and haptics', 'Offline storage', 'Audio packs'])
+    expect([...settings.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Sound and haptics', 'Offline storage', 'Audio packs', 'Your progress'])
   })
 
   it('labels the sound and haptics toggles, disabled until the stored values load', () => {

@@ -160,6 +160,21 @@ describe('renderPatternLesson', () => {
     expect(answers.filter((a) => a.result.outcome === 'correct')).toHaveLength(6)
   })
 
+  it("doesn't let final punctuation typed after an accepted answer spill into the next field", () => {
+    // Answers are listed with and without final punctuation, as in the grammar track, so an
+    // answer is accepted before its `!` is typed.
+    const withBare = variations.map((v) => ({ ...v, answers: [...v.answers, ...v.answers.map((a) => a.replace(/!$/, ''))] }))
+    render({ ...pattern, variations: withBare })
+    start()
+    type('Warten Sie bitte!')
+    expect(answers[0].result).toMatchObject({ outcome: 'correct', input: 'Warten Sie bitte' })
+    expect(prompt()).toBe('Ask someone to breathe.')
+    expect(input().value).toBe('')
+    type('Atmen Sie bitte!')
+    expect(answers[1].result).toMatchObject({ outcome: 'correct', input: 'Atmen Sie bitte' })
+    expect(prompt()).toBe('Ask someone to listen.')
+  })
+
   it('uses the matcher it is given', () => {
     renderPatternLesson(container, {
       pattern,
