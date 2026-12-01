@@ -95,6 +95,16 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 
 `renderPatternLesson()` in `src/learn/pattern-variation.ts` runs a grammar lesson for one `GrammarPattern`. It opens on the pattern's title, explanation and its examples (German with English); "Start variations" replaces them with the variation prompts, one at a time in the typed-answer field (German). Any of a variation's listed `answers` is accepted. Each variation has an `id`, unique within its pattern and never changed once published; its card id is `<pattern id>:<variation id>`, so review history stays with the right variation when variations are added, removed or reordered. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the answer is shown until Continue (or Enter) and the prompt comes back `REQUEUE_GAP` (3) prompts later, using the flashcards' `FlashcardQueue`. The lesson ends only when every variation has been answered correctly. Content validation requires each grammar pattern to have 2–4 examples and 6–10 variations (`PATTERN_EXAMPLES`, `PATTERN_VARIATIONS` in `src/content/schema.ts`). It is not yet mounted in a lesson route.
 
+## Listening drill
+
+`renderListeningDrill()` in `src/speed/listening-drill.ts` runs a timed Speed-mode listening drill for a list of vocab items (typically set phrases). Each phrase is played but not shown, and the learner picks its meaning from `LISTENING_OPTIONS` (4) English options. The timer starts when the audio has finished, not when it starts; "Listen again" replays it and the timer keeps running. Answering before the audio ends counts as 0 ms. A correct choice moves straight on; after a wrong one the meaning and the German are shown until Continue. Each phrase is asked once, and the streak (correct answers in a row) and average response time (over every answer in the drill) are shown throughout.
+
+- Wrong options come from `buildListeningQuestions()`: other drill items' and the optional `distractors`' first English meanings, from items of the same part of speech first (phrases get other phrases' meanings), then any. Never one of the item's own meanings or a synonym's (an item sharing one of its meanings). It throws if fewer than four distinct meanings are available.
+- Each answer is stored through the `repo` option as an attempt with `exerciseType: 'listening'` and its `responseMs`. It doesn't schedule reviews. Like any attempt, it marks the item as seen for flashcards (`seenItemIds`).
+- The timer needs to know when the audio ends: `createAudioPlayer()` (and `speakGerman()`) return a promise that resolves when the word has finished playing, or when a newer word stops it.
+
+It is not yet mounted in a route or on the Today screen.
+
 ## Ankommen track
 
 The `ankommen` track covers a guest singer's first day: the stage door (Pförtner), reading the Dispo and dealing with the KBB, in person and on the phone. Its lessons, in order: stage-door words, the stage-door conversation, Dispo words, KBB words, two KBB conversations (at the office, on the phone), first-day phrases, and two listening items.
