@@ -31,7 +31,8 @@ main,
 }
 main { padding-bottom: 1rem; }
 h1:focus,
-h2:focus { outline: none; }
+h2:focus,
+.conversation-yours:focus { outline: none; }
 h1:focus-visible,
 h2:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 a:focus-visible,
@@ -139,6 +140,8 @@ button,
 
 #packs { list-style: none; padding: 0; margin: 0; }
 #packs li { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.5rem 0; }
+.backup-controls,
+.backup-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
 button:disabled,
 button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .visually-hidden {
@@ -213,6 +216,24 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .multiple-choice-option[data-answer="true"] { border-width: 3px; font-weight: 700; opacity: 1; }
 .multiple-choice-option[data-chosen="true"]:not([data-answer="true"]) { text-decoration: line-through; }
 .multiple-choice-feedback { margin: 0; min-height: 1.5em; }
+.conversation-speaker { margin: 0; opacity: 0.75; }
+.conversation-reply { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.conversation-reply label { flex-basis: 100%; }
+.conversation-reply input { flex: 1 1 12rem; min-height: 48px; padding: 0 0.75rem; border-radius: 0.5rem; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; }
+.conversation-send, .conversation-record { min-height: 48px; }
+.conversation-record { align-self: flex-start; }
+.conversation-record[aria-pressed="true"] { font-weight: 700; }
+.conversation-record-status { margin: 0; min-height: 1.5em; }
+.conversation-yours p, .conversation-translation { margin: 0; }
+.conversation-your-text { font-weight: 600; }
+.conversation-translation { opacity: 0.75; }
+.conversation-models { margin: 0; padding-left: 1.25rem; }
+.listening-drill { display: flex; flex-direction: column; gap: 0.75rem; }
+.listening-drill-progress, .listening-drill-stats { margin: 0; opacity: 0.75; }
+.listening-drill-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.listening-drill-timer { margin: 0; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.listening-drill-said { margin: 0; font-weight: 600; }
+.listening-drill-listen, .listening-drill-continue { align-self: flex-start; min-height: 48px; }
 
 /* Today */
 #today { display: flex; flex-direction: column; gap: 1rem; }
