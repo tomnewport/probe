@@ -57,6 +57,15 @@ export function collectContentOutput(file: string, castDir = defaultCastDir(file
       return undefined
     }
   })
+  // Spoken lines (e.g. a minigame's calls and directions) aren't in any track's pack. Their
+  // clips are emitted too, and the game keeps each one in the audio cache once it has played
+  // (`keepInAudioCache`).
+  const lineAudio = new Set(bundle.lines.map((l) => l.audioId))
+  for (const clip of bundle.audio) {
+    if (!lineAudio.has(clip.id)) continue
+    const path = resolveContentFile(root, clip.file)
+    if (isFile(path)) audioPaths.set(contentUrl(clip.file), path!)
+  }
   const json = new Map<string, string>([
     ['content/bundle.json', JSON.stringify(bundle)],
     ['content/packs.json', JSON.stringify(manifest)],

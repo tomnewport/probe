@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "counts": {
+    "characters": 10,
+    "commonReactions": 40,
+    "signatures": 10,
+    "totalClips": 50,
+    "intendedLoops": 20
+  },
+  "runtimeApproved": false,
+  "characters": [
+    {
+      "characterId": "frau-klose",
+      "name": "Frau Klose",
+      "reactions": {
+        "approval": {
+          "id": "reaction-frau-klose-approval-001",
+          "video": "candidates/reactions/reaction-frau-klose-approval-001.webm",
+          "metadata": "candidates/reactions/reaction-frau-klose-approval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "disapproval": {
+          "id": "reaction-klose-disapproval-001",
+          "video": "candidates/reactions/reaction-klose-disapproval-001.webm",
+          "metadata": "candidates/reactions/reaction-klose-disapproval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "time_ticking": {
+          "id": "reaction-frau-klose-time-ticking-001",
+          "video": "candidates/reactions/reaction-frau-klose-time-ticking-001.webm",
+          "metadata": "candidates/reactions/reaction-frau-klose-time-ticking-001.json",
+          "status": "rendered_needs_review"
+        },
+        "teaching": {
+          "id": "reaction-frau-klose-teaching-001",
+          "video": "candidates/reactions/reaction-frau-klose-teaching-001.webm",
+          "metadata": "candidates/reactions/reaction-frau-klose-teaching-001.json",
+          "status": "rendered_needs_review"
+        },
+        "signature": {
+          "id": "reaction-frau-klose-signature-001",
+          "video": "candidates/signatures/frau-klose-signature.webm",
+          "metadata": "candidates/signatures/frau-klose-signature.json",
+          "status": "rendered_needs_review"
+        }
+      }
+    },
+    {
+      "characterId": "herr-berger",
+      "name": "Herr Berger",
+      "reactions": {
+        "approval": {
+          "id": "reaction-herr-berger-approval-001",
+          "video": "candidates/reactions/reaction-herr-berger-approval-001.webm",
+          "metadata": "candidates/reactions/reaction-herr-berger-approval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "disapproval": {
+          "id": "reaction-herr-berger-disapproval-001",
+          "video": "candidates/reactions/reaction-herr-berger-disapproval-001.webm",
+          "metadata": "candidates/reactions/reaction-herr-berger-disapproval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "time_ticking": {
+          "id": "reaction-herr-berger-time-ticking-001",
+          "video": "candidates/reactions/reaction-herr-berger-time-ticking-001.webm",
+          "metadata": "candidates/reactions/reaction-herr-berger-time-ticking-001.json",
+          "status": "rendered_needs_review"
+        },
+        "teaching": {
+          "id": "reaction-herr-berger-teaching-001",
+          "video": "candidates/reactions/reaction-herr-berger-teaching-001.webm",
+          "metadata": "candidates/reactions/reaction-herr-berger-teaching-001.json",
+          "status": "rendered_needs_review"
+        },
+        "signature": {
+          "id": "reaction-herr-berger-signature-002",
+          "video": "candidates/signatures/herr-berger-signature.webm",
+          "metadata": "candidates/signatures/herr-berger-signature.json",
+          "status": "rendered_needs_review"
+        }
+      }
+    },
+    {
+      "characterId": "alex",
+      "name": "Alex",
+      "reactions": {
+        "approval": {
+          "id": "reaction-alex-approval-001",
+          "video": "candidates/reactions/reaction-alex-approval-001.webm",
+          "metadata": "candidates/reactions/reaction-alex-approval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "disapproval": {
+          "id": "reaction-alex-disapproval-001",
+          "video": "candidates/reactions/reaction-alex-disapproval-001.webm",
+          "metadata": "candidates/reactions/reaction-alex-disapproval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "time_ticking": {
+          "id": "reaction-alex-time-ticking-001",
+          "video": "candidates/reactions/reaction-alex-time-ticking-001.webm",
+          "metadata": "candidates/reactions/reaction-alex-time-ticking-001.json",
+          "status": "rendered_needs_review"
+        },
+        "teaching": {
+          "id": "reaction-alex-teaching-001",
+          "video": "candidates/reactions/reaction-alex-teaching-001.webm",
+          "metadata": "candidates/reactions/reaction-alex-teaching-001.json",
+          "status": "rendered_needs_review"
+        },
+        "signature": {
+          "id": "reaction-alex-signature-001",
+          "video": "candidates/signatures/alex-signature.webm",
+          "metadata": "candidates/signatures/alex-signature.json",
+          "status": "rendered_needs_review"
+        }
+      }
+    },
+    {
+      "characterId": "maestra-vera",
+      "name": "Maestra Vera",
+      "reactions": {
+        "approval": {
+          "id": "reaction-vera-approval-001",
+          "video": "candidates/reactions/reaction-vera-approval-001.webm",
+          "metadata": "candidates/reactions/reaction-vera-approval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "disapproval": {
+          "id": "reaction-maestra-vera-disapproval-001",
+          "video": "candidates/reactions/reaction-maestra-vera-disapproval-001.webm",
+          "metadata": "candidates/reactions/reaction-maestra-vera-disapproval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "time_ticking": {
+          "id": "reaction-maestra-vera-time-ticking-001",
+          "video": "candidates/reactions/reaction-maestra-vera-time-ticking-001.webm",
+          "metadata": "candidates/reactions/reaction-maestra-vera-time-ticking-001.json",
+          "status": "rendered_needs_review"
+        },
+        "teaching": {
+          "id": "reaction-maestra-vera-teaching-001",
+          "video": "candidates/reactions/reaction-maestra-vera-teaching-001.webm",
+          "metadata": "candidates/reactions/reaction-maestra-vera-teaching-001.json",
+          "status": "rendered_needs_review"
+        },
+        "signature": {
+          "id": "reaction-maestra-vera-signature-001",
+          "video": "candidates/signatures/maestra-vera-signature.webm",
+          "metadata": "candidates/signatures/maestra-vera-signature.json",
+          "status": "rendered_needs_review"
+        }
+      }
+    },
+    {
+      "characterId": "mira",
+      "name": "Mira",
+      "reactions": {
+        "approval": {
+          "id": "reaction-mira-approval-001",
+          "video": "candidates/reactions/reaction-mira-approval-001.webm",
+          "metadata": "candidates/reactions/reaction-mira-approval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "disapproval": {
+          "id": "reaction-mira-disapproval-001",
+          "video": "candidates/reactions/reaction-mira-disapproval-001.webm",
+          "metadata": "candidates/reactions/reaction-mira-disapproval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "time_ticking": {
+          "id": "reaction-mira-time-ticking-001",
+          "video": "candidates/reactions/reaction-mira-time-ticking-001.webm",
+          "metadata": "candidates/reactions/reaction-mira-time-ticking-001.json",
+          "status": "rendered_needs_review"
+        },
+        "teaching": {
+          "id": "reaction-mira-teaching-001",
+          "video": "candidates/reactions/reaction-mira-teaching-001.webm",
+          "metadata": "candidates/reactions/reaction-mira-teaching-001.json",
+          "status": "rendered_needs_review"
+        },
+        "signature": {
+          "id": "reaction-mira-signature-001",
+          "video": "candidates/signatures/mira-signature.webm",
+          "metadata": "candidates/signatures/mira-signature.json",
+          "status": "rendered_needs_review"
+        }
+      }
+    },
+    {
+      "characterId": "ben",
+      "name": "Ben",
+      "reactions": {
+        "approval": {
+          "id": "reaction-ben-approval-001",
+          "video": "candidates/reactions/reaction-ben-approval-001.webm",
+          "metadata": "candidates/reactions/reaction-ben-approval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "disapproval": {
+          "id": "reaction-ben-disapproval-001",
+          "video": "candidates/reactions/reaction-ben-disapproval-001.webm",
+          "metadata": "candidates/reactions/reaction-ben-disapproval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "time_ticking": {
+          "id": "reaction-ben-time-ticking-001",
+          "video": "candidates/reactions/reaction-ben-time-ticking-001.webm",
+          "metadata": "candidates/reactions/reaction-ben-time-ticking-001.json",
+          "status": "rendered_needs_review"
+        },
+        "teaching": {
+          "id": "reaction-ben-teaching-001",
+          "video": "candidates/reactions/reaction-ben-teaching-001.webm",
+          "metadata": "candidates/reactions/reaction-ben-teaching-001.json",
+          "status": "rendered_needs_review"
+        },
+        "signature": {
+          "id": "reaction-ben-signature-002",
+          "video": "candidates/signatures/ben-signature.webm",
+          "metadata": "candidates/signatures/ben-signature.json",
+          "status": "rendered_needs_review"
+        }
+      }
+    },
+    {
+      "characterId": "nico",
+      "name": "Nico",
+      "reactions": {
+        "approval": {
+          "id": "reaction-nico-approval-001",
+          "video": "candidates/reactions/reaction-nico-approval-001.webm",
+          "metadata": "candidates/reactions/reaction-nico-approval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "disapproval": {
+          "id": "reaction-nico-disapproval-001",
+          "video": "candidates/reactions/reaction-nico-disapproval-001.webm",
+          "metadata": "candidates/reactions/reaction-nico-disapproval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "time_ticking": {
+          "id": "reaction-nico-time-ticking-001",
+          "video": "candidates/reactions/reaction-nico-time-ticking-001.webm",
+          "metadata": "candidates/reactions/reaction-nico-time-ticking-001.json",
+          "status": "rendered_needs_review"
+        },
+        "teaching": {
+          "id": "reaction-nico-teaching-001",
+          "video": "candidates/reactions/reaction-nico-teaching-001.webm",
+          "metadata": "candidates/reactions/reaction-nico-teaching-001.json",
+          "status": "rendered_needs_review"
+        },
+        "signature": {
+          "id": "reaction-nico-signature-002",
+          "video": "candidates/signatures/nico-signature.webm",
+          "metadata": "candidates/signatures/nico-signature.json",
+          "status": "rendered_needs_review"
+        }
+      }
+    },
+    {
+      "characterId": "ines",
+      "name": "Ines",
+      "reactions": {
+        "approval": {
+          "id": "reaction-ines-approval-001",
+          "video": "candidates/reactions/reaction-ines-approval-001.webm",
+          "metadata": "candidates/reactions/reaction-ines-approval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "disapproval": {
+          "id": "reaction-ines-disapproval-001",
+          "video": "candidates/reactions/reaction-ines-disapproval-001.webm",
+          "metadata": "candidates/reactions/reaction-ines-disapproval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "time_ticking": {
+          "id": "reaction-ines-time-ticking-001",
+          "video": "candidates/reactions/reaction-ines-time-ticking-001.webm",
+          "metadata": "candidates/reactions/reaction-ines-time-ticking-001.json",
+          "status": "rendered_needs_review"
+        },
+        "teaching": {
+          "id": "reaction-ines-teaching-001",
+          "video": "candidates/reactions/reaction-ines-teaching-001.webm",
+          "metadata": "candidates/reactions/reaction-ines-teaching-001.json",
+          "status": "rendered_needs_review"
+        },
+        "signature": {
+          "id": "reaction-ines-signature-001",
+          "video": "candidates/signatures/ines-signature.webm",
+          "metadata": "candidates/signatures/ines-signature.json",
+          "status": "rendered_needs_review"
+        }
+      }
+    },
+    {
+      "characterId": "karl",
+      "name": "Karl",
+      "reactions": {
+        "approval": {
+          "id": "reaction-karl-approval-001",
+          "video": "candidates/reactions/reaction-karl-approval-001.webm",
+          "metadata": "candidates/reactions/reaction-karl-approval-001.json",
+          "status": "needs_revision"
+        },
+        "disapproval": {
+          "id": "reaction-karl-disapproval-001",
+          "video": "candidates/reactions/reaction-karl-disapproval-001.webm",
+          "metadata": "candidates/reactions/reaction-karl-disapproval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "time_ticking": {
+          "id": "reaction-karl-time-ticking-001",
+          "video": "candidates/reactions/reaction-karl-time-ticking-001.webm",
+          "metadata": "candidates/reactions/reaction-karl-time-ticking-001.json",
+          "status": "rendered_needs_review"
+        },
+        "teaching": {
+          "id": "reaction-karl-teaching-001",
+          "video": "candidates/reactions/reaction-karl-teaching-001.webm",
+          "metadata": "candidates/reactions/reaction-karl-teaching-001.json",
+          "status": "rendered_needs_review"
+        },
+        "signature": {
+          "id": "reaction-karl-signature-001",
+          "video": "candidates/signatures/karl-signature.webm",
+          "metadata": "candidates/signatures/karl-signature.json",
+          "status": "rendered_needs_review"
+        }
+      }
+    },
+    {
+      "characterId": "toni",
+      "name": "Toni",
+      "reactions": {
+        "approval": {
+          "id": "reaction-toni-approval-001",
+          "video": "candidates/reactions/reaction-toni-approval-001.webm",
+          "metadata": "candidates/reactions/reaction-toni-approval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "disapproval": {
+          "id": "reaction-toni-disapproval-001",
+          "video": "candidates/reactions/reaction-toni-disapproval-001.webm",
+          "metadata": "candidates/reactions/reaction-toni-disapproval-001.json",
+          "status": "rendered_needs_review"
+        },
+        "time_ticking": {
+          "id": "reaction-toni-time-ticking-001",
+          "video": "candidates/reactions/reaction-toni-time-ticking-001.webm",
+          "metadata": "candidates/reactions/reaction-toni-time-ticking-001.json",
+          "status": "rendered_needs_review"
+        },
+        "teaching": {
+          "id": "reaction-toni-teaching-001",
+          "video": "candidates/reactions/reaction-toni-teaching-001.webm",
+          "metadata": "candidates/reactions/reaction-toni-teaching-001.json",
+          "status": "rendered_needs_review"
+        },
+        "signature": {
+          "id": "reaction-toni-signature-001",
+          "video": "candidates/signatures/toni-signature.webm",
+          "metadata": "candidates/signatures/toni-signature.json",
+          "status": "rendered_needs_review"
+        }
+      }
+    }
+  ]
+}

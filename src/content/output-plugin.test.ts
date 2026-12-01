@@ -23,7 +23,9 @@ const bundle = {
   conversations: [],
   stories: [],
   scores: [],
+  lines: [{ id: 'line.call', speaker: 'Inspizient', de: 'Bitte zur Bühne!', en: 'To the stage, please!', audioId: 'a.call' }],
   audio: [
+    { id: 'a.call', file: 'audio/call.mp3', source: 'tts' },
     { id: 'a.takt', file: 'audio/takt.mp3', source: 'tts' },
     { id: 'a.gone', file: 'audio/gone.mp3', source: 'tts' },
     { id: 'a.escape', file: '../secret.mp3', source: 'tts' },
@@ -35,6 +37,7 @@ async function buildOutput() {
   mkdirSync(join(content, 'audio'), { recursive: true })
   writeFileSync(join(content, 'bundle.json'), JSON.stringify(bundle))
   writeFileSync(join(content, 'audio', 'takt.mp3'), Buffer.alloc(1234))
+  writeFileSync(join(content, 'audio', 'call.mp3'), Buffer.alloc(56))
   writeFileSync(join(dir, 'secret.mp3'), 'not content')
   writeFileSync(join(dir, 'index.html'), '<!doctype html><title>t</title>')
   const warnings: string[] = []
@@ -71,7 +74,13 @@ describe('vite build with the content output plugin', async () => {
 
   it('emits audio files that exist inside the content folder only', () => {
     expect((assets.get('content/audio/takt.mp3') as Uint8Array).byteLength).toBe(1234)
-    expect([...assets.keys()].filter((k) => k.endsWith('.mp3'))).toEqual(['content/audio/takt.mp3'])
+    expect([...assets.keys()].filter((k) => k.endsWith('.mp3')).sort()).toEqual(['content/audio/call.mp3', 'content/audio/takt.mp3'])
+  })
+
+  it('emits the audio of spoken lines, outside any track pack', () => {
+    expect((assets.get('content/audio/call.mp3') as Uint8Array).byteLength).toBe(56)
+    const { packs } = JSON.parse(String(assets.get('content/packs.json')))
+    expect(JSON.stringify(packs)).not.toContain('call.mp3')
   })
 
   it('warns about missing audio files', () => {
@@ -100,7 +109,11 @@ describe('generated TTS clips in the build', async () => {
     ],
     stories: [],
     scores: [],
-    audio: [{ id: 'a.rec', file: 'audio/rec.mp3', source: 'recorded' }],
+    lines: [{ id: 'line.weg', speaker: 'Pförtner', de: 'Gehen Sie geradeaus.', en: 'Go straight on.', audioId: 'a.weg' }],
+    audio: [
+      { id: 'a.rec', file: 'audio/rec.mp3', source: 'recorded' },
+      { id: 'a.weg', file: 'audio/weg.mp3', source: 'tts' },
+    ],
   } as const
 
   async function buildTts(bundleJson: object) {
@@ -116,6 +129,8 @@ describe('generated TTS clips in the build', async () => {
     const vocab = plan.clips.find((c) => c.target === 'vocab:v.pf')!
     writeFileSync(join(content, pf.file), Buffer.alloc(500))
     writeFileSync(join(content, vocab.file), Buffer.alloc(200))
+    const line = plan.clips.find((c) => c.target === 'audio:a.weg')!
+    writeFileSync(join(content, line.file), Buffer.alloc(80))
     writeFileSync(join(root, 'index.html'), '<!doctype html><title>t</title>')
     const result = (await build({
       root,
@@ -126,8 +141,17 @@ describe('generated TTS clips in the build', async () => {
     })) as Rollup.RolldownOutput
     rmSync(root, { recursive: true, force: true })
     const assets = new Map(result.output.filter((o) => o.type === 'asset').map((o) => [o.fileName, o.source] as const))
-    return { assets, pf, vocab }
+    return { assets, pf, vocab, line }
   }
+
+  it('generates a spoken line in its speaker’s voice and emits it outside the packs', async () => {
+    const { assets, line } = await buildTts(tts)
+    expect(line).toMatchObject({ text: 'Gehen Sie geradeaus.', characterId: 'karl' })
+    expect((assets.get(`content/${line.file}`) as Uint8Array).byteLength).toBe(80)
+    expect(String(assets.get('content/packs.json'))).not.toContain(line.file)
+    const bundle = JSON.parse(String(assets.get('content/bundle.json')))
+    expect(bundle.audio).toContainEqual({ id: 'a.weg', file: line.file, source: 'tts' })
+  })
 
   it('puts generated clips into the track pack as tts, next to recordings', async () => {
     const { assets, pf, vocab } = await buildTts(tts)

@@ -1,0 +1,95 @@
+{
+  "id": "reaction-toni-disapproval-001",
+  "characterId": "toni",
+  "intent": "disapproval",
+  "loop": false,
+  "sourceTaskId": "786208cc-6312-4a7d-a359-89516a2cdc9d",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/toni-neutral.png",
+  "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed quick, tactful and quietly mischievous: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+  "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+  "particleCue": null,
+  "keyframeTaskId": "9b51b056-b5bc-4a68-9c41-d87ab8efb81e",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Toni. Short young adult woman; light brown skin, short wavy dark brown hair and oversized coral round glasses. Plum top, teal trousers and cream shoes with charcoal trim. Signature prop: large open mustard-edged vocal score with cream pages. Her face can peek above its top edge. Personality: quick, tactful and quietly mischievous. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only one closed mustard-edged vocal score tucked firmly under the other arm. ",
+  "bodyEnergy": "quick, tactful and quietly mischievous",
+  "name": "Toni",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "small level closed mouth line",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-toni-disapproval-001.webm",
+  "poster": "reaction-toni-disapproval-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "b94b52061445944163668e1d1af4b645a1b3e194583554dc9f50f7715d0cd3d9",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.45243619489559167,
+    "sourceUnionBox": [
+      196,
+      41,
+      797,
+      903
+    ],
+    "targetSize": [
+      272,
+      390
+    ],
+    "offset": [
+      120,
+      70
+    ],
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "not_applicable",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "f98b1b75918d3178f39a22678dd324d004bfe803f01eb4fe3f15d563c0a1e1d8",
+    "posterSha256": "2c4a2eb2c06137cb10c7f740120bb518c54011ffcba55cbc0c667332d9e5b962"
+  },
+  "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+  "generationHistory": [],
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "f98b1b75918d3178f39a22678dd324d004bfe803f01eb4fe3f15d563c0a1e1d8",
+    "posterSha256": "2c4a2eb2c06137cb10c7f740120bb518c54011ffcba55cbc0c667332d9e5b962"
+  }
+}

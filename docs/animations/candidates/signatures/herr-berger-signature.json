@@ -1,32 +1,45 @@
 {
-  "sourceDurationSeconds": 1.041667,
-  "sourceSha256": "b10bfc2a9578d920ca5495633a3e5536ca32a00f410e8436d4a98cd36739610f",
-  "outputSha256": "0f52d83c447637967a06810c6026d601a44f0a65d978224ae32f901615afe0ac",
+  "id": "reaction-herr-berger-signature-002",
+  "characterId": "herr-berger",
+  "intent": "signature",
+  "loop": false,
+  "sourceTaskId": "e79e02c3-aa12-479d-9a18-936fe939563c",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
+  "promptText": "TWO-SECOND physical hand-and-foot demonstration using this exact drawing. The FACE IS AN UNCHANGING STILL GRAPHIC: the grey moustache, eyes, eyebrows, nose and cheek shape do not animate. The mouth is completely HIDDEN by the moustache. The blank peach-coloured area below the moustache stays completely blank peach in EVERY frame. Nothing new is drawn there. No open mouth, black mouth interior, teeth, tongue, grin, laugh or vocal performance. Show exactly two small hand claps and two restrained weight shifts: .0-.25s starting pose; .3-.6s bring hands together ONCE and apart, shifting weight slightly left; .8-1.1s bring hands together ONCE and apart, shifting weight back right; 1.2-2s settle and hold the original composed face and closed hidden mouth. The coral programme remains firmly tucked under the upper arm. Only the hands, arms, knees and body position move. The head may travel with the body but its internal face drawing stays identical to the starting image. No cheek or facial expression change at all. Preserve identity, style, all colours, framing and uniform grey background. No camera motion, particles, text, additions or other people.",
+  "action": "A joyful compact two-step shuffle and two clear claps, with a fixed closed smile and a held final pose.",
+  "particleCue": "small heart burst",
+  "keyframeTaskId": "eb1bc432-4bbf-4871-944d-4debe9dea986",
+  "keyframePrompt": "Edit @input only in the mouth drawing and facial expression. Preserve the exact full-body figure, hair, grey moustache, outfit, hands poised apart to clap, coral programme tucked under the upper arm, proportions, pale rim and grey backdrop. Give Herr Berger an unmistakable CLOSED MOUTH drawn as ONE THIN BLACK HORIZONTAL INK LINE immediately BELOW the moustache, visible on the peach skin. His expression is neutral and composed: eyes open, eyebrows relaxed, cheeks still. The mouth has ZERO dark interior, no opening, no teeth and no tongue. This single little ink line is a fixed graphic mark, NOT a grin or laugh. Keep both hands free in the same ready-to-clap pose. No other edits or additions.",
+  "previousRenderTaskIds": [
+    "7a3428ea-5deb-4a17-a789-d530b0c3a40d",
+    "b98eea39-6881-4dde-8035-9430c1e18419"
+  ],
+  "previousRenderNotes": [
+    "Previous take opened the mouth during the dance.",
+    "First corrected clapping source still opened the mouth; replaced by a restrained-expression two-second source."
+  ],
+  "bodyEnergy": "warm and exuberant",
+  "name": "Herr Berger",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Enlarged review of corrected programme-under-upper-arm pose, both empty hands, identity and closed mouth.",
+    "userStyleAcceptance": "pending"
+  },
+  "previousKeyframeTaskIds": [
+    "1ddfcc0e-1a85-4457-ab4f-3c6df2a156d1",
+    "44161edb-a5a6-4881-bc44-eb3f220280e2"
+  ],
+  "keyframeCorrectionPrompt": "Edit @input ONLY in the hands and placement of the coral programme. Keep exactly the same character, face, bald head, grey side tufts, moustache, closed smile, outfit, proportions, full-body composition and flat drawing. Tuck the CLOSED CORAL PROGRAMME firmly UNDER HIS LEFT UPPER ARM, pressed between the upper arm and the side of his ribs. The programme is NOT held in either hand. Both hands are EMPTY and visibly free, raised apart in front of his chest with palms facing each other, ready to clap. There is a clear gap between the two hands. Exactly two arms and two hands. Keep the mouth one small fixed closed smile under the moustache. Same perfectly uniform pale-grey backdrop. Do not add text, particles or other props.",
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
   "width": 512,
   "height": 512,
   "fps": 24,
   "frameCount": 24,
   "durationMs": 1000,
-  "audio": false,
   "transparentBackground": true,
-  "particleMotifs": [
-    "heart",
-    "heart"
-  ],
-  "matting": "edge-connected-neutral-background-v1",
-  "characterPixelDeformation": false,
-  "characterId": "herr-berger",
-  "intent": "signature",
-  "loop": false,
-  "productionStatus": "needs_revision",
-  "sourceTaskId": "7a3428ea-5deb-4a17-a789-d530b0c3a40d",
-  "alphaAttemptTaskId": "7b5cedf7-c7ad-4d64-ae7a-c1727ba9aeea",
-  "alphaAttemptUsed": false,
-  "id": "reaction-herr-berger-signature-001",
-  "family": "reaction",
-  "name": "Herr Berger",
-  "action": "He makes a joyful two-step shuffle with two clear claps, the programme tucked under an arm; his knees and shoulders bounce and he settles with delight.",
-  "bodyEnergy": "exuberant",
+  "audio": false,
   "mouthPlan": {
     "mode": "held_closed",
     "shape": "warm closed smile",
@@ -37,32 +50,114 @@
       1000
     ]
   },
-  "runtimeApproved": false,
-  "generation": {
-    "model": "grok-imagine-1.5",
-    "promptText": "Create a ONE-SECOND single-character animated reward illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. The exact same drawing style must hold across the clip. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for jumping and extended props; no scenery, floor line or cast shadow. Keep all action within frame. The animation has a tiny anticipation, one readable energetic motion phrase, a soft settle, and a final held pose. Eyes and brows can react; mouth behaviour is specified separately below. Do not add particles in this source render; they will be composited consistently during finishing. No written words, captions, speech bubbles or extra characters. Any source audio will be removed from the final app asset.\nCharacter: Herr Berger. Tall narrow older man, bald with grey side tufts and a curled grey moustache, cobalt suit, mustard bow tie and coral programme.\nPhysical signature: He makes a joyful two-step shuffle with two clear claps, the programme tucked under an arm; his knees and shoulders bounce and he settles with delight.\nMOUTH ACTING: Hold one warm CLOSED smile for every frame, a single unchanging drawn curve. Keep the jaw closed even during the dance and claps.",
-    "referenceImages": [
-      {
-        "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/herr-berger-neutral.png",
-        "tag": "character"
-      }
+  "video": "herr-berger-signature.webm",
+  "poster": "herr-berger-signature.png",
+  "source": {
+    "durationSeconds": 2.041667,
+    "frameCount": 49,
+    "sha256": "7d58f1db0305b216a682c08c8d744f4307180065a72373b2fb79d95506de2f70",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "sourceFrameIndices": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31,
+      33,
+      35,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48
+    ],
+    "scale": 0.4659498207885305,
+    "sourceUnionBox": [
+      204,
+      55,
+      726,
+      892
+    ],
+    "targetSize": [
+      243,
+      390
+    ],
+    "offset": [
+      134,
+      70
+    ],
+    "particleLayer": [
+      [
+        "heart",
+        414,
+        280,
+        0.36,
+        0.52,
+        14,
+        -75,
+        30
+      ],
+      [
+        "heart",
+        445,
+        225,
+        0.45,
+        0.5,
+        -8,
+        -60,
+        24
+      ]
     ]
   },
   "review": {
-    "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
     "format": "passed",
-    "transparency": "passed",
-    "mouth": "needs_revision",
-    "props": "frame_sequence_checked_pending_playback",
-    "style": "needs_user_review",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "not_applicable",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
     "notes": [
-      "Mouth opens during the dance; fails held-closed policy."
-    ]
+      "The successful corrective take uses a composed face and less exuberant body acting than the original brief; mouth stays closed in the inspected frames."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
   },
-  "video": "herr-berger-signature.webm",
-  "poster": "herr-berger-signature.png",
-  "alphaCoverageRange": [
-    0.1435,
-    0.1573
-  ]
+  "hashes": {
+    "webmSha256": "38cfbd319a4043cd9195fb88b5f23e68598cb8103d2265c5e3866281882dca75",
+    "posterSha256": "ea7ed938855b3e381432fa2ffb6313f40df3127c8c0711f188e52df6574f5246"
+  },
+  "observedAction": "Two restrained claps and weight shifts, with the mouth remaining hidden behind the moustache.",
+  "generationHistory": [
+    {
+      "taskId": "b98eea39-6881-4dde-8035-9430c1e18419",
+      "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A joyful but compact two-step shuffle with two precise claps: .0-.1s anticipation; .15-.35s first knee/foot beat and one clap; .4-.6s second knee/foot beat and one clap; .65-1s settle and hold. Programme remains tucked under one arm. The moustache and warm closed mouth curve remain unchanged in every frame, including both claps. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+      "selected": false,
+      "reason": "Mouth opens during the clapping performance."
+    }
+  ],
+  "currentFormatVerification": {
+    "validationIndex": "../reactions/validation.json",
+    "webmSha256": "38cfbd319a4043cd9195fb88b5f23e68598cb8103d2265c5e3866281882dca75",
+    "posterSha256": "ea7ed938855b3e381432fa2ffb6313f40df3127c8c0711f188e52df6574f5246"
+  }
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { AudioPack } from '../content/packs'
-import { downloadPack, formatBytes, isPackDownloaded, packFileUrl, type PackCache } from './audio-packs'
+import { downloadPack, formatBytes, isPackDownloaded, keepInCache, packFileUrl, type PackCache } from './audio-packs'
 
 const pack: AudioPack = {
   id: 't',
@@ -72,5 +72,44 @@ describe('downloadPack', () => {
 describe('isPackDownloaded', () => {
   it('is false for a pack with no files', async () => {
     expect(await isPackDownloaded({ ...pack, files: [], bytes: 0 }, fakeCache(), '/')).toBe(false)
+  })
+})
+
+describe('keepInCache', () => {
+  const url = '/probe/content/audio/weg-zur-buehne/call-maske.mp3'
+
+  it('fetches the file without a Range header and stores the full 200 response', async () => {
+    const cache = fakeCache()
+    const fetchFn = vi.fn(async (u: string) => {
+      void u
+      return new Response('audio', { status: 200 })
+    })
+    await expect(keepInCache(url, cache, fetchFn)).resolves.toBe(true)
+    // Only the URL is passed: no init, so no Range header (unlike <audio>, which gets a 206).
+    expect(fetchFn.mock.calls).toEqual([[url]])
+    expect([...cache.urls]).toEqual([url])
+  })
+
+  it('does nothing when the file is already cached', async () => {
+    const cache = fakeCache([url])
+    const fetchFn = vi.fn(async () => new Response('audio'))
+    await expect(keepInCache(url, cache, fetchFn)).resolves.toBe(false)
+    expect(fetchFn).not.toHaveBeenCalled()
+  })
+
+  it('stores nothing for a partial or failed response', async () => {
+    const cache = fakeCache()
+    await expect(keepInCache(url, cache, async () => new Response('a', { status: 206 }))).resolves.toBe(false)
+    await expect(keepInCache(url, cache, async () => new Response('', { status: 404 }))).resolves.toBe(false)
+    expect(cache.urls.size).toBe(0)
+  })
+
+  it('never rejects, e.g. when offline', async () => {
+    const cache = fakeCache()
+    const fetchFn = async (): Promise<Response> => {
+      throw new TypeError('Failed to fetch')
+    }
+    await expect(keepInCache(url, cache, fetchFn)).resolves.toBe(false)
+    expect(cache.urls.size).toBe(0)
   })
 })

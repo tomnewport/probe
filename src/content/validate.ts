@@ -71,6 +71,7 @@ export function validateContent(data: unknown): ValidationResult {
   })
   bundle.stories.forEach((s, i) => expectAudio(`stories.${i}`, s.audioId))
   bundle.scores.forEach((s, i) => expectAudio(`scores.${i}`, s.audioId))
+  bundle.lines.forEach((l, i) => expectAudio(`lines.${i}`, l.audioId))
 
   return errors.length ? { ok: false, errors } : { ok: true, bundle }
 }
