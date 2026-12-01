@@ -26,10 +26,14 @@ const bundle: ContentBundle = {
   version: 1,
   tracks: [{ id: 't', title: 'T', lessonIds: ['l.v', 'l.c'] }],
   lessons: [
-    { id: 'l.v', title: 'V', type: 'vocab', itemIds: ['v.pf'] },
+    { id: 'l.v', title: 'V', type: 'vocab', itemIds: ['v.pf', 'v.probe', 'v.gleich'] },
     { id: 'l.c', title: 'C', type: 'conversation', itemIds: ['c.pf', 'c.kbb', 'c.rec'] },
   ],
-  vocab: [{ id: 'v.pf', de: 'Pförtner', en: ['porter'], partOfSpeech: 'noun', article: 'der', audioId: 'a.pf' }],
+  vocab: [
+    { id: 'v.pf', de: 'Pförtner', en: ['porter'], partOfSpeech: 'noun', article: 'der', audioId: 'a.pf' },
+    { id: 'v.probe', de: 'Probe', en: ['rehearsal'], partOfSpeech: 'noun', article: 'die' },
+    { id: 'v.gleich', de: 'gleich', en: ['right away'], partOfSpeech: 'adverb' },
+  ],
   grammar: [],
   conversations: [
     { id: 'c.pf', speaker: 'Pförtner', prompt: 'Guten Morgen!', modelAnswers: ['Hallo.'] },
@@ -63,6 +67,12 @@ describe('resolveVoice', () => {
     expect(resolveVoice(cast, { speaker: 'kbb' }, 'two')).toEqual(a)
   })
 
+  it('normalises unmatched speaker labels like alias matching, including inner whitespace', () => {
+    for (const label of ['Frau  Inspizientin X', ' frau inspizientin\tx ', 'FRAU INSPIZIENTIN X']) {
+      expect(resolveVoice(cast, { speaker: label }, 'a')).toEqual(resolveVoice(cast, { speaker: 'Frau Inspizientin X' }, 'b'))
+    }
+  })
+
   it('narrates with a fallback voice chosen from the item id', () => {
     expect(fallbackNames).toContain(resolveVoice(cast, {}, 'story').voice.name)
     expect(resolveVoice(cast, {}, 'story')).toEqual(resolveVoice(cast, {}, 'story'))
@@ -82,16 +92,24 @@ describe('planClips', () => {
   const plan = planClips(bundle, cast)
   const byTarget = Object.fromEntries(plan.clips.map((c) => [c.target, c]))
 
-  it('covers authored TTS transcripts, conversation prompts and stories that lack audio', () => {
+  it('covers authored TTS transcripts, conversation prompts, stories and vocab that lack audio', () => {
     expect(plan.clips.map((c) => c.target)).toEqual([
       'audio:a.pf',
       'audio:a.reward',
       'conversation:c.pf',
       'conversation:c.kbb',
       'story:s.a',
+      'vocab:v.probe',
+      'vocab:v.gleich',
     ])
     expect(byTarget['story:s.a'].text).toBe('Eins.\n\nZwei.')
     expect(byTarget['conversation:c.pf'].audioId).toBe('tts.c.pf')
+  })
+
+  it('speaks vocab as the listening drill shows it, with a narration voice from the item id', () => {
+    expect(byTarget['vocab:v.probe']).toMatchObject({ audioId: 'tts.v.probe', text: 'die Probe', voice: resolveVoice(cast, {}, 'v.probe').voice })
+    expect(byTarget['vocab:v.probe'].characterId).toBeUndefined()
+    expect(byTarget['vocab:v.gleich'].text).toBe('gleich')
   })
 
   it('never generates for recorded audio', () => {
@@ -119,6 +137,7 @@ describe('planClips', () => {
   it('uses the referencing conversation text and speaker for a TTS clip without a transcript', () => {
     const b: ContentBundle = {
       ...bundle,
+      vocab: [],
       conversations: [{ id: 'c.x', speaker: 'Dirigent', prompt: 'Takt zwölf.', modelAnswers: ['Ja.'], audioId: 'a.x' }],
       stories: [],
       audio: [{ id: 'a.x', file: 'audio/x.mp3', source: 'tts' }, { id: 'a.none', file: 'audio/none.mp3', source: 'tts' }],
@@ -126,6 +145,11 @@ describe('planClips', () => {
     const p = planClips(b, cast)
     expect(p.clips).toMatchObject([{ target: 'audio:a.x', text: 'Takt zwölf.', characterId: 'maestra-vera' }])
     expect(p.skipped).toEqual(['a.none'])
+  })
+
+  it('uses the referencing vocab item for a TTS clip without a transcript', () => {
+    const b: ContentBundle = { ...bundle, audio: [{ id: 'a.pf', file: 'audio/vocab/pfoertner.mp3', source: 'tts' }] }
+    expect(planClips(b, cast).clips.find((c) => c.target === 'audio:a.pf')?.text).toBe('der Pförtner')
   })
 
   it('fails on an unknown explicit character id, naming the record', () => {
@@ -147,6 +171,16 @@ describe('applyGeneratedAudio', () => {
     expect(out.audio.find((a) => a.id === 'a.pf')?.file).toBe(plan.clips[0].file)
     expect(out.audio.find((a) => a.id === 'a.rec')).toEqual(bundle.audio[1])
     expect(bundle.conversations[0].audioId).toBeUndefined()
+  })
+
+  it('attaches generated vocab clips without touching vocab that has audio', () => {
+    const probe = plan.clips.find((c) => c.target === 'vocab:v.probe')!
+    const out = applyGeneratedAudio(bundle, plan, (f) => f === probe.file)
+    expect(out.vocab.find((v) => v.id === 'v.probe')?.audioId).toBe('tts.v.probe')
+    expect(out.audio).toContainEqual({ id: 'tts.v.probe', file: probe.file, source: 'tts', transcript: 'die Probe' })
+    expect(out.vocab.find((v) => v.id === 'v.gleich')?.audioId).toBeUndefined()
+    expect(out.vocab.find((v) => v.id === 'v.pf')?.audioId).toBe('a.pf')
+    expect(bundle.vocab[1].audioId).toBeUndefined()
   })
 
   it('keeps a recording that replaced a generated clip, even if the old clip is still on disk', () => {

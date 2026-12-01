@@ -1164,6 +1164,7 @@
       "id": "audio.story.ankommen.pforte",
       "file": "audio/ankommen/pforte.mp3",
       "source": "tts",
+      "characterId": "karl",
       "transcript": "Guten Morgen! Sie sind neu hier, oder? Ihr Ausweis ist noch nicht fertig, den holen Sie bitte im KBB ab. Das KBB ist im zweiten Stock. Ihre Garderobe hat die Nummer 214, den Schlüssel bekommen Sie bei mir. Und Ihre Post liegt in Ihrem Postfach, gleich hier links."
     },
     {

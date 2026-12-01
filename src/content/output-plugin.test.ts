@@ -84,14 +84,17 @@ describe('generated TTS clips in the build', async () => {
   const castDir = fileURLToPath(new URL('../../docs/characters', import.meta.url))
   const tts = {
     version: 1,
-    tracks: [{ id: 't', title: 'Track', lessonIds: ['l'] }],
-    lessons: [{ id: 'l', title: 'Lesson', type: 'conversation', itemIds: ['c.pf', 'c.kbb', 'c.rec'] }],
-    vocab: [],
+    tracks: [{ id: 't', title: 'Track', lessonIds: ['l', 'l.v'] }],
+    lessons: [
+      { id: 'l', title: 'Lesson', type: 'conversation', itemIds: ['c.pf', 'c.kbb', 'c.rec'] },
+      { id: 'l.v', title: 'Vocab', type: 'vocab', itemIds: ['v.pf'] },
+    ],
+    vocab: [{ id: 'v.pf', de: 'Pförtner', en: ['porter'], partOfSpeech: 'noun', article: 'der' }],
     grammar: [],
     conversations: [
-      { id: 'c.pf', speaker: 'Pförtner', prompt: 'Guten Morgen!', modelAnswers: ['Hallo.'] },
-      { id: 'c.kbb', speaker: 'KBB', prompt: 'Willkommen.', modelAnswers: ['Danke.'] },
-      { id: 'c.rec', speaker: 'Dirigent', prompt: 'Noch einmal.', modelAnswers: ['Gern.'], audioId: 'a.rec' },
+      { id: 'c.pf', speaker: 'Pförtner', prompt: 'Guten Morgen!', modelAnswers: ['Hallo.', 'Guten Morgen.'] },
+      { id: 'c.kbb', speaker: 'KBB', prompt: 'Willkommen.', modelAnswers: ['Danke.', 'Vielen Dank.'] },
+      { id: 'c.rec', speaker: 'Dirigent', prompt: 'Noch einmal.', modelAnswers: ['Gern.', 'Natürlich.'], audioId: 'a.rec' },
     ],
     stories: [],
     scores: [],
@@ -105,10 +108,12 @@ describe('generated TTS clips in the build', async () => {
     mkdirSync(join(content, 'tts'), { recursive: true })
     writeFileSync(join(content, 'bundle.json'), JSON.stringify(bundleJson))
     writeFileSync(join(content, 'audio', 'rec.mp3'), Buffer.alloc(300))
-    // Only the Pförtner clip has been generated (and stays on disk if a recording replaces it); KBB's is pending.
+    // Only the Pförtner and vocab clips have been generated (the Pförtner's stays on disk if a recording replaces it); KBB's is pending.
     const plan = planClips(tts as never, loadCast(castDir))
     const pf = plan.clips.find((c) => c.target === 'conversation:c.pf')!
+    const vocab = plan.clips.find((c) => c.target === 'vocab:v.pf')!
     writeFileSync(join(content, pf.file), Buffer.alloc(500))
+    writeFileSync(join(content, vocab.file), Buffer.alloc(200))
     writeFileSync(join(root, 'index.html'), '<!doctype html><title>t</title>')
     const result = (await build({
       root,
@@ -119,18 +124,24 @@ describe('generated TTS clips in the build', async () => {
     })) as Rollup.RolldownOutput
     rmSync(root, { recursive: true, force: true })
     const assets = new Map(result.output.filter((o) => o.type === 'asset').map((o) => [o.fileName, o.source] as const))
-    return { assets, pf }
+    return { assets, pf, vocab }
   }
 
   it('puts generated clips into the track pack as tts, next to recordings', async () => {
-    const { assets, pf } = await buildTts(tts)
-    expect(JSON.parse(String(assets.get('content/packs.json'))).packs[0].files).toEqual([
-      { url: `content/${pf.file}`, bytes: 500, source: 'tts' },
-      { url: 'content/audio/rec.mp3', bytes: 300, source: 'recorded' },
-    ])
+    const { assets, pf, vocab } = await buildTts(tts)
+    expect(JSON.parse(String(assets.get('content/packs.json'))).packs[0].files).toEqual(
+      expect.arrayContaining([
+        { url: `content/${pf.file}`, bytes: 500, source: 'tts' },
+        { url: 'content/audio/rec.mp3', bytes: 300, source: 'recorded' },
+        { url: `content/${vocab.file}`, bytes: 200, source: 'tts' },
+      ]),
+    )
+    expect(JSON.parse(String(assets.get('content/packs.json'))).packs[0].files).toHaveLength(3)
     expect(assets.has(`content/${pf.file}`)).toBe(true)
     const bundle = JSON.parse(String(assets.get('content/bundle.json')))
     expect(bundle.conversations.map((c: { audioId?: string }) => c.audioId)).toEqual(['tts.c.pf', undefined, 'a.rec'])
+    expect(bundle.vocab[0].audioId).toBe('tts.v.pf')
+    expect(bundle.audio).toContainEqual({ id: 'tts.v.pf', file: vocab.file, source: 'tts', transcript: 'der Pförtner' })
   })
 
   it('uses a recording that replaces a generated clip', async () => {
@@ -138,9 +149,15 @@ describe('generated TTS clips in the build', async () => {
       ...tts,
       conversations: tts.conversations.map((c) => (c.id === 'c.pf' ? { ...c, audioId: 'a.rec' } : c)),
     }
-    const { assets } = await buildTts(recorded)
-    expect(JSON.parse(String(assets.get('content/packs.json'))).packs[0].files).toEqual([
-      { url: 'content/audio/rec.mp3', bytes: 300, source: 'recorded' },
-    ])
+    const { assets, pf, vocab } = await buildTts(recorded)
+    const files = JSON.parse(String(assets.get('content/packs.json'))).packs[0].files
+    expect(files).toEqual(
+      expect.arrayContaining([
+        { url: 'content/audio/rec.mp3', bytes: 300, source: 'recorded' },
+        { url: `content/${vocab.file}`, bytes: 200, source: 'tts' },
+      ]),
+    )
+    expect(files).toHaveLength(2)
+    expect(files.some((f: { url: string }) => f.url === `content/${pf.file}`)).toBe(false)
   })
 })

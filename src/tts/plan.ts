@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { AudioClip, ContentBundle } from '../content/schema'
-import { findCharacter, type Cast, type Voice } from './cast'
+import { germanForm } from '../learn/german-form'
+import { findCharacter, normaliseSpeaker, type Cast, type Voice } from './cast'
 
 /** Folder (relative to the content root) for generated clips and their manifest. Owned by the `tts` workflow. */
 export const TTS_DIR = 'tts'
@@ -26,7 +27,7 @@ export const SYNTHESIS = {
   encoder: { codec: 'mp3', channels: 1, sampleRate: 24000, bitrate: '48k', loudnorm: 'I=-16:TP=-2:LRA=11' },
 } as const
 
-/** One clip the content needs. `target` names what it's for: `audio:<id>`, `conversation:<id>` or `story:<id>`. */
+/** One clip the content needs. `target` names what it's for: `audio:<id>`, `conversation:<id>`, `story:<id>` or `vocab:<id>`. */
 export interface ClipRequest {
   target: string
   /** The audio record id the clip plays as: the authored record, or `tts.<record id>` for derived clips. */
@@ -78,7 +79,7 @@ export function resolveVoice(
   if (who.speaker !== undefined) {
     const c = findCharacter(cast, who.speaker)
     if (c) return { voice: c.voice, characterId: c.characterId }
-    return { voice: fallback(`speaker:${who.speaker.normalize('NFC').trim().toLocaleLowerCase('de-DE')}`) }
+    return { voice: fallback(`speaker:${normaliseSpeaker(who.speaker)}`) }
   }
   return { voice: fallback(`item:${seed}`) }
 }
@@ -89,7 +90,8 @@ const storyText = (paragraphs: string[]) => paragraphs.join('\n\n')
  * Works out every generated clip the content needs:
  * - each authored `tts` audio record, speaking its transcript (or, without one, the text of
  *   the conversation node or story that uses it);
- * - each conversation node's prompt and each story that has no audio yet.
+ * - each conversation node's prompt, each story and each vocab item (spoken as `germanForm`,
+ *   the text the listening drill shows) that has no audio yet.
  * Records using `recorded` audio get nothing: native recordings always take precedence.
  */
 export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
@@ -118,7 +120,8 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
     if (clip.source !== 'tts') continue
     const conversation = bundle.conversations.find((c) => c.audioId === clip.id)
     const story = bundle.stories.find((s) => s.audioId === clip.id)
-    const text = clip.transcript ?? conversation?.prompt ?? (story && storyText(story.paragraphs))
+    const vocab = bundle.vocab.find((v) => v.audioId === clip.id)
+    const text = clip.transcript ?? conversation?.prompt ?? (story && storyText(story.paragraphs)) ?? (vocab && germanForm(vocab))
     if (!text) {
       skipped.push(clip.id)
       continue
@@ -138,6 +141,10 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
     if (s.audioId !== undefined) continue
     add(`story:${s.id}`, derivedId(s.id), storyText(s.paragraphs), {}, s.id)
   }
+  for (const v of bundle.vocab) {
+    if (v.audioId !== undefined) continue
+    add(`vocab:${v.id}`, derivedId(v.id), germanForm(v), {}, v.id)
+  }
   return { clips, skipped }
 }
 
@@ -154,6 +161,7 @@ export function applyGeneratedAudio(
   const audio: AudioClip[] = bundle.audio.map((a) => ({ ...a }))
   const conversations = bundle.conversations.map((c) => ({ ...c }))
   const stories = bundle.stories.map((s) => ({ ...s }))
+  const vocab = bundle.vocab.map((v) => ({ ...v }))
   for (const clip of plan.clips) {
     if (!exists(clip.file)) continue
     const [kind, id] = [clip.target.slice(0, clip.target.indexOf(':')), clip.target.slice(clip.target.indexOf(':') + 1)]
@@ -162,12 +170,13 @@ export function applyGeneratedAudio(
       if (record?.source === 'tts') record.file = clip.file
       continue
     }
-    const record = kind === 'conversation' ? conversations.find((c) => c.id === id) : stories.find((s) => s.id === id)
+    const records: { id: string; audioId?: string }[] = kind === 'conversation' ? conversations : kind === 'story' ? stories : kind === 'vocab' ? vocab : []
+    const record = records.find((r) => r.id === id)
     if (!record || record.audioId !== undefined) continue
     record.audioId = clip.audioId
     audio.push({ id: clip.audioId, file: clip.file, source: 'tts', transcript: clip.text })
   }
-  return { ...bundle, audio, conversations, stories }
+  return { ...bundle, audio, vocab, conversations, stories }
 }
 
 /** The reviewable record of generated clips, written to `content/tts/manifest.json`. */

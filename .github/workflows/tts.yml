@@ -14,6 +14,10 @@ name: Generate TTS audio
 #   today; if some are added, store a GitHub App installation token or fine-grained PAT limited to
 #   this repository (Contents: read/write, Pull requests: read/write) as the TTS_PR_TOKEN secret and
 #   this workflow uses it instead.
+# - GITHUB_TOKEN can't push changes to .github/workflows. Each tts commit carries main's whole tree,
+#   so if a workflow file changes on main while the tts branch exists, the update step stops with
+#   an error before pushing: merge or close the audio PR and delete the tts branch, then rerun. A
+#   TTS_PR_TOKEN with Workflows: read/write (as well as the above) avoids this.
 # - Automatic runs on `main` are off until the repository variable TTS_AUTO_GENERATE is `true`,
 #   so the cast voices can be auditioned first (run this workflow with mode "audition").
 
@@ -135,6 +139,7 @@ jobs:
           PENDING: ${{ steps.base.outputs.pending }}
           MERGING: ${{ steps.base.outputs.merging }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TTS_PR_TOKEN_SET: ${{ secrets.TTS_PR_TOKEN != '' && '1' || '' }}
         run: |
           set -euo pipefail
           git add -A content/tts
@@ -149,6 +154,12 @@ jobs:
           if [ -z "$pr" ] && git diff --quiet origin/main HEAD -- content/tts; then
             echo "No audio changes against main; no PR needed."
             exit 0
+          fi
+          # GITHUB_TOKEN can't push a ref update that changes .github/workflows (no `workflows`
+          # permission), so stop with the fix rather than have GitHub refuse the push.
+          if [ "$PENDING" = 1 ] && [ -z "${TTS_PR_TOKEN_SET:-}" ] && ! git diff --quiet origin/tts HEAD -- .github/workflows; then
+            echo "::error::.github/workflows changed on main since the tts branch was last pushed, and GITHUB_TOKEN may not push workflow changes. Merge the open audio PR (or close it) and delete the tts branch, then rerun; or set TTS_PR_TOKEN with Workflows: read and write."
+            exit 1
           fi
           git push origin HEAD:refs/heads/tts
           body="Generated German audio for content without recordings (#73). Clips, voices and texts are listed in \`content/tts/manifest.json\`. This PR is updated by every content merge to \`main\` until it is merged. Last updated by ${RUN_URL}."
