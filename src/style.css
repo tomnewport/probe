@@ -233,6 +233,8 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .speaking-record[aria-pressed="true"] { font-weight: 700; }
 .speaking-status { margin: 0; min-height: 1.5em; }
 .speaking-model-text { font-weight: 600; }
+/* A self-grade has no right answer, so the chosen grade is marked like a revealed answer, never struck through like a wrong pick. */
+.speaking-grades .speaking-grade[data-chosen="true"] { text-decoration: none; border-width: 3px; font-weight: 700; opacity: 1; }
 
 /* Today */
 #today { display: flex; flex-direction: column; gap: 1rem; }

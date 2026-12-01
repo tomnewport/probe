@@ -1,4 +1,7 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AudioClip } from '../content/schema'
 import { createPromptPlayer, type PlayPrompt, type Recorder } from './conversation'
@@ -164,6 +167,26 @@ describe('renderSpeakingPrompt', () => {
     await recordAndStop()
     grade('Wrong')
     expect(answers.map((a) => a.grade)).toEqual(['wrong'])
+  })
+
+  it('marks the chosen grade in bold, not struck through like a wrong multiple-choice pick', async () => {
+    const style = document.createElement('style')
+    // Read from disk: Vitest turns CSS imports into empty modules.
+    style.textContent = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../style.css'), 'utf8')
+    document.head.append(style)
+    try {
+      render({ recorder: fakeRecorder().recorder })
+      await recordAndStop()
+      grade('Good enough')
+      const chosen = getComputedStyle(q('[data-grade="good-enough"]')!)
+      expect(chosen.textDecorationLine || chosen.textDecoration).not.toContain('line-through')
+      expect(chosen.fontWeight).toBe('700')
+      expect(chosen.borderTopWidth).toBe('3px')
+      expect(chosen.opacity).toBe('1')
+      expect(getComputedStyle(q('[data-grade="wrong"]')!).opacity).toBe('0.6')
+    } finally {
+      style.remove()
+    }
   })
 
   it("compares without a recording when the browser can't record", () => {
