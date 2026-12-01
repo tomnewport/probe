@@ -140,3 +140,10 @@ Variation prompts are in English, with the words to use in brackets, so that the
 `renderCheckpoint()` in `src/progress/checkpoint.ts` renders the short break screen shown after a lesson: "Lesson complete", the correct count (correct answers out of all answers given), the average response time over those answers, progress on today's goal (from `planToday()`, so it counts the lesson just completed) and a one-tap link to the next lesson. `loadCheckpoint(content, repo, attempts, now)` builds its data from the lesson's attempts and the learner's progress and reviews due; mark the lesson completed first.
 
 It enters with a short animation (skipped under `prefers-reduced-motion`) and plays a reward through a `Rewards` object: a soft major chord (Web Audio) and a short haptic pulse (Vibration API). `createRewards(settings, browserRewardEnvironment())` makes each a silent no-op when its toggle is off or the API is missing. `loadRewardSettings(repo)` reads the toggles from the `sound` and `haptics` settings; each is on unless stored as `false`. The Settings toggles and the shared haptics and sound helper come with #17. Like the lesson types, the checkpoint is not yet mounted after a lesson.
+
+## Progress
+
+`src/progress/` renders the Progress screen each time it is shown. Its speed metric is the median response time, in seconds, per exercise type per day for the current week (Monday to Sunday, local time). `speedWeek()` (`src/progress/speed.ts`) works it out on the device from the stored attempts (`listAttempts`), counting only correct answers, since a wrong answer or "I don't know" can be quick without the learner knowing the answer.
+
+- Each exercise type has its own bar chart (one bar per day, all charts on the same scale), so there is no colour legend. The screen says lower is better.
+- Each chart is an image whose accessible name lists every day's value, and "Show as a table" gives the same figures as a table.
