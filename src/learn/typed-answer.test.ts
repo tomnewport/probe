@@ -64,6 +64,24 @@ describe('renderTypedAnswer', () => {
     expect(root.querySelector('[role="status"]')?.textContent).toBe('Correct')
   })
 
+  it('clears a field holding only punctuation', () => {
+    const { input } = render({ accepted: ['Warten Sie bitte', 'Warten Sie bitte!'] })
+    type(input, '!')
+    expect(input.value).toBe('')
+    type(input, '. Warten Sie bitte')
+    expect(results[0]).toMatchObject({ outcome: 'correct', input: 'Warten Sie bitte' })
+  })
+
+  it('leaves text being edited unchanged, even with a leading space', () => {
+    const { input } = render({ accepted: ['Warten Sie bitte', 'Warten Sie bitte!'] })
+    type(input, 'Wartn Sie bitte')
+    // The learner deletes the first word to retype it.
+    input.value = ' Sie bitte'
+    input.dispatchEvent(new Event('input'))
+    expect(input.value).toBe(' Sie bitte')
+    expect(results).toEqual([])
+  })
+
   it('accepts a pasted answer', () => {
     const { input } = render()
     input.value = 'die Probe'
