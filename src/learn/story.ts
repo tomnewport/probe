@@ -141,11 +141,20 @@ export function renderStoryLesson(container: HTMLElement, opts: StoryLessonOptio
     gloss.setAttribute('role', 'status')
     for (const paragraph of story.paragraphs) {
       const p = el('p')
-      for (const token of storyTokens(paragraph)) {
+      const tokens = storyTokens(paragraph)
+      // Punctuation touching a word (an opening „ before it, a , . ! or “ after it) goes in one
+      // no-wrap unit with the word's button, so a line never breaks between them.
+      let opening = ''
+      for (let i = 0; i < tokens.length; i++) {
+        const token = tokens[i]
         if (!token.word) {
-          p.append(token.text)
+          opening = /\S*$/.exec(token.text)![0]
+          p.append(token.text.slice(0, token.text.length - opening.length))
           continue
         }
+        const next = tokens[i + 1]
+        const closing = next && !next.word ? /^\S*/.exec(next.text)![0] : ''
+        if (next && closing) tokens[i + 1] = { text: next.text.slice(closing.length), word: false }
         const w = button('story-word', token.text)
         w.tabIndex = words.length === 0 ? 0 : -1
         w.addEventListener('click', () => {
@@ -162,8 +171,16 @@ export function renderStoryLesson(container: HTMLElement, opts: StoryLessonOptio
           gloss.dataset.word = token.text
         })
         words.push(w)
-        p.append(w)
+        if (opening || closing) {
+          const unit = el('span', 'story-unit')
+          unit.append(opening, w, closing)
+          p.append(unit)
+        } else {
+          p.append(w)
+        }
+        opening = ''
       }
+      if (opening) p.append(opening)
       text.append(p)
     }
     // Roving focus: one word in the tab order, arrow keys move between them.

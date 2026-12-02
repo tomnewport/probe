@@ -384,6 +384,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 /* Story reader: the text reads as prose; each word is a borderless button that shows its English below. */
 .story-title { margin: 0; font-size: 1.25rem; }
 .story-text p { margin: 0 0 0.5rem; font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.9; }
+.story-unit { white-space: nowrap; }
 .story-word { min-height: 0; padding: 0.125rem 0.0625rem; border: 0; border-radius: 0.25rem; background: none; color: inherit; font: inherit; font-weight: inherit; }
 .story-word:hover { background: var(--soft); }
 .story-word[aria-current="true"] { background: var(--blue-tint-2); text-decoration: underline; text-decoration-thickness: 2px; }

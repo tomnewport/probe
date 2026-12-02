@@ -93,6 +93,24 @@ describe('renderStoryLesson', () => {
     expect(q('.story-gloss')!.getAttribute('role')).toBe('status')
   })
 
+  it('keeps punctuation on the same line as the word it touches', () => {
+    const quoted: Story = { ...first, paragraphs: ['Er sagt „toi, toi“ und geht.', 'Ja!'] }
+    renderStoryLesson(container, { stories: [quoted], gloss: () => undefined })
+    const units = [...container.querySelectorAll('.story-text .story-unit')]
+    expect(units.map((u) => u.textContent)).toEqual(['„toi,', 'toi“', 'geht.', 'Ja!'])
+    for (const unit of units) {
+      expect(unit.querySelectorAll('.story-word')).toHaveLength(1)
+      expect(unit.childNodes.length).toBeGreaterThan(1)
+    }
+    // Words with only spaces around them stay bare buttons; the text and the tappable words are unchanged.
+    expect(words().map((w) => w.textContent)).toEqual(['Er', 'sagt', 'toi', 'toi', 'und', 'geht', 'Ja'])
+    expect(words()[0].parentElement!.tagName).toBe('P')
+    expect([...container.querySelectorAll('.story-text p')].map((p) => p.textContent)).toEqual(quoted.paragraphs)
+    // The unit only helps if the stylesheet stops it wrapping.
+    const css = readFileSync(resolve(__dirname, '../style.css'), 'utf8')
+    expect(css).toMatch(/\.story-unit\s*\{[^}]*white-space:\s*nowrap/)
+  })
+
   it('translates a tapped word, or says there is no translation', () => {
     render()
     words()[1].click()
