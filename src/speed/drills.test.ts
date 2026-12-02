@@ -153,7 +153,14 @@ describe('Speed drills on the Speed screen', () => {
     })
     mountShell(document, win, (s) => void speed.onScreen(s))
     await settle()
-    expect(text(root().querySelector('.speed-drill'))).toBe('The score couldn’t be loaded.')
+    const note = root().querySelector<HTMLElement>('.speed-drill-error')!
+    expect(text(note)).toBe('The score couldn’t be loaded.')
+    expect(document.activeElement).toBe(note)
+    expect([...root().querySelectorAll('.speed-drill-next a')].map((a) => [text(a), a.getAttribute('href')])).toEqual([
+      ['Back to Speed', '#/speed'],
+      ['Today', '#/'],
+    ])
+    expect(isLessonActive()).toBe(false)
   })
 
   it('stops a drill when the learner leaves mid-drill', async () => {

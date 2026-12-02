@@ -29,6 +29,8 @@ export interface SpeedDrillContext {
   playAudio?: PlayAudio
   /** Called once when the drill has finished and shown its result. */
   onComplete(): void
+  /** Called once if the drill fails after it started (e.g. its score can't be loaded). */
+  onError(message: string): void
 }
 
 export interface SpeedDrillSession {
@@ -89,7 +91,7 @@ export const listeningDrill: SpeedDrill = {
       : createAudioPlayer({ clips: ctx.content.audio, base: ctx.base, onPlayed: (url) => void keepInAudioCache(url) })
     const drill = renderListeningDrill(ctx.root, {
       items,
-      distractors: [...ctx.content.vocab, ...pool],
+      distractors: pool,
       playAudio: ctx.playAudio ?? player!,
       repo: ctx.repo,
       random: ctx.random,
@@ -133,7 +135,7 @@ export const findThePlaceDrill: SpeedDrill = {
       },
       () => {
         if (stopped) return
-        loading.textContent = 'The score couldn’t be loaded.'
+        ctx.onError('The score couldn’t be loaded.')
       },
     )
     return {

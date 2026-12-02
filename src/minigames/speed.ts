@@ -130,6 +130,18 @@ export function mountSpeed({
     const area = el('div', undefined, 'minigame speed-drill')
     root.replaceChildren(link(speedHash, 'All drills', 'minigame-up'), h2, area)
     setTitle(drill.title)
+    // The drill couldn't start or failed part-way: say so, focused so it's announced.
+    const fail = (message: string) => {
+      drillSession = null
+      setLessonActive(false)
+      const note = el('p', message, 'speed-drill-error')
+      note.tabIndex = -1
+      const next = el('nav', undefined, 'speed-drill-next')
+      next.setAttribute('aria-label', 'After the drill')
+      next.append(link(speedHash, 'Back to Speed', 'today-action'), link(todayHash, 'Today', 'today-action'))
+      area.replaceChildren(note, next)
+      note.focus()
+    }
     const play = async () => {
       const mine = token
       const learner = repo ? await repo.catch(() => undefined) : undefined
@@ -160,11 +172,12 @@ export function mountSpeed({
             next.append(again, link(speedHash, 'Back to Speed', 'today-action'), link(todayHash, 'Today', 'today-action'))
             area.append(next)
           },
+          onError: (message) => {
+            if (mine === token) fail(message)
+          },
         })
       } catch {
-        drillSession = null
-        setLessonActive(false)
-        area.replaceChildren(el('p', 'This drill couldn’t start.'), link(speedHash, 'Back to Speed', 'minigame-up'))
+        fail('This drill couldn’t start.')
       }
     }
     void play()

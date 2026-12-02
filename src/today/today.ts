@@ -55,7 +55,8 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  * The Learn card starts (or continues) its lesson in one tap, through the
  * Syllabus lesson route, and the Speed card plays the day's drill (picked at
  * random, the same one all day) in one tap. Review sessions don't exist yet,
- * so that card says so instead of offering a start; the review count is real. Everything comes from the precached content bundle and IndexedDB, so
+ * so that card says so instead of offering a start; the review count is real.
+ * Everything comes from the precached content bundle and IndexedDB, so
  * the screen works offline. It re-renders each time it is shown, and when the
  * app comes back to the foreground while Today is showing (an installed PWA is
  * usually resumed, not reopened), so the plan follows the learner's progress
