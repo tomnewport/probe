@@ -1,0 +1,203 @@
+import { expect, test, type BrowserContext, type Locator, type Page } from '@playwright/test'
+
+/**
+ * J1: a new singer's first session and next day (MVP). Spec: docs/journeys/j1-first-week.md.
+ *
+ * One test per journey step, run in order on one page. A step that can't pass yet is
+ * `test.fixme` with the issue that delivers it in its title; that issue's builder changes it
+ * to `test`. Answers are found the way a learner would (pick an option, or "I don't know" and
+ * remember what is revealed), so the test doesn't depend on particular content.
+ */
+
+test.describe.configure({ mode: 'serial' })
+
+const DAY = 24 * 60 * 60 * 1000
+// A fixed local morning, so "today" and "tomorrow" are stable whatever time the test runs.
+const START = new Date(2026, 2, 2, 9, 0, 0).getTime()
+
+let context: BrowserContext
+let page: Page
+const errors: string[] = []
+
+const main = () => page.getByRole('main')
+const card = (name: string) => page.getByRole('region', { name, exact: true })
+
+test.beforeAll(async ({ browser }, testInfo) => {
+  context = await browser.newContext(testInfo.project.use)
+  page = await context.newPage()
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text())
+  })
+  await page.clock.setFixedTime(START)
+})
+
+test.afterAll(async () => {
+  await context.close()
+})
+
+test.afterEach(() => {
+  expect(errors, 'console errors').toEqual([])
+})
+
+test('1. First open: Today offers a goal, the first lesson, a Speed drill and reviews', async () => {
+  await page.goto('./')
+  // Let the service worker take control now, as it would after a first visit, so step 7 can go offline.
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+
+  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
+  await expect(card('Today’s goal')).toBeVisible()
+  await expect(card('Learn').getByRole('link', { name: 'Start: At the stage door' })).toBeVisible()
+  await expect(card('Speed drill')).toBeVisible()
+  await expect(card('Reviews')).toBeVisible()
+})
+
+test.fixme('2. #119 Start on the Learn card opens the lesson’s exercises', async () => {
+  await card('Learn').getByRole('link', { name: 'Start: At the stage door' }).click()
+  await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.vocab$/)
+  await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
+  await expect(main().getByRole('group', { name: 'Choose the English' })).toBeVisible()
+})
+
+test.fixme('3–4. #119 Working through every card ends on the checkpoint', async () => {
+  await playLesson(main())
+  const checkpoint = main()
+  await expect(checkpoint.getByRole('heading', { name: 'Lesson complete' })).toBeVisible()
+  await expect(checkpoint.getByRole('region', { name: 'Today’s goal' })).toBeVisible()
+  await expect(checkpoint.getByRole('link', { name: 'Start: Signing in' })).toBeVisible()
+})
+
+test.fixme('5. #119 The next lesson starts, and Today and the Syllabus count the finished one', async () => {
+  await main().getByRole('link', { name: 'Start: Signing in' }).click()
+  await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.gespraech$/)
+  await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
+  await expect(card('Learn').getByRole('link', { name: /: Signing in$/ })).toBeVisible()
+  await expect(page.getByText(/Learn \d+ lessons?/)).toBeVisible()
+  await expect(page.getByText(/^1 of \d+$/)).toBeVisible()
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Syllabus' }).click()
+  await expect(main().getByText('1 of 8 lessons done')).toBeVisible()
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
+})
+
+test('6. #120 The Speed drill card plays a drill in one tap, which ends with a result', async () => {
+  await card('Speed drill').getByRole('link', { name: /^Play/ }).click()
+  await expect(page).toHaveURL(/#\/speed\//)
+  // Like a learner, plays again until at least one answer is right, so the chart has data.
+  let scored = false
+  for (let round = 0; round < 5; round++) {
+    await playDrill(main())
+    const result = main().getByText(/^Drill complete: \d+ of \d+ correct/)
+    await expect(result).toBeVisible()
+    scored = !/^Drill complete: 0 of/.test((await result.textContent()) ?? '')
+    if (scored || round === 4) break
+    await main().getByRole('button', { name: 'Play again' }).click()
+  }
+  expect(scored, 'no correct answer in 5 rounds').toBe(true)
+  await expect(main().getByRole('link', { name: 'Back to Speed' })).toBeVisible()
+  await expect(main().getByRole('link', { name: /Today/ })).toBeVisible()
+
+  // The drill's correct answers are saved as attempts, so the Progress screen's Speed chart has data.
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Progress' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible()
+  const speed = main().getByRole('region', { name: 'Speed' })
+  await expect(speed.getByText(/No correct answers yet/)).toHaveCount(0)
+  await expect(speed.getByRole('img', { name: /median seconds by day/ }).first()).toBeVisible()
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
+})
+
+test('7. Offline: Today and the current lesson still load from the cache', async () => {
+  await context.setOffline(true)
+  try {
+    await page.goto('./')
+    await expect(page.locator('#status')).toHaveText(/Offline/)
+    await expect(card('Learn').getByRole('link')).toBeVisible()
+    await card('Learn').getByRole('link').click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Syllabus' })).toBeVisible()
+    await expect(main().getByRole('heading', { level: 2 }).first()).toBeVisible()
+  } finally {
+    await context.setOffline(false)
+  }
+})
+
+test.fixme('8. #123 Next day: reviews are due and clear from Today in one tap', async () => {
+  await page.clock.setFixedTime(START + DAY)
+  await page.goto('./')
+  const reviews = card('Reviews')
+  await expect(reviews.getByText(/No reviews due/)).toHaveCount(0)
+  await reviews.getByRole('link').click()
+  await playLesson(main(), /reviewed/i)
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
+  await expect(card('Reviews').getByText(/No reviews due/)).toBeVisible()
+})
+
+/**
+ * Plays typed-answer and multiple-choice cards like a learner who knows nothing at first:
+ * picks the first option or says "I don't know", remembers the answer that is revealed, and
+ * types it when the card comes back. Stops when `done` (the checkpoint heading by default)
+ * appears.
+ */
+async function playLesson(root: Locator, done: RegExp = /^Lesson complete$/) {
+  const known = new Map<string, string>()
+  for (let step = 0; step < 500; step++) {
+    if (await root.getByRole('heading', { name: done }).isVisible()) return
+    if (await root.getByText(done).first().isVisible()) return
+
+    const cont = root.getByRole('button', { name: 'Continue' })
+    if (await cont.isVisible()) {
+      await cont.click()
+      continue
+    }
+    const choice = root.getByRole('group', { name: 'Choose the English' })
+    if (await choice.isVisible()) {
+      await choice.getByRole('button').first().click()
+      continue
+    }
+    const field = root.getByRole('textbox').last()
+    if ((await field.isVisible()) && (await field.isEditable())) {
+      const key = await field.evaluate((input) => {
+        const prompt = document.getElementById(input.getAttribute('aria-describedby') ?? '')
+        const label = (input as HTMLInputElement).labels?.[0]
+        return `${label?.textContent ?? ''}|${prompt?.textContent ?? ''}`
+      })
+      const answer = known.get(key)
+      if (answer) {
+        const input = await field.elementHandle()
+        await field.fill(answer)
+        // Accepted on the keystroke that makes it correct (the next card may already be showing);
+        // otherwise Enter commits this field's answer.
+        if (await input!.evaluate((el) => el.isConnected && !(el as HTMLInputElement).readOnly)) {
+          await input!.press('Enter')
+        }
+      } else {
+        await root.getByRole('button', { name: "I don't know" }).click()
+        const revealed = root.getByRole('status').locator('strong').last()
+        known.set(key, (await revealed.textContent()) ?? '')
+      }
+      continue
+    }
+    throw new Error(`No card to answer in:\n${await root.innerText()}`)
+  }
+  throw new Error('Gave up after 500 steps')
+}
+
+/** Plays a drill to the end by choosing the first option each time, whatever the drill. */
+async function playDrill(root: Locator) {
+  for (let step = 0; step < 200; step++) {
+    if (await root.getByRole('link', { name: /Today/ }).isVisible()) return
+    const cont = root.getByRole('button', { name: /^(Continue|Next)$/ })
+    if (await cont.isVisible()) {
+      await cont.click()
+      continue
+    }
+    const option = root.getByRole('button').filter({ hasNotText: /Listen again|Play again|Stop/ }).first()
+    await option.click()
+  }
+  throw new Error('Drill did not end after 200 steps')
+}

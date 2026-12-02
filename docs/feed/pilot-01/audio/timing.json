@@ -1,0 +1,46 @@
+{
+  "id": "feed-pilot-01",
+  "sourceCommit": "0bd03f9b58fea4a4bcc634301412a8ab92268cbf",
+  "durationSeconds": 10.4,
+  "sampleRate": 24000,
+  "dialogue": [
+    {
+      "characterId": "nico",
+      "de": "Mira, nach links hinten, bitte.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Puck"
+      },
+      "turn": 1,
+      "file": "01-nico.wav",
+      "startSeconds": 0.35,
+      "endSeconds": 2.91
+    },
+    {
+      "characterId": "mira",
+      "de": "Vom Publikum aus?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 2,
+      "file": "02-mira.wav",
+      "startSeconds": 3.21,
+      "endSeconds": 4.97
+    },
+    {
+      "characterId": "nico",
+      "de": "Nein, von Ihnen aus. Ben braucht den Weg zur Tür frei.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Puck"
+      },
+      "turn": 3,
+      "file": "03-nico.wav",
+      "startSeconds": 5.27,
+      "endSeconds": 9.75
+    }
+  ],
+  "ratio": "1:1",
+  "audioSource": "Original Google Cloud TTS, concatenated with silence; no voice substitution"
+}

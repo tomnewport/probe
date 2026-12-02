@@ -1,0 +1,45 @@
+{
+  "id": "feed-pilot-01",
+  "username": "nico",
+  "caption": "Große Gefühle brauchen Platz. 🎭 #SzenischeProbe",
+  "format": "candid_rehearsal",
+  "ratio": "1:1",
+  "mouthActing": "Dialogue articulation is permitted for the active speaker. The listener reacts silently.",
+  "lines": [
+    {
+      "characterId": "nico",
+      "de": "Mira, nach links hinten, bitte."
+    },
+    {
+      "characterId": "mira",
+      "de": "Vom Publikum aus?"
+    },
+    {
+      "characterId": "nico",
+      "de": "Nein, von Ihnen aus. Ben braucht den Weg zur Tür frei."
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Where should Mira move, from her perspective?",
+      "choices": [
+        "Front left",
+        "Front right",
+        "Back left",
+        "Back right"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "prompt": "Why?",
+      "choices": [
+        "To stay in the spotlight",
+        "To clear Ben’s entrance",
+        "To see the conductor",
+        "To avoid moving scenery"
+      ],
+      "answerIndex": 1
+    }
+  ],
+  "productionNote": "Square 1:1 composition. End before Mira carries out the instruction. Questions appear after playback, one at a time; both correct earn a like. Quiz and feed interface are separate from the generated video."
+}

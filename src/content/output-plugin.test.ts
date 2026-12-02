@@ -1,10 +1,11 @@
 import { afterAll, describe, expect, it } from 'vitest'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build, type Rollup } from 'vite'
-import { collectContentOutput, contentOutput } from './output-plugin'
+import { createHash } from 'node:crypto'
+import { collectContentOutput, contentOutput, publicFileVersion } from './output-plugin'
 
 const dir = mkdtempSync(join(tmpdir(), 'probe-output-'))
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
@@ -22,9 +23,13 @@ const bundle = {
   conversations: [],
   stories: [],
   scores: [],
-  lines: [{ id: 'line.call', speaker: 'Inspizient', de: 'Bitte zur Bühne!', en: 'To the stage, please!', audioId: 'a.call' }],
+  lines: [
+    { id: 'line.call', speaker: 'Inspizient', de: 'Bitte zur Bühne!', en: 'To the stage, please!', audioId: 'a.call' },
+    { id: 'line.lost', speaker: 'Inspizient', de: 'Ruhe bitte!', en: 'Quiet, please!', audioId: 'a.lost' },
+  ],
   audio: [
     { id: 'a.call', file: 'audio/call.mp3', source: 'tts' },
+    { id: 'a.lost', file: 'audio/lost.mp3', source: 'tts' },
     { id: 'a.takt', file: 'audio/takt.mp3', source: 'tts' },
     { id: 'a.gone', file: 'audio/gone.mp3', source: 'tts' },
     { id: 'a.escape', file: '../secret.mp3', source: 'tts' },
@@ -60,8 +65,23 @@ async function buildOutput() {
 describe('vite build with the content output plugin', async () => {
   const { assets, warnings } = await buildOutput()
 
-  it('emits the content bundle', () => {
-    expect(JSON.parse(String(assets.get('content/bundle.json')))).toEqual(bundle)
+  it('emits the content bundle, listing only the audio clips that are in the build', () => {
+    const { vocab: [takt, ton, buehne], ...rest } = bundle
+    const { audioId: _ton, ...tonWithoutAudio } = ton
+    const { audioId: _buehne, ...buehneWithoutAudio } = buehne
+    const [call, lost] = bundle.lines
+    const { audioId: _lost, ...lostWithoutAudio } = lost
+    expect(JSON.parse(String(assets.get('content/bundle.json')))).toEqual({
+      ...rest,
+      vocab: [takt, tonWithoutAudio, buehneWithoutAudio],
+      lines: [call, lostWithoutAudio],
+      audio: [bundle.audio[0], bundle.audio[2]],
+    })
+  })
+
+  it('references no audio file that the build does not emit, so none is requested and fails', () => {
+    const emitted = JSON.parse(String(assets.get('content/bundle.json')))
+    for (const clip of emitted.audio) expect(assets.has(`content/${clip.file}`)).toBe(true)
   })
 
   it('emits a pack manifest with download sizes', () => {
@@ -84,6 +104,12 @@ describe('vite build with the content output plugin', async () => {
 
   it('warns about missing audio files', () => {
     expect(warnings.join('\n')).toMatch(/audio\/gone\.mp3/)
+  })
+
+  it('warns about every clip it leaves out of the bundle, including those in no pack', () => {
+    expect(warnings.join('\n')).toContain('audio file not found, left out of the bundle (spoken instead): audio/lost.mp3')
+    // Pack files are reported once, by the pack warning.
+    expect(warnings.filter((w) => w.includes('audio/gone.mp3'))).toHaveLength(1)
   })
 })
 
@@ -244,6 +270,34 @@ describe('the cast in the build output', () => {
       speakerAliases: ['Karl', 'Pförtner', 'Pfoertner', 'Porter', 'Stage door keeper'],
       voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
       poses: ['neutral', 'action', 'reward'],
+      images: {
+        avatar: { src: 'characters/karl-avatar.webp', alt: 'Karl' },
+        poses: {
+          neutral: { src: 'characters/karl-neutral.webp', alt: 'Karl, neutral pose' },
+          action: { src: 'characters/karl-action.webp', alt: 'Karl, action pose' },
+          reward: { src: 'characters/karl-reward.webp', alt: 'Karl, reward pose' },
+        },
+      },
     })
+  })
+
+  it('versions each image URL with a hash of its content, which changes when the image is regenerated', () => {
+    const file = fileURLToPath(new URL('../../content/bundle.json', import.meta.url))
+    const publicDir = fileURLToPath(new URL('../../public', import.meta.url))
+    const { json } = collectContentOutput(file, undefined, publicDir)
+    const karl = JSON.parse(json.get('content/cast.json')!).find((c: { characterId: string }) => c.characterId === 'karl')
+    const hash = (f: string) => createHash('sha256').update(readFileSync(join(publicDir, f))).digest('hex').slice(0, 8)
+    expect(karl.images.avatar).toEqual({ src: `characters/karl-avatar.webp?v=${hash('characters/karl-avatar.webp')}`, alt: 'Karl' })
+    expect(karl.images.poses.reward.src).toBe(`characters/karl-reward.webp?v=${hash('characters/karl-reward.webp')}`)
+    expect(karl.images.poses.reward.src).toMatch(/^characters\/karl-reward\.webp\?v=[0-9a-f]{8}$/)
+
+    const pub = join(dir, 'public')
+    mkdirSync(join(pub, 'characters'), { recursive: true })
+    writeFileSync(join(pub, 'characters', 'x.webp'), 'old')
+    const before = publicFileVersion(pub, 'characters/x.webp')
+    writeFileSync(join(pub, 'characters', 'x.webp'), 'new')
+    expect(publicFileVersion(pub, 'characters/x.webp')).not.toBe(before)
+    expect(publicFileVersion(pub, 'characters/missing.webp')).toBeUndefined()
+    expect(publicFileVersion(pub, '../outside.webp')).toBeUndefined()
   })
 })

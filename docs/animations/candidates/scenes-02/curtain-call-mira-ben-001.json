@@ -1,0 +1,116 @@
+{
+  "id": "curtain-call-mira-ben-001",
+  "title": "Our opening night",
+  "family": "scene",
+  "mood": "triumphant",
+  "setting": "curtain_call",
+  "characters": [
+    {
+      "characterId": "mira",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small confident closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "ben",
+      "role": "reactor",
+      "comicFoil": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "kind proud closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "mira",
+  "reactor": "ben",
+  "action": "Mira gives one buoyant little rise onto tiptoes and lifts their joined hands overhead in victory. Ben answers with a proud shoulder lift and compact free-hand fist pump. Both settle into a clear shared curtain-call pose.",
+  "extras": "Small anonymous audience silhouettes remain static; the principal pair carry all motion.",
+  "keyframeTaskId": "872467a9-b069-44a1-bb49-c9e8a0be56e9",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "47ce9961-6bc3-4cc0-a25e-d22b5666825d",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Mira gives one buoyant little rise onto tiptoes and lifts their joined hands overhead in victory. Ben answers with a proud shoulder lift and compact free-hand fist pump. Both settle into a clear shared curtain-call pose.\nMOUTHS: mira has small confident closed smile; ben has kind proud closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: Small anonymous audience silhouettes remain static; the principal pair carry all motion.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "curtain-call-mira-ben-001.webm",
+  "compatibleVideo": "curtain-call-mira-ben-001.mp4",
+  "poster": "curtain-call-mira-ben-001-poster.png",
+  "keyframe": "curtain-call-mira-ben-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "93d29b92b4ce51ce9a6e65fdfdb87b6d41b5020426c39840b529803c5ce15e75"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps; motion followed by a whole-frame final hold",
+    "motionEndMs": 2250,
+    "paddedFrames": 18,
+    "particleLayer": [
+      {
+        "motif": "heart",
+        "x": 0.48,
+        "y": 0.14,
+        "startMs": 1600,
+        "durationMs": 650
+      },
+      {
+        "motif": "heart",
+        "x": 0.54,
+        "y": 0.12,
+        "startMs": 1750,
+        "durationMs": 600
+      }
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed_variation",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "The export holds the complete closed-mouth tableau after 2.25 seconds. The discarded source tail opens Mira's mouth; no body or mouth pixels were redrawn."
+    ],
+    "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+  },
+  "hashes": {
+    "webmSha256": "689380cd54cd78a2bb736f7b83b1e2af22866df6d3982e7c2cb6bf9b4c6670c7",
+    "mp4Sha256": "eb65f996414cbce59e87c0542d78077fd4ef95ebd3d0053f181373405f9bf98d",
+    "posterSha256": "ad32e58a2bd7cff6917d626cc6b1ea38ec45efe5a7a9433338f00c42087a58da",
+    "keyframeSha256": "debc228ce235381c503500d40dedb1014dcd77cff0387431445b95290518f567"
+  },
+  "characterReferences": [
+    {
+      "characterId": "mira",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/mira-neutral.png"
+    },
+    {
+      "characterId": "ben",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ben-neutral.png"
+    }
+  ],
+  "observedAction": "Mira springs upward and the pair raise their joined hands; Ben adds a proud fist pump, then they hold their shared triumph."
+}

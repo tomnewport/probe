@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it, vi } from 'vitest'
 import type { AudioClip } from '../content/schema'
-import { createAudioPlayer, renderMultipleChoice, speakGerman, type SpeechLike } from './first-exposure'
+import { createAudioPlayer, isClipAvailable, renderMultipleChoice, speakGerman, type SpeechLike } from './first-exposure'
 
 const clip: AudioClip = { id: 'audio.vocab.pfoertner', file: 'audio/vocab/pfoertner.mp3', source: 'tts' }
 
@@ -34,6 +34,46 @@ describe('createAudioPlayer', () => {
     const play = createAudioPlayer({ clips: [clip], base: '/', playUrl: () => Promise.reject(new Error('offline')), speak })
     play({ audioId: clip.id, text: 'der Pförtner' })
     await vi.waitFor(() => expect(speak).toHaveBeenCalledWith('der Pförtner'))
+  })
+
+  it("speaks the word without requesting its clip when the clip isn't available (offline, not cached)", async () => {
+    const playUrl = vi.fn(() => Promise.resolve())
+    const speak = vi.fn()
+    const isAvailable = vi.fn(() => Promise.resolve(false))
+    const play = createAudioPlayer({ clips: [clip], base: '/probe/', playUrl, speak, isAvailable })
+    await play({ audioId: clip.id, text: 'der Pförtner' })
+    expect(isAvailable).toHaveBeenCalledWith('/probe/content/audio/vocab/pfoertner.mp3')
+    expect(playUrl).not.toHaveBeenCalled()
+    expect(speak).toHaveBeenCalledWith('der Pförtner')
+  })
+
+  it('plays the clip when it is available (offline, cached)', async () => {
+    const playUrl = vi.fn(() => Promise.resolve())
+    const speak = vi.fn()
+    const play = createAudioPlayer({ clips: [clip], base: '/', playUrl, speak, isAvailable: () => Promise.resolve(true) })
+    await play({ audioId: clip.id, text: 'der Pförtner' })
+    expect(playUrl).toHaveBeenCalledWith('/content/audio/vocab/pfoertner.mp3')
+    expect(speak).not.toHaveBeenCalled()
+  })
+
+  it('neither plays nor speaks a word superseded while its clip was being checked', async () => {
+    const playUrl = vi.fn(() => Promise.resolve())
+    const speak = vi.fn()
+    let answer: (ok: boolean) => void = () => {}
+    const play = createAudioPlayer({
+      clips: [clip],
+      base: '/',
+      playUrl,
+      speak,
+      isAvailable: () => new Promise<boolean>((resolve) => (answer = resolve)),
+    })
+    const first = play({ audioId: clip.id, text: 'der Pförtner' })
+    const check = answer
+    await play({ text: 'proben' })
+    check(true)
+    await first
+    expect(playUrl).not.toHaveBeenCalled()
+    expect(speak.mock.calls).toEqual([['proben']])
   })
 
   it('calls onPlayed with the clip URL once the clip has played', async () => {
@@ -148,6 +188,37 @@ describe('createAudioPlayer', () => {
     } finally {
       vi.unstubAllGlobals()
     }
+  })
+})
+
+describe('isClipAvailable', () => {
+  const url = '/content/audio/vocab/pfoertner.mp3'
+  const storage = (cached: string[]) => {
+    const open = vi.fn(() => Promise.resolve({ match: (u: string) => Promise.resolve(cached.includes(u) ? new Response('') : undefined) }))
+    return { open } as unknown as Pick<CacheStorage, 'open'> & { open: typeof open }
+  }
+
+  it('is available whenever the app is online, without checking the cache', () => {
+    const caches = storage([])
+    expect(isClipAvailable(url, true, caches)).toBe(true)
+    expect(caches.open).not.toHaveBeenCalled()
+  })
+
+  it('is available offline only when the clip is in the audio cache', async () => {
+    await expect(isClipAvailable(url, false, storage([url]))).resolves.toBe(true)
+    await expect(isClipAvailable(url, false, storage([]))).resolves.toBe(false)
+  })
+
+  it('is unavailable offline without Cache Storage, or when the cache cannot be opened', async () => {
+    expect(isClipAvailable(url, false, undefined)).toBe(false)
+    const broken = { open: () => Promise.reject(new Error('denied')) } as unknown as Pick<CacheStorage, 'open'>
+    await expect(isClipAvailable(url, false, broken)).resolves.toBe(false)
+  })
+
+  it('opens the app audio cache', async () => {
+    const caches = storage([url])
+    await isClipAvailable(url, false, caches)
+    expect(caches.open).toHaveBeenCalledWith('probe-audio')
   })
 })
 

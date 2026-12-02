@@ -1,8 +1,9 @@
 import type { Plugin } from 'vite'
+import { createHash } from 'node:crypto'
 import { readFileSync, statSync } from 'node:fs'
 import { dirname, relative, resolve, isAbsolute } from 'node:path'
 import { defaultCastDir, loadContentFile } from './validate'
-import { buildPackManifest, contentUrl } from './packs'
+import { buildPackManifest, contentUrl, withAvailableAudio } from './packs'
 import { appCast, loadCast } from '../tts/cast'
 import { applyGeneratedAudio, FALLBACK_VOICES, planClips } from '../tts/plan'
 import { ScoreMap } from '../score/map'
@@ -23,11 +24,22 @@ const isFile = (path: string | undefined) => {
 }
 
 /**
+ * A short content hash of a file in the public folder (e.g. a character image), or undefined if
+ * it doesn't exist. Used as the image's `?v=` so a regenerated image gets a new URL.
+ */
+export function publicFileVersion(publicDir: string, path: string): string | undefined {
+  const file = resolveContentFile(publicDir, path)
+  if (!isFile(file)) return undefined
+  return createHash('sha256').update(readFileSync(file!)).digest('hex').slice(0, 8)
+}
+
+/**
  * Collects every file the app needs from the content folder, keyed by URL relative to the app
  * base. Generated TTS clips in `content/tts/` (see `src/tts/`) are attached to the records that
- * need them; `recorded` audio always takes precedence.
+ * need them; `recorded` audio always takes precedence. Character image URLs in `content/cast.json`
+ * carry a content hash of the file in `publicDir` (none if `publicDir` is not given).
  */
-export function collectContentOutput(file: string, castDir = defaultCastDir(file)) {
+export function collectContentOutput(file: string, castDir = defaultCastDir(file), publicDir?: string) {
   const root = dirname(file)
   const cast = loadCast(castDir, FALLBACK_VOICES.map((v) => v.name))
   const authored = loadContentFile(file)
@@ -54,8 +66,16 @@ export function collectContentOutput(file: string, castDir = defaultCastDir(file
     const path = resolveContentFile(root, clip.file)
     if (isFile(path)) audioPaths.set(contentUrl(clip.file), path!)
   }
+  // The app's bundle only lists clips that are emitted, so a clip whose file is missing is
+  // spoken with speech synthesis rather than requested (and failing) online or offline.
+  const emitted = withAvailableAudio(bundle, (f) => audioPaths.has(contentUrl(f)))
+  // Every clip dropped that way is reported, not only those in a pack, so missing audio stays visible.
+  const packMissing = new Set(missing)
+  const dropped = [...new Set(bundle.audio.map((c) => c.file))].filter(
+    (f) => !audioPaths.has(contentUrl(f)) && !packMissing.has(f),
+  )
   const json = new Map<string, string>([
-    ['content/bundle.json', JSON.stringify(bundle)],
+    ['content/bundle.json', JSON.stringify(emitted)],
     ['content/packs.json', JSON.stringify(manifest)],
   ])
   // Engraved score excerpts (SVG + bar/beat map) are small and precached with the content.
@@ -88,9 +108,9 @@ export function collectContentOutput(file: string, castDir = defaultCastDir(file
       json.set(map.url, JSON.stringify(parsed.data))
     }
   })
-  // The validated cast (names, roles, aliases, voices, poses), for showing who speaks.
-  json.set('content/cast.json', JSON.stringify(appCast(cast)))
-  return { json, audioPaths, svgPaths, missing }
+  // The validated cast (names, roles, aliases, voices, poses, image paths and alt text), for showing who speaks.
+  json.set('content/cast.json', JSON.stringify(appCast(cast, publicDir ? (p) => publicFileVersion(publicDir, p) : undefined)))
+  return { json, audioPaths, svgPaths, missing, dropped }
 }
 
 /**
@@ -100,14 +120,17 @@ export function collectContentOutput(file: string, castDir = defaultCastDir(file
  */
 export function contentOutput(file: string, castDir?: string): Plugin {
   let base = '/'
+  let publicDir: string | undefined
   return {
     name: 'probe:content-output',
     configResolved(config) {
       base = config.base
+      publicDir = config.publicDir || undefined
     },
     generateBundle() {
-      const { json, audioPaths, svgPaths, missing } = collectContentOutput(file, castDir)
+      const { json, audioPaths, svgPaths, missing, dropped } = collectContentOutput(file, castDir, publicDir)
       for (const f of missing) this.warn(`audio file not found, left out of its pack: ${f}`)
+      for (const f of dropped) this.warn(`audio file not found, left out of the bundle (spoken instead): ${f}`)
       for (const [fileName, source] of json) this.emitFile({ type: 'asset', fileName, source })
       for (const [fileName, path] of svgPaths) this.emitFile({ type: 'asset', fileName, source: readFileSync(path, 'utf8') })
       for (const [fileName, path] of audioPaths) this.emitFile({ type: 'asset', fileName, source: readFileSync(path) })
@@ -117,7 +140,7 @@ export function contentOutput(file: string, castDir?: string): Plugin {
         const path = req.url?.split('?')[0] ?? ''
         if (!path.startsWith(`${base}content/`)) return next()
         const key = decodeURIComponent(path.slice(base.length))
-        const { json, audioPaths, svgPaths } = collectContentOutput(file, castDir)
+        const { json, audioPaths, svgPaths } = collectContentOutput(file, castDir, publicDir)
         if (json.has(key)) {
           res.setHeader('Content-Type', 'application/json')
           return res.end(json.get(key))

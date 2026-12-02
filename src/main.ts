@@ -6,6 +6,9 @@ import type { PackManifest } from './content/packs'
 import type { ContentBundle } from './content/schema'
 import { bindFeedbackToggles, browserFeedbackEnvironment, createFeedback, createFeedbackSettings } from './feedback/feedback'
 import { openLearnerRepository } from './learner/idb'
+import type { Cast } from './content/cast'
+import { createMediaRecorder } from './learn/conversation'
+import { createRewards } from './progress/checkpoint'
 import { mountSpeed } from './minigames/speed'
 import { mountPhrasebook } from './phrasebook/phrasebook'
 import { mountProgress } from './progress/progress'
@@ -27,13 +30,26 @@ const content = fetch(`${base}content/bundle.json`).then((response) => {
   return response.json() as Promise<ContentBundle>
 })
 const repo = openLearnerRepository()
-const syllabus = mountSyllabus({ root: $('syllabus'), win: window, content, repo })
 
 // Haptics and sound: one helper for every reward, following the Settings toggles.
-// Screens that play rewards are given `feedback`: the checkpoint, once it is mounted after a
-// lesson, gets `createRewards(feedback)`.
+// Screens that play rewards are given `feedback`: the checkpoint after a lesson gets
+// `createRewards(feedback)`.
 const feedbackSettings = createFeedbackSettings(repo)
 const feedback = createFeedback(browserFeedbackEnvironment(window), feedbackSettings.get)
+
+// The cast (precached with the content), for speaker names in conversations.
+const cast = fetch(`${base}content/cast.json`)
+  .then((response) => (response.ok ? (response.json() as Promise<Cast>) : undefined))
+  .catch(() => undefined)
+
+// Lessons play their exercises on the lesson screen, then show the checkpoint.
+const syllabus = mountSyllabus({
+  root: $('syllabus'),
+  win: window,
+  content,
+  repo,
+  lessons: { base, recorder: createMediaRecorder(), cast, rewards: createRewards(feedback) },
+})
 
 // Today: the goal, the next Learn lesson, a Speed drill and the reviews due.
 const today = mountToday({ root: $('today'), content, repo })
@@ -44,8 +60,9 @@ const phrasebook = mountPhrasebook({ root: $('phrasebook'), content, repo, base 
 // Progress: the speed metric, worked out from the attempts stored on the device.
 const progress = mountProgress({ root: $('progress'), repo })
 
-// Speed: the minigames, reading the same content bundle. Reached from Today.
-const speed = mountSpeed({ root: $('speed'), win: window, content })
+// Speed: the Speed drills and the minigames, reading the same content bundle. Reached from
+// Today. Drill answers are stored as attempts, so they show on Progress.
+const speed = mountSpeed({ root: $('speed'), win: window, content, repo, base })
 
 // App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, and hash routes.
 mountShell(document, window, (screen) => {

@@ -1,4 +1,6 @@
 import type { ContentBundle } from '../content/schema'
+import type { LearnerRepository } from '../learner/repository'
+import { SPEED_DRILLS, type SpeedDrill, type SpeedDrillContext, type SpeedDrillSession } from '../speed/drills'
 import { setLessonActive } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
 import { nestedPath, parseHash, type ScreenId } from '../shell/routes'
@@ -13,6 +15,14 @@ export interface SpeedOptions {
   win: Pick<NavWindow, 'location' | 'addEventListener'>
   content: Promise<ContentBundle>
   games?: readonly Minigame[]
+  /** The Speed drills, listed above the games; each shares the `#/speed/<id>` routes. */
+  drills?: readonly SpeedDrill[]
+  /** Where the drills store their answers as attempts. */
+  repo?: Promise<Pick<LearnerRepository, 'addAttempt'>>
+  /** App base URL, for the drills' audio clips and score files. Defaults to `/`. */
+  base?: string
+  /** Overrides for what the drills are given (e.g. `playAudio`, `fetchFn` in tests). */
+  drillOptions?: Partial<Pick<SpeedDrillContext, 'playAudio' | 'fetchFn'>>
   random?: () => number
   now?: () => number
   /** The reward hook, called once each time a round ends. */
@@ -28,9 +38,15 @@ const SCREEN: ScreenId = 'speed'
 export const speedHash = `#/${SCREEN}`
 export const gameHash = (id: string) => `${speedHash}/${encodeURIComponent(id)}`
 
+/** The route of a Speed drill: drills and games share `#/speed/<id>`. */
+export const drillHash = gameHash
+/** Today's hash: the start screen, as the tab bar links to it. */
+const todayHash = '#/'
+
 /**
- * The Speed screen (`#/speed`, reached from Today): every minigame, each playable in one
- * tap, and a game being played (`#/speed/<game id>`). The game reads the precached
+ * The Speed screen (`#/speed`, reached from Today): the Speed drills and every minigame,
+ * each playable in one tap, and a drill or game being played (`#/speed/<id>`). A drill's
+ * answers are stored as attempts through `repo`. The game reads the precached
  * content bundle, so it works offline. While a round is going the lesson is marked
  * active, so the reload prompt waits; leaving the screen stops the round.
  */
@@ -39,6 +55,10 @@ export function mountSpeed({
   win,
   content,
   games = MINIGAMES,
+  drills = SPEED_DRILLS,
+  repo,
+  base = '/',
+  drillOptions = {},
   random = Math.random,
   now = Date.now,
   onReward,
@@ -46,6 +66,7 @@ export function mountSpeed({
   const doc = root.ownerDocument
   let token = 0
   let run: MinigameRun | null = null
+  let drillSession: SpeedDrillSession | null = null
   let renderedHash: string | null = null
   // Whether Speed is the screen the shell is showing. Until it is, a hash change to
   // `#/speed…` is the shell's to handle: it then calls onScreen, which renders once.
@@ -71,27 +92,96 @@ export function mountSpeed({
   const stopRun = () => {
     run?.stop()
     run = null
+    drillSession?.stop()
+    drillSession = null
     setLessonActive(false)
   }
 
-  const listView = () => {
-    if (games.length === 0) {
-      root.replaceChildren(el('p', 'No games yet.'))
-    } else {
-      const list = el('ul', undefined, 'minigame-list')
-      list.setAttribute('aria-label', 'Games')
-      for (const game of games) {
-        const item = el('li')
-        const play = link(gameHash(game.id), 'Play', 'minigame-play')
-        // The name starts with the visible label, then adds the game (WCAG 2.5.3).
-        play.setAttribute('aria-label', `Play: ${game.title}`)
-        item.append(el('span', game.title, 'minigame-title'), ' ', el('span', game.description, 'minigame-description'), play)
-        list.append(item)
-      }
-      root.replaceChildren(el('p', 'Short bonus games. Each one is still practice.'), list)
+  const playList = (label: string, entries: readonly { id: string; title: string; description: string }[], className: string) => {
+    const list = el('ul', undefined, 'minigame-list')
+    list.setAttribute('aria-label', label)
+    for (const entry of entries) {
+      const item = el('li')
+      const play = link(gameHash(entry.id), 'Play', className)
+      // The name starts with the visible label, then adds the game (WCAG 2.5.3).
+      play.setAttribute('aria-label', `Play: ${entry.title}`)
+      item.append(el('span', entry.title, 'minigame-title'), ' ', el('span', entry.description, 'minigame-description'), play)
+      list.append(item)
     }
+    return list
+  }
+
+  const listView = (bundle: ContentBundle) => {
+    const playable = drills.filter((d) => d.available(bundle))
+    const drillPart = playable.length ? [el('h2', 'Drills'), playList('Drills', playable, 'minigame-play drill-play')] : []
+    const gamePart =
+      games.length === 0
+        ? [el('p', 'No games yet.')]
+        : [el('p', 'Short bonus games. Each one is still practice.'), playList('Games', games, 'minigame-play')]
+    if (drillPart.length) gamePart.unshift(el('h2', 'Games'))
+    root.replaceChildren(...drillPart, ...gamePart)
     setTitle()
     return null
+  }
+
+  const drillView = (drill: SpeedDrill, bundle: ContentBundle) => {
+    const h2 = el('h2', drill.title)
+    h2.tabIndex = -1
+    const area = el('div', undefined, 'minigame speed-drill')
+    root.replaceChildren(link(speedHash, 'All drills', 'minigame-up'), h2, area)
+    setTitle(drill.title)
+    // The drill couldn't start or failed part-way: say so, focused so it's announced.
+    const fail = (message: string) => {
+      drillSession = null
+      setLessonActive(false)
+      const note = el('p', message, 'speed-drill-error')
+      note.tabIndex = -1
+      const next = el('nav', undefined, 'speed-drill-next')
+      next.setAttribute('aria-label', 'After the drill')
+      next.append(link(speedHash, 'Back to Speed', 'today-action'), link(todayHash, 'Today', 'today-action'))
+      area.replaceChildren(note, next)
+      note.focus()
+    }
+    const play = async () => {
+      const mine = token
+      const learner = repo ? await repo.catch(() => undefined) : undefined
+      if (mine !== token) return
+      setLessonActive(true)
+      area.replaceChildren()
+      const board = el('div', undefined, 'speed-drill-board')
+      area.append(board)
+      try {
+        drillSession = drill.start({
+          root: board,
+          content: bundle,
+          repo: learner,
+          random,
+          base,
+          ...drillOptions,
+          onComplete: () => {
+            drillSession = null
+            setLessonActive(false)
+            // The drill shows its result; then where to go next.
+            const again = el('button', 'Play again', 'minigame-again')
+            again.type = 'button'
+            again.addEventListener('click', () => {
+              void play().then(() => h2.focus())
+            })
+            const next = el('nav', undefined, 'speed-drill-next')
+            next.setAttribute('aria-label', 'After the drill')
+            next.append(again, link(speedHash, 'Back to Speed', 'today-action'), link(todayHash, 'Today', 'today-action'))
+            area.append(next)
+          },
+          onError: (message) => {
+            if (mine === token) fail(message)
+          },
+        })
+      } catch {
+        fail('This drill couldn’t start.')
+      }
+    }
+    void play()
+    return h2
   }
 
   const gameView = (game: Minigame, bundle: ContentBundle) => {
@@ -135,7 +225,7 @@ export function mountSpeed({
   }
 
   const notFoundView = () => {
-    root.replaceChildren(el('p', 'That game isn’t available.'), link(speedHash, 'All games', 'minigame-up'))
+    root.replaceChildren(el('p', 'That drill or game isn’t available.'), link(speedHash, 'All drills and games', 'minigame-up'))
     setTitle()
     return null
   }
@@ -154,10 +244,11 @@ export function mountSpeed({
       const bundle = await content
       if (mine !== token) return
       const [id] = nestedPath(win.location.hash)
-      if (id === undefined) target = listView()
+      if (id === undefined) target = listView(bundle)
       else {
+        const drill = drills.find((d) => d.id === id && d.available(bundle))
         const game = games.find((g) => g.id === id)
-        target = game ? gameView(game, bundle) : notFoundView()
+        target = drill ? drillView(drill, bundle) : game ? gameView(game, bundle) : notFoundView()
       }
     } catch {
       if (mine !== token) return
@@ -196,7 +287,7 @@ export function mountSpeed({
       shown = false
       token++
       renderedHash = null
-      if (run) stopRun()
+      if (run || drillSession) stopRun()
       return Promise.resolve()
     },
   }

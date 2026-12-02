@@ -1,0 +1,32 @@
+{
+  "id": "feed-post-12",
+  "number": 12,
+  "status": "completed_needs_user_review",
+  "ratio": "1:1",
+  "username": "nico",
+  "caption": "Eine Tür, zwei Menschen, erstaunlich viele Möglichkeiten. #Regie",
+  "openingTaskId": "f840071f-8f21-4842-be0e-01a30d0a04ab",
+  "videoTaskId": "acb93d29-0402-4499-bb99-31725647aebc",
+  "audioMasterRef": "3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3",
+  "durationSeconds": 9.36,
+  "requestedVideoSeconds": 10,
+  "imageReview": "Canonical cast, style, scene and readable faces checked before animation",
+  "finalAudioPlan": "Remux the original assigned-voice dialogue-master.wav after rendering",
+  "video": "video.mp4",
+  "technicalChecks": {
+    "number": 12,
+    "file": "video.mp4",
+    "bytes": 1032944,
+    "gitBlobSha": "71679e35761deb28e5696c8b0f1c245fbbfc5771",
+    "width": 960,
+    "height": 960,
+    "durationSeconds": 10.042,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sampleRate": 24000,
+    "channels": 1,
+    "audioSource": "Original assigned GCP dialogue, normalized with project settings; generated soundtrack replaced",
+    "encoding": "H.264 CRF20 slow, yuv420p, AAC96k mono24k, faststart"
+  },
+  "visualReview": "Sampled frames inspected for identity, scene stability and conversational performance. Complete user playback review and precise phoneme alignment remain separate."
+}

@@ -1,0 +1,51 @@
+{
+  "openingImage": {
+    "tool": "generate_image",
+    "model": "nano-banana-pro",
+    "ratio": "1:1",
+    "imageSize": "1K",
+    "outputFormat": "png",
+    "referenceImages": [
+      {
+        "tag": "nico",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/nico-neutral.png"
+      },
+      {
+        "tag": "mira",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/mira-neutral.png"
+      }
+    ],
+    "promptText": "A single square 1:1 illustration, composed as the opening shot of a candid phone recording of an opera staging rehearsal. Use @nico and @mira as exact character identity and drawing-style references. Preserve their faces, skin colours, hair, clothes, accessories, proportions and flat block-colour cartoon style with clean charcoal outlines. Nico is a lanky light-olive adult with messy dark hair, round dark glasses, plum jacket, coral scarf, teal trousers, one oversized mustard pencil and a tiny cream rehearsal notebook. Mira is a young Black soprano with dark brown skin, a large dark bun, gold stud earrings, coral rehearsal top, mustard scarf, teal wide trousers, cream trainers, holding her plum vocal score. Exactly these two principal characters. Nico stands at the viewer's left and Mira at the viewer's right, both faces clearly readable in three-quarter view as they turn towards each other. Medium-wide two-shot, comfortably full bodies with generous headroom, expressive faces large enough to animate dialogue. They are on a wooden opera rehearsal stage seen from the auditorium: floorboards, a simple closed upstage door, a single wooden rehearsal chair further back, a few subtle tape marks, dark teal side curtains, a suggestion of the auditorium along the bottom edge. Warm rehearsal work lights, everyday practical atmosphere. Both are standing still before giving and receiving a staging instruction. Nico is about to speak and the oversized pencil is lowered; Mira looks attentive with a slightly questioning expression. Natural resting mouths at the opening frame; talking mouth articulation will be allowed in the later animation. Keep the physical route to the upstage door legible. Rich but restrained illustrated theatre setting, clear composition and readable silhouettes. Do not render captions, text, logos, social-media UI, labels, speech bubbles, floating symbols or extra people. Keep the artwork flat and graphic, without photoreal textures or 3D rendering.",
+    "taskId": "a352a05a-9a66-4d11-bd24-583b6f76b42e"
+  },
+  "video": {
+    "tool": "generate_video",
+    "model": "seedance-2.5",
+    "ratio": "1:1",
+    "resolution": "720p",
+    "duration": 11,
+    "generateAudio": true,
+    "referenceImages": [
+      {
+        "taskId": "a352a05a-9a66-4d11-bd24-583b6f76b42e",
+        "tag": "scene"
+      },
+      {
+        "tag": "nico",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/nico-neutral.png"
+      },
+      {
+        "tag": "mira",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/mira-neutral.png"
+      }
+    ],
+    "referenceAudio": [
+      {
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/7c484f1619f737f421b5f31cb54fa052e54023bd/docs/feed/pilot-01/audio/dialogue.mp3",
+        "durationSeconds": 10.4
+      }
+    ],
+    "promptText": "Animate the square composition in @scene as a single candid opera rehearsal post, preserving exactly this flat illustrated stage, the warm work lighting, clean charcoal outlines, colours, props and both characters. @nico and @mira confirm the same identities; do not add copies of the characters. Nico is at SCREEN LEFT (light olive skin, messy dark hair, round glasses, plum jacket, coral scarf, enormous mustard pencil and tiny notebook). Mira is at SCREEN RIGHT (Black woman, dark brown skin, large bun, coral top, mustard scarf, teal trousers, plum score). Remain a 1:1 medium-wide two-shot throughout. The reference AUDIO is the complete German dialogue in the two correct assigned voices; use its exact words, speaker order and timing. Match the speaking mouths to the actual supplied audio. Dialogue and mouth articulation are intentional. Never give Mira Nico's line or vice versa. Small natural 2D talking-mouth shapes; do not morph the faces or turn the artwork into photorealistic or 3D animation. TIMELINE based on the reference audio: 0.00–0.35: brief attentive settle. 0.35–2.91: NICO at left says 'Mira, nach links hinten, bitte.' A small purposeful pencil-hand gesture. Mira listens silently. 3.21–4.97: MIRA at right asks 'Vom Publikum aus?' A curious eyebrow lift and slight head tilt towards Nico. Nico listens with mouth still. 5.27–9.75: NICO at left replies 'Nein, von Ihnen aus. Ben braucht den Weg zur Tür frei.' A gentle small head shake on 'Nein', then one restrained explanatory pencil gesture. Friendly precise direction, not anger. Mira listens silently, then shows understanding with one tiny nod. 9.75–11.00: settle and briefly hold the two personalities. Both characters stay in their original positions; finish before Mira carries out the instruction. The upstage doorway, rehearsal chair and floor marks stay stable. Nobody enters through the door. Keep one pencil, one notebook and one score, with hands and props consistent. Use subtle eyes, eyebrows and body acting, without repeated bouncing. Camera stays in the auditorium, no cuts, pans, zooms, reframing or new angles. No subtitles, captions, logos, social interface, symbols, labels or speech bubbles. No additional dialogue, singing, music, applause or audience voices. Preserve the intelligible supplied German dialogue, its two distinct voices and pauses.",
+    "taskId": "71253ae0-9507-4b5b-93a2-3b5598a449e2"
+  }
+}

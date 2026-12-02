@@ -1,0 +1,151 @@
+/**
+ * The Speed drills that the Speed screen lists next to the minigames and Today's Speed card
+ * offers: the listening drill and Find the place. Each is built from the content bundle and
+ * mounted at `#/speed/<drill id>`, the same route shape as the minigames.
+ */
+import type { ContentBundle, VocabItem } from '../content/schema'
+import { createAudioPlayer, type PlayAudio } from '../learn/first-exposure'
+import type { LearnerRepository } from '../learner/repository'
+import { keepInAudioCache } from '../offline/audio-packs'
+import { LISTENING_DRILL_ANSWERS } from '../today/goals'
+import { loadExcerpt, renderFindThePlaceDrill, type LoadedExcerpt } from './find-the-place'
+import { renderListeningDrill } from './listening-drill'
+
+/** The parts of the content bundle the drills are built from. */
+export type DrillContent = Pick<ContentBundle, 'vocab' | 'lines' | 'audio' | 'scores'>
+
+export interface SpeedDrillContext {
+  /** The element the drill renders into. */
+  root: HTMLElement
+  content: DrillContent
+  /** Where each answer is stored as an attempt. */
+  repo?: Pick<LearnerRepository, 'addAttempt'>
+  random: () => number
+  /** App base URL (`import.meta.env.BASE_URL`), for audio clips and score files. */
+  base: string
+  /** Fetches a score excerpt's files; defaults to `fetch`. */
+  fetchFn?: (url: string) => Promise<Response>
+  /** Plays a phrase; defaults to the bundle's clips with the speech fallback. */
+  playAudio?: PlayAudio
+  /** Called once when the drill has finished and shown its result. */
+  onComplete(): void
+  /** Called once if the drill fails after it started (e.g. its score can't be loaded). */
+  onError(message: string): void
+}
+
+export interface SpeedDrillSession {
+  /** Stops timers and audio, e.g. when the learner leaves mid-drill. */
+  stop(): void
+}
+
+export interface SpeedDrill {
+  /** Stable id, used in the route `#/speed/<id>`. Never change it once published. */
+  id: string
+  title: string
+  description: string
+  /** Whether the bundle has enough content to play the drill. */
+  available(content: Partial<DrillContent>): boolean
+  /** Starts the drill. Throws if it can't start. */
+  start(ctx: SpeedDrillContext): SpeedDrillSession
+}
+
+/** Phrases per listening drill: one drill towards Today's listening goal. */
+export const LISTENING_DRILL_PHRASES = LISTENING_DRILL_ANSWERS
+
+/** Fisher–Yates shuffle with an injectable random source. */
+function shuffle<T>(values: readonly T[], random: () => number): T[] {
+  const out = [...values]
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
+
+/**
+ * The phrases a listening drill can play: the bundle's vocab phrases and its spoken lines
+ * (e.g. the Inspizient's calls), each as a phrase with its own audio clip.
+ */
+export function listeningPool({ vocab = [], lines = [] }: Partial<DrillContent>): VocabItem[] {
+  const phrases = vocab.filter((v) => v.partOfSpeech === 'phrase')
+  const spoken = lines.map(
+    (line): VocabItem => ({ id: line.id, de: line.de, en: [line.en], partOfSpeech: 'phrase', audioId: line.audioId }),
+  )
+  return [...phrases, ...spoken]
+}
+
+/** Engraved score excerpts, the ones Find the place can show. */
+const engraved = ({ scores = [] }: Partial<DrillContent>) => scores.filter((s) => s.svg && s.map)
+
+export const listeningDrill: SpeedDrill = {
+  id: 'listening',
+  title: 'Listening drill',
+  description: 'Hear a rehearsal phrase and pick its meaning against the clock.',
+  // Four distinct meanings are needed for the options.
+  available: (content) => new Set(listeningPool(content).map((p) => p.en[0].trim().toLowerCase())).size >= 4,
+  start(ctx) {
+    const pool = listeningPool(ctx.content)
+    const items = shuffle(pool, ctx.random).slice(0, LISTENING_DRILL_PHRASES)
+    const player = ctx.playAudio
+      ? null
+      : createAudioPlayer({ clips: ctx.content.audio, base: ctx.base, onPlayed: (url) => void keepInAudioCache(url) })
+    const drill = renderListeningDrill(ctx.root, {
+      items,
+      distractors: pool,
+      playAudio: ctx.playAudio ?? player!,
+      repo: ctx.repo,
+      random: ctx.random,
+      onComplete: () => ctx.onComplete(),
+    })
+    return {
+      stop() {
+        drill.destroy()
+        player?.stop()
+      },
+    }
+  },
+}
+
+export const findThePlaceDrill: SpeedDrill = {
+  id: 'find-the-place',
+  title: 'Find the place',
+  description: 'Hear where the conductor wants to start and tap that bar.',
+  available: (content) => engraved(content).length > 0,
+  start(ctx) {
+    const scores = engraved(ctx.content)
+    if (scores.length === 0) throw new Error('No engraved score excerpt')
+    const score = scores[Math.min(scores.length - 1, Math.floor(ctx.random() * scores.length))]
+    const doc = ctx.root.ownerDocument
+    const loading = doc.createElement('p')
+    loading.textContent = 'Loading the score…'
+    ctx.root.replaceChildren(loading)
+    let stopped = false
+    let drill: { destroy(): void } | null = null
+    loadExcerpt(score, ctx.base, ctx.fetchFn).then(
+      (excerpt: LoadedExcerpt) => {
+        if (stopped) return
+        ctx.root.replaceChildren()
+        drill = renderFindThePlaceDrill(ctx.root, {
+          score,
+          excerpt,
+          repo: ctx.repo,
+          random: ctx.random,
+          onComplete: () => ctx.onComplete(),
+        })
+      },
+      () => {
+        if (stopped) return
+        ctx.onError('The score couldn’t be loaded.')
+      },
+    )
+    return {
+      stop() {
+        stopped = true
+        drill?.destroy()
+      },
+    }
+  },
+}
+
+/** Every Speed drill, in the order the Speed screen lists them. */
+export const SPEED_DRILLS: readonly SpeedDrill[] = [listeningDrill, findThePlaceDrill]

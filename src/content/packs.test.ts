@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildPackManifest, contentUrl, trackAudioIds } from './packs'
+import { buildPackManifest, contentUrl, trackAudioIds, withAvailableAudio } from './packs'
 import type { ContentBundle } from './schema'
 
 const bundle: ContentBundle = {
@@ -96,6 +96,30 @@ describe('buildPackManifest', () => {
   it('counts a file shared by two clips once', () => {
     const shared = { ...bundle, audio: bundle.audio.map((a) => (a.id === 'a.hallo' ? { ...a, file: 'audio/probe.mp3' } : a)) }
     expect(buildPackManifest(shared, (f) => sizes[f]).manifest.packs[0].bytes).toBe(1000)
+  })
+})
+
+describe('withAvailableAudio', () => {
+  const withScenes: ContentBundle = {
+    ...bundle,
+    stories: [{ id: 's.a', title: 'Story', paragraphs: ['Text.'], audioId: 'a.missing', questions: [{ prompt: 'Q?', kind: 'short', answers: ['A'] }] }],
+    lines: [{ id: 'line.a', speaker: 'Inspizient', de: 'Bitte!', en: 'Please!', audioId: 'a.missing' }],
+  }
+  const available = withAvailableAudio(withScenes, (f) => sizes[f] !== undefined)
+
+  it('drops clips whose file is not in the build and clears every reference to them', () => {
+    expect(available.audio.map((a) => a.id)).toEqual(['a.probe', 'a.muss', 'a.hallo'])
+    expect(available.vocab.map((v) => v.audioId)).toEqual(['a.probe', undefined, undefined])
+    expect('audioId' in available.vocab[1]).toBe(false)
+    expect(available.stories[0].audioId).toBeUndefined()
+    expect(available.lines[0].audioId).toBeUndefined()
+    expect(available.grammar[0].examples.map((e) => e.audioId)).toEqual(['a.muss', 'a.probe'])
+    expect(available.conversations[0].audioId).toBe('a.hallo')
+  })
+
+  it('leaves the source bundle unchanged, and returns it as is when every clip is available', () => {
+    expect(withScenes.vocab[1].audioId).toBe('a.missing')
+    expect(withAvailableAudio(bundle, () => true)).toBe(bundle)
   })
 })
 

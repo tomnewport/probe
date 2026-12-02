@@ -1,0 +1,114 @@
+{
+  "id": "scenic-moon-alex-nico-001",
+  "title": "The moon is in place",
+  "family": "scene",
+  "mood": "triumphant",
+  "setting": "scene_dock",
+  "characters": [
+    {
+      "characterId": "alex",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "deadpan closed half-smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "nico",
+      "role": "reactor",
+      "comicFoil": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "pleased closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "alex",
+  "reactor": "nico",
+  "action": "Alex rolls the solid crescent moon a short distance neatly onto its taped mark, stops it and gives one small satisfied thumbs-up. Nico makes one delighted compact fist pump with their free hand, pencil staying down. Hold the successfully placed moon.",
+  "extras": "No additional people; the complete scene dock supplies context.",
+  "keyframeTaskId": "ba1e5061-5f6a-47d1-b026-634e47592abe",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "59dbb057-44a3-48c6-8f0e-391d19c49f90",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Alex rolls the solid crescent moon a short distance neatly onto its taped mark, stops it and gives one small satisfied thumbs-up. Nico makes one delighted compact fist pump with their free hand, pencil staying down. Hold the successfully placed moon.\nMOUTHS: alex has deadpan closed half-smile; nico has pleased closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: No additional people; the complete scene dock supplies context.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "scenic-moon-alex-nico-001.webm",
+  "compatibleVideo": "scenic-moon-alex-nico-001.mp4",
+  "poster": "scenic-moon-alex-nico-001-poster.png",
+  "keyframe": "scenic-moon-alex-nico-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "b9d73e1f040998844be4fd181441491a8ac8ff78f4ee1f75d263aede8625a4cf"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps; motion followed by a whole-frame final hold",
+    "motionEndMs": 3000,
+    "paddedFrames": 0,
+    "particleLayer": [
+      {
+        "motif": "bolt",
+        "x": 0.46,
+        "y": 0.65,
+        "startMs": 1800,
+        "durationMs": 600
+      },
+      {
+        "motif": "bolt",
+        "x": 0.51,
+        "y": 0.57,
+        "startMs": 1950,
+        "durationMs": 550
+      }
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+  },
+  "hashes": {
+    "webmSha256": "5a73973f1364fd96bc2311158e12bb59550b7b1b2b498cf7740167ceb0cc921a",
+    "mp4Sha256": "292f11093a7feef27da321942dde58bc8cf259071bbbd55cb461081bb3f911d5",
+    "posterSha256": "6fd34ab18d343cbed40d3b197f3910729dad9cc770830cd8fea4586b704cebc7",
+    "keyframeSha256": "d0ed655ecd39cded93b6b3c1b6c49c512354fc1eb8c8bce336fb59aa8617ae4e"
+  },
+  "characterReferences": [
+    {
+      "characterId": "alex",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/alex-neutral.png"
+    },
+    {
+      "characterId": "nico",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/nico-neutral.png"
+    }
+  ],
+  "observedAction": "Alex rolls the crescent moon onto its stage mark, gives a thumbs-up and Nico answers with a compact fist pump."
+}

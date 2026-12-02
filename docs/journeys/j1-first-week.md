@@ -1,0 +1,34 @@
+# J1: A new singer's first session and next day (MVP)
+
+**Learner:** a singer about to start at a German house, on an Android phone, who has never opened Probe. Default settings (30 minutes a day), no audio packs downloaded.
+
+**Promise being tested:** open the app, learn something in one tap, see that it counted, get some speed practice, and come back tomorrow to reviews that keep it. All of it offline once loaded.
+
+**Test:** [`e2e/j1-first-week.spec.ts`](../../e2e/j1-first-week.spec.ts). Runs at 390×844 and 1280×800. The clock is fixed so "tomorrow" can be tested; answers are found the way a learner would, by choosing an option or "I don't know" and remembering what is revealed, so the test doesn't depend on particular content.
+
+## Steps
+
+| # | The learner… | …and sees | Delivered by |
+| --- | --- | --- | --- |
+| 1 | Opens the app for the first time | Today, with today's goal, a Learn card offering the first lesson (Ankommen · "At the stage door"), a Speed drill card and a Reviews card. No errors. | #14, #20, #21 ✅ |
+| 2 | Taps Start on the Learn card | The lesson's exercises, not a placeholder: a "New word" card for each unseen word, then typed cards | **#119** |
+| 3 | Works through every card, including some wrong answers | Wrong answers show the right one and come back later; the lesson ends when every card is right | #23, #24, #26 ✅ wired by **#119** |
+| 4 | Finishes the lesson | The checkpoint: "Lesson complete", today's goal moved on, and the next lesson ("Signing in") offered | #57 ✅ wired by **#119** |
+| 5 | Taps the next lesson, then goes back to Today | The conversation lesson starts. Today now offers "Signing in" and the goal shows one lesson done; the Syllabus shows 1 of 8 Ankommen lessons done | **#119** |
+| 6 | Taps the Speed drill card on Today and plays the drill to the end | A drill starts in one tap, ends with a result and links back to Today; the Progress screen's Speed chart now has data | #35, #43 ✅ wired by #120 ✅ |
+| 7 | Loses signal and reopens the app | Today and the lesson they were on still load and work from the cache | #13, #14 ✅ |
+| 8 | Comes back the next day | The Reviews card shows reviews due, starts them in one tap, and clearing them counts towards the day's goal | #25 ✅ wired by **#123** |
+| 9 | Keeps going through Ankommen | Every lesson can be completed or is skipped over, so Today never gets stuck on a lesson it can't play (the 8th Ankommen lesson is a story, which has no player before #32) | **#124** |
+
+Step 9 is checked by unit tests in #124 rather than in this test, because reaching the 8th lesson through the UI would make the test long and slow.
+
+## Walked against `main` on 2 Dec 2026 (2f9b44d)
+
+- Steps 1 and 7 pass.
+- Step 2: the lesson screen says "The exercises for this lesson aren't available yet." (#119)
+- Step 6: Today's Speed card says "Speed drills are coming."; the Speed screen has only Weg zur Bühne. (#120)
+- Step 8: Today's Reviews card will say "Review sessions are coming." once anything is due. No issue covered this. Filed #123.
+- Step 9: with #119 as written, the story lesson `ankommen.hoeren` shows "coming soon" and can never be completed, so Today's Learn card and the checkpoint would offer it forever and Ankommen could never reach 100%. Filed #124.
+- Not a gap but worth knowing: on a first visit with no reviews due, "Clear due reviews" already counts as done, so the goal reads "1 of 8 done" before the learner has done anything.
+- Styling (#121) isn't checked by this journey; the tester's screenshots cover it.
+- The test's lesson driver (`playLesson`) was checked against the real flashcard renderer (first-exposure and typed cards, with "I don't know" and requeues) in a throwaway harness, so step 3 should pass once #119 mounts it. The Speed drill driver (`playDrill`) plays whichever drill Today's Speed card offers, by choosing the first option; step 6 runs since #120.

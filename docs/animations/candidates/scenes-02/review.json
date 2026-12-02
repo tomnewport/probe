@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "batchId": "reward-scenes-02",
+  "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval.",
+  "runtimeApproved": false,
+  "scenes": [
+    {
+      "id": "curtain-call-mira-ben-001",
+      "sourceTaskId": "47ce9961-6bc3-4cc0-a25e-d22b5666825d",
+      "observed": "Mira springs upward and the pair raise their joined hands; Ben adds a proud fist pump, then they hold their shared triumph.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "notes": [
+        "The export holds the complete closed-mouth tableau after 2.25 seconds. The discarded source tail opens Mira's mouth; no body or mouth pixels were redrawn."
+      ]
+    },
+    {
+      "id": "scenic-moon-alex-nico-001",
+      "sourceTaskId": "59dbb057-44a3-48c6-8f0e-391d19c49f90",
+      "observed": "Alex rolls the crescent moon onto its stage mark, gives a thumbs-up and Nico answers with a compact fist pump.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed",
+      "notes": []
+    },
+    {
+      "id": "final-cutoff-vera-toni-001",
+      "sourceTaskId": "c3ee203d-3628-4107-b98b-8e29eec1d164",
+      "observed": "Vera gives a decisive cutoff; Toni gathers the score, briefly closes it and finishes with a clear thumbs-up.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "notes": [
+        "The score briefly reopens before the thumbs-up; this is recorded as a variation of the intended final closed-book beat."
+      ]
+    },
+    {
+      "id": "flowers-ines-berger-001",
+      "sourceTaskId": "01b795b0-bb20-44af-b988-3487c20034a5",
+      "observed": "Berger presents the bouquet; Ines gives a small delighted fist pump and receives the flowers against her clipboard.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed",
+      "notes": []
+    },
+    {
+      "id": "house-open-karl-klose-001",
+      "sourceTaskId": "5055d2db-a87d-42df-a1ed-dc938c2b0572",
+      "observed": "Karl gives an exuberant welcoming flourish outside the full house; Frau Klose steps forward and answers with a thumbs-up.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "notes": [
+        "The rope remains across the doorway, so the selected clip reads as a welcoming flourish and approval rather than physically unclipping the barrier."
+      ]
+    },
+    {
+      "id": "horned-helmet-designer-mira-001",
+      "sourceTaskId": "7b0f9e58-3f26-47e6-9fb8-9d8d0c552102",
+      "observed": "The costume designer pulls away the cloth to reveal a horned opera helmet; Mira slowly facepalms at the cliché while the designer stays pleased.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "notes": [
+        "The revealed helmet is pale ivory rather than the original gold brief; the horned-helmet reveal and facepalm are clear."
+      ]
+    },
+    {
+      "id": "no-snacks-ines-alex-001",
+      "sourceTaskId": "a0438cae-1e8a-4901-aac6-7d946ebd8623",
+      "observed": "Ines points firmly at the sandwich; tiny Alex slips on the peel inside her thought bubble, and real Alex sheepishly hides the sandwich behind their back.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "notes": [
+        "The miniature performer falls onto their side rather than sitting upright; it remains a harmless imagined stage mishap."
+      ]
+    },
+    {
+      "id": "quick-change-ben-nico-001",
+      "sourceTaskId": "f4335747-63e1-421c-a871-8798a268886e",
+      "observed": "Ben stretches comfortably in his vest and boxers; Nico turns away and lifts the notebook to shield their view.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "notes": [
+        "Nico's pencil settles by the notebook during the shield gesture rather than remaining down at their side."
+      ]
+    },
+    {
+      "id": "triangle-vera-toni-001",
+      "sourceTaskId": "c8353920-173b-47a5-9d9f-80d766d8873d",
+      "observed": "Vera gives an outsized conducting flourish; Toni herself answers with one tiny triangle tap and Vera holds a dry sideways look.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "notes": [
+        "A corrective take replaces the first render, which incorrectly had Vera touch the triangle."
+      ]
+    },
+    {
+      "id": "encore-berger-karl-001",
+      "sourceTaskId": "9a54f7c5-fc06-4c83-aff8-f36822c7ed51",
+      "observed": "Berger keeps applauding towards the closed curtain in the empty auditorium; Karl pauses with his broom and gives him a patient raised eyebrow.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed",
+      "notes": []
+    },
+    {
+      "id": "zauberflote-mira-toni-001",
+      "sourceTaskId": "c63b7991-2b39-49a2-8ed0-ee92626f141d",
+      "observed": "Mira as the Queen of the Night stamps and points with an enormous starry-cape flourish; Toni as Pamina clasps her heart and leans theatrically away.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "notes": [
+        "The selected corrective take keeps both mouths closed in the inspected sequence; the earlier open-mouth take is retained only in generation history."
+      ]
+    },
+    {
+      "id": "walkuere-ben-ines-001",
+      "sourceTaskId": "bc24cdc6-52db-49a9-bd76-5d9cf67222c6",
+      "observed": "Ben as Wotan sweeps and plants his spear; a grand ring of stage fire rises around Ines's rock while she sleeps as Brünnhilde.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "notes": [
+        "The spear tip briefly extends above the frame during the largest flourish; the fire and stage remain theatrical."
+      ]
+    },
+    {
+      "id": "lohengrin-nico-klose-001",
+      "sourceTaskId": "26777f1f-0056-448d-83b5-92b7cb7b6737",
+      "observed": "Nico as Lohengrin glides in behind a white swan, greets Elsa with a grand cape billow, and Frau Klose responds with an extravagant hand-to-brow swoon.",
+      "castAndSetting": "sampled_frame_sequence_reviewed",
+      "mouths": "closed_in_sampled_frames",
+      "story": "reviewed_variation",
+      "notes": [
+        "A corrective take replaces the cheering open-mouth version. Visual role casting does not assign or generate an opera singing voice."
+      ]
+    }
+  ]
+}

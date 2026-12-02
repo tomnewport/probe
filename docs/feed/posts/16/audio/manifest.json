@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-16",
+  "number": 16,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "mira",
+      "de": "Heute Klavierhauptprobe: Kostüm und Maske wie zur Vorstellung. Die Perücke setze ich aber erst kurz vor meinem Auftritt auf. Bis dahin genießen wir die Bewegungsfreiheit.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 1,
+      "key": "7d28617919ec159483405264ee8681b00d3c5cdcfaf682c83de3edf5c6dcc2e0",
+      "file": "01-mira.wav"
+    }
+  ]
+}
