@@ -1,0 +1,32 @@
+{
+  "id": "feed-post-20",
+  "number": 20,
+  "status": "completed_needs_user_review",
+  "ratio": "1:1",
+  "username": "maestra_vera",
+  "caption": "Sehr gut heute! 🎶 #Sitzprobe",
+  "openingTaskId": "20da0f2f-5e3e-4074-9e19-6187c5842c3d",
+  "videoTaskId": "c079747e-bb52-4af6-8dc2-7acd9232ef44",
+  "audioMasterRef": "3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3",
+  "durationSeconds": 10.36,
+  "requestedVideoSeconds": 11,
+  "imageReview": "Canonical cast, style, scene and readable faces checked before animation",
+  "finalAudioPlan": "Remux the original assigned-voice dialogue-master.wav after rendering",
+  "video": "video.mp4",
+  "technicalChecks": {
+    "number": 20,
+    "file": "video.mp4",
+    "bytes": 1132159,
+    "gitBlobSha": "d1a90e4dfe47a5752ac045304f7109d76155b741",
+    "width": 960,
+    "height": 960,
+    "durationSeconds": 11.042,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sampleRate": 24000,
+    "channels": 1,
+    "audioSource": "Original assigned GCP dialogue, normalized with project settings; generated soundtrack replaced",
+    "encoding": "H.264 CRF20 slow, yuv420p, AAC96k mono24k, faststart"
+  },
+  "visualReview": "Sampled frames inspected for identity, scene stability and conversational performance. Complete user playback review and precise phoneme alignment remain separate."
+}

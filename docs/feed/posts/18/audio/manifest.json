@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-18",
+  "number": 18,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "mira",
+      "de": "Bleibt die Premiere am Freitag?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 1,
+      "key": "bf1b080ed242c6fdab5fcc8b5302644d91bd93d234f44ff86936c84bf3452ad6",
+      "file": "01-mira.wav"
+    },
+    {
+      "characterId": "ines",
+      "de": "Sie ist jetzt am Sonntag. Bereits gekaufte Karten gelten automatisch für den neuen Termin.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Erinome"
+      },
+      "turn": 2,
+      "key": "f4bd36f92d07319a6982f2b6d72e122338d2b56654965cb247aa3159d1f43bc3",
+      "file": "02-ines.wav"
+    },
+    {
+      "characterId": "mira",
+      "de": "Also nichts umtauschen?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 3,
+      "key": "1f98d5250f154c114c2f1437e374411858859eb013ac8b82adfb4e6c1fb7b54d",
+      "file": "03-mira.wav"
+    },
+    {
+      "characterId": "ines",
+      "de": "Genau.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Erinome"
+      },
+      "turn": 4,
+      "key": "343c98f69e3a4392ac3770a17a10e560116e0bec9053fa437d60fa6f8afe49c6",
+      "file": "04-ines.wav"
+    }
+  ]
+}

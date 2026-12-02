@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-11",
+  "number": 11,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "mira",
+      "de": "Luft nach ‚Nacht‘?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 1,
+      "key": "72cbb65bcb7853a6c3fac0488131d6b417e8ce44a7773700d417c501bfee1ee1",
+      "file": "01-mira.wav"
+    },
+    {
+      "characterId": "maestra-vera",
+      "de": "Erst nach ‚Sterne‘. Und zum Ende leiser werden, nicht langsamer.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Kore"
+      },
+      "turn": 2,
+      "key": "f2a513bc656a28f46ca23686689e03c915216a455e1d5447dc4419e3178ba942",
+      "file": "02-maestra-vera.wav"
+    },
+    {
+      "characterId": "mira",
+      "de": "Das Tempo bleibt?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 3,
+      "key": "acaff619da8ced688ebb570c9c7e42e1a3ee718acf564070798198d8b20540d1",
+      "file": "03-mira.wav"
+    },
+    {
+      "characterId": "maestra-vera",
+      "de": "Genau.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Kore"
+      },
+      "turn": 4,
+      "key": "cdc75eeaaa81aa1ae1f3859f4d3a028c9fb5c81d9c00132e5aa1a841dc99edd2",
+      "file": "04-maestra-vera.wav"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "feed-post-20",
+  "number": 20,
+  "sourceCommit": "7e82d740333c5fb02d571f59b67372cf2c68a979",
+  "durationSeconds": 10.36,
+  "videoDurationSeconds": 11,
+  "sampleRate": 24000,
+  "ratio": "1:1",
+  "dialogue": [
+    {
+      "characterId": "ben",
+      "de": "Also langsamer?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 1,
+      "key": "abd525dff2368d04d0b40350f31d98646cdcd0f7d49b6c87895b50abc4a74467",
+      "file": "01-ben.wav",
+      "startSeconds": 0.35,
+      "endSeconds": 2.19
+    },
+    {
+      "characterId": "maestra-vera",
+      "de": "Nein, deutlicher. Und die letzte Silbe kürzer, nicht lauter.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Kore"
+      },
+      "turn": 2,
+      "key": "3cc525211d565b22844223ba6d24b3cee7b3bb63293c9242853ef75bccc781cd",
+      "file": "02-maestra-vera.wav",
+      "startSeconds": 2.49,
+      "endSeconds": 7.49
+    },
+    {
+      "characterId": "ben",
+      "de": "Das ist erschreckend präzise.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 3,
+      "key": "5837810057819f83be1f6b7c00da859cb91e47eb869c29a6b33baccda2eedaab",
+      "file": "03-ben.wav",
+      "startSeconds": 7.79,
+      "endSeconds": 9.71
+    }
+  ],
+  "audioSource": "Original assigned GCP voices; no voice substitution"
+}

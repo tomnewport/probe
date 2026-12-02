@@ -1,0 +1,51 @@
+{
+  "id": "feed-post-04",
+  "number": 4,
+  "sourceCommit": "7e82d740333c5fb02d571f59b67372cf2c68a979",
+  "durationSeconds": 10.8,
+  "videoDurationSeconds": 11,
+  "sampleRate": 24000,
+  "ratio": "1:1",
+  "dialogue": [
+    {
+      "characterId": "maestra-vera",
+      "de": "Zwei nach zwölf, bitte.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Kore"
+      },
+      "turn": 1,
+      "key": "90d653e5403736b9ae5b8f1be463370d0840e689e5699d00ab593e60fea0f6d4",
+      "file": "01-maestra-vera.wav",
+      "startSeconds": 0.35,
+      "endSeconds": 1.9899999999999998
+    },
+    {
+      "characterId": "ben",
+      "de": "Takt vierzehn?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 2,
+      "key": "1c60bbc0a24d9d3afc15a36b3b22450af6f0eb90532db47be2da4c46f610bc9f",
+      "file": "02-ben.wav",
+      "startSeconds": 2.29,
+      "endSeconds": 4.13
+    },
+    {
+      "characterId": "maestra-vera",
+      "de": "Nein, zwei Takte nach Ziffer zwölf. Und zunächst nur die tiefen Stimmen.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Kore"
+      },
+      "turn": 3,
+      "key": "77dce15896c027b7a1e563c81e88c4593d38d9d0ec99a72f2adfd522cb41ba10",
+      "file": "03-maestra-vera.wav",
+      "startSeconds": 4.43,
+      "endSeconds": 10.149999999999999
+    }
+  ],
+  "audioSource": "Original assigned GCP voices; no voice substitution"
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-08",
+  "number": 8,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "mira",
+      "de": "Ich bin nach dem Tenor dran?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 1,
+      "key": "37583486a2f53cf1224af2636724a38a317a27d7c320532b87da71e46e9b8549",
+      "file": "01-mira.wav"
+    },
+    {
+      "characterId": "ben",
+      "de": "Ja, vor der Mezzosopranistin.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 2,
+      "key": "fceac62f9f80774dc4b0d602d2b4035e785a133e9b627e4ed3a4ea609c7b2179",
+      "file": "02-ben.wav"
+    },
+    {
+      "characterId": "mira",
+      "de": "Gleich mit der Arie?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 3,
+      "key": "21665fa445b359b7c836efccda4fb58359d0012de8d6778782879e5ee88b5bd1",
+      "file": "03-mira.wav"
+    },
+    {
+      "characterId": "ben",
+      "de": "Erst das Rezitativ. Die Arie nur auf Nachfrage.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 4,
+      "key": "e7ddeb4c3e5ab0322cdc170bec5e62a951bf0a6e59ee88d45b652ae2d99c99e4",
+      "file": "04-ben.wav"
+    }
+  ]
+}

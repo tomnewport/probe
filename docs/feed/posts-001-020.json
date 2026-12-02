@@ -1,0 +1,925 @@
+{
+  "schemaVersion": 1,
+  "posts": [
+    {
+      "number": 1,
+      "id": "feed-pilot-01",
+      "username": "nico",
+      "caption": "Große Gefühle brauchen Platz. 🎭 #SzenischeProbe",
+      "format": "candid_rehearsal",
+      "scene": "From the auditorium, Nico at screen left gives a staging instruction to Mira at screen right. Wooden stage, upstage door, one rehearsal chair. End before Mira moves.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/pilot-01",
+      "lines": [
+        {
+          "characterId": "nico",
+          "de": "Mira, nach links hinten, bitte."
+        },
+        {
+          "characterId": "mira",
+          "de": "Vom Publikum aus?"
+        },
+        {
+          "characterId": "nico",
+          "de": "Nein, von Ihnen aus. Ben braucht den Weg zur Tür frei."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Where should Mira move, from her perspective?",
+          "choices": [
+            "Front left",
+            "Front right",
+            "Back left",
+            "Back right"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Why?",
+          "choices": [
+            "To stay in the spotlight",
+            "To clear Ben’s entrance",
+            "To see the conductor",
+            "To avoid moving scenery"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "id": "feed-post-02",
+      "username": "mira",
+      "caption": "Gut, dass ich noch mal nachgefragt habe. 😅 #Probenalltag",
+      "format": "selfie_update",
+      "scene": "Mira gives a quick conversational selfie update outside the opera house. One character, direct to camera, everyday rehearsal clothes.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/02",
+      "lines": [
+        {
+          "characterId": "mira",
+          "de": "Kurzes Update für morgen: halb elf statt zehn. Und nicht auf der großen Bühne, sondern auf Probebühne zwei. Ich wäre natürlich pünktlich am falschen Ort gewesen."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When does tomorrow’s rehearsal start?",
+          "choices": [
+            "10:00",
+            "10:30",
+            "11:00",
+            "11:30"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Where?",
+          "choices": [
+            "Main stage",
+            "Rehearsal room 1",
+            "Rehearsal room 2",
+            "Chorus room"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "id": "feed-post-03",
+      "username": "alex",
+      "caption": "Timing ist alles. #TechnischeProbe",
+      "format": "candid_technical_rehearsal",
+      "scene": "A phone propped beside the lighting controls catches Alex and Ines clarifying a cue. The visible control panel remains stable.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/03",
+      "lines": [
+        {
+          "characterId": "alex",
+          "de": "Alles dunkel, wenn Ben stehen bleibt?"
+        },
+        {
+          "characterId": "ines",
+          "de": "Nein. Erst wenn Mira den Brief hebt: Seitenlicht aus. Vorne bleibt es hell."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What triggers the lighting cue?",
+          "choices": [
+            "Ben stopping",
+            "Ben leaving",
+            "Mira raising the letter",
+            "Mira opening the letter"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "What changes?",
+          "choices": [
+            "Front lights go out",
+            "Side lights go out",
+            "Side lights turn on",
+            "Front lights turn on"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "id": "feed-post-04",
+      "username": "maestra_vera",
+      "caption": "Wir haben die Stelle gefunden. Alle dieselbe, sogar. 🎶",
+      "format": "candid_musical_rehearsal",
+      "scene": "Vera stops a musical rehearsal. Ben searches his score with growing confidence. Clear two-shot; no need to render readable notation.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/04",
+      "lines": [
+        {
+          "characterId": "maestra-vera",
+          "de": "Zwei nach zwölf, bitte."
+        },
+        {
+          "characterId": "ben",
+          "de": "Takt vierzehn?"
+        },
+        {
+          "characterId": "maestra-vera",
+          "de": "Nein, zwei Takte nach Ziffer zwölf. Und zunächst nur die tiefen Stimmen."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Where is the restart?",
+          "choices": [
+            "Bar 14",
+            "Bar 12",
+            "Two bars before figure 12",
+            "Two bars after figure 12"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "Who sings this attempt?",
+          "choices": [
+            "Everyone",
+            "Lower voices only",
+            "Higher voices only",
+            "Soloists only"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "id": "feed-post-05",
+      "username": "mira",
+      "caption": "Einsingen mit Ben. Diskussion inklusive. #WarmUp",
+      "format": "warm_up_conversation",
+      "scene": "Mira and Ben film a warm-up beside the rehearsal piano. They speak the instructions; no actual sung audio is required.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/05",
+      "lines": [
+        {
+          "characterId": "ben",
+          "de": "Gleich mit Text?"
+        },
+        {
+          "characterId": "mira",
+          "de": "Erste Phrase auf ‚u‘. Den Text erst beim zweiten Durchgang."
+        },
+        {
+          "characterId": "ben",
+          "de": "Die ganze Arie?"
+        },
+        {
+          "characterId": "mira",
+          "de": "Nur die erste Phrase!"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What do they sing first?",
+          "choices": [
+            "Whole aria on “u”",
+            "First phrase with words",
+            "First phrase on “u”",
+            "Whole aria with words"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "When do the words come in?",
+          "choices": [
+            "First pass",
+            "Second pass",
+            "Third pass",
+            "After the whole warm-up"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "id": "feed-post-06",
+      "username": "theater",
+      "caption": "Zum Opernabend gehört mehr als der erste Ton. ✨ #Vorfreude",
+      "format": "show_promo",
+      "scene": "Mira and Ben present a short promotional video from the opera foyer. Warm architectural backdrop; all factual details are in the dialogue.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/06",
+      "lines": [
+        {
+          "characterId": "mira",
+          "de": "Die Einführung beginnt um sieben?"
+        },
+        {
+          "characterId": "ben",
+          "de": "Viertel vor sieben, im oberen Foyer. Um sieben beginnt die Vorstellung."
+        },
+        {
+          "characterId": "mira",
+          "de": "Also rechtzeitig kommen!"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When does the introduction begin?",
+          "choices": [
+            "18:45",
+            "19:00",
+            "19:15",
+            "19:45"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Where is it held?",
+          "choices": [
+            "Lower foyer",
+            "Upper foyer",
+            "Auditorium",
+            "Rehearsal room"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "id": "feed-post-07",
+      "username": "alex",
+      "caption": "Auch königliches Gepäck muss irgendwohin. 🧳 #HinterDenKulissen",
+      "format": "backstage_goof_off",
+      "scene": "Ben wrestles with an oversized suitcase beside a table. Alex watches patiently. The crown provides a small visual joke. Do not move scenery into a character.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/07",
+      "lines": [
+        {
+          "characterId": "ben",
+          "de": "Hinter den Tisch?"
+        },
+        {
+          "characterId": "alex",
+          "de": "Darunter. Dahinter fährt gleich die Wand vorbei."
+        },
+        {
+          "characterId": "ben",
+          "de": "Und meine Krone?"
+        },
+        {
+          "characterId": "alex",
+          "de": "Die darf oben bleiben."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Where should the suitcase go?",
+          "choices": [
+            "Behind the table",
+            "Beside it",
+            "On it",
+            "Under it"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "Why is the space behind the table needed?",
+          "choices": [
+            "For Ben’s entrance",
+            "For a lighting stand",
+            "For moving scenery",
+            "For the prompter’s view"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "id": "feed-post-08",
+      "username": "mira",
+      "caption": "Warten ist auch eine Disziplin. #Vorsingen",
+      "format": "audition_candid",
+      "scene": "Mira and Ben have a quiet conversation outside the audition room. Colleague-to-colleague conversational volume, not inaudible whispering.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/08",
+      "lines": [
+        {
+          "characterId": "mira",
+          "de": "Ich bin nach dem Tenor dran?"
+        },
+        {
+          "characterId": "ben",
+          "de": "Ja, vor der Mezzosopranistin."
+        },
+        {
+          "characterId": "mira",
+          "de": "Gleich mit der Arie?"
+        },
+        {
+          "characterId": "ben",
+          "de": "Erst das Rezitativ. Die Arie nur auf Nachfrage."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Where is Mira in the audition order?",
+          "choices": [
+            "Before the tenor",
+            "Between tenor and mezzo",
+            "After the mezzo",
+            "Together with the tenor"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "What should she prepare to sing first?",
+          "choices": [
+            "The aria",
+            "The recitative",
+            "An ensemble passage",
+            "A vocal exercise"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "id": "feed-post-09",
+      "username": "toni",
+      "caption": "Kleine Bleistiftnotiz, große Wirkung. ✏️ #Partitur",
+      "format": "solo_tip",
+      "scene": "Toni talks to camera from behind her enormous vocal score. Her coral glasses and face stay readable.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/09",
+      "lines": [
+        {
+          "characterId": "toni",
+          "de": "Neuer Strich: Nach Takt vierundzwanzig direkt in zweiunddreißig. Aber erst ab der Abendprobe. Heute Vormittag singen wir noch alles. Bitte nicht andersherum."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In the evening, which bar follows bar 24?",
+          "choices": [
+            "25",
+            "31",
+            "32",
+            "42"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "When does the cut take effect?",
+          "choices": [
+            "Morning rehearsal",
+            "Evening rehearsal",
+            "General rehearsal",
+            "First performance"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "id": "feed-post-10",
+      "username": "ben",
+      "caption": "Drei Getränke. Eine verantwortungsvolle Aufgabe. ☕ #Kantine",
+      "format": "canteen_candid",
+      "scene": "Mira takes a drinks order while Ben tries to keep track of the cups. A friendly canteen two-shot.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/10",
+      "lines": [
+        {
+          "characterId": "mira",
+          "de": "Zweimal Kaffee mit Milch?"
+        },
+        {
+          "characterId": "ben",
+          "de": "Für Toni Kaffee mit Milch. Für mich Tee ohne Milch."
+        },
+        {
+          "characterId": "mira",
+          "de": "Zucker in beide?"
+        },
+        {
+          "characterId": "ben",
+          "de": "Nur in meinen, bitte."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does Ben want?",
+          "choices": [
+            "Coffee without milk",
+            "Coffee with milk",
+            "Tea with milk",
+            "Tea without milk"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "Whose drink gets sugar?",
+          "choices": [
+            "Toni’s",
+            "Ben’s",
+            "Both",
+            "Neither"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "id": "feed-post-11",
+      "username": "maestra_vera",
+      "caption": "Noch einmal. Es lohnt sich. #MusikalischeProbe",
+      "format": "candid_musical_rehearsal",
+      "scene": "Mira checks a musical correction with Vera before the orchestra restarts. Both faces and Mira’s score are visible.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/11",
+      "lines": [
+        {
+          "characterId": "mira",
+          "de": "Luft nach ‚Nacht‘?"
+        },
+        {
+          "characterId": "maestra-vera",
+          "de": "Erst nach ‚Sterne‘. Und zum Ende leiser werden, nicht langsamer."
+        },
+        {
+          "characterId": "mira",
+          "de": "Das Tempo bleibt?"
+        },
+        {
+          "characterId": "maestra-vera",
+          "de": "Genau."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Where should Mira breathe?",
+          "choices": [
+            "Before “Nacht”",
+            "After “Nacht”",
+            "Before “Sterne”",
+            "After “Sterne”"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "What should happen towards the end?",
+          "choices": [
+            "Slower, same volume",
+            "Louder, same tempo",
+            "Quieter, same tempo",
+            "Quieter and slower"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "id": "feed-post-12",
+      "username": "nico",
+      "caption": "Eine Tür, zwei Menschen, erstaunlich viele Möglichkeiten. #Regie",
+      "format": "candid_staging_rehearsal",
+      "scene": "An entrance rehearsal stops just before Ben comes through the door. Nico clarifies the timing and prop. Do not carry out the entrance during the dialogue.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/12",
+      "lines": [
+        {
+          "characterId": "nico",
+          "de": "Ben, warten Sie, bis Mira sitzt."
+        },
+        {
+          "characterId": "ben",
+          "de": "Und dann mit dem Brief rein?"
+        },
+        {
+          "characterId": "nico",
+          "de": "Mit dem Schlüssel. Den Brief hat sie schon."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When should Ben enter?",
+          "choices": [
+            "When Mira reaches the chair",
+            "Once Mira is seated",
+            "When Mira opens the letter",
+            "Once Mira stands again"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "What should he bring?",
+          "choices": [
+            "Letter only",
+            "Key only",
+            "Letter and key",
+            "Neither"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "id": "feed-post-13",
+      "username": "karl",
+      "caption": "Die häufigste Frage heute. Willkommen im Haus! 🔑",
+      "format": "stage_door_candid",
+      "scene": "Mira appears at Karl’s stage-door desk. Karl anticipates her question, with his large key ring nearby.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/13",
+      "lines": [
+        {
+          "characterId": "mira",
+          "de": "Die Maske ist im zweiten Stock?"
+        },
+        {
+          "characterId": "karl",
+          "de": "Heute im ersten. Zweite Tür links. Im zweiten Stock ist die Kostümabteilung."
+        },
+        {
+          "characterId": "mira",
+          "de": "Gut, dass ich gefragt habe."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which floor does Mira need today?",
+          "choices": [
+            "Ground floor",
+            "First floor",
+            "Second floor",
+            "Basement"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Which door?",
+          "choices": [
+            "First left",
+            "Second left",
+            "First right",
+            "Second right"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "id": "feed-post-14",
+      "username": "ben",
+      "caption": "Dieser Kopfschmuck hat einen eigenen Vertrag verdient. 👑",
+      "format": "solo_costume_goof_off",
+      "scene": "Ben gives a mock-serious costume review directly to camera, holding the enormous crown. Keep the same face and identity as his canonical reference.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/14",
+      "lines": [
+        {
+          "characterId": "ben",
+          "de": "Zwei Kilo? Schön wär’s. Drei. Und die Krone kommt erst im zweiten Akt auf den Kopf. Im ersten darf ich noch ohne regieren."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How much does the crown weigh?",
+          "choices": [
+            "One kilo",
+            "Two kilos",
+            "Three kilos",
+            "Four kilos"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "When does Ben first wear it?",
+          "choices": [
+            "Before the performance",
+            "First act",
+            "Second act",
+            "Curtain call"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "id": "feed-post-15",
+      "username": "mira",
+      "caption": "Unsere inoffizielle Probenwährung. ☕ #Ensembleleben",
+      "format": "cast_goof_off",
+      "scene": "Mira and Ben joke during a rehearsal break. Friendly teasing, relaxed bodies, a coffee cup as a small prop.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/15",
+      "lines": [
+        {
+          "characterId": "mira",
+          "de": "Für jeden verpassten Einsatz einen Kaffee!"
+        },
+        {
+          "characterId": "ben",
+          "de": "Dann schulde ich dir zwei."
+        },
+        {
+          "characterId": "mira",
+          "de": "Nach der BO?"
+        },
+        {
+          "characterId": "ben",
+          "de": "Nach der Generalprobe morgen. Heute übe ich noch."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How many coffees does Ben owe?",
+          "choices": [
+            "None",
+            "One",
+            "Two",
+            "Three"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "When does he promise them?",
+          "choices": [
+            "After today’s BO",
+            "Before tomorrow’s GP",
+            "After tomorrow’s GP",
+            "After the premiere"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "id": "feed-post-16",
+      "username": "mira",
+      "caption": "Fertig machen mit mir: Opernausgabe. 💄 #Backstage",
+      "format": "get_ready_with_me",
+      "scene": "Mira films herself getting ready in her dressing room. The wig remains on a stand; she is speaking, not undressing. Preserve her canonical face and bun.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/16",
+      "lines": [
+        {
+          "characterId": "mira",
+          "de": "Heute Klavierhauptprobe: Kostüm und Maske wie zur Vorstellung. Die Perücke setze ich aber erst kurz vor meinem Auftritt auf. Bis dahin genießen wir die Bewegungsfreiheit."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What accompanies this rehearsal?",
+          "choices": [
+            "Piano",
+            "Orchestra",
+            "Recorded backing",
+            "No accompaniment"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "When will she put on the wig?",
+          "choices": [
+            "Before make-up",
+            "At the start of rehearsal",
+            "Shortly before her entrance",
+            "During the interval"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "id": "feed-post-17",
+      "username": "herr_berger",
+      "caption": "Ein kleiner Zwischenbericht aus dem Foyer. #Opernabend",
+      "format": "audience_interval_interview",
+      "scene": "Herr Berger interviews Frau Klose during the interval. His enthusiasm meets her warm understatement. Foyer backdrop and flowers.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/17",
+      "lines": [
+        {
+          "characterId": "herr-berger",
+          "de": "Mira war im ersten Akt großartig!"
+        },
+        {
+          "characterId": "frau-klose",
+          "de": "Das war ihre Kollegin. Mira singt erst im zweiten."
+        },
+        {
+          "characterId": "herr-berger",
+          "de": "Dann bringe ich ihr gleich die Blumen."
+        },
+        {
+          "characterId": "frau-klose",
+          "de": "Nach dem Schlussapplaus, bitte."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When does Mira first sing?",
+          "choices": [
+            "First act",
+            "Second act",
+            "Third act",
+            "Before the overture"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "When should Berger give her the flowers?",
+          "choices": [
+            "During the interval",
+            "After her first aria",
+            "Before her entrance",
+            "After the final applause"
+          ],
+          "answerIndex": 3
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "id": "feed-post-18",
+      "username": "theater",
+      "caption": "Neue Termine für Tannhäuser! Alle Infos im Video. 🎭 #Spielplan",
+      "format": "show_announcement",
+      "scene": "Mira and Ines give an informal announcement in front of a production poster. This is fictional learning content, not a claim about a real production’s dates. Keep poster text out of the generated image.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/18",
+      "lines": [
+        {
+          "characterId": "mira",
+          "de": "Bleibt die Premiere am Freitag?"
+        },
+        {
+          "characterId": "ines",
+          "de": "Sie ist jetzt am Sonntag. Bereits gekaufte Karten gelten automatisch für den neuen Termin."
+        },
+        {
+          "characterId": "mira",
+          "de": "Also nichts umtauschen?"
+        },
+        {
+          "characterId": "ines",
+          "de": "Genau."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When is the premiere now?",
+          "choices": [
+            "Friday",
+            "Saturday",
+            "Sunday",
+            "Monday"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "What happens to existing tickets?",
+          "choices": [
+            "Exchange required",
+            "Refund required",
+            "New booking required",
+            "Automatically valid"
+          ],
+          "answerIndex": 3
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "id": "feed-post-19",
+      "username": "ines",
+      "caption": "Letzte Handgriffe. Dann geht’s los. #Backstage",
+      "format": "costume_candid",
+      "scene": "Ben inspects his costume jacket while Ines coordinates a repair. Show a fully dressed performer and a simple backstage setting.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/19",
+      "lines": [
+        {
+          "characterId": "ben",
+          "de": "Die Jacke nach der Pause zur Garderobe?"
+        },
+        {
+          "characterId": "ines",
+          "de": "Vorher, bitte. Der Knopf muss noch festgenäht werden."
+        },
+        {
+          "characterId": "ben",
+          "de": "Der Ärmel auch?"
+        },
+        {
+          "characterId": "ines",
+          "de": "Nein, der bleibt so."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When must Ben hand over the jacket?",
+          "choices": [
+            "Before the break",
+            "During the break",
+            "After the break",
+            "After the performance"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "What needs repairing?",
+          "choices": [
+            "Sleeve",
+            "Lining",
+            "Button",
+            "Collar"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "id": "feed-post-20",
+      "username": "maestra_vera",
+      "caption": "Sehr gut heute! 🎶 #Sitzprobe",
+      "format": "candid_sitzprobe",
+      "scene": "An orchestra rehearsal catches a precise correction and Ben’s dry response. Vera and Ben are the only principal characters; orchestral context can stay restrained in the background.",
+      "ratio": "1:1",
+      "basePath": "docs/feed/posts/20",
+      "lines": [
+        {
+          "characterId": "ben",
+          "de": "Also langsamer?"
+        },
+        {
+          "characterId": "maestra-vera",
+          "de": "Nein, deutlicher. Und die letzte Silbe kürzer, nicht lauter."
+        },
+        {
+          "characterId": "ben",
+          "de": "Das ist erschreckend präzise."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What should improve throughout the phrase?",
+          "choices": [
+            "Volume",
+            "Speed",
+            "Clarity of the words",
+            "Length of the notes"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "What should happen to the final syllable?",
+          "choices": [
+            "Longer",
+            "Louder",
+            "Softer",
+            "Shorter"
+          ],
+          "answerIndex": 3
+        }
+      ]
+    }
+  ]
+}

@@ -76,3 +76,30 @@ export function buildPackManifest(
   })
   return { manifest: { contentVersion: bundle.version, packs }, missing: [...missing] }
 }
+
+/**
+ * The bundle with only the audio clips that `available` says are in the build: the other
+ * clips are removed, and every `audioId` pointing at one is cleared. The app then speaks
+ * those items with speech synthesis instead of requesting a file that was never emitted,
+ * which would fail (and log a console error) online and offline alike.
+ */
+export function withAvailableAudio(bundle: ContentBundle, available: (file: string) => boolean): ContentBundle {
+  const audio = bundle.audio.filter((clip) => available(clip.file))
+  const kept = new Set(audio.map((clip) => clip.id))
+  if (kept.size === bundle.audio.length) return bundle
+  const clear = <T extends { audioId?: string }>(record: T): T => {
+    if (record.audioId === undefined || kept.has(record.audioId)) return record
+    const { audioId: _dropped, ...rest } = record
+    return rest as T
+  }
+  return {
+    ...bundle,
+    audio,
+    vocab: bundle.vocab.map(clear),
+    grammar: bundle.grammar.map((g) => ({ ...g, examples: g.examples.map(clear) })),
+    conversations: bundle.conversations.map(clear),
+    stories: bundle.stories.map(clear),
+    scores: bundle.scores.map(clear),
+    lines: bundle.lines.map(clear),
+  }
+}

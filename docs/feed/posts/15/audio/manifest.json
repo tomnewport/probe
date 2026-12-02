@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-15",
+  "number": 15,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "mira",
+      "de": "Für jeden verpassten Einsatz einen Kaffee!",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 1,
+      "key": "f8160e5d47d58335deb93f1c083b0701b975b132ffb16fa56ae7861a0ac9e731",
+      "file": "01-mira.wav"
+    },
+    {
+      "characterId": "ben",
+      "de": "Dann schulde ich dir zwei.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 2,
+      "key": "59366ed3efe9c9443812f13cd155ce70970d442cbb9549c495212a698e940f5c",
+      "file": "02-ben.wav"
+    },
+    {
+      "characterId": "mira",
+      "de": "Nach der BO?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 3,
+      "key": "2e1a25fb6d5e4ed6f0a9b93f4eac16fba995620864558e668cc843bc38a91996",
+      "file": "03-mira.wav"
+    },
+    {
+      "characterId": "ben",
+      "de": "Nach der Generalprobe morgen. Heute übe ich noch.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 4,
+      "key": "8572ee94644defa11345fa2c51fc97d18e828730543703364e77d9a328102e1a",
+      "file": "04-ben.wav"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-02",
+  "number": 2,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "mira",
+      "de": "Kurzes Update für morgen: halb elf statt zehn. Und nicht auf der großen Bühne, sondern auf Probebühne zwei. Ich wäre natürlich pünktlich am falschen Ort gewesen.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 1,
+      "key": "d52f1c04733851079efb60100bcc5cebd7adc3e3734249607ab2832e083cac7c",
+      "file": "01-mira.wav"
+    }
+  ]
+}
