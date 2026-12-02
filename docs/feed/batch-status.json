@@ -92,7 +92,7 @@
     {
       "number": 6,
       "id": "feed-post-06",
-      "status": "video_generating",
+      "status": "rendered_needs_audio_finish",
       "basePath": "docs/feed/posts/06",
       "audioStatus": "assembled",
       "videoDurationSeconds": 11,
