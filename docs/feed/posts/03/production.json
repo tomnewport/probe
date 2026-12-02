@@ -1,0 +1,15 @@
+{
+  "id": "feed-post-03",
+  "number": 3,
+  "status": "video_generating",
+  "ratio": "1:1",
+  "username": "alex",
+  "caption": "Timing ist alles. #TechnischeProbe",
+  "openingTaskId": "26f6a994-f115-4d33-a04c-704c155bf803",
+  "videoTaskId": "8e3a0cd3-f09f-4cd0-91ba-38e20c4c0c9f",
+  "audioMasterRef": "3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3",
+  "durationSeconds": 11.46,
+  "requestedVideoSeconds": 12,
+  "imageReview": "Canonical cast, style, composition and readable faces checked before animation",
+  "finalAudioPlan": "Remux the original GCP dialogue-master.wav after rendering; preserve the assigned source voices"
+}
