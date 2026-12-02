@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { contentValidation } from './src/content/vite-plugin'
 import { contentOutput } from './src/content/output-plugin'
 import { AUDIO_CACHE } from './src/offline/audio-packs'
+import { CHARACTER_IMAGE_DIR, IMAGE_CACHE } from './src/content/characters'
 
 // GitHub Pages serves project sites at /<repo>/. The deploy workflow sets BASE_PATH.
 const base = process.env.BASE_PATH ?? '/'
@@ -36,7 +37,9 @@ export default defineConfig({
       workbox: {
         // App shell and content (content/bundle.json, content/packs.json) are precached.
         // Audio is not: it is cached per pack when the learner downloads it in Settings.
+        // Character images (public/characters/) are not either: each is cached when first shown.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
+        globIgnores: ['**/node_modules/**', `${CHARACTER_IMAGE_DIR}/**`],
         navigateFallback: 'index.html',
         runtimeCaching: [
           {
@@ -47,6 +50,18 @@ export default defineConfig({
             options: {
               cacheName: AUDIO_CACHE,
               rangeRequests: true,
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            // Character images: cache first, stored the first time each one is shown. Their URLs in
+            // content/cast.json carry a content hash (?v=), so a regenerated image is fetched
+            // afresh while every cached copy keeps working offline (no expiry).
+            // Workbox matches a RegExp on same-origin URLs only, unless it matches from the start.
+            urlPattern: new RegExp(`/${CHARACTER_IMAGE_DIR}/[^/?#]+\\.webp(\\?v=[0-9a-f]+)?$`),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: IMAGE_CACHE,
               cacheableResponse: { statuses: [200] },
             },
           },
