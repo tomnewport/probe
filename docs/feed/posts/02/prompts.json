@@ -18,5 +18,31 @@
     "promptText": "Create one square 1:1 opening illustration for a fictional Instagram-style Probe learning post. Use the actor references for exact character identities, hair, skin tones, clothes and props. Use @style ONLY for the approved flat block-colour cartoon drawing treatment, linework, palette and readable silhouettes; do not copy its characters or stage setting into this new scene. @actor1 is Mira. - Young Black woman with dark brown skin, a large dark bun and gold stud earrings.\n- Coral rehearsal top, mustard scarf, wide teal trousers and cream trainers with charcoal trim.\n- Signature prop: plum vocal score with cream page edges. Keep her in everyday rehearsal clothes. Personality: Prepared, quick-witted and approachable. Mira is willing to ask for a direction twice, then helps somebody else find the room. She enjoys a good result without pretending that getting there required no work.\nScene: Mira gives a quick conversational selfie update outside the opera house. One character, direct to camera, everyday rehearsal clothes.\nFront-camera selfie composition, Mira alone at a generic opera-house entrance in soft daylight. Chest-up or waist-up framing, approachable eye contact with the lens, one arm casually extended toward the camera. The recording phone itself is outside the picture. Her plum score can sit under the other arm. Exactly one Mira and no other people.\nPreserve the established chunky graphic proportions, clean dark outlines, restrained warm lighting and expressive faces. Small natural resting mouth shapes, ready for later speaking animation. Allow room for subtle gestures. The entire composition fills the square with a coherent illustrated environment. No text, captions, logos, labels, speech bubbles, floating symbols, phone interface or extra people. No photorealism or 3D rendering.",
     "rationale": "Create the square opening composition for approved Probe feed post 2 using the established pilot style and canonical cast references.",
     "taskId": "227aad5a-5f01-47fc-a850-8498dba32c82"
+  },
+  "video": {
+    "model": "seedance-2.5",
+    "ratio": "1:1",
+    "resolution": "720p",
+    "duration": 11,
+    "generateAudio": true,
+    "referenceImages": [
+      {
+        "taskId": "227aad5a-5f01-47fc-a850-8498dba32c82",
+        "tag": "scene"
+      },
+      {
+        "tag": "actor1",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/mira-neutral.png"
+      }
+    ],
+    "referenceAudio": [
+      {
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3/docs/feed/posts/02/audio/dialogue.mp3",
+        "durationSeconds": 10.88
+      }
+    ],
+    "promptText": "Animate @scene as one square 1:1 illustrated Probe feed post, preserving its composition, exact character identities, clothes, props, drawing style, palette and context. The other references confirm those same characters; never add duplicate people. Maintain the approved flat block-colour cartoon look, clear charcoal outlines and warm restrained illustrated lighting. Do not turn it into photorealism or 3D.\nScene and format: Mira gives a quick conversational selfie update outside the opera house. One character, direct to camera, everyday rehearsal clothes.\nMira is CENTRED, the only speaker. Prepared, quick-witted and approachable. Mira is willing to ask for a direction twice, then helps somebody else find the room. She enjoys a good result without pretending that getting there required no work.\nThe provided reference AUDIO is the complete German dialogue with the correct assigned cast voices. Use its exact words, distinct voices, speaker order and timing. Match talking mouths to the actual audio, not to invented speech. All dialogue is spoken conversationally; do not sing vowel names or musical terms. Active speakers articulate with natural small 2D mouth shapes. Listeners react silently with eyes, eyebrows and small body gestures. No voice swapping or simultaneous speaking.\nTIMING:\n0.35–10.23 s: Mira says exactly: \"Kurzes Update für morgen: halb elf statt zehn. Und nicht auf der großen Bühne, sondern auf Probebühne zwei. Ich wäre natürlich pünktlich am falschen Ort gewesen.\". Only this character speaks in this interval.\nBefore the first line: a brief attentive settle. After the final line: a short natural settle, with mouths resting. Use personality-appropriate small gestures, head tilts, an amused glance or a restrained nod. Keep physical props consistent and hands readable. For instruction scenes, finish before carrying out the requested movement or technical cue. Do not introduce extra performers or animate large scenery changes.\nPreserve a personal phone-recording feel and conversational eye contact with the lens. Only a very slight natural handheld drift; no cuts or abrupt reframing.\nNo extra dialogue, paraphrases, singing, narration, music, applause or audience voices. No captions, subtitles, speech bubbles, text, numbers, labels, answer hints, logos, social-media interface, particles or floating symbols. The full square is the scene.",
+    "rationale": "Generate approved square Probe feed post 2 with the pilot's accepted settings and its original assigned-voice GCP dialogue.",
+    "taskId": "10259eaf-a385-46c8-9d2b-74198f8b6082"
   }
 }
