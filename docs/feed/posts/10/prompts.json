@@ -1,0 +1,26 @@
+{
+  "openingImage": {
+    "model": "nano-banana-pro",
+    "count": 1,
+    "ratio": "1:1",
+    "imageSize": "1K",
+    "outputFormat": "png",
+    "referenceImages": [
+      {
+        "tag": "actor1",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/mira-neutral.png"
+      },
+      {
+        "tag": "actor2",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/ben-neutral.png"
+      },
+      {
+        "tag": "style",
+        "taskId": "a352a05a-9a66-4d11-bd24-583b6f76b42e"
+      }
+    ],
+    "promptText": "Create one square 1:1 opening illustration for a fictional Instagram-style Probe learning post. Use the actor references for exact faces, identities, hair, skin tones, clothes and props. @style is ONLY a reference for the approved flat block-colour cartoon drawing treatment, linework, palette, proportions and readable silhouettes. Do not copy its people or stage into an unrelated scene. @actor1 is Mira. - Young Black woman with dark brown skin, a large dark bun and gold stud earrings.\n- Coral rehearsal top, mustard scarf, wide teal trousers and cream trainers with charcoal trim.\n- Signature prop: plum vocal score with cream page edges. Keep her in everyday rehearsal clothes. Personality: Prepared, quick-witted and approachable. Mira is willing to ask for a direction twice, then helps somebody else find the room. She enjoys a good result without pretending that getting there required no work.\n@actor2 is Ben. - Broad, round middle-aged man; fair peach skin, short ginger hair and a large rounded ginger beard.\n- Mustard jumper, cobalt trousers and cream casual shoes with charcoal trim.\n- Signature prop: absurdly large, lightweight opera crown with plum panels and simple gold trim. Personality: Gentle, dependable and amused by theatrical excess. Ben has an imposing stage voice and an unusually soft everyday manner. He lends a pencil, remembers a colleague's first night and never quite gets used to the size of his royal headgear.\nFormat: canteen_candid. Scene: Mira takes a drinks order while Ben tries to keep track of the cups. A friendly canteen two-shot.\nExactly two principal characters in a clear medium two-shot: @actor1 at SCREEN LEFT, @actor2 at SCREEN RIGHT. Both faces and mouths remain unobscured, in natural three-quarter view as they look at each other. Keep their identifying props simple and distinct.\nPreserve the established chunky graphic style, clean charcoal outlines, warm restrained illustrated lighting and expressive faces. Natural resting mouth shapes, ready for later speaking animation. Compose the initial moment before the main exchange and leave room for small gestures. A coherent context-appropriate environment fills the square. No captions, text, logos, labels, speech bubbles, floating symbols, phone interface, duplicate characters or extra principal people. Do not render readable numbers or notation that reveal quiz answers. No photorealism, painterly texture or 3D rendering.",
+    "rationale": "Create the square opening composition for approved Probe post 10 with the pilot's accepted style and canonical cast.",
+    "taskId": "3f116e32-c664-427c-a03c-923335c507f3"
+  }
+}
