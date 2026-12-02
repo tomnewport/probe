@@ -11,7 +11,12 @@ npm install
 npm run dev       # local dev (service worker disabled)
 BASE_PATH=/probe/ npm run build && BASE_PATH=/probe/ npm run preview   # test SW/offline
 npm test          # unit tests (Vitest)
+npm run e2e       # user-journey tests (Playwright, against the production build)
 ```
+
+## User journeys
+
+The backlog is split into components; journeys check that a learner can get through the app they make. Each journey has a spec in `docs/journeys/` (steps, and the issues that deliver each) and a Playwright test in `e2e/` that walks it at phone and desktop sizes, against the production build so the service worker and offline mode are real. A step not buildable yet is `test.fixme` with its issue number in the title; that issue's builder turns it on. J1 (`docs/journeys/j1-first-week.md`) is the MVP journey. `npm run e2e` needs Playwright's Chromium (`npx playwright install chromium` on a fresh machine).
 
 ## Content
 
@@ -69,6 +74,16 @@ The service worker precaches the app shell plus `content/bundle.json` and `conte
 Audio is not precached. The build writes `content/packs.json` with one audio pack per track, listing the track's audio files (from `content/`, including generated clips, see below), their sizes and whether each is `tts` or `recorded`. In Settings, each pack shows its size and can be downloaded into the `probe-audio` cache, which the service worker serves audio from. Audio files that are referenced but missing are left out of their pack, with a build warning.
 
 The app also requests persistent storage (`navigator.storage.persist()`) and shows the result in Settings.
+
+## Character images
+
+The pose PNGs in `docs/characters/` are the art reference and are never served (about 11 MB). The app uses web-sized copies in `public/characters/`, which are committed:
+
+- `npm run characters` (`scripts/characters.mjs`, `src/characters/generate.ts`) regenerates them with `sharp`, a devDependency. Run it after adding or changing a pose and commit the output; `npm run build` only copies the committed files and doesn't need `sharp`.
+- Each pose is a transparent WebP 480 px tall at `characters/<characterId>-<pose>.webp`, and each character has a square 128 px head-and-shoulders avatar, cropped from the `neutral` pose, at `characters/<characterId>-avatar.webp`. The pale outer rim and transparency are kept, so they work on light and dark backgrounds.
+- Budgets: each pose ≤ 60 KB and each avatar ≤ 15 KB (1 KB = 1000 bytes). The script lowers the WebP quality until an image fits, and fails if it can't. `src/characters/budget.test.ts` checks every committed image against the cast, the budgets, its size and its transparency.
+- `content/cast.json` lists each character's `images`: the `avatar` and one entry per pose, each with `src` (relative to the app base) and `alt` (e.g. "Karl, reward pose"; the avatar's alt is the name).
+- Caching: character images are not precached. The service worker caches each one in the `probe-images` cache (cache first, no expiry) the first time it is shown, so it works offline from then on. Each `src` in `content/cast.json` ends in `?v=<content hash>`, so after an image is regenerated the next app update points at a new URL and the new image is fetched; the old copy is never served again. `characterImg()` in `src/characters/image.ts` returns the `<img>` at once, loads it lazily and removes it if it is missing or uncached offline, so a picture never holds up an exercise or reward: the text and audio carry on.
 
 ## Generated audio
 
@@ -166,6 +181,13 @@ Speed-mode bonus games live in `src/minigames/`. A game implements the `Minigame
 The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somewhere in the house (`Frau Neumann, bitte in die Maske!`), which starts a `SECONDS` (30) countdown, and the Pförtner's directions are played one after another and shown. Each is a spoken line in `content/bundle.json` (`lines`, ids `weg-zur-buehne.call.*` and `weg-zur-buehne.direction.*`) with its own `tts` audio record, so the TTS workflow generates the calls in the Inspizient's voice (Ines) and the directions in the Pförtner's (Karl). They play through the app's audio player, which falls back to browser speech synthesis until a clip has been generated or when it can't be played. Drag along the corridors of the floor plan (or use the arrow keys on the map) and tap the correct door. The correct door scores `ARRIVAL_POINTS` (10) plus a point per second left; a wrong door or running out of time costs one of `LIVES` (3). Tapping a phrase shows its English and costs `TRANSLATION_COST` (2) points the first time. A round plays up to `ROUTES_PER_LEVEL` (3) routes from each level, level 1 first; level 2 gives stage directions "von der Bühne aus gesehen" (the audience is at the bottom of the plan, so the stage's left is the plan's right).
 
 - The floor plan and routes are in `house.ts`, not the content bundle: the schema has no record kind for maps yet. Routes refer to their call and directions by spoken-line id; a route whose lines are missing from the bundle is left out. The German needs a native-speaker check.
+
+### Dispo-Uhr
+
+`dispoUhr` (`src/minigames/dispo-uhr/`, route `#/speed/dispo-uhr`): calls from a Tagesplan fall down the screen one at a time, a time and what it is for (a rehearsal or appointment from the content's vocab, `CALL_VOCAB_IDS`), and the learner taps the words of the time in the order they are said (`Viertel vor elf`) before the slip lands (`SLIP_MS`, 15 s). A call answered in time scores `SLIP_POINTS` (10) plus one per full second left, and the time is played. A wrong word or a slip that lands misses the call: it is replayed slowly as the lesson (the answer's words light up in order, `LESSON_WORD_MS` apart, with the slip falling again in step with them, and the time is played at `SLOW_RATE`), then Listen again or Continue. Under reduced motion the slip stays put and a bar fills instead.
+
+- `clock.ts` reads times aloud: the everyday way on a 12-hour clock (`zehn Uhr`, `Viertel nach zehn`, `halb elf`, `Viertel vor elf`; 18:00 is `sechs Uhr`) and the 24-hour way (`achtzehn Uhr dreißig`). A round has three levels of `SLIPS_PER_LEVEL` (4) calls between 09:00 and 22:00, each level's calls in the order of the day: full hours, then quarters and halves (both everyday), then the 24-hour clock. Each call's tiles are its words plus two decoys (the hour either side, the other preposition, another minute), never ones that would make another correct reading of the time.
+- Times are put together in code, so they have no clips: they are played through the shared audio player (`createAudioPlayer`), which falls back to German speech synthesis, at normal speed or slowly.
 
 ## Phrasebook
 

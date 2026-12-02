@@ -1,0 +1,109 @@
+{
+  "id": "no-snacks-ines-alex-001",
+  "title": "No snacks on stage",
+  "family": "scene",
+  "mood": "comedic",
+  "setting": "stage_wing_with_thought_bubble",
+  "characters": [
+    {
+      "characterId": "ines",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "firm neutral closed line",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "alex",
+      "role": "reactor",
+      "comicFoil": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "sheepish closed half-smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "ines",
+  "reactor": "alex",
+  "action": "Ines points firmly at Alex's sandwich and gives one small admonishing finger wag. In her thought bubble, the tiny imagined Alex steps on the peel and does one harmless feet-up comic slip, arms out, ending on their padded bottom. The real Alex sees Ines's disapproval, lowers the sandwich behind their back and looks sheepishly aside. Hold the clear cause-and-consequence joke.",
+  "extras": "One explicitly requested thought bubble, with a miniature closed-mouth imagined copy of Alex; no dialogue or real third principal.",
+  "keyframeTaskId": null,
+  "keyframeModel": "built-in-imagegen",
+  "keyframeEdit": {
+    "provider": "built-in image generation",
+    "sourceTaskId": "face0c2a-f0aa-42c5-a477-41509e6ca402",
+    "purpose": "Reset the imagined slip to an upright before-action pose; close miniature mouth."
+  },
+  "sourceTaskId": "a0438cae-1e8a-4901-aac6-7d946ebd8623",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: Ines starts the admonishing point. 0.4\u20131.8 seconds: the tiny Alex slips inside the thought bubble. 1.8\u20132.5 seconds: real Alex sheepishly conceals the sandwich. 2.5\u20133 seconds: hold.\nPHYSICAL STORY: Ines points firmly at Alex's sandwich and gives one small admonishing finger wag. In her thought bubble, the tiny imagined Alex steps on the peel and does one harmless feet-up comic slip, arms out, ending on their padded bottom. The real Alex sees Ines's disapproval, lowers the sandwich behind their back and looks sheepishly aside. Hold the clear cause-and-consequence joke.\nMOUTHS: ines has firm neutral closed line; alex has sheepish closed half-smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: One explicitly requested thought bubble, with a miniature closed-mouth imagined copy of Alex; no dialogue or real third principal.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. Preserve the single authored THOUGHT bubble and animate the tiny harmless slip only inside it. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "no-snacks-ines-alex-001.webm",
+  "compatibleVideo": "no-snacks-ines-alex-001.mp4",
+  "poster": "no-snacks-ines-alex-001-poster.png",
+  "keyframe": "no-snacks-ines-alex-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "1c5d43e67e0a94a14fd02a3e300af7c1ff737c9f7e2f2e37856f05331fe216f5"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps; motion followed by a whole-frame final hold",
+    "motionEndMs": 3000,
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed_variation",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "The miniature performer falls onto their side rather than sitting upright; it remains a harmless imagined stage mishap."
+    ],
+    "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+  },
+  "hashes": {
+    "webmSha256": "b516d00aedf11a918048651118acf99c5dcf3e2d52f57cca4db8c8b5e1443f8a",
+    "mp4Sha256": "d5827702c1451c252676128072300e3eff0a582a2580ab9be297fa618bf59e72",
+    "posterSha256": "e18a26e5fab534ebd4673a628d05482abd0fcb2eaffb30802c9471d7da39462f",
+    "keyframeSha256": "400798fda22769df334fdb669a7d01b8018c6b80885d23adae013a027574b2fd"
+  },
+  "previousKeyframeTaskIds": [
+    "face0c2a-f0aa-42c5-a477-41509e6ca402"
+  ],
+  "characterReferences": [
+    {
+      "characterId": "ines",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ines-neutral.png"
+    },
+    {
+      "characterId": "alex",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/alex-neutral.png"
+    }
+  ],
+  "observedAction": "Ines points firmly at the sandwich; tiny Alex slips on the peel inside her thought bubble, and real Alex sheepishly hides the sandwich behind their back."
+}

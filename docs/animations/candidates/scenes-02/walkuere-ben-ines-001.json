@@ -1,0 +1,116 @@
+{
+  "id": "walkuere-ben-ines-001",
+  "title": "Fire round the Valkyrie's rock",
+  "family": "scene",
+  "mood": "dramatic",
+  "setting": "valkyrie_rock_stage",
+  "characters": [
+    {
+      "characterId": "ben",
+      "role": "actor",
+      "operaRole": "Wotan",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "closed authored ink contour",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "ines",
+      "role": "reactor",
+      "operaRole": "Br\u00fcnnhilde",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "closed authored ink contour",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "ben",
+  "reactor": "ines",
+  "action": "Ben makes one grand semicircular sweep with the solid spear and plants its butt beside his boot. A ring of stylised orange-and-gold theatrical flames rises around the outer edge of Ines's rock in response. His plum cloak settles in a huge heroic pose. Ines remains serenely asleep and gives only one tiny sleepy head settle, comically untroubled by all the spectacle. Hold the fire-ring tableau without flames touching either figure.",
+  "extras": "Exactly two canonical characters in new stage costumes; no extra people. Deliberate house-cast pastiche, with no copied production design or recorded music.",
+  "keyframeTaskId": null,
+  "keyframeModel": "built-in-imagegen",
+  "sourceTaskId": "bc24cdc6-52db-49a9-bd76-5d9cf67222c6",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "THREE-SECOND silent moving cartoon illustration, using this exact cast and new theatrical costumes. Fixed wide camera; preserve the full painted stage, proscenium, original lines, colours, identities, silhouettes, glasses and coherent solid props. 0\u20130.35 seconds anticipation; 0.35\u20131.6 seconds one large dramatic gesture; 1.6\u20132.4 seconds the reaction; 2.4\u20133 seconds readable final tableau. PHYSICAL STORY: Ben makes one grand semicircular sweep with the solid spear and plants its butt beside his boot. A ring of stylised orange-and-gold theatrical flames rises around the outer edge of Ines's rock in response. His plum cloak settles in a huge heroic pose. Ines remains serenely asleep and gives only one tiny sleepy head settle, comically untroubled by all the spectacle. Hold the fire-ring tableau without flames touching either figure. Each face retains EXACTLY its opening-frame CLOSED INK MOUTH CONTOUR anchored to its moving head, with no talking, singing, jaw movement, lip movement, teeth, tongue or change of smile width. Carry the drama with body, hands, eyes, brows, cloak and stage effects only. No cuts, zooms, pans, extra people, text, bubbles, captions, added particles or sound. Keep full scene and important props in frame.",
+  "opera": "Die Walk\u00fcre",
+  "composer": "Richard Wagner",
+  "roles": {
+    "ben": "Wotan",
+    "ines": "Br\u00fcnnhilde"
+  },
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "be805f1c5b9ce012a186671ecb6b19d8bd99c7e21dc8e5a8d318bf03b54c4864"
+  },
+  "keyframeGeneration": {
+    "provider": "built-in image generation",
+    "generatedFilename": "exec-fa6e74bd-838b-4f44-ae2d-d40e641f9c31.png"
+  },
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "walkuere-ben-ines-001.webm",
+  "compatibleVideo": "walkuere-ben-ines-001.mp4",
+  "poster": "walkuere-ben-ines-001-poster.png",
+  "keyframe": "walkuere-ben-ines-001-keyframe.png",
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps; motion followed by a whole-frame final hold",
+    "motionEndMs": 3000,
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed_variation",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "The spear tip briefly extends above the frame during the largest flourish; the fire and stage remain theatrical."
+    ],
+    "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+  },
+  "hashes": {
+    "webmSha256": "a80e6c3e675cc287a4cb4ec828838ebf2d4a99aa328fc5272622dba07964d369",
+    "mp4Sha256": "2a6a1100d3d0bcea960319df17e17fc5f8a4d05cd1a54bbb0ddb08b9b46e31cd",
+    "posterSha256": "7f3d886b7c72d3506ab685065ba559f60034feb7195a9d4731b9e7fe35c82ef9",
+    "keyframeSha256": "bdce4cca84157cac57070f854d9be50428cb5bf936fb5adb6f5fd5fc7dacb475"
+  },
+  "characterReferences": [
+    {
+      "characterId": "ben",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ben-neutral.png"
+    },
+    {
+      "characterId": "ines",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ines-neutral.png"
+    }
+  ],
+  "observedAction": "Ben as Wotan sweeps and plants his spear; a grand ring of stage fire rises around Ines's rock while she sleeps as Br\u00fcnnhilde.",
+  "operaReference": {
+    "synopsisUrl": "https://www.metopera.org/user-information/synopses-archive/die-walkure",
+    "casting": "Newly designed visual house-cast pastiche"
+  }
+}

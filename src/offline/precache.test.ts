@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,5 +30,24 @@ describe('service worker', async () => {
     expect(sw).not.toMatch(/"?url"?:\s*["'][^"']*\.(mp3|m4a|ogg|opus|wav)["']/)
     expect(sw).toMatch(/"?cacheName"?:\s*["']probe-audio["']/)
     expect(sw).toContain('RangeRequestsPlugin')
+  })
+
+  it('does not precache character images, and caches each one in probe-images when first shown', () => {
+    const precached = [...sw.matchAll(/"?url"?:\s*["']([^"']+)["']/g)].map((m) => m[1])
+    expect(precached).toContain('index.html')
+    expect(precached.filter((url) => url.includes('characters') || url.endsWith('.webp'))).toEqual([])
+    expect(readdirSync(join(outDir, 'characters'))).toContain('karl-reward.webp')
+    expect(sw).toMatch(/"?cacheName"?:\s*["']probe-images["']/)
+  })
+
+  it('routes versioned character image URLs, and nothing else, to the image cache', () => {
+    // The route's RegExp is serialised into sw.js as a literal; pull it out and try it on real URLs.
+    const m = sw.match(/registerRoute\(\/(.+?)\/,\s*new \w+\.CacheFirst\(\{\s*"?cacheName"?:\s*["']probe-images["']/)
+    expect(m).not.toBeNull()
+    const pattern = new RegExp(m![1])
+    expect(pattern.test('https://x.example/probe/characters/karl-reward.webp?v=0123abcd')).toBe(true)
+    expect(pattern.test('https://x.example/characters/karl-avatar.webp')).toBe(true)
+    expect(pattern.test('https://x.example/probe/characters/karl/notes.json')).toBe(false)
+    expect(pattern.test('https://x.example/probe/content/characters/karl.mp3')).toBe(false)
   })
 })
