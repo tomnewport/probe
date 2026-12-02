@@ -49,6 +49,7 @@ const score = () => Number(text(root.querySelector('.minigame-score'))!.replace(
 const lives = () => text(root.querySelector('.wzb-lives'))
 const time = () => text(root.querySelector('.wzb-time'))
 const message = () => text(root.querySelector('.wzb-message'))
+const outcome = () => root.querySelector<HTMLElement>('.wzb-message')!.dataset.outcome
 const map = () => root.querySelector<SVGSVGElement>('.wzb-map')!
 const me = () => root.querySelector('.wzb-me')!
 const at = () => HOUSE.points.find((p) => String(p.x) === me().getAttribute('cx') && String(p.y) === me().getAttribute('cy'))?.id
@@ -197,9 +198,13 @@ describe('Weg zur Bühne', () => {
     expect(lives()).toBe(`Lives: ${LIVES}`)
     walkTo('gang-2')
     expect(message()).toBe('Doors here: Maske.')
+    expect(outcome()).toBeUndefined()
     vi.advanceTimersByTime(5000)
     door('maske').dispatchEvent(new MouseEvent('click', { bubbles: true }))
     expect(score()).toBe(ARRIVAL_POINTS + SECONDS - 5)
+    // The result is marked for colour as well as said in words.
+    expect(message()).toMatch(/^Correct door! \+/)
+    expect(outcome()).toBe('correct')
     // The next route starts from the stage door with a fresh countdown.
     expect(at()).toBe(HOUSE.start)
     expect(time()).toBe(`Time: ${SECONDS} s`)
@@ -211,6 +216,7 @@ describe('Weg zur Bühne', () => {
     walkTo('gang-1')
     door('kantine').dispatchEvent(new MouseEvent('click', { bubbles: true }))
     expect(message()).toBe('Wrong door: Kantine (canteen). 2 lives left.')
+    expect(outcome()).toBe('wrong')
     expect(lives()).toBe('Lives: 2')
     door('kantine').dispatchEvent(new MouseEvent('click', { bubbles: true }))
     expect(message()).toBe('Wrong door: Kantine (canteen). 1 life left.')
@@ -228,6 +234,7 @@ describe('Weg zur Bühne', () => {
     vi.advanceTimersByTime(SECONDS * 1000)
     expect(lives()).toBe('Lives: 2')
     expect(message()).toBe('Time’s up. Correct door: Maske. 2 lives left. Level 2: von der Bühne aus gesehen.')
+    expect(outcome()).toBe('wrong')
     expect(at()).toBe(HOUSE.start)
     expect(time()).toBe(`Time: ${SECONDS} s`)
   })

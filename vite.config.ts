@@ -30,8 +30,8 @@ export default defineConfig({
         scope: base,
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#ffffff',
-        theme_color: '#1f2937',
+        background_color: '#fbf8f4',
+        theme_color: '#6e1f2e',
       },
       workbox: {
         // App shell and content (content/bundle.json, content/packs.json) are precached.
