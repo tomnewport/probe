@@ -88,13 +88,16 @@ test('6. #120 The Speed drill card plays a drill in one tap, which ends with a r
   await card('Speed drill').getByRole('link', { name: /^Play/ }).click()
   await expect(page).toHaveURL(/#\/speed\//)
   // Like a learner, plays again until at least one answer is right, so the chart has data.
-  for (let round = 0; ; round++) {
+  let scored = false
+  for (let round = 0; round < 5; round++) {
     await playDrill(main())
     const result = main().getByText(/^Drill complete: \d+ of \d+ correct/)
     await expect(result).toBeVisible()
-    if (!/^Drill complete: 0 of/.test((await result.textContent()) ?? '') || round === 4) break
+    scored = !/^Drill complete: 0 of/.test((await result.textContent()) ?? '')
+    if (scored || round === 4) break
     await main().getByRole('button', { name: 'Play again' }).click()
   }
+  expect(scored, 'no correct answer in 5 rounds').toBe(true)
   await expect(main().getByRole('link', { name: 'Back to Speed' })).toBeVisible()
   await expect(main().getByRole('link', { name: /Today/ })).toBeVisible()
 

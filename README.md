@@ -219,7 +219,7 @@ It is played from the Speed screen and Today (see Speed drills).
 
 `src/speed/drills.ts` lists the Speed drills (`SPEED_DRILLS`): the listening drill (`#/speed/listening`) and Find the place (`#/speed/find-the-place`). The Speed screen lists them above the minigames (they share the `#/speed/<id>` routes, so ids must be unique across both), and Today's Speed card offers one a day. A drill is listed only when the bundle can play it (`available()`).
 
-- **Listening drill:** `LISTENING_DRILL_PHRASES` (10, one drill towards Today's listening goal) phrases picked at random from the bundle's vocab phrases and spoken lines (`lines`, e.g. the Inspizient's calls), with every vocab item as a possible wrong option. Each plays its clip from `audio` (served from the downloaded audio pack offline; clips in no pack are kept in the audio cache once played) and falls back to speech synthesis.
+- **Listening drill:** `LISTENING_DRILL_PHRASES` (10, one drill towards Today's listening goal) phrases picked at random from the bundle's vocab phrases and spoken lines (`lines`, e.g. the Inspizient's calls), with the rest of that pool as wrong options. Each plays its clip from `audio` (served from the downloaded audio pack offline; clips in no pack are kept in the audio cache once played) and falls back to speech synthesis.
 - **Find the place:** an engraved excerpt from `scores`, loaded from the precached content folder.
 - Answers are stored as attempts through the learner repository (`listening`, `find-the-place:<kind>`), so they show on Progress. A drill marks the lesson active while it runs and is stopped if the learner leaves. When it ends it shows its result, then Play again, Back to Speed and Today.
 
