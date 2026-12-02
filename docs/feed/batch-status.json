@@ -12,7 +12,7 @@
     "videoModel": "seedance-2.5",
     "videoResolution": "720p",
     "videoCreditsPerSecondObserved": 30,
-    "latestKnownBalance": 3113
+    "latestKnownBalance": 3093
   },
   "posts": [
     {
@@ -43,9 +43,10 @@
     {
       "number": 4,
       "id": "feed-post-04",
-      "status": "audio_ready",
+      "status": "image_generating",
       "basePath": "docs/feed/posts/04",
-      "audioStatus": "raw_ready"
+      "audioStatus": "raw_ready",
+      "openingTaskId": "f50ce615-616e-46fc-b951-f8f7e7450cbb"
     },
     {
       "number": 5,
