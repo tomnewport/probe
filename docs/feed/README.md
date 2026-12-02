@@ -43,5 +43,6 @@ A successful render is a candidate, not automatic user approval. Keep generation
 | 06 | @theater | [MP4](posts/06/video.mp4) | Ready for review |
 | 07 | @alex | [MP4](posts/07/video.mp4) | Ready for review |
 | 10 | @ben | [MP4](posts/10/video.mp4) | Ready for review |
+| 12 | @nico | [MP4](posts/12/video.mp4) | Ready for review |
 
 See batch-status.json for in-flight tasks and the audio-ready queue.
