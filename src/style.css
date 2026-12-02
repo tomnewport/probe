@@ -297,6 +297,8 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .minigame-score { margin: 0; font-weight: 600; }
 .minigame-result { margin: 0; font-size: 1.25rem; font-weight: 600; }
 .minigame-again { align-self: flex-start; min-height: 48px; }
+.speed-drill-next { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.speed-drill-next .today-action { margin-top: 0; }
 
 /* Weg zur Bühne */
 .wzb-status { margin: 0; display: flex; gap: 1rem; font-weight: 600; }

@@ -10,6 +10,7 @@ import type { Minigame, MinigameContext, MinigameResult } from './minigame'
 import { MINIGAMES } from './registry'
 import { runMinigame } from './runner'
 import { mountSpeed } from './speed'
+import { SPEED_DRILLS, type SpeedDrill } from '../speed/drills'
 
 // Test against the real markup in index.html and the real content bundle.
 const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
@@ -58,13 +59,14 @@ function testGame(id = 'test-game', title = 'Test game'): Minigame & { ctx?: Min
   return game
 }
 
-function mount(url: string, games: readonly Minigame[], onReward?: (r: MinigameResult) => void) {
+function mount(url: string, games: readonly Minigame[], onReward?: (r: MinigameResult) => void, drills: readonly SpeedDrill[] = []) {
   const win = new FakeWindow(url)
   const speed = mountSpeed({
     root: root(),
     win,
     content: Promise.resolve(bundle),
     games,
+    drills,
     now: () => NOW,
     onReward,
   })
@@ -298,8 +300,8 @@ describe('runMinigame', () => {
 })
 
 describe('MINIGAMES', () => {
-  it('gives every game a unique id, since ids are routes', () => {
-    const ids = MINIGAMES.map((g) => g.id)
+  it('gives every game and drill a unique id, since ids are routes', () => {
+    const ids = [...MINIGAMES, ...SPEED_DRILLS].map((g) => g.id)
     expect(new Set(ids).size).toBe(ids.length)
   })
 })

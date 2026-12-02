@@ -2,7 +2,8 @@ import type { LearnerRepository } from '../learner/repository'
 import { dueCount } from '../learner/scheduler'
 import type { Minigame } from '../minigames/minigame'
 import { MINIGAMES, pickRandomGame, seededRandom } from '../minigames/registry'
-import { gameHash, speedHash } from '../minigames/speed'
+import { drillHash, gameHash, speedHash } from '../minigames/speed'
+import { SPEED_DRILLS, type DrillContent, type SpeedDrill } from '../speed/drills'
 import type { ScreenId } from '../shell/routes'
 import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
 import { goalLabel, listeningAnswers, readDailyMinutes } from './goals'
@@ -13,16 +14,19 @@ export type TodayRepository = Pick<LearnerRepository, 'listProgress' | 'listDueR
 export interface TodayOptions {
   /** The element inside the Today screen, below its `h1`, that the plan renders into. */
   root: HTMLElement
-  content: Promise<SyllabusContent>
+  /** The content bundle: the syllabus, plus what the Speed drills are built from. */
+  content: Promise<SyllabusContent & Partial<DrillContent>>
   repo: Promise<TodayRepository>
   /** The clock, in epoch ms (tests pass a fixed one). */
   now?: () => number
   /** The minigames a bonus game is picked from. */
   games?: readonly Minigame[]
+  /** The Speed drills the Speed card's drill is picked from. */
+  drills?: readonly SpeedDrill[]
   /**
-   * A random source in [0, 1), for picking the bonus game. By default the source
-   * is seeded by the local date, so the pick is the same all day, even after a
-   * reload or relaunch, with nothing stored.
+   * A random source in [0, 1), for picking the bonus game and the Speed drill. By
+   * default each pick's source is seeded by the local date, so the picks are the
+   * same all day, even after a reload or relaunch, with nothing stored.
    */
   random?: () => number
 }
@@ -38,6 +42,8 @@ const dateSeed = (at: number) => {
   const d = new Date(at)
   return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()
 }
+// A different seed for the day's Speed drill, so it doesn't follow the bonus game's pick.
+const DRILL_SEED = 0x5eed
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 /**
@@ -47,9 +53,9 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  * bonus card offers a minigame picked at random (the same one all day).
  *
  * The Learn card starts (or continues) its lesson in one tap, through the
- * Syllabus lesson route. Speed drills (#35) and review sessions don't exist
- * yet, so those cards say so instead of offering a start; the review count is
- * real. Everything comes from the precached content bundle and IndexedDB, so
+ * Syllabus lesson route, and the Speed card plays the day's drill (picked at
+ * random, the same one all day) in one tap. Review sessions don't exist yet,
+ * so that card says so instead of offering a start; the review count is real. Everything comes from the precached content bundle and IndexedDB, so
  * the screen works offline. It re-renders each time it is shown, and when the
  * app comes back to the foreground while Today is showing (an installed PWA is
  * usually resumed, not reopened), so the plan follows the learner's progress
@@ -61,6 +67,7 @@ export function mountToday({
   repo,
   now = Date.now,
   games = MINIGAMES,
+  drills = SPEED_DRILLS,
   random,
 }: TodayOptions): Today {
   const doc = root.ownerDocument
@@ -69,6 +76,8 @@ export function mountToday({
   // Today's bonus game, picked once a day so it doesn't change on every visit
   // (and, with the default date-seeded source, not on a reload either).
   let bonus: { day: number; game: Minigame | null } | null = null
+  // Today's Speed drill, picked the same way.
+  let drillPick: { day: number; drill: SpeedDrill | null } | null = null
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) => {
     const node = doc.createElement(tag)
@@ -125,11 +134,29 @@ export function mountToday({
     )
   }
 
-  const speedView = () => {
-    const allGames = el('a', 'Games', 'today-action')
-    allGames.href = speedHash
-    allGames.setAttribute('aria-label', 'Games: play any bonus game')
-    return card('speed', 'Speed drill', el('p', 'Speed drills are coming.'), allGames)
+  const speedView = (bundle: Partial<DrillContent>, at: number) => {
+    const day = startOfDay(at)
+    if (drillPick?.day !== day) {
+      const playable = drills.filter((d) => d.available(bundle))
+      drillPick = { day, drill: pickRandomGame(playable, random ?? seededRandom(dateSeed(at) ^ DRILL_SEED)) }
+    }
+    const more = el('a', 'All drills', 'today-action')
+    more.href = speedHash
+    more.setAttribute('aria-label', 'All drills: every drill and bonus game')
+    const { drill } = drillPick
+    if (!drill) return card('speed', 'Speed drill', el('p', 'No drills yet.'), more)
+    const play = el('a', 'Play', 'today-action')
+    play.href = drillHash(drill.id)
+    play.setAttribute('aria-label', `Play: ${drill.title}`)
+    return card(
+      'speed',
+      'Speed drill',
+      el('p', drill.title, 'today-item-title'),
+      el('p', drill.description, 'today-item-detail'),
+      play,
+      doc.createTextNode(' '),
+      more,
+    )
   }
 
   const bonusView = (plan: TodayPlan, at: number) => {
@@ -178,7 +205,7 @@ export function mountToday({
         goalView(plan),
         ...(bonusCard ? [bonusCard] : []),
         learnView(plan),
-        speedView(),
+        speedView(bundle, at),
         reviewsView(plan),
       )
     } catch {

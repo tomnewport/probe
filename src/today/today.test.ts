@@ -123,7 +123,10 @@ describe('Today screen', () => {
       'Today’s goal 1 of 8 done Learn 7 lessons 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
     )
     expect(cardText('learn')).toBe('Learn At the stage door Ankommen · Vocabulary Start')
-    expect(cardText('speed')).toBe('Speed drill Speed drills are coming. Games')
+    // With random 0.75, the second of the two drills.
+    expect(cardText('speed')).toBe(
+      'Speed drill Find the place Hear where the conductor wants to start and tap that bar. Play All drills',
+    )
     expect(document.getElementById('today-bonus-title')).toBeNull()
     expect(cardText('reviews')).toBe('Reviews No reviews due.')
     for (const card of root().querySelectorAll('section')) {
@@ -211,6 +214,48 @@ describe('Today screen', () => {
     expect(picks.size).toBe(GAMES.length)
   })
 
+  it('offers the day’s Speed drill in one tap, the same one all day by default', async () => {
+    const pick = async (at: number) => {
+      document.body.innerHTML = body
+      const today = mountToday({
+        root: root(),
+        content: Promise.resolve(bundle),
+        repo: Promise.resolve(new MemoryRepo()),
+        now: () => at,
+      })
+      await today.onScreen('today')
+      const play = document.getElementById('today-speed-title')!.closest('section')!.querySelector('a')!
+      expect(text(play)).toBe('Play')
+      return [play.getAttribute('href'), play.getAttribute('aria-label')].join(' ')
+    }
+    const first = await pick(NOW)
+    expect(['#/speed/listening Play: Listening drill', '#/speed/find-the-place Play: Find the place']).toContain(first)
+    expect(await pick(NOW + 3 * 3600 * 1000)).toBe(first)
+    // Over a few weeks, the pick varies from day to day.
+    const picks = new Set<string>()
+    for (let d = 1; d <= 21; d++) picks.add(await pick(NOW + d * DAY))
+    expect(picks.size).toBe(2)
+  })
+
+  it('opens the day’s Speed drill from Today', async () => {
+    const { win } = mount(new MemoryRepo(), { random: () => 0 })
+    await settle()
+    const play = document.getElementById('today-speed-title')!.closest('section')!.querySelector('a')!
+    expect(play.getAttribute('href')).toBe('#/speed/listening')
+    win.followHash('#/speed/listening')
+    await settle()
+    const speed = document.querySelector<HTMLElement>('section[data-screen="speed"]')!
+    expect(speed.hidden).toBe(false)
+    expect(speed.querySelector('h2')!.textContent).toBe('Listening drill')
+    expect(speed.querySelector('.listening-drill')).not.toBeNull()
+  })
+
+  it('says so when no drill can be played', async () => {
+    mount(new MemoryRepo(), { content: Promise.resolve({ tracks: bundle.tracks, lessons: bundle.lessons }) })
+    await settle()
+    expect(cardText('speed')).toBe('Speed drill No drills yet. All drills')
+  })
+
   it('offers no bonus game when there are no games', async () => {
     mount(new MemoryRepo([DONE_TODAY]).minutes(5), { games: [] })
     await settle()
@@ -230,12 +275,12 @@ describe('Today screen', () => {
     await settle()
     expect(win.location.hash).toBe('')
 
-    const games = [...root().querySelectorAll<HTMLAnchorElement>('a')].find((a) => text(a) === 'Games')!
+    const games = [...root().querySelectorAll<HTMLAnchorElement>('a')].find((a) => text(a) === 'All drills')!
     expect(games.getAttribute('href')).toBe('#/speed')
-    expect(games.getAttribute('aria-label')).toBe('Games: play any bonus game')
+    expect(games.getAttribute('aria-label')).toBe('All drills: every drill and bonus game')
     win.followHash('#/speed')
     await settle()
-    expect([...speed.querySelectorAll('.minigame-play')].map((a) => a.getAttribute('aria-label'))).toEqual([
+    expect([...speed.querySelectorAll('ul[aria-label="Games"] .minigame-play')].map((a) => a.getAttribute('aria-label'))).toEqual([
       'Play: Weg zur Bühne',
       'Play: Dispo-Uhr',
     ])

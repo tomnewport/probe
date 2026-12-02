@@ -39,7 +39,7 @@ Score drills use pre-engraved excerpts: an SVG plus a JSON map of where each bar
 
 - `buildPlaceQuestions()` derives the instructions from the map, in German, with four kinds of anchor: bar number (`Takt 5`), rehearsal mark (`Buchstabe A`, `Ziffer 12`, up to three bars after or two before it: `Zwei Takte nach Buchstabe A`, never counting into an Auftakt), the Auftakt (`Vom Auftakt`), and a word of the text (`Bei „Licht“`, only for words that are sung in a single bar, by any staff or verse). `pickPlaceQuestions()` takes the kinds in turn so a drill mixes them.
 - Instructions have no recorded or pre-generated clips yet (#73), so they are spoken with the browser's German speech synthesis (`speakInstruction()`); the `playInstruction` option is where clips will plug in, and `stopInstruction` stops one still playing when the drill is destroyed.
-- The SVG is inlined and drawn in `currentColor`, so it follows dark mode, and is labelled `Score: <title>`. `loadExcerpt()` fetches the SVG and map from the precached content folder. The drill is not yet mounted in a route or on the Today screen.
+- The SVG is inlined and drawn in `currentColor`, so it follows dark mode, and is labelled `Score: <title>`. `loadExcerpt()` fetches the SVG and map from the precached content folder. The drill is played from the Speed screen and Today (see Speed drills).
 
 ## Learner state
 
@@ -97,7 +97,7 @@ Manual dispatch with mode `audition` synthesises each cast member's audition lin
 
 ## App shell
 
-The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus, Phrasebook and Progress. Settings opens from the header, and Speed (the minigames, `#/speed`) from Today. Like Settings, Speed is not a tab: it is pushed on top, so back returns to Today. Screens are `section[data-screen]` elements in `index.html`; `src/shell/` shows the right one for the URL.
+The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus, Phrasebook and Progress. Settings opens from the header, and Speed (the Speed drills and minigames, `#/speed`) from Today. Like Settings, Speed is not a tab: it is pushed on top, so back returns to Today. Screens are `section[data-screen]` elements in `index.html`; `src/shell/` shows the right one for the URL.
 
 - Routes are in the URL hash (`#/syllabus`, `#/settings`; Today has none), so deep links load the precached `index.html` and work offline and on GitHub Pages. Only the first segment picks the screen, leaving room for nested routes such as `#/syllabus/<lesson id>`.
 - Back button, Android style: switching tabs replaces the history entry, so back from any tab goes to Today and back from Today leaves the app. Settings is pushed on top. A deep link gets Today inserted underneath it.
@@ -117,8 +117,8 @@ New versions are not activated automatically: the app shows a "Reload" prompt so
 - The goal rotates daily (`src/today/goals.ts`): days alternate, by local calendar date, between a number of Learn lessons and a number of listening drills, so tomorrow's goal (shown under today's) is the alternative. On a lessons day, if a started track's remaining lessons fit in the day and fill at least half of it, the goal is "Finish <track>" instead. A lessons goal never asks for more lessons than the course has left. Clearing the reviews due is part of every day's goal. The goal is fixed from progress at the start of the day, so it doesn't change while the learner works through it.
 - Goals are sized to the daily minutes setting (`dailyMinutes`, chosen in Settings: 15, 30, 45 or 60; default 30, the low end of the 30–60 min/day target), at `LESSON_MINUTES` (4) per lesson and `LISTENING_DRILL_MINUTES` (3) per drill, at least one. A lesson counts when its `completedAt` falls on today (local time); a listening drill is every `LISTENING_DRILL_ANSWERS` (10) listening answers (attempts with `exerciseType: 'listening'`) today.
 - The Learn card offers the first lesson in course order (track order, then lesson order) that isn't completed, and starts or continues it in one tap through `#/syllabus/<lesson id>`.
-- Speed drills and review sessions aren't built yet, so those cards say so instead of offering a start; the review count is real.
-- Once the goal is reached, a Bonus game card offers a minigame picked at random, kept for the rest of the day. The Speed drill card links to the Speed screen, where any game can be played.
+- The Speed drill card offers one Speed drill, picked at random from those the bundle can play and kept for the rest of the day (seeded by the date, like the bonus game), playable in one tap, plus All drills (the Speed screen). Review sessions aren't built yet, so that card says so instead of offering a start; the review count is real.
+- Once the goal is reached, a Bonus game card offers a minigame picked at random, kept for the rest of the day.
 
 ## Typed answers
 
@@ -180,7 +180,15 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 - Each answer is stored through the `repo` option as an attempt with `exerciseType: 'listening'` and its `responseMs`. It doesn't schedule reviews. Like any attempt, it marks the item as seen for flashcards (`seenItemIds`).
 - The timer needs to know when the audio ends: `createAudioPlayer()` (and `speakGerman()`) return a promise that resolves when the word has finished playing, or when a newer word stops it.
 
-It is not yet mounted in a route or on the Today screen.
+It is played from the Speed screen and Today (see Speed drills).
+
+## Speed drills
+
+`src/speed/drills.ts` lists the Speed drills (`SPEED_DRILLS`): the listening drill (`#/speed/listening`) and Find the place (`#/speed/find-the-place`). The Speed screen lists them above the minigames (they share the `#/speed/<id>` routes, so ids must be unique across both), and Today's Speed card offers one a day. A drill is listed only when the bundle can play it (`available()`).
+
+- **Listening drill:** `LISTENING_DRILL_PHRASES` (10, one drill towards Today's listening goal) phrases picked at random from the bundle's vocab phrases and spoken lines (`lines`, e.g. the Inspizient's calls), with every vocab item as a possible wrong option. Each plays its clip from `audio` (served from the downloaded audio pack offline; clips in no pack are kept in the audio cache once played) and falls back to speech synthesis.
+- **Find the place:** an engraved excerpt from `scores`, loaded from the precached content folder.
+- Answers are stored as attempts through the learner repository (`listening`, `find-the-place:<kind>`), so they show on Progress. A drill marks the lesson active while it runs and is stopped if the learner leaves. When it ends it shows its result, then Play again, Back to Speed and Today.
 
 ## Ankommen track
 

@@ -44,8 +44,9 @@ const phrasebook = mountPhrasebook({ root: $('phrasebook'), content, repo, base 
 // Progress: the speed metric, worked out from the attempts stored on the device.
 const progress = mountProgress({ root: $('progress'), repo })
 
-// Speed: the minigames, reading the same content bundle. Reached from Today.
-const speed = mountSpeed({ root: $('speed'), win: window, content })
+// Speed: the Speed drills and the minigames, reading the same content bundle. Reached from
+// Today. Drill answers are stored as attempts, so they show on Progress.
+const speed = mountSpeed({ root: $('speed'), win: window, content, repo, base })
 
 // App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, and hash routes.
 mountShell(document, window, (screen) => {
