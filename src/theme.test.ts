@@ -62,7 +62,7 @@ const PAIRS: [fg: string, bg: string, min: number, use: string][] = [
   ['--green', '--green-tint', TEXT, 'done tag'],
   ['--green', '--green-tint-2', TEXT, 'text on the correct-answer fill'],
   ['--red', '--paper', TEXT, 'wrong feedback'],
-  ['--red', '--card', TEXT, 'wrong option'],
+  ['--red', '--card', TEXT, 'wrong option (drawn at full opacity, see the test below)'],
   ['--gold-text', '--paper', TEXT, '"almost" feedback'],
   ['--gold-text', '--card', UI, '"almost" input border'],
   ['--wine', '--card', UI, 'secondary button and input borders'],
@@ -120,6 +120,15 @@ describe('theme', () => {
       }
     })
   }
+
+  it('draws coloured answer options at full opacity, not dimmed like other disabled options', () => {
+    // A unit test cannot see opacity, so the contrast pairs above only hold if these rules undo the 0.6 dimming.
+    expect(css).toMatch(/button\[aria-disabled="true"\] \{ opacity: 0\.6;/)
+    for (const selector of ['.multiple-choice-option[data-answer="true"]', '.multiple-choice-option[data-chosen="true"]:not([data-answer="true"])']) {
+      const rule = css.split('\n').find((line) => line.startsWith(`${selector} {`))
+      expect(rule, selector).toMatch(/opacity: 1;/)
+    }
+  })
 
   it('sets headings in the system serif and body text in a system sans, with no web fonts', () => {
     expect(light['--font-serif']).toMatch(/^Charter, 'Bitstream Charter', .*serif$/)

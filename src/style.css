@@ -328,7 +328,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .multiple-choice-option { min-height: 48px; text-align: start; border: 1px solid var(--option-line); color: var(--ink); font-weight: 400; }
 /* The revealed answer is marked with a thicker border and bold text, not an outline, so it is not mistaken for the focus ring. */
 .multiple-choice-option[data-answer="true"] { border-width: 3px; border-color: var(--green); background: var(--green-tint-2); font-weight: 700; opacity: 1; }
-.multiple-choice-option[data-chosen="true"]:not([data-answer="true"]) { text-decoration: line-through; border-color: var(--red); color: var(--red); }
+.multiple-choice-option[data-chosen="true"]:not([data-answer="true"]) { text-decoration: line-through; border-color: var(--red); color: var(--red); opacity: 1; }
 .multiple-choice-feedback { margin: 0; min-height: 1.5em; }
 .multiple-choice[data-outcome='correct'] .multiple-choice-feedback { color: var(--green); font-weight: 600; }
 .multiple-choice[data-outcome='wrong'] .multiple-choice-feedback { color: var(--red); }
