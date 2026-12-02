@@ -1,4 +1,5 @@
 import type { ContentBundle, Lesson, Track } from '../content/schema'
+import { isPlayable } from '../learn/playable'
 import type { Progress } from '../learner/repository'
 
 export type LessonStatus = 'not-started' | 'started' | 'completed'
@@ -6,28 +7,37 @@ export type LessonStatus = 'not-started' | 'started' | 'completed'
 export interface LessonSummary {
   lesson: Lesson
   status: LessonStatus
+  /** False for a lesson type with no player yet (see `isPlayable`): shown as "Coming soon". */
+  playable: boolean
 }
 
 export interface TrackSummary {
   track: Track
   lessons: LessonSummary[]
-  /** Lessons completed. */
+  /** Playable lessons completed. */
   done: number
+  /** Playable lessons. */
   total: number
+  /** Lessons with no player yet, not counted in `total`. */
+  comingSoon: number
 }
 
 export interface SyllabusSummary {
   tracks: TrackSummary[]
-  /** Lessons completed across the course (each lesson counted once). */
+  /** Playable lessons completed across the course (each lesson counted once). */
   done: number
+  /** Playable lessons across the course. */
   total: number
-  /** Whole percent of lessons completed, rounded down so 100 means every lesson is done. */
+  /** Lessons across the course with no player yet, not counted in `total`. */
+  comingSoon: number
+  /** Whole percent of playable lessons completed, rounded down so 100 means every playable lesson is done. */
   percent: number
 }
 
 /**
  * The course as the Syllabus screen shows it: every track in content order with its
- * lessons and how many are done, plus the overall figure.
+ * lessons and how many are done, plus the overall figure. Only playable lessons are
+ * counted, so finishing every lesson that can be played shows 100%.
  *
  * Everything comes from the content bundle and the learner's progress records (keyed
  * by lesson id), so new tracks appear without code changes.
@@ -41,26 +51,30 @@ export function summariseSyllabus(
   for (const p of progress) status.set(p.id, p.status)
 
   const counted = new Set<string>()
+  const unplayable = new Set<string>()
   let done = 0
   const tracks = content.tracks.map((track): TrackSummary => {
-    const items = track.lessonIds.flatMap((id) => {
+    const items = track.lessonIds.flatMap((id): LessonSummary[] => {
       const lesson = lessons.get(id)
-      return lesson ? [{ lesson, status: status.get(id) ?? 'not-started' }] : []
+      return lesson ? [{ lesson, status: status.get(id) ?? 'not-started', playable: isPlayable(lesson) }] : []
     })
-    for (const { lesson, status } of items) {
+    const playable = items.filter((l) => l.playable)
+    for (const { lesson, status } of playable) {
       if (counted.has(lesson.id)) continue
       counted.add(lesson.id)
       if (status === 'completed') done++
     }
+    for (const l of items) if (!l.playable) unplayable.add(l.lesson.id)
     return {
       track,
       lessons: items,
-      done: items.filter((l) => l.status === 'completed').length,
-      total: items.length,
+      done: playable.filter((l) => l.status === 'completed').length,
+      total: playable.length,
+      comingSoon: items.length - playable.length,
     }
   })
   const total = counted.size
-  return { tracks, done, total, percent: total === 0 ? 0 : Math.floor((done / total) * 100) }
+  return { tracks, done, total, comingSoon: unplayable.size, percent: total === 0 ? 0 : Math.floor((done / total) * 100) }
 }
 
 /** The track or lesson a syllabus route names (ids are unique across the bundle). */

@@ -80,7 +80,7 @@ test.fixme('5. #119 The next lesson starts, and Today and the Syllabus count the
   await expect(page.getByText(/^1 of \d+$/)).toBeVisible()
 
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Syllabus' }).click()
-  await expect(main().getByText('1 of 8 lessons done')).toBeVisible()
+  await expect(main().getByText('1 of 7 lessons done')).toBeVisible()
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
 })
 
