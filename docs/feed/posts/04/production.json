@@ -1,0 +1,15 @@
+{
+  "id": "feed-post-04",
+  "number": 4,
+  "status": "video_generating",
+  "ratio": "1:1",
+  "username": "maestra_vera",
+  "caption": "Wir haben die Stelle gefunden. Alle dieselbe, sogar. 🎶",
+  "openingTaskId": "f50ce615-616e-46fc-b951-f8f7e7450cbb",
+  "videoTaskId": "499a4dc6-bb6d-4581-bb8e-c55b37f99e0d",
+  "audioMasterRef": "3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3",
+  "durationSeconds": 10.8,
+  "requestedVideoSeconds": 11,
+  "imageReview": "Canonical cast, style, composition and readable faces checked before animation",
+  "finalAudioPlan": "Remux the original GCP dialogue-master.wav after rendering; preserve the assigned source voices"
+}

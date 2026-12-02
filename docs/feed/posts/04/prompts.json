@@ -22,5 +22,35 @@
     "promptText": "Create one square 1:1 opening illustration for a fictional Instagram-style Probe learning post. Use the actor references for exact faces, identities, hair, skin tones, clothes and props. @style is ONLY a reference for the approved flat block-colour cartoon drawing treatment, linework, palette, proportions and readable silhouettes. Do not copy its people or stage into an unrelated scene. @actor1 is Maestra Vera. - Slender silhouette; pale skin, dramatic swept-up silver quiff and gold stud earrings.\n- Cobalt tailcoat and cropped trousers, cream buttoned shirt, coral socks and charcoal dress shoes.\n- Signature prop: slim cream baton with a dark outline. Preserve the exaggerated hair silhouette. Personality: Precise, energetic and warmly demanding. Vera hears everything but prefers a useful instruction to a long lecture. Her gestures can become gloriously grand; her pleasure when everybody finds the same place is entirely sincere.\n@actor2 is Ben. - Broad, round middle-aged man; fair peach skin, short ginger hair and a large rounded ginger beard.\n- Mustard jumper, cobalt trousers and cream casual shoes with charcoal trim.\n- Signature prop: absurdly large, lightweight opera crown with plum panels and simple gold trim. Personality: Gentle, dependable and amused by theatrical excess. Ben has an imposing stage voice and an unusually soft everyday manner. He lends a pencil, remembers a colleague's first night and never quite gets used to the size of his royal headgear.\nFormat: candid_musical_rehearsal. Scene: Vera stops a musical rehearsal. Ben searches his score with growing confidence. Clear two-shot; no need to render readable notation.\nExactly two principal characters in a clear medium two-shot: @actor1 at SCREEN LEFT, @actor2 at SCREEN RIGHT. Both faces and mouths remain unobscured, in natural three-quarter view as they look at each other. Keep their identifying props simple and distinct.\nPreserve the established chunky graphic style, clean charcoal outlines, warm restrained illustrated lighting and expressive faces. Natural resting mouth shapes, ready for later speaking animation. Compose the initial moment before the main exchange and leave room for small gestures. A coherent context-appropriate environment fills the square. No captions, text, logos, labels, speech bubbles, floating symbols, phone interface, duplicate characters or extra principal people. Do not render readable numbers or notation that reveal quiz answers. No photorealism, painterly texture or 3D rendering.",
     "rationale": "Create the square opening composition for approved Probe post 4 with the pilot's accepted style and canonical cast.",
     "taskId": "f50ce615-616e-46fc-b951-f8f7e7450cbb"
+  },
+  "video": {
+    "model": "seedance-2.5",
+    "ratio": "1:1",
+    "resolution": "720p",
+    "duration": 11,
+    "generateAudio": true,
+    "referenceImages": [
+      {
+        "taskId": "f50ce615-616e-46fc-b951-f8f7e7450cbb",
+        "tag": "scene"
+      },
+      {
+        "tag": "actor1",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/maestra-vera-neutral.png"
+      },
+      {
+        "tag": "actor2",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/ben-neutral.png"
+      }
+    ],
+    "referenceAudio": [
+      {
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3/docs/feed/posts/04/audio/dialogue.mp3",
+        "durationSeconds": 10.8
+      }
+    ],
+    "promptText": "Animate @scene as one square 1:1 illustrated Probe feed post, preserving its composition, exact character identities, clothes, props, drawing style, palette and context. The other references confirm those same characters; never add duplicate people. Maintain the approved flat block-colour cartoon look, clear charcoal outlines and warm restrained illustrated lighting. Do not turn it into photorealism or 3D.\nScene and format: Vera stops a musical rehearsal. Ben searches his score with growing confidence. Clear two-shot; no need to render readable notation.\nMaestra Vera is at SCREEN LEFT. Precise, energetic and warmly demanding. Vera hears everything but prefers a useful instruction to a long lecture. Her gestures can become gloriously grand; her pleasure when everybody finds the same place is entirely sincere.\nBen is at SCREEN RIGHT. Gentle, dependable and amused by theatrical excess. Ben has an imposing stage voice and an unusually soft everyday manner. He lends a pencil, remembers a colleague's first night and never quite gets used to the size of his royal headgear.\nThe provided reference AUDIO is the complete German dialogue with the correct assigned cast voices. Use its exact words, distinct voices, speaker order and timing. Match talking mouths to the actual audio, not to invented speech. All dialogue is spoken conversationally; do not sing vowel names or musical terms. Active speakers articulate with natural small 2D mouth shapes. Listeners react silently with eyes, eyebrows and small body gestures. No voice swapping or simultaneous speaking.\nTIMING:\n0.35–1.99 s: Maestra Vera says exactly: \"Zwei nach zwölf, bitte.\". Only this character speaks in this interval.\n2.29–4.13 s: Ben says exactly: \"Takt vierzehn?\". Only this character speaks in this interval.\n4.43–10.15 s: Maestra Vera says exactly: \"Nein, zwei Takte nach Ziffer zwölf. Und zunächst nur die tiefen Stimmen.\". Only this character speaks in this interval.\nBefore the first line: a brief attentive settle. After the final line: a short natural settle, with mouths resting. Use personality-appropriate small gestures, head tilts, an amused glance or a restrained nod. Keep physical props consistent and hands readable. For instruction scenes, finish before carrying out the requested movement or technical cue. Do not introduce extra performers or animate large scenery changes.\nKeep the original readable two-shot and camera position. No cuts, camera flips, zooms, pans or new angles.\nNo extra dialogue, paraphrases, singing, narration, music, applause or audience voices. No captions, subtitles, speech bubbles, text, numbers, labels, answer hints, logos, social-media interface, particles or floating symbols. The full square is the scene.",
+    "rationale": "Generate approved square Probe feed post 4 with the pilot's accepted settings and its original assigned-voice GCP dialogue.",
+    "taskId": "499a4dc6-bb6d-4581-bb8e-c55b37f99e0d"
   }
 }
