@@ -1,0 +1,122 @@
+{
+  "id": "flowers-ines-berger-001",
+  "title": "For the whole team",
+  "family": "scene",
+  "mood": "triumphant",
+  "setting": "backstage_after_show",
+  "characters": [
+    {
+      "characterId": "herr-berger",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "warm closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "ines",
+      "role": "reactor",
+      "comicFoil": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small proud closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "herr-berger",
+  "reactor": "ines",
+  "action": "Herr Berger presents the bouquet with one delighted forward flourish. Ines receives it against her free arm, puts her free hand briefly to her chest and gives one small proud nod. Hold the warm recognition of the backstage team's success.",
+  "extras": "No additional people; a full backstage environment remains visible.",
+  "keyframeTaskId": null,
+  "keyframeModel": "built-in-imagegen",
+  "keyframeEdit": {
+    "provider": "built-in image generation",
+    "sourceTaskId": "bc5e85f9-f987-4c6f-a435-1c00e5d53501",
+    "purpose": "Correct open mouth to one closed ink contour before motion; retain the scene."
+  },
+  "sourceTaskId": "01b795b0-bb20-44af-b988-3487c20034a5",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Herr Berger presents the bouquet with one delighted forward flourish. Ines receives it against her free arm, puts her free hand briefly to her chest and gives one small proud nod. Hold the warm recognition of the backstage team's success.\nMOUTHS: herr-berger has warm closed smile; ines has small proud closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: No additional people; a full backstage environment remains visible.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "flowers-ines-berger-001.webm",
+  "compatibleVideo": "flowers-ines-berger-001.mp4",
+  "poster": "flowers-ines-berger-001-poster.png",
+  "keyframe": "flowers-ines-berger-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "6b7f9578699ba2f662399dedc7c19c83630c9643b87728618b2d743031860711"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps; motion followed by a whole-frame final hold",
+    "motionEndMs": 3000,
+    "paddedFrames": 0,
+    "particleLayer": [
+      {
+        "motif": "heart",
+        "x": 0.5,
+        "y": 0.46,
+        "startMs": 2000,
+        "durationMs": 650
+      },
+      {
+        "motif": "heart",
+        "x": 0.55,
+        "y": 0.39,
+        "startMs": 2150,
+        "durationMs": 600
+      }
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+  },
+  "hashes": {
+    "webmSha256": "479434df3b37f9cd77358d7b3b33bf2d68c93c1d787756ad5e63f6650d00bf55",
+    "mp4Sha256": "94176f8f8ac7a2f28d6da37520be3488da8ae7a008d04385d568577186368570",
+    "posterSha256": "832db28a048f3e9ff8affb236e722d1aa36992d798f4de4e3deab7513be5adaa",
+    "keyframeSha256": "79bb8ebef7b5dea5cfcd2a70ddf1ef016ddea81d32969757aa31821e546155db"
+  },
+  "previousKeyframeTaskIds": [
+    "bc5e85f9-f987-4c6f-a435-1c00e5d53501"
+  ],
+  "characterReferences": [
+    {
+      "characterId": "herr-berger",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/herr-berger-neutral.png"
+    },
+    {
+      "characterId": "ines",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ines-neutral.png"
+    }
+  ],
+  "observedAction": "Berger presents the bouquet; Ines gives a small delighted fist pump and receives the flowers against her clipboard."
+}

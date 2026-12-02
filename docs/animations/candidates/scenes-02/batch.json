@@ -1,0 +1,1482 @@
+{
+  "schemaVersion": 1,
+  "family": "scene",
+  "batchId": "reward-scenes-02",
+  "counts": {
+    "triumphant": 5,
+    "comedic": 5,
+    "dramatic": 3
+  },
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "audio": false,
+  "transparentBackground": false,
+  "scenes": [
+    {
+      "id": "curtain-call-mira-ben-001",
+      "title": "Our opening night",
+      "family": "scene",
+      "mood": "triumphant",
+      "setting": "curtain_call",
+      "characters": [
+        {
+          "characterId": "mira",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small confident closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "ben",
+          "role": "reactor",
+          "comicFoil": false,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "kind proud closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "mira",
+      "reactor": "ben",
+      "action": "Mira gives one buoyant little rise onto tiptoes and lifts their joined hands overhead in victory. Ben answers with a proud shoulder lift and compact free-hand fist pump. Both settle into a clear shared curtain-call pose.",
+      "extras": "Small anonymous audience silhouettes remain static; the principal pair carry all motion.",
+      "keyframeTaskId": "872467a9-b069-44a1-bb49-c9e8a0be56e9",
+      "keyframeModel": "grok-imagine-image-2",
+      "sourceTaskId": "47ce9961-6bc3-4cc0-a25e-d22b5666825d",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Mira gives one buoyant little rise onto tiptoes and lifts their joined hands overhead in victory. Ben answers with a proud shoulder lift and compact free-hand fist pump. Both settle into a clear shared curtain-call pose.\nMOUTHS: mira has small confident closed smile; ben has kind proud closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: Small anonymous audience silhouettes remain static; the principal pair carry all motion.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "curtain-call-mira-ben-001.webm",
+      "compatibleVideo": "curtain-call-mira-ben-001.mp4",
+      "poster": "curtain-call-mira-ben-001-poster.png",
+      "keyframe": "curtain-call-mira-ben-001-keyframe.png",
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "93d29b92b4ce51ce9a6e65fdfdb87b6d41b5020426c39840b529803c5ce15e75"
+      },
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 2250,
+        "paddedFrames": 18,
+        "particleLayer": [
+          {
+            "motif": "heart",
+            "x": 0.48,
+            "y": 0.14,
+            "startMs": 1600,
+            "durationMs": 650
+          },
+          {
+            "motif": "heart",
+            "x": 0.54,
+            "y": 0.12,
+            "startMs": 1750,
+            "durationMs": 600
+          }
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The export holds the complete closed-mouth tableau after 2.25 seconds. The discarded source tail opens Mira's mouth; no body or mouth pixels were redrawn."
+        ],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "689380cd54cd78a2bb736f7b83b1e2af22866df6d3982e7c2cb6bf9b4c6670c7",
+        "mp4Sha256": "eb65f996414cbce59e87c0542d78077fd4ef95ebd3d0053f181373405f9bf98d",
+        "posterSha256": "ad32e58a2bd7cff6917d626cc6b1ea38ec45efe5a7a9433338f00c42087a58da",
+        "keyframeSha256": "debc228ce235381c503500d40dedb1014dcd77cff0387431445b95290518f567"
+      },
+      "characterReferences": [
+        {
+          "characterId": "mira",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/mira-neutral.png"
+        },
+        {
+          "characterId": "ben",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ben-neutral.png"
+        }
+      ],
+      "observedAction": "Mira springs upward and the pair raise their joined hands; Ben adds a proud fist pump, then they hold their shared triumph."
+    },
+    {
+      "id": "scenic-moon-alex-nico-001",
+      "title": "The moon is in place",
+      "family": "scene",
+      "mood": "triumphant",
+      "setting": "scene_dock",
+      "characters": [
+        {
+          "characterId": "alex",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "deadpan closed half-smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "nico",
+          "role": "reactor",
+          "comicFoil": false,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "pleased closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "alex",
+      "reactor": "nico",
+      "action": "Alex rolls the solid crescent moon a short distance neatly onto its taped mark, stops it and gives one small satisfied thumbs-up. Nico makes one delighted compact fist pump with their free hand, pencil staying down. Hold the successfully placed moon.",
+      "extras": "No additional people; the complete scene dock supplies context.",
+      "keyframeTaskId": "ba1e5061-5f6a-47d1-b026-634e47592abe",
+      "keyframeModel": "grok-imagine-image-2",
+      "sourceTaskId": "59dbb057-44a3-48c6-8f0e-391d19c49f90",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Alex rolls the solid crescent moon a short distance neatly onto its taped mark, stops it and gives one small satisfied thumbs-up. Nico makes one delighted compact fist pump with their free hand, pencil staying down. Hold the successfully placed moon.\nMOUTHS: alex has deadpan closed half-smile; nico has pleased closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: No additional people; the complete scene dock supplies context.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "scenic-moon-alex-nico-001.webm",
+      "compatibleVideo": "scenic-moon-alex-nico-001.mp4",
+      "poster": "scenic-moon-alex-nico-001-poster.png",
+      "keyframe": "scenic-moon-alex-nico-001-keyframe.png",
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "b9d73e1f040998844be4fd181441491a8ac8ff78f4ee1f75d263aede8625a4cf"
+      },
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": [
+          {
+            "motif": "bolt",
+            "x": 0.46,
+            "y": 0.65,
+            "startMs": 1800,
+            "durationMs": 600
+          },
+          {
+            "motif": "bolt",
+            "x": 0.51,
+            "y": 0.57,
+            "startMs": 1950,
+            "durationMs": 550
+          }
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "5a73973f1364fd96bc2311158e12bb59550b7b1b2b498cf7740167ceb0cc921a",
+        "mp4Sha256": "292f11093a7feef27da321942dde58bc8cf259071bbbd55cb461081bb3f911d5",
+        "posterSha256": "6fd34ab18d343cbed40d3b197f3910729dad9cc770830cd8fea4586b704cebc7",
+        "keyframeSha256": "d0ed655ecd39cded93b6b3c1b6c49c512354fc1eb8c8bce336fb59aa8617ae4e"
+      },
+      "characterReferences": [
+        {
+          "characterId": "alex",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/alex-neutral.png"
+        },
+        {
+          "characterId": "nico",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/nico-neutral.png"
+        }
+      ],
+      "observedAction": "Alex rolls the crescent moon onto its stage mark, gives a thumbs-up and Nico answers with a compact fist pump."
+    },
+    {
+      "id": "final-cutoff-vera-toni-001",
+      "title": "A perfect finish",
+      "family": "scene",
+      "mood": "triumphant",
+      "setting": "rehearsal_room",
+      "characters": [
+        {
+          "characterId": "maestra-vera",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "focused closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "toni",
+          "role": "reactor",
+          "comicFoil": false,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small knowing closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "maestra-vera",
+      "reactor": "toni",
+      "action": "Vera makes one crisp final conducting cutoff, then gives a small satisfied nod. Toni closes the heavy score decisively in response, sits a little taller and gives a compact thumbs-up. Finish with both relaxed and proud.",
+      "extras": "No additional people. Room details stay still.",
+      "keyframeTaskId": "e5296f4e-f19c-406a-9768-867c3218e423",
+      "keyframeModel": "grok-imagine-image-2",
+      "sourceTaskId": "c3ee203d-3628-4107-b98b-8e29eec1d164",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Vera makes one crisp final conducting cutoff, then gives a small satisfied nod. Toni closes the heavy score decisively in response, sits a little taller and gives a compact thumbs-up. Finish with both relaxed and proud.\nMOUTHS: maestra-vera has focused closed smile; toni has small knowing closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: No additional people. Room details stay still.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "final-cutoff-vera-toni-001.webm",
+      "compatibleVideo": "final-cutoff-vera-toni-001.mp4",
+      "poster": "final-cutoff-vera-toni-001-poster.png",
+      "keyframe": "final-cutoff-vera-toni-001-keyframe.png",
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "b336d53592ab0f0bca68ad9a3fb8abac1049381798ceb46956fdc1c7150a7ca5"
+      },
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": [
+          {
+            "motif": "note",
+            "x": 0.48,
+            "y": 0.45,
+            "startMs": 1900,
+            "durationMs": 600
+          },
+          {
+            "motif": "note",
+            "x": 0.52,
+            "y": 0.38,
+            "startMs": 2050,
+            "durationMs": 550
+          }
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The score briefly reopens before the thumbs-up; this is recorded as a variation of the intended final closed-book beat."
+        ],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "fabecf279899acce9d4877f094c7d14e33f03b7d34bb29ac2a18e07b93165477",
+        "mp4Sha256": "6bd1842f2225a8b6cb7007250e31a173525a866928797bf0702aa38a3317c9eb",
+        "posterSha256": "a5cc75ad098266c36ab45c45d853b6b857ab8cbc8eca9c1b4c1b3dfe279ee9d1",
+        "keyframeSha256": "a18f3303c0623bcc9ad5b41a9f3682c3b9fc076bd6d1f130008f8804165cc7a4"
+      },
+      "characterReferences": [
+        {
+          "characterId": "maestra-vera",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/maestra-vera-neutral.png"
+        },
+        {
+          "characterId": "toni",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/toni-neutral.png"
+        }
+      ],
+      "observedAction": "Vera gives a decisive cutoff; Toni gathers the score, briefly closes it and finishes with a clear thumbs-up."
+    },
+    {
+      "id": "flowers-ines-berger-001",
+      "title": "For the whole team",
+      "family": "scene",
+      "mood": "triumphant",
+      "setting": "backstage_after_show",
+      "characters": [
+        {
+          "characterId": "herr-berger",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "warm closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "ines",
+          "role": "reactor",
+          "comicFoil": false,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small proud closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "herr-berger",
+      "reactor": "ines",
+      "action": "Herr Berger presents the bouquet with one delighted forward flourish. Ines receives it against her free arm, puts her free hand briefly to her chest and gives one small proud nod. Hold the warm recognition of the backstage team's success.",
+      "extras": "No additional people; a full backstage environment remains visible.",
+      "keyframeTaskId": null,
+      "keyframeModel": "built-in-imagegen",
+      "keyframeEdit": {
+        "provider": "built-in image generation",
+        "sourceTaskId": "bc5e85f9-f987-4c6f-a435-1c00e5d53501",
+        "purpose": "Correct open mouth to one closed ink contour before motion; retain the scene."
+      },
+      "sourceTaskId": "01b795b0-bb20-44af-b988-3487c20034a5",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Herr Berger presents the bouquet with one delighted forward flourish. Ines receives it against her free arm, puts her free hand briefly to her chest and gives one small proud nod. Hold the warm recognition of the backstage team's success.\nMOUTHS: herr-berger has warm closed smile; ines has small proud closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: No additional people; a full backstage environment remains visible.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "flowers-ines-berger-001.webm",
+      "compatibleVideo": "flowers-ines-berger-001.mp4",
+      "poster": "flowers-ines-berger-001-poster.png",
+      "keyframe": "flowers-ines-berger-001-keyframe.png",
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "6b7f9578699ba2f662399dedc7c19c83630c9643b87728618b2d743031860711"
+      },
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": [
+          {
+            "motif": "heart",
+            "x": 0.5,
+            "y": 0.46,
+            "startMs": 2000,
+            "durationMs": 650
+          },
+          {
+            "motif": "heart",
+            "x": 0.55,
+            "y": 0.39,
+            "startMs": 2150,
+            "durationMs": 600
+          }
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "479434df3b37f9cd77358d7b3b33bf2d68c93c1d787756ad5e63f6650d00bf55",
+        "mp4Sha256": "94176f8f8ac7a2f28d6da37520be3488da8ae7a008d04385d568577186368570",
+        "posterSha256": "832db28a048f3e9ff8affb236e722d1aa36992d798f4de4e3deab7513be5adaa",
+        "keyframeSha256": "79bb8ebef7b5dea5cfcd2a70ddf1ef016ddea81d32969757aa31821e546155db"
+      },
+      "previousKeyframeTaskIds": [
+        "bc5e85f9-f987-4c6f-a435-1c00e5d53501"
+      ],
+      "characterReferences": [
+        {
+          "characterId": "herr-berger",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/herr-berger-neutral.png"
+        },
+        {
+          "characterId": "ines",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ines-neutral.png"
+        }
+      ],
+      "observedAction": "Berger presents the bouquet; Ines gives a small delighted fist pump and receives the flowers against her clipboard."
+    },
+    {
+      "id": "house-open-karl-klose-001",
+      "title": "The house is ready",
+      "family": "scene",
+      "mood": "triumphant",
+      "setting": "auditorium_entrance",
+      "characters": [
+        {
+          "characterId": "karl",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "friendly closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "frau-klose",
+          "role": "reactor",
+          "comicFoil": false,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small warm asymmetric closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "karl",
+      "reactor": "frau-klose",
+      "action": "Karl lifts the velvet rope aside with a welcoming arm sweep and a small proud rise onto his toes. Frau Klose gives one unmistakably approving thumbs-up and takes one small step towards the open house. Hold the entrance ready for a successful evening.",
+      "extras": "Distant anonymous seated patrons have entirely static closed mouths.",
+      "keyframeTaskId": null,
+      "keyframeModel": "built-in-imagegen",
+      "keyframeEdit": {
+        "provider": "built-in image generation",
+        "sourceTaskId": "43b6db18-140c-4276-9187-1a2be17b68f9",
+        "purpose": "Correct open mouth to one closed ink contour before motion; retain the scene."
+      },
+      "sourceTaskId": "5055d2db-a87d-42df-a1ed-dc938c2b0572",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Karl lifts the velvet rope aside with a welcoming arm sweep and a small proud rise onto his toes. Frau Klose gives one unmistakably approving thumbs-up and takes one small step towards the open house. Hold the entrance ready for a successful evening.\nMOUTHS: karl has friendly closed smile; frau-klose has small warm asymmetric closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: Distant anonymous seated patrons have entirely static closed mouths.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "house-open-karl-klose-001.webm",
+      "compatibleVideo": "house-open-karl-klose-001.mp4",
+      "poster": "house-open-karl-klose-001-poster.png",
+      "keyframe": "house-open-karl-klose-001-keyframe.png",
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "08bc4b7e83a12647b1929ccb41587689abdf9893b4897138758098028b248780"
+      },
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": [
+          {
+            "motif": "glint",
+            "x": 0.46,
+            "y": 0.6,
+            "startMs": 1800,
+            "durationMs": 550
+          }
+        ]
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The rope remains across the doorway, so the selected clip reads as a welcoming flourish and approval rather than physically unclipping the barrier."
+        ],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "1cf886139a736ac5f4fe4455ed41c4bb769b6764e0420d7860cf33044ab2ff00",
+        "mp4Sha256": "1b303c29ca42adac61d49654d3b8f4d6815b714fccdf5ac98fe70075ffc06e23",
+        "posterSha256": "f9d62dfac50bb78faee70bd67d95e11d0a073215cced47f619df2d4c668d99ee",
+        "keyframeSha256": "bb3ba4db211cdf521b85a50e4c6f4102888e3d5e7c7080be8339460e2b0942bd"
+      },
+      "previousKeyframeTaskIds": [
+        "43b6db18-140c-4276-9187-1a2be17b68f9"
+      ],
+      "characterReferences": [
+        {
+          "characterId": "karl",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/karl-neutral.png"
+        },
+        {
+          "characterId": "frau-klose",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/frau-klose-neutral.png"
+        }
+      ],
+      "observedAction": "Karl gives an exuberant welcoming flourish outside the full house; Frau Klose steps forward and answers with a thumbs-up."
+    },
+    {
+      "id": "horned-helmet-designer-mira-001",
+      "title": "Of course it has horns",
+      "family": "scene",
+      "mood": "comedic",
+      "setting": "costume_workshop",
+      "characters": [
+        {
+          "characterId": "costume-designer",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "proud closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          },
+          "castType": "guest"
+        },
+        {
+          "characterId": "mira",
+          "role": "reactor",
+          "comicFoil": true,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "dry closed mouth line",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "costume-designer",
+      "reactor": "mira",
+      "action": "The designer draws the cloth away in one proud reveal of the solid horned helmet. Mira looks at the enormous horns, closes her eyes and gives one unmistakable slow facepalm. The designer remains proudly pleased. Hold the contrast between delight and despair at the clich\u00e9.",
+      "extras": "Exactly two principal people, including one new anonymous wardrobe designer.",
+      "keyframeTaskId": null,
+      "keyframeModel": "built-in-imagegen",
+      "keyframeEdit": {
+        "provider": "built-in image generation",
+        "sourceTaskId": "e24505cd-a127-46e8-a038-504f63e5f0d5",
+        "purpose": "Reset the reveal and facepalm to a before-action pose; close designer mouth."
+      },
+      "sourceTaskId": "7b0f9e58-3f26-47e6-9fb8-9d8d0c552102",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: The designer draws the cloth away in one proud reveal of the solid horned helmet. Mira looks at the enormous horns, closes her eyes and gives one unmistakable slow facepalm. The designer remains proudly pleased. Hold the contrast between delight and despair at the clich\u00e9.\nMOUTHS: costume-designer has proud closed smile; mira has dry closed mouth line. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: Exactly two principal people, including one new anonymous wardrobe designer.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "horned-helmet-designer-mira-001.webm",
+      "compatibleVideo": "horned-helmet-designer-mira-001.mp4",
+      "poster": "horned-helmet-designer-mira-001-poster.png",
+      "keyframe": "horned-helmet-designer-mira-001-keyframe.png",
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "1a7e0493a7cc36d182aa1d4a841e56f67e4eeaf33ca1941c8ce3104e02ba733d"
+      },
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": []
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The revealed helmet is pale ivory rather than the original gold brief; the horned-helmet reveal and facepalm are clear."
+        ],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "788b007ac34930c45b0b0a51a1eccfc407694deff301299ccfd3e54fe05a5127",
+        "mp4Sha256": "fdb77e1f49a6817aabc52beae95ae3a732c5e1de77bb941efa08f9c1c7bd9faf",
+        "posterSha256": "8b24659c1b315ec0325d55902d5441a69751d69589af80b3be1b5fe59fc90eb0",
+        "keyframeSha256": "e9127a8bf0dd58a69962a21da70cf0c56abf4ac5c3dc158edd9a9dfaa643b992"
+      },
+      "previousKeyframeTaskIds": [
+        "e24505cd-a127-46e8-a038-504f63e5f0d5"
+      ],
+      "characterReferences": [
+        {
+          "characterId": "mira",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/mira-neutral.png"
+        }
+      ],
+      "observedAction": "The costume designer pulls away the cloth to reveal a horned opera helmet; Mira slowly facepalms at the clich\u00e9 while the designer stays pleased."
+    },
+    {
+      "id": "no-snacks-ines-alex-001",
+      "title": "No snacks on stage",
+      "family": "scene",
+      "mood": "comedic",
+      "setting": "stage_wing_with_thought_bubble",
+      "characters": [
+        {
+          "characterId": "ines",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "firm neutral closed line",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "alex",
+          "role": "reactor",
+          "comicFoil": true,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "sheepish closed half-smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "ines",
+      "reactor": "alex",
+      "action": "Ines points firmly at Alex's sandwich and gives one small admonishing finger wag. In her thought bubble, the tiny imagined Alex steps on the peel and does one harmless feet-up comic slip, arms out, ending on their padded bottom. The real Alex sees Ines's disapproval, lowers the sandwich behind their back and looks sheepishly aside. Hold the clear cause-and-consequence joke.",
+      "extras": "One explicitly requested thought bubble, with a miniature closed-mouth imagined copy of Alex; no dialogue or real third principal.",
+      "keyframeTaskId": null,
+      "keyframeModel": "built-in-imagegen",
+      "keyframeEdit": {
+        "provider": "built-in image generation",
+        "sourceTaskId": "face0c2a-f0aa-42c5-a477-41509e6ca402",
+        "purpose": "Reset the imagined slip to an upright before-action pose; close miniature mouth."
+      },
+      "sourceTaskId": "a0438cae-1e8a-4901-aac6-7d946ebd8623",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: Ines starts the admonishing point. 0.4\u20131.8 seconds: the tiny Alex slips inside the thought bubble. 1.8\u20132.5 seconds: real Alex sheepishly conceals the sandwich. 2.5\u20133 seconds: hold.\nPHYSICAL STORY: Ines points firmly at Alex's sandwich and gives one small admonishing finger wag. In her thought bubble, the tiny imagined Alex steps on the peel and does one harmless feet-up comic slip, arms out, ending on their padded bottom. The real Alex sees Ines's disapproval, lowers the sandwich behind their back and looks sheepishly aside. Hold the clear cause-and-consequence joke.\nMOUTHS: ines has firm neutral closed line; alex has sheepish closed half-smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: One explicitly requested thought bubble, with a miniature closed-mouth imagined copy of Alex; no dialogue or real third principal.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. Preserve the single authored THOUGHT bubble and animate the tiny harmless slip only inside it. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "no-snacks-ines-alex-001.webm",
+      "compatibleVideo": "no-snacks-ines-alex-001.mp4",
+      "poster": "no-snacks-ines-alex-001-poster.png",
+      "keyframe": "no-snacks-ines-alex-001-keyframe.png",
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "1c5d43e67e0a94a14fd02a3e300af7c1ff737c9f7e2f2e37856f05331fe216f5"
+      },
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": []
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The miniature performer falls onto their side rather than sitting upright; it remains a harmless imagined stage mishap."
+        ],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "b516d00aedf11a918048651118acf99c5dcf3e2d52f57cca4db8c8b5e1443f8a",
+        "mp4Sha256": "d5827702c1451c252676128072300e3eff0a582a2580ab9be297fa618bf59e72",
+        "posterSha256": "e18a26e5fab534ebd4673a628d05482abd0fcb2eaffb30802c9471d7da39462f",
+        "keyframeSha256": "400798fda22769df334fdb669a7d01b8018c6b80885d23adae013a027574b2fd"
+      },
+      "previousKeyframeTaskIds": [
+        "face0c2a-f0aa-42c5-a477-41509e6ca402"
+      ],
+      "characterReferences": [
+        {
+          "characterId": "ines",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ines-neutral.png"
+        },
+        {
+          "characterId": "alex",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/alex-neutral.png"
+        }
+      ],
+      "observedAction": "Ines points firmly at the sandwich; tiny Alex slips on the peel inside her thought bubble, and real Alex sheepishly hides the sandwich behind their back."
+    },
+    {
+      "id": "quick-change-ben-nico-001",
+      "title": "Quite at home backstage",
+      "family": "scene",
+      "mood": "comedic",
+      "setting": "shared_dressing_room",
+      "characters": [
+        {
+          "characterId": "ben",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "comfortable closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "nico",
+          "role": "reactor",
+          "comicFoil": true,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "tight polite closed line",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "ben",
+      "reactor": "nico",
+      "action": "Ben gives one blissfully unselfconscious relaxed stretch with the jumper still in one hand, completely at ease in his boxers. Nico turns their head farther away, brings the open notebook up as a small privacy shield and fixes their eyes determinedly on it. Ben settles comfortably while Nico keeps avoiding the view.",
+      "extras": "Exactly two adults. Ben's vest and opaque boxer shorts remain fully on throughout; no undressing or exposure.",
+      "keyframeTaskId": "8109767a-9d76-4296-8c7a-9e86bcce9fcc",
+      "keyframeModel": "grok-imagine-image-2",
+      "sourceTaskId": "f4335747-63e1-421c-a871-8798a268886e",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Ben gives one blissfully unselfconscious relaxed stretch with the jumper still in one hand, completely at ease in his boxers. Nico turns their head farther away, brings the open notebook up as a small privacy shield and fixes their eyes determinedly on it. Ben settles comfortably while Nico keeps avoiding the view.\nMOUTHS: ben has comfortable closed smile; nico has tight polite closed line. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: Exactly two adults. Ben's vest and opaque boxer shorts remain fully on throughout; no undressing or exposure.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "quick-change-ben-nico-001.webm",
+      "compatibleVideo": "quick-change-ben-nico-001.mp4",
+      "poster": "quick-change-ben-nico-001-poster.png",
+      "keyframe": "quick-change-ben-nico-001-keyframe.png",
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "d64f42fe0974eb5bb95d13223482a54b12e2224a36d481623f81638d5c34fd70"
+      },
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": []
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Nico's pencil settles by the notebook during the shield gesture rather than remaining down at their side."
+        ],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "a2c2635ee4893d98dfb42d598b706e2a54b7c3cc106205f234eb90d27215d58a",
+        "mp4Sha256": "53cc32a6d3a619f78541fddecb19ce18ca711ff0a59815e8df34e114b407b63d",
+        "posterSha256": "cdd0a97839266057b7bdcad728a6e98a8322390efaca8571bc92b422c697b890",
+        "keyframeSha256": "c65efcb89492ee182232c966e39498989b0b9124230650b5766cb05256450d86"
+      },
+      "characterReferences": [
+        {
+          "characterId": "ben",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ben-neutral.png"
+        },
+        {
+          "characterId": "nico",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/nico-neutral.png"
+        }
+      ],
+      "observedAction": "Ben stretches comfortably in his vest and boxers; Nico turns away and lifts the notebook to shield their view."
+    },
+    {
+      "id": "triangle-vera-toni-001",
+      "title": "The grandest triangle solo",
+      "family": "scene",
+      "mood": "comedic",
+      "setting": "orchestra_pit_rehearsal",
+      "characters": [
+        {
+          "characterId": "maestra-vera",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "focused closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "toni",
+          "role": "reactor",
+          "comicFoil": true,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small knowing closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "maestra-vera",
+      "reactor": "toni",
+      "action": "Vera gives one gloriously oversized conducting upbeat and decisive downbeat. Toni answers with one tiny, restrained triangle tap, barely moving. Vera freezes at the anticlimax and turns only her eyes towards the tiny triangle. Hold Toni's calm satisfaction against Vera's grand pose.",
+      "extras": "No other musicians or faces; empty chairs and pit equipment make the whole setting.",
+      "keyframeTaskId": "7921c4eb-8417-4763-9114-0395e4172101",
+      "keyframeModel": "grok-imagine-image-2",
+      "sourceTaskId": "c8353920-173b-47a5-9d9f-80d766d8873d",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Three-second silent moving cartoon illustration from this exact opening frame. Locked camera and unchanged orchestra-pit backdrop. TWO actions in exact order: 0.0\u20130.8s: Vera, the silver-haired conductor at LEFT, gives ONE grand upward baton flourish, then one SMALL DOWNBEAT IN PLACE at the LEFT side of the picture. Her baton never reaches Toni or the triangle. 0.8\u20131.6s: Toni, the coral-glasses woman at RIGHT, herself moves the short beater in HER RIGHT HAND to make ONE tiny tap against the little triangle suspended from HER LEFT HAND. It is Toni who taps the triangle, not Vera. 1.6\u20132.2s: Vera's body freezes in grand conducting posture; ONLY her eyes glance towards Toni's tiny triangle, with a dry raised eyebrow. Toni calmly returns her beater a few centimetres away. 2.2\u20133.0s hold that funny grand-versus-tiny contrast. Keep Vera's closed smiling mouth and Toni's closed smiling mouth as the EXACT original single black ink curves throughout. No frowning, mouth reshaping, talking, singing, lip or jaw motion. Vera stays planted at left with no jumps or travel, Toni stays at right. Keep the triangle, beater and cream baton separate solid single objects. No added instruments, letters, particles, sound, cuts or zooms. The humour is Vera's disproportionate conducting flourish for Toni's single tiny triangle tap.",
+      "previousRenderTaskIds": [
+        "6904ca61-31f5-424e-82e2-d9c06a8fe3d6"
+      ],
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "triangle-vera-toni-001.webm",
+      "compatibleVideo": "triangle-vera-toni-001.mp4",
+      "poster": "triangle-vera-toni-001-poster.png",
+      "keyframe": "triangle-vera-toni-001-keyframe.png",
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "556cca8b91ff9bd2000da2fa05dd8c292498b82f635050dc2549ea96980b6691"
+      },
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": []
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "A corrective take replaces the first render, which incorrectly had Vera touch the triangle."
+        ],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "b0872eea32f40d37759ff305d1cb0ff979574a6fab0c6ee6bf940ee80704792b",
+        "mp4Sha256": "6176eae0455d58cd2dd80344651969e09102ec6628c45fa7a8d5cf0282a14c47",
+        "posterSha256": "4cfe600a8c3841c344b1ab003672a0db995a13e7c64abd5d2cd4bcc292da57e9",
+        "keyframeSha256": "a4b87cb72e7e497d11fa96ecdddb716be03ff8230ed1aae181edf8e4257856ad"
+      },
+      "characterReferences": [
+        {
+          "characterId": "maestra-vera",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/maestra-vera-neutral.png"
+        },
+        {
+          "characterId": "toni",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/toni-neutral.png"
+        }
+      ],
+      "observedAction": "Vera gives an outsized conducting flourish; Toni herself answers with one tiny triangle tap and Vera holds a dry sideways look."
+    },
+    {
+      "id": "encore-berger-karl-001",
+      "title": "Still applauding",
+      "family": "scene",
+      "mood": "comedic",
+      "setting": "auditorium_after_show",
+      "characters": [
+        {
+          "characterId": "herr-berger",
+          "role": "actor",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "delighted closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "karl",
+          "role": "reactor",
+          "comicFoil": true,
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "small patient closed smile",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "herr-berger",
+      "reactor": "karl",
+      "action": "Herr Berger gives two delighted claps towards the firmly closed curtain, still hoping for an encore. Karl stops sweeping, looks slowly at the empty seats and then gives Berger one long dry raised eyebrow. Berger's enthusiasm holds while Karl remains politely patient. Finish on their contrast.",
+      "extras": "The auditorium is empty apart from the two principal adults; all setting details remain still.",
+      "keyframeTaskId": null,
+      "keyframeModel": "built-in-imagegen",
+      "keyframeEdit": {
+        "provider": "built-in image generation",
+        "sourceTaskId": "cac0db60-b77e-49e5-9832-80f8e96cc522",
+        "purpose": "Correct open mouth to one closed ink contour before motion; retain the scene."
+      },
+      "sourceTaskId": "9a54f7c5-fc06-4c83-aff8-f36822c7ed51",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Herr Berger gives two delighted claps towards the firmly closed curtain, still hoping for an encore. Karl stops sweeping, looks slowly at the empty seats and then gives Berger one long dry raised eyebrow. Berger's enthusiasm holds while Karl remains politely patient. Finish on their contrast.\nMOUTHS: herr-berger has delighted closed smile; karl has small patient closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: The auditorium is empty apart from the two principal adults; all setting details remain still.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "encore-berger-karl-001.webm",
+      "compatibleVideo": "encore-berger-karl-001.mp4",
+      "poster": "encore-berger-karl-001-poster.png",
+      "keyframe": "encore-berger-karl-001-keyframe.png",
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "9ed15202dab87df55e0a4d8ee3dc745bc3569053889cb08125c6b7ba4badbef1"
+      },
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": []
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "671a513865ce378adf8c8c6a69990a5736b868b8e93fd41ad579c31fcbc31e40",
+        "mp4Sha256": "a895eaadc92c88577a0a744975d01735f40d2ce0c4f342dd8a77b73fb5415c8f",
+        "posterSha256": "83c098749d72bd3332da76922a2a4165b6494519d3b96b4656e21448f97a32c5",
+        "keyframeSha256": "9a61b586347036912e7f358e6095a5f5c387f8e611afa70c6422e653aa18a944"
+      },
+      "previousKeyframeTaskIds": [
+        "cac0db60-b77e-49e5-9832-80f8e96cc522"
+      ],
+      "characterReferences": [
+        {
+          "characterId": "herr-berger",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/herr-berger-neutral.png"
+        },
+        {
+          "characterId": "karl",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/karl-neutral.png"
+        }
+      ],
+      "observedAction": "Berger keeps applauding towards the closed curtain in the empty auditorium; Karl pauses with his broom and gives him a patient raised eyebrow."
+    },
+    {
+      "id": "zauberflote-mira-toni-001",
+      "title": "The Queen means business",
+      "family": "scene",
+      "mood": "dramatic",
+      "setting": "moonlit_temple_stage",
+      "characters": [
+        {
+          "characterId": "mira",
+          "role": "actor",
+          "operaRole": "Queen of the Night",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "closed authored ink contour",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "toni",
+          "role": "reactor",
+          "operaRole": "Pamina",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "closed authored ink contour",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "mira",
+      "reactor": "toni",
+      "action": "Mira plants one foot and gives one immense imperious pointing gesture, her starry cape sweeping open like a theatrical night sky. Toni recoils one small step, brings a hand dramatically to her heart and looks up in wide-eyed alarm. Hold the absurdly grand tableau. The prop dagger stays pointed down, away from Toni, with no contact or harm.",
+      "extras": "Exactly two canonical characters in new stage costumes; no extra people. Deliberate house-cast pastiche, with no copied production design or recorded music.",
+      "keyframeTaskId": null,
+      "keyframeModel": "built-in-imagegen",
+      "sourceTaskId": "c63b7991-2b39-49a2-8ed0-ee92626f141d",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Three seconds, fixed wide camera, this exact full opera-stage illustration. Mira, the Queen at left, stamps once and raises her EMPTY free hand in one immense commanding point, with one sweep of the starry cape. Her other hand keeps the prop dagger pointed down and away from anyone for all three seconds. Toni at right responds ONLY with one hand to her heart, one raised eyebrow and a small upper-body lean; keep her body and feet largely in place. MOUTH PRIORITY: both mouths are INK STROKES, like unmoving painted lines. Mira's existing downturned CLOSED line and Toni's existing downturned CLOSED line remain exactly those same ink strokes for the ENTIRE THREE SECONDS. Never draw a mouth interior, smile, O, gasp, teeth, tongue, moving lips or moving jaw. The drama comes exclusively from the commanding arm, cape, eyes and posture. 0\u20130.4s anticipation; 0.4\u20131.6s gesture; 1.6\u20132.2s Toni's hand-to-heart lean; 2.2\u20133.0s final still tableau. No facial animation below the nose. Preserve all identity, costumes, props, theatrical scenery, outlines and colours. No added people, camera motion, cuts, text, bubbles, sound or floating symbols.",
+      "previousRenderTaskIds": [
+        "1ba9f62c-aecf-4e45-b92b-784f1362fb68"
+      ],
+      "opera": "Die Zauberfl\u00f6te",
+      "composer": "Wolfgang Amadeus Mozart",
+      "roles": {
+        "mira": "Queen of the Night",
+        "toni": "Pamina"
+      },
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "7b26c9f3e4302a2b45a1e42daf48f16fca91f972648755f7965559790e8ec629"
+      },
+      "keyframeGeneration": {
+        "provider": "built-in image generation",
+        "generatedFilename": "exec-a97a66ee-1368-455f-9399-66217ffe9eeb.png"
+      },
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "zauberflote-mira-toni-001.webm",
+      "compatibleVideo": "zauberflote-mira-toni-001.mp4",
+      "poster": "zauberflote-mira-toni-001-poster.png",
+      "keyframe": "zauberflote-mira-toni-001-keyframe.png",
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps, first three seconds",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": []
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The selected corrective take keeps both mouths closed in the inspected sequence; the earlier open-mouth take is retained only in generation history."
+        ],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "2b066ecf7fde18ec9d87007f58c6439d934fc184163c815691e3e8bc950c6b7a",
+        "mp4Sha256": "9912072ba4e168a7505f1abbd8018524af17b141a563fb42024c8749758f6b16",
+        "posterSha256": "3fa94bff4f1642ef16630bb6cd14c353e914b494ca57771109b58da8e6f71950",
+        "keyframeSha256": "a51c8482b51b1a407e340cfbe26c537688754648efe42fd69cf7dbead5d9714d"
+      },
+      "characterReferences": [
+        {
+          "characterId": "mira",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/mira-neutral.png"
+        },
+        {
+          "characterId": "toni",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/toni-neutral.png"
+        }
+      ],
+      "observedAction": "Mira as the Queen of the Night stamps and points with an enormous starry-cape flourish; Toni as Pamina clasps her heart and leans theatrically away.",
+      "operaReference": {
+        "synopsisUrl": "https://www.rbo.org.uk/opera-essentials-the-magic-flute",
+        "casting": "Newly designed visual house-cast pastiche"
+      }
+    },
+    {
+      "id": "walkuere-ben-ines-001",
+      "title": "Fire round the Valkyrie's rock",
+      "family": "scene",
+      "mood": "dramatic",
+      "setting": "valkyrie_rock_stage",
+      "characters": [
+        {
+          "characterId": "ben",
+          "role": "actor",
+          "operaRole": "Wotan",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "closed authored ink contour",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "ines",
+          "role": "reactor",
+          "operaRole": "Br\u00fcnnhilde",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "closed authored ink contour",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "ben",
+      "reactor": "ines",
+      "action": "Ben makes one grand semicircular sweep with the solid spear and plants its butt beside his boot. A ring of stylised orange-and-gold theatrical flames rises around the outer edge of Ines's rock in response. His plum cloak settles in a huge heroic pose. Ines remains serenely asleep and gives only one tiny sleepy head settle, comically untroubled by all the spectacle. Hold the fire-ring tableau without flames touching either figure.",
+      "extras": "Exactly two canonical characters in new stage costumes; no extra people. Deliberate house-cast pastiche, with no copied production design or recorded music.",
+      "keyframeTaskId": null,
+      "keyframeModel": "built-in-imagegen",
+      "sourceTaskId": "bc24cdc6-52db-49a9-bd76-5d9cf67222c6",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "THREE-SECOND silent moving cartoon illustration, using this exact cast and new theatrical costumes. Fixed wide camera; preserve the full painted stage, proscenium, original lines, colours, identities, silhouettes, glasses and coherent solid props. 0\u20130.35 seconds anticipation; 0.35\u20131.6 seconds one large dramatic gesture; 1.6\u20132.4 seconds the reaction; 2.4\u20133 seconds readable final tableau. PHYSICAL STORY: Ben makes one grand semicircular sweep with the solid spear and plants its butt beside his boot. A ring of stylised orange-and-gold theatrical flames rises around the outer edge of Ines's rock in response. His plum cloak settles in a huge heroic pose. Ines remains serenely asleep and gives only one tiny sleepy head settle, comically untroubled by all the spectacle. Hold the fire-ring tableau without flames touching either figure. Each face retains EXACTLY its opening-frame CLOSED INK MOUTH CONTOUR anchored to its moving head, with no talking, singing, jaw movement, lip movement, teeth, tongue or change of smile width. Carry the drama with body, hands, eyes, brows, cloak and stage effects only. No cuts, zooms, pans, extra people, text, bubbles, captions, added particles or sound. Keep full scene and important props in frame.",
+      "opera": "Die Walk\u00fcre",
+      "composer": "Richard Wagner",
+      "roles": {
+        "ben": "Wotan",
+        "ines": "Br\u00fcnnhilde"
+      },
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "be805f1c5b9ce012a186671ecb6b19d8bd99c7e21dc8e5a8d318bf03b54c4864"
+      },
+      "keyframeGeneration": {
+        "provider": "built-in image generation",
+        "generatedFilename": "exec-fa6e74bd-838b-4f44-ae2d-d40e641f9c31.png"
+      },
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "walkuere-ben-ines-001.webm",
+      "compatibleVideo": "walkuere-ben-ines-001.mp4",
+      "poster": "walkuere-ben-ines-001-poster.png",
+      "keyframe": "walkuere-ben-ines-001-keyframe.png",
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps; motion followed by a whole-frame final hold",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": []
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The spear tip briefly extends above the frame during the largest flourish; the fire and stage remain theatrical."
+        ],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "a80e6c3e675cc287a4cb4ec828838ebf2d4a99aa328fc5272622dba07964d369",
+        "mp4Sha256": "2a6a1100d3d0bcea960319df17e17fc5f8a4d05cd1a54bbb0ddb08b9b46e31cd",
+        "posterSha256": "7f3d886b7c72d3506ab685065ba559f60034feb7195a9d4731b9e7fe35c82ef9",
+        "keyframeSha256": "bdce4cca84157cac57070f854d9be50428cb5bf936fb5adb6f5fd5fc7dacb475"
+      },
+      "characterReferences": [
+        {
+          "characterId": "ben",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ben-neutral.png"
+        },
+        {
+          "characterId": "ines",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ines-neutral.png"
+        }
+      ],
+      "observedAction": "Ben as Wotan sweeps and plants his spear; a grand ring of stage fire rises around Ines's rock while she sleeps as Br\u00fcnnhilde.",
+      "operaReference": {
+        "synopsisUrl": "https://www.metopera.org/user-information/synopses-archive/die-walkure",
+        "casting": "Newly designed visual house-cast pastiche"
+      }
+    },
+    {
+      "id": "lohengrin-nico-klose-001",
+      "title": "A truly magnificent entrance",
+      "family": "scene",
+      "mood": "dramatic",
+      "setting": "swan_knight_stage",
+      "characters": [
+        {
+          "characterId": "nico",
+          "role": "actor",
+          "operaRole": "Lohengrin",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "closed authored ink contour",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        },
+        {
+          "characterId": "frau-klose",
+          "role": "reactor",
+          "operaRole": "Elsa",
+          "mouthPlan": {
+            "mode": "held_closed",
+            "shape": "closed authored ink contour",
+            "holdMs": [
+              0,
+              3000
+            ]
+          }
+        }
+      ],
+      "actor": "nico",
+      "reactor": "frau-klose",
+      "action": "The swan and its little boat glide together a short distance towards Frau Klose, keeping the rope taut and the props coherent. Nico gives one extravagantly heroic open-arm greeting as the long cape billows once. Frau Klose puts one hand to her brow in an operatically excessive swoon, then holds a dignified amazed pose. Finish in a splendid swan-knight arrival tableau.",
+      "extras": "Exactly two canonical characters in new stage costumes; no extra people. Deliberate house-cast pastiche, with no copied production design or recorded music.",
+      "keyframeTaskId": null,
+      "keyframeModel": "built-in-imagegen",
+      "sourceTaskId": "26777f1f-0056-448d-83b5-92b7cb7b6737",
+      "motionModel": "grok-imagine-1.5-lite",
+      "motionBrief": "Three seconds, fixed camera, this exact full opera stage and exactly these two characters in costume. The white swan and its little boat move together slowly a short distance towards the right riverbank; keep the connecting rope taut and the boat solid. Nico, the armoured knight with dark round glasses, gives ONE slow dignified open-hand greeting at chest height, with one grand billow of the cape; keep both feet planted, no jubilant overhead pose. Frau Klose, in plum glasses and the princess gown at right, raises one hand to her brow and leans back a little in a grand stage swoon. MOUTH PRIORITY: Nico's existing small CLOSED black smile and Klose's existing small CLOSED black smile remain EXACTLY UNCHANGED INK STROKES attached to their moving heads for all THREE SECONDS. No cheering, gasping, singing, talking, mouth interiors, O shapes, teeth, tongue, lip or jaw movement. Carry the excess with cape, posture, raised eyebrow and the magnificent swan, not facial mouth motion. 0\u20130.4s anticipation; 0.4\u20131.7s slow greeting and glide; 1.7\u20132.4s hand-to-brow reaction; 2.4\u20133.0s clear final hold. Leave the full painted stage, river cloth, castle, proscenium and curtains unchanged. No cuts, pans, zooms, extra people, lettering or audio.",
+      "previousRenderTaskIds": [
+        "a0d6b56d-4d31-4905-875d-0569fe795e99"
+      ],
+      "opera": "Lohengrin",
+      "composer": "Richard Wagner",
+      "roles": {
+        "nico": "Lohengrin",
+        "frau-klose": "Elsa"
+      },
+      "source": {
+        "durationSeconds": 3.041667,
+        "width": 1280,
+        "height": 720,
+        "nativeAudio": true,
+        "nativeAudioDiscarded": true,
+        "sha256": "40bc6ba718c4678233d722b9eee526478ed02d282c006421e54b60d3bc213fa2"
+      },
+      "keyframeGeneration": {
+        "provider": "built-in image generation",
+        "generatedFilename": "exec-9692aed9-24b5-4d8f-9b13-04a9f10161d8.png"
+      },
+      "productionStatus": "rendered_needs_review",
+      "runtimeApproved": false,
+      "durationMs": 3000,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frameCount": 72,
+      "transparentBackground": false,
+      "audio": false,
+      "loop": false,
+      "video": "lohengrin-nico-klose-001.webm",
+      "compatibleVideo": "lohengrin-nico-klose-001.mp4",
+      "poster": "lohengrin-nico-klose-001-poster.png",
+      "keyframe": "lohengrin-nico-klose-001-keyframe.png",
+      "finishing": {
+        "characterPixelDeformation": false,
+        "cameraMotionAdded": false,
+        "timing": "24 fps, first three seconds",
+        "motionEndMs": 3000,
+        "paddedFrames": 0,
+        "particleLayer": []
+      },
+      "review": {
+        "format": "passed",
+        "castAndSetting": "sampled_frame_sequence_reviewed",
+        "mouths": "closed_in_sampled_frames",
+        "physicalStory": "reviewed_variation",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "A corrective take replaces the cheering open-mouth version. Visual role casting does not assign or generate an opera singing voice."
+        ],
+        "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+      },
+      "hashes": {
+        "webmSha256": "1de40de31ee13cedf8066d6e02d5ba32373ab87889e63f9b728239af37c3bf5d",
+        "mp4Sha256": "6809a98ed59decd438f74fc1f1df0ff185908a661014f0e78d3ffce691439a64",
+        "posterSha256": "b8a87717b4c6398c4d8ad52c567f685bb747ada4dd99269a921e806cac4f1307",
+        "keyframeSha256": "d0c5bbf3d6962100cbd6487256eea480cf479fa13ec0ce2e54433c527ec9d832"
+      },
+      "characterReferences": [
+        {
+          "characterId": "nico",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/nico-neutral.png"
+        },
+        {
+          "characterId": "frau-klose",
+          "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/frau-klose-neutral.png"
+        }
+      ],
+      "observedAction": "Nico as Lohengrin glides in behind a white swan, greets Elsa with a grand cape billow, and Frau Klose responds with an extravagant hand-to-brow swoon.",
+      "operaReference": {
+        "synopsisUrl": "https://www.metopera.org/user-information/synopses-archive/lohengrin",
+        "casting": "Newly designed visual house-cast pastiche"
+      }
+    }
+  ]
+}
