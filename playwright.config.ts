@@ -2,7 +2,8 @@ import { defineConfig } from '@playwright/test'
 
 // Journey tests (docs/journeys/) against the production build, served by `vite preview`
 // so the service worker and offline behaviour are real.
-const PORT = 4173
+// E2E_PORT lets parallel runs (e.g. two pipeline builds) each serve their own build.
+const PORT = Number(process.env.E2E_PORT ?? 4173)
 
 export default defineConfig({
   testDir: 'e2e',
@@ -21,7 +22,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}/`,
-    reuseExistingServer: !process.env.CI,
+    // Never reuse a server when a port is given: it could be another run's build.
+    reuseExistingServer: !process.env.CI && !process.env.E2E_PORT,
     timeout: 180_000,
   },
 })
