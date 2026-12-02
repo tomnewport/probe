@@ -8,6 +8,7 @@ import type { ContentBundle } from '../content/schema'
 import { openLearnerRepository } from '../learner/idb'
 import type { LearnerRepository } from '../learner/repository'
 import { DAY_MS } from '../learner/scheduler'
+import type { Recorder } from '../learn/conversation'
 import { FakeWindow } from '../shell/fake-window'
 import { isLessonActive, setLessonActive } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
@@ -46,11 +47,11 @@ describe('Reviews screen', () => {
   })
   afterEach(() => setLessonActive(false))
 
-  function mount(url = '/probe/', cap?: number) {
+  function mount(url = '/probe/', cap?: number, recorder?: Recorder) {
     const win = new FakeWindow(url)
     const content = Promise.resolve(bundle)
     const today = mountToday({ root: document.getElementById('today')!, content, repo: Promise.resolve(repo), now: () => NOW, random: () => 0 })
-    const reviews = mountReviews({ root: root(), content, repo: Promise.resolve(repo), now: () => NOW, cap, playPrompt: () => Promise.resolve() })
+    const reviews = mountReviews({ root: root(), content, repo: Promise.resolve(repo), now: () => NOW, cap, recorder, playPrompt: () => Promise.resolve() })
     mountShell(document, win, (s) => {
       void today.onScreen(s)
       void reviews.onScreen(s)
@@ -106,6 +107,34 @@ describe('Reviews screen', () => {
     ;[...root().querySelectorAll('button')].find((b) => b.textContent === 'Review more')!.click()
     await settle()
     expect(text(root().querySelector('.flashcards-prompt'))).toBe(`${item('vocab.probe').article} ${item('vocab.probe').de}`)
+  })
+
+  it('stops the microphone when the learner leaves mid-recording', async () => {
+    const node = bundle.conversations[0]
+    await schedule(node.id, DAY_MS)
+    let recording = false
+    const recorder: Recorder = {
+      start: async () => {
+        recording = true
+      },
+      stop: async () => {
+        recording = false
+        return new Blob()
+      },
+    }
+    const win = mount('/probe/', undefined, recorder)
+    await settle()
+    win.followHash('#/reviews')
+    await settle()
+    expect(root().querySelector('.conversation-prompt')?.textContent).toBe(node.prompt)
+    root().querySelector<HTMLButtonElement>('.conversation-record')!.click()
+    await settle()
+    expect(recording).toBe(true)
+
+    win.history.back()
+    await settle()
+    expect(screen().hidden).toBe(true)
+    expect(recording).toBe(false)
   })
 
   it('says so when nothing is due', async () => {

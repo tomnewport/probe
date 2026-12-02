@@ -145,9 +145,6 @@ test('8. #123 Next day: reviews are due and clear from Today in one tap', async 
  */
 async function playLesson(root: Locator, done: RegExp = /^Lesson complete$/) {
   const known = new Map<string, string>()
-  // After the last answer the result screen appears once the answers are saved, so a moment
-  // with nothing to answer is waited out before giving up.
-  let idle = 0
   for (let step = 0; step < 500; step++) {
     if (await root.getByRole('heading', { name: done }).isVisible()) return
     if (await root.getByText(done).first().isVisible()) return
@@ -155,13 +152,11 @@ async function playLesson(root: Locator, done: RegExp = /^Lesson complete$/) {
     const cont = root.getByRole('button', { name: 'Continue' })
     if (await cont.isVisible()) {
       await cont.click()
-      idle = 0
       continue
     }
     const choice = root.getByRole('group', { name: 'Choose the English' })
     if (await choice.isVisible()) {
       await choice.getByRole('button').first().click()
-      idle = 0
       continue
     }
     const field = root.getByRole('textbox').last()
@@ -185,12 +180,17 @@ async function playLesson(root: Locator, done: RegExp = /^Lesson complete$/) {
         const revealed = root.getByRole('status').locator('strong').last()
         known.set(key, (await revealed.textContent()) ?? '')
       }
-      idle = 0
       continue
     }
-    if (++idle > 20) throw new Error(`No card to answer in:\n${await root.innerText()}`)
-    await root.page().waitForTimeout(100)
-    step--
+    // After the last answer the renderer shows its own done line while the answers are saved,
+    // then the result screen replaces it (possibly since the checks above): wait for that, and
+    // only that.
+    const finished = root.getByRole('heading', { name: done }).or(root.getByText(done)).first()
+    if ((await root.locator('[data-complete="true"], .flashcards-done').first().isVisible()) || (await finished.isVisible())) {
+      await expect(finished).toBeVisible()
+      return
+    }
+    throw new Error(`No card to answer in:\n${await root.innerText()}`)
   }
   throw new Error('Gave up after 500 steps')
 }

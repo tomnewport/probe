@@ -73,6 +73,8 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
     session?.dispose()
     session = null
     prompts?.stop?.()
+    // A conversation reply may be recording: release the microphone, as the lesson player does.
+    void recorder?.stop().catch(() => undefined)
     setLessonActive(false)
   }
 
