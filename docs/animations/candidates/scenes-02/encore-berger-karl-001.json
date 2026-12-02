@@ -1,0 +1,107 @@
+{
+  "id": "encore-berger-karl-001",
+  "title": "Still applauding",
+  "family": "scene",
+  "mood": "comedic",
+  "setting": "auditorium_after_show",
+  "characters": [
+    {
+      "characterId": "herr-berger",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "delighted closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "karl",
+      "role": "reactor",
+      "comicFoil": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small patient closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "herr-berger",
+  "reactor": "karl",
+  "action": "Herr Berger gives two delighted claps towards the firmly closed curtain, still hoping for an encore. Karl stops sweeping, looks slowly at the empty seats and then gives Berger one long dry raised eyebrow. Berger's enthusiasm holds while Karl remains politely patient. Finish on their contrast.",
+  "extras": "The auditorium is empty apart from the two principal adults; all setting details remain still.",
+  "keyframeTaskId": null,
+  "keyframeModel": "built-in-imagegen",
+  "keyframeEdit": {
+    "provider": "built-in image generation",
+    "sourceTaskId": "cac0db60-b77e-49e5-9832-80f8e96cc522",
+    "purpose": "Correct open mouth to one closed ink contour before motion; retain the scene."
+  },
+  "sourceTaskId": "9a54f7c5-fc06-4c83-aff8-f36822c7ed51",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Herr Berger gives two delighted claps towards the firmly closed curtain, still hoping for an encore. Karl stops sweeping, looks slowly at the empty seats and then gives Berger one long dry raised eyebrow. Berger's enthusiasm holds while Karl remains politely patient. Finish on their contrast.\nMOUTHS: herr-berger has delighted closed smile; karl has small patient closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: The auditorium is empty apart from the two principal adults; all setting details remain still.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "encore-berger-karl-001.webm",
+  "compatibleVideo": "encore-berger-karl-001.mp4",
+  "poster": "encore-berger-karl-001-poster.png",
+  "keyframe": "encore-berger-karl-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "9ed15202dab87df55e0a4d8ee3dc745bc3569053889cb08125c6b7ba4badbef1"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps; motion followed by a whole-frame final hold",
+    "motionEndMs": 3000,
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+  },
+  "hashes": {
+    "webmSha256": "671a513865ce378adf8c8c6a69990a5736b868b8e93fd41ad579c31fcbc31e40",
+    "mp4Sha256": "a895eaadc92c88577a0a744975d01735f40d2ce0c4f342dd8a77b73fb5415c8f",
+    "posterSha256": "83c098749d72bd3332da76922a2a4165b6494519d3b96b4656e21448f97a32c5",
+    "keyframeSha256": "9a61b586347036912e7f358e6095a5f5c387f8e611afa70c6422e653aa18a944"
+  },
+  "previousKeyframeTaskIds": [
+    "cac0db60-b77e-49e5-9832-80f8e96cc522"
+  ],
+  "characterReferences": [
+    {
+      "characterId": "herr-berger",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/herr-berger-neutral.png"
+    },
+    {
+      "characterId": "karl",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/karl-neutral.png"
+    }
+  ],
+  "observedAction": "Berger keeps applauding towards the closed curtain in the empty auditorium; Karl pauses with his broom and gives him a patient raised eyebrow."
+}

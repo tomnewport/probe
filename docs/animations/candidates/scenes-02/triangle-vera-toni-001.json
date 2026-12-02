@@ -1,0 +1,104 @@
+{
+  "id": "triangle-vera-toni-001",
+  "title": "The grandest triangle solo",
+  "family": "scene",
+  "mood": "comedic",
+  "setting": "orchestra_pit_rehearsal",
+  "characters": [
+    {
+      "characterId": "maestra-vera",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "focused closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "toni",
+      "role": "reactor",
+      "comicFoil": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small knowing closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "maestra-vera",
+  "reactor": "toni",
+  "action": "Vera gives one gloriously oversized conducting upbeat and decisive downbeat. Toni answers with one tiny, restrained triangle tap, barely moving. Vera freezes at the anticlimax and turns only her eyes towards the tiny triangle. Hold Toni's calm satisfaction against Vera's grand pose.",
+  "extras": "No other musicians or faces; empty chairs and pit equipment make the whole setting.",
+  "keyframeTaskId": "7921c4eb-8417-4763-9114-0395e4172101",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "c8353920-173b-47a5-9d9f-80d766d8873d",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second silent moving cartoon illustration from this exact opening frame. Locked camera and unchanged orchestra-pit backdrop. TWO actions in exact order: 0.0\u20130.8s: Vera, the silver-haired conductor at LEFT, gives ONE grand upward baton flourish, then one SMALL DOWNBEAT IN PLACE at the LEFT side of the picture. Her baton never reaches Toni or the triangle. 0.8\u20131.6s: Toni, the coral-glasses woman at RIGHT, herself moves the short beater in HER RIGHT HAND to make ONE tiny tap against the little triangle suspended from HER LEFT HAND. It is Toni who taps the triangle, not Vera. 1.6\u20132.2s: Vera's body freezes in grand conducting posture; ONLY her eyes glance towards Toni's tiny triangle, with a dry raised eyebrow. Toni calmly returns her beater a few centimetres away. 2.2\u20133.0s hold that funny grand-versus-tiny contrast. Keep Vera's closed smiling mouth and Toni's closed smiling mouth as the EXACT original single black ink curves throughout. No frowning, mouth reshaping, talking, singing, lip or jaw motion. Vera stays planted at left with no jumps or travel, Toni stays at right. Keep the triangle, beater and cream baton separate solid single objects. No added instruments, letters, particles, sound, cuts or zooms. The humour is Vera's disproportionate conducting flourish for Toni's single tiny triangle tap.",
+  "previousRenderTaskIds": [
+    "6904ca61-31f5-424e-82e2-d9c06a8fe3d6"
+  ],
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "triangle-vera-toni-001.webm",
+  "compatibleVideo": "triangle-vera-toni-001.mp4",
+  "poster": "triangle-vera-toni-001-poster.png",
+  "keyframe": "triangle-vera-toni-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "556cca8b91ff9bd2000da2fa05dd8c292498b82f635050dc2549ea96980b6691"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps; motion followed by a whole-frame final hold",
+    "motionEndMs": 3000,
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed_variation",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "A corrective take replaces the first render, which incorrectly had Vera touch the triangle."
+    ],
+    "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+  },
+  "hashes": {
+    "webmSha256": "b0872eea32f40d37759ff305d1cb0ff979574a6fab0c6ee6bf940ee80704792b",
+    "mp4Sha256": "6176eae0455d58cd2dd80344651969e09102ec6628c45fa7a8d5cf0282a14c47",
+    "posterSha256": "4cfe600a8c3841c344b1ab003672a0db995a13e7c64abd5d2cd4bcc292da57e9",
+    "keyframeSha256": "a4b87cb72e7e497d11fa96ecdddb716be03ff8230ed1aae181edf8e4257856ad"
+  },
+  "characterReferences": [
+    {
+      "characterId": "maestra-vera",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/maestra-vera-neutral.png"
+    },
+    {
+      "characterId": "toni",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/toni-neutral.png"
+    }
+  ],
+  "observedAction": "Vera gives an outsized conducting flourish; Toni herself answers with one tiny triangle tap and Vera holds a dry sideways look."
+}

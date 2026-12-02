@@ -1,5 +1,7 @@
 # Three-second reward scene candidates
 
+The [additional scene batch](../scenes-02/README.md) adds five more triumphant, five more comedic and three dramatic opera candidates. The original ten below are retained.
+
 Ten generated full-background scenes, five triumphant and five comedic. Each has exactly two principal characters; each canonical character appears twice. All assets are review candidates outside the app runtime.
 
 Open [the gallery](index.html) for individual playback, mood filtering and slow motion. The [triumphant](triumphant-preview.gif) and [comedic](comedic-preview.gif) GIF overviews loop for review; the individual assets play once.

@@ -1,0 +1,119 @@
+{
+  "id": "lohengrin-nico-klose-001",
+  "title": "A truly magnificent entrance",
+  "family": "scene",
+  "mood": "dramatic",
+  "setting": "swan_knight_stage",
+  "characters": [
+    {
+      "characterId": "nico",
+      "role": "actor",
+      "operaRole": "Lohengrin",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "closed authored ink contour",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "frau-klose",
+      "role": "reactor",
+      "operaRole": "Elsa",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "closed authored ink contour",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "nico",
+  "reactor": "frau-klose",
+  "action": "The swan and its little boat glide together a short distance towards Frau Klose, keeping the rope taut and the props coherent. Nico gives one extravagantly heroic open-arm greeting as the long cape billows once. Frau Klose puts one hand to her brow in an operatically excessive swoon, then holds a dignified amazed pose. Finish in a splendid swan-knight arrival tableau.",
+  "extras": "Exactly two canonical characters in new stage costumes; no extra people. Deliberate house-cast pastiche, with no copied production design or recorded music.",
+  "keyframeTaskId": null,
+  "keyframeModel": "built-in-imagegen",
+  "sourceTaskId": "26777f1f-0056-448d-83b5-92b7cb7b6737",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three seconds, fixed camera, this exact full opera stage and exactly these two characters in costume. The white swan and its little boat move together slowly a short distance towards the right riverbank; keep the connecting rope taut and the boat solid. Nico, the armoured knight with dark round glasses, gives ONE slow dignified open-hand greeting at chest height, with one grand billow of the cape; keep both feet planted, no jubilant overhead pose. Frau Klose, in plum glasses and the princess gown at right, raises one hand to her brow and leans back a little in a grand stage swoon. MOUTH PRIORITY: Nico's existing small CLOSED black smile and Klose's existing small CLOSED black smile remain EXACTLY UNCHANGED INK STROKES attached to their moving heads for all THREE SECONDS. No cheering, gasping, singing, talking, mouth interiors, O shapes, teeth, tongue, lip or jaw movement. Carry the excess with cape, posture, raised eyebrow and the magnificent swan, not facial mouth motion. 0\u20130.4s anticipation; 0.4\u20131.7s slow greeting and glide; 1.7\u20132.4s hand-to-brow reaction; 2.4\u20133.0s clear final hold. Leave the full painted stage, river cloth, castle, proscenium and curtains unchanged. No cuts, pans, zooms, extra people, lettering or audio.",
+  "previousRenderTaskIds": [
+    "a0d6b56d-4d31-4905-875d-0569fe795e99"
+  ],
+  "opera": "Lohengrin",
+  "composer": "Richard Wagner",
+  "roles": {
+    "nico": "Lohengrin",
+    "frau-klose": "Elsa"
+  },
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "40bc6ba718c4678233d722b9eee526478ed02d282c006421e54b60d3bc213fa2"
+  },
+  "keyframeGeneration": {
+    "provider": "built-in image generation",
+    "generatedFilename": "exec-9692aed9-24b5-4d8f-9b13-04a9f10161d8.png"
+  },
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "lohengrin-nico-klose-001.webm",
+  "compatibleVideo": "lohengrin-nico-klose-001.mp4",
+  "poster": "lohengrin-nico-klose-001-poster.png",
+  "keyframe": "lohengrin-nico-klose-001-keyframe.png",
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "motionEndMs": 3000,
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed_variation",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "A corrective take replaces the cheering open-mouth version. Visual role casting does not assign or generate an opera singing voice."
+    ],
+    "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+  },
+  "hashes": {
+    "webmSha256": "1de40de31ee13cedf8066d6e02d5ba32373ab87889e63f9b728239af37c3bf5d",
+    "mp4Sha256": "6809a98ed59decd438f74fc1f1df0ff185908a661014f0e78d3ffce691439a64",
+    "posterSha256": "b8a87717b4c6398c4d8ad52c567f685bb747ada4dd99269a921e806cac4f1307",
+    "keyframeSha256": "d0c5bbf3d6962100cbd6487256eea480cf479fa13ec0ce2e54433c527ec9d832"
+  },
+  "characterReferences": [
+    {
+      "characterId": "nico",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/nico-neutral.png"
+    },
+    {
+      "characterId": "frau-klose",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/frau-klose-neutral.png"
+    }
+  ],
+  "observedAction": "Nico as Lohengrin glides in behind a white swan, greets Elsa with a grand cape billow, and Frau Klose responds with an extravagant hand-to-brow swoon.",
+  "operaReference": {
+    "synopsisUrl": "https://www.metopera.org/user-information/synopses-archive/lohengrin",
+    "casting": "Newly designed visual house-cast pastiche"
+  }
+}

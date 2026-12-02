@@ -8,6 +8,7 @@ INPUT_ROOT/<scene-id>/source.mp4 is the original generated clip.
 Keep original source files outside the public/runtime asset registry.
 """
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -84,8 +85,11 @@ def finish(scene, input_root, output_root):
     poster = output_root/(scene_id+'-poster.png')
     keyframe = output_root/(scene_id+'-keyframe.png')
     output_root.mkdir(parents=True, exist_ok=True)
-    effects = EFFECTS.get(scene_id, [])
-    reader = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', str(source), '-t', '3',
+    effects = scene.get('particleEffects', EFFECTS.get(scene_id, []))
+    motion_end_ms = scene.get('motionEndMs', 3000)
+    assert 0 < motion_end_ms <= 3000, (scene_id, motion_end_ms)
+    reader = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', str(source),
+                               '-t', str(motion_end_ms / 1000),
                                '-vf', f'fps={FPS},scale={WIDTH}:{HEIGHT}:flags=lanczos',
                                '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -130,7 +134,9 @@ def finish(scene, input_root, output_root):
         assert stream['codec_name'] == ('vp9' if path == webm else 'h264')
     metadata = {k: scene[k] for k in ['id', 'title', 'family', 'mood', 'setting', 'characters',
                                      'actor', 'reactor', 'action', 'extras', 'keyframeTaskId',
-                                     'keyframeModel', 'sourceTaskId', 'motionModel', 'motionBrief'] if k in scene}
+                                     'keyframeModel', 'keyframeEdit', 'sourceTaskId', 'motionModel',
+                                     'motionBrief', 'previousRenderTaskIds', 'guestCast',
+                                     'opera', 'composer', 'roles', 'keyframeGeneration'] if k in scene}
     metadata.update(family='scene', productionStatus='rendered_needs_review', runtimeApproved=False,
                     durationMs=3000, width=WIDTH, height=HEIGHT, fps=FPS, frameCount=FRAME_COUNT,
                     transparentBackground=False, audio=False, loop=False,
@@ -139,7 +145,9 @@ def finish(scene, input_root, output_root):
                             'height': video_stream['height'], 'nativeAudio': source_had_audio,
                             'nativeAudioDiscarded': True, 'sha256': sha(source)},
                     finishing={'characterPixelDeformation': False, 'cameraMotionAdded': False,
-                               'timing': '24 fps, first three seconds', 'paddedFrames': padded,
+                               'timing': ('24 fps, first three seconds' if motion_end_ms == 3000
+                                          else '24 fps; motion followed by a whole-frame final hold'),
+                               'motionEndMs': motion_end_ms, 'paddedFrames': padded,
                                'particleLayer': [{'motif': e[0], 'x': e[1], 'y': e[2],
                                                   'startMs': round(e[3]*1000), 'durationMs': round(e[4]*1000)} for e in effects]},
                     review={'format': 'passed', 'castAndSetting': 'pending_frame_sequence_review',
@@ -149,8 +157,13 @@ def finish(scene, input_root, output_root):
                             'posterSha256': sha(poster), 'keyframeSha256': sha(keyframe)})
     if scene.get('previousKeyframeTaskIds'):
         metadata['previousKeyframeTaskIds'] = scene['previousKeyframeTaskIds']
-    metadata['characterReferences'] = [{'characterId': c['characterId'],
-                                      'url': 'https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/'+c['characterId']+'-neutral.png'} for c in scene['characters']]
+    if scene.get('opera'):
+        metadata['operaReference'] = {'synopsisUrl': scene['source'],
+                                     'casting': 'Newly designed visual house-cast pastiche'}
+    metadata['characterReferences'] = scene.get('characterReferences', [
+        {'characterId': c['characterId'],
+         'url': 'https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/' + c['characterId'] + '-neutral.png'}
+        for c in scene['characters']])
     webm.with_suffix('.json').write_text(json.dumps(metadata, indent=2)+'\n')
     print(scene_id, 'PASS: 3s, 24fps, silent WebM/MP4', webm.stat().st_size, mp4.stat().st_size, flush=True)
 
@@ -162,7 +175,8 @@ def main():
     parser.add_argument('batch', type=Path)
     args = parser.parse_args()
     batch = json.loads(args.batch.read_text())
-    assert len(batch['scenes']) == 10
+    assert batch['scenes'] and len({s['id'] for s in batch['scenes']}) == len(batch['scenes'])
+    assert Counter(s['mood'] for s in batch['scenes']) == batch['counts']
     for scene in batch['scenes']:
         finish(scene, args.input_root, args.output_root)
 
