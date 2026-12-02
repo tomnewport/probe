@@ -19,8 +19,9 @@
 | 7 | Loses signal and reopens the app | Today and the lesson they were on still load and work from the cache | #13, #14 ✅ |
 | 8 | Comes back the next day | The Reviews card shows reviews due, starts them in one tap, and clearing them counts towards the day's goal | #25 ✅ wired by #123 ✅ (the Reviews screen, `#/reviews`) |
 | 9 | Keeps going through Ankommen | Every lesson can be completed or is skipped over, so Today never gets stuck on a lesson it can't play (the 8th Ankommen lesson is a story, which has no player before #32) | **#124** |
+| 10 | Opens Ankommen's listening lesson ("Listening: first day") from the Syllabus | The story reader: the story text, where tapping any word shows its English; short questions answered by typing (graded like flashcards); in-depth questions answered in a full sentence and compared with 2+ model answers, which the learner self-grades (no automatic grammar feedback); then the checkpoint | **#32** |
 
-Step 9 is checked by unit tests in #124 rather than in this test, because reaching the 8th lesson through the UI would make the test long and slow.
+Step 9 is checked by unit tests in #124 rather than in this test, because reaching the 8th lesson through the UI would make the test long and slow. For the same reason step 10 opens the story lesson directly from its Syllabus address rather than working through the seven lessons before it.
 
 ## Walked against `main` on 2 Dec 2026 (2f9b44d)
 

@@ -381,6 +381,22 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 /* A self-grade has no right answer, so the chosen grade is marked like a revealed answer, never struck through like a wrong pick. */
 .speaking-grades .speaking-grade[data-chosen="true"],
 .conversation-grades .conversation-grade[data-chosen="true"] { text-decoration: none; border-width: 3px; border-color: var(--wine); background: var(--soft); color: var(--wine); font-weight: 700; opacity: 1; }
+/* Story reader: the text reads as prose; each word is a borderless button that shows its English below. */
+.story-title { margin: 0; font-size: 1.25rem; }
+.story-text p { margin: 0 0 0.5rem; font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.9; }
+.story-word { min-height: 0; padding: 0.125rem 0.0625rem; border: 0; border-radius: 0.25rem; background: none; color: inherit; font: inherit; font-weight: inherit; }
+.story-word:hover { background: var(--soft); }
+.story-word[aria-current="true"] { background: var(--blue-tint-2); text-decoration: underline; text-decoration-thickness: 2px; }
+.story-gloss { margin: 0; min-height: 1.5em; color: var(--muted); }
+.story-gloss strong { color: var(--ink); }
+.story-prompt, .story-open-hint { margin: 0; }
+.story-open-hint { color: var(--muted); }
+.story-open { display: flex; flex-direction: column; gap: 0.5rem; }
+.story-open textarea { font: inherit; padding: 0.5rem 0.75rem; border: 2px solid var(--wine); border-radius: 0.625rem; background: var(--card); color: var(--ink); caret-color: var(--wine); }
+.story-open textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.story-compare { align-self: flex-start; }
+.story-yours { align-self: stretch; max-width: none; }
+.story-yours:focus { outline: none; }
 .listening-drill { display: flex; flex-direction: column; gap: 0.75rem; }
 .listening-drill-progress, .listening-drill-stats { margin: 0; color: var(--muted); }
 .listening-drill-card { display: flex; flex-direction: column; gap: 0.5rem; }

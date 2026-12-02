@@ -137,6 +137,56 @@ test('8. #123 Next day: reviews are due and clear from Today in one tap', async 
   await expect(card('Reviews').getByText(/No reviews due/)).toBeVisible()
 })
 
+test('10. #32 A story lesson: tap a word for its English, answer the questions, compare with model answers', async () => {
+  await page.goto('./#/syllabus/ankommen.hoeren')
+  await expect(main().getByRole('heading', { level: 2, name: 'Listening: first day' })).toBeVisible()
+  await expect(main().getByText(/coming soon|aren’t available yet/)).toHaveCount(0)
+
+  // Tap-to-translate: any word of the text shows its English.
+  const text = main().locator('.story-text')
+  const word = text.getByRole('button').nth(1)
+  const tapped = (await word.textContent()) ?? ''
+  await word.click()
+  const gloss = main().getByRole('status').filter({ hasText: tapped }).first()
+  await expect(gloss).toHaveText(new RegExp(`^${tapped}: .+`))
+  await expect(gloss).not.toContainText('No translation')
+
+  // Answers every question of every story: short ones with "I don't know", in-depth ones in a
+  // full sentence, compared with the model answers and self-graded.
+  for (let step = 0; step < 40; step++) {
+    if (await main().getByRole('heading', { name: 'Lesson complete' }).isVisible()) break
+    const cont = main().getByRole('button', { name: 'Continue' })
+    if (await cont.isVisible()) {
+      await cont.click()
+      continue
+    }
+    const grade = main().getByRole('group', { name: 'How did you do?' })
+    if (await grade.isVisible()) {
+      await expect(main().getByText('Model answers:')).toBeVisible()
+      expect(await main().locator('.conversation-models li').count()).toBeGreaterThanOrEqual(2)
+      await grade.getByRole('button', { name: 'Understood' }).click()
+      // Grading moves on: to the next question, the next story or the checkpoint.
+      await expect(grade).toHaveCount(0)
+      continue
+    }
+    const essay = main().locator('textarea')
+    if (await essay.isVisible()) {
+      await essay.fill('I think it is in the text.')
+      await main().getByRole('button', { name: 'Compare' }).click()
+      await expect(main().getByText('You wrote:')).toBeVisible()
+      continue
+    }
+    const dontKnow = main().getByRole('button', { name: "I don't know" })
+    if (await dontKnow.isVisible()) {
+      await dontKnow.click()
+      continue
+    }
+    if (await main().getByText('Story complete.').isVisible()) continue
+    throw new Error(`Nothing to answer in:\n${await main().innerText()}`)
+  }
+  await expect(main().getByRole('heading', { name: 'Lesson complete' })).toBeVisible()
+})
+
 /**
  * Plays typed-answer and multiple-choice cards like a learner who knows nothing at first:
  * picks the first option or says "I don't know", remembers the answer that is revealed, and

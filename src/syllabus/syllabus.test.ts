@@ -307,15 +307,17 @@ describe('Syllabus screen', () => {
       expect(document.activeElement).toBe(root().querySelector('h2'))
     })
 
-    it('shows a coming-soon message for story lessons', async () => {
+    it('plays story lessons in the story reader (#32)', async () => {
       const story = bundle.lessons.find((l) => l.type === 'story')!
       const repo = new MemoryRepo()
       mount(`/probe/#/syllabus/${story.id}`, { repo })
       await settle()
-      expect(text(root().querySelector('.lesson-exercises')!)).toBe('Story lessons are coming soon.')
-      // Nothing to interrupt or finish: not active, and not recorded as started.
-      expect(isLessonActive()).toBe(false)
-      expect(repo.records.get(story.id)).toBeUndefined()
+      const reader = root().querySelector<HTMLElement>('.lesson-exercises .story')!
+      expect(reader.dataset.storyId).toBe(story.itemIds[0])
+      expect(reader.querySelectorAll('.story-word').length).toBeGreaterThan(0)
+      // A playable lesson: active, and recorded as started.
+      expect(isLessonActive()).toBe(true)
+      expect(repo.records.get(story.id)).toMatchObject({ status: 'started' })
     })
   })
 })
