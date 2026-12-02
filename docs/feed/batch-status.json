@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "scope": "20 total posts: approved pilot plus 19 more",
+  "updatedDate": "2026-12-02",
+  "branch": "art/feed-pilot-01",
+  "pullRequest": 130,
+  "budget": {
+    "instruction": "Keep the pilot settings and make as many as the existing Runway balance covers. No top-up authorization.",
+    "balanceAtBatchStart": 3153,
+    "imageModel": "nano-banana-pro",
+    "imageCreditsPerFrameObserved": 20,
+    "videoModel": "seedance-2.5",
+    "videoResolution": "720p",
+    "videoCreditsPerSecondObserved": 30
+  },
+  "posts": [
+    {
+      "number": 1,
+      "id": "feed-pilot-01",
+      "status": "completed_visual_approved",
+      "basePath": "docs/feed/pilot-01",
+      "video": "docs/feed/pilot-01/video.mp4",
+      "openingTaskId": "a352a05a-9a66-4d11-bd24-583b6f76b42e",
+      "videoTaskId": "71253ae0-9507-4b5b-93a2-3b5598a449e2"
+    },
+    {
+      "number": 2,
+      "id": "feed-post-02",
+      "status": "queued",
+      "basePath": "docs/feed/posts/02"
+    },
+    {
+      "number": 3,
+      "id": "feed-post-03",
+      "status": "queued",
+      "basePath": "docs/feed/posts/03"
+    },
+    {
+      "number": 4,
+      "id": "feed-post-04",
+      "status": "queued",
+      "basePath": "docs/feed/posts/04"
+    },
+    {
+      "number": 5,
+      "id": "feed-post-05",
+      "status": "queued",
+      "basePath": "docs/feed/posts/05"
+    },
+    {
+      "number": 6,
+      "id": "feed-post-06",
+      "status": "queued",
+      "basePath": "docs/feed/posts/06"
+    },
+    {
+      "number": 7,
+      "id": "feed-post-07",
+      "status": "queued",
+      "basePath": "docs/feed/posts/07"
+    },
+    {
+      "number": 8,
+      "id": "feed-post-08",
+      "status": "queued",
+      "basePath": "docs/feed/posts/08"
+    },
+    {
+      "number": 9,
+      "id": "feed-post-09",
+      "status": "queued",
+      "basePath": "docs/feed/posts/09"
+    },
+    {
+      "number": 10,
+      "id": "feed-post-10",
+      "status": "queued",
+      "basePath": "docs/feed/posts/10"
+    },
+    {
+      "number": 11,
+      "id": "feed-post-11",
+      "status": "queued",
+      "basePath": "docs/feed/posts/11"
+    },
+    {
+      "number": 12,
+      "id": "feed-post-12",
+      "status": "queued",
+      "basePath": "docs/feed/posts/12"
+    },
+    {
+      "number": 13,
+      "id": "feed-post-13",
+      "status": "queued",
+      "basePath": "docs/feed/posts/13"
+    },
+    {
+      "number": 14,
+      "id": "feed-post-14",
+      "status": "queued",
+      "basePath": "docs/feed/posts/14"
+    },
+    {
+      "number": 15,
+      "id": "feed-post-15",
+      "status": "queued",
+      "basePath": "docs/feed/posts/15"
+    },
+    {
+      "number": 16,
+      "id": "feed-post-16",
+      "status": "queued",
+      "basePath": "docs/feed/posts/16"
+    },
+    {
+      "number": 17,
+      "id": "feed-post-17",
+      "status": "queued",
+      "basePath": "docs/feed/posts/17"
+    },
+    {
+      "number": 18,
+      "id": "feed-post-18",
+      "status": "queued",
+      "basePath": "docs/feed/posts/18"
+    },
+    {
+      "number": 19,
+      "id": "feed-post-19",
+      "status": "queued",
+      "basePath": "docs/feed/posts/19"
+    },
+    {
+      "number": 20,
+      "id": "feed-post-20",
+      "status": "queued",
+      "basePath": "docs/feed/posts/20"
+    }
+  ]
+}

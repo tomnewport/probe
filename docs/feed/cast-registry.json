@@ -1,0 +1,76 @@
+{
+  "sourceCommit": "740192811c23c41d43eb6804ebe916f2278d135b",
+  "canonicalDirectory": "docs/characters",
+  "cast": [
+    {
+      "id": "ben",
+      "name": "Ben",
+      "voice": "de-DE-Chirp3-HD-Algenib",
+      "languageCode": "de-DE",
+      "source": "docs/characters/ben.md"
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "voice": "de-DE-Chirp3-HD-Aoede",
+      "languageCode": "de-DE",
+      "source": "docs/characters/mira.md"
+    },
+    {
+      "id": "alex",
+      "name": "Alex",
+      "voice": "de-DE-Chirp3-HD-Iapetus",
+      "languageCode": "de-DE",
+      "source": "docs/characters/alex.md"
+    },
+    {
+      "id": "nico",
+      "name": "Nico",
+      "voice": "de-DE-Chirp3-HD-Puck",
+      "languageCode": "de-DE",
+      "source": "docs/characters/nico.md"
+    },
+    {
+      "id": "karl",
+      "name": "Karl",
+      "voice": "de-DE-Chirp3-HD-Algieba",
+      "languageCode": "de-DE",
+      "source": "docs/characters/karl.md"
+    },
+    {
+      "id": "ines",
+      "name": "Ines",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "source": "docs/characters/ines.md"
+    },
+    {
+      "id": "toni",
+      "name": "Toni",
+      "voice": "de-DE-Chirp3-HD-Leda",
+      "languageCode": "de-DE",
+      "source": "docs/characters/toni.md"
+    },
+    {
+      "id": "frau-klose",
+      "name": "Frau Klose",
+      "voice": "de-DE-Chirp3-HD-Gacrux",
+      "languageCode": "de-DE",
+      "source": "docs/characters/frau-klose.md"
+    },
+    {
+      "id": "herr-berger",
+      "name": "Herr Berger",
+      "voice": "de-DE-Chirp3-HD-Achird",
+      "languageCode": "de-DE",
+      "source": "docs/characters/herr-berger.md"
+    },
+    {
+      "id": "maestra-vera",
+      "name": "Maestra Vera",
+      "voice": "de-DE-Chirp3-HD-Kore",
+      "languageCode": "de-DE",
+      "source": "docs/characters/maestra-vera.md"
+    }
+  ]
+}

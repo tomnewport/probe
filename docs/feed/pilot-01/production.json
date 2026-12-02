@@ -1,6 +1,6 @@
 {
   "id": "feed-pilot-01",
-  "status": "rendering_needs_review",
+  "status": "completed_visual_approved",
   "aspectRatio": "1:1",
   "username": "nico",
   "caption": "Große Gefühle brauchen Platz. 🎭 #SzenischeProbe",
@@ -19,5 +19,24 @@
     "timingPath": "audio/timing.json"
   },
   "deliveryPlan": "Use the original assembled GCP voice track in the final MP4; preserve source video pixels. Caption and the two sequential questions live in feed metadata.",
-  "review": "Inspect completed rendered video for speaker turns, lip movement, character identity, fixed stage positions and square framing."
+  "review": "Inspect completed rendered video for speaker turns, lip movement, character identity, fixed stage positions and square framing.",
+  "video": "video.mp4",
+  "technicalChecks": {
+    "width": 960,
+    "height": 960,
+    "durationSeconds": 11.042,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sampleRate": 24000,
+    "channels": 1,
+    "bytes": 1034306,
+    "videoGitBlobSha": "283b168079ade56fe8b4ff660b58d214b45fdc77"
+  },
+  "visualAcceptance": {
+    "date": "2026-12-02",
+    "by": "user",
+    "verdict": "video is spot on"
+  },
+  "audioFinish": "Original GCP PCM dialogue, loudness-normalized with the project settings, padded to video duration and encoded as AAC. Generated soundtrack replaced.",
+  "encoding": "H.264 CRF 20, preset slow, yuv420p, faststart"
 }
