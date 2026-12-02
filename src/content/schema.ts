@@ -32,6 +32,42 @@ export const AudioClip = z.strictObject({
   characterId: Id.optional(),
 })
 
+/** A character's pose in a scene: one of the pose images every cast sheet has (`docs/characters/<id>-<pose>.png`). */
+export const ScenePose = z.enum(['neutral', 'action', 'reward'])
+
+/** How many characters and lines a scene has. */
+export const SCENE_CHARACTERS = { min: 1, max: 2 } as const
+export const SCENE_LINES = { min: 1, max: 4 } as const
+
+/**
+ * A short scene in which cast characters speak, shown before the exercise it introduces (a
+ * lesson, a grammar pattern or a conversation prompt). Each line is spoken by one of the scene's
+ * characters, in their voice. Lines have no ids of their own: a line's generated clip is
+ * `tts.<owner id>.scene.<line number>`.
+ */
+export const Scene = z
+  .strictObject({
+    characters: z
+      .array(z.strictObject({ characterId: Id, pose: ScenePose }))
+      .min(SCENE_CHARACTERS.min)
+      .max(SCENE_CHARACTERS.max),
+    lines: z
+      .array(z.strictObject({ characterId: Id, de: Text, en: Text, audioId: Id.optional() }))
+      .min(SCENE_LINES.min)
+      .max(SCENE_LINES.max),
+  })
+  .superRefine((scene, ctx) => {
+    const ids = scene.characters.map((c) => c.characterId)
+    ids.forEach((id, i) => {
+      if (ids.indexOf(id) !== i) ctx.addIssue({ code: 'custom', message: `"${id}" is in the scene twice`, path: ['characters', i, 'characterId'] })
+    })
+    scene.lines.forEach((line, i) => {
+      if (!ids.includes(line.characterId)) {
+        ctx.addIssue({ code: 'custom', message: `"${line.characterId}" speaks but is not one of the scene's characters`, path: ['lines', i, 'characterId'] })
+      }
+    })
+  })
+
 /** A vocabulary item or set phrase, practised as typed flashcards in both directions. */
 export const VocabItem = z
   .strictObject({
@@ -70,6 +106,8 @@ export const GrammarPattern = z.strictObject({
   id: Id,
   title: Text,
   explanation: Text.optional(),
+  /** Shown before the pattern's lesson. */
+  scene: Scene.optional(),
   examples: z.array(Example).min(PATTERN_EXAMPLES.min).max(PATTERN_EXAMPLES.max),
   variations: z
     .array(
@@ -102,6 +140,8 @@ export const ConversationNode = z.strictObject({
   translation: Text.optional(),
   audioId: Id.optional(),
   modelAnswers: z.array(Text).min(MODEL_ANSWERS.min),
+  /** Shown before this prompt is asked. */
+  scene: Scene.optional(),
   /** Authored reply choices; each leads to another conversation node. */
   replies: z.array(z.strictObject({ label: Text, next: Id })).optional(),
 })
@@ -183,6 +223,8 @@ export const Lesson = z.strictObject({
   type: LessonType,
   itemIds: z.array(Id).min(1),
   nativeCheck: NativeCheck.optional(),
+  /** Shown before the lesson's exercises. */
+  scene: Scene.optional(),
 })
 
 /** A track (scenario or grammar strand): an ordered list of lessons. */
@@ -209,6 +251,9 @@ export const ContentBundle = z.strictObject({
 })
 
 export type AudioClip = z.infer<typeof AudioClip>
+export type Scene = z.infer<typeof Scene>
+export type ScenePose = z.infer<typeof ScenePose>
+export type SceneLine = Scene['lines'][number]
 export type VocabItem = z.infer<typeof VocabItem>
 export type GrammarPattern = z.infer<typeof GrammarPattern>
 export type ConversationNode = z.infer<typeof ConversationNode>

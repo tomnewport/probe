@@ -1,4 +1,5 @@
 import type { ContentBundle } from './schema'
+import { bundleScenes } from './scenes'
 
 /**
  * The named cast: who speaks each line of dialogue. The source of truth is the character
@@ -71,6 +72,14 @@ function dialogueRefs(bundle: ContentBundle): (SpeakerRef & { path: string })[] 
  */
 export function checkSpeakers(bundle: ContentBundle, cast: Cast): { errors: string[]; warnings: string[] } {
   const errors: string[] = []
+  // Scene characters must be in the cast, in a pose their sheet has.
+  for (const { path, scene } of bundleScenes(bundle)) {
+    scene.characters.forEach(({ characterId, pose }, i) => {
+      const c = resolveSpeaker(cast, { characterId })
+      if (!c) errors.push(`${path}.characters.${i}.characterId: "${characterId}" is not in the cast (docs/characters)`)
+      else if (!c.poses.includes(pose)) errors.push(`${path}.characters.${i}.pose: ${c.name} has no "${pose}" pose (docs/characters/${characterId}-${pose}.png)`)
+    })
+  }
   const unmapped = new Map<string, { label: string; paths: string[] }>()
   for (const ref of dialogueRefs(bundle)) {
     if (ref.characterId !== undefined) {
