@@ -91,3 +91,12 @@ Useful connector routes:
 - The video took roughly eight minutes and stayed at the reported 98% for several minutes. A pending task is not a reason to resubmit and pay again. Poll only when needed for the requested finished result, with roughly 60 seconds between checks.
 
 Current files in a fresh chat should be read from the PR branch until merged. Do not rely on another chat’s scratch files or access another conversation’s Library.
+
+## Current batch tooling (added after the pilot)
+
+- `scripts/feed-batch-audio.mjs` validates requested post numbers and canonical voices, reuses unchanged raw clips by a text/voice hash, and generates raw WAVs only. `--posts 2-20 --plan` is free of synthesis calls.
+- `.github/workflows/feed-batch-audio.yml` runs that generator on the pilot branch without installing ffmpeg. Successful full-batch audio run: https://github.com/tomnewport/probe/actions/runs/46787189822 . All posts 2–20 have their raw WAVs and manifests committed.
+- `scripts/assemble-feed-batch.py --ref <observed-commit-sha> --output <local-dir> --posts 2-20` downloads the saved raw audio, checks the exact script/voice mapping and WAV formats, and creates the joined master, normalized master, MP3 and timing.json locally. Run it from the repository root. It requires ffmpeg and Python; it does not need the GCP credential.
+- `scripts/finish-feed-video.py --number N --root <local-dir> --sources <private-source-url-map.json>` downloads the retrieved render and exports the final H.264/AAC square video using the original normalized GCP master. The source map is a transient JSON object keyed by post number, containing fresh signed media URLs; do not commit it. It requires Pillow for its inspection contact sheet. Exported checks include the Git blob SHA.
+- `docs/feed/audio-plan.json` contains measured dialogue lengths and estimated unchanged-setting costs. The selected new posts are 2, 3, 4, 6, 7, 10, 12, 14 and 20. This maximizes completed count within 3,153 credits; the planned spend is 3,120, leaving 33. The ten other posts keep their raw audio ready for a future budget.
+- Check spoken initialisms and vowel names during user playback (for example BO in post 15 and u in post 5); the scripts are spoken dialogue, not singing.
