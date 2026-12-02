@@ -1,11 +1,13 @@
 import type { ContentBundle } from '../content/schema'
-import type { Minigame, MinigameContext, MinigameResult, MinigameSession, RewardHook } from './minigame'
+import type { Minigame, MinigameContext, MinigameRepository, MinigameResult, MinigameSession, RewardHook } from './minigame'
 
 export interface RunOptions {
   /** The element the round (score and board) renders into. */
   root: HTMLElement
   game: Minigame
   content: ContentBundle
+  repo?: Promise<MinigameRepository>
+  base?: string
   random?: () => number
   /** The clock, in epoch ms (tests pass a fixed one). */
   now?: () => number
@@ -30,6 +32,8 @@ export function runMinigame({
   root,
   game,
   content,
+  repo,
+  base,
   random = Math.random,
   now = Date.now,
   onReward,
@@ -68,6 +72,8 @@ export function runMinigame({
   const ctx: MinigameContext = {
     root: board,
     content,
+    repo,
+    base,
     random,
     addScore(points) {
       if (ended || !Number.isFinite(points)) return

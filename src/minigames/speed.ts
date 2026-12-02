@@ -1,11 +1,10 @@
 import type { ContentBundle } from '../content/schema'
-import type { LearnerRepository } from '../learner/repository'
 import { SPEED_DRILLS, type SpeedDrill, type SpeedDrillContext, type SpeedDrillSession } from '../speed/drills'
 import { setLessonActive } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
 import { nestedPath, parseHash, type ScreenId } from '../shell/routes'
 import { pageTitle } from '../shell/shell'
-import type { Minigame, RewardHook } from './minigame'
+import type { Minigame, MinigameRepository, RewardHook } from './minigame'
 import { MINIGAMES } from './registry'
 import { runMinigame, type MinigameRun } from './runner'
 
@@ -18,7 +17,7 @@ export interface SpeedOptions {
   /** The Speed drills, listed above the games; each shares the `#/speed/<id>` routes. */
   drills?: readonly SpeedDrill[]
   /** Where the drills store their answers as attempts. */
-  repo?: Promise<Pick<LearnerRepository, 'addAttempt'>>
+  repo?: Promise<MinigameRepository>
   /** App base URL, for the drills' audio clips and score files. Defaults to `/`. */
   base?: string
   /** Overrides for what the drills are given (e.g. `playAudio`, `fetchFn` in tests). */
@@ -196,6 +195,8 @@ export function mountSpeed({
         root: area,
         game,
         content: bundle,
+        repo,
+        base,
         random,
         now,
         onReward,

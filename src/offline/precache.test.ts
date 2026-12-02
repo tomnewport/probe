@@ -15,7 +15,7 @@ describe('service worker', async () => {
   const sw = readFileSync(join(outDir, 'sw.js'), 'utf8')
 
   it('precaches the app shell and core content', () => {
-    for (const url of ['index.html', 'content/bundle.json', 'content/packs.json']) {
+    for (const url of ['index.html', 'content/bundle.json', 'content/packs.json', 'content/video-feed.json']) {
       expect(sw).toMatch(new RegExp(`"?url"?:\\s*["']${url.replace(/\./g, '\\.')}["']`))
     }
   })
@@ -29,6 +29,13 @@ describe('service worker', async () => {
   it('does not precache audio, and serves downloaded audio from the pack cache', () => {
     expect(sw).not.toMatch(/"?url"?:\s*["'][^"']*\.(mp3|m4a|ogg|opus|wav)["']/)
     expect(sw).toMatch(/"?cacheName"?:\s*["']probe-audio["']/)
+    expect(sw).toContain('RangeRequestsPlugin')
+  })
+
+  it('ships feed videos without precaching them and supports cached range playback', () => {
+    expect(sw).not.toMatch(/"?url"?:\s*["'][^"']*feed-videos[^"']*["']/)
+    expect(readdirSync(join(outDir, 'feed-videos')).filter((p) => p.endsWith('.mp4'))).toHaveLength(10)
+    expect(sw).toMatch(/"?cacheName"?:\s*["']probe-feed-videos["']/)
     expect(sw).toContain('RangeRequestsPlugin')
   })
 
