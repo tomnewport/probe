@@ -23,9 +23,13 @@ const bundle = {
   conversations: [],
   stories: [],
   scores: [],
-  lines: [{ id: 'line.call', speaker: 'Inspizient', de: 'Bitte zur Bühne!', en: 'To the stage, please!', audioId: 'a.call' }],
+  lines: [
+    { id: 'line.call', speaker: 'Inspizient', de: 'Bitte zur Bühne!', en: 'To the stage, please!', audioId: 'a.call' },
+    { id: 'line.lost', speaker: 'Inspizient', de: 'Ruhe bitte!', en: 'Quiet, please!', audioId: 'a.lost' },
+  ],
   audio: [
     { id: 'a.call', file: 'audio/call.mp3', source: 'tts' },
+    { id: 'a.lost', file: 'audio/lost.mp3', source: 'tts' },
     { id: 'a.takt', file: 'audio/takt.mp3', source: 'tts' },
     { id: 'a.gone', file: 'audio/gone.mp3', source: 'tts' },
     { id: 'a.escape', file: '../secret.mp3', source: 'tts' },
@@ -65,10 +69,13 @@ describe('vite build with the content output plugin', async () => {
     const { vocab: [takt, ton, buehne], ...rest } = bundle
     const { audioId: _ton, ...tonWithoutAudio } = ton
     const { audioId: _buehne, ...buehneWithoutAudio } = buehne
+    const [call, lost] = bundle.lines
+    const { audioId: _lost, ...lostWithoutAudio } = lost
     expect(JSON.parse(String(assets.get('content/bundle.json')))).toEqual({
       ...rest,
       vocab: [takt, tonWithoutAudio, buehneWithoutAudio],
-      audio: [bundle.audio[0], bundle.audio[1]],
+      lines: [call, lostWithoutAudio],
+      audio: [bundle.audio[0], bundle.audio[2]],
     })
   })
 
@@ -97,6 +104,12 @@ describe('vite build with the content output plugin', async () => {
 
   it('warns about missing audio files', () => {
     expect(warnings.join('\n')).toMatch(/audio\/gone\.mp3/)
+  })
+
+  it('warns about every clip it leaves out of the bundle, including those in no pack', () => {
+    expect(warnings.join('\n')).toContain('audio file not found, left out of the bundle (spoken instead): audio/lost.mp3')
+    // Pack files are reported once, by the pack warning.
+    expect(warnings.filter((w) => w.includes('audio/gone.mp3'))).toHaveLength(1)
   })
 })
 

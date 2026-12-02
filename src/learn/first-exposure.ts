@@ -4,6 +4,7 @@
  */
 import type { AudioClip } from '../content/schema'
 import { contentUrl } from '../content/packs'
+import { AUDIO_CACHE } from '../offline/audio-packs'
 import type { TypedAnswerResult } from './typed-answer'
 
 /**
@@ -69,6 +70,29 @@ export interface AudioPlayerOptions {
    * speech), e.g. to keep a copy of a clip that belongs to no pack in the audio cache.
    */
   onPlayed?: (url: string) => void
+  /**
+   * Whether a clip's URL can be played now; when it can't, the word is spoken without
+   * requesting the URL. Defaults to `isClipAvailable`.
+   */
+  isAvailable?: (url: string) => boolean | Promise<boolean>
+}
+
+/**
+ * Whether a clip can be played now: always when online; when offline, only if it is in the
+ * audio cache (its pack was downloaded, or it was kept after playing). Requesting an
+ * uncached clip offline would fail and log a console error before falling back to speech.
+ */
+export function isClipAvailable(
+  url: string,
+  online: boolean = globalThis.navigator?.onLine ?? true,
+  cacheStorage: Pick<CacheStorage, 'open'> | undefined = globalThis.caches,
+): boolean | Promise<boolean> {
+  if (online) return true
+  if (!cacheStorage) return false
+  return cacheStorage.open(AUDIO_CACHE).then(
+    (cache) => cache.match(url).then((r) => r !== undefined),
+    () => false,
+  )
 }
 
 /**
@@ -96,6 +120,7 @@ export function createAudioPlayer(opts: AudioPlayerOptions): AudioPlayer {
       return element.play().then(() => finished)
     })
   const speak = opts.speak ?? ((text: string) => speakGerman(text))
+  const isAvailable = opts.isAvailable ?? ((url: string) => isClipAvailable(url))
   const stop =
     opts.stop ??
     (() => {
@@ -114,14 +139,25 @@ export function createAudioPlayer(opts: AudioPlayerOptions): AudioPlayer {
     const superseded = new Promise<void>((resolve) => (supersede = resolve))
     const clip = audioId ? clips.get(audioId) : undefined
     const url = clip ? `${opts.base.replace(/\/?$/, '/')}${contentUrl(clip.file)}` : undefined
-    const playing = url
-      ? playUrl(url).then(
-          () => opts.onPlayed?.(url),
-          () => {
-            if (request === latest) return speak(text)
-          },
-        )
-      : Promise.resolve(speak(text))
+    const fallBack = () => {
+      if (request === latest) return speak(text)
+    }
+    const playClip = (url: string) => playUrl(url).then(() => opts.onPlayed?.(url), fallBack)
+    let playing: Promise<unknown>
+    if (!url) playing = Promise.resolve(speak(text))
+    else {
+      const available = isAvailable(url)
+      playing =
+        typeof available === 'boolean'
+          ? available
+            ? playClip(url)
+            : Promise.resolve(speak(text))
+          : available.then(
+              // A newer word may have started while the cache was checked; it plays instead.
+              (ok) => (request !== latest ? undefined : ok ? playClip(url) : fallBack()),
+              fallBack,
+            )
+    }
     return Promise.race([playing.then(() => undefined), superseded]).catch(() => undefined)
   }
   return Object.assign(play, {

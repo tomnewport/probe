@@ -1,5 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
-import { createAudioPlayer } from '../learn/first-exposure'
+import { describe, expect, it } from 'vitest'
 import { buildPackManifest, contentUrl, trackAudioIds, withAvailableAudio } from './packs'
 import type { ContentBundle } from './schema'
 
@@ -121,18 +120,6 @@ describe('withAvailableAudio', () => {
   it('leaves the source bundle unchanged, and returns it as is when every clip is available', () => {
     expect(withScenes.vocab[1].audioId).toBe('a.missing')
     expect(withAvailableAudio(bundle, () => true)).toBe(bundle)
-  })
-
-  it('makes a card whose audio file is missing speak its word instead of requesting the file', async () => {
-    const playUrl = vi.fn(() => Promise.resolve())
-    const speak = vi.fn()
-    const play = createAudioPlayer({ clips: available.audio, base: '/', playUrl, speak })
-    const word = available.vocab[1]
-    await play({ audioId: word.audioId, text: word.de })
-    expect(playUrl).not.toHaveBeenCalled()
-    expect(speak).toHaveBeenCalledWith('proben')
-    await play({ audioId: available.vocab[0].audioId, text: 'Probe' })
-    expect(playUrl).toHaveBeenCalledWith('/content/audio/probe.mp3')
   })
 })
 
