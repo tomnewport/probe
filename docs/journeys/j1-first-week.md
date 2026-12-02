@@ -15,7 +15,7 @@
 | 3 | Works through every card, including some wrong answers | Wrong answers show the right one and come back later; the lesson ends when every card is right | #23, #24, #26 ✅ wired by **#119** |
 | 4 | Finishes the lesson | The checkpoint: "Lesson complete", today's goal moved on, and the next lesson ("Signing in") offered | #57 ✅ wired by **#119** |
 | 5 | Taps the next lesson, then goes back to Today | The conversation lesson starts. Today now offers "Signing in" and the goal shows one lesson done; the Syllabus shows 1 of 8 Ankommen lessons done | **#119** |
-| 6 | Taps the Speed drill card on Today and plays the drill to the end | A drill starts in one tap, ends with a result and links back to Today; the Progress screen's Speed chart now has data | #35, #43 ✅ wired by **#120** |
+| 6 | Taps the Speed drill card on Today and plays the drill to the end | A drill starts in one tap, ends with a result and links back to Today; the Progress screen's Speed chart now has data | #35, #43 ✅ wired by #120 ✅ |
 | 7 | Loses signal and reopens the app | Today and the lesson they were on still load and work from the cache | #13, #14 ✅ |
 | 8 | Comes back the next day | The Reviews card shows reviews due, starts them in one tap, and clearing them counts towards the day's goal | #25 ✅ wired by **#123** |
 | 9 | Keeps going through Ankommen | Every lesson can be completed or is skipped over, so Today never gets stuck on a lesson it can't play (the 8th Ankommen lesson is a story, which has no player before #32) | **#124** |
@@ -31,4 +31,4 @@ Step 9 is checked by unit tests in #124 rather than in this test, because reachi
 - Step 9: with #119 as written, the story lesson `ankommen.hoeren` shows "coming soon" and can never be completed, so Today's Learn card and the checkpoint would offer it forever and Ankommen could never reach 100%. Filed #124.
 - Not a gap but worth knowing: on a first visit with no reviews due, "Clear due reviews" already counts as done, so the goal reads "1 of 8 done" before the learner has done anything.
 - Styling (#121) isn't checked by this journey; the tester's screenshots cover it.
-- The test's lesson driver (`playLesson`) was checked against the real flashcard renderer (first-exposure and typed cards, with "I don't know" and requeues) in a throwaway harness, so step 3 should pass once #119 mounts it. The Speed drill driver (`playDrill`) is a best guess until #120 exists.
+- The test's lesson driver (`playLesson`) was checked against the real flashcard renderer (first-exposure and typed cards, with "I don't know" and requeues) in a throwaway harness, so step 3 should pass once #119 mounts it. The Speed drill driver (`playDrill`) plays whichever drill Today's Speed card offers, by choosing the first option; step 6 runs since #120.

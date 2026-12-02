@@ -10,6 +10,7 @@ import type { Minigame, MinigameContext, MinigameResult } from './minigame'
 import { MINIGAMES } from './registry'
 import { runMinigame } from './runner'
 import { mountSpeed } from './speed'
+import { SPEED_DRILLS, type SpeedDrill } from '../speed/drills'
 
 // Test against the real markup in index.html and the real content bundle.
 const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
@@ -58,13 +59,14 @@ function testGame(id = 'test-game', title = 'Test game'): Minigame & { ctx?: Min
   return game
 }
 
-function mount(url: string, games: readonly Minigame[], onReward?: (r: MinigameResult) => void) {
+function mount(url: string, games: readonly Minigame[], onReward?: (r: MinigameResult) => void, drills: readonly SpeedDrill[] = []) {
   const win = new FakeWindow(url)
   const speed = mountSpeed({
     root: root(),
     win,
     content: Promise.resolve(bundle),
     games,
+    drills,
     now: () => NOW,
     onReward,
   })
@@ -197,7 +199,8 @@ describe('Speed screen', () => {
   it('says so for a game that does not exist or cannot start', async () => {
     mount('/probe/#/speed/nope', [])
     await settle()
-    expect(text(root().querySelector('p'))).toBe('That game isn’t available.')
+    expect(text(root().querySelector('p'))).toBe('That drill or game isn’t available.')
+    expect(text(root().querySelector('.minigame-up'))).toBe('All drills and games')
     expect(root().querySelector('.minigame-up')!.getAttribute('href')).toBe('#/speed')
 
     document.body.innerHTML = body
@@ -212,6 +215,23 @@ describe('Speed screen', () => {
     mount('/probe/#/speed/broken', [broken])
     await settle()
     expect(text(root().querySelector('.minigame'))).toBe('This game couldn’t start.')
+    expect(isLessonActive()).toBe(false)
+  })
+
+  it('says so for a drill the bundle cannot play', async () => {
+    const unplayable: SpeedDrill = {
+      id: 'unplayable',
+      title: 'Unplayable',
+      description: 'Needs content the bundle lacks.',
+      available: () => false,
+      start() {
+        throw new Error('should not start')
+      },
+    }
+    mount('/probe/#/speed/unplayable', [], undefined, [unplayable])
+    await settle()
+    expect(text(root().querySelector('p'))).toBe('That drill or game isn’t available.')
+    expect(text(root().querySelector('.minigame-up'))).toBe('All drills and games')
     expect(isLessonActive()).toBe(false)
   })
 
@@ -298,8 +318,8 @@ describe('runMinigame', () => {
 })
 
 describe('MINIGAMES', () => {
-  it('gives every game a unique id, since ids are routes', () => {
-    const ids = MINIGAMES.map((g) => g.id)
+  it('gives every game and drill a unique id, since ids are routes', () => {
+    const ids = [...MINIGAMES, ...SPEED_DRILLS].map((g) => g.id)
     expect(new Set(ids).size).toBe(ids.length)
   })
 })
