@@ -336,7 +336,7 @@ describe('renderMultipleChoice', () => {
     expect(buttons[1].dataset.chosen).toBe('true')
   })
 
-  it('marks the revealed answer at full opacity, without a focus-like outline, while the other options fade', () => {
+  it('keeps the revealed answer and the wrong pick at full opacity, without a focus-like outline, while the other options fade', () => {
     const style = document.createElement('style')
     // Read from disk: Vitest turns CSS imports into empty modules.
     style.textContent = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../style.css'), 'utf8')
@@ -345,14 +345,16 @@ describe('renderMultipleChoice', () => {
     document.body.append(container)
     try {
       const { buttons } = renderMultipleChoice(container, {
-        options: ['loud', 'to rehearse'],
+        options: ['loud', 'to rehearse', 'quiet'],
         answer: 'to rehearse',
         label: 'Choose the English',
         onResult: () => {},
       })
       buttons[0].click()
-      expect(getComputedStyle(buttons[0]).opacity).toBe('0.6')
+      // The wrong pick stays at full strength so its red text and border keep AA contrast.
+      expect(getComputedStyle(buttons[0]).opacity).toBe('1')
       expect(getComputedStyle(buttons[1]).opacity).toBe('1')
+      expect(getComputedStyle(buttons[2]).opacity).toBe('0.6')
       // The answer must not look like the focus ring: no outline, marked by border and weight instead.
       const answer = getComputedStyle(buttons[1])
       expect(answer.outlineStyle === '' || answer.outlineStyle === 'none').toBe(true)
