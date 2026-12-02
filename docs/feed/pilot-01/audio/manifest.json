@@ -1,0 +1,36 @@
+{
+  "id": "feed-pilot-01",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "nico",
+      "de": "Mira, nach links hinten, bitte.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Puck"
+      },
+      "turn": 1,
+      "file": "01-nico.wav"
+    },
+    {
+      "characterId": "mira",
+      "de": "Vom Publikum aus?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 2,
+      "file": "02-mira.wav"
+    },
+    {
+      "characterId": "nico",
+      "de": "Nein, von Ihnen aus. Ben braucht den Weg zur Tür frei.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Puck"
+      },
+      "turn": 3,
+      "file": "03-nico.wav"
+    }
+  ]
+}

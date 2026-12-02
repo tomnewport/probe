@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-06",
+  "number": 6,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "mira",
+      "de": "Die Einführung beginnt um sieben?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 1,
+      "key": "0f07f444a4ec41822e6b6eabbec756fc4aceb192c527d27be9c2e4f6458b9fc0",
+      "file": "01-mira.wav"
+    },
+    {
+      "characterId": "ben",
+      "de": "Viertel vor sieben, im oberen Foyer. Um sieben beginnt die Vorstellung.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 2,
+      "key": "5146a37c2edfe6ae580ae4daf8a71477e2be495a0056435d5678c90135a8f273",
+      "file": "02-ben.wav"
+    },
+    {
+      "characterId": "mira",
+      "de": "Also rechtzeitig kommen!",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 3,
+      "key": "ec6e1d3f0cb0f63ca9c31c1c9bbbf36577bc7df0a786a2c113aab12631ecbe20",
+      "file": "03-mira.wav"
+    }
+  ]
+}

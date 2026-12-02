@@ -1,0 +1,32 @@
+{
+  "id": "feed-post-06",
+  "number": 6,
+  "status": "completed_needs_user_review",
+  "ratio": "1:1",
+  "username": "theater",
+  "caption": "Zum Opernabend gehört mehr als der erste Ton. ✨ #Vorfreude",
+  "openingTaskId": "0a216285-c455-4fd3-b17e-2bfcb461e233",
+  "videoTaskId": "57453c3f-4a57-4554-a0bd-cc71906a66c4",
+  "audioMasterRef": "3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3",
+  "durationSeconds": 10.84,
+  "requestedVideoSeconds": 11,
+  "imageReview": "Canonical cast, style, scene and readable faces checked before animation",
+  "finalAudioPlan": "Remux the original assigned-voice dialogue-master.wav after rendering",
+  "video": "video.mp4",
+  "technicalChecks": {
+    "number": 6,
+    "file": "video.mp4",
+    "bytes": 873805,
+    "gitBlobSha": "92547c9393254b2f1c69cbb6825ea31e7fe48a8d",
+    "width": 960,
+    "height": 960,
+    "durationSeconds": 11.042,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sampleRate": 24000,
+    "channels": 1,
+    "audioSource": "Original assigned GCP dialogue, normalized with project settings; generated soundtrack replaced",
+    "encoding": "H.264 CRF20 slow, yuv420p, AAC96k mono24k, faststart"
+  },
+  "visualReview": "Sampled frames inspected for identity, scene stability and conversational performance. Complete user playback review and precise phoneme alignment remain separate."
+}

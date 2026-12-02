@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-09",
+  "number": 9,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "toni",
+      "de": "Neuer Strich: Nach Takt vierundzwanzig direkt in zweiunddreißig. Aber erst ab der Abendprobe. Heute Vormittag singen wir noch alles. Bitte nicht andersherum.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Leda"
+      },
+      "turn": 1,
+      "key": "87814999181042dc92348f78d6c4deae0821b6e8e0ce73de6c9fc49ac4677640",
+      "file": "01-toni.wav"
+    }
+  ]
+}

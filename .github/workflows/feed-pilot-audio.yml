@@ -1,0 +1,54 @@
+name: Feed pilot 01 audio
+
+on:
+  push:
+    branches: [art/feed-pilot-01]
+    paths:
+      - '.github/workflows/feed-pilot-audio.yml'
+      - 'scripts/feed-pilot-audio.mjs'
+      - 'docs/feed/pilot-01.json'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: feed-pilot-01-audio
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/art/feed-pilot-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Validate script and exact character voices
+        run: node scripts/feed-pilot-audio.mjs --plan
+      - name: Generate pilot dialogue
+        env:
+          GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
+        run: node scripts/feed-pilot-audio.mjs --raw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feed-pilot-01-audio
+          path: docs/feed/pilot-01/audio/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Save the generated audio on the pilot branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/feed/pilot-01/audio
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Generate first feed pilot dialogue with assigned GCP voices"
+          git push origin "HEAD:$GITHUB_REF_NAME"

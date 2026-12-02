@@ -1,0 +1,32 @@
+{
+  "id": "feed-post-02",
+  "number": 2,
+  "status": "completed_needs_user_review",
+  "ratio": "1:1",
+  "username": "mira",
+  "caption": "Gut, dass ich noch mal nachgefragt habe. 😅 #Probenalltag",
+  "openingTaskId": "227aad5a-5f01-47fc-a850-8498dba32c82",
+  "videoTaskId": "10259eaf-a385-46c8-9d2b-74198f8b6082",
+  "audioMasterRef": "3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3",
+  "durationSeconds": 10.88,
+  "requestedVideoSeconds": 11,
+  "imageReview": "Canonical cast, style, composition and readable faces checked before animation",
+  "finalAudioPlan": "Remux the original GCP dialogue-master.wav after rendering; preserve the assigned source voices",
+  "video": "video.mp4",
+  "technicalChecks": {
+    "number": 2,
+    "file": "video.mp4",
+    "bytes": 1617838,
+    "gitBlobSha": "cade6386eea4b6cc151bf8fc06c3059ab0e7fd73",
+    "width": 960,
+    "height": 960,
+    "durationSeconds": 11.042,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sampleRate": 24000,
+    "channels": 1,
+    "audioSource": "Original assigned GCP dialogue, normalized with project settings; generated soundtrack replaced",
+    "encoding": "H.264 CRF20 slow, yuv420p, AAC96k mono24k, faststart"
+  },
+  "visualReview": "Sampled frames checked for character identity, stable scene and conversational performance. Precise phoneme alignment and complete user playback approval remain separate."
+}
