@@ -218,8 +218,11 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
   const showTime = () => {
     timeEl.textContent = `Time: ${secondsLeft()} s`
   }
-  const say = (text: string) => {
+  /** Shows `text`; `outcome` marks a door result so it can be coloured (the text says it too). */
+  const say = (text: string, outcome?: 'correct' | 'wrong') => {
     message.textContent = text
+    if (outcome) message.dataset.outcome = outcome
+    else delete message.dataset.outcome
   }
 
   /** A German phrase as a button that shows its translation; the first time costs points. */
@@ -285,15 +288,15 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
     lives--
     showLives()
     if (lives <= 0) {
-      say(`${why} No lives left.`)
+      say(`${why} No lives left.`, 'wrong')
       finish()
       return false
     }
-    say(`${why} ${lives === 1 ? '1 life' : `${lives} lives`} left.`)
+    say(`${why} ${lives === 1 ? '1 life' : `${lives} lives`} left.`, 'wrong')
     return true
   }
 
-  const nextTask = (before = '') => {
+  const nextTask = (before = '', outcome?: 'correct' | 'wrong') => {
     index++
     if (index >= tasks.length) {
       finish()
@@ -323,7 +326,7 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
     me.setAttribute('cx', String(start.x))
     me.setAttribute('cy', String(start.y))
     if (levelUp) before = `${before} Level ${r.level}${title ? `: ${title.de}` : ''}.`.trim()
-    say(before)
+    say(before, outcome)
     void speakRoute()
     deadline = now() + SECONDS * 1000
     showTime()
@@ -337,7 +340,7 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
     if (now() < deadline) return
     stopTimer()
     const target = house.rooms.find((r) => r.id === route().target)!
-    if (loseLife(`Time’s up. Correct door: ${target.de}.`)) nextTask(message.textContent ?? '')
+    if (loseLife(`Time’s up. Correct door: ${target.de}.`)) nextTask(message.textContent ?? '', 'wrong')
   }
 
   function tapDoor(roomId: string) {
@@ -351,7 +354,7 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
       const points = ARRIVAL_POINTS + secondsLeft()
       ctx.addScore(points)
       stopTimer()
-      nextTask(`Correct door! +${points}.`)
+      nextTask(`Correct door! +${points}.`, 'correct')
       return
     }
     loseLife(`Wrong door: ${room.de} (${room.en}).`)
