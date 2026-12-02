@@ -1,0 +1,186 @@
+// @vitest-environment happy-dom
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { ContentBundle } from '../../content/schema'
+import { feed, memoryRepo, post } from '../../video-feed/fixtures.test-support'
+import { likePost, readPostState, writePostState } from '../../video-feed/state'
+import { MINIGAMES } from '../registry'
+import { runMinigame, type MinigameRun } from '../runner'
+import { createVideoFeed, videoFeed } from './game'
+
+const runs: MinigameRun[] = []
+beforeEach(() => {
+  vi.useFakeTimers()
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+  vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {})
+})
+afterEach(() => { for (const run of runs) run.stop(); runs.length = 0; vi.restoreAllMocks(); vi.useRealTimers() })
+const settle = () => vi.advanceTimersByTimeAsync(25)
+
+function setup(storage = memoryRepo()) {
+  const root = document.createElement('div')
+  document.body.replaceChildren(root)
+  const reward = vi.fn()
+  const game = createVideoFeed({
+    repo: storage.repo, loadFeed: async () => feed, answerMs: 1000, cooldownMs: 60_000,
+    playerOptions: { resolveUrl: async (url) => url, cacheVideo: async () => true },
+  })
+  const run = runMinigame({ root, game, content: {} as ContentBundle, base: '/probe/', onReward: reward })
+  runs.push(run)
+  const button = (label: string) => [...root.querySelectorAll('button')].find((b) => b.textContent === label)!
+  const watch = async (username = 'nico') => {
+    button(`Watch post by @${username}`).click()
+    await settle()
+    root.querySelector('video')!.dispatchEvent(new Event('ended'))
+    await settle()
+  }
+  const answer = async (index: number) => {
+    root.querySelectorAll<HTMLButtonElement>('.video-choices button')[index].click()
+    await settle()
+  }
+  return { root, run, reward, button, watch, answer, repo: storage.repo, settings: storage.settings, attempts: storage.attempts }
+}
+
+describe('video feed minigame', () => {
+  it('uses the framework learner repository and app base', async () => {
+    const storage = memoryRepo()
+    const root = document.createElement('div')
+    document.body.replaceChildren(root)
+    const loadFeed = vi.fn(async () => feed)
+    const run = runMinigame({
+      root, content: {} as ContentBundle, repo: Promise.resolve(storage.repo), base: '/probe/',
+      game: createVideoFeed({ loadFeed, playerOptions: { resolveUrl: async (url) => url } }),
+    })
+    runs.push(run)
+    await settle()
+    expect(loadFeed).toHaveBeenCalledWith('/probe/')
+    root.querySelector<HTMLButtonElement>('.video-watch')!.click()
+    await settle()
+    expect(root.querySelector('video')!.src).toContain(`/probe/${post.src}`)
+    expect((await readPostState(storage.repo, post.id)).availableAt).toBeGreaterThan(Date.now())
+  })
+
+  it('registers for Speed/daily bonus and collects only after both correct answers', async () => {
+    expect(MINIGAMES).toContain(videoFeed)
+    const g = setup()
+    await settle()
+    await g.watch()
+    await g.answer(post.questions[0].answerIndex)
+    expect(g.root.textContent).toContain('Score: 0')
+    expect(g.button('Liked (0)')).toBeDefined()
+    await g.answer(post.questions[1].answerIndex)
+    expect(g.attempts).toHaveLength(2)
+    expect(g.attempts.every((a) => a.correct && a.exerciseType === 'video-feed-listening')).toBe(true)
+    expect(g.root.textContent).toContain('Score: 20')
+    g.button('Liked (1)').click()
+    await settle()
+    expect(g.root.querySelectorAll('article')).toHaveLength(1)
+    g.button('Watch post by @nico').click()
+    await settle()
+    g.root.querySelector('video')!.dispatchEvent(new Event('ended'))
+    await settle()
+    expect(g.root.querySelector('.video-choices')).toBeNull()
+    expect(g.attempts).toHaveLength(2)
+    g.button('Finish round').click()
+    expect(g.reward).toHaveBeenCalledWith(expect.objectContaining({ gameId: 'video-feed', score: 20 }))
+    expect(g.root.querySelector('video[src]')).toBeNull()
+  })
+
+  it('retains failed posts on cooldown across restarts without revealing answers or replaying immediately', async () => {
+    const g = setup()
+    await settle()
+    await g.watch()
+    await g.answer(0)
+    await g.answer(0)
+    expect(g.root.textContent).toContain('No like this time')
+    const failedCard = g.root.querySelector('[data-post-id="feed-pilot-01"]')!
+    expect(failedCard.textContent).not.toContain('To the door')
+    expect(failedCard.querySelector('video')).toBeNull()
+    expect((await readPostState(g.repo, post.id)).availableAt).toBeGreaterThan(Date.now())
+    g.run.stop()
+    const reloaded = setup(g)
+    await settle()
+    expect(reloaded.root.querySelector('[data-post-id="feed-pilot-01"]')).toBeNull()
+    expect(reloaded.root.querySelector('[data-post-id="feed-post-02"]')).not.toBeNull()
+    await vi.advanceTimersByTimeAsync(60_100)
+    expect(reloaded.root.querySelector('[data-post-id="feed-pilot-01"]')).not.toBeNull()
+  })
+
+  it('persists timeouts, stops the previous active video and cancels all work on navigation', async () => {
+    const g = setup()
+    await settle()
+    await g.watch()
+    const first = g.root.querySelector('video')!
+    await vi.advanceTimersByTimeAsync(1100)
+    expect(g.attempts[0]).toMatchObject({ correct: false, answer: 'timeout' })
+    g.button('Watch post by @mira').click()
+    await settle()
+    expect(first.hasAttribute('src')).toBe(false)
+    expect(g.root.querySelectorAll('video[src]')).toHaveLength(1)
+    g.run.stop()
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(g.attempts).toHaveLength(1)
+    expect(g.reward).not.toHaveBeenCalled()
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('keeps likes after reopening and excludes them from For you without awarding duplicates', async () => {
+    const g = setup()
+    await settle()
+    await g.watch()
+    await g.answer(2)
+    await g.answer(0)
+    g.run.stop()
+    const reloaded = setup(g)
+    await settle()
+    expect(reloaded.root.querySelector('[data-post-id="feed-pilot-01"]')).toBeNull()
+    expect(reloaded.button('Liked (1)')).toBeDefined()
+    expect(reloaded.root.textContent).toContain('Score: 0')
+  })
+
+  it('explains empty liked, all-liked and cooldown states and returns posts when due', async () => {
+    const storage = memoryRepo()
+    const g = setup(storage)
+    await settle()
+    g.button('Liked (0)').click()
+    await settle()
+    expect(g.root.textContent).toContain('No liked posts yet')
+    g.run.stop()
+    for (const p of feed.posts) await writePostState(storage.repo, p.id, { availableAt: Date.now() + 60_000 })
+    const cooling = setup(storage)
+    await settle()
+    expect(cooling.root.textContent).toContain('cooling down')
+    expect(cooling.root.querySelector('article')).toBeNull()
+    await vi.advanceTimersByTimeAsync(60_100)
+    expect(cooling.root.querySelectorAll('article')).toHaveLength(2)
+    cooling.run.stop()
+    for (const p of feed.posts) await likePost(storage.repo, p.id, Date.now())
+    const allLiked = setup(storage)
+    await settle()
+    expect(allLiked.root.textContent).toContain('You’ve liked every published post')
+    allLiked.button('Liked (2)').click()
+    await settle()
+    expect(allLiked.root.querySelectorAll('article')).toHaveLength(2)
+  })
+
+  it('reports an uncached offline clip and permits retry without losing a like or answer', async () => {
+    const storage = memoryRepo()
+    const root = document.createElement('div')
+    document.body.replaceChildren(root)
+    const resolveUrl = vi.fn(async (_url: string): Promise<string | null> => null)
+    const run = runMinigame({
+      root, content: {} as ContentBundle,
+      game: createVideoFeed({ repo: storage.repo, loadFeed: async () => feed, playerOptions: { resolveUrl, cacheVideo: async () => true } }),
+    })
+    runs.push(run)
+    await settle()
+    root.querySelector<HTMLButtonElement>('.video-watch')!.click()
+    await settle()
+    expect(root.textContent).toContain('unavailable right now')
+    expect(await readPostState(storage.repo, post.id)).toEqual({ availableAt: 0 })
+    expect(storage.attempts).toHaveLength(0)
+    resolveUrl.mockImplementation(async (url) => url)
+    ;[...root.querySelectorAll('button')].find((b) => b.textContent === 'Retry video')!.click()
+    await settle()
+    expect(root.querySelector('video[src]')).not.toBeNull()
+  })
+})

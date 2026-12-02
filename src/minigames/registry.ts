@@ -1,12 +1,13 @@
 import { dispoUhr } from './dispo-uhr/game'
 import type { Minigame } from './minigame'
 import { wegZurBuehne } from './weg-zur-buehne/game'
+import { videoFeed } from './video-feed/game'
 
 /**
  * Every minigame, in the order the Speed screen lists them. Games register by being
  * added here.
  */
-export const MINIGAMES: readonly Minigame[] = [wegZurBuehne, dispoUhr]
+export const MINIGAMES: readonly Minigame[] = [wegZurBuehne, dispoUhr, videoFeed]
 
 /** A game chosen at random, or null when there are none. `random` returns [0, 1). */
 export function pickRandomGame<T>(games: readonly T[], random: () => number = Math.random): T | null {
