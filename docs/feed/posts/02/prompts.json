@@ -1,0 +1,22 @@
+{
+  "openingImage": {
+    "model": "nano-banana-pro",
+    "count": 1,
+    "ratio": "1:1",
+    "imageSize": "1K",
+    "outputFormat": "png",
+    "referenceImages": [
+      {
+        "tag": "actor1",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/mira-neutral.png"
+      },
+      {
+        "tag": "style",
+        "taskId": "a352a05a-9a66-4d11-bd24-583b6f76b42e"
+      }
+    ],
+    "promptText": "Create one square 1:1 opening illustration for a fictional Instagram-style Probe learning post. Use the actor references for exact character identities, hair, skin tones, clothes and props. Use @style ONLY for the approved flat block-colour cartoon drawing treatment, linework, palette and readable silhouettes; do not copy its characters or stage setting into this new scene. @actor1 is Mira. - Young Black woman with dark brown skin, a large dark bun and gold stud earrings.\n- Coral rehearsal top, mustard scarf, wide teal trousers and cream trainers with charcoal trim.\n- Signature prop: plum vocal score with cream page edges. Keep her in everyday rehearsal clothes. Personality: Prepared, quick-witted and approachable. Mira is willing to ask for a direction twice, then helps somebody else find the room. She enjoys a good result without pretending that getting there required no work.\nScene: Mira gives a quick conversational selfie update outside the opera house. One character, direct to camera, everyday rehearsal clothes.\nFront-camera selfie composition, Mira alone at a generic opera-house entrance in soft daylight. Chest-up or waist-up framing, approachable eye contact with the lens, one arm casually extended toward the camera. The recording phone itself is outside the picture. Her plum score can sit under the other arm. Exactly one Mira and no other people.\nPreserve the established chunky graphic proportions, clean dark outlines, restrained warm lighting and expressive faces. Small natural resting mouth shapes, ready for later speaking animation. Allow room for subtle gestures. The entire composition fills the square with a coherent illustrated environment. No text, captions, logos, labels, speech bubbles, floating symbols, phone interface or extra people. No photorealism or 3D rendering.",
+    "rationale": "Create the square opening composition for approved Probe feed post 2 using the established pilot style and canonical cast references.",
+    "taskId": "227aad5a-5f01-47fc-a850-8498dba32c82"
+  }
+}

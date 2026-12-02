@@ -11,7 +11,8 @@
     "imageCreditsPerFrameObserved": 20,
     "videoModel": "seedance-2.5",
     "videoResolution": "720p",
-    "videoCreditsPerSecondObserved": 30
+    "videoCreditsPerSecondObserved": 30,
+    "latestKnownBalance": 3133
   },
   "posts": [
     {
@@ -26,8 +27,9 @@
     {
       "number": 2,
       "id": "feed-post-02",
-      "status": "queued",
-      "basePath": "docs/feed/posts/02"
+      "status": "image_generating",
+      "basePath": "docs/feed/posts/02",
+      "openingTaskId": "227aad5a-5f01-47fc-a850-8498dba32c82"
     },
     {
       "number": 3,
