@@ -13,8 +13,14 @@ beforeEach(() => {
   vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
   vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {})
 })
-afterEach(() => { for (const run of runs) run.stop(); runs.length = 0; vi.restoreAllMocks(); vi.useRealTimers() })
+afterEach(() => { for (const run of runs) run.stop(); runs.length = 0; vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
 const settle = () => vi.advanceTimersByTimeAsync(25)
+const deferred = () => {
+  let resolve!: () => void
+  let reject!: (error: Error) => void
+  const promise = new Promise<void>((yes, no) => { resolve = yes; reject = no })
+  return { promise, resolve, reject }
+}
 
 function setup(storage = memoryRepo()) {
   const root = document.createElement('div')
@@ -182,5 +188,152 @@ describe('video feed minigame', () => {
     ;[...root.querySelectorAll('button')].find((b) => b.textContent === 'Retry video')!.click()
     await settle()
     expect(root.querySelector('video[src]')).not.toBeNull()
+  })
+
+  it.each(['answer', 'like', 'state read'] as const)('settles the final %s before allowing Finish or another post/collection', async (phase) => {
+    const g = setup()
+    await settle()
+    await g.watch()
+    await g.answer(2)
+    const gate = deferred()
+    let pending = false
+    let likedWritten = false
+    const addAttempt = g.repo.addAttempt.bind(g.repo)
+    const setSetting = g.repo.setSetting.bind(g.repo)
+    const getSetting = g.repo.getSetting.bind(g.repo)
+    g.repo.addAttempt = async (attempt) => {
+      if (phase === 'answer' && attempt.itemId.endsWith('#q2')) {
+        pending = true
+        await gate.promise
+      }
+      return addAttempt(attempt)
+    }
+    g.repo.setSetting = async (key, value) => {
+      const like = JSON.parse(String(value)).likedAt !== undefined
+      if (phase === 'like' && like) { pending = true; await gate.promise }
+      const result = await setSetting(key, value)
+      if (like) likedWritten = true
+      return result
+    }
+    g.repo.getSetting = async (key) => {
+      if (phase === 'state read' && likedWritten) { pending = true; await gate.promise }
+      return getSetting(key)
+    }
+    await g.answer(0)
+    expect(pending).toBe(true)
+    const finish = g.button('Finish round')
+    expect(finish.disabled).toBe(true)
+    expect(g.button('Liked (0)').disabled).toBe(true)
+    finish.click()
+    g.button('Liked (0)').click()
+    g.button('Watch post by @mira').click()
+    await settle()
+    expect(g.reward).not.toHaveBeenCalled()
+    expect(g.root.querySelector('video')!.getAttribute('aria-label')).toBe('Video by @nico')
+    gate.resolve()
+    await settle()
+    expect((await readPostState(g.repo, post.id)).likedAt).toBeDefined()
+    expect(g.root.textContent).toContain('Score: 20')
+    expect(finish.disabled).toBe(false)
+    finish.click()
+    expect(g.reward).toHaveBeenCalledOnce()
+    expect(g.reward).toHaveBeenCalledWith(expect.objectContaining({ score: 20 }))
+  })
+
+  it('removes stale cards before loading a different collection', async () => {
+    const g = setup()
+    await settle()
+    const stale = g.button('Watch post by @nico')
+    const gate = deferred()
+    const getSetting = g.repo.getSetting.bind(g.repo)
+    g.repo.getSetting = async (key) => { await gate.promise; return getSetting(key) }
+    g.button('Liked (0)').click()
+    expect(g.root.querySelector('article')).toBeNull()
+    // A queued activation from the old collection must also be ignored.
+    stale.click()
+    await settle()
+    expect(g.root.querySelector('video')).toBeNull()
+    gate.resolve()
+    await settle()
+    expect(g.root.textContent).toContain('No liked posts yet')
+    expect(g.root.querySelector('article')).toBeNull()
+    expect(g.attempts).toHaveLength(0)
+    expect(await readPostState(g.repo, post.id)).toEqual({ availableAt: 0 })
+  })
+
+  it('unlocks Finish when saving the like fails, without awarding unsaved points', async () => {
+    const g = setup()
+    await settle()
+    await g.watch()
+    await g.answer(2)
+    const gate = deferred()
+    const setSetting = g.repo.setSetting.bind(g.repo)
+    g.repo.setSetting = async (key, value) => {
+      if (JSON.parse(String(value)).likedAt !== undefined) await gate.promise
+      return setSetting(key, value)
+    }
+    await g.answer(0)
+    expect(g.button('Finish round').disabled).toBe(true)
+    gate.reject(new Error('Storage write failed'))
+    await settle()
+    expect(g.root.textContent).toContain('couldn’t be saved')
+    expect(g.button('Finish round').disabled).toBe(false)
+    expect((await readPostState(g.repo, post.id)).likedAt).toBeUndefined()
+    g.button('Finish round').click()
+    expect(g.reward).toHaveBeenCalledWith(expect.objectContaining({ score: 0 }))
+  })
+
+  it('keeps settling a like when the completed card scrolls out of view', async () => {
+    let visibility!: (entries: Partial<IntersectionObserverEntry>[]) => void
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(callback: IntersectionObserverCallback) {
+        visibility = (entries) => callback(entries as IntersectionObserverEntry[], this as unknown as IntersectionObserver)
+      }
+      observe() {}
+      disconnect() {}
+    })
+    const g = setup()
+    await settle()
+    await g.watch()
+    await g.answer(2)
+    const gate = deferred()
+    const setSetting = g.repo.setSetting.bind(g.repo)
+    g.repo.setSetting = async (key, value) => {
+      if (JSON.parse(String(value)).likedAt !== undefined) await gate.promise
+      return setSetting(key, value)
+    }
+    await g.answer(0)
+    visibility([{ target: g.root.querySelector('[data-post-id="feed-pilot-01"]')!, isIntersecting: false }])
+    gate.resolve()
+    await settle()
+    expect(g.root.textContent).toContain('Score: 20')
+    g.button('Finish round').click()
+    expect(g.reward).toHaveBeenCalledWith(expect.objectContaining({ score: 20 }))
+  })
+
+  it('retains the earned score if the UI state read fails after the like is committed', async () => {
+    const g = setup()
+    await settle()
+    await g.watch()
+    await g.answer(2)
+    let committed = false
+    const setSetting = g.repo.setSetting.bind(g.repo)
+    const getSetting = g.repo.getSetting.bind(g.repo)
+    g.repo.setSetting = async (key, value) => {
+      const saved = await setSetting(key, value)
+      if (JSON.parse(String(value)).likedAt !== undefined) committed = true
+      return saved
+    }
+    g.repo.getSetting = async (key) => {
+      if (committed) throw new Error('State read failed')
+      return getSetting(key)
+    }
+    await g.answer(0)
+    expect(g.root.textContent).toContain('couldn’t be saved')
+    expect(g.root.textContent).toContain('Score: 20')
+    g.button('Finish round').click()
+    expect(g.reward).toHaveBeenCalledWith(expect.objectContaining({ score: 20 }))
+    g.repo.getSetting = getSetting
+    expect((await readPostState(g.repo, post.id)).likedAt).toBeDefined()
   })
 })
