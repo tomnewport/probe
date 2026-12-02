@@ -12,7 +12,7 @@
     "videoModel": "seedance-2.5",
     "videoResolution": "720p",
     "videoCreditsPerSecondObserved": 30,
-    "latestKnownBalance": 2073,
+    "latestKnownBalance": 2053,
     "selectedPosts": [
       2,
       3,
@@ -86,11 +86,12 @@
     {
       "number": 6,
       "id": "feed-post-06",
-      "status": "audio_ready",
+      "status": "image_generating",
       "basePath": "docs/feed/posts/06",
       "audioStatus": "assembled",
       "videoDurationSeconds": 11,
-      "selectedForCurrentBudget": true
+      "selectedForCurrentBudget": true,
+      "openingTaskId": "0a216285-c455-4fd3-b17e-2bfcb461e233"
     },
     {
       "number": 7,
