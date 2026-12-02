@@ -11,6 +11,7 @@ import { createMediaRecorder } from './learn/conversation'
 import { createRewards } from './progress/checkpoint'
 import { mountSpeed } from './minigames/speed'
 import { mountPhrasebook } from './phrasebook/phrasebook'
+import { mountReviews } from './reviews/reviews'
 import { mountProgress } from './progress/progress'
 import { mountSyllabus } from './syllabus/syllabus'
 import { mountToday } from './today/today'
@@ -42,17 +43,23 @@ const cast = fetch(`${base}content/cast.json`)
   .then((response) => (response.ok ? (response.json() as Promise<Cast>) : undefined))
   .catch(() => undefined)
 
+// Spoken conversation replies, in lessons and reviews.
+const recorder = createMediaRecorder()
+
 // Lessons play their exercises on the lesson screen, then show the checkpoint.
 const syllabus = mountSyllabus({
   root: $('syllabus'),
   win: window,
   content,
   repo,
-  lessons: { base, recorder: createMediaRecorder(), cast, rewards: createRewards(feedback) },
+  lessons: { base, recorder, cast, rewards: createRewards(feedback) },
 })
 
 // Today: the goal, the next Learn lesson, a Speed drill and the reviews due.
 const today = mountToday({ root: $('today'), content, repo })
+
+// Reviews: a session of the cards due, started from Today's Reviews card.
+const reviews = mountReviews({ root: $('reviews'), content, repo, base, recorder, cast })
 
 // Phrasebook: every vocab item, searchable by German or English, with audio and "Add to review".
 const phrasebook = mountPhrasebook({ root: $('phrasebook'), content, repo, base })
@@ -64,13 +71,14 @@ const progress = mountProgress({ root: $('progress'), repo })
 // Today. Drill answers are stored as attempts, so they show on Progress.
 const speed = mountSpeed({ root: $('speed'), win: window, content, repo, base })
 
-// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, and hash routes.
+// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, Reviews, and hash routes.
 mountShell(document, window, (screen) => {
   void today.onScreen(screen)
   void syllabus.onScreen(screen)
   void phrasebook.onScreen(screen)
   void progress.onScreen(screen)
   void speed.onScreen(screen)
+  void reviews.onScreen(screen)
 })
 
 // Connectivity indicator
