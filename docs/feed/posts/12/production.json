@@ -1,0 +1,15 @@
+{
+  "id": "feed-post-12",
+  "number": 12,
+  "status": "video_generating",
+  "ratio": "1:1",
+  "username": "nico",
+  "caption": "Eine Tür, zwei Menschen, erstaunlich viele Möglichkeiten. #Regie",
+  "openingTaskId": "f840071f-8f21-4842-be0e-01a30d0a04ab",
+  "videoTaskId": "acb93d29-0402-4499-bb99-31725647aebc",
+  "audioMasterRef": "3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3",
+  "durationSeconds": 9.36,
+  "requestedVideoSeconds": 10,
+  "imageReview": "Canonical cast, style, scene and readable faces checked before animation",
+  "finalAudioPlan": "Remux the original assigned-voice dialogue-master.wav after rendering"
+}
