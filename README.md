@@ -66,6 +66,7 @@ Settings → Your progress exports every learner record to a JSON file (`probe-p
 
 - `recordReview(repo, cardId, attempt)` stores an attempt (with its `cardId`, linking it to the card's schedule) and reschedules the card from the attempt's time. First-exposure multiple choice (`exerciseType: 'first-exposure'`) is recognition, not recall, so it is stored but doesn't schedule anything.
 - `dueCount(repo, now)` is the number of reviews due at `now`, for the Today screen. Items not yet introduced aren't counted.
+- **Review sessions** (`src/reviews/`): Today's Reviews card starts one at `#/reviews` when anything is due. `pickReviewCards()` takes the due cards most overdue first, at most `REVIEW_SESSION_CAP` (20) a session, so the rest stay due. Each is asked with the lesson's flashcard renderer as its lesson asks it: a vocab card in its direction (`:de-en` / `:en-de`), a grammar variation (`<pattern id>:<variation id>`) in the typed-answer field, and a conversation prompt (its node id) on its own, self-graded. Every answer goes through `recordReview` as it is given, a missed card comes back later in the session, and the end screen shows how many were reviewed and today's goal.
 
 ## Offline
 

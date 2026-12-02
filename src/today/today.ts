@@ -3,6 +3,8 @@ import { dueCount } from '../learner/scheduler'
 import type { Minigame } from '../minigames/minigame'
 import { MINIGAMES, pickRandomGame, seededRandom } from '../minigames/registry'
 import { drillHash, gameHash, speedHash } from '../minigames/speed'
+import { REVIEW_SESSION_CAP } from '../reviews/session'
+import { reviewsHash } from '../reviews/reviews'
 import { SPEED_DRILLS, type DrillContent, type SpeedDrill } from '../speed/drills'
 import type { ScreenId } from '../shell/routes'
 import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
@@ -54,8 +56,8 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  *
  * The Learn card starts (or continues) its lesson in one tap, through the
  * Syllabus lesson route, and the Speed card plays the day's drill (picked at
- * random, the same one all day) in one tap. Review sessions don't exist yet,
- * so that card says so instead of offering a start; the review count is real.
+ * random, the same one all day) in one tap. When reviews are due, the Reviews card
+ * starts a review session (`#/reviews`) in one tap.
  * Everything comes from the precached content bundle and IndexedDB, so
  * the screen works offline. It re-renders each time it is shown, and when the
  * app comes back to the foreground while Today is showing (an installed PWA is
@@ -178,15 +180,17 @@ export function mountToday({
     )
   }
 
-  const reviewsView = ({ reviewsDue }: TodayPlan) =>
-    reviewsDue === 0
-      ? card('reviews', 'Reviews', el('p', 'No reviews due.'))
-      : card(
-          'reviews',
-          'Reviews',
-          el('p', `${plural(reviewsDue, 'review', 'reviews')} due`, 'today-item-title'),
-          el('p', 'Review sessions are coming.', 'today-item-detail'),
-        )
+  const reviewsView = ({ reviewsDue }: TodayPlan) => {
+    if (reviewsDue === 0) return card('reviews', 'Reviews', el('p', 'No reviews due.'))
+    const start = el('a', 'Start', 'today-action')
+    start.href = reviewsHash
+    start.setAttribute('aria-label', `Start: ${plural(reviewsDue, 'review', 'reviews')}`)
+    const detail =
+      reviewsDue > REVIEW_SESSION_CAP
+        ? [el('p', `A session asks the ${REVIEW_SESSION_CAP} most overdue.`, 'today-item-detail')]
+        : []
+    return card('reviews', 'Reviews', el('p', `${plural(reviewsDue, 'review', 'reviews')} due`, 'today-item-title'), ...detail, start)
+  }
 
   async function render(): Promise<void> {
     const mine = ++token

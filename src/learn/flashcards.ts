@@ -2,12 +2,15 @@
  * Typed flashcards for vocab lessons: every item is asked in both directions (DE→EN and
  * EN→DE), missed cards come back later in the same lesson, and the lesson ends only when
  * every card has been answered correctly. Items the learner hasn't seen before are first
- * introduced once as multiple choice with audio.
+ * introduced once as multiple choice with audio. A review session passes the cards that are
+ * due instead, which may also be grammar variations and conversation prompts.
  */
-import type { VocabItem } from '../content/schema'
+import type { ConversationNode, VocabItem } from '../content/schema'
 import type { Attempt } from '../learner/repository'
+import { renderConversation, type ConversationAnswer, type ConversationOptions } from './conversation'
 import { germanForm } from './german-form'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from './first-exposure'
+import type { VariationCard } from './pattern-variation'
 import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
 
 export type Direction = 'de-en' | 'en-de'
@@ -89,6 +92,21 @@ export interface IntroCard {
 
 /** Any card in a lesson. */
 export type LessonCard = IntroCard | Flashcard
+
+/**
+ * One conversation prompt asked on its own, as in a review: the reply is graded and the card
+ * ends there, without following the prompt's branches.
+ */
+export interface ConversationCard {
+  kind: 'conversation'
+  /** The node's id, which is also its review card id. */
+  id: string
+  itemId: string
+  node: ConversationNode
+}
+
+/** Any card the flashcard renderer can ask. */
+export type SessionCard = LessonCard | VariationCard | ConversationCard
 
 /** Most options shown on a first-exposure card, including the answer. */
 export const INTRO_OPTIONS = 4
@@ -173,7 +191,7 @@ export const REQUEUE_GAP = 3
  * typed card has been answered correctly. Other lesson types (e.g. pattern variations) use
  * it with their own card type.
  */
-export class FlashcardQueue<C extends { kind: string } = LessonCard> {
+export class FlashcardQueue<C extends { kind: string } = SessionCard> {
   private queue: C[]
   readonly total: number
 
@@ -207,13 +225,26 @@ export class FlashcardQueue<C extends { kind: string } = LessonCard> {
 }
 
 export interface FlashcardAnswer {
-  card: LessonCard
-  /** For a first-exposure card: `correct` or `wrong`, with the chosen option as `input`. */
+  card: SessionCard
+  /**
+   * For a first-exposure card: `correct` or `wrong`, with the chosen option as `input`. For a
+   * conversation card: `wrong` if graded Missed, otherwise `correct`, with a typed reply as
+   * `input`.
+   */
   result: TypedAnswerResult
+  /** For a conversation card: the reply and its self-grade. */
+  conversation?: ConversationAnswer
 }
 
 export interface FlashcardLessonOptions {
-  items: readonly VocabItem[]
+  /** The lesson's vocab items; each is asked in both directions. Ignored when `cards` is given. */
+  items?: readonly VocabItem[]
+  /** Cards to ask instead of building them from `items`, in this order (e.g. the reviews due). */
+  cards?: readonly SessionCard[]
+  /** Shown once every card has been answered correctly. */
+  doneText?: string
+  /** Speaker names, prompt audio and recording for conversation cards. */
+  conversation?: Pick<ConversationOptions, 'cast' | 'playPrompt' | 'recorder'>
   /**
    * Whether the learner has seen an item before (e.g. `seenItemIds(attempts).has`). Unseen
    * items get a first-exposure card. Defaults to every item being unseen.
@@ -242,7 +273,7 @@ let nextPromptId = 0
 
 export interface FlashcardLesson {
   root: HTMLElement
-  queue: FlashcardQueue
+  queue: FlashcardQueue<SessionCard>
 }
 
 /**
@@ -251,11 +282,12 @@ export interface FlashcardLesson {
  * field) until the learner presses Continue or Enter; the card is then requeued.
  */
 export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLessonOptions): FlashcardLesson {
-  const queue = new FlashcardQueue(
-    buildLessonCards(opts.items, opts.isSeen ?? (() => false), {
-      distractors: opts.distractors,
-      random: opts.random,
-    }),
+  const queue = new FlashcardQueue<SessionCard>(
+    opts.cards ??
+      buildLessonCards(opts.items ?? [], opts.isSeen ?? (() => false), {
+        distractors: opts.distractors,
+        random: opts.random,
+      }),
   )
   const playAudio: PlayAudio = opts.playAudio ?? (({ text }) => speakGerman(text))
 
@@ -314,7 +346,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       const done = document.createElement('p')
       done.className = 'flashcards-done'
       done.tabIndex = -1
-      done.textContent = 'Lesson complete: every card answered correctly.'
+      done.textContent = opts.doneText ?? 'Lesson complete: every card answered correctly.'
       card.replaceChildren(done)
       // The focused input has just been removed; move focus to the message so it is read out
       // instead of focus falling back to the page. The last "Correct" stays in `status`.
@@ -327,6 +359,14 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     card.dataset.kind = current.kind
     if (current.kind === 'intro') {
       showIntro(current)
+      return
+    }
+    if (current.kind === 'conversation') {
+      showConversation(current)
+      return
+    }
+    if (current.kind === 'variation') {
+      showVariation(current)
       return
     }
     card.dataset.direction = current.direction
@@ -349,17 +389,73 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     field.input.focus()
   }
 
-  function promptElement(text: string, lang: string): HTMLElement {
+  function promptElement(text: string, lang?: string): HTMLElement {
     const prompt = document.createElement('p')
     prompt.className = 'flashcards-prompt'
     prompt.id = `flashcards-prompt-${++nextPromptId}`
-    prompt.lang = lang
+    if (lang) prompt.lang = lang
     prompt.textContent = text
     return prompt
   }
 
+  /** A grammar variation, asked in the typed-answer field as in its pattern lesson. */
+  function showVariation(current: VariationCard) {
+    delete card.dataset.direction
+    const heading = document.createElement('p')
+    heading.className = 'flashcards-direction'
+    heading.textContent = 'Grammar'
+    const prompt = promptElement(current.prompt)
+    card.append(heading, prompt)
+    const field = renderTypedAnswer(card, {
+      accepted: current.accepted,
+      label: 'Type it in German',
+      lang: 'de',
+      matcher: opts.matcher,
+      now: opts.now,
+      onResult: (result) => onResult(current, result, 'de'),
+    })
+    field.input.setAttribute('aria-describedby', prompt.id)
+    field.input.focus()
+  }
+
+  /**
+   * A conversation prompt on its own: the conversation renderer asks it and the learner grades
+   * their reply. Missed comes back later, like a wrong typed answer; the grading screen has
+   * already shown the model answers, so the next card follows straight away.
+   */
+  function showConversation(current: ConversationCard) {
+    delete card.dataset.direction
+    let answer: ConversationAnswer | undefined
+    renderConversation(card, {
+      // Without its branches, the prompt ends the conversation once graded.
+      nodes: [{ ...current.node, replies: undefined }],
+      startId: current.node.id,
+      ...opts.conversation,
+      now: opts.now,
+      onAnswer: (a) => {
+        answer = a
+      },
+      onComplete: () => {
+        if (!answer) return
+        const correct = answer.grade !== 'missed'
+        opts.onAnswer?.({
+          card: current,
+          conversation: answer,
+          result: {
+            outcome: correct ? 'correct' : 'wrong',
+            input: answer.reply.kind === 'typed' ? answer.reply.text : '',
+            answer: current.node.modelAnswers[0],
+            responseMs: answer.responseMs,
+          },
+        })
+        status.textContent = correct ? 'Reply graded.' : 'Reply graded Missed: it will come back.'
+        next(correct)
+      },
+    })
+  }
+
   /** A correct answer moves straight on; anything else shows Continue until the learner moves on. */
-  function onResult(current: LessonCard, result: TypedAnswerResult, answerLang: string) {
+  function onResult(current: SessionCard, result: TypedAnswerResult, answerLang: string) {
     opts.onAnswer?.({ card: current, result })
     if (result.outcome === 'correct') {
       // Includes the answer so consecutive correct cards don't repeat identical text,

@@ -162,9 +162,29 @@ describe('Today screen', () => {
   it('counts the reviews due now and keeps them in the goal', async () => {
     mount(new MemoryRepo([], [NOW - 1, NOW, NOW + 1]))
     await settle()
-    expect(cardText('reviews')).toBe('Reviews 2 reviews due Review sessions are coming.')
+    expect(cardText('reviews')).toBe('Reviews 2 reviews due Start')
     expect(cardText('goal')).toContain('0 of 8 done')
     expect(cardText('goal')).toContain('Clear due reviews Not yet')
+  })
+
+  it('starts a review session from the Reviews card in one tap, and back returns to Today', async () => {
+    const { win } = mount(new MemoryRepo([], [NOW - 1, NOW]))
+    await settle()
+    const start = document.getElementById('today-reviews-title')!.closest('section')!.querySelector('a')!
+    expect(start.getAttribute('href')).toBe('#/reviews')
+    expect(start.getAttribute('aria-label')).toBe('Start: 2 reviews')
+    win.followHash('#/reviews')
+    await settle()
+    expect(document.querySelector<HTMLElement>('section[data-screen="reviews"]')!.hidden).toBe(false)
+    win.history.back()
+    await settle()
+    expect(document.querySelector<HTMLElement>('section[data-screen="today"]')!.hidden).toBe(false)
+  })
+
+  it('says how many a session asks when more reviews are due than it takes', async () => {
+    mount(new MemoryRepo([], Array.from({ length: 25 }, (_, i) => NOW - i)))
+    await settle()
+    expect(cardText('reviews')).toBe('Reviews 25 reviews due A session asks the 20 most overdue. Start')
   })
 
   it('marks the goal reached when a lesson was completed today and no reviews are due', async () => {
@@ -395,7 +415,7 @@ describe('Today screen', () => {
     expect(cardText('goal')).toBe(
       'Today’s goal 0 of 2 done Do 1 listening drill Not yet Clear due reviews Not yet Tomorrow: Learn 1 lesson',
     )
-    expect(cardText('reviews')).toBe('Reviews 1 review due Review sessions are coming.')
+    expect(cardText('reviews')).toBe('Reviews 1 review due Start')
   })
 
   it('does not re-render on resume while another screen is showing', async () => {
