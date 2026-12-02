@@ -42,6 +42,21 @@ describe('planToday', () => {
     })
   })
 
+  it('skips story lessons, which can’t be played yet', () => {
+    const withStory: Pick<ContentBundle, 'tracks' | 'lessons'> = {
+      tracks: [{ id: 'a', title: 'A', lessonIds: ['a.1', 'a.story', 'a.2'] }],
+      lessons: [
+        { id: 'a.1', title: 'A one', type: 'vocab', itemIds: ['x'] },
+        { id: 'a.story', title: 'A story', type: 'story', itemIds: ['x'] },
+        { id: 'a.2', title: 'A two', type: 'grammar', itemIds: ['x'] },
+      ],
+    }
+    const progress = [{ id: 'a.1', status: 'completed' as const, completedAt: 1 }]
+    expect(planToday(withStory, progress, 0, NOON).nextLesson).toMatchObject({ lesson: { id: 'a.2' } })
+    const rest = [...progress, { id: 'a.2', status: 'completed' as const, completedAt: 1 }]
+    expect(planToday(withStory, rest, 0, NOON).nextLesson).toBeNull()
+  })
+
   it('has no next lesson when the course is done', () => {
     const progress = ['a.1', 'a.2', 'b.1'].map((id) => ({ id, status: 'completed' as const, completedAt: 1 }))
     expect(planToday(content, progress, 0, NOON).nextLesson).toBeNull()

@@ -100,7 +100,7 @@ export function scheduleReview(
  * scheduling.
  */
 export async function recordReview(
-  repo: LearnerRepository,
+  repo: Pick<LearnerRepository, 'addAttempt' | 'getReview' | 'putReview'>,
   cardId: string,
   attempt: NewAttempt,
 ): Promise<ReviewSchedule | undefined> {
