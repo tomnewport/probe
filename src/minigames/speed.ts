@@ -225,7 +225,7 @@ export function mountSpeed({
   }
 
   const notFoundView = () => {
-    root.replaceChildren(el('p', 'That game isn’t available.'), link(speedHash, 'All games', 'minigame-up'))
+    root.replaceChildren(el('p', 'That drill or game isn’t available.'), link(speedHash, 'All drills and games', 'minigame-up'))
     setTitle()
     return null
   }

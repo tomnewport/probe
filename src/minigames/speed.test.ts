@@ -199,7 +199,8 @@ describe('Speed screen', () => {
   it('says so for a game that does not exist or cannot start', async () => {
     mount('/probe/#/speed/nope', [])
     await settle()
-    expect(text(root().querySelector('p'))).toBe('That game isn’t available.')
+    expect(text(root().querySelector('p'))).toBe('That drill or game isn’t available.')
+    expect(text(root().querySelector('.minigame-up'))).toBe('All drills and games')
     expect(root().querySelector('.minigame-up')!.getAttribute('href')).toBe('#/speed')
 
     document.body.innerHTML = body
@@ -214,6 +215,23 @@ describe('Speed screen', () => {
     mount('/probe/#/speed/broken', [broken])
     await settle()
     expect(text(root().querySelector('.minigame'))).toBe('This game couldn’t start.')
+    expect(isLessonActive()).toBe(false)
+  })
+
+  it('says so for a drill the bundle cannot play', async () => {
+    const unplayable: SpeedDrill = {
+      id: 'unplayable',
+      title: 'Unplayable',
+      description: 'Needs content the bundle lacks.',
+      available: () => false,
+      start() {
+        throw new Error('should not start')
+      },
+    }
+    mount('/probe/#/speed/unplayable', [], undefined, [unplayable])
+    await settle()
+    expect(text(root().querySelector('p'))).toBe('That drill or game isn’t available.')
+    expect(text(root().querySelector('.minigame-up'))).toBe('All drills and games')
     expect(isLessonActive()).toBe(false)
   })
 
