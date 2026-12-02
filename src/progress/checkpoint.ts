@@ -128,11 +128,8 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
     div.append(el('dt', label), el('dd', value))
     stats.append(div)
   }
-  // A lesson with nothing to answer (a score lesson's markings) has no result to show.
-  if (result.answered > 0) {
-    stat('Correct', `${result.correct} of ${result.answered}`, 'correct')
-    stat('Average time', result.averageMs === null ? '–' : formatSeconds(result.averageMs), 'average')
-  }
+  stat('Correct', `${result.correct} of ${result.answered}`, 'correct')
+  stat('Average time', result.averageMs === null ? '–' : formatSeconds(result.averageMs), 'average')
 
   const goalSection = el('section', undefined, 'checkpoint-goal')
   const goalTitle = el('h3', 'Today’s goal')
@@ -168,7 +165,7 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
     next.append(nextTitle, el('p', 'You’ve done every lesson in the course.'))
   }
 
-  wrap.append(...(stats.childElementCount ? [h2, stats] : [h2]), goalSection, next)
+  wrap.append(h2, stats, goalSection, next)
   root.replaceChildren(wrap)
   opts.rewards?.chord()
   opts.rewards?.pulse()
