@@ -1,4 +1,8 @@
 import type { ContentBundle } from '../content/schema'
+import type { LearnerRepository } from '../learner/repository'
+
+export type MinigameRepository = Pick<LearnerRepository, 'addAttempt'> &
+  Partial<Pick<LearnerRepository, 'getSetting' | 'setSetting'>>
 
 /**
  * The minigame interface. A minigame is a short Speed-mode bonus round that renders
@@ -21,6 +25,9 @@ export interface MinigameContext {
   root: HTMLElement
   /** The shared content bundle (the same `content/bundle.json` the lessons use). */
   content: ContentBundle
+  /** Shared learner storage and app base, for games with persistent collections/media. */
+  repo?: Promise<MinigameRepository>
+  base?: string
   /** A random source in [0, 1), so tests can make a game deterministic. */
   random: () => number
   /** Adds points to the score; a negative number takes points away. */
