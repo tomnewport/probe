@@ -309,9 +309,13 @@ describe('Syllabus screen', () => {
 
     it('shows a coming-soon message for story lessons', async () => {
       const story = bundle.lessons.find((l) => l.type === 'story')!
-      mount(`/probe/#/syllabus/${story.id}`)
+      const repo = new MemoryRepo()
+      mount(`/probe/#/syllabus/${story.id}`, { repo })
       await settle()
       expect(text(root().querySelector('.lesson-exercises')!)).toBe('Story lessons are coming soon.')
+      // Nothing to interrupt or finish: not active, and not recorded as started.
+      expect(isLessonActive()).toBe(false)
+      expect(repo.records.get(story.id)).toBeUndefined()
     })
   })
 })

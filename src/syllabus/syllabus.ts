@@ -1,6 +1,6 @@
 import type { ContentBundle, LessonType } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
-import { playLesson, type LessonContent, type LessonRepository, type LessonServices, type LessonSession } from '../learn/lesson-player'
+import { lessonFlow, playLesson, type LessonContent, type LessonRepository, type LessonServices, type LessonSession } from '../learn/lesson-player'
 import { setLessonActive } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
 import { pageTitle } from '../shell/shell'
@@ -194,12 +194,15 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
       if (mine !== token) return
       const summary = summariseSyllabus(bundle, progress)
       const route = resolveRoute(summary, nestedPath(win.location.hash))
-      if (route.view === 'lesson' && route.lesson.status === 'not-started') {
+      // A lesson with no exercises (a story, or one whose records are missing) has nothing to
+      // interrupt and can't be finished, so it isn't marked started or active.
+      const playable = route.view === 'lesson' && lessonFlow(route.lesson.lesson, bundle).kind !== 'unavailable'
+      if (playable && route.lesson.status === 'not-started') {
         await learner.putProgress({ id: route.lesson.lesson.id, status: 'started' })
         if (mine !== token) return
         route.lesson.status = 'started'
       }
-      inLesson = route.view === 'lesson'
+      inLesson = playable
       if (route.view === 'lesson') {
         const view = lessonView(route.track, route.lesson, route.position, bundle, learner)
         target = view.h2

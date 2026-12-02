@@ -197,7 +197,9 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
   const answers: { correct: boolean; responseMs: number }[] = []
   const save = ({ cardId, attempt }: LessonAttempt) => {
     answers.push(attempt)
-    writes = writes.then(() => recordReview(repo, cardId, attempt)).catch(() => undefined)
+    writes = writes
+      .then(() => recordReview(repo, cardId, attempt))
+      .catch((error: unknown) => console.warn('Could not save a lesson answer', error))
   }
 
   let resolveFinished: () => void = () => {}
