@@ -38,5 +38,6 @@ A successful render is a candidate, not automatic user approval. Keep generation
 | --- | --- | --- | --- |
 | 01 | @nico | [MP4](pilot-01/video.mp4) | User approved |
 | 02 | @mira | [MP4](posts/02/video.mp4) | Ready for review |
+| 03 | @alex | [MP4](posts/03/video.mp4) | Ready for review |
 
 See batch-status.json for in-flight tasks and the audio-ready queue.

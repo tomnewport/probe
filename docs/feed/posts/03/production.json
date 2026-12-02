@@ -1,7 +1,7 @@
 {
   "id": "feed-post-03",
   "number": 3,
-  "status": "video_generating",
+  "status": "completed_needs_user_review",
   "ratio": "1:1",
   "username": "alex",
   "caption": "Timing ist alles. #TechnischeProbe",
@@ -11,5 +11,22 @@
   "durationSeconds": 11.46,
   "requestedVideoSeconds": 12,
   "imageReview": "Canonical cast, style, composition and readable faces checked before animation",
-  "finalAudioPlan": "Remux the original GCP dialogue-master.wav after rendering; preserve the assigned source voices"
+  "finalAudioPlan": "Remux the original GCP dialogue-master.wav after rendering; preserve the assigned source voices",
+  "video": "video.mp4",
+  "technicalChecks": {
+    "number": 3,
+    "file": "video.mp4",
+    "bytes": 1126143,
+    "gitBlobSha": "f3dc4d282b4f5fc95e09eae481c3934a44cd883b",
+    "width": 960,
+    "height": 960,
+    "durationSeconds": 12.042,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sampleRate": 24000,
+    "channels": 1,
+    "audioSource": "Original assigned GCP dialogue, normalized with project settings; generated soundtrack replaced",
+    "encoding": "H.264 CRF20 slow, yuv420p, AAC96k mono24k, faststart"
+  },
+  "visualReview": "Sampled frames inspected for identity, scene stability and conversational performance. Complete user playback review and precise phoneme alignment remain separate."
 }
