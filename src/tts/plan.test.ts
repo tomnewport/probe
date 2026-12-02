@@ -7,15 +7,19 @@ const cast: CastMember[] = [
   {
     characterId: 'karl',
     name: 'Karl',
+    role: 'Pförtner',
     speakerAliases: ['Karl', 'Pförtner'],
     voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
+    poses: ['neutral'],
     auditionLine: 'Guten Morgen!',
   },
   {
     characterId: 'maestra-vera',
     name: 'Maestra Vera',
+    role: 'Conductor',
     speakerAliases: ['Maestra Vera', 'Dirigent'],
     voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Kore' },
+    poses: ['neutral'],
     auditionLine: 'Sehr gut.',
   },
 ]
@@ -42,6 +46,7 @@ const bundle: ContentBundle = {
   ],
   stories: [{ id: 's.a', title: 'S', paragraphs: ['Eins.', 'Zwei.'], questions: [{ prompt: '?', kind: 'open', answers: ['x'] }] }],
   scores: [],
+  lines: [],
   audio: [
     { id: 'a.pf', file: 'audio/vocab/pfoertner.mp3', source: 'tts', transcript: 'der Pförtner' },
     { id: 'a.rec', file: 'audio/rec.mp3', source: 'recorded' },
@@ -134,6 +139,11 @@ describe('planClips', () => {
     expect(planClips(explicit, cast)).toEqual(plan)
   })
 
+  it('keeps every audio key when a character is renamed in the cast', () => {
+    const renamedCast = cast.map((c) => (c.characterId === 'karl' ? { ...c, name: 'Karl Huber', role: 'Portier' } : c))
+    expect(planClips(bundle, renamedCast)).toEqual(plan)
+  })
+
   it('uses the referencing conversation text and speaker for a TTS clip without a transcript', () => {
     const b: ContentBundle = {
       ...bundle,
@@ -196,6 +206,29 @@ describe('applyGeneratedAudio', () => {
 })
 
 describe('generatedManifest', () => {
+  it('speaks spoken lines in their speaker’s voice, from an authored record or as a derived clip', () => {
+    const b: ContentBundle = {
+      ...bundle,
+      lines: [
+        { id: 'l.weg', speaker: 'Pförtner', de: 'Gehen Sie geradeaus.', en: 'Go straight on.', audioId: 'a.weg' },
+        { id: 'l.ruf', speaker: 'Inspizient', de: 'Bitte zur Bühne!', en: 'To the stage, please!' },
+      ],
+      audio: [...bundle.audio, { id: 'a.weg', file: 'audio/weg.mp3', source: 'tts' }],
+    }
+    const { clips } = planClips(b, cast)
+    const weg = clips.find((c) => c.target === 'audio:a.weg')!
+    expect(weg).toMatchObject({ audioId: 'a.weg', text: 'Gehen Sie geradeaus.', characterId: 'karl' })
+    expect(weg.voice.name).toBe(KARL)
+    const ruf = clips.find((c) => c.target === 'line:l.ruf')!
+    expect(ruf).toMatchObject({ audioId: 'tts.l.ruf', text: 'Bitte zur Bühne!' })
+    // Only lines without audio get a derived clip.
+    expect(clips.some((c) => c.target === 'line:l.weg')).toBe(false)
+    const applied = applyGeneratedAudio(b, { clips, skipped: [] }, () => true)
+    expect(applied.lines.map((l) => l.audioId)).toEqual(['a.weg', 'tts.l.ruf'])
+    expect(applied.audio).toContainEqual({ id: 'a.weg', file: weg.file, source: 'tts' })
+    expect(applied.audio).toContainEqual({ id: 'tts.l.ruf', file: ruf.file, source: 'tts', transcript: 'Bitte zur Bühne!' })
+  })
+
   it('lists each clip by target with its voice and text', () => {
     const m = generatedManifest(planClips(bundle, cast))
     expect(m.clips.map((c) => c.target)).toEqual([...m.clips.map((c) => c.target)].sort())

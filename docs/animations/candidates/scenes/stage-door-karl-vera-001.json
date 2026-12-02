@@ -1,0 +1,113 @@
+{
+  "id": "stage-door-karl-vera-001",
+  "title": "The right key",
+  "mood": "triumphant",
+  "setting": "stage_door",
+  "characters": [
+    {
+      "characterId": "karl",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "friendly closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "maestra-vera",
+      "role": "reactor",
+      "comicFoil": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "focused closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "karl",
+  "reactor": "maestra-vera",
+  "action": "Karl selects one gold key, turns it once and opens the heavy door a short distance to reveal warm stage light. Vera straightens with relief and gives one approving thumbs-up. Karl finishes with a welcoming little body bounce. Both hold one closed mouth curve.",
+  "extras": "No other principals; lobby furniture and warm light beyond the door establish the setting.",
+  "keyframeTaskId": "9e898373-13fc-4090-bdcd-d0a39b71bf1f",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "6ba6d722-0763-4246-8b99-34a657afd350",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second, single-shot moving reward illustration. Use the supplied opening image exactly for the two principal characters, all clothes and props, the full German opera-house setting and the flat block-colour drawing style. Locked camera; preserve the composition and background throughout. Tell one simple physical story with one acting character and one reacting character. 0.0\u20130.45 seconds: a small anticipation. 0.45\u20131.65 seconds: the main action. 1.65\u20132.55 seconds: the reaction. 2.55\u20133.0 seconds: a readable final settle.\nACTING: Karl selects one gold key, turns it once and opens the heavy door a short distance to reveal warm stage light. Vera straightens with relief and gives one approving thumbs-up. Karl finishes with a welcoming little body bounce. Both hold one closed mouth curve.\nMOUTH DRAWINGS: karl has one friendly closed smile; maestra-vera has one focused closed smile. These are fixed ink strokes, anchored to the moving heads. Keep exactly the same closed mouth drawings from the first frame for all three seconds. Animate eyes, eyebrows, posture, hands and props only. The characters' mouths and jaws stay still. Background people and their mouth drawings remain entirely still.\nSCENE SUPPORT: No other principals; lobby furniture and warm light beyond the door establish the setting.\nKeep props as single solid consistent objects. No camera cuts, pans or zooms; no text, captions, labels or speech bubbles. Only a little incidental room/cloth sound if any; no vocal performance. No extra floating particle symbols in the source render; those are a separate finishing layer. End with the action complete and the character contrast clear.",
+  "family": "scene",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "stage-door-karl-vera-001.webm",
+  "compatibleVideo": "stage-door-karl-vera-001.mp4",
+  "poster": "stage-door-karl-vera-001-poster.png",
+  "keyframe": "stage-door-karl-vera-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "4f2ac6789a21d2f144b115fbc6ec85a3dd2cedb89bf949f994019dad6fcdbc5c"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "paddedFrames": 0,
+    "particleLayer": [
+      {
+        "motif": "glint",
+        "x": 0.46,
+        "y": 0.57,
+        "startMs": 1100,
+        "durationMs": 550
+      },
+      {
+        "motif": "glint",
+        "x": 0.52,
+        "y": 0.52,
+        "startMs": 1250,
+        "durationMs": 550
+      }
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+  },
+  "hashes": {
+    "webmSha256": "728f9fff6143e2008e47fae915f8f4aa07a076c2b4d7e0fa7fd37c07e4493845",
+    "mp4Sha256": "0d7899d1e1726718547c59d67c87a4f6fa8383ddd7cb1b9c15d719e36025b056",
+    "posterSha256": "030a1bfae7205d40aa14741c1152bb8675b669901514e167be78ff93a522c253",
+    "keyframeSha256": "dc3c71aa370accc340bb893f28491a768a0eb008df4d954511430a12944221ad"
+  },
+  "characterReferences": [
+    {
+      "characterId": "karl",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/karl-neutral.png"
+    },
+    {
+      "characterId": "maestra-vera",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/maestra-vera-neutral.png"
+    }
+  ],
+  "observedAction": "Karl turns the key, opens the door and bounces; Vera responds with a thumbs-up."
+}

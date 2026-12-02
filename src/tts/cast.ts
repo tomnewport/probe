@@ -1,23 +1,17 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { z } from 'zod'
 import { Id } from '../content/schema'
+import { normaliseSpeaker, type Character } from '../content/cast'
+
+export { normaliseSpeaker, resolveSpeaker, type Voice } from '../content/cast'
 
 /**
- * The named cast and their Google Cloud TTS voices. The source of truth is the JSON block
- * under "## Voice assignment" in each sheet in `docs/characters/<characterId>.md`.
+ * Reads the named cast and their Google Cloud TTS voices from the character sheets. The source
+ * of truth is each sheet in `docs/characters/<characterId>.md`: its `# ` heading (name), its
+ * opening line (role), its pose images and the JSON block under "## Voice assignment".
  */
-export interface Voice {
-  languageCode: string
-  name: string
-}
-
-export interface CastMember {
-  characterId: string
-  /** Display name, from the sheet's `# ` heading. */
-  name: string
-  speakerAliases: string[]
-  voice: Voice
+export interface CastMember extends Character {
   /** The sheet's German audition line, for the voice preflight. */
   auditionLine: string
 }
@@ -34,9 +28,6 @@ const VoiceAssignment = z.strictObject({
     name: z.string().regex(/^de-DE-[A-Za-z0-9-]+$/, 'voice.name must be a de-DE Google voice name'),
   }),
 })
-
-/** Case-, accent-form- and whitespace-insensitive form of a speaker label. */
-export const normaliseSpeaker = (s: string) => s.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('de-DE')
 
 /** Parses one character sheet. `file` is used for error messages and must be named `<characterId>.md`. */
 export function parseCastSheet(markdown: string, file: string): CastMember {
@@ -55,9 +46,16 @@ export function parseCastSheet(markdown: string, file: string): CastMember {
   if (!parsed.success) fail(parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; '))
   const { characterId, speakerAliases, voice } = parsed.data!
   if (basename(file, '.md') !== characterId) fail(`characterId "${characterId}" does not match the file name`)
-  const name = /^# (.+)$/m.exec(markdown)?.[1]?.trim() ?? fail('no "# <name>" heading')
+  const heading = /^# (.+)\n+([^\n]*)/m.exec(markdown) ?? fail('no "# <name>" heading')
+  const name = heading[1].trim()
+  // The opening line reads e.g. "Pförtner (stage-door keeper) · fictional recurring character for Probe."
+  // The role is the part before the first " · ", without its English gloss in brackets.
+  const role = heading[2].includes(' · ') ? heading[2].split(' · ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim() : ''
+  if (!role) fail('no "<role> · …" line under the "# <name>" heading')
+  const poses = [...new Set([...markdown.matchAll(new RegExp(`\\]\\(${characterId.replaceAll('.', '\\.')}-([a-z0-9-]+)\\.png\\)`, 'g'))].map((m) => m[1]))]
+  if (!poses.length) fail(`no pose images (${characterId}-<pose>.png)`)
   const auditionLine = /German audition line:\s*“([^”]+)”/.exec(section)?.[1]?.trim() ?? fail('no German audition line')
-  return { characterId, name, speakerAliases, voice, auditionLine }
+  return { characterId, name, role, speakerAliases, voice, poses, auditionLine }
 }
 
 /**
@@ -98,12 +96,12 @@ export function loadCast(dir: string, reservedVoices: readonly string[] = []): C
   }
   const cast = files.map((f) => parseCastSheet(readFileSync(join(dir, f), 'utf8'), f))
   const errors = validateCast(cast, reservedVoices)
+  for (const c of cast) {
+    for (const pose of c.poses) if (!existsSync(join(dir, `${c.characterId}-${pose}.png`))) errors.push(`${c.characterId}: pose image ${c.characterId}-${pose}.png not found`)
+  }
   if (errors.length) throw new Error(`Invalid cast in ${dir}:\n${errors.map((e) => `  - ${e}`).join('\n')}`)
   return cast
 }
 
-/** Finds the character a speaker label or character id refers to. */
-export function findCharacter(cast: Cast, label: string): CastMember | undefined {
-  const key = normaliseSpeaker(label)
-  return cast.find((c) => c.characterId === key || c.speakerAliases.some((a) => normaliseSpeaker(a) === key))
-}
+/** The cast as the app sees it: everything but the generator-only audition line. */
+export const appCast = (cast: Cast): Character[] => cast.map(({ auditionLine: _, ...c }) => c)

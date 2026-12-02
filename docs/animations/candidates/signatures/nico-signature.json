@@ -1,33 +1,39 @@
 {
-  "sourceDurationSeconds": 1.041667,
-  "sourceSha256": "95e278551b0bb19b9181168520af2c661b9e33ab34b2fbbb6f1171a22bb43d90",
-  "outputSha256": "9b04308c4e9d351a0df7d80163127e3d2d94f4f54e9e7d435e2e8837d61bfb4a",
+  "id": "reaction-nico-signature-002",
+  "characterId": "nico",
+  "intent": "signature",
+  "loop": false,
+  "sourceTaskId": "2c234f8c-14c8-4b9d-bd6c-10beeb7d8e4a",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
+  "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. One small joyful hop with ONE controlled 15-degree upward pencil flourish, then land and hold. .0-.15s slight knee anticipation; .15-.4s short hop and raise the pencil hand a little; .4-.65s soft landing; .65-1s hold the pleased stable final pose. Pencil remains ONE solid short object with ONE tip and ONE eraser. Do not spin, wave rapidly, duplicate, split or grow it. Keep the pencil separate from the face and fully inside the frame. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+  "action": "One small joyful hop and a short controlled pencil flourish, with exactly one rigid pencil and a closed smile.",
+  "particleCue": "one light bulb and two small sparkles",
+  "keyframeTaskId": "b5ceff00-91e4-40f1-bbf9-4aaf9a9b6f89",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Nico. Lanky, slightly stooped adult; light olive skin, messy charcoal hair and round dark glasses. Loose plum jacket, coral scarf, teal trousers and charcoal shoes. Signature props: oversized mustard pencil and tiny cream spiral rehearsal notebook. Centred full figure with slightly bent knees ready for ONE little hop. One mustard pencil about head-sized in length is held in one hand, one graphite tip and one eraser clearly visible. Omit the notebook. The other hand rests at the side. One small curious CLOSED smile; pencil and face large enough to read at 64 px. ",
+  "previousRenderTaskIds": [
+    "eeca7585-28a6-4224-8a49-af0d578dd1b2"
+  ],
+  "previousRenderNotes": [
+    "Previous take briefly doubled the pencil."
+  ],
+  "bodyEnergy": "curious, imaginative and lively",
+  "name": "Nico",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
   "width": 512,
   "height": 512,
   "fps": 24,
   "frameCount": 24,
   "durationMs": 1000,
-  "audio": false,
   "transparentBackground": true,
-  "particleMotifs": [
-    "bulb",
-    "glint",
-    "glint"
-  ],
-  "matting": "edge-connected-neutral-background-v1",
-  "characterPixelDeformation": false,
-  "characterId": "nico",
-  "intent": "signature",
-  "loop": false,
-  "productionStatus": "needs_revision",
-  "sourceTaskId": "eeca7585-28a6-4224-8a49-af0d578dd1b2",
-  "alphaAttemptTaskId": "7bf2d1ff-419f-46b2-aed3-7980ada3e4a3",
-  "alphaAttemptUsed": false,
-  "id": "reaction-nico-signature-001",
-  "family": "reaction",
-  "name": "Nico",
-  "action": "They give one small joyful leap with an exuberant flourish of the oversized pencil, then land softly and hold a satisfied pose. The pencil is always clearly readable.",
-  "bodyEnergy": "exuberant",
+  "audio": false,
   "mouthPlan": {
     "mode": "held_closed",
     "shape": "curious closed smile",
@@ -38,32 +44,91 @@
       1000
     ]
   },
-  "runtimeApproved": false,
-  "generation": {
-    "model": "grok-imagine-1.5",
-    "promptText": "Create a ONE-SECOND single-character animated reward illustration. Use the person in [Image 1] as the identity reference. Preserve their recognisable face, hair, skin tone, outfit colours and signature details, simplified into an almost-CHIBI design: oversized head, tiny body, rounded mitten hands, clean charcoal outlines, a narrow pale outer rim and flat block colours. The exact same drawing style must hold across the clip. Only one character, fully visible, on a perfectly uniform pale-grey background. Fixed camera, square framing, generous empty margins for jumping and extended props; no scenery, floor line or cast shadow. Keep all action within frame. The animation has a tiny anticipation, one readable energetic motion phrase, a soft settle, and a final held pose. Eyes and brows can react; mouth behaviour is specified separately below. Do not add particles in this source render; they will be composited consistently during finishing. No written words, captions, speech bubbles or extra characters. Any source audio will be removed from the final app asset.\nCharacter: Nico. Lanky director with messy dark hair, round dark glasses, loose plum jacket, coral scarf, teal trousers and an oversized mustard pencil.\nPhysical signature: They give one small joyful leap with an exuberant flourish of the oversized pencil, then land softly and hold a satisfied pose. The pencil is always clearly readable.\nMOUTH ACTING: Hold one curious CLOSED smile for every frame; the same mouth drawing follows the head through the leap without changing shape.",
-    "referenceImages": [
-      {
-        "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png",
-        "tag": "character"
-      }
+  "video": "nico-signature.webm",
+  "poster": "nico-signature.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "7a427c2d87e7d188833e5d597df56a21691addf1d59f5e58bb832ad9c5d3ce7e",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.4406779661016949,
+    "sourceUnionBox": [
+      176,
+      0,
+      750,
+      885
+    ],
+    "targetSize": [
+      253,
+      390
+    ],
+    "offset": [
+      129,
+      70
+    ],
+    "particleLayer": [
+      [
+        "bulb",
+        435,
+        160,
+        0.41,
+        0.55,
+        0,
+        -40,
+        40
+      ],
+      [
+        "glint",
+        452,
+        215,
+        0.49,
+        0.42,
+        8,
+        -36,
+        19
+      ],
+      [
+        "glint",
+        73,
+        255,
+        0.53,
+        0.4,
+        -5,
+        -30,
+        19
+      ]
     ]
   },
   "review": {
-    "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
     "format": "passed",
-    "transparency": "passed",
-    "mouth": "frame_sequence_checked_pending_playback",
-    "props": "needs_revision",
-    "style": "needs_user_review",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "not_applicable",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
     "notes": [
-      "Pencil briefly duplicates during the flourish; prop continuity needs revision."
-    ]
+      "One pencil remains visible in the inspected frame sequence; the earlier doubling defect is absent in this candidate."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
   },
-  "video": "nico-signature.webm",
-  "poster": "nico-signature.png",
-  "alphaCoverageRange": [
-    0.1454,
-    0.1932
-  ]
+  "hashes": {
+    "webmSha256": "59109525c35f40896d0322a746ba9fd407f72f7560858121187a21f27ea70700",
+    "posterSha256": "e236de5f1dcc5c9b5c63079bfda7f0a85aa6220428e695d7f8a01ef275ae90ea"
+  },
+  "observedAction": "One small hop, a short controlled single-pencil flourish, and a closed-smile settle.",
+  "generationHistory": [],
+  "currentFormatVerification": {
+    "validationIndex": "../reactions/validation.json",
+    "webmSha256": "59109525c35f40896d0322a746ba9fd407f72f7560858121187a21f27ea70700",
+    "posterSha256": "e236de5f1dcc5c9b5c63079bfda7f0a85aa6220428e695d7f8a01ef275ae90ea"
+  }
 }

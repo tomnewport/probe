@@ -1,0 +1,118 @@
+{
+  "id": "reaction-toni-time-ticking-001",
+  "characterId": "toni",
+  "intent": "time_ticking",
+  "loop": true,
+  "sourceTaskId": "abfc2359-a5f3-45b6-a3a1-54b765a93de2",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/toni-neutral.png",
+  "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating time cue: left forearm and cream watchband STAY STILL. Lower the right index fingertip to tap the TOP of the LEFT WRISTBAND at .20s and again at .60s; return the fingertip just above the band after each tap. A very small foot tap accompanies each wrist tap. Weight stays centred. .0s starting pose, .2s first tap, .4s start pose, .6s second tap, .85-1s exact starting pose held. Last frame matches the first in feet, wrists, hands, head, face, gaze and body position. Brisk but kind, never angry. Finger taps the wristband, not the other fingertips or palm. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+  "action": "Two clear index-finger taps on the left wristband with two small foot/weight beats, then the starting pose.",
+  "particleCue": "clock",
+  "keyframeTaskId": "7df6dc31-bf53-45ee-85fb-c603d5a323df",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Toni. Short young adult woman; light brown skin, short wavy dark brown hair and oversized coral round glasses. Plum top, teal trousers and cream shoes with charcoal trim. Signature prop: large open mustard-edged vocal score with cream pages. Her face can peek above its top edge. Personality: quick, tactful and quietly mischievous. Mouth: one calm small closed mouth line, held unchanged. Figure centred, about 72% of image height. OMIT all loose hand-held props so both hands are free. Keep worn identity accessories. Clear checking-the-time pose: left forearm horizontal across the chest, left hand palm-down at viewer-right. One cream watchband encircles the LEFT WRIST just before the hand. The RIGHT index finger descends from ABOVE and hovers just over the watchband, with the fingertip pointing DOWN at the wristband. Other fingers curled. Correct continuous arm anatomy. Do not show two fingertips touching, pointing at a palm, or crossed loose hands. A boot/foot is lightly poised for a small tap. ",
+  "bodyEnergy": "quick, tactful and quietly mischievous",
+  "name": "Toni",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "calm small closed mouth line",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-toni-time-ticking-001.webm",
+  "poster": "reaction-toni-time-ticking-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "3f210c80b622c76bafc2da20a6a56db170a209c1942b01de9a7590981652e9b7",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.4508670520231214,
+    "sourceUnionBox": [
+      244,
+      40,
+      753,
+      905
+    ],
+    "targetSize": [
+      229,
+      390
+    ],
+    "offset": [
+      141,
+      70
+    ],
+    "particleLayer": [
+      [
+        "clock",
+        420,
+        202,
+        0.2,
+        0.43,
+        4,
+        -28,
+        33
+      ],
+      [
+        "clock",
+        454,
+        161,
+        0.43,
+        0.43,
+        -4,
+        -26,
+        28
+      ]
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "pending_user_playback",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "e39b6c4c0a878bf0b0ac5103b8ebe6332b1ed2cbbdce75f26bbc263195fbe8d0",
+    "posterSha256": "cbb35b0142b71ceeaa4dc1936a765a3c17a1c1a81ac9749ae5e1cf84fc0de3db"
+  },
+  "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+  "generationHistory": [],
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "e39b6c4c0a878bf0b0ac5103b8ebe6332b1ed2cbbdce75f26bbc263195fbe8d0",
+    "posterSha256": "cbb35b0142b71ceeaa4dc1936a765a3c17a1c1a81ac9749ae5e1cf84fc0de3db"
+  }
+}

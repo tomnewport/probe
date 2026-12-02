@@ -1,0 +1,113 @@
+{
+  "id": "rehearsal-vera-mira-001",
+  "title": "The perfect entrance",
+  "mood": "triumphant",
+  "setting": "rehearsal_room",
+  "characters": [
+    {
+      "characterId": "maestra-vera",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "focused closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "mira",
+      "role": "reactor",
+      "comicFoil": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small confident closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "maestra-vera",
+  "reactor": "mira",
+  "action": "Vera gives one crisp buoyant baton upbeat. Mira makes one confident step onto her floor mark in the warm light, lifts her posture and gives a small satisfied fist pump. Vera's body settles proudly; both mouths retain exactly the original closed contour.",
+  "extras": "No extra people needed; piano, chairs and rehearsal detail fill the room.",
+  "keyframeTaskId": "01c0842c-7042-403e-bd1e-9a47eea79eb3",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "46ffe14a-47b3-47f7-b10e-ca73fc17f5d7",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second, single-shot moving reward illustration. Use the supplied opening image exactly for the two principal characters, all clothes and props, the full German opera-house setting and the flat block-colour drawing style. Locked camera; preserve the composition and background throughout. Tell one simple physical story with one acting character and one reacting character. 0.0\u20130.45 seconds: a small anticipation. 0.45\u20131.65 seconds: the main action. 1.65\u20132.55 seconds: the reaction. 2.55\u20133.0 seconds: a readable final settle.\nACTING: Vera gives one crisp buoyant baton upbeat. Mira makes one confident step onto her floor mark in the warm light, lifts her posture and gives a small satisfied fist pump. Vera's body settles proudly; both mouths retain exactly the original closed contour.\nMOUTH DRAWINGS: maestra-vera has one focused closed smile; mira has one small confident closed smile. These are fixed ink strokes, anchored to the moving heads. Keep exactly the same closed mouth drawings from the first frame for all three seconds. Animate eyes, eyebrows, posture, hands and props only. The characters' mouths and jaws stay still. Background people and their mouth drawings remain entirely still.\nSCENE SUPPORT: No extra people needed; piano, chairs and rehearsal detail fill the room.\nKeep props as single solid consistent objects. No camera cuts, pans or zooms; no text, captions, labels or speech bubbles. Only a little incidental room/cloth sound if any; no vocal performance. No extra floating particle symbols in the source render; those are a separate finishing layer. End with the action complete and the character contrast clear.",
+  "family": "scene",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "rehearsal-vera-mira-001.webm",
+  "compatibleVideo": "rehearsal-vera-mira-001.mp4",
+  "poster": "rehearsal-vera-mira-001-poster.png",
+  "keyframe": "rehearsal-vera-mira-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "9a83770539b94ffdfbf247288b492c1d201de38edfb6dfa0a947ac85e340bf96"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "paddedFrames": 0,
+    "particleLayer": [
+      {
+        "motif": "note",
+        "x": 0.42,
+        "y": 0.34,
+        "startMs": 1050,
+        "durationMs": 650
+      },
+      {
+        "motif": "note",
+        "x": 0.49,
+        "y": 0.29,
+        "startMs": 1200,
+        "durationMs": 650
+      }
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+  },
+  "hashes": {
+    "webmSha256": "bdbaa0aa4a20f46f943c33d2c183018554aebc1a3eeda67e0c549be8d8580a1e",
+    "mp4Sha256": "fb2c97e3a9f9604c1730fe0adefc2c6265dd9b15f13a1d4c1d00dc2b93d0e456",
+    "posterSha256": "41d9f58c621b55108c3d4dd08dbaabfa9543158567267ce506121a21d2d3485e",
+    "keyframeSha256": "35ea7b75ba26ddcae8e29fdeabb36b8d2e2301d140a6a37b38811afae29c258a"
+  },
+  "characterReferences": [
+    {
+      "characterId": "maestra-vera",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/maestra-vera-neutral.png"
+    },
+    {
+      "characterId": "mira",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/mira-neutral.png"
+    }
+  ],
+  "observedAction": "Vera sweeps the baton; Mira steps into the cue and gives a compact fist pump."
+}

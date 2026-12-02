@@ -1,0 +1,95 @@
+{
+  "id": "reaction-karl-disapproval-001",
+  "characterId": "karl",
+  "intent": "disapproval",
+  "loop": false,
+  "sourceTaskId": "178db438-cf07-41ac-83bd-035bd611cd26",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/karl-neutral.png",
+  "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. Disapproval, performed friendly, discreet and gently amused: .0-.15s raise one eyebrow; .15-.6s ONE small left-right head shake with a tiny coordinated body rock and a modest palm-out gesture; .6-1s settle at centre and hold a clear but kind try-again pose. A complete left-right shake, not just looking sideways. The mouth remains the same small closed line rather than changing expression. Any prop stays steady. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+  "action": "A raised eyebrow, one small left-right head shake and a restrained palm-out try-again gesture.",
+  "particleCue": null,
+  "keyframeTaskId": "67ba7fed-eab5-45f2-9d2c-d3f3d311ce71",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Karl. Short, round older man; fair peach skin, bald head with white side tufts and a broad white moustache. Cobalt buttoned cardigan, cream shirt, mustard tie, charcoal trousers and charcoal shoes. Signature prop: large mustard-gold ring holding three keys. His half-closed eyes convey amused warmth. Personality: friendly, discreet and gently amused. Mouth: one small level closed mouth line, held unchanged. Figure centred, about 72% of image height. Feet planted, one eyebrow subtly raised, head facing front ready for a small head shake. Free hand relaxed near the waist ready for a gentle palm-out stop cue. Retain only one gold ring with three keys held still low in the other hand. ",
+  "bodyEnergy": "friendly, discreet and gently amused",
+  "name": "Karl",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "small level closed mouth line",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-karl-disapproval-001.webm",
+  "poster": "reaction-karl-disapproval-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "083bb8a833b5d34c56c500bc9e3f79bf19009a031ad8dfe85b1b657d509489b7",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.4727272727272727,
+    "sourceUnionBox": [
+      205,
+      64,
+      795,
+      889
+    ],
+    "targetSize": [
+      279,
+      390
+    ],
+    "offset": [
+      116,
+      70
+    ],
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "not_applicable",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "9c9aefcdbd276b6996c75b50bdd54e0474ba09aee81222786b60242eb9db7408",
+    "posterSha256": "c7abce145e34d0f2eab949868d46784b475d9d49bf05596d92a3adb6acc7424c"
+  },
+  "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+  "generationHistory": [],
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "9c9aefcdbd276b6996c75b50bdd54e0474ba09aee81222786b60242eb9db7408",
+    "posterSha256": "c7abce145e34d0f2eab949868d46784b475d9d49bf05596d92a3adb6acc7424c"
+  }
+}

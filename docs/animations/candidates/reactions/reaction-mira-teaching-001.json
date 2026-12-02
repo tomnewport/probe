@@ -1,0 +1,111 @@
+{
+  "id": "reaction-mira-teaching-001",
+  "characterId": "mira",
+  "intent": "teaching",
+  "loop": true,
+  "sourceTaskId": "1a14b6b9-86b7-4411-bece-a7dd5a305756",
+  "referenceUrl": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/mira-neutral.png",
+  "promptText": "Animate the exact supplied opening still as a ONE-SECOND moving UI illustration. Fixed camera and framing. Preserve this precise identity, proportions, flat drawing style, outfit colours, background and prop count. Keep the complete figure and all gestures inside the image. Animate only the authored small physical beat. No text, particles, extra people, new props, cuts, pans or zooms. Any native source audio is discarded in finishing. A gentle repeating teaching cue. Keep the arm, finger or single baton aimed diagonally VIEWER-UPPER-LEFT for the ENTIRE clip. Two small pointing pulses at .20s and .60s: extend the gesture a short distance up-left, then return exactly to its starting position. One tiny coordinated shoulder/body bounce, no full leap. .0s original pose, .2s pulse, .4s original pose, .6s pulse, .85-1s original pose held. The last frame matches the first in feet, hand/tool angle, face, gaze and body position. A baton stays ONE short rigid continuous object, with no growth, split or spin. The mouth is ONE fixed CLOSED ink contour attached to the head in every frame: same shape and width, no independent lip/jaw movement, no teeth or tongue. Eyes, eyebrows and body carry the expression. No talking, singing or vocal acting. ",
+  "action": "Two small teaching pointing pulses toward the viewer's upper-left, with a gentle body bounce and return to the start pose.",
+  "particleCue": "bulb",
+  "keyframeTaskId": "b4c63cad-ffa9-4662-a971-dfbae525a714",
+  "keyframePrompt": "One square opening-frame illustration for a tiny Probe UI reaction. Use @character for the exact fictional character identity: preserve face, skin tone, hair, glasses, headset, clothes and outfit colours. Simplify consistently into an almost-chibi figure: oversized expressive head about one-third of the figure height, compact tiny body, rounded hands, clean thick charcoal outlines, flat block colours, a narrow pale outer rim. Exactly one character, full body visible, on perfectly uniform pale-grey (#e5e5e5) background. No gradient, scenery, floor, cast shadow, captions, particles or extra characters. Keep every hand, foot and prop inside generous safe margins. Keep the face large enough to recognise at 64–96 pixels tall. Character: Mira. Young Black woman with dark brown skin, a large dark bun and gold stud earrings. Coral rehearsal top, mustard scarf, wide teal trousers and cream trainers with charcoal trim. Signature prop: plum vocal score with cream page edges. Keep her in everyday rehearsal clothes. Personality: prepared, quick-witted and approachable. Mouth: one small encouraging closed smile, held unchanged. Use ONLY an encouraging pointing index finger. Omit every other loose hand-held prop. Keep worn identity accessories. Compose the character LOW ON THE RIGHT, feet at about 86% image height, face centred near 67% across and 43% down. The pointing hand extends diagonally toward the VIEWER'S UPPER-LEFT, not the character's anatomical left. Tip of the index finger or baton is near 40% across and 32% down. All of the gesture stays inside frame. The other arm rests at the side. Eyes look toward the upper-left tip. Leave empty space above-left for teaching content. ",
+  "bodyEnergy": "prepared, quick-witted and approachable",
+  "name": "Mira",
+  "keyframeReview": {
+    "status": "agent_pose_reviewed",
+    "method": "Canonical-reference and full-body starting-pose contact sheet inspection.",
+    "mouth": "closed_starting_contour",
+    "userStyleAcceptance": "pending"
+  },
+  "family": "reaction",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "frameCount": 24,
+  "durationMs": 1000,
+  "transparentBackground": true,
+  "audio": false,
+  "mouthPlan": {
+    "mode": "held_closed",
+    "shape": "small encouraging closed smile",
+    "independentLipMotion": false,
+    "independentJawMotion": false,
+    "holdMs": [
+      0,
+      1000
+    ]
+  },
+  "video": "reaction-mira-teaching-001.webm",
+  "poster": "reaction-mira-teaching-001.png",
+  "source": {
+    "durationSeconds": 1.041667,
+    "frameCount": 25,
+    "sha256": "d34f44a8dc82a90d315cad8cd5e7b3879159bcab57c037a840d4d20b7e60ab55",
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true
+  },
+  "finishing": {
+    "method": "edge-connected-adaptive-neutral-background-v1",
+    "characterPixelDeformation": false,
+    "mouthPixelsRedrawn": false,
+    "timing": "24 samples across the complete source, including the final frame",
+    "scale": 0.5386740331491713,
+    "sourceUnionBox": [
+      304,
+      200,
+      856,
+      924
+    ],
+    "targetSize": [
+      297,
+      390
+    ],
+    "offset": [
+      175,
+      70
+    ],
+    "particleLayer": [
+      [
+        "bulb",
+        451,
+        117,
+        0.24,
+        0.55,
+        0,
+        -25,
+        39
+      ]
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "mouths": "closed_in_inspected_frame_sequence",
+    "gesture": "frame_sequence_reviewed",
+    "loopSeam": "pending_user_playback",
+    "smallSizeAndAlpha": "light_dark_composites_reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+    ],
+    "exactMouthContour": "pending_user_playback",
+    "props": "frame_sequence_reviewed",
+    "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+  },
+  "hashes": {
+    "webmSha256": "8feb737bec69507370519085bdcfdc440ea760157dc883cbb320dc23f0d725ac",
+    "posterSha256": "9c9728684871c508f462dfb72584c50a84acc6d583425f520241f7837d76ac64"
+  },
+  "screenAnchor": "bottom_right",
+  "gestureDirection": "viewer_upper_left",
+  "contentSpace": "above and to the left of the character",
+  "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+  "generationHistory": [],
+  "currentFormatVerification": {
+    "validationIndex": "validation.json",
+    "webmSha256": "8feb737bec69507370519085bdcfdc440ea760157dc883cbb320dc23f0d725ac",
+    "posterSha256": "9c9728684871c508f462dfb72584c50a84acc6d583425f520241f7837d76ac64"
+  }
+}

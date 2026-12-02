@@ -1,0 +1,889 @@
+{
+  "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending.",
+  "runtimeApproved": false,
+  "flaggedCandidateIds": [
+    "reaction-karl-approval-001"
+  ],
+  "reactions": [
+    {
+      "id": "reaction-frau-klose-approval-001",
+      "sourceTaskId": "ecc58a69-c1a8-4e6a-8e04-f193175e4126",
+      "observedAction": "A small bounce or nod into a held thumbs-up.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-klose-disapproval-001",
+      "sourceTaskId": "76453391-7551-4a5a-b036-f1b680f2e02f",
+      "observedAction": "Klose raises an eyebrow, makes a restrained head/body shift and holds a dry sideways glance.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The rendered head action is a sideways tilt/glance rather than a full left-right shake. Review whether the disapproval is strong enough."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-frau-klose-time-ticking-001",
+      "sourceTaskId": "a9d6cda6-6fe2-400c-a0b7-f81071c66bb0",
+      "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-frau-klose-teaching-001",
+      "sourceTaskId": "07fc2a77-8932-45ff-9be3-24297942ac31",
+      "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-frau-klose-signature-001",
+      "sourceTaskId": "74991a89-746a-4800-93cd-4800b84c4f18",
+      "observedAction": null,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    },
+    {
+      "id": "reaction-herr-berger-approval-001",
+      "sourceTaskId": "c2a70c9a-e8b3-42b2-8751-98ac7008aff6",
+      "observedAction": "A small bounce or nod into a held thumbs-up.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-herr-berger-disapproval-001",
+      "sourceTaskId": "67b20366-f82f-4104-a5a2-26c08b3c3b3e",
+      "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-herr-berger-time-ticking-001",
+      "sourceTaskId": "1086bd5d-ed68-42da-83e1-cc844d00f49c",
+      "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-herr-berger-teaching-001",
+      "sourceTaskId": "6c938649-7a7e-4fdc-b532-54817d72576a",
+      "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-herr-berger-signature-002",
+      "sourceTaskId": "e79e02c3-aa12-479d-9a18-936fe939563c",
+      "observedAction": "Two restrained claps and weight shifts, with the mouth remaining hidden behind the moustache.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The successful corrective take uses a composed face and less exuberant body acting than the original brief; mouth stays closed in the inspected frames."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-alex-approval-001",
+      "sourceTaskId": "5381ce1a-bb1b-49fd-bfd8-b35eda0d89c3",
+      "observedAction": "A compact body bounce into two small thumbs-up gestures.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The rendered take uses both thumbs rather than only the free hand; review the preferred acting style."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-alex-disapproval-001",
+      "sourceTaskId": "493d20e3-99b3-40a8-8e5c-bba7fdcee9f6",
+      "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-alex-time-ticking-001",
+      "sourceTaskId": "d9a0385e-6e6a-476a-9bca-0bda4d82927c",
+      "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-alex-teaching-001",
+      "sourceTaskId": "30e10a8d-310b-4da1-bdae-0f1976dfb873",
+      "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-alex-signature-001",
+      "sourceTaskId": "7e52f4c0-2fbc-4cc3-9e09-18225bf55f00",
+      "observedAction": null,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    },
+    {
+      "id": "reaction-vera-approval-001",
+      "sourceTaskId": "2a18fe3f-0d4b-492f-8045-b156e5947cf6",
+      "observedAction": "Vera bends, makes a small approving hop, lands and holds a clear thumbs-up.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-disapproval-001",
+      "sourceTaskId": "52c4b789-bc07-49de-bbfd-619c959fb721",
+      "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-time-ticking-001",
+      "sourceTaskId": "963a71de-f5a3-4ff4-a550-18e39b8a2234",
+      "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-teaching-001",
+      "sourceTaskId": "047dfab7-9221-4983-be61-1466886aa9d5",
+      "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-maestra-vera-signature-001",
+      "sourceTaskId": "811a1f30-cba4-49d0-9bba-f03ed7a7e658",
+      "observedAction": null,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    },
+    {
+      "id": "reaction-mira-approval-001",
+      "sourceTaskId": "325150c2-36d6-4fbd-9c1c-3f835fcd4335",
+      "observedAction": "A small bounce or nod into a held thumbs-up.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-mira-disapproval-001",
+      "sourceTaskId": "796efc08-984a-4427-bc25-1fc9089e49c5",
+      "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-mira-time-ticking-001",
+      "sourceTaskId": "20d3c747-d957-4860-a09c-e60ac19f1b24",
+      "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-mira-teaching-001",
+      "sourceTaskId": "1a14b6b9-86b7-4411-bece-a7dd5a305756",
+      "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-mira-signature-001",
+      "sourceTaskId": "c32be35a-f52a-4e4a-8d44-3bfb5d1d38b0",
+      "observedAction": null,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": [
+          "One visible open-hold-close singing phrase; onset is later than the authored timing and the vowel is wide rather than a precise rounded O."
+        ]
+      }
+    },
+    {
+      "id": "reaction-ben-approval-001",
+      "sourceTaskId": "d8498af2-2663-4c3e-a087-1509a2b652a5",
+      "observedAction": "A small bounce or nod into a held thumbs-up.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-ben-disapproval-001",
+      "sourceTaskId": "45624036-d5ef-4bc8-a08f-8917bd76fc67",
+      "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-ben-time-ticking-001",
+      "sourceTaskId": "f2824870-e487-4f48-a11b-b8a80c3526c9",
+      "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-ben-teaching-001",
+      "sourceTaskId": "d615705a-846c-458f-881a-314b31ff9ed4",
+      "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-ben-signature-002",
+      "sourceTaskId": "f5144cae-25a3-46ef-8e07-5e6572234597",
+      "observedAction": "One rounded vowel opens, holds and closes; the figure returns to a closed-mouth final pose.",
+      "review": {
+        "format": "passed",
+        "mouths": "one_open_hold_close_cycle_in_inspected_frames",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The generated source changes into an open laugh in its second half. The delivered candidate uses the first twelve whole frames forward and in reverse to complete one singing cycle and end closed; no mouth pixels are edited.",
+          "A whole-frame forward/return edit replaces the source's open-laugh tail. Inspect the physical return in normal and slow playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-nico-approval-001",
+      "sourceTaskId": "9ce7bd06-688f-4539-b47d-eb82f74016ae",
+      "observedAction": "A small bounce or nod into a held thumbs-up.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-nico-disapproval-001",
+      "sourceTaskId": "e44bdcfe-920f-4862-89bb-9d0eddf85e6f",
+      "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-nico-time-ticking-001",
+      "sourceTaskId": "7aa93b0b-cb25-48aa-9832-42808492ee45",
+      "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-nico-teaching-001",
+      "sourceTaskId": "0819a7b0-8d3b-45ab-848e-b5093de5f1fb",
+      "observedAction": "Nico makes two small pencil/arm pointing movements toward viewer-upper-left and returns close to the starting teaching pose.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The corrected pencil stays head-sized and the full figure is readable at 64 px. Review the repeat join before enabling continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-nico-signature-002",
+      "sourceTaskId": "2c234f8c-14c8-4b9d-bd6c-10beeb7d8e4a",
+      "observedAction": "One small hop, a short controlled single-pencil flourish, and a closed-smile settle.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "One pencil remains visible in the inspected frame sequence; the earlier doubling defect is absent in this candidate."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-ines-approval-001",
+      "sourceTaskId": "c9f25a89-b9b5-46f5-bc6d-6aca5ab4b559",
+      "observedAction": "A small bounce or nod into a held thumbs-up.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-ines-disapproval-001",
+      "sourceTaskId": "b78fd5e4-7c96-476a-8338-67ef3990126a",
+      "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-ines-time-ticking-001",
+      "sourceTaskId": "867af51a-9042-4723-83e8-3347a61a88d2",
+      "observedAction": "Ines points and taps at the cream band on her left wrist, with small foot/weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_64px_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The wrist gesture is clearer in the corrected take. Review the two tap beats and repeat join in full playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "method": "Chronological inspection of all 24 encoded frames per reaction, enlarged face and hand samples, and 64 px composites on light and dark. Complete user playback at normal/reduced speed, exact mouth-contour acceptance and repeat-seam acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-ines-teaching-001",
+      "sourceTaskId": "db384a89-f6be-44f0-87ab-fe23b26c99ca",
+      "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-ines-signature-001",
+      "sourceTaskId": "e05fd7a5-1d7e-4713-8afd-0983ef79b6a8",
+      "observedAction": null,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    },
+    {
+      "id": "reaction-karl-approval-001",
+      "sourceTaskId": "be73053e-42d0-4c15-b5ac-f18f7d7a6c4b",
+      "observedAction": "A welcoming bounce into a held thumbs-up, with a brief mouth opening during the bounce.",
+      "review": {
+        "format": "passed",
+        "mouths": "needs_revision",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "The approval motion reads clearly, but the mouth opens briefly. A source retake and temporal-selection attempt did not fully satisfy the held-closed policy. Needs a further mouth correction before runtime approval."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-karl-disapproval-001",
+      "sourceTaskId": "178db438-cf07-41ac-83bd-035bd611cd26",
+      "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-karl-time-ticking-001",
+      "sourceTaskId": "06b2583c-d16d-4a5d-bd13-f12bb1cac203",
+      "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-karl-teaching-001",
+      "sourceTaskId": "2d5baad0-7453-4d88-a23a-1809936367ed",
+      "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-karl-signature-001",
+      "sourceTaskId": "da1a10fb-2bac-45bb-89b7-f753c0bad296",
+      "observedAction": null,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    },
+    {
+      "id": "reaction-toni-approval-001",
+      "sourceTaskId": "6dbc7f12-f0a7-4090-be63-91ecd7d16976",
+      "observedAction": "A small bounce or nod into a held thumbs-up.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-toni-disapproval-001",
+      "sourceTaskId": "786208cc-6312-4a7d-a359-89516a2cdc9d",
+      "observedAction": "A restrained head/brow movement and a free-hand try-again gesture.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "not_applicable",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-toni-time-ticking-001",
+      "sourceTaskId": "abfc2359-a5f3-45b6-a3a1-54b765a93de2",
+      "observedAction": "Wrist-directed finger movements with small foot or weight beats.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-toni-teaching-001",
+      "sourceTaskId": "5de4aa52-07ae-4edb-9857-5414a0be75d7",
+      "observedAction": "A small gesture toward the viewer’s upper-left teaching space.",
+      "review": {
+        "format": "passed",
+        "mouths": "closed_in_inspected_frame_sequence",
+        "gesture": "frame_sequence_reviewed",
+        "loopSeam": "pending_user_playback",
+        "smallSizeAndAlpha": "light_dark_composites_reviewed",
+        "userPlaybackAndStyle": "pending",
+        "notes": [
+          "Review the repeat join and gesture timing at 64–96 px before continuous playback."
+        ],
+        "exactMouthContour": "pending_user_playback",
+        "props": "frame_sequence_reviewed",
+        "method": "Chronological inspection of all 24 decoded export frames for each of the 39 new or updated reactions, with enlarged signature faces/props and light/dark composites. Complete user playback, exact mouth contours, repeat joins and style acceptance remain pending."
+      }
+    },
+    {
+      "id": "reaction-toni-signature-001",
+      "sourceTaskId": "375cd1e2-7f8c-412f-a972-8bbe20e13bae",
+      "observedAction": null,
+      "review": {
+        "method": "Visual frame-sequence and light/dark composite inspection; complete user playback acceptance pending.",
+        "format": "passed",
+        "transparency": "passed",
+        "mouth": "frame_sequence_checked_pending_playback",
+        "props": "frame_sequence_checked_pending_playback",
+        "style": "needs_user_review",
+        "notes": []
+      }
+    }
+  ]
+}

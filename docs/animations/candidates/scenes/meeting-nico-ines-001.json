@@ -1,0 +1,98 @@
+{
+  "id": "meeting-nico-ines-001",
+  "title": "A very small staging plan",
+  "mood": "comedic",
+  "setting": "production_meeting",
+  "characters": [
+    {
+      "characterId": "nico",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "curious closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "ines",
+      "role": "reactor",
+      "comicFoil": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "neutral closed line",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "nico",
+  "reactor": "ines",
+  "action": "Nico proudly unfurls one absurdly long staging plan across the table with an exuberant upper-body flourish. The paper stops short of Ines's side. Ines, the unflappable foil, gives a slow eyebrow lift and checks her wristwatch once. End on Nico's grand pose and her dry stillness. Mouth contours stay unchanged.",
+  "extras": "No extra people needed; tabletop model and noticeboard make the meeting setting complete.",
+  "keyframeTaskId": "0798865e-d570-48a6-a92a-b236b6bb8c70",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "b3b6c16d-4e0d-415a-a2f0-666337bc345f",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Three-second, single-shot moving reward illustration. Use the supplied opening image exactly for the two principal characters, all clothes and props, the full German opera-house setting and the flat block-colour drawing style. Locked camera; preserve the composition and background throughout. Tell one simple physical story with one acting character and one reacting character. 0.0\u20130.45 seconds: a small anticipation. 0.45\u20131.65 seconds: the main action. 1.65\u20132.55 seconds: the reaction. 2.55\u20133.0 seconds: a readable final settle.\nACTING: Nico proudly unfurls one absurdly long staging plan across the table with an exuberant upper-body flourish. The paper stops short of Ines's side. Ines, the unflappable foil, gives a slow eyebrow lift and checks her wristwatch once. End on Nico's grand pose and her dry stillness. Mouth contours stay unchanged.\nMOUTH DRAWINGS: nico has one curious closed smile; ines has one neutral closed line. These are fixed ink strokes, anchored to the moving heads. Keep exactly the same closed mouth drawings from the first frame for all three seconds. Animate eyes, eyebrows, posture, hands and props only. The characters' mouths and jaws stay still. Background people and their mouth drawings remain entirely still.\nSCENE SUPPORT: No extra people needed; tabletop model and noticeboard make the meeting setting complete.\nKeep props as single solid consistent objects. No camera cuts, pans or zooms; no text, captions, labels or speech bubbles. Only a little incidental room/cloth sound if any; no vocal performance. No extra floating particle symbols in the source render; those are a separate finishing layer. End with the action complete and the character contrast clear.",
+  "family": "scene",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "meeting-nico-ines-001.webm",
+  "compatibleVideo": "meeting-nico-ines-001.mp4",
+  "poster": "meeting-nico-ines-001-poster.png",
+  "keyframe": "meeting-nico-ines-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "f41e4012366e10297687b08d9e3edbe705fd77e47c5902e67cfb21a09b5f5444"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps, first three seconds",
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed",
+    "userPlaybackAndStyle": "pending",
+    "notes": [],
+    "method": "Agent inspection of twelve chronological sampled frames per scene, plus larger face-detail sheets for the performance, technical and fitting scenes, and the corrected balcony. Complete user playback/style acceptance remains pending."
+  },
+  "hashes": {
+    "webmSha256": "6d7356a58b51024ca162fb030a0a0ef10d2b4dc7d6f66ba0d24f2c66352096c7",
+    "mp4Sha256": "00a009d53915ee7559443ab8ca87549ddfe8b90c12c70635f8b176466803af7c",
+    "posterSha256": "f45cfa13611abb0c4b0a1638c8268148db2fedc6bd0b8bf5af0f64cb3e4e3580",
+    "keyframeSha256": "f6641aaa54e8955bf78d5413b95eed6824c04c381bd75ccf531a94150817ce1e"
+  },
+  "characterReferences": [
+    {
+      "characterId": "nico",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/nico-neutral.png"
+    },
+    {
+      "characterId": "ines",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/be2bc62b925f24e08bb57ec43f54c5442dff7d79/docs/characters/ines-neutral.png"
+    }
+  ],
+  "observedAction": "Nico unfurls a staging scroll; Ines checks and taps her watch before returning to the clipboard."
+}

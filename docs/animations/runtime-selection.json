@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "note": "Which candidates the app may use. Edit this file to add or withdraw assets; npm run media rebuilds the web copies from it. See app-integration.md.",
+  "status": "provisional: everything not excluded below is usable until Tom completes playback review",
+  "fallbackScene": "balcony-klose-berger-001",
+  "reactions": [
+    {
+      "id": "reaction-frau-klose-approval-001",
+      "characterId": "frau-klose",
+      "intent": "approval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-frau-klose-approval-001.webm"
+    },
+    {
+      "id": "reaction-klose-disapproval-001",
+      "characterId": "frau-klose",
+      "intent": "disapproval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-klose-disapproval-001.webm"
+    },
+    {
+      "id": "reaction-frau-klose-time-ticking-001",
+      "characterId": "frau-klose",
+      "intent": "time_ticking",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-frau-klose-time-ticking-001.webm"
+    },
+    {
+      "id": "reaction-frau-klose-teaching-001",
+      "characterId": "frau-klose",
+      "intent": "teaching",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-frau-klose-teaching-001.webm"
+    },
+    {
+      "id": "reaction-frau-klose-signature-001",
+      "characterId": "frau-klose",
+      "intent": "signature",
+      "loop": false,
+      "source": "docs/animations/candidates/signatures/frau-klose-signature.webm"
+    },
+    {
+      "id": "reaction-herr-berger-approval-001",
+      "characterId": "herr-berger",
+      "intent": "approval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-herr-berger-approval-001.webm"
+    },
+    {
+      "id": "reaction-herr-berger-disapproval-001",
+      "characterId": "herr-berger",
+      "intent": "disapproval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-herr-berger-disapproval-001.webm"
+    },
+    {
+      "id": "reaction-herr-berger-time-ticking-001",
+      "characterId": "herr-berger",
+      "intent": "time_ticking",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-herr-berger-time-ticking-001.webm"
+    },
+    {
+      "id": "reaction-herr-berger-teaching-001",
+      "characterId": "herr-berger",
+      "intent": "teaching",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-herr-berger-teaching-001.webm"
+    },
+    {
+      "id": "reaction-herr-berger-signature-002",
+      "characterId": "herr-berger",
+      "intent": "signature",
+      "loop": false,
+      "source": "docs/animations/candidates/signatures/herr-berger-signature.webm"
+    },
+    {
+      "id": "reaction-alex-approval-001",
+      "characterId": "alex",
+      "intent": "approval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-alex-approval-001.webm"
+    },
+    {
+      "id": "reaction-alex-disapproval-001",
+      "characterId": "alex",
+      "intent": "disapproval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-alex-disapproval-001.webm"
+    },
+    {
+      "id": "reaction-alex-time-ticking-001",
+      "characterId": "alex",
+      "intent": "time_ticking",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-alex-time-ticking-001.webm"
+    },
+    {
+      "id": "reaction-alex-teaching-001",
+      "characterId": "alex",
+      "intent": "teaching",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-alex-teaching-001.webm"
+    },
+    {
+      "id": "reaction-alex-signature-001",
+      "characterId": "alex",
+      "intent": "signature",
+      "loop": false,
+      "source": "docs/animations/candidates/signatures/alex-signature.webm"
+    },
+    {
+      "id": "reaction-vera-approval-001",
+      "characterId": "maestra-vera",
+      "intent": "approval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-vera-approval-001.webm"
+    },
+    {
+      "id": "reaction-maestra-vera-disapproval-001",
+      "characterId": "maestra-vera",
+      "intent": "disapproval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-maestra-vera-disapproval-001.webm"
+    },
+    {
+      "id": "reaction-maestra-vera-time-ticking-001",
+      "characterId": "maestra-vera",
+      "intent": "time_ticking",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-maestra-vera-time-ticking-001.webm"
+    },
+    {
+      "id": "reaction-maestra-vera-teaching-001",
+      "characterId": "maestra-vera",
+      "intent": "teaching",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-maestra-vera-teaching-001.webm"
+    },
+    {
+      "id": "reaction-maestra-vera-signature-001",
+      "characterId": "maestra-vera",
+      "intent": "signature",
+      "loop": false,
+      "source": "docs/animations/candidates/signatures/maestra-vera-signature.webm"
+    },
+    {
+      "id": "reaction-mira-approval-001",
+      "characterId": "mira",
+      "intent": "approval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-mira-approval-001.webm"
+    },
+    {
+      "id": "reaction-mira-disapproval-001",
+      "characterId": "mira",
+      "intent": "disapproval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-mira-disapproval-001.webm"
+    },
+    {
+      "id": "reaction-mira-time-ticking-001",
+      "characterId": "mira",
+      "intent": "time_ticking",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-mira-time-ticking-001.webm"
+    },
+    {
+      "id": "reaction-mira-teaching-001",
+      "characterId": "mira",
+      "intent": "teaching",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-mira-teaching-001.webm"
+    },
+    {
+      "id": "reaction-mira-signature-001",
+      "characterId": "mira",
+      "intent": "signature",
+      "loop": false,
+      "source": "docs/animations/candidates/signatures/mira-signature.webm"
+    },
+    {
+      "id": "reaction-ben-approval-001",
+      "characterId": "ben",
+      "intent": "approval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-ben-approval-001.webm"
+    },
+    {
+      "id": "reaction-ben-disapproval-001",
+      "characterId": "ben",
+      "intent": "disapproval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-ben-disapproval-001.webm"
+    },
+    {
+      "id": "reaction-ben-time-ticking-001",
+      "characterId": "ben",
+      "intent": "time_ticking",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-ben-time-ticking-001.webm"
+    },
+    {
+      "id": "reaction-ben-teaching-001",
+      "characterId": "ben",
+      "intent": "teaching",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-ben-teaching-001.webm"
+    },
+    {
+      "id": "reaction-ben-signature-002",
+      "characterId": "ben",
+      "intent": "signature",
+      "loop": false,
+      "source": "docs/animations/candidates/signatures/ben-signature.webm"
+    },
+    {
+      "id": "reaction-nico-approval-001",
+      "characterId": "nico",
+      "intent": "approval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-nico-approval-001.webm"
+    },
+    {
+      "id": "reaction-nico-disapproval-001",
+      "characterId": "nico",
+      "intent": "disapproval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-nico-disapproval-001.webm"
+    },
+    {
+      "id": "reaction-nico-time-ticking-001",
+      "characterId": "nico",
+      "intent": "time_ticking",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-nico-time-ticking-001.webm"
+    },
+    {
+      "id": "reaction-nico-teaching-001",
+      "characterId": "nico",
+      "intent": "teaching",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-nico-teaching-001.webm"
+    },
+    {
+      "id": "reaction-nico-signature-002",
+      "characterId": "nico",
+      "intent": "signature",
+      "loop": false,
+      "source": "docs/animations/candidates/signatures/nico-signature.webm"
+    },
+    {
+      "id": "reaction-ines-approval-001",
+      "characterId": "ines",
+      "intent": "approval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-ines-approval-001.webm"
+    },
+    {
+      "id": "reaction-ines-disapproval-001",
+      "characterId": "ines",
+      "intent": "disapproval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-ines-disapproval-001.webm"
+    },
+    {
+      "id": "reaction-ines-time-ticking-001",
+      "characterId": "ines",
+      "intent": "time_ticking",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-ines-time-ticking-001.webm"
+    },
+    {
+      "id": "reaction-ines-teaching-001",
+      "characterId": "ines",
+      "intent": "teaching",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-ines-teaching-001.webm"
+    },
+    {
+      "id": "reaction-karl-disapproval-001",
+      "characterId": "karl",
+      "intent": "disapproval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-karl-disapproval-001.webm"
+    },
+    {
+      "id": "reaction-karl-time-ticking-001",
+      "characterId": "karl",
+      "intent": "time_ticking",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-karl-time-ticking-001.webm"
+    },
+    {
+      "id": "reaction-karl-teaching-001",
+      "characterId": "karl",
+      "intent": "teaching",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-karl-teaching-001.webm"
+    },
+    {
+      "id": "reaction-karl-signature-001",
+      "characterId": "karl",
+      "intent": "signature",
+      "loop": false,
+      "source": "docs/animations/candidates/signatures/karl-signature.webm"
+    },
+    {
+      "id": "reaction-toni-approval-001",
+      "characterId": "toni",
+      "intent": "approval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-toni-approval-001.webm"
+    },
+    {
+      "id": "reaction-toni-disapproval-001",
+      "characterId": "toni",
+      "intent": "disapproval",
+      "loop": false,
+      "source": "docs/animations/candidates/reactions/reaction-toni-disapproval-001.webm"
+    },
+    {
+      "id": "reaction-toni-time-ticking-001",
+      "characterId": "toni",
+      "intent": "time_ticking",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-toni-time-ticking-001.webm"
+    },
+    {
+      "id": "reaction-toni-teaching-001",
+      "characterId": "toni",
+      "intent": "teaching",
+      "loop": true,
+      "source": "docs/animations/candidates/reactions/reaction-toni-teaching-001.webm"
+    },
+    {
+      "id": "reaction-toni-signature-001",
+      "characterId": "toni",
+      "intent": "signature",
+      "loop": false,
+      "source": "docs/animations/candidates/signatures/toni-signature.webm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "rehearsal-vera-mira-001",
+      "mood": "triumphant",
+      "characters": [
+        "maestra-vera",
+        "mira"
+      ],
+      "source": "docs/animations/candidates/scenes/rehearsal-vera-mira-001.mp4"
+    },
+    {
+      "id": "technical-alex-ines-001",
+      "mood": "triumphant",
+      "characters": [
+        "alex",
+        "ines"
+      ],
+      "source": "docs/animations/candidates/scenes/technical-alex-ines-001.mp4"
+    },
+    {
+      "id": "dressing-room-toni-mira-001",
+      "mood": "triumphant",
+      "characters": [
+        "toni",
+        "mira"
+      ],
+      "source": "docs/animations/candidates/scenes/dressing-room-toni-mira-001.mp4"
+    },
+    {
+      "id": "stage-door-karl-vera-001",
+      "mood": "triumphant",
+      "characters": [
+        "karl",
+        "maestra-vera"
+      ],
+      "source": "docs/animations/candidates/scenes/stage-door-karl-vera-001.mp4"
+    },
+    {
+      "id": "balcony-klose-berger-001",
+      "mood": "triumphant",
+      "characters": [
+        "frau-klose",
+        "herr-berger"
+      ],
+      "source": "docs/animations/candidates/scenes/balcony-klose-berger-001.mp4"
+    },
+    {
+      "id": "performance-ben-frau-klose-002",
+      "mood": "comedic",
+      "characters": [
+        "ben",
+        "frau-klose"
+      ],
+      "source": "docs/animations/candidates/scenes/performance-ben-frau-klose-002.mp4"
+    },
+    {
+      "id": "meeting-nico-ines-001",
+      "mood": "comedic",
+      "characters": [
+        "nico",
+        "ines"
+      ],
+      "source": "docs/animations/candidates/scenes/meeting-nico-ines-001.mp4"
+    },
+    {
+      "id": "dinner-berger-karl-001",
+      "mood": "comedic",
+      "characters": [
+        "herr-berger",
+        "karl"
+      ],
+      "source": "docs/animations/candidates/scenes/dinner-berger-karl-001.mp4"
+    },
+    {
+      "id": "prompt-desk-alex-toni-001",
+      "mood": "comedic",
+      "characters": [
+        "alex",
+        "toni"
+      ],
+      "source": "docs/animations/candidates/scenes/prompt-desk-alex-toni-001.mp4"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "reaction-karl-approval-001",
+      "reason": "needs_revision in production review: mouth opens briefly"
+    },
+    {
+      "id": "reaction-ines-signature-001",
+      "reason": "off-model in review for app integration: face and hair shape differ from the reference, and the frown reads as cross rather than as her signature"
+    },
+    {
+      "id": "costume-fitting-ben-nico-001",
+      "reason": "needs_revision in production review: open mouth and crown rises again"
+    }
+  ]
+}

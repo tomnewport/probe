@@ -13,8 +13,10 @@ const cast: CastMember[] = [
   {
     characterId: 'karl',
     name: 'Karl',
+    role: 'Pförtner',
     speakerAliases: ['Pförtner'],
     voice: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
+    poses: ['neutral'],
     auditionLine: 'Guten Morgen!',
   },
 ]
@@ -28,6 +30,7 @@ const base: ContentBundle = {
   conversations: [{ id: 'c.a', speaker: 'Pförtner', prompt: 'Guten Morgen!', modelAnswers: ['Hallo.'] }],
   stories: [],
   scores: [],
+  lines: [],
   audio: [{ id: 'a.pf', file: 'audio/pf.mp3', source: 'tts', transcript: 'der Pförtner' }],
 }
 
