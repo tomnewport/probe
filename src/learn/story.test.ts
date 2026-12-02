@@ -129,6 +129,26 @@ describe('renderStoryLesson', () => {
     expect(playStory).toHaveBeenCalledWith({ audioId: 'audio.story.one', text: first.paragraphs.join(' ') })
   })
 
+  it('keeps the story audio playing between questions, stopping it only for the next story and at the end', () => {
+    const playStory = Object.assign(vi.fn(() => Promise.resolve()), { stop: vi.fn() })
+    const { onComplete } = render({ playStory })
+    buttonNamed('Listen').click()
+    playStory.stop.mockClear()
+    type('ten')
+    buttonNamed('Continue').click()
+    expect(q('.story-question .flashcards-progress')!.textContent).toBe('Question 2 of 2')
+    expect(playStory.stop).not.toHaveBeenCalled()
+    q<HTMLTextAreaElement>('textarea')!.value = 'Be punctual.'
+    q<HTMLFormElement>('form')!.requestSubmit()
+    buttonNamed('Understood').click()
+    expect(q('.story-title')!.textContent).toBe('Die zweite Probe')
+    expect(playStory.stop).toHaveBeenCalledTimes(1)
+    type('no')
+    buttonNamed('Continue').click()
+    expect(onComplete).toHaveBeenCalledTimes(1)
+    expect(playStory.stop).toHaveBeenCalledTimes(2)
+  })
+
   it('grades a short answer by the typed rules, then Continue moves to the next question', () => {
     const { answers } = render()
     expect(q('.story-question .flashcards-progress')!.textContent).toBe('Question 1 of 2')

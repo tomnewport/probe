@@ -207,12 +207,15 @@ export function renderStoryLesson(container: HTMLElement, opts: StoryLessonOptio
       const count = el('p', 'flashcards-progress', `Question ${index + 1} of ${story.questions.length}`)
       questions.replaceChildren(count)
       const next = () => {
-        playStory?.stop?.()
         if (index + 1 < story.questions.length) {
+          // Same story: let the clip keep playing while the learner answers.
           ask(index + 1)
           questions.querySelector<HTMLElement>('input, textarea')?.focus()
-        } else if (storyIndex + 1 < opts.stories.length) showStory(storyIndex + 1)
-        else finish()
+        } else {
+          playStory?.stop?.()
+          if (storyIndex + 1 < opts.stories.length) showStory(storyIndex + 1)
+          else finish()
+        }
       }
       if (question.kind === 'short') askShort(question, index, next)
       else askOpen(question, index, next)
