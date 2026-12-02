@@ -1,0 +1,26 @@
+{
+  "openingImage": {
+    "model": "nano-banana-pro",
+    "count": 1,
+    "ratio": "1:1",
+    "imageSize": "1K",
+    "outputFormat": "png",
+    "referenceImages": [
+      {
+        "tag": "actor1",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/ben-neutral.png"
+      },
+      {
+        "tag": "actor2",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/alex-neutral.png"
+      },
+      {
+        "tag": "style",
+        "taskId": "a352a05a-9a66-4d11-bd24-583b6f76b42e"
+      }
+    ],
+    "promptText": "Create one square 1:1 opening illustration for a fictional Instagram-style Probe learning post. Use the actor references for exact faces, identities, hair, skin tones, clothes and props. @style is ONLY a reference for the approved flat block-colour cartoon drawing treatment, linework, palette, proportions and readable silhouettes. Do not copy its people or stage into an unrelated scene. @actor1 is Ben. - Broad, round middle-aged man; fair peach skin, short ginger hair and a large rounded ginger beard.\n- Mustard jumper, cobalt trousers and cream casual shoes with charcoal trim.\n- Signature prop: absurdly large, lightweight opera crown with plum panels and simple gold trim. Personality: Gentle, dependable and amused by theatrical excess. Ben has an imposing stage voice and an unusually soft everyday manner. He lends a pencil, remembers a colleague's first night and never quite gets used to the size of his royal headgear.\n@actor2 is Alex. - Stocky, rounded build; medium brown skin, short dark curls and a mustard beanie.\n- Charcoal headset and shirt, teal overalls with grey buckles, tool pocket and charcoal work boots.\n- Signature prop: coiled coral cable with dark plug; a mustard-handled tool sits in the pocket. Personality: Practical, patient and magnificently unflappable. Alex notices problems early, fixes them quietly and has an exceptionally dry sense of humour. Their smallest thumbs-up carries the weight of an entire technical department.\nFormat: backstage_goof_off. Scene: Ben wrestles with an oversized suitcase beside a table. Alex watches patiently. The crown provides a small visual joke. Do not move scenery into a character.\nExactly two principal characters in a clear medium two-shot: @actor1 at SCREEN LEFT, @actor2 at SCREEN RIGHT. Both faces and mouths remain unobscured, in natural three-quarter view as they look at each other. Keep their identifying props simple and distinct.\nPreserve the established chunky graphic style, clean charcoal outlines, warm restrained illustrated lighting and expressive faces. Natural resting mouth shapes, ready for later speaking animation. Compose the initial moment before the main exchange and leave room for small gestures. A coherent context-appropriate environment fills the square. No captions, text, logos, labels, speech bubbles, floating symbols, phone interface, duplicate characters or extra principal people. Do not render readable numbers or notation that reveal quiz answers. No photorealism, painterly texture or 3D rendering.",
+    "rationale": "Create the square opening composition for approved Probe post 7 with the pilot's accepted style and canonical cast.",
+    "taskId": "bf68f701-ee27-46be-a48e-3015c7ef609b"
+  }
+}
