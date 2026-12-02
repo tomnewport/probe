@@ -2,6 +2,16 @@
 
 This is the handoff for [PR #130](https://github.com/tomnewport/probe/pull/130), branch `art/feed-pilot-01`. If the PR is unmerged, fetch these files with that exact branch ref: GitHub code search normally indexes main and will miss them.
 
+## Latest checkpoint — 2 December 2026
+
+**10 square MP4s are committed: the approved pilot plus 9 new review candidates. All generation tasks are finished.**
+
+- Finished posts: 1, 2, 3, 4, 6, 7, 10, 12, 14, 20.
+- Audio-ready, unrendered posts: 5, 8, 9, 11, 13, 15, 16, 17, 18, 19. Their raw WAVs and cast assignments are saved; use the assembly helper to recreate masters without another GCP call.
+- The additional batch used **3120 Runway credits**, leaving **33**. No model/resolution changes or credit purchase were made.
+- The remaining ten posts would cost approximately 3980 credits at the observed settings; check live availability/pricing and user budget before a future batch.
+- Start with the review gallery below. Full definitions, prompts, source audio, timings, provenance and finishing scripts are included in this PR.
+
 ## Current brief
 
 - The intended feed has 100 prerecorded posts. This batch is **20 total**, including the approved pilot; 19 more were requested.
@@ -47,4 +57,4 @@ A successful render is a candidate, not automatic user approval. Keep generation
 | 14 | @ben | [MP4](posts/14/video.mp4) | Ready for review |
 | 20 | @maestra_vera | [MP4](posts/20/video.mp4) | Ready for review |
 
-See batch-status.json for in-flight tasks and the audio-ready queue.
+[Ready-media manifest](media-manifest.json) · [Measured audio/cost plan](audio-plan.json) · [Live state](batch-status.json)

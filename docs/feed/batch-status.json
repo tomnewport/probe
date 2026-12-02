@@ -28,7 +28,9 @@
     "plannedCredits": 3120,
     "expectedRemainder": 33,
     "actualRemainingAfterSubmission": 33,
-    "furtherGeneration": "Stop: current batch exhausts the authorized usable balance at unchanged settings"
+    "furtherGeneration": "Stop: current batch exhausts the authorized usable balance at unchanged settings",
+    "actualBatchSpend": 3120,
+    "estimatedCostOfDeferredAtObservedSettings": 3980
   },
   "posts": [
     {
@@ -265,5 +267,44 @@
     "posts": "2-20",
     "assembled": true,
     "durationPlanPath": "audio-plan.json"
-  }
+  },
+  "status": "current_credit_budget_completed",
+  "completedNumbers": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    10,
+    12,
+    14,
+    20
+  ],
+  "deferredNumbers": [
+    5,
+    8,
+    9,
+    11,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "inFlightTasks": [],
+  "summary": {
+    "plannedPosts": 20,
+    "finishedVideos": 10,
+    "newVideosThisBatch": 9,
+    "audioReadyDeferredPosts": 10,
+    "inFlight": 0
+  },
+  "nextActions": [
+    "Review the nine new candidates and record any requested revisions; the pilot's visual direction is already user-approved.",
+    "All paid tasks in this batch have completed. Reuse committed MP4s and recorded task IDs; do not regenerate them by default.",
+    "The ten unrendered posts have raw assigned-voice WAVs committed. A future authorized credit balance can fund their frames/videos at the same settings.",
+    "Keep using the PR branch for file reads until merged. The feed UI remains separate from this media PR."
+  ]
 }
