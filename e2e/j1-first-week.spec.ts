@@ -54,10 +54,25 @@ test('1. First open: Today offers a goal, the first lesson, a Speed drill and re
   await expect(card('Reviews')).toBeVisible()
 })
 
-test('2. #133 Start on the Learn card opens the lesson’s exercises', async () => {
+test('2. #133 #110 Start on the Learn card opens the lesson: a short scene, then its exercises', async () => {
   await card('Learn').getByRole('link', { name: 'Start: At the stage door' }).click()
   await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.vocab$/)
   await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
+
+  // Karl greets Mira at the stage door: tap through the lines, with the English on request.
+  const scene = main().getByRole('region', { name: 'Scene' })
+  await expect(scene).toBeVisible()
+  await expect(scene.getByRole('img', { name: 'Karl, action pose' })).toBeVisible()
+  await expect(scene.getByRole('img', { name: 'Mira, neutral pose' })).toBeVisible()
+  await expect(scene.getByText('Karl · Pförtner', { exact: true })).toBeVisible()
+  await scene.getByRole('button', { name: 'Show English' }).click()
+  await expect(scene.getByText(/^Good morning!/)).toBeVisible()
+  for (let line = 0; line < 4 && (await scene.getByRole('button', { name: 'Next' }).isVisible()); line++) {
+    await scene.getByRole('button', { name: 'Next' }).click()
+  }
+  await scene.getByRole('button', { name: 'Continue' }).click()
+  await expect(scene).toHaveCount(0)
+
   await expect(main().getByRole('group', { name: 'Choose the English' })).toBeVisible()
 })
 

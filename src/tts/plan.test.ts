@@ -236,3 +236,49 @@ describe('generatedManifest', () => {
     expect(m.settings.encoder).toMatchObject({ channels: 1, bitrate: '48k', loudnorm: 'I=-16:TP=-2:LRA=11' })
   })
 })
+
+describe('scene lines', () => {
+  const withScenes: ContentBundle = {
+    ...bundle,
+    lessons: [
+      {
+        ...bundle.lessons[0],
+        scene: {
+          characters: [
+            { characterId: 'karl', pose: 'neutral' },
+            { characterId: 'maestra-vera', pose: 'action' },
+          ],
+          lines: [
+            { characterId: 'karl', de: 'Guten Morgen!', en: 'Good morning!' },
+            { characterId: 'maestra-vera', de: 'Morgen, Karl.', en: 'Morning, Karl.', audioId: 'a.scene' },
+            { characterId: 'maestra-vera', de: 'Bis später.', en: 'See you later.', audioId: 'a.rec' },
+          ],
+        },
+      },
+      bundle.lessons[1],
+    ],
+    audio: [...bundle.audio, { id: 'a.scene', file: 'audio/scene.mp3', source: 'tts' }],
+  }
+
+  it('gets a clip in the speaking character’s voice, unless it has recorded audio', () => {
+    const plan = planClips(withScenes, cast)
+    expect(plan.clips.find((c) => c.target === 'scene:l.v:0')).toMatchObject({
+      audioId: 'tts.l.v.scene.1',
+      text: 'Guten Morgen!',
+      characterId: 'karl',
+      voice: { name: KARL },
+    })
+    // An authored tts record without a transcript speaks the line's German, in its speaker's voice.
+    expect(plan.clips.find((c) => c.target === 'audio:a.scene')).toMatchObject({ text: 'Morgen, Karl.', characterId: 'maestra-vera' })
+    expect(plan.clips.some((c) => c.target === 'scene:l.v:1' || c.target === 'scene:l.v:2')).toBe(false)
+  })
+
+  it('attaches a generated clip to its line', () => {
+    const plan = planClips(withScenes, cast)
+    const out = applyGeneratedAudio(withScenes, plan, () => true)
+    expect(out.lessons[0].scene?.lines.map((l) => l.audioId)).toEqual(['tts.l.v.scene.1', 'a.scene', 'a.rec'])
+    expect(out.audio).toContainEqual(expect.objectContaining({ id: 'tts.l.v.scene.1', source: 'tts', transcript: 'Guten Morgen!' }))
+    // The authored bundle is untouched.
+    expect(withScenes.lessons[0].scene?.lines[0].audioId).toBeUndefined()
+  })
+})

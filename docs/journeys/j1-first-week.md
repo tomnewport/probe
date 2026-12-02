@@ -11,7 +11,7 @@
 | # | The learner… | …and sees | Delivered by |
 | --- | --- | --- | --- |
 | 1 | Opens the app for the first time | Today, with today's goal, a Learn card offering the first lesson (Ankommen · "At the stage door"), a Speed drill card and a Reviews card. No errors. | #14, #20, #21 ✅ |
-| 2 | Taps Start on the Learn card | The lesson's exercises, not a placeholder: a "New word" card for each unseen word, then typed cards | #119 ✅ turned on by #133 ✅ |
+| 2 | Taps Start on the Learn card | A short scene first (Karl greets Mira at the stage door: tap through the lines, English on request, or skip it), then the lesson's exercises, not a placeholder: a "New word" card for each unseen word, then typed cards | #119 ✅ turned on by #133 ✅; scene #110 |
 | 3 | Works through every card, including some wrong answers | Wrong answers show the right one and come back later; the lesson ends when every card is right | #23, #24, #26 ✅ wired by #119 ✅ |
 | 4 | Finishes the lesson | The checkpoint: "Lesson complete", today's goal moved on, and the next lesson ("Signing in") offered | #57 ✅ wired by #119 ✅ |
 | 5 | Taps the next lesson, then goes back to Today | The conversation lesson starts. Today now offers "Signing in" and the goal shows one lesson done; the Syllabus shows 1 of 8 Ankommen lessons done | #119 ✅ turned on by #133 ✅ |

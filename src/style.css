@@ -137,14 +137,15 @@ button,
 .pattern-start,
 .listening-drill-continue,
 .place-drill-continue,
-.conversation-send {
+.conversation-send,
+.scene-next {
   border: 2px solid var(--wine);
   background: var(--wine);
   color: var(--on-wine);
   font-weight: 700;
 }
 :is(.today-action, .checkpoint-action, .minigame-play, .flashcards-continue, .pattern-start,
-  .listening-drill-continue, .place-drill-continue, .conversation-send):hover {
+  .listening-drill-continue, .place-drill-continue, .conversation-send, .scene-next):hover {
   background: var(--wine2);
   border-color: var(--wine2);
 }
@@ -553,6 +554,50 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 }
 @media (prefers-reduced-motion: reduce) {
   .checkpoint { animation: none; }
+}
+
+/* Character scenes (before an exercise). The entrance is skipped under reduced motion. */
+.scene { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+.scene-stage { display: flex; justify-content: center; align-items: flex-end; gap: 0.5rem; cursor: pointer; }
+.scene-character { flex: 1 1 0; min-width: 0; max-width: 16rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.scene-character .character-img { width: auto; height: auto; max-width: 100%; max-height: 14rem; }
+.scene-character[data-speaking='false'] .character-img { opacity: 0.75; }
+.scene-bubble-slot { width: 100%; min-height: 0; }
+.scene-bubble {
+  position: relative;
+  background: var(--card);
+  border: 2px solid var(--wine);
+  border-radius: 1rem;
+  padding: 0.5rem 0.75rem;
+  cursor: auto;
+}
+/* The tail points down at the speaker. */
+.scene-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.6rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--card);
+  border-right: 2px solid var(--wine);
+  border-bottom: 2px solid var(--wine);
+  transform: translateX(-50%) rotate(45deg);
+}
+.scene-speaker { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.scene-line { margin: 0.25rem 0; font-family: var(--font-serif); font-size: 1.25rem; overflow-wrap: anywhere; }
+.scene-english { margin: 0.25rem 0 0; color: var(--muted); }
+.scene-reveal { min-height: 44px; padding: 0 0.75rem; font-size: 0.875rem; }
+.scene-progress { margin: 0; color: var(--muted); font-size: 0.875rem; text-align: center; }
+.scene-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.scene-animate .scene-character { animation: scene-in 400ms ease-out both; }
+.scene-animate .scene-character + .scene-character { animation-delay: 120ms; }
+@keyframes scene-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-animate .scene-character { animation: none; }
 }
 
 /* Find the place (score drill) */

@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "tracks": [
     {
       "id": "ankommen",
@@ -65,7 +65,30 @@
       ],
       "nativeCheck": {
         "status": "pending",
-        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Includes the scene of Karl greeting Mira at the stage door, whose German needs the same check."
+      },
+      "scene": {
+        "characters": [
+          { "characterId": "karl", "pose": "action" },
+          { "characterId": "mira", "pose": "neutral" }
+        ],
+        "lines": [
+          {
+            "characterId": "karl",
+            "de": "Guten Morgen! Sie sind bestimmt neu hier, oder?",
+            "en": "Good morning! You must be new here, right?"
+          },
+          {
+            "characterId": "mira",
+            "de": "Ja, ich bin Mira, die neue Sopranistin. Heute ist meine erste Probe.",
+            "en": "Yes, I’m Mira, the new soprano. Today is my first rehearsal."
+          },
+          {
+            "characterId": "karl",
+            "de": "Herzlich willkommen! Tragen Sie sich bitte hier ein, dann bekommen Sie Ihren Hausausweis.",
+            "en": "Welcome! Please sign in here, then you’ll get your house pass."
+          }
+        ]
       }
     },
     {

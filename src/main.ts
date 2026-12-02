@@ -6,7 +6,7 @@ import type { PackManifest } from './content/packs'
 import type { ContentBundle } from './content/schema'
 import { bindFeedbackToggles, browserFeedbackEnvironment, createFeedback, createFeedbackSettings } from './feedback/feedback'
 import { openLearnerRepository } from './learner/idb'
-import type { Cast } from './content/cast'
+import type { SceneCast } from './learn/scene'
 import { createMediaRecorder } from './learn/conversation'
 import { createRewards } from './progress/checkpoint'
 import { mountSpeed } from './minigames/speed'
@@ -38,9 +38,9 @@ const repo = openLearnerRepository()
 const feedbackSettings = createFeedbackSettings(repo)
 const feedback = createFeedback(browserFeedbackEnvironment(window), feedbackSettings.get)
 
-// The cast (precached with the content), for speaker names in conversations.
+// The cast (precached with the content), for speaker names in conversations and scenes, and pose images.
 const cast = fetch(`${base}content/cast.json`)
-  .then((response) => (response.ok ? (response.json() as Promise<Cast>) : undefined))
+  .then((response) => (response.ok ? (response.json() as Promise<SceneCast>) : undefined))
   .catch(() => undefined)
 
 // Spoken conversation replies, in lessons and reviews.
@@ -52,7 +52,14 @@ const syllabus = mountSyllabus({
   win: window,
   content,
   repo,
-  lessons: { base, recorder, cast, rewards: createRewards(feedback) },
+  lessons: {
+    base,
+    recorder,
+    cast,
+    rewards: createRewards(feedback),
+    // Scene lines follow the Sound setting, once the stored value has loaded.
+    soundOn: () => feedbackSettings.ready.then(() => feedbackSettings.get().sound),
+  },
 })
 
 // Today: the goal, the next Learn lesson, a Speed drill and the reviews due.

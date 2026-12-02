@@ -204,3 +204,60 @@ describe('content schema', () => {
     ])
   })
 })
+
+describe('scenes', () => {
+  const scene = (): NonNullable<ContentBundle['lessons'][0]['scene']> => ({
+    characters: [
+      { characterId: 'karl', pose: 'neutral' },
+      { characterId: 'mira', pose: 'action' },
+    ],
+    lines: [
+      { characterId: 'karl', de: 'Guten Morgen!', en: 'Good morning!', audioId: 'audio.call' },
+      { characterId: 'mira', de: 'Guten Morgen!', en: 'Good morning!' },
+    ],
+  })
+
+  it('may be carried by a lesson, a grammar pattern or a conversation prompt', () => {
+    const bundle = validBundle()
+    bundle.lessons[0].scene = scene()
+    bundle.grammar[0].scene = scene()
+    bundle.conversations[0].scene = scene()
+    expect(validateContent(bundle).ok).toBe(true)
+  })
+
+  it('has one or two characters and 1–4 lines', () => {
+    expect(errorsFor((b) => (b.lessons[0].scene = { ...scene(), characters: [] }))).toContainEqual(expect.stringMatching(/^lessons\.0\.scene\.characters:/))
+    expect(
+      errorsFor((b) => (b.lessons[0].scene = { ...scene(), characters: [...scene().characters, { characterId: 'ines', pose: 'reward' }] })),
+    ).toEqual([expect.stringMatching(/^lessons\.0\.scene\.characters:/)])
+    expect(errorsFor((b) => (b.lessons[0].scene = { ...scene(), lines: [] }))).toEqual([expect.stringMatching(/^lessons\.0\.scene\.lines:/)])
+    const five = Array.from({ length: 5 }, () => scene().lines[1])
+    expect(errorsFor((b) => (b.lessons[0].scene = { ...scene(), lines: five }))).toEqual([expect.stringMatching(/^lessons\.0\.scene\.lines:/)])
+    expect(errorsFor((b) => (b.lessons[0].scene = { ...scene(), lines: five.slice(0, 4) }))).toEqual([])
+  })
+
+  it('rejects an unknown pose', () => {
+    const bad = scene()
+    ;(bad.characters[0] as { pose: string }).pose = 'waving'
+    expect(errorsFor((b) => (b.lessons[0].scene = bad))).toEqual([expect.stringMatching(/^lessons\.0\.scene\.characters\.0\.pose:/)])
+  })
+
+  it('needs each line spoken by one of the scene’s characters, each listed once', () => {
+    const stranger = scene()
+    stranger.lines[1].characterId = 'ines'
+    expect(errorsFor((b) => (b.grammar[0].scene = stranger))).toEqual([
+      expect.stringMatching(/^grammar\.0\.scene\.lines\.1\.characterId: "ines" speaks but is not one of the scene's characters/),
+    ])
+    const twice = scene()
+    twice.characters[1].characterId = 'karl'
+    expect(errorsFor((b) => (b.conversations[0].scene = { ...twice, lines: [twice.lines[0]] }))).toEqual([
+      expect.stringMatching(/^conversations\.0\.scene\.characters\.1\.characterId: "karl" is in the scene twice/),
+    ])
+  })
+
+  it('requires a line’s audioId to name an audio record', () => {
+    const bad = scene()
+    bad.lines[0].audioId = 'vocab.takt'
+    expect(errorsFor((b) => (b.lessons[0].scene = bad))).toEqual(['lessons.0.scene.lines.0.audioId: "vocab.takt" is in vocab, expected audio'])
+  })
+})

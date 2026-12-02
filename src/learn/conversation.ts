@@ -5,7 +5,7 @@
  * choice of reply picks the next prompt.
  */
 import { speakerLabel, type Cast } from '../content/cast'
-import { MODEL_ANSWERS, type AudioClip, type ConversationNode } from '../content/schema'
+import { MODEL_ANSWERS, type AudioClip, type ConversationNode, type Scene } from '../content/schema'
 import { contentUrl } from '../content/packs'
 
 /** The learner's self-grade for one reply. */
@@ -171,6 +171,11 @@ export interface ConversationOptions {
   playPrompt?: PlayPrompt
   /** Records spoken replies; `undefined` (the default) offers typed replies only. */
   recorder?: Recorder
+  /**
+   * Plays a prompt's scene (if it has one) into the card before the prompt is asked, resolving
+   * when the scene ends. Without it, scenes are not shown.
+   */
+  playScene?: (scene: Scene, card: HTMLElement) => Promise<unknown>
   /** Called once per prompt, when the learner grades their reply. */
   onAnswer?: (answer: ConversationAnswer) => void
   /** Called once, after the last prompt (one without authored replies) is graded. */
@@ -248,6 +253,16 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
   return conversation
 
   function ask(node: ConversationNode) {
+    if (node.scene && opts.playScene) {
+      root.dataset.phase = 'scene'
+      card.replaceChildren()
+      void opts.playScene(node.scene, card).then(() => askNow(node))
+      return
+    }
+    askNow(node)
+  }
+
+  function askNow(node: ConversationNode) {
     if (recordingUrl !== undefined) revokeObjectUrl(recordingUrl)
     recordingUrl = undefined
     conversation.path.push(node.id)
