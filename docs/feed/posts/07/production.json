@@ -1,7 +1,7 @@
 {
   "id": "feed-post-07",
   "number": 7,
-  "status": "video_generating",
+  "status": "completed_needs_user_review",
   "ratio": "1:1",
   "username": "alex",
   "caption": "Auch königliches Gepäck muss irgendwohin. 🧳 #HinterDenKulissen",
@@ -11,5 +11,22 @@
   "durationSeconds": 11.26,
   "requestedVideoSeconds": 12,
   "imageReview": "Canonical cast, style, scene and readable faces checked before animation",
-  "finalAudioPlan": "Remux the original assigned-voice dialogue-master.wav after rendering"
+  "finalAudioPlan": "Remux the original assigned-voice dialogue-master.wav after rendering",
+  "video": "video.mp4",
+  "technicalChecks": {
+    "number": 7,
+    "file": "video.mp4",
+    "bytes": 1215476,
+    "gitBlobSha": "74a9b3dadf8b423a4ffa3da60f36a232e626c7f7",
+    "width": 960,
+    "height": 960,
+    "durationSeconds": 12.042,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sampleRate": 24000,
+    "channels": 1,
+    "audioSource": "Original assigned GCP dialogue, normalized with project settings; generated soundtrack replaced",
+    "encoding": "H.264 CRF20 slow, yuv420p, AAC96k mono24k, faststart"
+  },
+  "visualReview": "Sampled frames inspected for identity, scene stability and conversational performance. Complete user playback review and precise phoneme alignment remain separate."
 }
