@@ -67,14 +67,15 @@
     {
       "number": 4,
       "id": "feed-post-04",
-      "status": "video_generating",
+      "status": "completed_needs_user_review",
       "basePath": "docs/feed/posts/04",
       "audioStatus": "assembled",
       "openingTaskId": "f50ce615-616e-46fc-b951-f8f7e7450cbb",
       "videoDurationSeconds": 11,
       "selectedForCurrentBudget": true,
       "videoTaskId": "499a4dc6-bb6d-4581-bb8e-c55b37f99e0d",
-      "imageReviewed": true
+      "imageReviewed": true,
+      "video": "docs/feed/posts/04/video.mp4"
     },
     {
       "number": 5,
