@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, statSync } from 'node:fs'
 import { dirname, relative, resolve, isAbsolute } from 'node:path'
 import { defaultCastDir, loadContentFile } from './validate'
-import { buildPackManifest, contentUrl } from './packs'
+import { buildPackManifest, contentUrl, withAvailableAudio } from './packs'
 import { appCast, loadCast } from '../tts/cast'
 import { applyGeneratedAudio, FALLBACK_VOICES, planClips } from '../tts/plan'
 import { ScoreMap } from '../score/map'
@@ -66,8 +66,11 @@ export function collectContentOutput(file: string, castDir = defaultCastDir(file
     const path = resolveContentFile(root, clip.file)
     if (isFile(path)) audioPaths.set(contentUrl(clip.file), path!)
   }
+  // The app's bundle only lists clips that are emitted, so a clip whose file is missing is
+  // spoken with speech synthesis rather than requested (and failing) online or offline.
+  const emitted = withAvailableAudio(bundle, (f) => audioPaths.has(contentUrl(f)))
   const json = new Map<string, string>([
-    ['content/bundle.json', JSON.stringify(bundle)],
+    ['content/bundle.json', JSON.stringify(emitted)],
     ['content/packs.json', JSON.stringify(manifest)],
   ])
   // Engraved score excerpts (SVG + bar/beat map) are small and precached with the content.

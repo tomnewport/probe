@@ -61,8 +61,20 @@ async function buildOutput() {
 describe('vite build with the content output plugin', async () => {
   const { assets, warnings } = await buildOutput()
 
-  it('emits the content bundle', () => {
-    expect(JSON.parse(String(assets.get('content/bundle.json')))).toEqual(bundle)
+  it('emits the content bundle, listing only the audio clips that are in the build', () => {
+    const { vocab: [takt, ton, buehne], ...rest } = bundle
+    const { audioId: _ton, ...tonWithoutAudio } = ton
+    const { audioId: _buehne, ...buehneWithoutAudio } = buehne
+    expect(JSON.parse(String(assets.get('content/bundle.json')))).toEqual({
+      ...rest,
+      vocab: [takt, tonWithoutAudio, buehneWithoutAudio],
+      audio: [bundle.audio[0], bundle.audio[1]],
+    })
+  })
+
+  it('references no audio file that the build does not emit, so none is requested and fails', () => {
+    const emitted = JSON.parse(String(assets.get('content/bundle.json')))
+    for (const clip of emitted.audio) expect(assets.has(`content/${clip.file}`)).toBe(true)
   })
 
   it('emits a pack manifest with download sizes', () => {
