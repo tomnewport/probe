@@ -1,5 +1,6 @@
 import type { ContentBundle, LessonType } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
+import { playLesson, type LessonContent, type LessonRepository, type LessonServices, type LessonSession } from '../learn/lesson-player'
 import { setLessonActive } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
 import { pageTitle } from '../shell/shell'
@@ -20,8 +21,12 @@ export interface SyllabusOptions {
   /** The element inside the Syllabus screen, below its `h1`, that the views render into. */
   root: HTMLElement
   win: Pick<NavWindow, 'location' | 'addEventListener'>
-  content: Promise<SyllabusContent>
-  repo: Promise<SyllabusRepository>
+  /** The content bundle: the syllabus, and the records a lesson's exercises are made of. */
+  content: Promise<LessonContent>
+  /** Progress for the syllabus; attempts, reviews and settings for lessons and the checkpoint. */
+  repo: Promise<LessonRepository>
+  /** Audio, recording and rewards for lessons. */
+  lessons?: LessonServices
 }
 
 export interface Syllabus {
@@ -61,9 +66,15 @@ export const routeHash = (id: string) => `#/${SCREEN}/${encodeURIComponent(id)}`
  * view, focus moves to the new view's heading, and the document title names the
  * track or lesson so each history entry can be told apart.
  */
-export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Syllabus {
+export function mountSyllabus({ root, win, content, repo, lessons = {} }: SyllabusOptions): Syllabus {
   const doc = root.ownerDocument
   let token = 0
+  // The lesson being played, if a lesson view is shown.
+  let session: LessonSession | null = null
+  const endSession = () => {
+    session?.dispose()
+    session = null
+  }
   let focusPending = false
   let renderedHash: string | null = null
 
@@ -144,17 +155,30 @@ export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Sy
     return h2
   }
 
-  const lessonView = (t: TrackSummary, { lesson }: LessonSummary, position: number) => {
+  const lessonView = (t: TrackSummary, { lesson }: LessonSummary, position: number, bundle: LessonContent, learner: LessonRepository) => {
     const h2 = heading(lesson.title)
     const items = lesson.itemIds.length
+    const exercises = el('div', undefined, 'lesson-exercises')
     root.replaceChildren(
       para(link(routeHash(t.track.id), t.track.title, 'syllabus-up')),
       h2,
       el('p', `Lesson ${position} of ${t.total} · ${typeLabel[lesson.type]} · ${items} ${items === 1 ? 'item' : 'items'}`),
-      el('p', 'The exercises for this lesson aren’t available yet.'),
+      exercises,
     )
     setTitle(lesson.title)
-    return h2
+    const current = playLesson({
+      ...lessons,
+      root: exercises,
+      lesson,
+      content: bundle,
+      repo: learner,
+      // The lesson is over: nothing to interrupt on the checkpoint.
+      onComplete: () => {
+        if (session === current) setLessonActive(false)
+      },
+    })
+    session = current
+    return { h2, ready: current.ready }
   }
 
   async function render(focus: boolean): Promise<void> {
@@ -163,6 +187,7 @@ export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Sy
     renderedHash = win.location.hash
     let target: HTMLElement | null
     let inLesson = false
+    endSession()
     try {
       const [bundle, learner] = await Promise.all([content, repo])
       const progress = await learner.listProgress()
@@ -175,12 +200,15 @@ export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Sy
         route.lesson.status = 'started'
       }
       inLesson = route.view === 'lesson'
-      target =
-        route.view === 'tracks'
-          ? tracksView(summary)
-          : route.view === 'track'
-            ? trackView(route.track)
-            : lessonView(route.track, route.lesson, route.position)
+      if (route.view === 'lesson') {
+        const view = lessonView(route.track, route.lesson, route.position, bundle, learner)
+        target = view.h2
+        // Focus the heading once the first exercise is on screen, so it doesn't take focus after.
+        await view.ready
+        if (mine !== token) return
+      } else {
+        target = route.view === 'tracks' ? tracksView(summary) : trackView(route.track)
+      }
     } catch {
       if (mine !== token) return
       root.replaceChildren(el('p', 'The syllabus is unavailable right now.'))
@@ -213,6 +241,7 @@ export function mountSyllabus({ root, win, content, repo }: SyllabusOptions): Sy
       token++
       focusPending = false
       renderedHash = null
+      endSession()
       setLessonActive(false)
       return Promise.resolve()
     },

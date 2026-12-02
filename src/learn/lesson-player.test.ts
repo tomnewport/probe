@@ -1,0 +1,296 @@
+// @vitest-environment happy-dom
+import 'fake-indexeddb/auto'
+import { IDBFactory } from 'fake-indexeddb'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { ContentBundle, Lesson } from '../content/schema'
+import { openLearnerRepository } from '../learner/idb'
+import type { LearnerRepository } from '../learner/repository'
+import { DAY_MS } from '../learner/scheduler'
+import {
+  conversationAttempt,
+  flashcardAttempt,
+  lessonFlow,
+  NOT_AVAILABLE,
+  playLesson,
+  STORY_COMING_SOON,
+  variationAttempt,
+  type LessonContent,
+} from './lesson-player'
+
+const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
+const lessonById = (id: string) => bundle.lessons.find((l) => l.id === id)!
+const lessonOfType = (type: Lesson['type']) => bundle.lessons.find((l) => l.type === type)!
+
+// Noon on 1 Dec 2026.
+const NOW = new Date(2026, 11, 1, 12).getTime()
+
+const settle = async () => {
+  for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0))
+}
+
+describe('lessonFlow', () => {
+  it('runs flashcards over the lesson’s vocab items, in lesson order', () => {
+    const lesson = lessonOfType('vocab')
+    const flow = lessonFlow(lesson, bundle)
+    expect(flow.kind).toBe('vocab')
+    if (flow.kind === 'vocab') expect(flow.items.map((i) => i.id)).toEqual(lesson.itemIds)
+  })
+
+  it('runs the pattern-variation lesson for a grammar lesson’s pattern', () => {
+    const lesson = lessonOfType('grammar')
+    const flow = lessonFlow(lesson, bundle)
+    expect(flow).toMatchObject({ kind: 'grammar', pattern: { id: lesson.itemIds[0] } })
+  })
+
+  it('runs the conversation tree from a conversation lesson’s first node', () => {
+    const lesson = lessonOfType('conversation')
+    expect(lessonFlow(lesson, bundle)).toMatchObject({ kind: 'conversation', startId: lesson.itemIds[0] })
+  })
+
+  it('says stories are coming soon', () => {
+    expect(lessonFlow(lessonOfType('story'), bundle)).toEqual({ kind: 'unavailable', message: STORY_COMING_SOON })
+  })
+
+  it('has no exercises when the lesson’s records are missing, or for score lessons', () => {
+    for (const type of ['vocab', 'grammar', 'conversation', 'score'] as const) {
+      expect(lessonFlow({ id: 'x.1', title: 'X', type, itemIds: ['missing'] }, bundle)).toEqual({
+        kind: 'unavailable',
+        message: NOT_AVAILABLE,
+      })
+    }
+  })
+})
+
+describe('answers as attempts', () => {
+  const result = (outcome: 'correct' | 'wrong' | 'revealed') => ({ outcome, input: 'x', answer: 'y', responseMs: 1200 })
+
+  it('stores flashcards by direction and first exposure separately, on the card id', () => {
+    const typed = {
+      kind: 'typed',
+      id: 'v.a:en-de',
+      itemId: 'v.a',
+      direction: 'en-de',
+      prompt: 'a',
+      accepted: ['b'],
+      promptLang: 'en',
+      answerLang: 'de',
+    } as const
+    expect(flashcardAttempt({ card: typed, result: result('correct') }, NOW)).toEqual({
+      cardId: 'v.a:en-de',
+      attempt: { itemId: 'v.a', exerciseType: 'flashcard-en-de', correct: true, answer: 'x', responseMs: 1200, at: NOW },
+    })
+    const intro = { kind: 'intro', id: 'v.a:intro', itemId: 'v.a', prompt: 'a', options: ['b'], answer: 'b' } as const
+    expect(flashcardAttempt({ card: intro, result: result('wrong') }, NOW)).toMatchObject({
+      cardId: 'v.a:intro',
+      attempt: { exerciseType: 'first-exposure', correct: false },
+    })
+  })
+
+  it('stores pattern variations on their variation card', () => {
+    const card = { kind: 'variation', id: 'g.p:one', itemId: 'g.p', prompt: 'p', accepted: ['a'] } as const
+    expect(variationAttempt({ card, result: result('revealed') }, NOW)).toEqual({
+      cardId: 'g.p:one',
+      attempt: { itemId: 'g.p', exerciseType: 'pattern-variation', correct: false, answer: 'x', responseMs: 1200, at: NOW },
+    })
+  })
+
+  it('stores self-graded conversation replies on the node; only Missed is wrong', () => {
+    const node = bundle.conversations[0]
+    const typed = { kind: 'typed', text: 'Hallo' } as const
+    expect(conversationAttempt({ node, reply: typed, grade: 'understood', responseMs: 900 }, NOW)).toEqual({
+      cardId: node.id,
+      attempt: { itemId: node.id, exerciseType: 'conversation', correct: true, answer: 'Hallo', responseMs: 900, at: NOW },
+    })
+    const spoken = { kind: 'spoken', audio: new Blob() } as const
+    const missed = conversationAttempt({ node, reply: spoken, grade: 'missed', responseMs: 900 }, NOW)
+    expect(missed.attempt.correct).toBe(false)
+    expect(missed.attempt).not.toHaveProperty('answer')
+  })
+})
+
+describe('playLesson', () => {
+  let repo: LearnerRepository
+  let root: HTMLElement
+  let n = 0
+  beforeEach(async () => {
+    document.body.innerHTML = '<div id="lesson"></div>'
+    root = document.getElementById('lesson')!
+    repo = await openLearnerRepository({ factory: new IDBFactory(), now: () => NOW, newId: () => `id-${++n}` })
+  })
+
+  const input = () => root.querySelector('input') as HTMLInputElement
+  const prompt = () => root.querySelector('.flashcards-prompt')?.textContent ?? ''
+  /** Types an answer a key at a time, stopping once it is accepted (before any final punctuation). */
+  const type = (text: string) => {
+    const field = input()
+    for (const ch of text) {
+      if (!field.isConnected) return
+      field.value += ch
+      field.dispatchEvent(new Event('input', { bubbles: true }))
+    }
+  }
+  const buttonNamed = (name: string) => [...root.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent === name)!
+
+  // A small vocab lesson: one item the learner has seen, one they haven't.
+  const vocabContent = (): LessonContent => ({
+    ...bundle,
+    tracks: [{ id: 't', title: 'Track', lessonIds: ['t.words', 't.next'] }],
+    lessons: [
+      { id: 't.words', title: 'Words', type: 'vocab', itemIds: ['vocab.pfoertner', 'vocab.probe'] },
+      { id: 't.next', title: 'Next', type: 'grammar', itemIds: [bundle.grammar[0].id] },
+    ],
+  })
+  const item = (id: string) => bundle.vocab.find((v) => v.id === id)!
+  const german = (id: string) => {
+    const v = item(id)
+    return v.article ? `${v.article} ${v.de}` : v.de
+  }
+  /** Answers the card on screen: right, or with "I don't know" then Continue. */
+  const answerVocab = (right: boolean) => {
+    const v = bundle.vocab.find((i) => prompt() === german(i.id) || prompt() === i.en[0])!
+    if (root.querySelector('.multiple-choice-option')) {
+      buttonNamed(v.en[0]).click()
+      return
+    }
+    if (!right) {
+      buttonNamed("I don't know").click()
+      buttonNamed('Continue').click()
+      return
+    }
+    type(prompt() === german(v.id) ? v.en[0] : german(v.id))
+  }
+
+  it('runs a vocab lesson: first exposure for unseen items, then typed cards both ways; saves and schedules every answer', async () => {
+    await repo.addAttempt({ itemId: 'vocab.pfoertner', exerciseType: 'listening', correct: true, responseMs: 1, at: NOW - DAY_MS })
+    await repo.putProgress({ id: 't.words', status: 'started' })
+    const rewards = { chord: vi.fn(), pulse: vi.fn() }
+    const onComplete = vi.fn()
+    const session = playLesson({ root, lesson: vocabContent().lessons[0], content: vocabContent(), repo, now: () => NOW, rewards, onComplete, playAudio: () => {} })
+    await session.ready
+    // Only the unseen item is introduced.
+    expect(root.querySelector('.flashcards-direction')?.textContent).toBe('New word')
+    expect(prompt()).toBe(german('vocab.probe'))
+    answerVocab(true)
+    expect(prompt()).toBe(german('vocab.pfoertner'))
+    answerVocab(false) // pfoertner DE→EN, missed and requeued
+    while (root.querySelector('input')) answerVocab(true)
+    await session.finished
+
+    const attempts = await repo.listAttempts({ from: NOW - 1 })
+    expect(attempts.map((a) => [a.cardId, a.exerciseType, a.correct])).toEqual([
+      ['vocab.probe:intro', 'first-exposure', true],
+      ['vocab.pfoertner:de-en', 'flashcard-de-en', false],
+      ['vocab.probe:de-en', 'flashcard-de-en', true],
+      ['vocab.pfoertner:en-de', 'flashcard-en-de', true],
+      ['vocab.probe:en-de', 'flashcard-en-de', true],
+      ['vocab.pfoertner:de-en', 'flashcard-de-en', true],
+    ])
+    // Typed cards are scheduled for later; first exposure isn't.
+    expect((await repo.listReviews()).map((r) => r.id).sort()).toEqual([
+      'vocab.pfoertner:de-en',
+      'vocab.pfoertner:en-de',
+      'vocab.probe:de-en',
+      'vocab.probe:en-de',
+    ])
+    expect((await repo.getReview('vocab.probe:de-en'))?.due).toBe(NOW + DAY_MS)
+    expect(await repo.listDueReviews(NOW)).toEqual([])
+
+    // Completed, and the checkpoint shows the lesson's result, today's goal and the next lesson.
+    expect(await repo.getProgress('t.words')).toMatchObject({ status: 'completed', completedAt: NOW })
+    const heading = root.querySelector('.checkpoint h2') as HTMLElement
+    expect(heading.textContent).toBe('Lesson complete')
+    expect(document.activeElement).toBe(heading)
+    expect(onComplete).toHaveBeenCalledWith(heading)
+    expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('5 of 6')
+    expect(root.querySelector('.checkpoint-goal-summary')?.textContent).toMatch(/done|Goal reached/)
+    expect(root.querySelector('.checkpoint-next-lesson')?.textContent).toBe('Next')
+    expect(root.querySelector<HTMLAnchorElement>('.checkpoint-action')?.getAttribute('href')).toBe('#/syllabus/t.next')
+    expect(rewards.chord).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the first completion time when a lesson is repeated', async () => {
+    await repo.putProgress({ id: 't.words', status: 'completed', completedAt: NOW - DAY_MS })
+    await repo.addAttempt({ itemId: 'vocab.pfoertner', exerciseType: 'x', correct: true, responseMs: 1, at: 0 })
+    await repo.addAttempt({ itemId: 'vocab.probe', exerciseType: 'x', correct: true, responseMs: 1, at: 0 })
+    const session = playLesson({ root, lesson: vocabContent().lessons[0], content: vocabContent(), repo, now: () => NOW })
+    await session.ready
+    while (root.querySelector('input')) answerVocab(true)
+    await session.finished
+    expect(await repo.getProgress('t.words')).toMatchObject({ status: 'completed', completedAt: NOW - DAY_MS })
+  })
+
+  it('runs a grammar lesson’s pattern variations and saves each on its variation card', async () => {
+    const lesson = lessonOfType('grammar')
+    const pattern = bundle.grammar.find((g) => g.id === lesson.itemIds[0])!
+    const session = playLesson({ root, lesson, content: bundle, repo, now: () => NOW })
+    await session.ready
+    buttonNamed('Start variations').click()
+    while (root.querySelector('input')) type(pattern.variations.find((v) => v.prompt === prompt())!.answers[0])
+    await session.finished
+    const attempts = await repo.listAttempts()
+    expect(attempts.map((a) => a.cardId)).toEqual(pattern.variations.map((v) => `${pattern.id}:${v.id}`))
+    expect(attempts.every((a) => a.exerciseType === 'pattern-variation' && a.correct)).toBe(true)
+    expect(await repo.listReviews()).toHaveLength(pattern.variations.length)
+    expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
+    expect(await repo.getProgress(lesson.id)).toMatchObject({ status: 'completed' })
+  })
+
+  it('runs a conversation lesson with self-grading and saves each graded reply', async () => {
+    const lesson = lessonOfType('conversation')
+    const playPrompt = Object.assign(async () => {}, { stop: vi.fn() })
+    const session = playLesson({ root, lesson, content: bundle, repo, now: () => NOW, playPrompt })
+    await session.ready
+    expect(root.querySelector('.conversation-prompt')?.textContent).toBe(bundle.conversations.find((c) => c.id === lesson.itemIds[0])!.prompt)
+    const asked: string[] = []
+    while (root.querySelector('.conversation-reply')) {
+      asked.push(root.querySelector('.conversation-prompt')!.textContent!)
+      root.querySelector<HTMLInputElement>('.conversation-reply input')!.value = 'Ja'
+      root.querySelector<HTMLFormElement>('.conversation-reply')!.requestSubmit()
+      buttonNamed('Understood').click()
+      root.querySelector<HTMLButtonElement>('.conversation-branch')?.click()
+      await settle()
+    }
+    await session.finished
+    const attempts = await repo.listAttempts()
+    expect(attempts).toHaveLength(asked.length)
+    expect(attempts.every((a) => a.exerciseType === 'conversation' && a.correct && a.answer === 'Ja')).toBe(true)
+    expect(attempts[0].cardId).toBe(lesson.itemIds[0])
+    expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
+  })
+
+  it('shows a coming-soon message for stories and saves nothing', async () => {
+    const lesson = lessonOfType('story')
+    const session = playLesson({ root, lesson, content: bundle, repo })
+    await session.ready
+    expect(root.textContent).toBe(STORY_COMING_SOON)
+    await session.finished
+    expect(await repo.getProgress(lesson.id)).toBeUndefined()
+  })
+
+  it('keeps answers already saved when the learner leaves mid-lesson, and the lesson stays started', async () => {
+    await repo.putProgress({ id: 't.words', status: 'started' })
+    const playAudio = Object.assign(() => Promise.resolve(), { stop: vi.fn() })
+    const session = playLesson({ root, lesson: vocabContent().lessons[0], content: vocabContent(), repo, now: () => NOW, playAudio })
+    await session.ready
+    answerVocab(true) // both items are new: two first-exposure cards
+    answerVocab(true)
+    answerVocab(true) // first typed card
+    session.dispose()
+    expect(playAudio.stop).toHaveBeenCalled()
+    await settle()
+    expect((await repo.listAttempts()).map((a) => a.cardId)).toEqual(['vocab.pfoertner:intro', 'vocab.probe:intro', 'vocab.pfoertner:de-en'])
+    expect(await repo.getReview('vocab.pfoertner:de-en')).toBeDefined()
+    expect(await repo.getProgress('t.words')).toMatchObject({ status: 'started' })
+  })
+
+  it('gives every lesson in the course the flow for its type', () => {
+    // Every lesson in the course resolves to a flow: exercises, or a message for stories.
+    for (const lesson of bundle.lessons) {
+      const flow = lessonFlow(lesson, bundle)
+      expect(flow.kind === 'unavailable' ? lesson.type : flow.kind).toBe(lesson.type)
+    }
+    expect(lessonById('ankommen.pfoertner.vocab').type).toBe('vocab')
+  })
+})

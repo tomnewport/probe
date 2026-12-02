@@ -3,21 +3,27 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { ContentBundle } from '../content/schema'
-import type { Progress, Writable } from '../learner/repository'
+import type { Attempt, NewAttempt, Progress, ReviewSchedule, Writable } from '../learner/repository'
+import type { LessonContent, LessonRepository } from '../learn/lesson-player'
 import { FakeWindow } from '../shell/fake-window'
 import { isLessonActive, setLessonActive } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
-import { mountSyllabus, type SyllabusContent, type SyllabusRepository } from './syllabus'
+import { mountSyllabus } from './syllabus'
 
 // Test against the real markup in index.html and the real content bundle.
 const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
 const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).replace(/<script[\s\S]*?<\/script>/g, '')
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
 
-class MemoryRepo implements SyllabusRepository {
+class MemoryRepo implements LessonRepository {
   records = new Map<string, Progress>()
+  attempts: Attempt[] = []
+  reviews = new Map<string, ReviewSchedule>()
   constructor(initial: Writable<Progress>[] = []) {
     for (const p of initial) this.records.set(p.id, { ...p, updatedAt: 1 })
+  }
+  async getProgress(id: string) {
+    return this.records.get(id)
   }
   async listProgress() {
     return [...this.records.values()]
@@ -26,6 +32,28 @@ class MemoryRepo implements SyllabusRepository {
     const record = { ...p, updatedAt: 2 }
     this.records.set(p.id, record)
     return record
+  }
+  async addAttempt(a: NewAttempt) {
+    const record = { ...a, id: `a${this.attempts.length}`, updatedAt: 2 }
+    this.attempts.push(record)
+    return record
+  }
+  async listAttempts() {
+    return this.attempts
+  }
+  async getReview(id: string) {
+    return this.reviews.get(id)
+  }
+  async putReview(r: Writable<ReviewSchedule>) {
+    const record = { ...r, updatedAt: 2 }
+    this.reviews.set(r.id, record)
+    return record
+  }
+  async listDueReviews(now: number) {
+    return [...this.reviews.values()].filter((r) => r.due <= now)
+  }
+  async getSetting() {
+    return undefined
   }
 }
 
@@ -48,7 +76,7 @@ const click = (el: HTMLElement) =>
 
 function mount(
   url = '/probe/#/syllabus',
-  { content = bundle as SyllabusContent, repo = new MemoryRepo() as SyllabusRepository } = {},
+  { content = bundle as LessonContent, repo = new MemoryRepo() as LessonRepository } = {},
 ) {
   const win = new FakeWindow(url)
   const syllabus = mountSyllabus({ root: root(), win, content: Promise.resolve(content), repo: Promise.resolve(repo) })
@@ -77,7 +105,8 @@ describe('Syllabus screen', () => {
   })
 
   it('shows new tracks from content with no UI change', async () => {
-    const content: SyllabusContent = {
+    const content: LessonContent = {
+      ...bundle,
       tracks: [
         ...bundle.tracks,
         { id: 'buehne', title: 'Bühne', lessonIds: ['buehne.1'] },
@@ -197,5 +226,92 @@ describe('Syllabus screen', () => {
     await settle()
     expect(text(root())).toBe('The syllabus is unavailable right now.')
     expect(document.title).toBe('Syllabus · Probe')
+  })
+
+  describe('playing a lesson', () => {
+    // A short track: a one-word vocab lesson, then a grammar lesson.
+    const word = bundle.vocab.find((v) => v.id === 'vocab.probe')!
+    const content: LessonContent = {
+      ...bundle,
+      tracks: [{ id: 'kurz', title: 'Kurz', lessonIds: ['kurz.wort', 'kurz.grammatik'] }],
+      lessons: [
+        { id: 'kurz.wort', title: 'One word', type: 'vocab', itemIds: [word.id] },
+        { id: 'kurz.grammatik', title: 'One pattern', type: 'grammar', itemIds: [bundle.grammar[0].id] },
+      ],
+    }
+    const prompt = () => root().querySelector('.flashcards-prompt')?.textContent
+    const type = (answer: string) => {
+      const input = root().querySelector('input')!
+      for (const ch of answer) {
+        if (!input.isConnected) return
+        input.value += ch
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+      }
+    }
+    const option = (name: string) =>
+      [...root().querySelectorAll<HTMLButtonElement>('.multiple-choice-option')].find((b) => b.textContent === name)!
+
+    it('runs the lesson’s exercises in place of the placeholder, then the checkpoint, whose button opens the next lesson', async () => {
+      const repo = new MemoryRepo()
+      const { win } = mount('/probe/#/syllabus/kurz.wort', { content, repo })
+      await settle()
+      expect(text(root())).not.toContain('aren’t available yet')
+      expect(root().querySelector('.lesson-exercises .flashcards-direction')?.textContent).toBe('New word')
+      expect(isLessonActive()).toBe(true)
+
+      option(word.en[0]).click()
+      expect(prompt()).toBe(`${word.article} ${word.de}`)
+      type(word.en[0])
+      type(`${word.article} ${word.de}`)
+      await settle()
+
+      expect(repo.attempts.map((a) => a.cardId)).toEqual(['vocab.probe:intro', 'vocab.probe:de-en', 'vocab.probe:en-de'])
+      expect([...repo.reviews.keys()]).toEqual(['vocab.probe:de-en', 'vocab.probe:en-de'])
+      expect(repo.records.get('kurz.wort')).toMatchObject({ status: 'completed' })
+      expect(root().querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
+      expect(document.activeElement).toBe(root().querySelector('.checkpoint h2'))
+      expect(isLessonActive()).toBe(false)
+
+      const next = root().querySelector<HTMLAnchorElement>('.checkpoint-action')!
+      expect(text(next)).toBe('Start')
+      win.followHash(next.getAttribute('href')!)
+      await settle()
+      expect(root().querySelector('h2')?.textContent).toBe('One pattern')
+      expect(root().querySelector('.pattern-start')).not.toBeNull()
+      expect(repo.records.get('kurz.grammatik')).toMatchObject({ status: 'started' })
+      expect(isLessonActive()).toBe(true)
+    })
+
+    it('leaving mid-lesson keeps what was saved and the lesson started; reopening starts it again', async () => {
+      const repo = new MemoryRepo()
+      const { win } = mount('/probe/', { content, repo })
+      click(tab('Syllabus'))
+      await settle()
+      win.followHash('#/syllabus/kurz.wort')
+      await settle()
+      option(word.en[0]).click()
+      await settle()
+      click(tab('Progress'))
+      await settle()
+      expect(repo.attempts.map((a) => a.cardId)).toEqual(['vocab.probe:intro'])
+      expect(repo.records.get('kurz.wort')).toMatchObject({ status: 'started' })
+      expect(isLessonActive()).toBe(false)
+
+      click(tab('Syllabus'))
+      await settle()
+      win.followHash('#/syllabus/kurz.wort')
+      await settle()
+      // The word has been seen now, so the lesson starts again at its first typed card.
+      expect(root().querySelector('.flashcards-direction')?.textContent).toBe('German → English')
+      // Opened by a link, focus is on the lesson heading, once the first exercise is on screen.
+      expect(document.activeElement).toBe(root().querySelector('h2'))
+    })
+
+    it('shows a coming-soon message for story lessons', async () => {
+      const story = bundle.lessons.find((l) => l.type === 'story')!
+      mount(`/probe/#/syllabus/${story.id}`)
+      await settle()
+      expect(text(root().querySelector('.lesson-exercises')!)).toBe('Story lessons are coming soon.')
+    })
   })
 })
