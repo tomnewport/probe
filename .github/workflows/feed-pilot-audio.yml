@@ -13,7 +13,7 @@ permissions: {}
 
 concurrency:
   group: feed-pilot-01-audio
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   generate:
@@ -31,14 +31,10 @@ jobs:
       - run: npm ci
       - name: Validate script and exact character voices
         run: node scripts/feed-pilot-audio.mjs --plan
-      - name: Install ffmpeg
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Generate pilot dialogue
         env:
           GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
-        run: node scripts/feed-pilot-audio.mjs
+        run: node scripts/feed-pilot-audio.mjs --raw
       - uses: actions/upload-artifact@v4
         with:
           name: feed-pilot-01-audio

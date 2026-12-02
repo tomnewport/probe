@@ -23,6 +23,18 @@ if (!process.argv.includes('--plan')) {
   const output = resolve(root, 'docs/feed/pilot-01/audio')
   mkdirSync(output, { recursive: true })
   const headers = await google.authHeaders(process.env.GCP_TTS_KEY ?? '', fetch)
+  if (process.argv.includes('--raw')) {
+    const manifest = { id: pilot.id, format: 'raw-gcp-wav', dialogue: [] }
+    for (const turn of turns) {
+      const file = String(turn.turn).padStart(2, '0') + '-' + turn.characterId + '.wav'
+      const wav = await google.synthesize(turn.de, turn.voice, headers, fetch)
+      writeFileSync(join(output, file), wav)
+      manifest.dialogue.push({ ...turn, file })
+    }
+    writeFileSync(join(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+    console.log('Generated three raw WAVs with the exact cast voices')
+    process.exit(0)
+  }
   const command = (bin, args) => {
     const result = spawnSync(bin, args, { maxBuffer: 32 * 1024 * 1024 })
     if (result.error || result.status !== 0) throw new Error(bin + ' failed: ' + (result.error?.message ?? result.stderr.toString()))
