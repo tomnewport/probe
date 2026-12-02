@@ -11,7 +11,12 @@ npm install
 npm run dev       # local dev (service worker disabled)
 BASE_PATH=/probe/ npm run build && BASE_PATH=/probe/ npm run preview   # test SW/offline
 npm test          # unit tests (Vitest)
+npm run e2e       # user-journey tests (Playwright, against the production build)
 ```
+
+## User journeys
+
+The backlog is split into components; journeys check that a learner can get through the app they make. Each journey has a spec in `docs/journeys/` (steps, and the issues that deliver each) and a Playwright test in `e2e/` that walks it at phone and desktop sizes, against the production build so the service worker and offline mode are real. A step not buildable yet is `test.fixme` with its issue number in the title; that issue's builder turns it on. J1 (`docs/journeys/j1-first-week.md`) is the MVP journey. `npm run e2e` needs Playwright's Chromium (`npx playwright install chromium` on a fresh machine).
 
 ## Content
 
