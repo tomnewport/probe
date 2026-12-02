@@ -88,9 +88,14 @@ export interface LessonAttempt {
   attempt: NewAttempt
 }
 
-/** A flashcard or first-exposure answer as an attempt. */
-export function flashcardAttempt({ card, result }: FlashcardAnswer, at: number): LessonAttempt {
-  const exerciseType = card.kind === 'intro' ? LESSON_EXERCISES.intro : LESSON_EXERCISES[card.direction]
+/**
+ * An answer from the flashcard renderer as an attempt: a typed card in its direction, a
+ * first-exposure card, or (in a review session) a grammar variation or conversation prompt,
+ * stored as the same exercise as in their own lessons.
+ */
+export function flashcardAttempt({ card, result, conversation }: FlashcardAnswer, at: number): LessonAttempt {
+  if (card.kind === 'conversation' && conversation) return conversationAttempt(conversation, at)
+  const exerciseType = card.kind === 'typed' ? LESSON_EXERCISES[card.direction] : LESSON_EXERCISES[card.kind]
   return {
     cardId: card.id,
     attempt: {

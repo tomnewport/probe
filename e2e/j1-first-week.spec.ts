@@ -54,14 +54,14 @@ test('1. First open: Today offers a goal, the first lesson, a Speed drill and re
   await expect(card('Reviews')).toBeVisible()
 })
 
-test.fixme('2. #119 Start on the Learn card opens the lesson’s exercises', async () => {
+test('2. #133 Start on the Learn card opens the lesson’s exercises', async () => {
   await card('Learn').getByRole('link', { name: 'Start: At the stage door' }).click()
   await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.vocab$/)
   await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
   await expect(main().getByRole('group', { name: 'Choose the English' })).toBeVisible()
 })
 
-test.fixme('3–4. #119 Working through every card ends on the checkpoint', async () => {
+test('3–4. #133 Working through every card ends on the checkpoint', async () => {
   await playLesson(main())
   const checkpoint = main()
   await expect(checkpoint.getByRole('heading', { name: 'Lesson complete' })).toBeVisible()
@@ -69,7 +69,7 @@ test.fixme('3–4. #119 Working through every card ends on the checkpoint', asyn
   await expect(checkpoint.getByRole('link', { name: 'Start: Signing in' })).toBeVisible()
 })
 
-test.fixme('5. #119 The next lesson starts, and Today and the Syllabus count the finished one', async () => {
+test('5. #133 The next lesson starts, and Today and the Syllabus count the finished one', async () => {
   await main().getByRole('link', { name: 'Start: Signing in' }).click()
   await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.gespraech$/)
   await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
@@ -126,7 +126,7 @@ test('7. Offline: Today and the current lesson still load from the cache', async
   }
 })
 
-test.fixme('8. #123 Next day: reviews are due and clear from Today in one tap', async () => {
+test('8. #123 Next day: reviews are due and clear from Today in one tap', async () => {
   await page.clock.setFixedTime(START + DAY)
   await page.goto('./')
   const reviews = card('Reviews')
@@ -181,6 +181,14 @@ async function playLesson(root: Locator, done: RegExp = /^Lesson complete$/) {
         known.set(key, (await revealed.textContent()) ?? '')
       }
       continue
+    }
+    // After the last answer the renderer shows its own done line while the answers are saved,
+    // then the result screen replaces it (possibly since the checks above): wait for that, and
+    // only that.
+    const finished = root.getByRole('heading', { name: done }).or(root.getByText(done)).first()
+    if ((await root.locator('[data-complete="true"], .flashcards-done').first().isVisible()) || (await finished.isVisible())) {
+      await expect(finished).toBeVisible()
+      return
     }
     throw new Error(`No card to answer in:\n${await root.innerText()}`)
   }
