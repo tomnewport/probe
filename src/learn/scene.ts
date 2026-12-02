@@ -142,7 +142,18 @@ export function renderScene(container: HTMLElement, opts: SceneOptions): ScenePl
     slots.get(line.characterId)?.append(bubble)
     progress.textContent = `Line ${i + 1} of ${scene.lines.length}`
     next.textContent = i === scene.lines.length - 1 ? 'Continue' : 'Next'
-    announcer.textContent = `${label}: ${line.de}`
+    const announcement = `${label}: ${line.de}`
+    if (i === 0) {
+      // The live region was added to the page in this same task; many screen readers ignore
+      // text that arrives with a new region, so announce the first line on the next frame.
+      const announceFirst = () => {
+        if (!ended && index === 0) announcer.textContent = announcement
+      }
+      if (typeof globalThis.requestAnimationFrame === 'function') requestAnimationFrame(announceFirst)
+      else setTimeout(announceFirst, 0)
+    } else {
+      announcer.textContent = announcement
+    }
     void play(line)
   }
 

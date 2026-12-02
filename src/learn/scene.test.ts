@@ -53,12 +53,30 @@ describe('renderScene', () => {
     expect(q('.scene-progress').textContent).toBe('Line 1 of 3')
   })
 
-  it('announces each line with its speaker', () => {
+  it('announces each line with its speaker', async () => {
     renderScene(container, { scene, cast, playLine: vi.fn<PlayAudio>(), reducedMotion: true })
     const live = q('[aria-live="polite"]')
+    // The region is inserted empty, so the first line is a change screen readers announce.
+    expect(live.textContent).toBe('')
+    await settle()
     expect(live.textContent).toBe('Karl · Pförtner: Guten Morgen!')
     buttonNamed('Next').click()
     expect(live.textContent).toBe('Mira · Soprano: Ich bin neu hier.')
+  })
+
+  it('doesn’t announce the first line late over a later one, or after the scene ends', async () => {
+    renderScene(container, { scene, cast, playLine: vi.fn<PlayAudio>(), reducedMotion: true })
+    const live = q('[aria-live="polite"]')
+    buttonNamed('Next').click()
+    await settle()
+    expect(live.textContent).toBe('Mira · Soprano: Ich bin neu hier.')
+
+    container.replaceChildren()
+    const player = renderScene(container, { scene, cast, playLine: vi.fn<PlayAudio>(), reducedMotion: true })
+    const live2 = player.root.querySelector('[aria-live="polite"]')!
+    player.dispose()
+    await settle()
+    expect(live2.textContent).toBe('')
   })
 
   it('hides the English until asked', () => {
