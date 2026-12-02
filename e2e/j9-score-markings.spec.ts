@@ -43,6 +43,8 @@ test('1. #44 The score lesson in the Probe track shows the excerpt with its mark
   await expect(main().getByRole('img', { name: /^Score: Abendlied/ })).toBeVisible()
   await expect(main().getByRole('button', { name: 'Marking: zurückhaltend' })).toBeVisible()
   await expect(main().getByRole('button', { name: /^Marking: / })).toHaveCount(3)
+  // No empty marking card shows before a marking is tapped.
+  await expect(main().locator('.score-marking-card')).toBeHidden()
 })
 
 test('2. #44 Tapping a marking shows what it means, how a conductor says it, and audio', async () => {

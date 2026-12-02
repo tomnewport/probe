@@ -596,6 +596,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .score-marking[aria-pressed='true'] { border-style: solid; background: color-mix(in srgb, var(--wine) 18%, transparent); }
 .score-marking:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .score-marking-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); }
+.score-marking-card[hidden] { display: none; }
 .score-marking-card h3, .score-marking-card h4, .score-marking-card p { margin: 0; }
 .score-marking-de { font-size: 1.5rem; }
 .score-marking-printed, .score-marking-notes, .score-marking-usage-en { color: var(--muted); }
