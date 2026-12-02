@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-03",
+  "number": 3,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "alex",
+      "de": "Alles dunkel, wenn Ben stehen bleibt?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Iapetus"
+      },
+      "turn": 1,
+      "key": "1bc0f7b82c5d37279ec6ed20028babd1cd2f15a1f70d957d39649286e28ee3e3",
+      "file": "01-alex.wav"
+    },
+    {
+      "characterId": "ines",
+      "de": "Nein. Erst wenn Mira den Brief hebt: Seitenlicht aus. Vorne bleibt es hell.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Erinome"
+      },
+      "turn": 2,
+      "key": "36fd8f199a9b111c8c880b02185de3ffa7c4ec908020a0fdf30ff9646db33e0d",
+      "file": "02-ines.wav"
+    }
+  ]
+}

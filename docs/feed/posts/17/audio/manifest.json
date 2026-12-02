@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-17",
+  "number": 17,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "herr-berger",
+      "de": "Mira war im ersten Akt großartig!",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Achird"
+      },
+      "turn": 1,
+      "key": "ab73f036bc65c9ce7da6bd2503d4baaa38ba08965afb3d8f1153476498532f95",
+      "file": "01-herr-berger.wav"
+    },
+    {
+      "characterId": "frau-klose",
+      "de": "Das war ihre Kollegin. Mira singt erst im zweiten.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Gacrux"
+      },
+      "turn": 2,
+      "key": "e3e7fe7efd99837c2b30145c0de91f6aeb0b190c972aae082e3bc1ef5edd29ef",
+      "file": "02-frau-klose.wav"
+    },
+    {
+      "characterId": "herr-berger",
+      "de": "Dann bringe ich ihr gleich die Blumen.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Achird"
+      },
+      "turn": 3,
+      "key": "cd21a06bd327ced0b1783eda1fa585d5e9744f3b5de3d5697f321476bbc3e10b",
+      "file": "03-herr-berger.wav"
+    },
+    {
+      "characterId": "frau-klose",
+      "de": "Nach dem Schlussapplaus, bitte.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Gacrux"
+      },
+      "turn": 4,
+      "key": "4deb98dc705d43d4adf4c775ecbb47f44c4e2229a6ecc61ff2089f5d9a5bf769",
+      "file": "04-frau-klose.wav"
+    }
+  ]
+}
