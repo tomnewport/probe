@@ -1,0 +1,64 @@
+{
+  "id": "feed-post-10",
+  "number": 10,
+  "sourceCommit": "7e82d740333c5fb02d571f59b67372cf2c68a979",
+  "durationSeconds": 10.82,
+  "videoDurationSeconds": 11,
+  "sampleRate": 24000,
+  "ratio": "1:1",
+  "dialogue": [
+    {
+      "characterId": "mira",
+      "de": "Zweimal Kaffee mit Milch?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 1,
+      "key": "16697476248cb8b279ff34928e26db9d90554016d15eb8a7121d7eec1e852cae",
+      "file": "01-mira.wav",
+      "startSeconds": 0.35,
+      "endSeconds": 2.19
+    },
+    {
+      "characterId": "ben",
+      "de": "Für Toni Kaffee mit Milch. Für mich Tee ohne Milch.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 2,
+      "key": "7972312519a884674f0497ebd84d1216de8c192aa9380a4e59c241bb18a025ef",
+      "file": "02-ben.wav",
+      "startSeconds": 2.49,
+      "endSeconds": 6.09
+    },
+    {
+      "characterId": "mira",
+      "de": "Zucker in beide?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 3,
+      "key": "77296cd89d115120a4f868906c048145a63b592f7cd8158a245f8b3b80038e6e",
+      "file": "03-mira.wav",
+      "startSeconds": 6.390000000000001,
+      "endSeconds": 8.190000000000001
+    },
+    {
+      "characterId": "ben",
+      "de": "Nur in meinen, bitte.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 4,
+      "key": "21bcbde83016e6edd8eae8b16183f74c9e9ce6ea6abae78d4ca3eec2d4d72dad",
+      "file": "04-ben.wav",
+      "startSeconds": 8.49,
+      "endSeconds": 10.17
+    }
+  ],
+  "audioSource": "Original assigned GCP voices; no voice substitution"
+}
