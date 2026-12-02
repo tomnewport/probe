@@ -1,0 +1,15 @@
+{
+  "id": "feed-post-07",
+  "number": 7,
+  "status": "video_generating",
+  "ratio": "1:1",
+  "username": "alex",
+  "caption": "Auch königliches Gepäck muss irgendwohin. 🧳 #HinterDenKulissen",
+  "openingTaskId": "bf68f701-ee27-46be-a48e-3015c7ef609b",
+  "videoTaskId": "1e625f63-6fb2-4bc4-9543-7ddb5a0596cd",
+  "audioMasterRef": "3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3",
+  "durationSeconds": 11.26,
+  "requestedVideoSeconds": 12,
+  "imageReview": "Canonical cast, style, scene and readable faces checked before animation",
+  "finalAudioPlan": "Remux the original assigned-voice dialogue-master.wav after rendering"
+}

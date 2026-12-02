@@ -22,5 +22,35 @@
     "promptText": "Create one square 1:1 opening illustration for a fictional Instagram-style Probe learning post. Use the actor references for exact faces, identities, hair, skin tones, clothes and props. @style is ONLY a reference for the approved flat block-colour cartoon drawing treatment, linework, palette, proportions and readable silhouettes. Do not copy its people or stage into an unrelated scene. @actor1 is Ben. - Broad, round middle-aged man; fair peach skin, short ginger hair and a large rounded ginger beard.\n- Mustard jumper, cobalt trousers and cream casual shoes with charcoal trim.\n- Signature prop: absurdly large, lightweight opera crown with plum panels and simple gold trim. Personality: Gentle, dependable and amused by theatrical excess. Ben has an imposing stage voice and an unusually soft everyday manner. He lends a pencil, remembers a colleague's first night and never quite gets used to the size of his royal headgear.\n@actor2 is Alex. - Stocky, rounded build; medium brown skin, short dark curls and a mustard beanie.\n- Charcoal headset and shirt, teal overalls with grey buckles, tool pocket and charcoal work boots.\n- Signature prop: coiled coral cable with dark plug; a mustard-handled tool sits in the pocket. Personality: Practical, patient and magnificently unflappable. Alex notices problems early, fixes them quietly and has an exceptionally dry sense of humour. Their smallest thumbs-up carries the weight of an entire technical department.\nFormat: backstage_goof_off. Scene: Ben wrestles with an oversized suitcase beside a table. Alex watches patiently. The crown provides a small visual joke. Do not move scenery into a character.\nExactly two principal characters in a clear medium two-shot: @actor1 at SCREEN LEFT, @actor2 at SCREEN RIGHT. Both faces and mouths remain unobscured, in natural three-quarter view as they look at each other. Keep their identifying props simple and distinct.\nPreserve the established chunky graphic style, clean charcoal outlines, warm restrained illustrated lighting and expressive faces. Natural resting mouth shapes, ready for later speaking animation. Compose the initial moment before the main exchange and leave room for small gestures. A coherent context-appropriate environment fills the square. No captions, text, logos, labels, speech bubbles, floating symbols, phone interface, duplicate characters or extra principal people. Do not render readable numbers or notation that reveal quiz answers. No photorealism, painterly texture or 3D rendering.",
     "rationale": "Create the square opening composition for approved Probe post 7 with the pilot's accepted style and canonical cast.",
     "taskId": "bf68f701-ee27-46be-a48e-3015c7ef609b"
+  },
+  "video": {
+    "model": "seedance-2.5",
+    "ratio": "1:1",
+    "resolution": "720p",
+    "duration": 12,
+    "generateAudio": true,
+    "referenceImages": [
+      {
+        "taskId": "bf68f701-ee27-46be-a48e-3015c7ef609b",
+        "tag": "scene"
+      },
+      {
+        "tag": "actor1",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/ben-neutral.png"
+      },
+      {
+        "tag": "actor2",
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/740192811c23c41d43eb6804ebe916f2278d135b/docs/characters/alex-neutral.png"
+      }
+    ],
+    "referenceAudio": [
+      {
+        "url": "https://raw.githubusercontent.com/tomnewport/probe/3ad7c0b4d90816688d02b4cdbb8ee7bb21be1de3/docs/feed/posts/07/audio/dialogue.mp3",
+        "durationSeconds": 11.26
+      }
+    ],
+    "promptText": "Animate @scene as one square 1:1 illustrated Probe feed post, preserving its composition, exact character identities, clothes, props, drawing style, palette and context. The other references confirm those same characters; never add duplicate people. Maintain the approved flat block-colour cartoon look, clear charcoal outlines and warm restrained illustrated lighting. Do not turn it into photorealism or 3D.\nScene and format: Ben wrestles with an oversized suitcase beside a table. Alex watches patiently. The crown provides a small visual joke. Do not move scenery into a character.\nBen is at SCREEN LEFT. Gentle, dependable and amused by theatrical excess. Ben has an imposing stage voice and an unusually soft everyday manner. He lends a pencil, remembers a colleague's first night and never quite gets used to the size of his royal headgear.\nAlex is at SCREEN RIGHT. Practical, patient and magnificently unflappable. Alex notices problems early, fixes them quietly and has an exceptionally dry sense of humour. Their smallest thumbs-up carries the weight of an entire technical department.\nThe provided reference AUDIO is the complete German dialogue with the correct assigned cast voices. Use its exact words, distinct voices, speaker order and timing. Match talking mouths to the actual audio, not to invented speech. All dialogue is spoken conversationally; do not sing vowel names or musical terms. Active speakers articulate with natural small 2D mouth shapes. Listeners react silently with eyes, eyebrows and small body gestures. No voice swapping or simultaneous speaking.\nTIMING:\n0.35–2.11 s: Ben says exactly: \"Hinter den Tisch?\". Only this character speaks in this interval.\n2.41–6.53 s: Alex says exactly: \"Darunter. Dahinter fährt gleich die Wand vorbei.\". Only this character speaks in this interval.\n6.83–8.35 s: Ben says exactly: \"Und meine Krone?\". Only this character speaks in this interval.\n8.65–10.61 s: Alex says exactly: \"Die darf oben bleiben.\". Only this character speaks in this interval.\nBefore the first line: a brief attentive settle. After the final line: a short natural settle, with mouths resting. Use personality-appropriate small gestures, head tilts, an amused glance or a restrained nod. Keep physical props consistent and hands readable. For instruction scenes, finish before carrying out the requested movement or technical cue. Do not introduce extra performers or animate large scenery changes.\nKeep the original readable two-shot and camera position. No cuts, camera flips, zooms, pans or new angles.\nNo extra dialogue, paraphrases, singing, narration, music, applause or audience voices. No captions, subtitles, speech bubbles, text, numbers, labels, answer hints, logos, social-media interface, particles or floating symbols. The full square is the scene.",
+    "rationale": "Generate approved square Probe feed post 7 with the pilot's accepted settings and its original assigned-voice GCP dialogue.",
+    "taskId": "1e625f63-6fb2-4bc4-9543-7ddb5a0596cd"
   }
 }
