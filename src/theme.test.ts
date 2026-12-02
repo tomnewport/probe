@@ -50,9 +50,11 @@ const PAIRS: [fg: string, bg: string, min: number, use: string][] = [
   ['--muted', '--paper', TEXT, 'secondary text'],
   ['--muted', '--card', TEXT, 'secondary text in cards, inactive tabs'],
   ['--muted', '--soft', TEXT, 'map area labels'],
+  ['--ink', '--soft', TEXT, "conversation: the other speaker's line"],
+  ['--ink', '--blue-tint-2', TEXT, 'conversation: your reply'],
   ['--wine', '--paper', TEXT, 'headings, links'],
   ['--wine', '--card', TEXT, 'headings in cards, secondary buttons, active tab'],
-  ['--wine', '--soft', TEXT, 'Learn tag, phrase pills, chosen grade'],
+  ['--wine', '--soft', TEXT, 'Learn tag, phrase pills, chosen self-grade (speaking and conversation)'],
   ['--on-wine', '--wine', TEXT, 'primary button'],
   ['--on-wine', '--wine2', TEXT, 'primary button, hovered'],
   ['--blue', '--blue-tint', TEXT, 'Speed tag, Weg zur Bühne timer'],
@@ -62,14 +64,14 @@ const PAIRS: [fg: string, bg: string, min: number, use: string][] = [
   ['--green', '--green-tint', TEXT, 'done tag'],
   ['--green', '--green-tint-2', TEXT, 'text on the correct-answer fill'],
   ['--red', '--paper', TEXT, 'wrong feedback'],
-  ['--red', '--card', TEXT, 'wrong option (drawn at full opacity, see the test below)'],
+  ['--red', '--card', TEXT, 'wrong option, wrong Dispo-Uhr tile (drawn at full opacity, see the test below)'],
   ['--gold-text', '--paper', TEXT, '"almost" feedback'],
   ['--gold-text', '--card', UI, '"almost" input border'],
   ['--wine', '--card', UI, 'secondary button and input borders'],
   ['--wine', '--paper', UI, 'primary button edge'],
   ['--focus', '--paper', UI, 'focus ring'],
   ['--focus', '--card', UI, 'focus ring in cards and on the score'],
-  ['--green', '--card', UI, 'correct border and highlighted bar'],
+  ['--green', '--card', UI, 'correct border, highlighted bar, correct Dispo-Uhr slip'],
   ['--red', '--card', UI, 'wrong border and tapped bar'],
   ['--blue', '--card', UI, 'learner marker on the map'],
   ['--wine', '--soft', UI, 'door marks on the map'],
@@ -124,7 +126,11 @@ describe('theme', () => {
   it('draws coloured answer options at full opacity, not dimmed like other disabled options', () => {
     // A unit test cannot see opacity, so the contrast pairs above only hold if these rules undo the 0.6 dimming.
     expect(css).toMatch(/button\[aria-disabled="true"\] \{ opacity: 0\.6;/)
-    for (const selector of ['.multiple-choice-option[data-answer="true"]', '.multiple-choice-option[data-chosen="true"]:not([data-answer="true"])']) {
+    for (const selector of [
+      '.multiple-choice-option[data-answer="true"]',
+      '.multiple-choice-option[data-chosen="true"]:not([data-answer="true"])',
+      ".dispo-tile[data-wrong='true']",
+    ]) {
       const rule = css.split('\n').find((line) => line.startsWith(`${selector} {`))
       expect(rule, selector).toMatch(/opacity: 1;/)
     }

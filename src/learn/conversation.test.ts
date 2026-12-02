@@ -1,4 +1,7 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AudioClip, ConversationNode } from '../content/schema'
 import {
@@ -89,6 +92,28 @@ describe('renderConversation', () => {
     q<HTMLFormElement>('.conversation-reply').requestSubmit()
   }
   const grade = (label: string) => qa('.conversation-grade').find((b) => b.textContent === label)!.click()
+
+  it('marks the chosen self-grade in wine, not red and struck through like a wrong multiple-choice pick', () => {
+    const style = document.createElement('style')
+    // Read from disk: Vitest turns CSS imports into empty modules.
+    style.textContent = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../style.css'), 'utf8')
+    document.head.append(style)
+    try {
+      render()
+      typeReply('Hallo')
+      grade('Natural')
+      const chosen = getComputedStyle(q('[data-grade="natural"]'))
+      expect(chosen.textDecorationLine || chosen.textDecoration).not.toContain('line-through')
+      expect(chosen.borderTopWidth).toBe('3px')
+      expect(chosen.fontWeight).toBe('700')
+      expect(chosen.opacity).toBe('1')
+      // Wine (#6e1f2e), as in the speaking prompt, never the wrong-pick red (#b23b3b).
+      expect([chosen.color, chosen.borderTopColor]).toEqual(['#6e1f2e', '#6e1f2e'])
+      expect(getComputedStyle(q('[data-grade="missed"]')).opacity).toBe('0.6')
+    } finally {
+      style.remove()
+    }
+  })
 
   it('shows the prompt as text and plays its audio', () => {
     render()

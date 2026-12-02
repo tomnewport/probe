@@ -343,14 +343,20 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .conversation-yours p, .conversation-translation { margin: 0; }
 .conversation-your-text { font-weight: 600; }
 .conversation-translation { color: var(--muted); }
-.conversation-models { margin: 0; padding-left: 1.25rem; }
+.conversation-models { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+/* Conversation bubbles: their line on soft at the left, your reply on the blue tint at the right, model answers with a gold left rule. */
+.conversation-prompt { align-self: flex-start; max-width: 85%; padding: 0.5rem 0.875rem; border-radius: 0.875rem 0.875rem 0.875rem 0.25rem; background: var(--soft); color: var(--ink); }
+.conversation-yours { align-self: flex-end; max-width: 85%; padding: 0.5rem 0.875rem; border-radius: 0.875rem 0.875rem 0.25rem 0.875rem; background: var(--blue-tint-2); color: var(--ink); }
+/* The rule is decoration; the "Model answers:" label says what these are. */
+.conversation-models li { padding: 0.125rem 0 0.125rem 0.75rem; border-left: 3px solid var(--gold); }
 .speaking-instruction, .speaking-yours p, .speaking-model p { margin: 0; }
 .speaking-record, .speaking-compare { min-height: 48px; align-self: flex-start; }
 .speaking-record[aria-pressed="true"] { font-weight: 700; }
 .speaking-status { margin: 0; min-height: 1.5em; }
 .speaking-model-text { font-weight: 600; }
 /* A self-grade has no right answer, so the chosen grade is marked like a revealed answer, never struck through like a wrong pick. */
-.speaking-grades .speaking-grade[data-chosen="true"] { text-decoration: none; border-width: 3px; border-color: var(--wine); background: var(--soft); color: var(--wine); font-weight: 700; opacity: 1; }
+.speaking-grades .speaking-grade[data-chosen="true"],
+.conversation-grades .conversation-grade[data-chosen="true"] { text-decoration: none; border-width: 3px; border-color: var(--wine); background: var(--soft); color: var(--wine); font-weight: 700; opacity: 1; }
 .listening-drill { display: flex; flex-direction: column; gap: 0.75rem; }
 .listening-drill-progress, .listening-drill-stats { margin: 0; color: var(--muted); }
 .listening-drill-card { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -549,7 +555,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .place-drill-tapped { outline: 3px dashed var(--red); outline-offset: -6px; }
 
 /* Dispo-Uhr (minigame) */
-.dispo-level { margin: 0; opacity: 0.75; }
+.dispo-level { margin: 0; color: var(--muted); }
 /* The slip falls from the top of the lane to the bottom as its time runs out (--fall: 0 to 1). */
 .dispo-lane { position: relative; height: 11rem; border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; }
 .dispo-slip {
@@ -568,14 +574,15 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   color: var(--ink);
 }
 .dispo-time { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.dispo-slip[data-outcome='correct'] { outline: 3px solid var(--wine); }
+.dispo-slip[data-outcome='correct'] { outline: 3px solid var(--green); }
 .dispo-slip[data-outcome='missed'] { border-style: dashed; }
 .dispo-timer { margin: 0; font-variant-numeric: tabular-nums; }
 .dispo-said { margin: 0; min-height: 1.5em; font-size: 1.25rem; }
 .dispo-tiles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.dispo-tile { min-height: 48px; min-width: 48px; padding: 0 1rem; font-size: 1.125rem; }
+.dispo-tile { min-height: 48px; min-width: 48px; padding: 0 1rem; font-size: 1.125rem; border: 1px solid var(--option-line); color: var(--ink); }
 .dispo-tile[data-used='true'] { opacity: 0.4; }
-.dispo-tile[data-wrong='true'] { text-decoration: line-through; }
+/* Red like a wrong pick elsewhere, and at full opacity so it stays AA when the tiles are disabled. */
+.dispo-tile[data-wrong='true'] { text-decoration: line-through; border-color: var(--red); color: var(--red); opacity: 1; }
 .dispo-tile[data-lesson] { outline: 3px solid var(--wine); background: var(--soft); opacity: 1; }
 .dispo-status { margin: 0; min-height: 1.5em; }
 .dispo-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
