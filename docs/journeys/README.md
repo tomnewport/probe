@@ -1,0 +1,22 @@
+# User journeys
+
+The backlog is split into components, so each issue can be built and tested on its own. A journey checks the other direction: that a learner can actually get from opening the app to the thing it promises, through the screens the components make. Each journey has a spec in this folder and an end-to-end test in `e2e/` that walks it in a real browser against the production build.
+
+- **Spec** (`docs/journeys/<id>.md`): who the learner is, where they start, and numbered steps written as what they do and what they see. Each step names the issues that deliver it.
+- **Test** (`e2e/<id>.spec.ts`): one Playwright test per step, run in order on one page, at phone and desktop sizes. A step that isn't buildable yet is `test.fixme` with the issue that will make it pass in its title. That issue's builder turns it into a normal `test` as part of its acceptance criteria.
+- **Gaps:** a step with no open issue behind it is a backlog gap. File an issue for it and put its number on the step.
+
+Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs Playwright's Chromium). `npm run e2e -- --trace on` records a trace for debugging.
+
+## Journeys
+
+| Id | Journey | Status |
+| --- | --- | --- |
+| [J1](j1-first-week.md) | **MVP.** A new singer's first session and next day: a lesson from Today, the checkpoint, a Speed drill, offline, and the next day's reviews | Spec and test. Steps 2–6 and 8 wait on #119, #120, #123 and #124 |
+| J2 | Moving phones: export progress, import it on a new device, carry on where they left off | Stub |
+| J3 | Before a rehearsal: download a track's audio pack on Wi-Fi, then practise it in airplane mode with audio | Stub |
+| J4 | Finishing a track: the last lesson of Ankommen, the track at 100% in the Syllabus, and the next track offered | Stub |
+| J5 | A whole course week: daily goals alternating lessons and listening drills, with reviews building up | Stub |
+| J6 | Looking a word up mid-rehearsal: Phrasebook search, hear it, add it to reviews, see it come due | Stub |
+| J7 | Score drill: Find the place on an excerpt, at phone size, with keyboard only | Stub |
+| J8 | An app update arrives mid-lesson: the reload prompt waits until the lesson ends | Stub |
