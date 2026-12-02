@@ -1,6 +1,6 @@
 # Probe animation production plan
 
-Status: ten signature candidates, ten full-scene reward candidates and all forty common character reactions are rendered for review. Every character has approval, disapproval, timing, teaching and a signature. Complete playback/style approval remains pending.
+Status: ten signature candidates, twenty-three full-scene reward candidates and all forty common character reactions are rendered for review. Every character has approval, disapproval, timing, teaching and a signature. Complete playback/style approval remains pending.
 
 ## Two asset families
 
@@ -68,6 +68,20 @@ The [scene gallery](candidates/scenes/index.html) and [production record](reward
 | Comedic | Magnificent bow with a dry foil; enormous staging plan; crown fitting; huge-versus-tiny toast; excessive prompt-desk light. |
 
 Deliveries include silent WebM and MP4, a PNG poster, the composed opening frame and per-scene cast/mood/acting metadata. These are review candidates outside the app runtime. The fitting needs a held-mouth/final-beat correction; the technical cue needs review of Ines's stern expression and changing closed-mouth contour. The selected balcony take uses an approving nod and thumbs-up with closed mouths.
+
+## Additional full-scene rewards and operatic set pieces
+
+The [additional gallery](candidates/scenes-02/index.html) and [production record](reward-scene-batch-02.json) add thirteen three-second full-background candidates to the original ten: five triumphant, five comedic and three dramatic opera scenes. The new comedy includes the horned-helmet reveal and Mira's facepalm, Ines's imagined stage-snack accident in a thought bubble, and Ben's relaxed changing-room moment while Nico averts their eyes. The costume designer is an anonymous guest wardrobe professional, not a replacement for a canonical cast member.
+
+| Opera | Probe cast in costume | Dramatic beat |
+| --- | --- | --- |
+| Die Zauberflöte | Mira as Queen of the Night; Toni as Pamina | An immense commanding point and starry-cape flourish; Pamina clutches her heart. |
+| Die Walküre | Ben as Wotan; Ines as Brünnhilde | A spear flourish summons a ring of theatrical fire around the sleeping Valkyrie's rock. |
+| Lohengrin | Nico as Lohengrin; Frau Klose as Elsa | A swan-drawn boat, a grand cape billow and an extravagant swoon. |
+
+These are newly designed house-cast stage pastiches. The opera situations are checked against the linked official synopses in each scene's metadata; no production recording or music is used. The silent exports retain the full backdrop at 1280 × 720, 24 fps and exactly three seconds, with WebM, MP4, poster, opening frame and metadata. Each scene has two principal characters and an authored held-closed mouth plan. Five triumphant clips have small separately composited particle accents.
+
+The selected triangle and two opera performances replace earlier takes with acting or mouth defects. The curtain-call export finishes with a whole-frame hold after 2.25 seconds, avoiding an unwanted mouth opening in the unused source tail. [Review notes](candidates/scenes-02/review.json) identify the exact tasks, observed actions and remaining prop/acting variations. Sampled visual review and export checks are separate from complete user playback/style acceptance; all thirteen remain outside the app runtime.
 
 ## Transparent reaction pilots
 

@@ -1,0 +1,117 @@
+{
+  "id": "house-open-karl-klose-001",
+  "title": "The house is ready",
+  "family": "scene",
+  "mood": "triumphant",
+  "setting": "auditorium_entrance",
+  "characters": [
+    {
+      "characterId": "karl",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "friendly closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "frau-klose",
+      "role": "reactor",
+      "comicFoil": false,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "small warm asymmetric closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "karl",
+  "reactor": "frau-klose",
+  "action": "Karl lifts the velvet rope aside with a welcoming arm sweep and a small proud rise onto his toes. Frau Klose gives one unmistakably approving thumbs-up and takes one small step towards the open house. Hold the entrance ready for a successful evening.",
+  "extras": "Distant anonymous seated patrons have entirely static closed mouths.",
+  "keyframeTaskId": null,
+  "keyframeModel": "built-in-imagegen",
+  "keyframeEdit": {
+    "provider": "built-in image generation",
+    "sourceTaskId": "43b6db18-140c-4276-9187-1a2be17b68f9",
+    "purpose": "Correct open mouth to one closed ink contour before motion; retain the scene."
+  },
+  "sourceTaskId": "5055d2db-a87d-42df-a1ed-dc938c2b0572",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Karl lifts the velvet rope aside with a welcoming arm sweep and a small proud rise onto his toes. Frau Klose gives one unmistakably approving thumbs-up and takes one small step towards the open house. Hold the entrance ready for a successful evening.\nMOUTHS: karl has friendly closed smile; frau-klose has small warm asymmetric closed smile. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: Distant anonymous seated patrons have entirely static closed mouths.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "house-open-karl-klose-001.webm",
+  "compatibleVideo": "house-open-karl-klose-001.mp4",
+  "poster": "house-open-karl-klose-001-poster.png",
+  "keyframe": "house-open-karl-klose-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "08bc4b7e83a12647b1929ccb41587689abdf9893b4897138758098028b248780"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps; motion followed by a whole-frame final hold",
+    "motionEndMs": 3000,
+    "paddedFrames": 0,
+    "particleLayer": [
+      {
+        "motif": "glint",
+        "x": 0.46,
+        "y": 0.6,
+        "startMs": 1800,
+        "durationMs": 550
+      }
+    ]
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed_variation",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "The rope remains across the doorway, so the selected clip reads as a welcoming flourish and approval rather than physically unclipping the barrier."
+    ],
+    "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+  },
+  "hashes": {
+    "webmSha256": "1cf886139a736ac5f4fe4455ed41c4bb769b6764e0420d7860cf33044ab2ff00",
+    "mp4Sha256": "1b303c29ca42adac61d49654d3b8f4d6815b714fccdf5ac98fe70075ffc06e23",
+    "posterSha256": "f9d62dfac50bb78faee70bd67d95e11d0a073215cced47f619df2d4c668d99ee",
+    "keyframeSha256": "bb3ba4db211cdf521b85a50e4c6f4102888e3d5e7c7080be8339460e2b0942bd"
+  },
+  "previousKeyframeTaskIds": [
+    "43b6db18-140c-4276-9187-1a2be17b68f9"
+  ],
+  "characterReferences": [
+    {
+      "characterId": "karl",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/karl-neutral.png"
+    },
+    {
+      "characterId": "frau-klose",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/frau-klose-neutral.png"
+    }
+  ],
+  "observedAction": "Karl gives an exuberant welcoming flourish outside the full house; Frau Klose steps forward and answers with a thumbs-up."
+}

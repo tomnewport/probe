@@ -1,0 +1,101 @@
+{
+  "id": "quick-change-ben-nico-001",
+  "title": "Quite at home backstage",
+  "family": "scene",
+  "mood": "comedic",
+  "setting": "shared_dressing_room",
+  "characters": [
+    {
+      "characterId": "ben",
+      "role": "actor",
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "comfortable closed smile",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "characterId": "nico",
+      "role": "reactor",
+      "comicFoil": true,
+      "mouthPlan": {
+        "mode": "held_closed",
+        "shape": "tight polite closed line",
+        "holdMs": [
+          0,
+          3000
+        ]
+      }
+    }
+  ],
+  "actor": "ben",
+  "reactor": "nico",
+  "action": "Ben gives one blissfully unselfconscious relaxed stretch with the jumper still in one hand, completely at ease in his boxers. Nico turns their head farther away, brings the open notebook up as a small privacy shield and fixes their eyes determinedly on it. Ben settles comfortably while Nico keeps avoiding the view.",
+  "extras": "Exactly two adults. Ben's vest and opaque boxer shorts remain fully on throughout; no undressing or exposure.",
+  "keyframeTaskId": "8109767a-9d76-4296-8c7a-9e86bcce9fcc",
+  "keyframeModel": "grok-imagine-image-2",
+  "sourceTaskId": "f4335747-63e1-421c-a871-8798a268886e",
+  "motionModel": "grok-imagine-1.5-lite",
+  "motionBrief": "Animate this exact supplied opening illustration for THREE SECONDS as a single fixed-camera full-backdrop reward scene. Preserve the two identities, clothes, skin tones, props, cartoon linework, composition and entire opera-house setting. 0\u20130.4 seconds: small anticipation. 0.4\u20131.7 seconds: main action. 1.7\u20132.55 seconds: reaction. 2.55\u20133 seconds: readable final hold.\nPHYSICAL STORY: Ben gives one blissfully unselfconscious relaxed stretch with the jumper still in one hand, completely at ease in his boxers. Nico turns their head farther away, brings the open notebook up as a small privacy shield and fixes their eyes determinedly on it. Ben settles comfortably while Nico keeps avoiding the view.\nMOUTHS: ben has comfortable closed smile; nico has tight polite closed line. Keep these exact CLOSED ink mouth contours anchored to their moving heads for the entire clip. Animate body, eyes, eyebrows, hands and props only. Jaws, lips, smile width, teeth and tongues remain still; no talking, singing or chewing. Any miniature inset faces are also held closed.\nSUPPORT: Exactly two adults. Ben's vest and opaque boxer shorts remain fully on throughout; no undressing or exposure.\nNo cuts, camera pans or zooms. No text, captions, sound or floating symbols. No bubbles or inset panels. Keep objects solid and coherent, hands and limbs consistent, and end with the action complete and the principal contrast clear.",
+  "productionStatus": "rendered_needs_review",
+  "runtimeApproved": false,
+  "durationMs": 3000,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frameCount": 72,
+  "transparentBackground": false,
+  "audio": false,
+  "loop": false,
+  "video": "quick-change-ben-nico-001.webm",
+  "compatibleVideo": "quick-change-ben-nico-001.mp4",
+  "poster": "quick-change-ben-nico-001-poster.png",
+  "keyframe": "quick-change-ben-nico-001-keyframe.png",
+  "source": {
+    "durationSeconds": 3.041667,
+    "width": 1280,
+    "height": 720,
+    "nativeAudio": true,
+    "nativeAudioDiscarded": true,
+    "sha256": "d64f42fe0974eb5bb95d13223482a54b12e2224a36d481623f81638d5c34fd70"
+  },
+  "finishing": {
+    "characterPixelDeformation": false,
+    "cameraMotionAdded": false,
+    "timing": "24 fps; motion followed by a whole-frame final hold",
+    "motionEndMs": 3000,
+    "paddedFrames": 0,
+    "particleLayer": []
+  },
+  "review": {
+    "format": "passed",
+    "castAndSetting": "sampled_frame_sequence_reviewed",
+    "mouths": "closed_in_sampled_frames",
+    "physicalStory": "reviewed_variation",
+    "userPlaybackAndStyle": "pending",
+    "notes": [
+      "Nico's pencil settles by the notebook during the shield gesture rather than remaining down at their side."
+    ],
+    "method": "Agent chronological inspection of twelve sampled frames per selected three-second clip, plus twenty-four sampled frames from the finished curtain-call export. Opening compositions were inspected separately. Exact held-mouth contours, normal/reduced-speed complete playback and user style acceptance remain pending; successful rendering is not approval."
+  },
+  "hashes": {
+    "webmSha256": "a2c2635ee4893d98dfb42d598b706e2a54b7c3cc106205f234eb90d27215d58a",
+    "mp4Sha256": "53cc32a6d3a619f78541fddecb19ce18ca711ff0a59815e8df34e114b407b63d",
+    "posterSha256": "cdd0a97839266057b7bdcad728a6e98a8322390efaca8571bc92b422c697b890",
+    "keyframeSha256": "c65efcb89492ee182232c966e39498989b0b9124230650b5766cb05256450d86"
+  },
+  "characterReferences": [
+    {
+      "characterId": "ben",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/ben-neutral.png"
+    },
+    {
+      "characterId": "nico",
+      "url": "https://raw.githubusercontent.com/tomnewport/probe/507d91343a34b7b020b3c334150f61494d877536/docs/characters/nico-neutral.png"
+    }
+  ],
+  "observedAction": "Ben stretches comfortably in his vest and boxers; Nico turns away and lifts the notebook to shield their view."
+}

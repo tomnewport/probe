@@ -10,7 +10,10 @@ import {
 } from './goals'
 import { summariseSyllabus, type LessonSummary, type TrackSummary } from '../syllabus/summary'
 
-/** The next Learn lesson: the first lesson in course order that isn't completed. */
+/**
+ * The next Learn lesson: the first lesson in course order that isn't completed, skipping
+ * story lessons until they can be played.
+ */
 export interface NextLesson {
   track: TrackSummary['track']
   lesson: LessonSummary['lesson']
@@ -80,7 +83,8 @@ export function planToday(
   let nextLesson: NextLesson | null = null
   search: for (const t of summary.tracks) {
     for (const { lesson, status } of t.lessons) {
-      if (status !== 'completed') {
+      // Story lessons can't be played yet (#32), so they'd never be completed: skip them.
+      if (status !== 'completed' && lesson.type !== 'story') {
         nextLesson = { track: t.track, lesson, status }
         break search
       }

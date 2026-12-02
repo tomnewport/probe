@@ -11,7 +11,12 @@ npm install
 npm run dev       # local dev (service worker disabled)
 BASE_PATH=/probe/ npm run build && BASE_PATH=/probe/ npm run preview   # test SW/offline
 npm test          # unit tests (Vitest)
+npm run e2e       # user-journey tests (Playwright, against the production build)
 ```
+
+## User journeys
+
+The backlog is split into components; journeys check that a learner can get through the app they make. Each journey has a spec in `docs/journeys/` (steps, and the issues that deliver each) and a Playwright test in `e2e/` that walks it at phone and desktop sizes, against the production build so the service worker and offline mode are real. A step not buildable yet is `test.fixme` with its issue number in the title; that issue's builder turns it on. J1 (`docs/journeys/j1-first-week.md`) is the MVP journey. `npm run e2e` needs Playwright's Chromium (`npx playwright install chromium` on a fresh machine).
 
 ## Content
 
@@ -70,6 +75,16 @@ Audio is not precached. The build writes `content/packs.json` with one audio pac
 
 The app also requests persistent storage (`navigator.storage.persist()`) and shows the result in Settings.
 
+## Character images
+
+The pose PNGs in `docs/characters/` are the art reference and are never served (about 11 MB). The app uses web-sized copies in `public/characters/`, which are committed:
+
+- `npm run characters` (`scripts/characters.mjs`, `src/characters/generate.ts`) regenerates them with `sharp`, a devDependency. Run it after adding or changing a pose and commit the output; `npm run build` only copies the committed files and doesn't need `sharp`.
+- Each pose is a transparent WebP 480 px tall at `characters/<characterId>-<pose>.webp`, and each character has a square 128 px head-and-shoulders avatar, cropped from the `neutral` pose, at `characters/<characterId>-avatar.webp`. The pale outer rim and transparency are kept, so they work on light and dark backgrounds.
+- Budgets: each pose ≤ 60 KB and each avatar ≤ 15 KB (1 KB = 1000 bytes). The script lowers the WebP quality until an image fits, and fails if it can't. `src/characters/budget.test.ts` checks every committed image against the cast, the budgets, its size and its transparency.
+- `content/cast.json` lists each character's `images`: the `avatar` and one entry per pose, each with `src` (relative to the app base) and `alt` (e.g. "Karl, reward pose"; the avatar's alt is the name).
+- Caching: character images are not precached. The service worker caches each one in the `probe-images` cache (cache first, no expiry) the first time it is shown, so it works offline from then on. Each `src` in `content/cast.json` ends in `?v=<content hash>`, so after an image is regenerated the next app update points at a new URL and the new image is fetched; the old copy is never served again. `characterImg()` in `src/characters/image.ts` returns the `<img>` at once, loads it lazily and removes it if it is missing or uncached offline, so a picture never holds up an exercise or reward: the text and audio carry on.
+
 ## Generated audio
 
 German clips are generated with Google Cloud Text-to-Speech in GitHub Actions (`.github/workflows/tts.yml`, code in `src/tts/`), never during `npm run build`. Native-speaker recordings (#64) replace them clip by clip.
@@ -108,6 +123,17 @@ The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus,
 
 `src/syllabus/` renders the Syllabus screen from `content/bundle.json` and the learner's progress records (keyed by lesson id), so new tracks need no UI change. `#/syllabus` lists every track with lessons done / total and the overall percentage (completed lessons over all lessons); `#/syllabus/<track id>` lists a track's lessons; `#/syllabus/<lesson id>` opens a lesson, records it as started and marks a lesson active.
 
+### Playing a lesson
+
+Opening a lesson runs its exercises on the lesson screen (`playLesson()` in `src/learn/lesson-player.ts`), with the renderers below. `lessonFlow()` picks them from the lesson's type:
+
+- `vocab`: first-exposure cards for items not seen yet (`seenItemIds()` over the stored attempts), then typed flashcards both ways, with the bundle's vocab as extra wrong options.
+- `grammar`: the pattern-variation lesson for the lesson's pattern.
+- `conversation`: the conversation tree from the lesson's first node, with self-grading, speaker names from `content/cast.json` and recorded replies where the browser can record.
+- `story`: "Story lessons are coming soon." (the story reader isn't built). A lesson whose records are missing says its exercises aren't available.
+
+Every answer is saved straight away through `recordReview()`, one write after another, so reviews come due later and leaving mid-lesson (back, a tab, reload) loses nothing; the lesson stays `started`, and reopening it starts again from the beginning. Attempts are stored as `first-exposure`, `flashcard-de-en`, `flashcard-en-de` (on `<item id>:<direction>`), `pattern-variation` (on `<pattern id>:<variation id>`) and `conversation` (on the node id; Missed is wrong, Understood and Natural are right). When the last exercise is done, the lesson is marked `completed` (keeping the first `completedAt`) and the checkpoint replaces the exercises, with that lesson's answers, today's goal and the next lesson; the lesson is no longer active, so the reload prompt can show.
+
 New versions are not activated automatically: the app shows a "Reload" prompt so a drill isn't interrupted. Lesson screens call `setLessonActive(true)` / `setLessonActive(false)` (`src/shell/lesson.ts`) and the prompt is held back while a lesson is active.
 
 ## Today
@@ -134,13 +160,13 @@ Vocab, grammar and story short answers are all graded by `gradeTypedAnswer()` in
 
 ## Flashcards
 
-`renderFlashcardLesson()` in `src/learn/flashcards.ts` runs a typed-flashcard lesson for a list of vocab items, built on the typed-answer field. Each item is asked DE→EN (any listed English meaning is accepted) and EN→DE (nouns must include their article, e.g. `der Pförtner`); all DE→EN cards come first. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the correct answer is shown until Continue (or Enter) and the card is requeued `REQUEUE_GAP` (3) cards later. The lesson ends only when every card has been answered correctly. It is not yet mounted in a lesson route.
+`renderFlashcardLesson()` in `src/learn/flashcards.ts` runs a typed-flashcard lesson for a list of vocab items, built on the typed-answer field. Each item is asked DE→EN (any listed English meaning is accepted) and EN→DE (nouns must include their article, e.g. `der Pförtner`); all DE→EN cards come first. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the correct answer is shown until Continue (or Enter) and the card is requeued `REQUEUE_GAP` (3) cards later. The lesson ends only when every card has been answered correctly.
 
 Items the learner hasn't seen are introduced first: the lesson starts with one "New word" card per unseen item, showing the German, playing its audio and asking for the English meaning from up to `INTRO_OPTIONS` (4) options (wrong options are other lesson items' meanings, then the optional `distractors`). Each of these is asked once, right or wrong; after a wrong choice the answer is shown until Continue. From then on the item is only asked as typed cards. Whether an item is seen comes from the `isSeen` option (default: nothing seen); `seenItemIds(attempts)` treats any item with a recorded attempt as seen, so recording the first-exposure answer from `onAnswer` (its card has `kind: 'intro'`) marks the item seen. Audio is played by the `playAudio` option: `createAudioPlayer()` in `src/learn/first-exposure.ts` plays the item's clip (from the downloaded audio pack when offline) and falls back to the browser's German speech synthesis when the item has no clip or it can't be played; the default uses speech synthesis only.
 
 ## Pattern variations
 
-`renderPatternLesson()` in `src/learn/pattern-variation.ts` runs a grammar lesson for one `GrammarPattern`. It opens on the pattern's title, explanation and its examples (German with English); "Start variations" replaces them with the variation prompts, one at a time in the typed-answer field (German). Any of a variation's listed `answers` is accepted. Each variation has an `id`, unique within its pattern and never changed once published; its card id is `<pattern id>:<variation id>`, so review history stays with the right variation when variations are added, removed or reordered. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the answer is shown until Continue (or Enter) and the prompt comes back `REQUEUE_GAP` (3) prompts later, using the flashcards' `FlashcardQueue`. The lesson ends only when every variation has been answered correctly. Content validation requires each grammar pattern to have 2–4 examples and 6–10 variations (`PATTERN_EXAMPLES`, `PATTERN_VARIATIONS` in `src/content/schema.ts`). It is not yet mounted in a lesson route.
+`renderPatternLesson()` in `src/learn/pattern-variation.ts` runs a grammar lesson for one `GrammarPattern`. It opens on the pattern's title, explanation and its examples (German with English); "Start variations" replaces them with the variation prompts, one at a time in the typed-answer field (German). Any of a variation's listed `answers` is accepted. Each variation has an `id`, unique within its pattern and never changed once published; its card id is `<pattern id>:<variation id>`, so review history stays with the right variation when variations are added, removed or reordered. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the answer is shown until Continue (or Enter) and the prompt comes back `REQUEUE_GAP` (3) prompts later, using the flashcards' `FlashcardQueue`. The lesson ends only when every variation has been answered correctly. Content validation requires each grammar pattern to have 2–4 examples and 6–10 variations (`PATTERN_EXAMPLES`, `PATTERN_VARIATIONS` in `src/content/schema.ts`).
 
 ## Minigames
 
@@ -156,6 +182,13 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 
 - The floor plan and routes are in `house.ts`, not the content bundle: the schema has no record kind for maps yet. Routes refer to their call and directions by spoken-line id; a route whose lines are missing from the bundle is left out. The German needs a native-speaker check.
 
+### Dispo-Uhr
+
+`dispoUhr` (`src/minigames/dispo-uhr/`, route `#/speed/dispo-uhr`): calls from a Tagesplan fall down the screen one at a time, a time and what it is for (a rehearsal or appointment from the content's vocab, `CALL_VOCAB_IDS`), and the learner taps the words of the time in the order they are said (`Viertel vor elf`) before the slip lands (`SLIP_MS`, 15 s). A call answered in time scores `SLIP_POINTS` (10) plus one per full second left, and the time is played. A wrong word or a slip that lands misses the call: it is replayed slowly as the lesson (the answer's words light up in order, `LESSON_WORD_MS` apart, with the slip falling again in step with them, and the time is played at `SLOW_RATE`), then Listen again or Continue. Under reduced motion the slip stays put and a bar fills instead.
+
+- `clock.ts` reads times aloud: the everyday way on a 12-hour clock (`zehn Uhr`, `Viertel nach zehn`, `halb elf`, `Viertel vor elf`; 18:00 is `sechs Uhr`) and the 24-hour way (`achtzehn Uhr dreißig`). A round has three levels of `SLIPS_PER_LEVEL` (4) calls between 09:00 and 22:00, each level's calls in the order of the day: full hours, then quarters and halves (both everyday), then the 24-hour clock. Each call's tiles are its words plus two decoys (the hour either side, the other preposition, another minute), never ones that would make another correct reading of the time.
+- Times are put together in code, so they have no clips: they are played through the shared audio player (`createAudioPlayer`), which falls back to German speech synthesis, at normal speed or slowly.
+
 ## Phrasebook
 
 `src/phrasebook/` renders the Phrasebook screen: every vocab item in `content/bundle.json` (words, set phrases, roles, departments), nouns shown with their article, in German alphabetical order.
@@ -166,7 +199,7 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 
 ## Conversation trees
 
-`renderConversation()` in `src/learn/conversation.ts` runs a Speed-mode conversation over `ConversationNode`s, starting at a given node. Each prompt shows the speaker (with the `cast` option, a mapped speaker reads e.g. "Karl · Pförtner") and German text and plays its audio (`createPromptPlayer()` plays the clip to the end, falling back to speech synthesis). The learner replies in their own words, typed (Send or Enter) or recorded (Record, then Stop; only offered when a `Recorder` is passed, e.g. `createMediaRecorder()`). The reply is timed from the end of the prompt audio's first playing (from when the prompt was shown, if they reply before it ends) to when it is sent. Their reply is then shown (or played back) with the translation and the model answers, and they grade it Missed, Understood or Natural; `onAnswer` gets the node, reply, grade and response time. If the prompt has authored `replies`, the learner chooses which one to continue with and the tree follows its `next`; a prompt without replies ends the conversation. Content validation requires each conversation node to have at least 2 model answers (`MODEL_ANSWERS` in `src/content/schema.ts`). It is not yet mounted in a lesson route.
+`renderConversation()` in `src/learn/conversation.ts` runs a Speed-mode conversation over `ConversationNode`s, starting at a given node. Each prompt shows the speaker (with the `cast` option, a mapped speaker reads e.g. "Karl · Pförtner") and German text and plays its audio (`createPromptPlayer()` plays the clip to the end, falling back to speech synthesis). The learner replies in their own words, typed (Send or Enter) or recorded (Record, then Stop; only offered when a `Recorder` is passed, e.g. `createMediaRecorder()`). The reply is timed from the end of the prompt audio's first playing (from when the prompt was shown, if they reply before it ends) to when it is sent. Their reply is then shown (or played back) with the translation and the model answers, and they grade it Missed, Understood or Natural; `onAnswer` gets the node, reply, grade and response time. If the prompt has authored `replies`, the learner chooses which one to continue with and the tree follows its `next`; a prompt without replies ends the conversation. Content validation requires each conversation node to have at least 2 model answers (`MODEL_ANSWERS` in `src/content/schema.ts`).
 
 ## Speaking prompts
 
@@ -229,7 +262,7 @@ Variation prompts are in English, with the words to use in brackets, so that the
 
 `renderCheckpoint()` in `src/progress/checkpoint.ts` renders the short break screen shown after a lesson: "Lesson complete", the correct count (correct answers out of all answers given), the average response time over those answers, progress on today's goal (from `planToday()`, so it counts the lesson just completed) and a one-tap link to the next lesson. `loadCheckpoint(content, repo, attempts, now)` builds its data from the lesson's attempts and the learner's progress, reviews due and `dailyMinutes` setting, so the goal matches the Today screen's; mark the lesson completed first.
 
-It enters with a short animation (skipped under `prefers-reduced-motion`) and plays a reward through a `Rewards` object: a soft major chord and a short haptic pulse. `createRewards(feedback)` plays them through the shared haptics and sound helper (below), so they follow the Settings toggles. Like the lesson types, the checkpoint is not yet mounted after a lesson.
+It enters with a short animation (skipped under `prefers-reduced-motion`) and plays a reward through a `Rewards` object: a soft major chord and a short haptic pulse. `createRewards(feedback)` plays them through the shared haptics and sound helper (below), so they follow the Settings toggles. It is shown at the end of every lesson (see Playing a lesson).
 
 ## Haptics and sound
 

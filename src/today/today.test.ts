@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { ContentBundle } from '../content/schema'
-import type { Attempt, Progress, ReviewSchedule, SettingValue, Writable } from '../learner/repository'
+import type { Attempt, NewAttempt, Progress, ReviewSchedule, SettingValue, Writable } from '../learner/repository'
 import { FakeWindow } from '../shell/fake-window'
 import { setLessonActive } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
@@ -38,8 +38,24 @@ class MemoryRepo implements TodayRepository {
     this.progress.set(p.id, record)
     return record
   }
+  async getProgress(id: string) {
+    return this.progress.get(id)
+  }
   async listDueReviews(now: number) {
     return this.reviews.filter((r) => r.due <= now)
+  }
+  async getReview(id: string) {
+    return this.reviews.find((r) => r.id === id)
+  }
+  async putReview(r: Writable<ReviewSchedule>) {
+    const record = { ...r, updatedAt: 2 }
+    this.reviews = [...this.reviews.filter((x) => x.id !== r.id), record]
+    return record
+  }
+  async addAttempt(a: NewAttempt) {
+    const record = { ...a, id: `a${this.attempts.length}`, updatedAt: 2 }
+    this.attempts.push(record)
+    return record
   }
   async listAttempts({ from = -Infinity, to = Infinity }: { from?: number; to?: number } = {}) {
     return this.attempts.filter((a) => a.at >= from && a.at < to)
@@ -86,7 +102,7 @@ function mount(
   repo = new MemoryRepo(),
   {
     url = '/probe/',
-    content = Promise.resolve(bundle as SyllabusContent),
+    content = Promise.resolve(bundle),
     now = () => NOW,
     games = GAMES as readonly Minigame[],
     random = (() => 0.75) as () => number,
