@@ -5,6 +5,8 @@ import { contentValidation } from './src/content/vite-plugin'
 import { contentOutput } from './src/content/output-plugin'
 import { AUDIO_CACHE } from './src/offline/audio-packs'
 import { CHARACTER_IMAGE_DIR, IMAGE_CACHE } from './src/content/characters'
+import { videoFeedOutput } from './src/video-feed/output-plugin'
+import { FEED_VIDEO_CACHE } from './src/video-feed/cache'
 
 // GitHub Pages serves project sites at /<repo>/. The deploy workflow sets BASE_PATH.
 const base = process.env.BASE_PATH ?? '/'
@@ -17,6 +19,7 @@ export default defineConfig({
     contentValidation(contentFile),
     // Emits content/bundle.json, content/packs.json (audio pack sizes) and the audio files.
     contentOutput(contentFile),
+    videoFeedOutput(fileURLToPath(new URL('.', import.meta.url))),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -39,9 +42,21 @@ export default defineConfig({
         // Audio is not: it is cached per pack when the learner downloads it in Settings.
         // Character images (public/characters/) are not either: each is cached when first shown.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
-        globIgnores: ['**/node_modules/**', `${CHARACTER_IMAGE_DIR}/**`],
+        globIgnores: ['**/node_modules/**', `${CHARACTER_IMAGE_DIR}/**`, 'feed-videos/**', 'feed-posters/**'],
         navigateFallback: 'index.html',
         runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && (
+              (url.pathname.includes('/feed-videos/') && url.pathname.endsWith('.mp4')) ||
+              (url.pathname.includes('/feed-posters/') && url.pathname.endsWith('.webp'))
+            ),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: FEED_VIDEO_CACHE,
+              rangeRequests: true,
+              cacheableResponse: { statuses: [200] },
+            },
+          },
           {
             // Serve downloaded audio from the pack cache; <audio> needs range request support.
             urlPattern: ({ url, sameOrigin }) =>

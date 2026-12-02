@@ -37,6 +37,30 @@
   --gold-text: #8a6a1f;
   --focus: var(--wine);
 }
+/* Listening feed: metadata remains outside each uncropped square video. */
+.video-feed-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; position: sticky; top: 0; z-index: 1; background: var(--paper); padding-block: 0.75rem; }
+.video-feed-tabs button[aria-pressed='true'] { background: var(--wine); color: var(--on-wine); font-weight: 700; }
+.video-feed-tabs button:last-child { margin-left: auto; }
+.video-feed-intro { margin-block: 0.5rem; }
+.video-feed-list { display: grid; gap: 1.5rem; }
+.video-post { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; scroll-margin-top: 6rem; }
+.video-post-user { font-size: 1rem; margin: 0; padding: 1rem 1rem 0.25rem; }
+.video-post-caption { margin: 0; padding: 0 1rem 1rem; overflow-wrap: anywhere; }
+.video-post-body { display: grid; gap: 0.5rem; }
+.video-watch { aspect-ratio: 1; position: relative; display: grid; place-items: center; padding: 0; width: 100%; overflow: hidden; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--soft); font-weight: 600; }
+.video-watch img { width: 100%; height: 100%; object-fit: contain; grid-area: 1 / 1; }
+.video-watch span { grid-area: 1 / 1; z-index: 0; background: var(--card); color: var(--wine); padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid var(--wine); margin: 0.5rem; }
+.video-post-video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: var(--ink); }
+.video-post-video[hidden] { display: none; }
+.video-media-status, .video-cache-status, .video-post-notice { margin: 0; padding: 0.5rem 1rem; }
+.video-cache-status { font-size: 0.875rem; color: var(--muted); }
+.video-quiz { padding: 0 1rem 1rem; }
+.video-quiz:empty { display: none; }
+.video-quiz h4 { font-size: 1rem; margin: 0.5rem 0; }
+.video-question-timer { font-variant-numeric: tabular-nums; margin: 0.5rem 0; }
+.video-choices { display: grid; gap: 0.5rem; }
+.video-choices button { text-align: left; padding-block: 0.75rem; }
+.video-post-body > button:not(.video-watch) { margin: 0.5rem 1rem 1rem; }
 /* Dark mode: the same hues on a deep warm background, lightened to meet AA. */
 @media (prefers-color-scheme: dark) {
   :root {
