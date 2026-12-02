@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-19",
+  "number": 19,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "ben",
+      "de": "Die Jacke nach der Pause zur Garderobe?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 1,
+      "key": "ccdb23f7bd6d50377c2837e79ad7f65cac1a8ad1fe49a6b227862e09ddb330ac",
+      "file": "01-ben.wav"
+    },
+    {
+      "characterId": "ines",
+      "de": "Vorher, bitte. Der Knopf muss noch festgenäht werden.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Erinome"
+      },
+      "turn": 2,
+      "key": "79716ccb9af8d42689b46f3cbb1955b7372393fe95ead7e6e70e5388743e287c",
+      "file": "02-ines.wav"
+    },
+    {
+      "characterId": "ben",
+      "de": "Der Ärmel auch?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 3,
+      "key": "f1328b5fc804c306f9157374cf481207e7a7d9dd98797d88d3c727fd2f9761ad",
+      "file": "03-ben.wav"
+    },
+    {
+      "characterId": "ines",
+      "de": "Nein, der bleibt so.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Erinome"
+      },
+      "turn": 4,
+      "key": "8aa9de2fb16c66a3194d560a3882c26eefff1b3b05a3b60438e959ecca4b2b37",
+      "file": "04-ines.wav"
+    }
+  ]
+}

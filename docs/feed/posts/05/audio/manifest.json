@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-05",
+  "number": 5,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "ben",
+      "de": "Gleich mit Text?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 1,
+      "key": "5e56fd4c35164e0e592930386dbb9dd98fed2db7246e163b27a482fad560fb9f",
+      "file": "01-ben.wav"
+    },
+    {
+      "characterId": "mira",
+      "de": "Erste Phrase auf ‚u‘. Den Text erst beim zweiten Durchgang.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 2,
+      "key": "6a57c5876012189ab1c4a5e740a96a4170417ead1bc5dbaae2dd5484b5de641a",
+      "file": "02-mira.wav"
+    },
+    {
+      "characterId": "ben",
+      "de": "Die ganze Arie?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 3,
+      "key": "ac08d10b4dde328ff321f6af0f2a01476aa63efc9093deee215a07b7586e48fb",
+      "file": "03-ben.wav"
+    },
+    {
+      "characterId": "mira",
+      "de": "Nur die erste Phrase!",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 4,
+      "key": "2248a7cee1140ceb1c107cf195e00c306adcf008f13d55025f22906ea10f6f4d",
+      "file": "04-mira.wav"
+    }
+  ]
+}

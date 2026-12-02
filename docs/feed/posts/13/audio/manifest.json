@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-13",
+  "number": 13,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "mira",
+      "de": "Die Maske ist im zweiten Stock?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 1,
+      "key": "1ff4c0eeafe9e170026a99730a8ba62834e2a533f005e20ce896b2c235612fba",
+      "file": "01-mira.wav"
+    },
+    {
+      "characterId": "karl",
+      "de": "Heute im ersten. Zweite Tür links. Im zweiten Stock ist die Kostümabteilung.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algieba"
+      },
+      "turn": 2,
+      "key": "6ed56341f6b688fcd5593f47d6180fadc15c336e8d2a00e6a2362e18bf445ae9",
+      "file": "02-karl.wav"
+    },
+    {
+      "characterId": "mira",
+      "de": "Gut, dass ich gefragt habe.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Aoede"
+      },
+      "turn": 3,
+      "key": "2afb4c8f6007fe52e48f37d1e4cc46ffcb77f5552b0dd6cd1ef71df042c1c4b7",
+      "file": "03-mira.wav"
+    }
+  ]
+}

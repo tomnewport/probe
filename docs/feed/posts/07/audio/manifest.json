@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "feed-post-07",
+  "number": 7,
+  "sourceCommit": "bd20b3743f1cee7e16ef551da1ca2177f46df496",
+  "format": "raw-gcp-wav",
+  "dialogue": [
+    {
+      "characterId": "ben",
+      "de": "Hinter den Tisch?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 1,
+      "key": "d39ca9449fb600ee07b735f5a933560c9cc13f24dc9764ec458c9b773a542eea",
+      "file": "01-ben.wav"
+    },
+    {
+      "characterId": "alex",
+      "de": "Darunter. Dahinter fährt gleich die Wand vorbei.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Iapetus"
+      },
+      "turn": 2,
+      "key": "94d1318c0b28d4c0bacde84db2a46a41f2b0ecd34a9540f2394eb3fd51bcb0eb",
+      "file": "02-alex.wav"
+    },
+    {
+      "characterId": "ben",
+      "de": "Und meine Krone?",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 3,
+      "key": "9d87ab9146828740650455edc1de52cbce520b98bfb0f08fc2657ff1180249bb",
+      "file": "03-ben.wav"
+    },
+    {
+      "characterId": "alex",
+      "de": "Die darf oben bleiben.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Iapetus"
+      },
+      "turn": 4,
+      "key": "da7d00a565305ba0bc9de384d48ceebafe2f8108c53de918564041e043ea7b2a",
+      "file": "04-alex.wav"
+    }
+  ]
+}

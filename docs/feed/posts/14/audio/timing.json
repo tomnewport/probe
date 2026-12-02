@@ -1,0 +1,25 @@
+{
+  "id": "feed-post-14",
+  "number": 14,
+  "sourceCommit": "7e82d740333c5fb02d571f59b67372cf2c68a979",
+  "durationSeconds": 8.84,
+  "videoDurationSeconds": 9,
+  "sampleRate": 24000,
+  "ratio": "1:1",
+  "dialogue": [
+    {
+      "characterId": "ben",
+      "de": "Zwei Kilo? Schön wär’s. Drei. Und die Krone kommt erst im zweiten Akt auf den Kopf. Im ersten darf ich noch ohne regieren.",
+      "voice": {
+        "languageCode": "de-DE",
+        "name": "de-DE-Chirp3-HD-Algenib"
+      },
+      "turn": 1,
+      "key": "5395a420dffab0392730ed6ef50282dfd349ea02fed652a92128f0df6ff9a0d9",
+      "file": "01-ben.wav",
+      "startSeconds": 0.35,
+      "endSeconds": 8.19
+    }
+  ],
+  "audioSource": "Original assigned GCP voices; no voice substitution"
+}
