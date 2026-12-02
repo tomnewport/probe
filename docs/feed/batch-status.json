@@ -12,7 +12,7 @@
     "videoModel": "seedance-2.5",
     "videoResolution": "720p",
     "videoCreditsPerSecondObserved": 30,
-    "latestKnownBalance": 3133
+    "latestKnownBalance": 3113
   },
   "posts": [
     {
@@ -29,115 +29,141 @@
       "id": "feed-post-02",
       "status": "image_generating",
       "basePath": "docs/feed/posts/02",
-      "openingTaskId": "227aad5a-5f01-47fc-a850-8498dba32c82"
+      "openingTaskId": "227aad5a-5f01-47fc-a850-8498dba32c82",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 3,
       "id": "feed-post-03",
-      "status": "queued",
-      "basePath": "docs/feed/posts/03"
+      "status": "image_generating",
+      "basePath": "docs/feed/posts/03",
+      "audioStatus": "raw_ready",
+      "openingTaskId": "26f6a994-f115-4d33-a04c-704c155bf803"
     },
     {
       "number": 4,
       "id": "feed-post-04",
-      "status": "queued",
-      "basePath": "docs/feed/posts/04"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/04",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 5,
       "id": "feed-post-05",
-      "status": "queued",
-      "basePath": "docs/feed/posts/05"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/05",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 6,
       "id": "feed-post-06",
-      "status": "queued",
-      "basePath": "docs/feed/posts/06"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/06",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 7,
       "id": "feed-post-07",
-      "status": "queued",
-      "basePath": "docs/feed/posts/07"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/07",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 8,
       "id": "feed-post-08",
-      "status": "queued",
-      "basePath": "docs/feed/posts/08"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/08",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 9,
       "id": "feed-post-09",
-      "status": "queued",
-      "basePath": "docs/feed/posts/09"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/09",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 10,
       "id": "feed-post-10",
-      "status": "queued",
-      "basePath": "docs/feed/posts/10"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/10",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 11,
       "id": "feed-post-11",
-      "status": "queued",
-      "basePath": "docs/feed/posts/11"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/11",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 12,
       "id": "feed-post-12",
-      "status": "queued",
-      "basePath": "docs/feed/posts/12"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/12",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 13,
       "id": "feed-post-13",
-      "status": "queued",
-      "basePath": "docs/feed/posts/13"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/13",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 14,
       "id": "feed-post-14",
-      "status": "queued",
-      "basePath": "docs/feed/posts/14"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/14",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 15,
       "id": "feed-post-15",
-      "status": "queued",
-      "basePath": "docs/feed/posts/15"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/15",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 16,
       "id": "feed-post-16",
-      "status": "queued",
-      "basePath": "docs/feed/posts/16"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/16",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 17,
       "id": "feed-post-17",
-      "status": "queued",
-      "basePath": "docs/feed/posts/17"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/17",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 18,
       "id": "feed-post-18",
-      "status": "queued",
-      "basePath": "docs/feed/posts/18"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/18",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 19,
       "id": "feed-post-19",
-      "status": "queued",
-      "basePath": "docs/feed/posts/19"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/19",
+      "audioStatus": "raw_ready"
     },
     {
       "number": 20,
       "id": "feed-post-20",
-      "status": "queued",
-      "basePath": "docs/feed/posts/20"
+      "status": "audio_ready",
+      "basePath": "docs/feed/posts/20",
+      "audioStatus": "raw_ready"
     }
-  ]
+  ],
+  "rawAudio": {
+    "status": "generated",
+    "runId": 46787189822,
+    "sourceCommit": "7e82d740333c5fb02d571f59b67372cf2c68a979",
+    "posts": "2-20"
+  }
 }
