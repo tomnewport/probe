@@ -267,7 +267,8 @@ describe('Today screen', () => {
   })
 
   it('says so when no drill can be played', async () => {
-    mount(new MemoryRepo(), { content: Promise.resolve({ tracks: bundle.tracks, lessons: bundle.lessons }) })
+    // A whole bundle with nothing a drill can use: no phrases, no lines, no scores.
+    mount(new MemoryRepo(), { content: Promise.resolve({ ...bundle, vocab: [], lines: [], scores: [] }) })
     await settle()
     expect(cardText('speed')).toBe('Speed drill No drills yet. All drills')
   })

@@ -12,7 +12,7 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 
 | Id | Journey | Status |
 | --- | --- | --- |
-| [J1](j1-first-week.md) | **MVP.** A new singer's first session and next day: a lesson from Today, the checkpoint, a Speed drill, offline, and the next day's reviews | Spec and test. Steps 2–6 and 8 wait on #119, #120, #123 and #124 |
+| [J1](j1-first-week.md) | **MVP.** A new singer's first session and next day: a lesson from Today, the checkpoint, a Speed drill, offline, and the next day's reviews | Spec and test. Steps 2–5 and 8 wait on #119, #123 and #124 |
 | J2 | Moving phones: export progress, import it on a new device, carry on where they left off | Stub |
 | J3 | Before a rehearsal: download a track's audio pack on Wi-Fi, then practise it in airplane mode with audio | Stub |
 | J4 | Finishing a track: the last lesson of Ankommen, the track at 100% in the Syllabus, and the next track offered | Stub |

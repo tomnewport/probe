@@ -84,13 +84,28 @@ test.fixme('5. #119 The next lesson starts, and Today and the Syllabus count the
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
 })
 
-test.fixme('6. #120 The Speed drill card plays a drill in one tap, which ends with a result', async () => {
+test('6. #120 The Speed drill card plays a drill in one tap, which ends with a result', async () => {
   await card('Speed drill').getByRole('link', { name: /^Play/ }).click()
   await expect(page).toHaveURL(/#\/speed\//)
-  await playDrill(main())
+  // Like a learner, plays again until at least one answer is right, so the chart has data.
+  for (let round = 0; ; round++) {
+    await playDrill(main())
+    const result = main().getByText(/^Drill complete: \d+ of \d+ correct/)
+    await expect(result).toBeVisible()
+    if (!/^Drill complete: 0 of/.test((await result.textContent()) ?? '') || round === 4) break
+    await main().getByRole('button', { name: 'Play again' }).click()
+  }
+  await expect(main().getByRole('link', { name: 'Back to Speed' })).toBeVisible()
   await expect(main().getByRole('link', { name: /Today/ })).toBeVisible()
-  // #120: once attempts are saved, also check the Progress screen's Speed chart has data.
-  await main().getByRole('link', { name: /Today/ }).click()
+
+  // The drill's correct answers are saved as attempts, so the Progress screen's Speed chart has data.
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Progress' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible()
+  const speed = main().getByRole('region', { name: 'Speed' })
+  await expect(speed.getByText(/No correct answers yet/)).toHaveCount(0)
+  await expect(speed.getByRole('img', { name: /median seconds by day/ }).first()).toBeVisible()
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
 })
 
