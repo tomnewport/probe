@@ -31,3 +31,12 @@ The feed UI and its liking/requeue logic have not been implemented by this media
 ## State discipline
 
 A successful render is a candidate, not automatic user approval. Keep generation, technical checks, visual review and user acceptance separate. Record task IDs immediately after submission, then push finished files as soon as practical. Store stable task IDs and pinned public source URLs, not expiring signed Runway URLs. At the end of a chat, update the batch state and its next action before writing a short reply.
+
+## Review gallery
+
+| Post | Account | Video | Status |
+| --- | --- | --- | --- |
+| 01 | @nico | [MP4](pilot-01/video.mp4) | User approved |
+| 02 | @mira | [MP4](posts/02/video.mp4) | Ready for review |
+
+See batch-status.json for in-flight tasks and the audio-ready queue.
