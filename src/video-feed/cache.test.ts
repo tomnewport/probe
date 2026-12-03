@@ -4,7 +4,7 @@ import { availableVideo, FEED_VIDEO_CACHE, keepVideo } from './cache'
 afterEach(() => vi.unstubAllGlobals())
 
 function storage(cached = false) {
-  const cache = { match: vi.fn(async () => cached ? new Response('saved') : undefined), put: vi.fn(async () => {}) }
+  const cache = { match: vi.fn(async () => cached ? new Response('saved') : undefined), put: vi.fn(async (_url: string, _response: Response) => {}) }
   const open = vi.fn(async () => cache)
   vi.stubGlobal('caches', { open })
   return { cache, open }
@@ -55,10 +55,44 @@ describe('on-demand feed video cache', () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status: 200, headers: { 'Content-Length': '100' } })))
     const onProgress = vi.fn()
     await expect(keepVideo('https://probe.test/clip.mp4', undefined, onProgress)).rejects.toThrow('quota')
-    source.enqueue(new Uint8Array(50))
-    source.enqueue(new Uint8Array(50))
+    // The failed save cancels the download, so late chunks may be refused outright.
+    for (const chunk of [new Uint8Array(50), new Uint8Array(50)]) try { source.enqueue(chunk) } catch { /* download stopped */ }
     await new Promise((resolve) => setTimeout(resolve, 0))
     expect(onProgress).not.toHaveBeenCalled()
+  })
+
+  it('rejects without an unhandled rejection or late progress when the download is aborted mid-stream', async () => {
+    const { cache } = storage()
+    cache.put.mockImplementation(async (_url: string, response: Response) => { await response.arrayBuffer() })
+    let source!: ReadableStreamDefaultController<Uint8Array>
+    const body = new ReadableStream<Uint8Array>({ start(c) { source = c } })
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status: 200, headers: { 'Content-Length': '100' } })))
+    const unhandled = vi.fn()
+    process.on('unhandledRejection', unhandled)
+    try {
+      const onProgress = vi.fn()
+      const kept = keepVideo('https://probe.test/clip.mp4', undefined, onProgress)
+      await vi.waitFor(() => expect(cache.put).toHaveBeenCalledOnce())
+      source.enqueue(new Uint8Array(40))
+      await vi.waitFor(() => expect(onProgress).toHaveBeenCalledWith(0.4))
+      source.error(new DOMException('The operation was aborted.', 'AbortError'))
+      await expect(kept).rejects.toThrow('aborted')
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      expect(unhandled).not.toHaveBeenCalled()
+      expect(onProgress).toHaveBeenCalledOnce()
+    } finally {
+      process.off('unhandledRejection', unhandled)
+    }
+  })
+
+  it('cancels an unread download body when the save fails', async () => {
+    const { cache } = storage()
+    cache.put.mockRejectedValue(new Error('quota'))
+    const cancel = vi.fn()
+    const body = new ReadableStream<Uint8Array>({ cancel })
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status: 200, headers: { 'Content-Length': '100' } })))
+    await expect(keepVideo('https://probe.test/clip.mp4', undefined, vi.fn())).rejects.toThrow('quota')
+    await vi.waitFor(() => expect(cancel).toHaveBeenCalled())
   })
 
   it('does not fetch an existing download', async () => {
