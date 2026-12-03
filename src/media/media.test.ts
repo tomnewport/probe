@@ -77,6 +77,30 @@ describe('lessonMedia', () => {
     })
   })
 
+  it('avoids repeating the previous scene before preferring the cast, with several scenes of one mood (#109)', () => {
+    const comedic = {
+      fallbackScene: 'dinner',
+      entries: [
+        reaction('karl', 'approval'),
+        scene('dinner', ['berger', 'karl'], 'comedic'),
+        scene('performance', ['ben', 'klose'], 'comedic'),
+        scene('meeting', ['nico', 'ines'], 'comedic'),
+        scene('prompt-desk', ['alex', 'toni'], 'comedic'),
+      ],
+    }
+    // The only cast scene plays first; then, with it as the previous scene, another scene of the mood plays.
+    expect(lessonMedia(lesson, { manifest: comedic, cast: ['karl', 'mira'], random: () => 0 })!.scenes.comedic).toBe('dinner')
+    for (const r of [0, 0.5, 0.99]) {
+      const media = lessonMedia(lesson, { manifest: comedic, cast: ['karl', 'mira'], previous: { sceneId: 'dinner' }, random: () => r })!
+      expect(media.scenes.comedic).toMatch(/^(performance|meeting|prompt-desk)$/)
+    }
+    // A fresh cast scene is still preferred over the other fresh scenes.
+    const withTwoCast = { ...comedic, entries: [...comedic.entries, scene('rehearsal', ['mira', 'ben'], 'comedic')] }
+    for (const r of [0, 0.5, 0.99]) {
+      expect(lessonMedia(lesson, { manifest: withTwoCast, cast: ['karl', 'mira'], previous: { sceneId: 'dinner' }, random: () => r })!.scenes.comedic).toBe('rehearsal')
+    }
+  })
+
   it('leaves out a mood with no scenes, and sceneFor falls back to the other mood', () => {
     const triumphantOnly = { fallbackScene: 'balcony', entries: manifest.entries.filter((e) => e.family !== 'scene' || e.mood === 'triumphant') }
     const media = lessonMedia(lesson, { manifest: triumphantOnly, cast: ['karl'], random: () => 0 })!

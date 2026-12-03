@@ -72,7 +72,8 @@ const pick = <T>(items: readonly T[], avoid: (t: T) => boolean, random: () => nu
  * the checkpoint plays is one that was prefetched. The host comes from the track's cast if it has
  * reactions (otherwise any character with reactions). For each mood, the scene preferably
  * features a cast member (otherwise any scene of that mood). Neither repeats the previous host or
- * the previous checkpoint's scene when there is a choice. Undefined if the manifest has no
+ * the previous checkpoint's scene when there is a choice; for scenes, avoiding the repeat comes
+ * before the cast preference. Undefined if the manifest has no
  * reactions or no scenes.
  */
 export function lessonMedia(_lesson: Pick<Lesson, 'id'>, opts: LessonMediaOptions = {}): LessonMedia | undefined {
@@ -87,8 +88,11 @@ export function lessonMedia(_lesson: Pick<Lesson, 'id'>, opts: LessonMediaOption
   const scenes: LessonMedia['scenes'] = {}
   for (const mood of SCENE_MOODS) {
     const ofMood = allScenes.filter((s) => s.mood === mood)
-    const castScenes = ofMood.filter((s) => s.characterIds.some((c) => cast.has(c)))
-    const scene = pick(castScenes.length ? castScenes : ofMood, (s) => s.id === opts.previous?.sceneId, random)
+    // Not repeating the previous scene wins over the cast: fresh cast scenes, then fresh scenes of
+    // the mood, then (only one scene of the mood) the previous scene again.
+    const isPrevious = (s: SceneEntry) => s.id === opts.previous?.sceneId
+    const freshCast = ofMood.filter((s) => !isPrevious(s) && s.characterIds.some((c) => cast.has(c)))
+    const scene = pick(freshCast.length ? freshCast : ofMood, isPrevious, random)
     if (scene) scenes[mood] = scene.id
   }
   const sceneIds = Object.values(scenes)
