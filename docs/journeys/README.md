@@ -20,3 +20,4 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | J6 | Looking a word up mid-rehearsal: Phrasebook search, hear it, add it to reviews, see it come due | Stub |
 | J7 | Score drill: Find the place on an excerpt, at phone size, with keyboard only | Stub |
 | J8 | An app update arrives mid-lesson: the reload prompt waits until the lesson ends | Stub |
+| [J10](j10-souffleur.md) | Bonus round: Souffleur prompts lines from the grammar already learned, after the first Grammatik lesson | Spec and test |
