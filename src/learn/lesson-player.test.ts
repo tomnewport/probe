@@ -348,6 +348,44 @@ describe('playLesson', () => {
     expect(await repo.getProgress('t.words')).toMatchObject({ status: 'started' })
   })
 
+  it('picks the lesson’s character media at start and prefetches it once the first exercise is on screen', async () => {
+    const picked = { hostId: 'karl', sceneId: 'scene-1', ids: ['reaction-karl-teaching-001', 'scene-1'] }
+    const media = { pick: vi.fn(() => picked), prefetch: vi.fn() }
+    const lesson = vocabContent().lessons[0]
+    const session = playLesson({ root, lesson, content: vocabContent(), repo, now: () => NOW, playAudio: () => {}, media })
+    expect(media.pick).toHaveBeenCalledWith(lesson)
+    expect(session.media).toBe(picked)
+    expect(media.prefetch).not.toHaveBeenCalled()
+    await session.ready
+    expect(input() ?? root.querySelector('.multiple-choice-option')).not.toBeNull()
+    await settle()
+    expect(media.prefetch).toHaveBeenCalledOnce()
+    expect(media.prefetch).toHaveBeenCalledWith(picked.ids)
+    session.dispose()
+  })
+
+  it('neither picks nor prefetches media for a lesson without exercises, and a failing prefetch changes nothing', async () => {
+    const media = { pick: vi.fn(), prefetch: vi.fn() }
+    const story = playLesson({ root, lesson: lessonOfType('story'), content: bundle, repo, media })
+    await story.ready
+    await settle()
+    expect(media.pick).not.toHaveBeenCalled()
+    expect(media.prefetch).not.toHaveBeenCalled()
+
+    const failing = {
+      pick: () => ({ hostId: 'karl', sceneId: 's', ids: ['s'] }),
+      prefetch: vi.fn(() => {
+        throw new Error('offline')
+      }),
+    }
+    const session = playLesson({ root, lesson: vocabContent().lessons[0], content: vocabContent(), repo, now: () => NOW, playAudio: () => {}, media: failing })
+    await session.ready
+    await settle()
+    expect(failing.prefetch).toHaveBeenCalledOnce()
+    expect(root.textContent).not.toContain(NOT_AVAILABLE)
+    session.dispose()
+  })
+
   it('gives every lesson in the course the flow for its type', () => {
     // Every lesson in the course resolves to the exercises for its type.
     for (const lesson of bundle.lessons) {

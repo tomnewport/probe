@@ -431,6 +431,14 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .today-done .today-part-status { font-weight: 700; color: var(--green); }
 .today-item-title { font-weight: 600; }
 .today-item-detail { font-size: 0.875rem; color: var(--muted); }
+/* The 5-day plan: one row per day, past days practised (retros) muted. */
+.today-days { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.today-day { padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.today-day:first-child { border-top: 0; }
+.today-day h3 { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 700; margin: 0; }
+.today-day p { overflow-wrap: anywhere; }
+.today-card .today-day-done { font-size: 0.875rem; color: var(--muted); }
+.today-day-retro h3 { color: var(--muted); }
 /* Full width in its card. */
 .today-action {
   display: flex;
