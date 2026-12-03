@@ -234,6 +234,12 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 - `lines.ts` builds the lines from the grammar patterns of the grammar lessons the learner has completed (read with `listProgress`), so it needs no content of its own. With nothing taught yet it links to the Grammatik lessons instead. The gap is the word that carries the pattern (the verb of a Sie-imperative, the ending of a polite Könnten/Würden/Hätte, the article or contraction after a preposition, or the verb after `ich`), and the other three options are other forms of the same word, so only grammar tells them apart.
 - Toni's poses (`neutral`, `action`, `reward`) come from `ctx.cast`; all three are fetched when a round starts so they are cached for offline play.
 
+### Der-Die-Das-Garderobe
+
+`derDieDas` (`src/minigames/der-die-das/`, route `#/speed/der-die-das`, #51): nouns come one at a time on a card, and the learner swipes each into its room (sideways for der or das, down for die; `swipeRoom()`) or taps the room, before its time runs out. The first noun gets `START_MS` (6 s) and each one after gets `SPEEDUP` (0.9) of the one before, down to `MIN_MS` (2 s) (`timeLimit()`). A round asks up to `NOUNS_PER_ROUND` (20) nouns. A right room scores `SORT_POINTS` (10) plus one per full second left. A wrong room or running out of time shows the noun with its article (`It’s der Pförtner.`) and adds it to review with the phrasebook's `addToReview()` (both flashcard cards, due straight away; a card already in the deck keeps its schedule), then waits for Continue. Journey: [J10](docs/journeys/j10-noun-genders.md).
+
+- The nouns are the vocab nouns of the learner's **current tracks** (`currentTrackIds()` in `nouns.ts`): the tracks with a lesson started or completed that aren't finished; before any is started (or once those are finished) the track of the next lesson; once the course is done, all of them. If those tracks have no nouns (a grammar track), the whole course's nouns are used. Nouns spelled the same are asked once.
+
 ## Phrasebook
 
 `src/phrasebook/` renders the Phrasebook screen: every vocab item in `content/bundle.json` (words, set phrases, roles, departments), nouns shown with their article, in German alphabetical order.

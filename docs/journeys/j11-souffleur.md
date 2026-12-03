@@ -1,10 +1,10 @@
-# J10: Souffleur after the first grammar lesson (bonus round)
+# J11: Souffleur after the first grammar lesson (bonus round)
 
 **Learner:** a singer who has opened Probe before but hasn't done a grammar lesson yet, on a phone. Default settings.
 
 **Promise being tested:** the Souffleur bonus round only prompts grammar the learner has been taught. Once they have learned the Sie-imperative, Toni the prompter runs rehearsal lines from it with one form missing, four forms to choose from and a timer, and prompts the whole line when they get it wrong.
 
-**Test:** [`e2e/j10-souffleur.spec.ts`](../../e2e/j10-souffleur.spec.ts). Runs at 390×844 and 1280×800. It reads `content/bundle.json` to know the taught pattern's sentences, so it can pick the right form without depending on which lines the round draws.
+**Test:** [`e2e/j11-souffleur.spec.ts`](../../e2e/j11-souffleur.spec.ts). Runs at 390×844 and 1280×800. It reads `content/bundle.json` to know the taught pattern's sentences, so it can pick the right form without depending on which lines the round draws.
 
 ## Steps
 

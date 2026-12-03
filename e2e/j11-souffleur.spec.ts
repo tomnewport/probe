@@ -2,7 +2,7 @@ import { expect, test, type BrowserContext, type Locator, type Page } from '@pla
 import { readFileSync } from 'node:fs'
 
 /**
- * J10: Souffleur after the first grammar lesson (bonus round). Spec: docs/journeys/j10-souffleur.md.
+ * J11: Souffleur after the first grammar lesson (bonus round). Spec: docs/journeys/j11-souffleur.md.
  *
  * One test per journey step, run in order on one page. The right form for a line is found from
  * the taught pattern's sentences in the content bundle, so the test doesn't depend on which
