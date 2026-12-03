@@ -7,9 +7,12 @@ import { AUDIO_CACHE } from './src/offline/audio-packs'
 import { CHARACTER_IMAGE_DIR, IMAGE_CACHE } from './src/content/characters'
 import { videoFeedOutput } from './src/video-feed/output-plugin'
 import { FEED_VIDEO_CACHE } from './src/video-feed/cache'
+import { MEDIA_CACHE, MEDIA_CACHE_ENTRIES, MEDIA_DIR } from './src/media/manifest'
+import { fallbackSceneFiles, mediaValidation, readMediaManifest } from './src/media/vite-plugin'
 
 // GitHub Pages serves project sites at /<repo>/. The deploy workflow sets BASE_PATH.
 const base = process.env.BASE_PATH ?? '/'
+const root = fileURLToPath(new URL('.', import.meta.url))
 const contentFile = fileURLToPath(new URL('./content/bundle.json', import.meta.url))
 
 export default defineConfig({
@@ -19,7 +22,9 @@ export default defineConfig({
     contentValidation(contentFile),
     // Emits content/bundle.json, content/packs.json (audio pack sizes) and the audio files.
     contentOutput(contentFile),
-    videoFeedOutput(fileURLToPath(new URL('.', import.meta.url))),
+    videoFeedOutput(root),
+    // Fails the build if the animation selection, its metadata, the cast and public/media/ disagree.
+    mediaValidation(root),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -41,8 +46,12 @@ export default defineConfig({
         // App shell and content (content/bundle.json, content/packs.json) are precached.
         // Audio is not: it is cached per pack when the learner downloads it in Settings.
         // Character images (public/characters/) are not either: each is cached when first shown.
+        // Reactions and scenes (public/media/) are fetched on demand too, except the fallback
+        // scene and its poster, which are precached so the checkpoint has a scene offline.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
-        globIgnores: ['**/node_modules/**', `${CHARACTER_IMAGE_DIR}/**`, 'feed-videos/**', 'feed-posters/**'],
+        globIgnores: ['**/node_modules/**', `${CHARACTER_IMAGE_DIR}/**`, 'feed-videos/**', 'feed-posters/**', `${MEDIA_DIR}/**`],
+        // Their filenames carry a content hash, so they need no revision.
+        additionalManifestEntries: fallbackSceneFiles(readMediaManifest(root)).map((url) => ({ url, revision: null })),
         navigateFallback: 'index.html',
         runtimeCaching: [
           {
@@ -78,6 +87,19 @@ export default defineConfig({
             options: {
               cacheName: IMAGE_CACHE,
               cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            // Reactions (WebP sprite sheets) and scenes (MP4), prefetched when a lesson starts.
+            // Content-hashed names, so a cached copy is never stale. Range requests let Safari play
+            // a cached video; only full 200 responses are stored.
+            urlPattern: new RegExp(`/${MEDIA_DIR}/[^/?#]+\\.(webp|mp4)$`),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: MEDIA_CACHE,
+              rangeRequests: true,
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: MEDIA_CACHE_ENTRIES },
             },
           },
         ],

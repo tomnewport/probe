@@ -363,7 +363,7 @@ describe('Today screen', () => {
     mount(new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - DAY }]))
     await settle()
     expect(cardText('goal')).toBe(
-      'Today’s goal 1 of 8 done Finish Ankommen 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
+      'Today’s goal 1 of 7 done Finish Ankommen 0 of 6 Clear due reviews Done Tomorrow: Do 10 listening drills',
     )
   })
 
