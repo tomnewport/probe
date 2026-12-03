@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { MEDIA_CACHE, type MediaManifest, type ReactionEntry, type SceneEntry } from './manifest'
-import { createLessonMediaService, lessonMedia, mediaManifest, NETWORK_ONLY_QUERY, prefetchMedia, resolveMedia, type MediaEnv } from './media'
+import { createLessonMediaService, lessonMedia, mediaManifest, NETWORK_ONLY_QUERY, prefetchMedia, resolveMedia, sceneFor, type MediaEnv } from './media'
 
 const reaction = (characterId: string, intent: ReactionEntry['intent']): ReactionEntry => ({
   id: `reaction-${characterId}-${intent}`,
@@ -44,35 +44,70 @@ const manifest: MediaManifest = {
 const lesson = { id: 'ankommen.pfoertner.vocab' }
 
 describe('lessonMedia', () => {
-  it('returns the host’s reactions and one checkpoint scene', () => {
+  it('returns the host’s reactions and one checkpoint scene per mood', () => {
     const media = lessonMedia(lesson, { manifest, cast: ['karl'], random: () => 0 })!
     expect(media.hostId).toBe('karl')
-    expect(media.sceneId).toBe('stage-door')
-    expect(media.ids).toEqual([...intents.map((i) => `reaction-karl-${i}`), 'stage-door'])
+    expect(media.scenes).toEqual({ triumphant: 'stage-door', comedic: 'dressing-room' })
+    expect(media.ids).toEqual([...intents.map((i) => `reaction-karl-${i}`), 'stage-door', 'dressing-room'])
   })
 
-  it('prefers the track’s cast for the host and the scene, and takes anyone when the track has none', () => {
+  it('prefers the track’s cast for the host and the scenes, and takes anyone when the track has none (#109)', () => {
     for (const r of [0, 0.3, 0.6, 0.99]) {
       const media = lessonMedia(lesson, { manifest, cast: ['mira', 'maestra-vera'], random: () => r })!
       expect(media.hostId).toBe('mira')
-      expect(['stage-door', 'dressing-room']).toContain(media.sceneId)
+      expect(media.scenes).toEqual({ triumphant: 'stage-door', comedic: 'dressing-room' })
+      // A cast with no triumphant scene of its own still gets one.
+      expect(lessonMedia(lesson, { manifest, cast: ['toni'], random: () => r })!.scenes.triumphant).toMatch(/^(balcony|stage-door)$/)
     }
     const hosts = new Set([0, 0.5, 0.99].map((r) => lessonMedia(lesson, { manifest, random: () => r })!.hostId))
     expect(hosts).toEqual(new Set(['karl', 'mira', 'toni']))
-    expect(lessonMedia(lesson, { manifest, cast: ['nobody'], random: () => 0 })).toMatchObject({ hostId: 'karl', sceneId: 'balcony' })
+    expect(lessonMedia(lesson, { manifest, cast: ['nobody'], random: () => 0 })).toMatchObject({ hostId: 'karl', scenes: { triumphant: 'balcony' } })
   })
 
-  it('doesn’t repeat the previous host or scene when there is a choice', () => {
+  it('doesn’t repeat the previous host or the previous checkpoint’s scene when there is a choice (#109)', () => {
     for (const r of [0, 0.5, 0.99]) {
       const media = lessonMedia(lesson, { manifest, previous: { hostId: 'karl', sceneId: 'balcony' }, random: () => r })!
       expect(media.hostId).not.toBe('karl')
-      expect(media.sceneId).not.toBe('balcony')
+      expect(media.scenes.triumphant).toBe('stage-door')
     }
-    // Only one cast host and one cast scene: they repeat.
+    // Only one cast host and one scene of the mood: they repeat.
     expect(lessonMedia(lesson, { manifest, cast: ['toni'], previous: { hostId: 'toni', sceneId: 'dressing-room' } })).toMatchObject({
       hostId: 'toni',
-      sceneId: 'dressing-room',
+      scenes: { comedic: 'dressing-room' },
     })
+  })
+
+  it('avoids repeating the previous scene before preferring the cast, with several scenes of one mood (#109)', () => {
+    const comedic = {
+      fallbackScene: 'dinner',
+      entries: [
+        reaction('karl', 'approval'),
+        scene('dinner', ['berger', 'karl'], 'comedic'),
+        scene('performance', ['ben', 'klose'], 'comedic'),
+        scene('meeting', ['nico', 'ines'], 'comedic'),
+        scene('prompt-desk', ['alex', 'toni'], 'comedic'),
+      ],
+    }
+    // The only cast scene plays first; then, with it as the previous scene, another scene of the mood plays.
+    expect(lessonMedia(lesson, { manifest: comedic, cast: ['karl', 'mira'], random: () => 0 })!.scenes.comedic).toBe('dinner')
+    for (const r of [0, 0.5, 0.99]) {
+      const media = lessonMedia(lesson, { manifest: comedic, cast: ['karl', 'mira'], previous: { sceneId: 'dinner' }, random: () => r })!
+      expect(media.scenes.comedic).toMatch(/^(performance|meeting|prompt-desk)$/)
+    }
+    // A fresh cast scene is still preferred over the other fresh scenes.
+    const withTwoCast = { ...comedic, entries: [...comedic.entries, scene('rehearsal', ['mira', 'ben'], 'comedic')] }
+    for (const r of [0, 0.5, 0.99]) {
+      expect(lessonMedia(lesson, { manifest: withTwoCast, cast: ['karl', 'mira'], previous: { sceneId: 'dinner' }, random: () => r })!.scenes.comedic).toBe('rehearsal')
+    }
+  })
+
+  it('leaves out a mood with no scenes, and sceneFor falls back to the other mood', () => {
+    const triumphantOnly = { fallbackScene: 'balcony', entries: manifest.entries.filter((e) => e.family !== 'scene' || e.mood === 'triumphant') }
+    const media = lessonMedia(lesson, { manifest: triumphantOnly, cast: ['karl'], random: () => 0 })!
+    expect(media.scenes).toEqual({ triumphant: 'stage-door' })
+    expect(sceneFor(media, 'comedic')).toBe('stage-door')
+    expect(sceneFor({ scenes: { triumphant: 'a', comedic: 'b' } }, 'comedic')).toBe('b')
+    expect(sceneFor({ scenes: {} }, 'comedic')).toBeUndefined()
   })
 
   it('is undefined when there are no reactions or no scenes', () => {
@@ -80,18 +115,28 @@ describe('lessonMedia', () => {
     expect(lessonMedia(lesson, { manifest: { fallbackScene: 'x', entries: manifest.entries.filter((e) => e.family === 'reaction') } })).toBeUndefined()
   })
 
-  it('works on the committed manifest: five reactions for any host, plus a scene', () => {
+  it('works on the committed manifest: five reactions for any host, plus a scene of each mood', () => {
     const media = lessonMedia(lesson)!
-    expect(media.ids).toHaveLength(mediaManifest.entries.filter((e) => e.family === 'reaction' && e.characterId === media.hostId).length + 1)
-    expect(mediaManifest.entries.find((e) => e.id === media.sceneId)?.family).toBe('scene')
+    expect(media.ids).toHaveLength(mediaManifest.entries.filter((e) => e.family === 'reaction' && e.characterId === media.hostId).length + 2)
+    for (const mood of ['triumphant', 'comedic'] as const) {
+      expect(mediaManifest.entries.find((e) => e.id === media.scenes[mood])).toMatchObject({ family: 'scene', mood })
+    }
   })
 
-  it('the app’s service remembers the previous lesson’s picks', () => {
+  it('the app’s service remembers the previous host and the scene the last checkpoint played', () => {
     const service = createLessonMediaService({ manifest }, { random: () => 0 })
     const first = service.pick(lesson)!
+    expect(first.scenes.triumphant).toBe('balcony')
+    service.played!('balcony')
     const second = service.pick(lesson)!
     expect(second.hostId).not.toBe(first.hostId)
-    expect(second.sceneId).not.toBe(first.sceneId)
+    expect(second.scenes.triumphant).toBe('stage-door')
+  })
+
+  it('the app’s service takes the track’s cast per lesson', () => {
+    const service = createLessonMediaService({ manifest }, { random: () => 0 })
+    expect(service.pick(lesson, { cast: ['toni'] })).toMatchObject({ hostId: 'toni', scenes: { comedic: 'dressing-room' } })
+    expect(service.pick(lesson, { cast: undefined })!.hostId).toBe('karl')
   })
 })
 

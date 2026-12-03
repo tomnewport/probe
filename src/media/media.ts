@@ -1,6 +1,6 @@
 import type { Lesson } from '../content/schema'
 import manifestJson from './manifest.json'
-import { MEDIA_CACHE, type MediaEntry, type MediaManifest, type ReactionEntry, type SceneEntry } from './manifest'
+import { MEDIA_CACHE, SCENE_MOODS, type MediaEntry, type MediaManifest, type ReactionEntry, type SceneEntry, type SceneMood } from './manifest'
 
 /**
  * Character reactions and reward scenes at run time (#116). The manifest is bundled, so it is
@@ -39,20 +39,25 @@ const withDefaults = (env: MediaEnv = {}) => ({ ...browserEnv(), manifest: media
 /** An asset's URL against the app base. */
 export const mediaUrl = (path: string, base = '/') => `${base}${path}`
 
-/** What a lesson can need: its host character's reactions and the checkpoint scene. */
+/** What a lesson can need: its host character's reactions and a checkpoint scene for each mood. */
 export interface LessonMedia {
   hostId: string
-  sceneId: string
-  /** Every asset to prefetch: the host's reactions, then the scene. */
+  /**
+   * The checkpoint scene for each mood, picked at lesson start so the scene the checkpoint plays
+   * is one that was prefetched (#109): `triumphant` after a good lesson, `comedic` otherwise.
+   * A mood with no scenes in the manifest is missing.
+   */
+  scenes: Partial<Record<SceneMood, string>>
+  /** Every asset to prefetch: the host's reactions, then the scenes. */
   ids: string[]
 }
 
 export interface LessonMediaOptions {
   manifest?: MediaManifest
-  /** The lesson's track cast (character ids). Preferred for the host and the scene; any character when empty. */
+  /** The lesson's track cast (character ids). Preferred for the host and the scenes; any character when empty. */
   cast?: readonly string[]
-  /** The previous lesson's picks, not repeated when there is a choice. */
-  previous?: Partial<Pick<LessonMedia, 'hostId' | 'sceneId'>>
+  /** The previous lesson's host and the previous checkpoint's scene, not repeated when there is a choice. */
+  previous?: { hostId?: string; sceneId?: string }
   random?: () => number
 }
 
@@ -63,30 +68,45 @@ const pick = <T>(items: readonly T[], avoid: (t: T) => boolean, random: () => nu
 }
 
 /**
- * Picks a lesson's host character and checkpoint scene when the lesson starts, so the scene the
- * checkpoint plays is the one that was prefetched. The host comes from the track's cast if it has
- * reactions (otherwise any character with reactions); the scene preferably features a cast
- * member. Neither repeats the previous lesson's pick when there is a choice. Undefined if the
- * manifest has no reactions or no scenes.
+ * Picks a lesson's host character and its checkpoint scenes when the lesson starts, so the scene
+ * the checkpoint plays is one that was prefetched. The host comes from the track's cast if it has
+ * reactions (otherwise any character with reactions). For each mood, the scene preferably
+ * features a cast member (otherwise any scene of that mood). Neither repeats the previous host or
+ * the previous checkpoint's scene when there is a choice; for scenes, avoiding the repeat comes
+ * before the cast preference. Undefined if the manifest has no
+ * reactions or no scenes.
  */
 export function lessonMedia(_lesson: Pick<Lesson, 'id'>, opts: LessonMediaOptions = {}): LessonMedia | undefined {
   const manifest = opts.manifest ?? mediaManifest
   const random = opts.random ?? Math.random
   const cast = new Set(opts.cast ?? [])
   const reactions = manifest.entries.filter((e): e is ReactionEntry => e.family === 'reaction')
-  const scenes = manifest.entries.filter((e): e is SceneEntry => e.family === 'scene')
+  const allScenes = manifest.entries.filter((e): e is SceneEntry => e.family === 'scene')
   const hosts = [...new Set(reactions.map((r) => r.characterId))]
   const castHosts = hosts.filter((h) => cast.has(h))
   const hostId = pick(castHosts.length ? castHosts : hosts, (h) => h === opts.previous?.hostId, random)
-  const castScenes = scenes.filter((s) => s.characterIds.some((c) => cast.has(c)))
-  const scene = pick(castScenes.length ? castScenes : scenes, (s) => s.id === opts.previous?.sceneId, random)
-  if (hostId === undefined || scene === undefined) return undefined
+  const scenes: LessonMedia['scenes'] = {}
+  for (const mood of SCENE_MOODS) {
+    const ofMood = allScenes.filter((s) => s.mood === mood)
+    // Not repeating the previous scene wins over the cast: fresh cast scenes, then fresh scenes of
+    // the mood, then (only one scene of the mood) the previous scene again.
+    const isPrevious = (s: SceneEntry) => s.id === opts.previous?.sceneId
+    const freshCast = ofMood.filter((s) => !isPrevious(s) && s.characterIds.some((c) => cast.has(c)))
+    const scene = pick(freshCast.length ? freshCast : ofMood, isPrevious, random)
+    if (scene) scenes[mood] = scene.id
+  }
+  const sceneIds = Object.values(scenes)
+  if (hostId === undefined || sceneIds.length === 0) return undefined
   return {
     hostId,
-    sceneId: scene.id,
-    ids: [...reactions.filter((r) => r.characterId === hostId).map((r) => r.id), scene.id],
+    scenes,
+    ids: [...reactions.filter((r) => r.characterId === hostId).map((r) => r.id), ...sceneIds],
   }
 }
+
+/** The scene for a lesson's mood, or the other mood's scene when the manifest has none of that mood. */
+export const sceneFor = (media: Pick<LessonMedia, 'scenes'>, mood: SceneMood): string | undefined =>
+  media.scenes[mood] ?? SCENE_MOODS.map((m) => media.scenes[m]).find((id) => id !== undefined)
 
 /**
  * Added to a scene video's URL when it is played from the network: the service worker's routes
@@ -202,19 +222,34 @@ export async function resolveMedia(id: string, env?: MediaEnv): Promise<Resolved
 
 /** How the lesson player gets its media: pick at lesson start, prefetch once the first exercise shows. */
 export interface LessonMediaService {
-  pick(lesson: Pick<Lesson, 'id'>): LessonMedia | undefined
+  pick(lesson: Pick<Lesson, 'id'>, opts?: { cast?: readonly string[] }): LessonMedia | undefined
   prefetch(ids: readonly string[]): unknown
+  /** Records the scene a checkpoint played, so the next lesson doesn't pick it again when there is a choice. */
+  played?(sceneId: string): void
+  /** The manifest the picks come from (the checkpoint reads the fallback scene and scene casts from it). */
+  manifest?: MediaManifest
+  /** Resolves a scene for the checkpoint, as `resolveMedia`. */
+  resolve?(id: string): Promise<ResolvedMedia | null>
 }
 
-/** The app's lesson media: `lessonMedia` (remembering the previous lesson's picks) and `prefetchMedia`. */
+/**
+ * The app's lesson media: `lessonMedia` (remembering the previous lesson's host and the previous
+ * checkpoint's scene) and `prefetchMedia`.
+ */
 export function createLessonMediaService(env?: MediaEnv, opts: Omit<LessonMediaOptions, 'previous'> = {}): LessonMediaService {
-  let previous: LessonMedia | undefined
+  let hostId: string | undefined
+  let sceneId: string | undefined
   return {
-    pick(lesson) {
-      const media = lessonMedia(lesson, { manifest: env?.manifest, ...opts, previous })
-      if (media) previous = media
+    pick(lesson, pickOpts = {}) {
+      const media = lessonMedia(lesson, { manifest: env?.manifest, ...opts, cast: pickOpts.cast ?? opts.cast, previous: { hostId, sceneId } })
+      if (media) hostId = media.hostId
       return media
     },
     prefetch: (ids) => prefetchMedia(ids, env),
+    manifest: env?.manifest ?? opts.manifest ?? mediaManifest,
+    resolve: (id) => resolveMedia(id, env),
+    played(id) {
+      sceneId = id
+    },
   }
 }

@@ -8,8 +8,8 @@ import { isPlayable } from './playable'
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
 
 describe('isPlayable', () => {
-  it('plays vocab, grammar and conversation lessons, not stories or scores yet', () => {
-    expect(LessonType.options.filter((type) => isPlayable({ type }))).toEqual(['vocab', 'grammar', 'conversation'])
+  it('plays vocab, grammar, conversation and story lessons, not scores yet', () => {
+    expect(LessonType.options.filter((type) => isPlayable({ type }))).toEqual(['vocab', 'grammar', 'conversation', 'story'])
   })
 
   it('accepts only lessons in the bundle that the lesson page can play', () => {

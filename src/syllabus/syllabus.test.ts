@@ -157,22 +157,36 @@ describe('Syllabus screen', () => {
     expect(actions[1].getAttribute('href')).toBe('#/syllabus/ankommen.pfoertner.gespraech')
   })
 
-  it('lists a lesson with no player as coming soon and leaves it out of the counts', async () => {
-    const { win } = mount('/probe/#/syllabus/ankommen', {
+  it('counts the story lesson now it has a player (#32), so Ankommen has nothing coming soon', async () => {
+    mount('/probe/#/syllabus/ankommen', {
       repo: new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed' }]),
     })
     await settle()
-    expect(text(root().querySelector('h2')!.nextElementSibling!)).toBe(`1 of ${ankommenPlayable} lessons done · 1 more lesson coming soon`)
+    expect(ankommenPlayable).toBe(ankommen.lessonIds.length)
+    expect(text(root().querySelector('h2')!.nextElementSibling!)).toBe(`1 of ${ankommenPlayable} lessons done`)
     const items = [...root().querySelectorAll('.syllabus-lessons li')]
     const story = items.at(-1)!
-    expect(text(story.querySelector('span')!)).toBe(`${bundle.lessons.find((l) => l.id === 'ankommen.hoeren')!.title} Story · Coming soon`)
-    expect(text(story.querySelector('.syllabus-action')!)).toMatch(/^View: /)
+    const title = bundle.lessons.find((l) => l.id === 'ankommen.hoeren')!.title
+    expect(text(story.querySelector('span')!)).toBe(`${title} Story · Not started`)
+    expect(text(story.querySelector('.syllabus-action')!)).toBe(`Start: ${title}`)
+  })
 
-    // Opening it says so, without "Lesson 8 of 7".
-    win.followHash(story.querySelector<HTMLAnchorElement>('.syllabus-action')!.getAttribute('href')!)
+  it('lists a lesson with no player as coming soon and leaves it out of the track count', async () => {
+    const probe = bundle.tracks.find((t) => t.id === 'probe')!
+    const probeLessons = probe.lessonIds.map((id) => bundle.lessons.find((l) => l.id === id)!)
+    const probeUnplayable = probeLessons.filter((l) => !isPlayable(l)).length
+    expect(probeUnplayable).toBeGreaterThan(0)
+    mount('/probe/#/syllabus/probe')
     await settle()
-    expect(text(root())).toContain(`Lesson ${ankommen.lessonIds.length} of ${ankommen.lessonIds.length} · Story`)
-    expect(text(root().querySelector('.lesson-exercises')!)).toBe('Story lessons are coming soon.')
+    expect(text(root().querySelector('h2')!.nextElementSibling!)).toBe(
+      `0 of ${probeLessons.length - probeUnplayable} lessons done · ${probeUnplayable} more ` +
+        `${probeUnplayable === 1 ? 'lesson' : 'lessons'} coming soon`,
+    )
+    const items = [...root().querySelectorAll('.syllabus-lessons li')]
+    const score = items[probe.lessonIds.indexOf('probe.partitur.zeichen')]
+    const title = bundle.lessons.find((l) => l.id === 'probe.partitur.zeichen')!.title
+    expect(text(score.querySelector('span')!)).toBe(`${title} Score · Coming soon`)
+    expect(text(score.querySelector('.syllabus-action')!)).toBe(`View: ${title}`)
   })
 
   it('starting a lesson opens it, records it as started and marks a lesson active', async () => {
@@ -330,15 +344,17 @@ describe('Syllabus screen', () => {
       expect(document.activeElement).toBe(root().querySelector('h2'))
     })
 
-    it('shows a coming-soon message for story lessons', async () => {
+    it('plays story lessons in the story reader (#32)', async () => {
       const story = bundle.lessons.find((l) => l.type === 'story')!
       const repo = new MemoryRepo()
       mount(`/probe/#/syllabus/${story.id}`, { repo })
       await settle()
-      expect(text(root().querySelector('.lesson-exercises')!)).toBe('Story lessons are coming soon.')
-      // Nothing to interrupt or finish: not active, and not recorded as started.
-      expect(isLessonActive()).toBe(false)
-      expect(repo.records.get(story.id)).toBeUndefined()
+      const reader = root().querySelector<HTMLElement>('.lesson-exercises .story')!
+      expect(reader.dataset.storyId).toBe(story.itemIds[0])
+      expect(reader.querySelectorAll('.story-word').length).toBeGreaterThan(0)
+      // A playable lesson: active, and recorded as started.
+      expect(isLessonActive()).toBe(true)
+      expect(repo.records.get(story.id)).toMatchObject({ status: 'started' })
     })
   })
 })

@@ -8,13 +8,14 @@ import type { ContentBundle, Lesson } from '../content/schema'
 import { openLearnerRepository } from '../learner/idb'
 import type { LearnerRepository } from '../learner/repository'
 import { DAY_MS } from '../learner/scheduler'
+import { mediaManifest } from '../media/media'
 import {
   conversationAttempt,
   flashcardAttempt,
   lessonFlow,
   NOT_AVAILABLE,
   playLesson,
-  STORY_COMING_SOON,
+  storyAttempt,
   variationAttempt,
   type LessonContent,
 } from './lesson-player'
@@ -50,12 +51,15 @@ describe('lessonFlow', () => {
     expect(lessonFlow(lesson, bundle)).toMatchObject({ kind: 'conversation', startId: lesson.itemIds[0] })
   })
 
-  it('says stories are coming soon', () => {
-    expect(lessonFlow(lessonOfType('story'), bundle)).toEqual({ kind: 'unavailable', message: STORY_COMING_SOON })
+  it('runs the story reader over a story lesson’s stories, in lesson order', () => {
+    const lesson = lessonOfType('story')
+    const flow = lessonFlow(lesson, bundle)
+    expect(flow.kind).toBe('story')
+    if (flow.kind === 'story') expect(flow.stories.map((s) => s.id)).toEqual(lesson.itemIds)
   })
 
   it('has no exercises when the lesson’s records are missing, or for score lessons', () => {
-    for (const type of ['vocab', 'grammar', 'conversation', 'score'] as const) {
+    for (const type of ['vocab', 'grammar', 'conversation', 'story', 'score'] as const) {
       expect(lessonFlow({ id: 'x.1', title: 'X', type, itemIds: ['missing'] }, bundle)).toEqual({
         kind: 'unavailable',
         message: NOT_AVAILABLE,
@@ -108,6 +112,30 @@ describe('answers as attempts', () => {
     const missed = conversationAttempt({ node, reply: spoken, grade: 'missed', responseMs: 900 }, NOW)
     expect(missed.attempt.correct).toBe(false)
     expect(missed.attempt).not.toHaveProperty('answer')
+  })
+
+  it('stores story answers on `<story id>#q<n>`: short by the typed verdict, open unless Missed', () => {
+    const story = bundle.stories[0]
+    const short = { kind: 'short', story, index: 0, question: story.questions[0], result: result('correct') } as const
+    expect(storyAttempt(short, NOW)).toEqual({
+      itemId: `${story.id}#q1`,
+      exerciseType: 'story-short',
+      correct: true,
+      answer: 'x',
+      responseMs: 1200,
+      at: NOW,
+    })
+    expect(storyAttempt({ ...short, result: result('revealed') }, NOW).correct).toBe(false)
+    const open = { kind: 'open', story, index: 2, question: story.questions[2], text: 'An answer.', grade: 'understood', responseMs: 5000 } as const
+    expect(storyAttempt(open, NOW)).toEqual({
+      itemId: `${story.id}#q3`,
+      exerciseType: 'story-open',
+      correct: true,
+      answer: 'An answer.',
+      responseMs: 5000,
+      at: NOW,
+    })
+    expect(storyAttempt({ ...open, grade: 'missed' }, NOW).correct).toBe(false)
   })
 })
 
@@ -261,13 +289,49 @@ describe('playLesson', () => {
     expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
   })
 
-  it('shows a coming-soon message for stories and saves nothing', async () => {
-    const lesson = lessonOfType('story')
-    const session = playLesson({ root, lesson, content: bundle, repo })
+  it('runs a story lesson: saves each answer as an attempt (not a review), then completes with the checkpoint', async () => {
+    // Fixture content, so the test doesn't depend on the published stories.
+    const content: LessonContent = {
+      ...bundle,
+      tracks: [{ id: 't', title: 'Track', lessonIds: ['t.story'] }],
+      lessons: [{ id: 't.story', title: 'Reading', type: 'story', itemIds: ['story.test'] }],
+      stories: [
+        {
+          id: 'story.test',
+          title: 'Ein Test',
+          paragraphs: ['Die Probe ist um zehn.'],
+          glossary: { probe: 'rehearsal' },
+          questions: [
+            { prompt: 'When is the rehearsal?', kind: 'short', answers: ['at ten', 'ten'] },
+            { prompt: 'Say what happens.', kind: 'open', answers: ['There is a rehearsal at ten.', 'The rehearsal is at ten.'] },
+          ],
+        },
+      ],
+    }
+    const playPrompt = Object.assign(vi.fn(() => Promise.resolve()), { stop: vi.fn() })
+    const session = playLesson({ root, lesson: content.lessons[0], content, repo, now: () => NOW, playPrompt })
     await session.ready
-    expect(root.textContent).toBe(STORY_COMING_SOON)
+    expect(root.querySelector('.story-title')?.textContent).toBe('Ein Test')
+    buttonNamed('Probe').click()
+    expect(root.querySelector('.story-gloss')?.textContent).toBe('Probe: rehearsal')
+    buttonNamed('Listen').click()
+    expect(playPrompt).toHaveBeenCalledWith({ audioId: undefined, text: 'Die Probe ist um zehn.' })
+
+    type('at ten')
+    buttonNamed('Continue').click()
+    root.querySelector('textarea')!.value = 'It is at ten.'
+    root.querySelector('form')!.requestSubmit()
+    buttonNamed('Natural').click()
     await session.finished
-    expect(await repo.getProgress(lesson.id)).toBeUndefined()
+
+    const attempts = await repo.listAttempts()
+    expect(attempts.map((a) => [a.itemId, a.exerciseType, a.correct, a.answer])).toEqual([
+      ['story.test#q1', 'story-short', true, 'at ten'],
+      ['story.test#q2', 'story-open', true, 'It is at ten.'],
+    ])
+    expect(await repo.listReviews()).toEqual([])
+    expect(await repo.getProgress('t.story')).toMatchObject({ status: 'completed', completedAt: NOW })
+    expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
   })
 
   it('keeps answers already saved when the learner leaves mid-lesson, and the lesson stays started', async () => {
@@ -384,11 +448,11 @@ describe('playLesson', () => {
   })
 
   it('picks the lesson’s character media at start and prefetches it once the first exercise is on screen', async () => {
-    const picked = { hostId: 'karl', sceneId: 'scene-1', ids: ['reaction-karl-teaching-001', 'scene-1'] }
+    const picked = { hostId: 'karl', scenes: { triumphant: 'scene-1' }, ids: ['reaction-karl-teaching-001', 'scene-1'] }
     const media = { pick: vi.fn(() => picked), prefetch: vi.fn() }
     const lesson = vocabContent().lessons[0]
     const session = playLesson({ root, lesson, content: vocabContent(), repo, now: () => NOW, playAudio: () => {}, media })
-    expect(media.pick).toHaveBeenCalledWith(lesson)
+    expect(media.pick).toHaveBeenCalledWith(lesson, { cast: undefined })
     expect(session.media).toBe(picked)
     expect(media.prefetch).not.toHaveBeenCalled()
     await session.ready
@@ -399,16 +463,36 @@ describe('playLesson', () => {
     session.dispose()
   })
 
+  it('picks and prefetches media for a story lesson, which has a player since the story reader (#32)', async () => {
+    const picked = { hostId: 'karl', scenes: { triumphant: 'scene-1' }, ids: ['scene-1'] }
+    const media = { pick: vi.fn(() => picked), prefetch: vi.fn() }
+    const lesson = lessonOfType('story')
+    const session = playLesson({ root, lesson, content: bundle, repo, now: () => NOW, playAudio: () => {}, media })
+    expect(session.flow.kind).toBe('story')
+    const cast = bundle.tracks.find((t) => t.lessonIds.includes(lesson.id))?.cast
+    expect(media.pick).toHaveBeenCalledWith(lesson, { cast })
+    await session.ready
+    await settle()
+    expect(media.prefetch).toHaveBeenCalledWith(picked.ids)
+    session.dispose()
+  })
+
   it('neither picks nor prefetches media for a lesson without exercises, and a failing prefetch changes nothing', async () => {
     const media = { pick: vi.fn(), prefetch: vi.fn() }
-    const story = playLesson({ root, lesson: lessonOfType('story'), content: bundle, repo, media })
-    await story.ready
+    // A score lesson whose excerpt is missing has no player: it shows "not available".
+    const noPlayer: Lesson = { id: 'x.score', title: 'X', type: 'score', itemIds: ['missing'] }
+    const unavailable = playLesson({ root, lesson: noPlayer, content: bundle, repo, media })
+    expect(unavailable.flow.kind).toBe('unavailable')
+    await unavailable.ready
     await settle()
+    expect(root.textContent).toContain(NOT_AVAILABLE)
     expect(media.pick).not.toHaveBeenCalled()
     expect(media.prefetch).not.toHaveBeenCalled()
+    unavailable.dispose()
+    root.replaceChildren()
 
     const failing = {
-      pick: () => ({ hostId: 'karl', sceneId: 's', ids: ['s'] }),
+      pick: () => ({ hostId: 'karl', scenes: { triumphant: 's' }, ids: ['s'] }),
       prefetch: vi.fn(() => {
         throw new Error('offline')
       }),
@@ -421,11 +505,154 @@ describe('playLesson', () => {
     session.dispose()
   })
 
+  describe('checkpoint reward (#109)', () => {
+    const TRIUMPHANT = 'stage-door-karl-vera-001'
+    const COMEDIC = 'dinner-berger-karl-001'
+    const castContent = (): LessonContent => {
+      const c = vocabContent()
+      return {
+        ...c,
+        tracks: [{ ...c.tracks[0], cast: ['karl', 'mira'] }],
+        lines: [
+          { id: 'line.reward.karl', speaker: 'Pförtner', characterId: 'karl', de: 'Na bitte!', en: 'There you go!', reward: true },
+          { id: 'line.reward.mira', speaker: 'Mira', characterId: 'mira', de: 'Super!', en: 'Great!', reward: true },
+        ],
+      }
+    }
+    const fakeMedia = () => {
+      const released: string[] = []
+      return {
+        released,
+        pick: vi.fn(() => ({ hostId: 'karl', scenes: { triumphant: TRIUMPHANT, comedic: COMEDIC }, ids: [TRIUMPHANT, COMEDIC] })),
+        prefetch: vi.fn(),
+        played: vi.fn(),
+        resolve: vi.fn(async (id: string) => ({
+          entry: mediaManifest.entries.find((e) => e.id === id)!,
+          src: `blob:${id}`,
+          poster: `/probe/${id}.webp`,
+          release: () => released.push(id),
+        })),
+      }
+    }
+    const cast = Promise.resolve([{ characterId: 'karl', images: { poses: { reward: { src: 'characters/karl-reward.webp?v=1', alt: 'Karl, reward pose' } } } }] as never)
+    const finish = async (misses: number) => {
+      const media = fakeMedia()
+      const rewards = { chord: vi.fn(), pulse: vi.fn(), line: vi.fn(), stop: vi.fn() }
+      const lesson = castContent().lessons[0]
+      const session = playLesson({ root, lesson, content: castContent(), repo, now: () => NOW, playAudio: () => {}, media, rewards, cast, base: '/probe/', reducedMotion: false, random: () => 0 })
+      await session.ready
+      answerVocab(true)
+      answerVocab(true)
+      for (let i = 0; i < misses; i++) answerVocab(false)
+      while (root.querySelector('input')) answerVocab(true)
+      await session.finished
+      return { media, rewards, session, lesson }
+    }
+
+    it('picks the scenes with the track’s cast at lesson start', async () => {
+      const { media, lesson, session } = await finish(0)
+      expect(media.pick).toHaveBeenCalledWith(lesson, { cast: ['karl', 'mira'] })
+      session.dispose()
+    })
+
+    it('plays the triumphant scene under the heading after a good lesson, and speaks a reward line', async () => {
+      const { media, rewards, session } = await finish(0)
+      const card = root.querySelector<HTMLElement>('.checkpoint h2 + .checkpoint-reward')!
+      expect(card).not.toBeNull()
+      await vi.waitFor(() => expect(card.querySelector('video')).not.toBeNull())
+      expect(card.dataset.scene).toBe(TRIUMPHANT)
+      expect(media.resolve).toHaveBeenCalledWith(TRIUMPHANT)
+      expect(media.played).toHaveBeenCalledWith(TRIUMPHANT)
+      // The rest of the checkpoint is there regardless.
+      expect(root.querySelector('.checkpoint-action')).not.toBeNull()
+      expect(document.activeElement).toBe(root.querySelector('.checkpoint h2'))
+      // A line by one of the scene's characters (Karl or Maestra Vera): Karl's.
+      expect(rewards.line).toHaveBeenCalledWith({ audioId: undefined, text: 'Na bitte!' })
+      expect(rewards.chord).toHaveBeenCalledOnce()
+
+      // Tapping skips the reward and stops the line; leaving frees the scene.
+      card.click()
+      expect(rewards.stop).toHaveBeenCalledOnce()
+      session.dispose()
+      expect(media.released).toEqual([TRIUMPHANT])
+    })
+
+    it('plays the comedic scene when under 80% was right first time', async () => {
+      const { media, session } = await finish(2)
+      const card = root.querySelector<HTMLElement>('.checkpoint-reward')!
+      await vi.waitFor(() => expect(card.querySelector('video')).not.toBeNull())
+      expect(card.dataset.scene).toBe(COMEDIC)
+      expect(media.played).toHaveBeenCalledWith(COMEDIC)
+      session.dispose()
+    })
+
+    it('judges a story lesson’s mood by its answers: comedic when it went badly, triumphant when it went well', async () => {
+      const storyContent = (): LessonContent => ({
+        ...castContent(),
+        tracks: [{ id: 't', title: 'Track', lessonIds: ['t.story'], cast: ['karl', 'mira'] }],
+        lessons: [{ id: 't.story', title: 'Reading', type: 'story', itemIds: ['story.test'] }],
+        stories: [
+          {
+            id: 'story.test',
+            title: 'Ein Test',
+            paragraphs: ['Die Probe ist um zehn.'],
+            glossary: {},
+            questions: [
+              { prompt: 'When is the rehearsal?', kind: 'open', answers: ['It is at ten.', 'At ten.'] },
+              { prompt: 'Where is it?', kind: 'open', answers: ['It is on stage.', 'On stage.'] },
+            ],
+          },
+        ],
+      })
+      const playStory = async (grade: 'Missed' | 'Natural') => {
+        const media = fakeMedia()
+        const content = storyContent()
+        const session = playLesson({ root, lesson: content.lessons[0], content, repo, now: () => NOW, playPrompt: Object.assign(() => Promise.resolve(), { stop: vi.fn() }), media, cast, base: '/probe/', reducedMotion: false })
+        await session.ready
+        while (root.querySelector('textarea')) {
+          root.querySelector('textarea')!.value = 'Keine Ahnung.'
+          root.querySelector('form')!.requestSubmit()
+          buttonNamed(grade).click()
+        }
+        await session.finished
+        const card = root.querySelector<HTMLElement>('.checkpoint-reward')!
+        await vi.waitFor(() => expect(card.querySelector('video')).not.toBeNull())
+        session.dispose()
+        root.replaceChildren()
+        return card.dataset.scene
+      }
+      expect(await playStory('Missed')).toBe(COMEDIC)
+      expect(await playStory('Natural')).toBe(TRIUMPHANT)
+    })
+
+    it('shows the character’s reward still when no scene can play', async () => {
+      const media = fakeMedia()
+      media.resolve.mockResolvedValue(null as never)
+      const session = playLesson({ root, lesson: castContent().lessons[0], content: castContent(), repo, now: () => NOW, playAudio: () => {}, media, cast, base: '/probe/', reducedMotion: false })
+      await session.ready
+      while (root.querySelector('input, .multiple-choice-option')) answerVocab(true)
+      await session.finished
+      const card = root.querySelector<HTMLElement>('.checkpoint-reward')!
+      await vi.waitFor(() => expect(card.querySelector('img')).not.toBeNull())
+      expect(card.querySelector('img')!.getAttribute('src')).toBe('/probe/characters/karl-reward.webp?v=1')
+      session.dispose()
+    })
+
+    it('shows no reward card without media, and nothing breaks', async () => {
+      const session = playLesson({ root, lesson: castContent().lessons[0], content: castContent(), repo, now: () => NOW, playAudio: () => {} })
+      await session.ready
+      while (root.querySelector('input, .multiple-choice-option')) answerVocab(true)
+      await session.finished
+      expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
+      expect(root.querySelector('.checkpoint-reward')).toBeNull()
+    })
+  })
+
   it('gives every lesson in the course the flow for its type', () => {
-    // Every lesson in the course resolves to a flow: exercises, or a message for stories.
+    // Every lesson in the course resolves to the exercises for its type.
     for (const lesson of bundle.lessons) {
       const flow = lessonFlow(lesson, bundle)
-      expect(flow.kind === 'unavailable' ? lesson.type : flow.kind).toBe(lesson.type)
+      expect(flow.kind, lesson.id).toBe(lesson.type)
     }
     expect(lessonById('ankommen.pfoertner.vocab').type).toBe('vocab')
   })

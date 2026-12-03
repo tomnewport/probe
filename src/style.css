@@ -382,6 +382,23 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 /* A self-grade has no right answer, so the chosen grade is marked like a revealed answer, never struck through like a wrong pick. */
 .speaking-grades .speaking-grade[data-chosen="true"],
 .conversation-grades .conversation-grade[data-chosen="true"] { text-decoration: none; border-width: 3px; border-color: var(--wine); background: var(--soft); color: var(--wine); font-weight: 700; opacity: 1; }
+/* Story reader: the text reads as prose; each word is a borderless button that shows its English below. */
+.story-title { margin: 0; font-size: 1.25rem; }
+.story-text p { margin: 0 0 0.5rem; font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.9; }
+.story-unit { white-space: nowrap; }
+.story-word { min-height: 0; padding: 0.125rem 0.0625rem; border: 0; border-radius: 0.25rem; background: none; color: inherit; font: inherit; font-weight: inherit; }
+.story-word:hover { background: var(--soft); }
+.story-word[aria-current="true"] { background: var(--blue-tint-2); text-decoration: underline; text-decoration-thickness: 2px; }
+.story-gloss { margin: 0; min-height: 1.5em; color: var(--muted); }
+.story-gloss strong { color: var(--ink); }
+.story-prompt, .story-open-hint { margin: 0; }
+.story-open-hint { color: var(--muted); }
+.story-open { display: flex; flex-direction: column; gap: 0.5rem; }
+.story-open textarea { font: inherit; padding: 0.5rem 0.75rem; border: 2px solid var(--wine); border-radius: 0.625rem; background: var(--card); color: var(--ink); caret-color: var(--wine); }
+.story-open textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.story-compare { align-self: flex-start; }
+.story-yours { align-self: stretch; max-width: none; }
+.story-yours:focus { outline: none; }
 .listening-drill { display: flex; flex-direction: column; gap: 0.75rem; }
 .listening-drill-progress, .listening-drill-stats { margin: 0; color: var(--muted); }
 .listening-drill-card { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -563,6 +580,60 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .checkpoint { animation: none; }
 }
+/* Character reward (#109): a full-width 16:9 card, never cropped. A tap skips it. */
+.checkpoint-reward {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.checkpoint-reward video,
+.checkpoint-reward-poster { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* The #108 still (offline fallback): about two seconds of lift, nod, tilt or bounce, then settle. */
+.checkpoint-reward-still { display: block; height: 90%; width: auto; max-width: 100%; object-fit: contain; transform-origin: 50% 100%; }
+.reward-motion-lift { animation: reward-lift 2s ease-out both; }
+.reward-motion-nod { animation: reward-nod 2s ease-out both; }
+.reward-motion-tilt { animation: reward-tilt 2s ease-out both; }
+.reward-motion-bounce { animation: reward-bounce 2s ease-out both; }
+.checkpoint-reward[data-state='skipped'] .checkpoint-reward-still { animation: none; }
+@keyframes reward-lift {
+  0% { transform: translateY(0.75rem); }
+  35% { transform: translateY(-0.5rem); }
+  65% { transform: translateY(0.125rem); }
+  100% { transform: none; }
+}
+@keyframes reward-nod {
+  0% { transform: translateY(0.5rem); }
+  25% { transform: none; }
+  45% { transform: rotate(2deg) translateY(0.125rem); }
+  65% { transform: rotate(-1deg); }
+  100% { transform: none; }
+}
+@keyframes reward-tilt {
+  0% { transform: translateY(0.5rem); }
+  30% { transform: rotate(-4deg); }
+  60% { transform: rotate(1.5deg); }
+  100% { transform: none; }
+}
+@keyframes reward-bounce {
+  0% { transform: none; }
+  15% { transform: translateY(-0.5rem); }
+  30% { transform: none; }
+  45% { transform: translateY(-0.375rem); }
+  60% { transform: none; }
+  80% { transform: translateY(-0.125rem); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .checkpoint-reward-still { animation: none; }
+}
 
 /* Character scenes (before an exercise). The entrance is skipped under reduced motion. */
 .scene { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
@@ -733,6 +804,31 @@ html:has(.scene-footer) {
     background: var(--wine);
   }
 }
+
+/* Souffleur (minigame) */
+.souffleur-stage { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); }
+.souffleur-toni { flex: none; width: 96px; height: 96px; object-fit: contain; }
+.souffleur-toni[hidden] { display: none; }
+.souffleur-script { min-width: 0; }
+.souffleur-count, .souffleur-cue { margin: 0; color: var(--muted); }
+.souffleur-line { margin: 0.25rem 0; font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.4; overflow-wrap: anywhere; }
+.souffleur-gap { display: inline-block; min-width: 4ch; border-bottom: 2px solid var(--wine); text-align: center; font-weight: 600; }
+.souffleur-stage[data-outcome='correct'] { outline: 3px solid var(--green); }
+.souffleur-stage[data-outcome='missed'] { border-style: dashed; }
+.souffleur-stage[data-outcome='missed'] .souffleur-gap { color: var(--wine); }
+/* The time left before the singer dries, as a bar that shrinks (--left: 1 to 0). */
+.souffleur-bar { height: 0.375rem; margin-top: 0.75rem; border-radius: 0.25rem; background: var(--timer-track); overflow: hidden; }
+.souffleur-bar::after { content: ''; display: block; height: 100%; width: calc(var(--left, 1) * 100%); background: var(--wine); }
+.souffleur-timer { margin: 0.25rem 0 0; font-variant-numeric: tabular-nums; }
+.souffleur-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+.souffleur-option { min-height: 48px; padding: 0 1rem; font-size: 1.125rem; border: 1px solid var(--option-line); color: var(--ink); }
+.souffleur-option[data-correct='true'] { outline: 3px solid var(--green); opacity: 1; }
+/* Red like a wrong pick elsewhere, and at full opacity so it stays AA when the options are disabled. */
+.souffleur-option[data-wrong='true'] { text-decoration: line-through; border-color: var(--red); color: var(--red); opacity: 1; }
+.souffleur-status { margin: 0.5rem 0 0; min-height: 1.5em; }
+.souffleur-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.souffleur-actions button { min-height: 48px; }
+.souffleur-empty { margin: 0; }
 
 /* Der-Die-Das-Garderobe (minigame) */
 .garderobe-count { margin: 0; color: var(--muted); }

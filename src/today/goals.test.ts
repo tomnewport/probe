@@ -122,22 +122,22 @@ describe('goalForDay', () => {
   })
 
   it('counts only playable lessons, so no goal asks for a lesson that has no player', () => {
-    // Track a: 4 vocab lessons then a story; track b: 2 vocab lessons and a score lesson.
+    // Track a: 4 vocab lessons then a score lesson; track b: 2 vocab lessons and a score lesson.
     const unplayable: Pick<ContentBundle, 'tracks' | 'lessons'> = {
       tracks: [
-        { id: 'a', title: 'Ankommen', lessonIds: ['a.1', 'a.2', 'a.3', 'a.4', 'a.story'] },
+        { id: 'a', title: 'Ankommen', lessonIds: ['a.1', 'a.2', 'a.3', 'a.4', 'a.score'] },
         { id: 'b', title: 'Probe', lessonIds: ['b.1', 'b.2', 'b.score'] },
       ],
       lessons: [
         ...lessons('a', 4),
-        { id: 'a.story', title: 'Story', type: 'story', itemIds: ['x'] },
+        { id: 'a.score', title: 'Score', type: 'score', itemIds: ['x'] },
         ...lessons('b', 2),
         { id: 'b.score', title: 'Score', type: 'score', itemIds: ['x'] },
       ],
     }
     // 6 playable lessons in all, under the 7 that fit in 30 minutes.
     expect(goalForDay(unplayable, ids(), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 6 })
-    // "Finish Ankommen" asks for its 3 playable lessons left, not the story.
+    // "Finish Ankommen" asks for its 3 playable lessons left, not the score lesson.
     expect(goalForDay(unplayable, ids('a.1'), 15, LESSONS_DAY)).toEqual({
       kind: 'module',
       target: 3,
