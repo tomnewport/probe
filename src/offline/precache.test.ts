@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
+import { mediaManifest } from '../media/media'
 
 // Builds the real app (with the PWA plugin) and checks what the service worker precaches.
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -42,7 +43,8 @@ describe('service worker', async () => {
   it('does not precache character images, and caches each one in probe-images when first shown', () => {
     const precached = [...sw.matchAll(/"?url"?:\s*["']([^"']+)["']/g)].map((m) => m[1])
     expect(precached).toContain('index.html')
-    expect(precached.filter((url) => url.includes('characters') || url.endsWith('.webp'))).toEqual([])
+    // The fallback reward scene's poster (media/) is the one WebP that is precached; see below.
+    expect(precached.filter((url) => url.includes('characters') || (url.endsWith('.webp') && !url.startsWith('media/')))).toEqual([])
     expect(readdirSync(join(outDir, 'characters'))).toContain('karl-reward.webp')
     expect(sw).toMatch(/"?cacheName"?:\s*["']probe-images["']/)
   })
@@ -56,5 +58,31 @@ describe('service worker', async () => {
     expect(pattern.test('https://x.example/characters/karl-avatar.webp')).toBe(true)
     expect(pattern.test('https://x.example/probe/characters/karl/notes.json')).toBe(false)
     expect(pattern.test('https://x.example/probe/content/characters/karl.mp3')).toBe(false)
+  })
+
+  it('precaches only the fallback scene and its poster from the character media', () => {
+    const precached = [...sw.matchAll(/"?url"?:\s*["']([^"']+)["']/g)].map((m) => m[1])
+    const fallback = mediaManifest.entries.find((e) => e.id === mediaManifest.fallbackScene)!
+    expect(fallback.family).toBe('scene')
+    expect(precached.filter((url) => url.startsWith('media/')).sort()).toEqual([fallback.src, fallback.poster].sort())
+    expect(precached.filter((url) => url.includes('animations') || url.endsWith('.webm'))).toEqual([])
+    // Every web copy is deployed; the masters in docs/ are not.
+    expect(readdirSync(join(outDir, 'media')).sort()).toEqual(mediaManifest.entries.flatMap((e) => [e.src, e.poster]).map((p) => p.slice('media/'.length)).sort())
+    expect(readdirSync(outDir)).not.toContain('docs')
+  })
+
+  it('serves reactions and scenes from probe-media: cache first, range requests, only 200s, about 100 entries', () => {
+    const m = sw.match(/registerRoute\(\/(.+?)\/,\s*new \w+\.CacheFirst\(\{\s*"?cacheName"?:\s*["']probe-media["'],\s*"?plugins"?:\s*\[([^\]]*\[[^\]]*\][^\]]*)\]/)
+    expect(m).not.toBeNull()
+    const pattern = new RegExp(m![1])
+    expect(pattern.test('https://x.example/probe/media/reaction-karl-teaching-001.0123abcd.webp')).toBe(true)
+    expect(pattern.test('https://x.example/media/balcony-klose-berger-001.0123abcd.mp4')).toBe(true)
+    expect(pattern.test('https://x.example/probe/characters/karl-reward.webp')).toBe(false)
+    expect(pattern.test('https://x.example/probe/feed-videos/a.mp4')).toBe(false)
+    expect(pattern.test('https://x.example/probe/media/manifest.json')).toBe(false)
+    const plugins = m![2]
+    expect(plugins).toContain('RangeRequestsPlugin')
+    expect(plugins).toMatch(/CacheableResponsePlugin\(\{\s*"?statuses"?:\s*\[200\]\s*\}\)/)
+    expect(plugins).toMatch(/ExpirationPlugin\(\{\s*"?maxEntries"?:\s*100\s*\}\)/)
   })
 })
