@@ -65,14 +65,23 @@ test('2. #133 #110 Start on the Learn card opens the lesson: a short scene, then
   await expect(scene.getByRole('img', { name: 'Karl, action pose' })).toBeVisible()
   await expect(scene.getByRole('img', { name: 'Mira, neutral pose' })).toBeVisible()
   await expect(scene.getByText('Karl · Pförtner', { exact: true })).toBeVisible()
+  // Wait for the poses to load, so the stage is at its full height for the layout checks.
+  await expect
+    .poll(() => scene.locator('img').evaluateAll((imgs) => imgs.every((i) => (i as HTMLImageElement).complete)))
+    .toBe(true)
   // Before any scrolling, Next is on screen and not under the phone tab bar.
   const next = scene.getByRole('button', { name: 'Next' })
   await expect(next).toBeInViewport()
-  const uncovered = await next.evaluate((b) => {
-    const r = b.getBoundingClientRect()
-    return b.contains(document.elementFromPoint(r.left + r.width / 2, r.bottom - 2))
-  })
-  expect(uncovered, 'Next is not covered').toBe(true)
+  expect(await uncovered(next), 'Next is not covered').toBe(true)
+  // On a small phone, focusing Show English scrolls it clear of the sticky scene controls.
+  const viewport = page.viewportSize()
+  await page.setViewportSize({ width: 375, height: 667 })
+  await page.evaluate(() => window.scrollTo(0, 0))
+  const reveal = scene.getByRole('button', { name: 'Show English' })
+  await reveal.focus()
+  await expect(reveal).toBeInViewport()
+  expect(await uncovered(reveal), 'focused Show English is not covered').toBe(true)
+  if (viewport) await page.setViewportSize(viewport)
   await scene.getByRole('button', { name: 'Show English' }).click()
   await expect(scene.getByText(/^Good morning!/)).toBeVisible()
   for (let line = 0; line < 4 && (await scene.getByRole('button', { name: 'Next' }).isVisible()); line++) {
@@ -231,4 +240,13 @@ async function playDrill(root: Locator) {
     await option.click()
   }
   throw new Error('Drill did not end after 200 steps')
+}
+
+/** True when nothing is drawn over the top or bottom edge of the element (centre column). */
+async function uncovered(target: Locator): Promise<boolean> {
+  return target.evaluate((el) => {
+    const r = el.getBoundingClientRect()
+    const x = r.left + r.width / 2
+    return [r.top + 2, r.bottom - 2].every((y) => el.contains(document.elementFromPoint(x, y)))
+  })
 }

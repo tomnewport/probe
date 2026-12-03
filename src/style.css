@@ -570,8 +570,10 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   border-radius: 1rem;
   padding: 0.5rem 0.75rem;
   cursor: auto;
+  isolation: isolate;
 }
-/* The tail points down at the speaker. */
+/* The tail points down at the speaker. It paints over the bubble's border but under its
+   content, so it never covers the Show English button. */
 .scene-bubble::after {
   content: '';
   position: absolute;
@@ -583,6 +585,8 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   border-right: 2px solid var(--wine);
   border-bottom: 2px solid var(--wine);
   transform: translateX(-50%) rotate(45deg);
+  z-index: -1;
+  pointer-events: none;
 }
 .scene-speaker { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
 .scene-line { margin: 0.25rem 0; font-family: var(--font-serif); font-size: 1.25rem; overflow-wrap: anywhere; }
@@ -605,6 +609,15 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 }
 @media (min-width: 48rem) {
   .scene-footer { bottom: 0; }
+}
+/* Focus and find-in-page scroll content clear of the sticky footer (and the tab bar on phones),
+   so a focused control in the scene is never hidden behind it. 10rem covers the footer even
+   when its buttons wrap onto two rows. */
+html:has(.scene-footer) {
+  scroll-padding-bottom: calc(var(--tab-bar-height) + 0.5rem + 1px + env(safe-area-inset-bottom) + 10rem);
+}
+@media (min-width: 48rem) {
+  html:has(.scene-footer) { scroll-padding-bottom: 10rem; }
 }
 .scene-animate .scene-character { animation: scene-in 400ms ease-out both; }
 .scene-animate .scene-character + .scene-character { animation-delay: 120ms; }
