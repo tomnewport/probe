@@ -3,6 +3,7 @@
  * current tracks (see `currentTrackIds`), so the game practises the words they are learning.
  */
 import type { ContentBundle, VocabItem } from '../../content/schema'
+import { isPlayable } from '../../learn/playable'
 import type { Progress } from '../../learner/repository'
 
 export type Article = 'der' | 'die' | 'das'
@@ -32,19 +33,23 @@ const isNoun = (v: VocabItem): v is Noun => v.partOfSpeech === 'noun' && v.artic
  * The learner's current tracks: those they have started (a lesson started or completed)
  * and not finished. Before they have started any, or once every started track is finished,
  * it is the track of their next lesson (the first track, in course order, with a lesson left
- * to do); when the whole course is done, every track.
+ * to do); when the whole course is done, every track. Like Today's next lesson, only lessons
+ * with a player count (`isPlayable`): a story or score lesson can't be done yet, so it never
+ * keeps a track unfinished.
  */
 export function currentTrackIds(
-  content: Pick<ContentBundle, 'tracks'>,
+  content: Pick<ContentBundle, 'tracks' | 'lessons'>,
   progress: readonly Pick<Progress, 'id' | 'status'>[],
 ): string[] {
   const status = new Map(progress.map((p) => [p.id, p.status]))
+  const playable = new Set(content.lessons.filter(isPlayable).map((l) => l.id))
   const started = (id: string) => status.has(id)
   const done = (id: string) => status.get(id) === 'completed'
-  const inProgress = content.tracks.filter((t) => t.lessonIds.some(started) && !t.lessonIds.every(done))
+  const tracks = content.tracks.map((t) => ({ id: t.id, lessonIds: t.lessonIds.filter((id) => playable.has(id)) }))
+  const inProgress = tracks.filter((t) => t.lessonIds.some(started) && !t.lessonIds.every(done))
   if (inProgress.length) return inProgress.map((t) => t.id)
-  const next = content.tracks.find((t) => !t.lessonIds.every(done))
-  return next ? [next.id] : content.tracks.map((t) => t.id)
+  const next = tracks.find((t) => !t.lessonIds.every(done))
+  return next ? [next.id] : tracks.map((t) => t.id)
 }
 
 /**
