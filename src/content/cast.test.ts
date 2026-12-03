@@ -93,3 +93,31 @@ describe('checkSpeakers', () => {
     })
   })
 })
+
+describe('checkSpeakers on scenes', () => {
+  const withScene = (characters: { characterId: string; pose: 'neutral' | 'action' | 'reward' }[]): ContentBundle => ({
+    ...bundle([]),
+    lessons: [
+      {
+        id: 'l.a',
+        title: 'A',
+        type: 'vocab',
+        itemIds: ['v.a'],
+        scene: { characters, lines: [{ characterId: characters[0].characterId, de: 'Hallo!', en: 'Hello!' }] },
+      },
+    ],
+  })
+
+  it('accepts cast characters in a pose they have', () => {
+    expect(checkSpeakers(withScene([{ characterId: 'karl', pose: 'neutral' }]), cast).errors).toEqual([])
+  })
+
+  it('reports an unknown character or a pose the character doesn’t have', () => {
+    expect(checkSpeakers(withScene([{ characterId: 'karel', pose: 'neutral' }]), cast).errors).toEqual([
+      'lessons.0.scene.characters.0.characterId: "karel" is not in the cast (docs/characters)',
+    ])
+    expect(checkSpeakers(withScene([{ characterId: 'karl', pose: 'reward' }]), cast).errors).toEqual([
+      'lessons.0.scene.characters.0.pose: Karl has no "reward" pose (docs/characters/karl-reward.png)',
+    ])
+  })
+})

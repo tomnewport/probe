@@ -1,4 +1,5 @@
-import type { ContentBundle } from './schema'
+import type { ContentBundle, Scene } from './schema'
+import { mapSceneLines } from './scenes'
 
 /**
  * Audio packs: one per track (module), so learners download only the audio they need.
@@ -41,6 +42,7 @@ export function trackAudioIds(bundle: ContentBundle, trackId: string): string[] 
     audioId?: string
     examples?: { audioId?: string }[]
     markings?: { vocabId: string; usageId: string }[]
+    scene?: Scene
   }
   const byId = new Map<string, Item>()
   for (const records of [bundle.vocab, bundle.grammar, bundle.conversations, bundle.stories, bundle.scores]) {
@@ -48,9 +50,13 @@ export function trackAudioIds(bundle: ContentBundle, trackId: string): string[] 
   }
   const lessons = new Map(bundle.lessons.map((l) => [l.id, l]))
   const ids = new Set<string>()
+  const addScene = (scene: Scene | undefined) => {
+    for (const line of scene?.lines ?? []) if (line.audioId) ids.add(line.audioId)
+  }
   const add = (itemId: string) => {
     const item = byId.get(itemId)
     if (!item) return
+    addScene(item.scene)
     if (item.audioId) ids.add(item.audioId)
     for (const e of item.examples ?? []) if (e.audioId) ids.add(e.audioId)
     // A score's tappable markings open vocab cards that play their own clips.
@@ -60,7 +66,9 @@ export function trackAudioIds(bundle: ContentBundle, trackId: string): string[] 
     }
   }
   for (const lessonId of track.lessonIds) {
-    for (const itemId of lessons.get(lessonId)?.itemIds ?? []) add(itemId)
+    const lesson = lessons.get(lessonId)
+    addScene(lesson?.scene)
+    for (const itemId of lesson?.itemIds ?? []) add(itemId)
   }
   return [...ids]
 }
@@ -106,12 +114,14 @@ export function withAvailableAudio(bundle: ContentBundle, available: (file: stri
     const { audioId: _dropped, ...rest } = record
     return rest as T
   }
+  const clearScene = <T extends { scene?: Scene }>(record: T): T => (record.scene ? { ...record, scene: mapSceneLines(record.scene, clear) } : record)
   return {
     ...bundle,
     audio,
+    lessons: bundle.lessons.map(clearScene),
     vocab: bundle.vocab.map(clear),
-    grammar: bundle.grammar.map((g) => ({ ...g, examples: g.examples.map(clear) })),
-    conversations: bundle.conversations.map(clear),
+    grammar: bundle.grammar.map((g) => clearScene({ ...g, examples: g.examples.map(clear) })),
+    conversations: bundle.conversations.map((c) => clearScene(clear(c))),
     stories: bundle.stories.map(clear),
     scores: bundle.scores.map(clear),
     lines: bundle.lines.map(clear),

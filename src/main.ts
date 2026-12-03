@@ -39,8 +39,8 @@ const repo = openLearnerRepository()
 const feedbackSettings = createFeedbackSettings(repo)
 const feedback = createFeedback(browserFeedbackEnvironment(window), feedbackSettings.get)
 
-// The cast (precached with the content), for speaker names in conversations and the
-// minigames' character pictures (their content-hashed URLs).
+// The cast (precached with the content), for speaker names in conversations and scenes, scene
+// pose images, and the minigames' character pictures (their content-hashed URLs).
 const cast = fetch(`${base}content/cast.json`)
   .then((response) => (response.ok ? (response.json() as Promise<CastEntry[]>) : undefined))
   .catch(() => undefined)
@@ -68,7 +68,15 @@ const syllabus = mountSyllabus({
   repo,
   // Each lesson picks its host character and checkpoint scenes and prefetches them (#116); the
   // checkpoint plays the scene for how the lesson went (#109).
-  lessons: { base, recorder, cast, rewards, media: createLessonMediaService() },
+  lessons: {
+    base,
+    recorder,
+    cast,
+    rewards,
+    media: createLessonMediaService(),
+    // Scene lines follow the Sound setting, once the stored value has loaded.
+    soundOn: () => feedbackSettings.ready.then(() => feedbackSettings.get().sound),
+  },
 })
 
 // Today: the goal, the next Learn lesson, a Speed drill and the reviews due.

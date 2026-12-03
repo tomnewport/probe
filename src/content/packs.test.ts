@@ -154,3 +154,26 @@ describe('contentUrl', () => {
     expect(contentUrl('/audio/x.mp3')).toBe('content/audio/x.mp3')
   })
 })
+
+describe('scene audio', () => {
+  const scene = (audioId: string) => ({
+    characters: [{ characterId: 'karl', pose: 'neutral' as const }],
+    lines: [{ characterId: 'karl', de: 'Hallo!', en: 'Hello!', audioId }],
+  })
+  const withScenes: ContentBundle = {
+    ...bundle,
+    lessons: bundle.lessons.map((l) => (l.id === 'l.vocab' ? { ...l, scene: scene('a.hallo') } : l)),
+    grammar: [{ ...bundle.grammar[0], scene: scene('a.missing') }],
+  }
+
+  it('belongs to the pack of the track whose lesson or item carries the scene', () => {
+    expect(trackAudioIds(withScenes, 'ankommen')).toEqual(['a.hallo', 'a.probe', 'a.missing'])
+    expect(trackAudioIds(withScenes, 'grammatik')).toEqual(['a.missing', 'a.muss', 'a.probe'])
+  })
+
+  it('is cleared from a line when its clip isn’t in the build', () => {
+    const out = withAvailableAudio(withScenes, (f) => f !== 'audio/missing.mp3')
+    expect(out.grammar[0].scene?.lines[0].audioId).toBeUndefined()
+    expect(out.lessons[0].scene?.lines[0].audioId).toBe('a.hallo')
+  })
+})

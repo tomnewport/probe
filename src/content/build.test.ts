@@ -79,6 +79,15 @@ describe('cast mapping in the build', () => {
     )
   })
 
+  it('fails on a scene with an unknown character', async () => {
+    const scene = {
+      characters: [{ characterId: 'karel', pose: 'neutral' }],
+      lines: [{ characterId: 'karel', de: 'Hallo!', en: 'Hello!' }],
+    }
+    const content = { ...conversation('Pförtner'), lessons: [{ id: 'l.a', title: 'A', type: 'conversation', itemIds: ['c.a'], scene }] }
+    await expect(buildWith(JSON.stringify(content), sheets)).rejects.toThrow(/lessons\.0\.scene\.characters\.0\.characterId: "karel" is not in the cast/)
+  })
+
   it('fails on a malformed voice assignment block', async () => {
     const castDir = castWith('karl.md', (md) => md.replace('"characterId": "karl",', '"characterId": "karl"'))
     await expect(buildWith(JSON.stringify(conversation('Pförtner')), castDir)).rejects.toThrow(/Invalid cast sheet karl\.md: voice assignment is not valid JSON/)

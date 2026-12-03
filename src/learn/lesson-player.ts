@@ -4,8 +4,7 @@
  * review scheduler, and when the last exercise is done marks the lesson completed and shows
  * the checkpoint.
  */
-import type { Cast } from '../content/cast'
-import type { ContentBundle, ConversationNode, GrammarPattern, Lesson, ScoreExcerpt, Story, VocabItem } from '../content/schema'
+import type { ContentBundle, ConversationNode, GrammarPattern, Lesson, Scene, ScoreExcerpt, Story, VocabItem } from '../content/schema'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
 import { characterImageUrl } from '../characters/image'
 import type { CastEntry } from '../content/characters'
@@ -14,9 +13,10 @@ import { FIRST_EXPOSURE_EXERCISE, recordReview } from '../learner/scheduler'
 import { loadCheckpoint, renderCheckpoint, type Rewards } from '../progress/checkpoint'
 import { lessonMood, pickRewardLine, renderReward, sceneCharacters, type RewardStill } from '../progress/reward'
 import { createPromptPlayer, renderConversation, type ConversationAnswer, type PlayPrompt, type Recorder } from './conversation'
-import { createAudioPlayer, type AudioPlayer, type PlayAudio } from './first-exposure'
+import { createAudioPlayer, speakGerman, type AudioPlayer, type PlayAudio } from './first-exposure'
 import { renderFlashcardLesson, seenItemIds, type FlashcardAnswer } from './flashcards'
 import { renderPatternLesson, type VariationAnswer } from './pattern-variation'
+import { renderScene, type SceneCast, type ScenePlayer } from './scene'
 import { createGlossary, renderStoryLesson, type StoryAnswer } from './story'
 import { markingCards, renderScoreMarkings } from './score-markings'
 import { loadExcerpt, type LoadedExcerpt } from '../speed/find-the-place'
@@ -201,8 +201,12 @@ export interface LessonServices {
   playPrompt?: PlayPrompt
   /** Records spoken conversation replies, where the browser can. */
   recorder?: Recorder
-  /** Speaker names for conversations. */
-  cast?: Promise<Cast | undefined>
+  /** The cast (`content/cast.json`): speaker names for conversations and scenes, and pose images. */
+  cast?: Promise<SceneCast | undefined>
+  /** Plays a scene line; defaults to the clips (with `base`) or speech synthesis. */
+  playLine?: PlayAudio & { stop?: () => void }
+  /** Whether sound is on (the Sound setting); scene lines are silent when it is off. Defaults to on. */
+  soundOn?: () => boolean | Promise<boolean>
   /** The checkpoint's chord, pulse and spoken reward line. */
   rewards?: Rewards
   /**
@@ -211,7 +215,7 @@ export interface LessonServices {
    * The checkpoint plays the scene for how the lesson went (#109).
    */
   media?: LessonMediaService
-  /** Show the checkpoint reward without motion; defaults to `prefers-reduced-motion`. */
+  /** Skips scene entrance animations and shows the checkpoint reward without motion; defaults to `prefers-reduced-motion`. */
   reducedMotion?: boolean
   /** Random source for first-exposure options. */
   random?: () => number
@@ -235,7 +239,7 @@ export interface LessonSession {
   flow: LessonFlow
   /** The host character and checkpoint scenes picked for this lesson, if it has exercises and media. */
   media?: LessonMedia
-  /** Resolves once the first exercise is on screen. */
+  /** Resolves once the first exercise (or the scene introducing it) is on screen. */
   ready: Promise<void>
   /** Resolves when the checkpoint is shown, or when the session is disposed first. */
   finished: Promise<void>
@@ -290,6 +294,38 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
     }
   }
 
+  // Scenes: the lesson's own, then (for a grammar lesson) the pattern's, before the exercises;
+  // a conversation prompt's scene is shown by the conversation before that prompt.
+  let resolveShown: () => void = () => {}
+  const shown = new Promise<void>((resolve) => (resolveShown = resolve))
+  let scenePlayer: ScenePlayer | undefined
+  let playLine: (PlayAudio & { stop?: () => void }) | undefined
+  const playScene = async (scene: Scene, into: HTMLElement, autofocus: boolean): Promise<void> => {
+    const cast = await opts.cast?.catch(() => undefined)
+    if (disposed) return new Promise(() => {})
+    playLine ??=
+      opts.playLine ??
+      (opts.base !== undefined ? createAudioPlayer({ clips: content.audio, base: opts.base }) : (word) => speakGerman(word.text))
+    const player = renderScene(into, {
+      scene,
+      cast,
+      base: opts.base,
+      playLine,
+      soundOn: opts.soundOn,
+      reducedMotion: opts.reducedMotion,
+      autofocus,
+    })
+    scenePlayer = player
+    resolveShown()
+    await player.done
+    // Disposed mid-scene: never go on to the exercise.
+    if (disposed) return new Promise(() => {})
+  }
+  stops.push(() => {
+    scenePlayer?.dispose()
+    playLine?.stop?.()
+  })
+
   /**
    * The checkpoint's character reward (#109): the scene picked at lesson start for how the lesson
    * went, placed under the heading at once and filled when it resolves, plus a spoken line by one
@@ -324,6 +360,16 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
   }
 
   const start = async () => {
+    if (flow.kind !== 'unavailable') {
+      const scenes = [lesson.scene, flow.kind === 'grammar' ? flow.pattern.scene : undefined]
+      let first = true
+      for (const scene of scenes) {
+        if (!scene) continue
+        // The first scene is shown with the lesson heading focused; a later one takes focus.
+        await playScene(scene, root, !first)
+        first = false
+      }
+    }
     switch (flow.kind) {
       case 'vocab': {
         const seen = seenItemIds(await repo.listAttempts())
@@ -361,6 +407,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           cast,
           playPrompt,
           recorder: opts.recorder,
+          playScene: (scene, card) => playScene(scene, card, true),
           onAnswer: (answer) => save(conversationAttempt(answer, now())),
           onComplete: () => void complete(),
         })
@@ -419,9 +466,9 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
   const trackCast = content.tracks.find((t) => t.lessonIds.includes(lesson.id))?.cast
   const media = flow.kind === 'unavailable' ? undefined : opts.media?.pick(lesson, { cast: trackCast })
 
-  const ready = start().then(
+  const started = start().then(
     () => {
-      // The first exercise is on screen: warm the cache for the reactions and the checkpoint scene.
+      // The first exercise is on screen (after any scenes): warm the cache for the reactions and the checkpoint scene.
       if (media && !disposed) void Promise.resolve().then(() => opts.media?.prefetch(media.ids)).catch(() => undefined)
     },
     () => {
@@ -430,6 +477,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
       root.replaceChildren(p)
     },
   )
+  const ready = Promise.race([started, shown])
 
   return {
     flow,

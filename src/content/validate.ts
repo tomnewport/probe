@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { ContentBundle, type LessonType } from './schema'
 import { checkSpeakers } from './cast'
+import { bundleScenes } from './scenes'
 import { loadCast, type Cast } from '../tts/cast'
 import { FALLBACK_VOICES } from '../tts/plan'
 
@@ -82,6 +83,7 @@ export function validateContent(data: unknown): ValidationResult {
     if (s.markings?.length && !s.map) errors.push(`scores.${i}.markings: marking cards need the excerpt's map`)
   })
   bundle.lines.forEach((l, i) => expectAudio(`lines.${i}`, l.audioId))
+  for (const { path, scene } of bundleScenes(bundle)) scene.lines.forEach((l, i) => expectAudio(`${path}.lines.${i}`, l.audioId))
 
   return errors.length ? { ok: false, errors } : { ok: true, bundle }
 }

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
-import type { AudioClip, ContentBundle } from '../content/schema'
+import type { AudioClip, ContentBundle, Scene } from '../content/schema'
 import { germanForm } from '../learn/german-form'
+import { bundleScenes, mapSceneLines, sceneLineAudioId } from '../content/scenes'
 import { normaliseSpeaker, resolveSpeaker, type Cast, type Voice } from './cast'
 
 /** Folder (relative to the content root) for generated clips and their manifest. Owned by the `tts` workflow. */
@@ -27,7 +28,10 @@ export const SYNTHESIS = {
   encoder: { codec: 'mp3', channels: 1, sampleRate: 24000, bitrate: '48k', loudnorm: 'I=-16:TP=-2:LRA=11' },
 } as const
 
-/** One clip the content needs. `target` names what it's for: `audio:<id>`, `conversation:<id>`, `line:<id>`, `story:<id>` or `vocab:<id>`. */
+/**
+ * One clip the content needs. `target` names what it's for: `audio:<id>`, `conversation:<id>`,
+ * `line:<id>`, `story:<id>`, `vocab:<id>` or `scene:<owner id>:<line index>` (a scene line, counted from 0).
+ */
 export interface ClipRequest {
   target: string
   /** The audio record id the clip plays as: the authored record, or `tts.<record id>` for derived clips. */
@@ -84,8 +88,9 @@ const storyText = (paragraphs: string[]) => paragraphs.join('\n\n')
  * Works out every generated clip the content needs:
  * - each authored `tts` audio record, speaking its transcript (or, without one, the text of
  *   the conversation node, spoken line, story or vocab item that uses it);
- * - each conversation node's prompt, each spoken line, each story and each vocab item (spoken
- *   as `germanForm`, the text the listening drill shows) that has no audio yet.
+ * - each conversation node's prompt, each spoken line, each scene line (in its character's
+ *   voice), each story and each vocab item (spoken as `germanForm`, the text the listening
+ *   drill shows) that has no audio yet.
  * Records using `recorded` audio get nothing: native recordings always take precedence.
  */
 export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
@@ -110,13 +115,17 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
     return audioId
   }
 
+  const scenes = bundleScenes(bundle)
+  const sceneLines = scenes.flatMap(({ ownerId, scene }) => scene.lines.map((line, index) => ({ ownerId, index, line })))
   for (const clip of bundle.audio) {
     if (clip.source !== 'tts') continue
     const conversation = bundle.conversations.find((c) => c.audioId === clip.id)
     const line = bundle.lines.find((l) => l.audioId === clip.id)
     const story = bundle.stories.find((s) => s.audioId === clip.id)
     const vocab = bundle.vocab.find((v) => v.audioId === clip.id)
-    const text = clip.transcript ?? conversation?.prompt ?? line?.de ?? (story && storyText(story.paragraphs)) ?? (vocab && germanForm(vocab))
+    const sceneLine = sceneLines.find((s) => s.line.audioId === clip.id)?.line
+    const text =
+      clip.transcript ?? conversation?.prompt ?? line?.de ?? sceneLine?.de ?? (story && storyText(story.paragraphs)) ?? (vocab && germanForm(vocab))
     if (!text) {
       skipped.push(clip.id)
       continue
@@ -127,7 +136,9 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
         ? { characterId: conversation.characterId, speaker: conversation.speaker }
         : line
           ? { characterId: line.characterId, speaker: line.speaker }
-          : {}
+          : sceneLine
+            ? { characterId: sceneLine.characterId }
+            : {}
     add(`audio:${clip.id}`, clip.id, text, who, clip.id)
   }
   for (const c of bundle.conversations) {
@@ -137,6 +148,12 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
   for (const l of bundle.lines) {
     if (l.audioId !== undefined) continue
     add(`line:${l.id}`, derivedId(l.id), l.de, { characterId: l.characterId, speaker: l.speaker }, l.id)
+  }
+  for (const { ownerId, index, line } of sceneLines) {
+    if (line.audioId !== undefined) continue
+    const audioId = sceneLineAudioId(ownerId, index)
+    if (ids.has(audioId)) throw new Error(`"${audioId}" is reserved for the generated clip of line ${index + 1} of the scene in "${ownerId}"`)
+    add(`scene:${ownerId}:${index}`, audioId, line.de, { characterId: line.characterId }, `${ownerId}:${index}`)
   }
   for (const s of bundle.stories) {
     if (s.audioId !== undefined) continue
@@ -164,9 +181,23 @@ export function applyGeneratedAudio(
   const lines = bundle.lines.map((l) => ({ ...l }))
   const stories = bundle.stories.map((s) => ({ ...s }))
   const vocab = bundle.vocab.map((v) => ({ ...v }))
+  // Scenes are copied line by line, so a generated clip can be attached to one line.
+  const copyScene = <T extends { scene?: Scene }>(r: T): T => (r.scene ? { ...r, scene: mapSceneLines(r.scene, (l) => ({ ...l })) } : r)
+  const lessons = bundle.lessons.map(copyScene)
+  const grammar = bundle.grammar.map(copyScene)
+  conversations.forEach((c, i) => (conversations[i] = copyScene(c)))
+  const sceneOwners = new Map<string, { scene?: Scene }>([...lessons, ...grammar, ...conversations].map((r) => [r.id, r]))
   for (const clip of plan.clips) {
     if (!exists(clip.file)) continue
     const [kind, id] = [clip.target.slice(0, clip.target.indexOf(':')), clip.target.slice(clip.target.indexOf(':') + 1)]
+    if (kind === 'scene') {
+      const at = id.lastIndexOf(':')
+      const line = sceneOwners.get(id.slice(0, at))?.scene?.lines[Number(id.slice(at + 1))]
+      if (!line || line.audioId !== undefined) continue
+      line.audioId = clip.audioId
+      audio.push({ id: clip.audioId, file: clip.file, source: 'tts', transcript: clip.text })
+      continue
+    }
     if (kind === 'audio') {
       const record = audio.find((a) => a.id === id)
       if (record?.source === 'tts') record.file = clip.file
@@ -178,7 +209,7 @@ export function applyGeneratedAudio(
     record.audioId = clip.audioId
     audio.push({ id: clip.audioId, file: clip.file, source: 'tts', transcript: clip.text })
   }
-  return { ...bundle, audio, vocab, conversations, lines, stories }
+  return { ...bundle, audio, lessons, grammar, vocab, conversations, lines, stories }
 }
 
 /** The reviewable record of generated clips, written to `content/tts/manifest.json`. */

@@ -19,6 +19,7 @@ import {
   variationAttempt,
   type LessonContent,
 } from './lesson-player'
+import type { PlayAudio } from './first-exposure'
 
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
 const lessonById = (id: string) => bundle.lessons.find((l) => l.id === id)!
@@ -347,6 +348,103 @@ describe('playLesson', () => {
     expect((await repo.listAttempts()).map((a) => a.cardId)).toEqual(['vocab.pfoertner:intro', 'vocab.probe:intro', 'vocab.pfoertner:de-en'])
     expect(await repo.getReview('vocab.pfoertner:de-en')).toBeDefined()
     expect(await repo.getProgress('t.words')).toMatchObject({ status: 'started' })
+  })
+
+  const scene = (de: string) => ({
+    characters: [{ characterId: 'karl', pose: 'neutral' as const }],
+    lines: [{ characterId: 'karl', de, en: 'English' }],
+  })
+  const sceneLine = () => root.querySelector('.scene-line')?.textContent
+
+  it('shows a lesson’s scene before its exercises, then runs them as before', async () => {
+    const content = vocabContent()
+    content.lessons[0] = { ...content.lessons[0], scene: scene('Guten Morgen!') }
+    const playLine = vi.fn<PlayAudio>()
+    const session = playLesson({ root, lesson: content.lessons[0], content, repo, now: () => NOW, playAudio: () => {}, playLine, reducedMotion: true })
+    await session.ready
+    expect(sceneLine()).toBe('Guten Morgen!')
+    expect(root.querySelector('.flashcards')).toBeNull()
+    await settle()
+    expect(playLine).toHaveBeenCalledWith({ audioId: undefined, text: 'Guten Morgen!' })
+    buttonNamed('Continue').click()
+    await settle()
+    expect(root.querySelector('.scene')).toBeNull()
+    expect(root.querySelector('.flashcards-direction')?.textContent).toBe('New word')
+    // The scene is not an answer.
+    expect(await repo.listAttempts()).toEqual([])
+  })
+
+  it('goes straight to the exercises when the scene is skipped', async () => {
+    const content = vocabContent()
+    content.lessons[0] = { ...content.lessons[0], scene: scene('Hallo!') }
+    const session = playLesson({ root, lesson: content.lessons[0], content, repo, playAudio: () => {}, playLine: vi.fn<PlayAudio>(), reducedMotion: true })
+    await session.ready
+    buttonNamed('Skip scene').click()
+    await settle()
+    expect(root.querySelector('.flashcards-direction')?.textContent).toBe('New word')
+  })
+
+  it('keeps scene lines silent when sound is off', async () => {
+    const content = vocabContent()
+    content.lessons[0] = { ...content.lessons[0], scene: scene('Hallo!') }
+    const playLine = vi.fn<PlayAudio>()
+    const session = playLesson({ root, lesson: content.lessons[0], content, repo, playLine, soundOn: () => false, reducedMotion: true })
+    await session.ready
+    await settle()
+    expect(playLine).not.toHaveBeenCalled()
+  })
+
+  it('stops the scene and never starts the exercises when the learner leaves mid-scene', async () => {
+    const content = vocabContent()
+    content.lessons[0] = { ...content.lessons[0], scene: scene('Hallo!') }
+    const playLine = Object.assign(vi.fn<PlayAudio>(), { stop: vi.fn() })
+    const session = playLesson({ root, lesson: content.lessons[0], content, repo, playAudio: () => {}, playLine, reducedMotion: true })
+    await session.ready
+    playLine.stop.mockClear()
+    session.dispose()
+    await settle()
+    expect(playLine.stop).toHaveBeenCalled()
+    expect(root.querySelector('.scene')).toBeNull()
+    expect(root.querySelector('.flashcards')).toBeNull()
+  })
+
+  it('shows a grammar pattern’s scene before its lesson, after the lesson’s own', async () => {
+    const lesson = { ...lessonOfType('grammar'), scene: scene('Erst die Stunde.') }
+    const content = { ...bundle, grammar: bundle.grammar.map((g) => (g.id === lesson.itemIds[0] ? { ...g, scene: scene('Dann das Muster.') } : g)) }
+    const session = playLesson({ root, lesson, content, repo, playLine: vi.fn<PlayAudio>(), reducedMotion: true })
+    await session.ready
+    expect(sceneLine()).toBe('Erst die Stunde.')
+    buttonNamed('Continue').click()
+    await settle()
+    expect(sceneLine()).toBe('Dann das Muster.')
+    expect(document.activeElement).toBe(buttonNamed('Continue'))
+    buttonNamed('Continue').click()
+    await settle()
+    expect(buttonNamed('Start variations')).toBeDefined()
+  })
+
+  it('shows a conversation prompt’s scene before that prompt', async () => {
+    const lesson = lessonOfType('conversation')
+    const startId = lesson.itemIds[0]
+    const content = { ...bundle, conversations: bundle.conversations.map((c) => (c.id === startId ? { ...c, scene: scene('Moment, bitte.') } : c)) }
+    const playPrompt = Object.assign(vi.fn(async () => {}), { stop: vi.fn() })
+    const session = playLesson({ root, lesson, content, repo, playPrompt, playLine: vi.fn<PlayAudio>(), reducedMotion: true })
+    await session.ready
+    expect(sceneLine()).toBe('Moment, bitte.')
+    expect(root.querySelector('.conversation-prompt')).toBeNull()
+    expect(playPrompt).not.toHaveBeenCalled()
+    buttonNamed('Continue').click()
+    await settle()
+    expect(root.querySelector('.scene')).toBeNull()
+    expect(root.querySelector('.conversation-prompt')?.textContent).toBe(content.conversations.find((c) => c.id === startId)!.prompt)
+  })
+
+  it('plays the example scene in Ankommen: Karl greets Mira at the stage door', () => {
+    const lesson = lessonById('ankommen.pfoertner.vocab')
+    expect(lesson.scene?.characters.map((c) => c.characterId)).toEqual(['karl', 'mira'])
+    expect(new Set(lesson.scene?.lines.map((l) => l.characterId))).toEqual(new Set(['karl', 'mira']))
+    expect(lesson.nativeCheck?.status).toBe('pending')
+    expect(lesson.nativeCheck?.notes).toMatch(/scene/)
   })
 
   it('picks the lesson’s character media at start and prefetches it once the first exercise is on screen', async () => {
