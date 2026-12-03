@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import { loadContentFile } from './validate'
 import type { Lesson, VocabItem } from './schema'
-import { reachableNodes } from './track-helpers'
+import { prefixPairs, reachableNodes } from './track-helpers'
 
 // The Probe track (#62): rehearsal stages, conductor and director instructions, and score references.
 const bundle = loadContentFile(fileURLToPath(new URL('../../content/bundle.json', import.meta.url)))
@@ -110,7 +110,7 @@ describe('Probe track', () => {
   })
 
   it('has listening items for the final rehearsals, a musical rehearsal and a staging rehearsal', () => {
-    const listening = ofType('story').flatMap((l) => l.itemIds.map((id) => stories.get(id)!))
+    const listening = lesson('probe.hoeren').itemIds.map((id) => stories.get(id)!)
     expect(listening.map((s) => s.id)).toEqual([
       'story.probe.endproben',
       'story.probe.musikalisch',
@@ -125,6 +125,43 @@ describe('Probe track', () => {
     }
     const finals = stories.get('story.probe.endproben')!.paragraphs.join(' ')
     for (const stage of ['Klavierhauptprobe', 'BO', 'Orchesterhauptprobe', 'Generalprobe']) expect(finals).toContain(stage)
+  })
+
+  // The first comprehension stories (#33): real situations a guest singer meets, written at B1
+  // (#5), one reading lesson each after the listening lesson.
+  const reading = [
+    ['probe.lesen.erste-probe', 'story.probe.erste-probe', 'Die erste Probe'],
+    ['probe.lesen.vorsingen', 'story.probe.vorsingen', 'Das Vorsingen'],
+    ['probe.lesen.einsatz', 'story.probe.einsatz', 'Der verpasste Einsatz'],
+  ] as const
+
+  it('ends with reading lessons on the first rehearsal, an audition and a missed entry, one story each', () => {
+    expect(track.lessonIds.slice(-reading.length)).toEqual(reading.map(([lessonId]) => lessonId))
+    for (const [lessonId, storyId, title] of reading) {
+      expect(lesson(lessonId).type, lessonId).toBe('story')
+      expect(lesson(lessonId).itemIds, lessonId).toEqual([storyId])
+      expect(stories.get(storyId)?.title, storyId).toBe(title)
+    }
+  })
+
+  it('gives each reading story 4–6 questions, at least one of them in-depth, and longer text than a listening item', () => {
+    for (const [, storyId] of reading) {
+      const story = stories.get(storyId)!
+      expect(story.questions.length, storyId).toBeGreaterThanOrEqual(4)
+      expect(story.questions.length, storyId).toBeLessThanOrEqual(6)
+      expect(story.questions.filter((q) => q.kind === 'open').length, storyId).toBeGreaterThanOrEqual(1)
+      expect(story.questions.filter((q) => q.kind === 'short').length, storyId).toBeGreaterThanOrEqual(1)
+      expect(story.paragraphs.length, storyId).toBeGreaterThan(1)
+      expect(story.paragraphs.join(' ').split(/\s+/).length, storyId).toBeGreaterThanOrEqual(100)
+    }
+  })
+
+  it('accepts every short answer in full: no accepted answer is a prefix of another', () => {
+    for (const story of lessons.filter((l) => l.type === 'story').flatMap((l) => l.itemIds.map((id) => stories.get(id)!))) {
+      story.questions.forEach((q, i) => {
+        if (q.kind === 'short') expect(prefixPairs(q.answers), `${story.id} question ${i + 1}`).toEqual([])
+      })
+    }
   })
 
   it('notes a pending native-speaker check on every lesson until someone has reviewed it', () => {
