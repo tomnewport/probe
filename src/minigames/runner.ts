@@ -1,3 +1,4 @@
+import type { CastEntry } from '../content/characters'
 import type { ContentBundle } from '../content/schema'
 import type { Minigame, MinigameContext, MinigameRepository, MinigameResult, MinigameSession, RewardHook } from './minigame'
 
@@ -8,6 +9,7 @@ export interface RunOptions {
   content: ContentBundle
   repo?: Promise<MinigameRepository>
   base?: string
+  cast?: Promise<readonly CastEntry[] | undefined>
   random?: () => number
   /** The clock, in epoch ms (tests pass a fixed one). */
   now?: () => number
@@ -34,6 +36,7 @@ export function runMinigame({
   content,
   repo,
   base,
+  cast,
   random = Math.random,
   now = Date.now,
   onReward,
@@ -74,6 +77,7 @@ export function runMinigame({
     content,
     repo,
     base,
+    cast,
     random,
     addScore(points) {
       if (ended || !Number.isFinite(points)) return

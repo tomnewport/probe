@@ -211,7 +211,7 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 
 ## Minigames
 
-Speed-mode bonus games live in `src/minigames/`. A game implements the `Minigame` interface (`minigame.ts`): an `id` (used in `#/speed/<id>`; never change it once published), a `title`, a `description`, and `start(ctx)`, which renders into `ctx.root` and returns an optional session whose `stop()` is called if the learner leaves mid-game. The context gives the game the shared content bundle (`ctx.content`, the same `content/bundle.json` the lessons use, so games need no content of their own), a `random` source, `addScore(points)` (negative to take points away) and `end()`.
+Speed-mode bonus games live in `src/minigames/`. A game implements the `Minigame` interface (`minigame.ts`): an `id` (used in `#/speed/<id>`; never change it once published), a `title`, a `description`, and `start(ctx)`, which renders into `ctx.root` and returns an optional session whose `stop()` is called if the learner leaves mid-game. The context gives the game the shared content bundle (`ctx.content`, the same `content/bundle.json` the lessons use, so games need no content of their own), a `random` source, `addScore(points)` (negative to take points away) and `end()`. Optional members give a game more when it needs them: `ctx.repo` (learner storage: `addAttempt`, plus `getSetting`/`setSetting` and `listProgress` for games that keep a collection or read which lessons are done), `ctx.base` (the app base URL) and `ctx.cast` (the cast from `content/cast.json`, for character pictures with their content-hashed URLs).
 
 - Register a game by adding it to `MINIGAMES` in `registry.ts`. `pickRandomGame()` picks the bonus game.
 - `runMinigame()` (`runner.ts`) runs a round: it shows the score, and when the game calls `end()` it calls the reward hook (`onReward`, given to `mountSpeed()`) once with `{ gameId, score, endedAt }`, then shows the final score with Play again. Leaving mid-game stops the round without a reward. A round marks the lesson active, so the reload prompt waits.
@@ -229,6 +229,13 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 
 - `clock.ts` reads times aloud: the everyday way on a 12-hour clock (`zehn Uhr`, `Viertel nach zehn`, `halb elf`, `Viertel vor elf`; 18:00 is `sechs Uhr`) and the 24-hour way (`achtzehn Uhr dreißig`). A round has three levels of `SLIPS_PER_LEVEL` (4) calls between 09:00 and 22:00, each level's calls in the order of the day: full hours, then quarters and halves (both everyday), then the 24-hour clock. Each call's tiles are its words plus two decoys (the hour either side, the other preposition, another minute), never ones that would make another correct reading of the time.
 - Times are put together in code, so they have no clips: they are played through the shared audio player (`createAudioPlayer`), which falls back to German speech synthesis, at normal speed or slowly.
+
+### Souffleur
+
+`souffleur` (`src/minigames/souffleur/`, route `#/speed/souffleur`): Toni, the prompter, holds the score while a singer runs a rehearsal line with one word gapped, and the learner picks the right form from four before the singer dries (`LINE_MS`, 10 s, shown as a `role="timer"` countdown and a bar). A right form scores `LINE_POINTS` (10) plus one per full second left, fills the gap and moves on. A wrong form, or running out of time, is a miss: Toni prompts the whole line with the right form marked, then Continue. A round is `LINES_PER_ROUND` (8) lines.
+
+- `lines.ts` builds the lines from the grammar patterns of the grammar lessons the learner has completed (read with `listProgress`), so it needs no content of its own. With nothing taught yet it links to the Grammatik lessons instead. The gap is the word that carries the pattern (the verb of a Sie-imperative, the ending of a polite Könnten/Würden/Hätte, the article or contraction after a preposition, or the verb after `ich`), and the other three options are other forms of the same word, so only grammar tells them apart.
+- Toni's poses (`neutral`, `action`, `reward`) come from `ctx.cast`; all three are fetched when a round starts so they are cached for offline play.
 
 ### Der-Die-Das-Garderobe
 
