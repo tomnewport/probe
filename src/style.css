@@ -629,6 +629,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 /* Souffleur (minigame) */
 .souffleur-stage { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); }
 .souffleur-toni { flex: none; width: 96px; height: 96px; object-fit: contain; }
+.souffleur-toni[hidden] { display: none; }
 .souffleur-script { min-width: 0; }
 .souffleur-count, .souffleur-cue { margin: 0; color: var(--muted); }
 .souffleur-line { margin: 0.25rem 0; font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.4; overflow-wrap: anywhere; }

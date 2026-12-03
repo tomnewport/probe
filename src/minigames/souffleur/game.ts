@@ -5,6 +5,7 @@
  * (`lines.ts`), so Sie-forms and endings come at speed. A wrong pick, or running out of time,
  * shows Toni prompting the whole line, then Continue.
  */
+import { characterImageUrl } from '../../characters/image'
 import { poseImagePath } from '../../content/characters'
 import type { Progress } from '../../learner/repository'
 import type { Minigame, MinigameContext, MinigameSession } from '../minigame'
@@ -28,6 +29,9 @@ let lineIds = 0
 
 /** The cast character who prompts: `docs/characters/toni.md`. */
 const TONI = 'toni'
+/** Toni's poses: waiting, about to prompt, and pleased. */
+export const TONI_POSES = ['neutral', 'action', 'reward'] as const
+type ToniPose = (typeof TONI_POSES)[number]
 
 export interface SouffleurOptions {
   /** App base URL (`import.meta.env.BASE_URL`), for Toni's pictures. */
@@ -47,6 +51,21 @@ export function createSouffleur(options: SouffleurOptions = {}): Minigame {
 
 /** The game, as registered. */
 export const souffleur = createSouffleur({ base: import.meta.env.BASE_URL })
+
+/**
+ * Toni's pose images, relative to the app base. They come from the cast (`content/cast.json`), whose
+ * `?v=<hash>` lets a regenerated picture bypass the cache-first copy; without the cast, the plain path.
+ */
+async function readToniPoses(ctx: MinigameContext): Promise<Record<ToniPose, string>> {
+  let poses: Record<string, { src: string }> | undefined
+  try {
+    poses = (await ctx.cast)?.find((c) => c.characterId === TONI)?.images?.poses
+  } catch {
+    poses = undefined
+  }
+  const src = (pose: ToniPose) => poses?.[pose]?.src ?? poseImagePath(TONI, pose)
+  return { neutral: src('neutral'), action: src('action'), reward: src('reward') }
+}
 
 /** The learner's lesson progress, or none when it can't be read. */
 async function readProgress(ctx: MinigameContext): Promise<Progress[]> {
@@ -78,14 +97,24 @@ function startRound(ctx: MinigameContext, options: SouffleurOptions): MinigameSe
     return node
   }
 
-  // Toni is named in the text around her, so her picture is decorative.
+  // Toni is named in the text around her, so her picture is decorative. A pose that can't be
+  // fetched (offline and not yet cached) hides her rather than showing a broken image; the next
+  // pose that loads shows her again. The game itself is all text.
   const toni = el('img', 'souffleur-toni')
   toni.alt = ''
   toni.width = 96
   toni.height = 96
-  const setPose = (pose: 'neutral' | 'action' | 'reward') => {
-    toni.src = `${base}${poseImagePath(TONI, pose)}`
+  toni.decoding = 'async'
+  toni.addEventListener('error', () => {
+    toni.hidden = true
+  })
+  toni.addEventListener('load', () => {
+    toni.hidden = false
+  })
+  let poseUrls: Record<ToniPose, string> | undefined
+  const setPose = (pose: ToniPose) => {
     toni.dataset.pose = pose
+    if (poseUrls) toni.src = poseUrls[pose]
   }
   setPose('neutral')
 
@@ -229,8 +258,24 @@ function startRound(ctx: MinigameContext, options: SouffleurOptions): MinigameSe
     note.focus()
   }
 
-  void readProgress(ctx).then((progress) => {
+  void Promise.all([readProgress(ctx), readToniPoses(ctx)]).then(([progress, poses]) => {
     if (stopped) return
+    poseUrls = {
+      neutral: characterImageUrl(base, poses.neutral),
+      action: characterImageUrl(base, poses.action),
+      reward: characterImageUrl(base, poses.reward),
+    }
+    setPose('neutral')
+    // Fetch the poses Toni hasn't shown yet while online, so the service worker caches all three
+    // and she can still change pose offline later.
+    if (doc.defaultView?.navigator.onLine !== false) {
+      for (const pose of TONI_POSES) {
+        if (pose === 'neutral') continue
+        const warm = doc.createElement('img')
+        warm.decoding = 'async'
+        warm.src = poseUrls[pose]
+      }
+    }
     const lines = planRound(ctx.content, progress, ctx.random)
     if (lines.length === 0) nothingTaught()
     else play(lines)

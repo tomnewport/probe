@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { CastEntry } from '../../content/characters'
 import type { ContentBundle } from '../../content/schema'
 import type { Progress } from '../../learner/repository'
 import type { MinigameRepository, MinigameResult } from '../minigame'
@@ -29,13 +30,17 @@ const flush = async () => {
   for (let i = 0; i < 5; i++) await Promise.resolve()
 }
 
-async function setup(progress: Progress[] = taught, repo?: Promise<MinigameRepository>) {
+async function setup(
+  progress: Progress[] = taught,
+  repo?: Promise<MinigameRepository>,
+  cast?: Promise<readonly CastEntry[] | undefined>,
+) {
   const root = document.createElement('div')
   document.body.replaceChildren(root)
   const ended: MinigameResult[] = []
   const game = createSouffleur({ base: '/app/' })
   const learner = repo ?? Promise.resolve({ addAttempt: vi.fn(), listProgress: vi.fn(async () => progress) })
-  const run = runMinigame({ root, game, content: bundle, repo: learner, random: seededRandom(SEED), onEnd: (r) => ended.push(r) })
+  const run = runMinigame({ root, game, content: bundle, repo: learner, cast, random: seededRandom(SEED), onEnd: (r) => ended.push(r) })
   await flush()
   // The same plan the game makes from the same seed, content and progress.
   const lines = planRound(bundle, progress, seededRandom(SEED))
@@ -154,6 +159,60 @@ describe('Souffleur', () => {
   it('treats unreadable progress as nothing taught', async () => {
     const g = await setup(taught, Promise.reject(new Error('no db')))
     expect(g.q('.souffleur-empty')).not.toBeNull()
+  })
+
+  it("uses Toni's content-hashed pose URLs from the cast", async () => {
+    const toniEntry = {
+      characterId: 'toni',
+      images: {
+        poses: {
+          neutral: { src: 'characters/toni-neutral.webp?v=aaaa1111', alt: '' },
+          action: { src: 'characters/toni-action.webp?v=bbbb2222', alt: '' },
+          reward: { src: 'characters/toni-reward.webp?v=cccc3333', alt: '' },
+        },
+      },
+    } as unknown as CastEntry
+    const g = await setup(taught, undefined, Promise.resolve([toniEntry]))
+    const toni = g.q<HTMLImageElement>('.souffleur-toni')!
+    expect(toni.getAttribute('src')).toBe('/app/characters/toni-neutral.webp?v=aaaa1111')
+    vi.advanceTimersByTime(LINE_MS - 3_000)
+    expect(toni.getAttribute('src')).toBe('/app/characters/toni-action.webp?v=bbbb2222')
+  })
+
+  it('falls back to the plain pose path when the cast is missing or fails', async () => {
+    const g = await setup(taught, undefined, Promise.reject(new Error('offline')))
+    expect(g.q<HTMLImageElement>('.souffleur-toni')!.getAttribute('src')).toBe('/app/characters/toni-neutral.webp')
+    expect(g.options()).toHaveLength(OPTION_COUNT)
+  })
+
+  it('fetches the poses not yet shown when the round starts, so they are cached for offline', async () => {
+    const created: HTMLImageElement[] = []
+    const createElement = document.createElement.bind(document)
+    const spy = vi.spyOn(document, 'createElement').mockImplementation(((tag: string, opts?: ElementCreationOptions) => {
+      const node = createElement(tag, opts)
+      if (node instanceof HTMLImageElement) created.push(node)
+      return node
+    }) as typeof document.createElement)
+    try {
+      await setup()
+    } finally {
+      spy.mockRestore()
+    }
+    const srcs = created.map((i) => i.getAttribute('src'))
+    expect(srcs).toContain('/app/characters/toni-action.webp')
+    expect(srcs).toContain('/app/characters/toni-reward.webp')
+  })
+
+  it('hides Toni when a pose cannot be fetched, and shows her again when one loads', async () => {
+    const g = await setup()
+    const toni = g.q<HTMLImageElement>('.souffleur-toni')!
+    toni.dispatchEvent(new Event('error'))
+    expect(toni.hidden).toBe(true)
+    // The game carries on without her.
+    g.choose(g.lines[0].answer)
+    expect(text(g.q('.souffleur-status'))).toMatch(/^Richtig/)
+    toni.dispatchEvent(new Event('load'))
+    expect(toni.hidden).toBe(false)
   })
 
   it('stops its timers when the learner leaves', async () => {

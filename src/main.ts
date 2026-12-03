@@ -6,7 +6,7 @@ import type { PackManifest } from './content/packs'
 import type { ContentBundle } from './content/schema'
 import { bindFeedbackToggles, browserFeedbackEnvironment, createFeedback, createFeedbackSettings } from './feedback/feedback'
 import { openLearnerRepository } from './learner/idb'
-import type { Cast } from './content/cast'
+import type { CastEntry } from './content/characters'
 import { createMediaRecorder } from './learn/conversation'
 import { createRewards } from './progress/checkpoint'
 import { mountSpeed } from './minigames/speed'
@@ -38,9 +38,10 @@ const repo = openLearnerRepository()
 const feedbackSettings = createFeedbackSettings(repo)
 const feedback = createFeedback(browserFeedbackEnvironment(window), feedbackSettings.get)
 
-// The cast (precached with the content), for speaker names in conversations.
+// The cast (precached with the content), for speaker names in conversations and the
+// minigames' character pictures (their content-hashed URLs).
 const cast = fetch(`${base}content/cast.json`)
-  .then((response) => (response.ok ? (response.json() as Promise<Cast>) : undefined))
+  .then((response) => (response.ok ? (response.json() as Promise<CastEntry[]>) : undefined))
   .catch(() => undefined)
 
 // Spoken conversation replies, in lessons and reviews.
@@ -69,7 +70,7 @@ const progress = mountProgress({ root: $('progress'), repo })
 
 // Speed: the Speed drills and the minigames, reading the same content bundle. Reached from
 // Today. Drill answers are stored as attempts, so they show on Progress.
-const speed = mountSpeed({ root: $('speed'), win: window, content, repo, base })
+const speed = mountSpeed({ root: $('speed'), win: window, content, repo, base, cast })
 
 // App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, Reviews, and hash routes.
 mountShell(document, window, (screen) => {

@@ -1,3 +1,4 @@
+import type { CastEntry } from '../content/characters'
 import type { ContentBundle } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
 
@@ -28,6 +29,8 @@ export interface MinigameContext {
   /** Shared learner storage and app base, for games with persistent collections/media. */
   repo?: Promise<MinigameRepository>
   base?: string
+  /** The cast (`content/cast.json`), for character pictures with their content-hashed URLs. */
+  cast?: Promise<readonly CastEntry[] | undefined>
   /** A random source in [0, 1), so tests can make a game deterministic. */
   random: () => number
   /** Adds points to the score; a negative number takes points away. */
