@@ -61,10 +61,15 @@ test('2. #133 Start on the Learn card opens the lesson’s exercises', async () 
   await expect(main().getByRole('group', { name: 'Choose the English' })).toBeVisible()
 })
 
-test('3–4. #133 Working through every card ends on the checkpoint', async () => {
+test('3–4. #133 #109 Working through every card ends on the checkpoint, with a character reward', async () => {
   await playLesson(main())
   const checkpoint = main()
   await expect(checkpoint.getByRole('heading', { name: 'Lesson complete' })).toBeVisible()
+  // The reward scene (or, if it can't play, a character's reward still) in a 16:9 card.
+  const reward = checkpoint.locator('.checkpoint-reward')
+  await expect(reward.locator('video, img')).toBeVisible()
+  const box = (await reward.boundingBox())!
+  expect(box.width / box.height).toBeCloseTo(16 / 9, 1)
   await expect(checkpoint.getByRole('region', { name: 'Today’s goal' })).toBeVisible()
   await expect(checkpoint.getByRole('link', { name: 'Start: Signing in' })).toBeVisible()
 })

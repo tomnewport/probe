@@ -80,6 +80,11 @@ describe('checkSpeakers', () => {
     ])
   })
 
+  it('checks a track’s cast against the cast sheets (#109)', () => {
+    const b = { ...bundle([]), tracks: [{ id: 't', title: 'T', lessonIds: ['l'], cast: ['karl', 'karel'] }] }
+    expect(checkSpeakers(b, cast).errors).toEqual(['tracks.0.cast.1.characterId: "karel" is not in the cast (docs/characters)'])
+  })
+
   it('warns once per unmapped speaker, without failing', () => {
     const b = bundle([node('c.a', 'KBB'), node('c.b', 'Pförtner'), node('c.c', 'kbb')])
     expect(checkSpeakers(b, cast)).toEqual({

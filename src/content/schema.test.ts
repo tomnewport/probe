@@ -179,6 +179,16 @@ describe('content schema', () => {
     ])
   })
 
+  it('lets a spoken line be a reward line, which needs a character (#109)', () => {
+    expect(errorsFor((b) => Object.assign(b.lines[0], { reward: true, characterId: 'karl' }))).toEqual([])
+    expect(errorsFor((b) => Object.assign(b.lines[0], { reward: true }))).toEqual(['lines.0.characterId: a reward line needs a characterId'])
+  })
+
+  it('lets a track list its cast (#109)', () => {
+    expect(errorsFor((b) => (b.tracks[0].cast = ['karl', 'mira']))).toEqual([])
+    expect(errorsFor((b) => (b.tracks[0].cast = ['Karl']))).toEqual([expect.stringMatching(/^tracks\.0\.cast\.0:/)])
+  })
+
   it('marks audio as tts or recorded', () => {
     expect(errorsFor((b) => Object.assign(b.audio[0], { source: 'synth' }))).toEqual([
       expect.stringMatching(/^audio\.0\.source:/),

@@ -7,7 +7,7 @@ import type { ContentBundle } from './content/schema'
 import { bindFeedbackToggles, browserFeedbackEnvironment, createFeedback, createFeedbackSettings } from './feedback/feedback'
 import { openLearnerRepository } from './learner/idb'
 import type { Cast } from './content/cast'
-import { createMediaRecorder } from './learn/conversation'
+import { createMediaRecorder, createPromptPlayer, type PlayPrompt } from './learn/conversation'
 import { createRewards } from './progress/checkpoint'
 import { mountSpeed } from './minigames/speed'
 import { mountPhrasebook } from './phrasebook/phrasebook'
@@ -47,14 +47,27 @@ const cast = fetch(`${base}content/cast.json`)
 // Spoken conversation replies, in lessons and reviews.
 const recorder = createMediaRecorder()
 
+// Spoken reward lines at the checkpoint (#109): the character's generated clip, or speech,
+// only while sound is on.
+let rewardPlayer: PlayPrompt | undefined
+const playRewardLine: PlayPrompt = Object.assign(
+  async (line: { audioId?: string; text: string }) => {
+    rewardPlayer ??= createPromptPlayer({ clips: (await content).audio, base })
+    await rewardPlayer(line)
+  },
+  { stop: () => rewardPlayer?.stop?.() },
+)
+const rewards = createRewards(feedback, { play: playRewardLine, enabled: () => feedbackSettings.get().sound })
+
 // Lessons play their exercises on the lesson screen, then show the checkpoint.
 const syllabus = mountSyllabus({
   root: $('syllabus'),
   win: window,
   content,
   repo,
-  // Each lesson picks its host character and checkpoint scene and prefetches them (#116).
-  lessons: { base, recorder, cast, rewards: createRewards(feedback), media: createLessonMediaService() },
+  // Each lesson picks its host character and checkpoint scenes and prefetches them (#116); the
+  // checkpoint plays the scene for how the lesson went (#109).
+  lessons: { base, recorder, cast, rewards, media: createLessonMediaService() },
 })
 
 // Today: the goal, the next Learn lesson, a Speed drill and the reviews due.

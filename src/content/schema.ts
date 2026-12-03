@@ -130,16 +130,26 @@ export const Story = z.strictObject({
  * Pförtner's directions in the Weg zur Bühne minigame. Like a conversation prompt, its
  * speaker picks the generated voice (see `src/tts`).
  */
-export const SpokenLine = z.strictObject({
-  id: Id,
-  /** Who is speaking, e.g. "Inspizient", "Pförtner". Matched against the cast's speaker aliases for the voice. */
-  speaker: Text,
-  /** The cast character speaking (`docs/characters`), when the speaker label alone shouldn't decide the voice. */
-  characterId: Id.optional(),
-  de: Text,
-  en: Text,
-  audioId: Id.optional(),
-})
+export const SpokenLine = z
+  .strictObject({
+    id: Id,
+    /** Who is speaking, e.g. "Inspizient", "Pförtner". Matched against the cast's speaker aliases for the voice. */
+    speaker: Text,
+    /** The cast character speaking (`docs/characters`), when the speaker label alone shouldn't decide the voice. */
+    characterId: Id.optional(),
+    de: Text,
+    en: Text,
+    audioId: Id.optional(),
+    /**
+     * A spoken reward: the checkpoint may play it when its character appears in the reward scene
+     * (#109). Needs `characterId`, which picks the character and the voice.
+     */
+    reward: z.boolean().optional(),
+  })
+  .refine((l) => !l.reward || l.characterId !== undefined, {
+    message: 'a reward line needs a characterId',
+    path: ['characterId'],
+  })
 
 /** An engraved score excerpt. Rendering assets come from the engraving pipeline. */
 export const ScoreExcerpt = z.strictObject({
@@ -190,6 +200,11 @@ export const Track = z.strictObject({
   id: Id,
   title: Text,
   description: Text.optional(),
+  /**
+   * The track's cast: character ids from `docs/characters`, e.g. Ankommen's Karl and Mira. Lessons
+   * in the track prefer them for their host character and checkpoint reward scene.
+   */
+  cast: z.array(Id).optional(),
   lessonIds: z.array(Id).min(1),
 })
 

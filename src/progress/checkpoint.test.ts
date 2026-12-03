@@ -115,6 +115,27 @@ describe('createRewards', () => {
     expect(feedback.vibrate).toHaveBeenCalledWith(PULSE_PATTERN)
   })
 
+  it('speaks a reward line in the character’s voice only while sound is on, and stops it (#109)', async () => {
+    const settings = { sound: false }
+    const play = Object.assign(vi.fn(() => Promise.resolve()), { stop: vi.fn() })
+    const rewards = createRewards({ sound: vi.fn(), vibrate: vi.fn() }, { play, enabled: () => settings.sound })
+    rewards.line!({ audioId: 'tts.line.reward.karl', text: 'Na bitte!' })
+    expect(play).not.toHaveBeenCalled()
+    settings.sound = true
+    rewards.line!({ audioId: 'tts.line.reward.karl', text: 'Na bitte!' })
+    expect(play).toHaveBeenCalledWith({ audioId: 'tts.line.reward.karl', text: 'Na bitte!' })
+    rewards.stop!()
+    expect(play.stop).toHaveBeenCalledOnce()
+    // A line that can't play is silent, and without a voice there is nothing to do.
+    play.mockReturnValueOnce(Promise.reject(new Error('blocked')))
+    expect(() => rewards.line!({ text: 'x' })).not.toThrow()
+    const silent = createRewards({ sound: vi.fn(), vibrate: vi.fn() })
+    expect(() => {
+      silent.line!({ text: 'x' })
+      silent.stop!()
+    }).not.toThrow()
+  })
+
   it('respects the toggles', () => {
     const vibrate = vi.fn(() => true)
     const createAudioContext = vi.fn()

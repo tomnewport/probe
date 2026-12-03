@@ -13,7 +13,7 @@
 | 1 | Opens the app for the first time | Today, with today's goal, a Learn card offering the first lesson (Ankommen · "At the stage door"), a Speed drill card and a Reviews card. No errors. | #14, #20, #21 ✅ |
 | 2 | Taps Start on the Learn card | The lesson's exercises, not a placeholder: a "New word" card for each unseen word, then typed cards | #119 ✅ turned on by #133 ✅ |
 | 3 | Works through every card, including some wrong answers | Wrong answers show the right one and come back later; the lesson ends when every card is right | #23, #24, #26 ✅ wired by #119 ✅ |
-| 4 | Finishes the lesson | The checkpoint: "Lesson complete", today's goal moved on, and the next lesson ("Signing in") offered | #57 ✅ wired by #119 ✅ |
+| 4 | Finishes the lesson | The checkpoint: "Lesson complete", a character reward scene in a full-width 16:9 card, today's goal moved on, and the next lesson ("Signing in") offered | #57 ✅ wired by #119 ✅; reward #109 |
 | 5 | Taps the next lesson, then goes back to Today | The conversation lesson starts. Today now offers "Signing in" and the goal shows one lesson done; the Syllabus shows 1 of 8 Ankommen lessons done | #119 ✅ turned on by #133 ✅ |
 | 6 | Taps the Speed drill card on Today and plays the drill to the end | A drill starts in one tap, ends with a result and links back to Today; the Progress screen's Speed chart now has data | #35, #43 ✅ wired by #120 ✅ |
 | 7 | Loses signal and reopens the app | Today and the lesson they were on still load and work from the cache | #13, #14 ✅ |

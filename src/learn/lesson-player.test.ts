@@ -8,6 +8,7 @@ import type { ContentBundle, Lesson } from '../content/schema'
 import { openLearnerRepository } from '../learner/idb'
 import type { LearnerRepository } from '../learner/repository'
 import { DAY_MS } from '../learner/scheduler'
+import { mediaManifest } from '../media/media'
 import {
   conversationAttempt,
   flashcardAttempt,
@@ -286,11 +287,11 @@ describe('playLesson', () => {
   })
 
   it('picks the lesson’s character media at start and prefetches it once the first exercise is on screen', async () => {
-    const picked = { hostId: 'karl', sceneId: 'scene-1', ids: ['reaction-karl-teaching-001', 'scene-1'] }
+    const picked = { hostId: 'karl', scenes: { triumphant: 'scene-1' }, ids: ['reaction-karl-teaching-001', 'scene-1'] }
     const media = { pick: vi.fn(() => picked), prefetch: vi.fn() }
     const lesson = vocabContent().lessons[0]
     const session = playLesson({ root, lesson, content: vocabContent(), repo, now: () => NOW, playAudio: () => {}, media })
-    expect(media.pick).toHaveBeenCalledWith(lesson)
+    expect(media.pick).toHaveBeenCalledWith(lesson, { cast: undefined })
     expect(session.media).toBe(picked)
     expect(media.prefetch).not.toHaveBeenCalled()
     await session.ready
@@ -310,7 +311,7 @@ describe('playLesson', () => {
     expect(media.prefetch).not.toHaveBeenCalled()
 
     const failing = {
-      pick: () => ({ hostId: 'karl', sceneId: 's', ids: ['s'] }),
+      pick: () => ({ hostId: 'karl', scenes: { triumphant: 's' }, ids: ['s'] }),
       prefetch: vi.fn(() => {
         throw new Error('offline')
       }),
@@ -321,6 +322,110 @@ describe('playLesson', () => {
     expect(failing.prefetch).toHaveBeenCalledOnce()
     expect(root.textContent).not.toContain(NOT_AVAILABLE)
     session.dispose()
+  })
+
+  describe('checkpoint reward (#109)', () => {
+    const TRIUMPHANT = 'stage-door-karl-vera-001'
+    const COMEDIC = 'dinner-berger-karl-001'
+    const castContent = (): LessonContent => {
+      const c = vocabContent()
+      return {
+        ...c,
+        tracks: [{ ...c.tracks[0], cast: ['karl', 'mira'] }],
+        lines: [
+          { id: 'line.reward.karl', speaker: 'Pförtner', characterId: 'karl', de: 'Na bitte!', en: 'There you go!', reward: true },
+          { id: 'line.reward.mira', speaker: 'Mira', characterId: 'mira', de: 'Super!', en: 'Great!', reward: true },
+        ],
+      }
+    }
+    const fakeMedia = () => {
+      const released: string[] = []
+      return {
+        released,
+        pick: vi.fn(() => ({ hostId: 'karl', scenes: { triumphant: TRIUMPHANT, comedic: COMEDIC }, ids: [TRIUMPHANT, COMEDIC] })),
+        prefetch: vi.fn(),
+        played: vi.fn(),
+        resolve: vi.fn(async (id: string) => ({
+          entry: mediaManifest.entries.find((e) => e.id === id)!,
+          src: `blob:${id}`,
+          poster: `/probe/${id}.webp`,
+          release: () => released.push(id),
+        })),
+      }
+    }
+    const cast = Promise.resolve([{ characterId: 'karl', images: { poses: { reward: { src: 'characters/karl-reward.webp?v=1', alt: 'Karl, reward pose' } } } }] as never)
+    const finish = async (misses: number) => {
+      const media = fakeMedia()
+      const rewards = { chord: vi.fn(), pulse: vi.fn(), line: vi.fn(), stop: vi.fn() }
+      const lesson = castContent().lessons[0]
+      const session = playLesson({ root, lesson, content: castContent(), repo, now: () => NOW, playAudio: () => {}, media, rewards, cast, base: '/probe/', reducedMotion: false, random: () => 0 })
+      await session.ready
+      answerVocab(true)
+      answerVocab(true)
+      for (let i = 0; i < misses; i++) answerVocab(false)
+      while (root.querySelector('input')) answerVocab(true)
+      await session.finished
+      return { media, rewards, session, lesson }
+    }
+
+    it('picks the scenes with the track’s cast at lesson start', async () => {
+      const { media, lesson, session } = await finish(0)
+      expect(media.pick).toHaveBeenCalledWith(lesson, { cast: ['karl', 'mira'] })
+      session.dispose()
+    })
+
+    it('plays the triumphant scene under the heading after a good lesson, and speaks a reward line', async () => {
+      const { media, rewards, session } = await finish(0)
+      const card = root.querySelector<HTMLElement>('.checkpoint h2 + .checkpoint-reward')!
+      expect(card).not.toBeNull()
+      await vi.waitFor(() => expect(card.querySelector('video')).not.toBeNull())
+      expect(card.dataset.scene).toBe(TRIUMPHANT)
+      expect(media.resolve).toHaveBeenCalledWith(TRIUMPHANT)
+      expect(media.played).toHaveBeenCalledWith(TRIUMPHANT)
+      // The rest of the checkpoint is there regardless.
+      expect(root.querySelector('.checkpoint-action')).not.toBeNull()
+      expect(document.activeElement).toBe(root.querySelector('.checkpoint h2'))
+      // A line by one of the scene's characters (Karl or Maestra Vera): Karl's.
+      expect(rewards.line).toHaveBeenCalledWith({ audioId: undefined, text: 'Na bitte!' })
+      expect(rewards.chord).toHaveBeenCalledOnce()
+
+      // Tapping skips the reward and stops the line; leaving frees the scene.
+      card.click()
+      expect(rewards.stop).toHaveBeenCalledOnce()
+      session.dispose()
+      expect(media.released).toEqual([TRIUMPHANT])
+    })
+
+    it('plays the comedic scene when under 80% was right first time', async () => {
+      const { media, session } = await finish(2)
+      const card = root.querySelector<HTMLElement>('.checkpoint-reward')!
+      await vi.waitFor(() => expect(card.querySelector('video')).not.toBeNull())
+      expect(card.dataset.scene).toBe(COMEDIC)
+      expect(media.played).toHaveBeenCalledWith(COMEDIC)
+      session.dispose()
+    })
+
+    it('shows the character’s reward still when no scene can play', async () => {
+      const media = fakeMedia()
+      media.resolve.mockResolvedValue(null as never)
+      const session = playLesson({ root, lesson: castContent().lessons[0], content: castContent(), repo, now: () => NOW, playAudio: () => {}, media, cast, base: '/probe/', reducedMotion: false })
+      await session.ready
+      while (root.querySelector('input, .multiple-choice-option')) answerVocab(true)
+      await session.finished
+      const card = root.querySelector<HTMLElement>('.checkpoint-reward')!
+      await vi.waitFor(() => expect(card.querySelector('img')).not.toBeNull())
+      expect(card.querySelector('img')!.getAttribute('src')).toBe('/probe/characters/karl-reward.webp?v=1')
+      session.dispose()
+    })
+
+    it('shows no reward card without media, and nothing breaks', async () => {
+      const session = playLesson({ root, lesson: castContent().lessons[0], content: castContent(), repo, now: () => NOW, playAudio: () => {} })
+      await session.ready
+      while (root.querySelector('input, .multiple-choice-option')) answerVocab(true)
+      await session.finished
+      expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
+      expect(root.querySelector('.checkpoint-reward')).toBeNull()
+    })
   })
 
   it('gives every lesson in the course the flow for its type', () => {
