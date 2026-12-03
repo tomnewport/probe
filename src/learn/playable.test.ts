@@ -8,8 +8,18 @@ import { isPlayable } from './playable'
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
 
 describe('isPlayable', () => {
-  it('plays vocab, grammar, conversation and story lessons, not scores yet', () => {
-    expect(LessonType.options.filter((type) => isPlayable({ type }))).toEqual(['vocab', 'grammar', 'conversation', 'story'])
+  it('plays every lesson type, scores included (#158)', () => {
+    expect(LessonType.options.filter((type) => isPlayable({ type }))).toEqual(LessonType.options)
+    expect(isPlayable({ type: 'score' })).toBe(true)
+  })
+
+  it('offers the bundle’s score lessons, each with an excerpt to play (#158)', () => {
+    const scores = bundle.lessons.filter((l) => l.type === 'score')
+    expect(scores.length).toBeGreaterThan(0)
+    for (const lesson of scores) {
+      expect(isPlayable(lesson), lesson.id).toBe(true)
+      expect(lessonFlow(lesson, bundle).kind, lesson.id).toBe('score')
+    }
   })
 
   it('accepts only lessons in the bundle that the lesson page can play', () => {

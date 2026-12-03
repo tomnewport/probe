@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ContentBundle } from '../content/schema'
+import { NO_PLAYER_TYPE } from '../learn/playable.test-support'
 import {
   DEFAULT_DAILY_MINUTES,
   completedBefore,
@@ -122,7 +123,7 @@ describe('goalForDay', () => {
   })
 
   it('counts only playable lessons, so no goal asks for a lesson that has no player', () => {
-    // Track a: 4 vocab lessons then a score lesson; track b: 2 vocab lessons and a score lesson.
+    // Track a: 4 vocab lessons then one with no player; track b: 2 vocab lessons and one with no player.
     const unplayable: Pick<ContentBundle, 'tracks' | 'lessons'> = {
       tracks: [
         { id: 'a', title: 'Ankommen', lessonIds: ['a.1', 'a.2', 'a.3', 'a.4', 'a.score'] },
@@ -130,14 +131,14 @@ describe('goalForDay', () => {
       ],
       lessons: [
         ...lessons('a', 4),
-        { id: 'a.score', title: 'Score', type: 'score', itemIds: ['x'] },
+        { id: 'a.score', title: 'Score', type: NO_PLAYER_TYPE, itemIds: ['x'] },
         ...lessons('b', 2),
-        { id: 'b.score', title: 'Score', type: 'score', itemIds: ['x'] },
+        { id: 'b.score', title: 'Score', type: NO_PLAYER_TYPE, itemIds: ['x'] },
       ],
     }
     // 6 playable lessons in all, under the 7 that fit in 30 minutes.
     expect(goalForDay(unplayable, ids(), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 6 })
-    // "Finish Ankommen" asks for its 3 playable lessons left, not the score lesson.
+    // "Finish Ankommen" asks for its 3 playable lessons left, not the one with no player.
     expect(goalForDay(unplayable, ids('a.1'), 15, LESSONS_DAY)).toEqual({
       kind: 'module',
       target: 3,

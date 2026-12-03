@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ContentBundle } from '../content/schema'
+import { NO_PLAYER_TYPE } from '../learn/playable.test-support'
 import { endOfDay, planToday, startOfDay } from './plan'
 
 const content: Pick<ContentBundle, 'tracks' | 'lessons'> = {
@@ -65,9 +66,9 @@ describe('planToday', () => {
       ],
       lessons: [
         { id: 'a.1', title: 'A one', type: 'vocab', itemIds: ['x'] },
-        { id: 'a.score', title: 'A score', type: 'score', itemIds: ['x'] },
+        { id: 'a.score', title: 'A score', type: NO_PLAYER_TYPE, itemIds: ['x'] },
         { id: 'b.1', title: 'B one', type: 'conversation', itemIds: ['x'] },
-        { id: 'b.score', title: 'B score', type: 'score', itemIds: ['x'] },
+        { id: 'b.score', title: 'B score', type: NO_PLAYER_TYPE, itemIds: ['x'] },
       ],
     }
     expect(planToday(unplayableLast, [], 0, NOON).nextLesson).toMatchObject({ lesson: { id: 'a.1' } })
