@@ -160,12 +160,12 @@ describe('Phrasebook screen', () => {
     click(tab('Today'))
     for (const id of ['vocab.pfoertner:de-en', 'vocab.pfoertner:en-de'])
       await repo.putReview({ id, due: NOW, reps: 1, lapses: 0, params: {} })
-    search('pf')
+    search('pfört')
     click(tab('Phrasebook'))
     await settle()
     expect(button('In review: der Pförtner')).toBeDefined()
     // The list isn't rebuilt, so the search is kept.
-    expect(input().value).toBe('pf')
+    expect(input().value).toBe('pfört')
     expect(visible()).toEqual(['der Pförtner'])
   })
 
