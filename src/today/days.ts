@@ -78,13 +78,13 @@ export function addDays(at: number, n: number): number {
 type Content = Pick<ContentBundle, 'tracks' | 'lessons'>
 type ProgressRecord = Pick<Progress, 'id' | 'status' | 'completedAt'>
 
-/** Lessons in course order, each once, skipping story lessons (no player before #32), as Today's Learn card does. */
+/** Lessons in course order, each once, skipping lesson types with no player (see `isPlayable`), as Today's Learn card does. */
 function playableInOrder(content: Content): LessonRef[] {
   const seen = new Set<string>()
   const out: LessonRef[] = []
   for (const t of summariseSyllabus(content, []).tracks) {
-    for (const { lesson } of t.lessons) {
-      if (seen.has(lesson.id) || lesson.type === 'story') continue
+    for (const { lesson, playable } of t.lessons) {
+      if (seen.has(lesson.id) || !playable) continue
       seen.add(lesson.id)
       out.push({ id: lesson.id, title: lesson.title })
     }
@@ -104,7 +104,7 @@ function lessonsFor(goal: DailyGoal, count: number, content: Content, order: Les
 
 function retroFor(content: Content, completed: ReadonlySet<string>, attempts: readonly Pick<Attempt, 'exerciseType'>[], order: LessonRef[]): DayRetro {
   const titles = new Map(content.lessons.map((l) => [l.id, l.title]))
-  // Course order first, then anything else completed (e.g. a story lesson).
+  // Course order first, then anything else completed (e.g. a lesson with no player).
   const lessons = order.filter((l) => completed.has(l.id))
   for (const id of completed) {
     if (!lessons.some((l) => l.id === id)) lessons.push({ id, title: titles.get(id) ?? id })

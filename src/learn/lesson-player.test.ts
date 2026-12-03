@@ -364,13 +364,32 @@ describe('playLesson', () => {
     session.dispose()
   })
 
+  it('picks and prefetches media for a story lesson, which has a player since the story reader (#32)', async () => {
+    const picked = { hostId: 'karl', sceneId: 'scene-1', ids: ['scene-1'] }
+    const media = { pick: vi.fn(() => picked), prefetch: vi.fn() }
+    const lesson = lessonOfType('story')
+    const session = playLesson({ root, lesson, content: bundle, repo, now: () => NOW, playAudio: () => {}, media })
+    expect(session.flow.kind).toBe('story')
+    expect(media.pick).toHaveBeenCalledWith(lesson)
+    await session.ready
+    await settle()
+    expect(media.prefetch).toHaveBeenCalledWith(picked.ids)
+    session.dispose()
+  })
+
   it('neither picks nor prefetches media for a lesson without exercises, and a failing prefetch changes nothing', async () => {
     const media = { pick: vi.fn(), prefetch: vi.fn() }
-    const story = playLesson({ root, lesson: lessonOfType('story'), content: bundle, repo, media })
-    await story.ready
+    // A score lesson whose excerpt is missing has no player: it shows "not available".
+    const noPlayer: Lesson = { id: 'x.score', title: 'X', type: 'score', itemIds: ['missing'] }
+    const unavailable = playLesson({ root, lesson: noPlayer, content: bundle, repo, media })
+    expect(unavailable.flow.kind).toBe('unavailable')
+    await unavailable.ready
     await settle()
+    expect(root.textContent).toContain(NOT_AVAILABLE)
     expect(media.pick).not.toHaveBeenCalled()
     expect(media.prefetch).not.toHaveBeenCalled()
+    unavailable.dispose()
+    root.replaceChildren()
 
     const failing = {
       pick: () => ({ hostId: 'karl', sceneId: 's', ids: ['s'] }),
