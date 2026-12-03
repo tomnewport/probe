@@ -57,6 +57,30 @@ describe('planToday', () => {
     expect(planToday(withStory, rest, 0, NOON).nextLesson).toMatchObject({ lesson: { id: 'a.2' } })
   })
 
+  it('moves on to the next track when a track ends with a lesson that has no player', () => {
+    const unplayableLast: Pick<ContentBundle, 'tracks' | 'lessons'> = {
+      tracks: [
+        { id: 'a', title: 'A', lessonIds: ['a.1', 'a.score'] },
+        { id: 'b', title: 'B', lessonIds: ['b.1', 'b.score'] },
+      ],
+      lessons: [
+        { id: 'a.1', title: 'A one', type: 'vocab', itemIds: ['x'] },
+        { id: 'a.score', title: 'A score', type: 'score', itemIds: ['x'] },
+        { id: 'b.1', title: 'B one', type: 'conversation', itemIds: ['x'] },
+        { id: 'b.score', title: 'B score', type: 'score', itemIds: ['x'] },
+      ],
+    }
+    expect(planToday(unplayableLast, [], 0, NOON).nextLesson).toMatchObject({ lesson: { id: 'a.1' } })
+    // Even a lesson with no player that was somehow marked started isn't offered.
+    const progress = [
+      { id: 'a.1', status: 'completed' as const, completedAt: 1 },
+      { id: 'a.score', status: 'started' as const },
+    ]
+    expect(planToday(unplayableLast, progress, 0, NOON).nextLesson).toMatchObject({ track: { id: 'b' }, lesson: { id: 'b.1' } })
+    const all = [...progress, { id: 'b.1', status: 'completed' as const, completedAt: 1 }]
+    expect(planToday(unplayableLast, all, 0, NOON).nextLesson).toBeNull()
+  })
+
   it('has no next lesson when the course is done', () => {
     const progress = ['a.1', 'a.2', 'b.1'].map((id) => ({ id, status: 'completed' as const, completedAt: 1 }))
     expect(planToday(content, progress, 0, NOON).nextLesson).toBeNull()

@@ -70,6 +70,35 @@ describe('buildCheckpoint', () => {
   })
 })
 
+describe('buildCheckpoint with lessons that have no player', () => {
+  // Track a ends with a score lesson, which has no player yet.
+  const withScore: SyllabusContent = {
+    tracks: [
+      { id: 'a', title: 'Ankommen', lessonIds: ['a.1', 'a.score'] },
+      { id: 'b', title: 'Probe', lessonIds: ['b.1'] },
+    ],
+    lessons: [
+      { id: 'a.1', title: 'At the stage door', type: 'vocab', itemIds: ['x'] },
+      { id: 'a.score', title: 'First rehearsal', type: 'score', itemIds: ['x'] },
+      { id: 'b.1', title: 'Blocking', type: 'grammar', itemIds: ['x'] },
+    ],
+  }
+
+  it('offers the next playable lesson, in the next track, and sizes the goal to playable lessons', () => {
+    const data = buildCheckpoint(withScore, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 0, attempts, NOON)
+    expect(data.nextLesson).toMatchObject({ track: { id: 'b' }, lesson: { id: 'b.1' } })
+    // Two playable lessons in the course, not three.
+    expect(data.goal.main).toEqual({ kind: 'lessons', target: 2 })
+  })
+
+  it('has no next lesson once every playable lesson is done', () => {
+    const progress = ['a.1', 'b.1'].map((id) => ({ id, status: 'completed' as const, completedAt: NOON }))
+    const data = buildCheckpoint(withScore, progress, 0, attempts, NOON)
+    expect(data.nextLesson).toBeNull()
+    expect(data.goal).toMatchObject({ done: 3, total: 3 })
+  })
+})
+
 class MemoryRepo implements CheckpointRepository {
   constructor(
     private progress: Progress[] = [],
@@ -162,6 +191,12 @@ describe('renderCheckpoint', () => {
     expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('–')
     expect(root.querySelector('.checkpoint-action')).toBeNull()
     expect(root.querySelector('.checkpoint-next')?.textContent).toContain('You’ve done every lesson in the course.')
+  })
+
+  it('shows a dash, not "0 of 0", when the lesson had nothing to answer', () => {
+    const { root } = render(buildCheckpoint(content, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 2, [], NOON))
+    expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('–')
+    expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('–')
   })
 
   it('plays the chord and the pulse once, and animates through the .checkpoint class', () => {
