@@ -5,7 +5,7 @@
  * the checkpoint.
  */
 import type { Cast } from '../content/cast'
-import type { ContentBundle, ConversationNode, GrammarPattern, Lesson, VocabItem } from '../content/schema'
+import type { ContentBundle, ConversationNode, GrammarPattern, Lesson, ScoreExcerpt, VocabItem } from '../content/schema'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
 import { characterImageUrl } from '../characters/image'
 import type { CastEntry } from '../content/characters'
@@ -17,10 +17,12 @@ import { createPromptPlayer, renderConversation, type ConversationAnswer, type P
 import { createAudioPlayer, type AudioPlayer, type PlayAudio } from './first-exposure'
 import { renderFlashcardLesson, seenItemIds, type FlashcardAnswer } from './flashcards'
 import { renderPatternLesson, type VariationAnswer } from './pattern-variation'
+import { markingCards, renderScoreMarkings } from './score-markings'
+import { loadExcerpt, type LoadedExcerpt } from '../speed/find-the-place'
 
 /** The content a lesson needs: the syllabus plus the records its exercises are made of (and reward lines, if any). */
 export type LessonContent = Pick<ContentBundle, 'tracks' | 'lessons' | 'vocab' | 'grammar' | 'conversations' | 'audio'> &
-  Partial<Pick<ContentBundle, 'lines'>>
+  Partial<Pick<ContentBundle, 'lines' | 'scores'>>
 
 /** What the lesson screen reads and writes. */
 export type LessonRepository = Pick<
@@ -53,12 +55,14 @@ export type LessonFlow =
   | { kind: 'vocab'; items: VocabItem[] }
   | { kind: 'grammar'; pattern: GrammarPattern }
   | { kind: 'conversation'; nodes: readonly ConversationNode[]; startId: string }
+  | { kind: 'score'; score: ScoreExcerpt }
   | { kind: 'unavailable'; message: string }
 
 /**
  * The exercise flow for a lesson: typed flashcards (with first exposure) for `vocab`, the
  * pattern-variation lesson for `grammar`, the conversation tree from the lesson's first node
- * for `conversation`. Stories aren't built yet; anything else, or a lesson whose records are
+ * for `conversation`, and the excerpt with tappable markings for `score` (one with marking
+ * cards and an engraving). Stories aren't built yet; anything else, or a lesson whose records are
  * missing from the content, has no exercises.
  */
 export function lessonFlow(lesson: Lesson, content: LessonContent): LessonFlow {
@@ -79,6 +83,11 @@ export function lessonFlow(lesson: Lesson, content: LessonContent): LessonFlow {
       if (content.conversations.some((n) => n.id === startId)) {
         return { kind: 'conversation', nodes: content.conversations, startId }
       }
+      break
+    }
+    case 'score': {
+      const score = content.scores?.find((s) => s.id === lesson.itemIds[0])
+      if (score?.svg && score.map && score.markings?.length) return { kind: 'score', score }
       break
     }
     case 'story':
@@ -174,6 +183,8 @@ export interface LessonServices {
   random?: () => number
   /** Epoch ms clock for attempts and completion. */
   now?: () => number
+  /** Loads a score lesson's excerpt; defaults to fetching it from the content folder (with `base`). */
+  loadExcerpt?: (score: ScoreExcerpt) => Promise<LoadedExcerpt>
 }
 
 export interface LessonPlayerOptions extends LessonServices {
@@ -318,6 +329,26 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           recorder: opts.recorder,
           onAnswer: (answer) => save(conversationAttempt(answer, now())),
           onComplete: () => void complete(),
+        })
+        return
+      }
+      case 'score': {
+        const load = opts.loadExcerpt ?? (opts.base !== undefined ? (s: ScoreExcerpt) => loadExcerpt(s, opts.base!) : undefined)
+        if (!load) throw new Error('No way to load the excerpt')
+        const excerpt = await load(flow.score)
+        if (disposed) return
+        const cards = markingCards(flow.score, excerpt.map.markings, content.vocab)
+        if (!cards.length) throw new Error(`Score ${flow.score.id} has no tappable markings`)
+        const playAudio = opts.playAudio ?? createAudioPlayer({ clips: content.audio, base: opts.base ?? '' })
+        stops.push(() => (playAudio as Partial<AudioPlayer>).stop?.())
+        renderScoreMarkings(root, {
+          score: flow.score,
+          excerpt,
+          cards,
+          repo,
+          playAudio,
+          now,
+          onDone: () => void complete(),
         })
         return
       }

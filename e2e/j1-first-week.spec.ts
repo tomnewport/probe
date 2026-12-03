@@ -85,7 +85,7 @@ test('5. #133 The next lesson starts, and Today and the Syllabus count the finis
   await expect(page.getByText(/^1 of \d+$/)).toBeVisible()
 
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Syllabus' }).click()
-  await expect(main().getByText('1 of 8 lessons done')).toBeVisible()
+  await expect(main().getByText('1 of 7 lessons done')).toBeVisible()
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
 })
 

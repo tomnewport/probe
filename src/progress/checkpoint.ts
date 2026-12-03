@@ -150,7 +150,8 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
     div.append(el('dt', label), el('dd', value))
     stats.append(div)
   }
-  stat('Correct', `${result.correct} of ${result.answered}`, 'correct')
+  // A lesson with nothing to answer (a score lesson) shows a dash, not "0 of 0".
+  stat('Correct', result.answered === 0 ? '–' : `${result.correct} of ${result.answered}`, 'correct')
   stat('Average time', result.averageMs === null ? '–' : formatSeconds(result.averageMs), 'average')
 
   const goalSection = el('section', undefined, 'checkpoint-goal')
