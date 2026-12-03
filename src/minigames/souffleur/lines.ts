@@ -2,7 +2,8 @@
  * The rehearsal lines Souffleur asks: German sentences from the grammar patterns the learner
  * has already been taught, each with one word gapped and four forms to choose from. The gap is
  * the word that carries the pattern: the verb of a Sie-imperative, the ending of a polite
- * Könnten/Würden/Hätte, the article after a preposition, or the ending of a verb after `ich`.
+ * Könnten/Würden/Hätte, the article after a preposition (or a contraction such as `zur`), or, as
+ * a last resort, the ending of a verb after `ich`.
  * The other three options are other forms of the same word, so only grammar tells them apart.
  */
 import type { ContentBundle, GrammarPattern } from '../../content/schema'
@@ -38,6 +39,16 @@ const PREPOSITIONS = new Set([
 ])
 const DEFINITE = ['der', 'die', 'das', 'den', 'dem']
 const INDEFINITE = ['ein', 'eine', 'einen', 'einem', 'einer']
+/**
+ * Dative contractions and wrong-case or wrong-gender alternatives to them. The uncontracted
+ * dative (`zu der`, `von dem`, `bei dem`) is left out because it is also correct.
+ */
+const CONTRACTIONS: Record<string, string[]> = {
+  zum: ['zum', 'zur', 'zu den', 'zu die', 'zu das'],
+  zur: ['zur', 'zum', 'zu den', 'zu die', 'zu das'],
+  vom: ['vom', 'von der', 'von den', 'von die', 'von das'],
+  beim: ['beim', 'bei der', 'bei den', 'bei die', 'bei das'],
+}
 /** Konjunktiv II stems used in polite requests, whose endings change with the subject. */
 const POLITE_STEM = /^(könnt|würd|dürft|hätt|möcht)(e|en)$/i
 const IRREGULAR_PRESENT: Record<string, string[]> = {
@@ -53,13 +64,33 @@ const takesE = (stem: string) => /[td]$/.test(stem)
 /** The du-form ending used as a decoy: `-est` after t, d, s, z, ß or x (`wartest`, `sitzest`), else `-st`. */
 const duEnding = (stem: string) => (/[tdszßx]$/.test(stem) ? 'est' : 'st')
 
+/**
+ * Before a noun ending in -n (`Dirigenten`, `Kollegen`) a dative plural may also be correct:
+ * `mit den Dirigenten` as well as `mit dem Dirigenten`, `zu den Dirigenten` as well as `zum`.
+ * So the singular `dem` and the plural `den` are never decoys for each other there.
+ */
+const dropPluralTwin = (family: string[], answer: string, next = '') => {
+  if (!/n$/i.test(next)) return family
+  const twin: Record<string, string> = { dem: 'den', den: 'dem' }
+  return family.filter((f) => f !== twin[answer] && !/ den$/.test(f))
+}
+
 /** The article after a preposition (`mit dem`, `auf die`): its case ending. */
 const article: Rule = (words) => {
   for (let i = 1; i < words.length; i++) {
     if (!PREPOSITIONS.has(lower(words[i - 1]))) continue
     const w = lower(words[i])
     const family = DEFINITE.includes(w) ? DEFINITE : INDEFINITE.includes(w) ? INDEFINITE : null
-    if (family) return { index: i, family }
+    if (family) return { index: i, family: dropPluralTwin(family, w, words[i + 1]) }
+  }
+  return null
+}
+
+/** A dative contraction (`zur Kantine`, `vom Pförtner`): the case and gender it carries. */
+const contraction: Rule = (words) => {
+  for (let i = 0; i < words.length; i++) {
+    const w = lower(words[i])
+    if (CONTRACTIONS[w]) return { index: i, family: dropPluralTwin(CONTRACTIONS[w], w, words[i + 1]) }
   }
   return null
 }
@@ -98,11 +129,11 @@ const ichPresent: Rule = (words) => {
   return null
 }
 
-const DEFAULT_RULES: readonly Rule[] = [article, polite, sieImperative, ichPresent]
+const DEFAULT_RULES: readonly Rule[] = [article, contraction, polite, sieImperative, ichPresent]
 /** Patterns whose own form should be gapped first, ahead of the default order. */
 const PATTERN_RULES: Record<string, readonly Rule[]> = {
-  'grammar.sie-imperativ': [sieImperative, polite, article, ichPresent],
-  'grammar.hoefliche-bitten': [polite, sieImperative, article, ichPresent],
+  'grammar.sie-imperativ': [sieImperative, polite, article, contraction, ichPresent],
+  'grammar.hoefliche-bitten': [polite, sieImperative, article, contraction, ichPresent],
 }
 
 /** Splits a word from punctuation stuck to it (`Moment!` → `Moment`, `!`). */

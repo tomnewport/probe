@@ -40,12 +40,34 @@ describe('gapLine', () => {
     expect(gapped('Ich warte seit einer Stunde.').gap).toBe('Ich warte seit [einer] Stunde.')
   })
 
+  it('never offers dem and den against each other before a noun ending in -n', () => {
+    // `mit den Dirigenten` (dative plural of a weak noun) is correct German too.
+    expect(gapped('Um zehn habe ich Probe mit dem Dirigenten.')).toEqual({
+      gap: 'Um zehn habe ich Probe mit [dem] Dirigenten.',
+      options: ['das', 'dem', 'der', 'die'],
+    })
+    expect(gapped('Ich spreche mit den Kollegen.').options).not.toContain('dem')
+  })
+
+  it('gaps a dative contraction, without its correct uncontracted form as a decoy', () => {
+    const zur = gapped('Wie komme ich zur Kantine?')
+    expect(zur.gap).toBe('Wie komme ich [zur] Kantine?')
+    expect(zur.options).toContain('zur')
+    for (const o of zur.options) expect(['zur', 'zum', 'zu den', 'zu die', 'zu das']).toContain(o)
+    const vom = gapped('Ich komme gerade vom Pförtner.')
+    expect(vom.gap).toBe('Ich komme gerade [vom] Pförtner.')
+    for (const o of vom.options) expect(['vom', 'von der', 'von den', 'von die', 'von das']).toContain(o)
+    expect(gapped('Gehen Sie bitte zur Maske!').gap).toBe('Gehen Sie bitte [zur] Maske!')
+    // `zu den Dirigenten` is correct too, so it is not offered.
+    expect(gapped('Ich gehe zum Dirigenten.').options).not.toContain('zu den')
+  })
+
   it("gaps a verb's ending after ich when nothing else fits", () => {
-    expect(gapped('Ich komme gerade vom Pförtner.')).toEqual({
-      gap: 'Ich [komme] gerade vom Pförtner.',
+    expect(gapped('Ich komme gerade aus Berlin.')).toEqual({
+      gap: 'Ich [komme] gerade aus Berlin.',
       options: ['komme', 'kommen', 'kommst', 'kommt'],
     })
-    expect(gapped('Wie komme ich zur Kantine?').gap).toBe('Wie [komme] ich zur Kantine?')
+    expect(gapped('Wie komme ich nach Hause?').gap).toBe('Wie [komme] ich nach Hause?')
   })
 
   it("prefers the pattern's own form, and otherwise the default order", () => {
@@ -73,6 +95,17 @@ describe('patternLines', () => {
         expect(line.cue).toBeTruthy()
         expect(line.cue).not.toMatch(/\)$/)
       }
+    }
+  })
+
+  it('gaps an article or a contraction in every dative-preposition line', () => {
+    const dative = bundle.grammar.find((g) => g.id === 'grammar.dativ-praepositionen')!
+    const lines = patternLines(dative, seededRandom(3))
+    expect(lines.length).toBeGreaterThan(0)
+    for (const line of lines) {
+      expect(['der', 'die', 'das', 'den', 'dem', 'ein', 'eine', 'einen', 'einem', 'einer', 'zum', 'zur', 'vom', 'beim'], line.de).toContain(
+        line.answer.toLocaleLowerCase('de'),
+      )
     }
   })
 })
