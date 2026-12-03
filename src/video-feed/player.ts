@@ -201,10 +201,11 @@ export function renderVideoPost({
     mediaStatus.textContent = 'Downloading video… It plays when ready.'
     cacheStatus.textContent = 'Saving video for offline…'
     let step = -1
+    let settled = false
     const progress = (fraction: number) => {
       // Whole tens only, so the polite status region isn't re-announced for every chunk.
       const next = Math.floor(fraction * 10)
-      if (stopped || next === step) return
+      if (stopped || settled || next === step) return
       step = next
       mediaStatus.textContent = `Downloading video… ${next * 10}%. It plays when ready.`
     }
@@ -212,6 +213,7 @@ export function renderVideoPost({
     try {
       saved = await cacheVideo(url, controller.signal, progress)
     } catch {
+      settled = true
       // Rare mixed-source path: keepVideo's fetch goes through the service worker, whose CacheFirst
       // route also saves the response. If our put failed while that one is still in progress, a
       // later range of this network load can come from the new cached copy (the #142 failure).
@@ -220,6 +222,7 @@ export function renderVideoPost({
       cacheStatus.textContent = 'Couldn’t save this video for offline. You can still watch it online.'
       return
     }
+    settled = true
     if (stopped) return
     mediaStatus.textContent = 'Loading video…'
     cacheStatus.textContent = saved ? 'Available offline' : 'Couldn’t save this video for offline.'

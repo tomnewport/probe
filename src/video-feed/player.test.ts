@@ -115,6 +115,12 @@ describe('shared square video/question player', () => {
     await painted()
     expect(p.video.getAttribute('src')).toBe(`${location.origin}/probe/${post.src}`)
     expect(p.root.textContent).toContain('You can still watch it online')
+    // Progress arriving after the failed save never puts "Downloading" back over the status line.
+    const status = p.root.querySelector('[role="status"]')!
+    const before = status.textContent
+    p.cacheVideo.mock.calls[0][2]!(0.5)
+    expect(status.textContent).toBe(before)
+    expect(status.textContent).not.toContain('Downloading')
   })
 
   it('cancels the download and never loads the video when stopped while saving', async () => {

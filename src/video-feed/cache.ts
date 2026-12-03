@@ -32,6 +32,11 @@ export async function keepVideo(url: string, signal?: AbortSignal, onProgress?: 
       onProgress(Math.min(1, loaded / total))
     }
   }
-  await Promise.all([cache.put(url, response), count()])
+  // A failed save stops the count, so no second download keeps running and no progress follows it.
+  const save = cache.put(url, response).catch((error: unknown) => {
+    void counted.cancel()
+    throw error
+  })
+  await Promise.all([save, count()])
   return true
 }
