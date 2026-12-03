@@ -59,6 +59,31 @@ describe('trackAudioIds', () => {
     expect(trackAudioIds(bundle, 'leer')).toEqual([])
     expect(trackAudioIds(bundle, 'nope')).toEqual([])
   })
+
+  it('includes the clips of the vocab and usage records a score’s markings link to', () => {
+    const withScore: ContentBundle = {
+      ...bundle,
+      tracks: [{ id: 'probe', title: 'Probe', lessonIds: ['l.score'] }],
+      lessons: [...bundle.lessons, { id: 'l.score', title: 'Score', type: 'score', itemIds: ['s.a'] }],
+      vocab: [...bundle.vocab, { id: 'v.ruhig', de: 'ruhig', en: ['calm'], partOfSpeech: 'adjective', audioId: 'a.ruhig' }],
+      scores: [
+        {
+          id: 's.a',
+          title: 'Excerpt',
+          composer: 'Composer',
+          work: 'Work',
+          source: 'Edition',
+          rights: 'Public domain',
+          audioId: 'a.muss',
+          markings: [
+            { markingId: 'm1', vocabId: 'v.ruhig', usageId: 'v.a' },
+            { markingId: 'm2', vocabId: 'v.c', usageId: 'v.ruhig' },
+          ],
+        },
+      ],
+    }
+    expect(trackAudioIds(withScore, 'probe')).toEqual(['a.muss', 'a.ruhig', 'a.probe'])
+  })
 })
 
 describe('buildPackManifest', () => {

@@ -1,0 +1,15 @@
+# J9: Reading the markings in a score
+
+**Learner:** a singer with a German score in front of them, who wants to know what its markings mean and how a conductor will say them. Default settings, a fresh device.
+
+**Promise being tested:** the markings in an engraved excerpt can be tapped, each opens a vocab card (meaning, how it is said in rehearsal, audio), and the card can go into the learner's typed reviews.
+
+**Test:** [`e2e/j9-score-markings.spec.ts`](../../e2e/j9-score-markings.spec.ts). Runs at 390×844 and 1280×800.
+
+## Steps
+
+| # | The learner… | …and sees | Delivered by |
+| --- | --- | --- | --- |
+| 1 | Opens "Markings in the score" in the Syllabus (Probe track) | The Abendlied excerpt, with its German markings (Ruhig, zurückhaltend, the fermata) outlined and tappable | #44 |
+| 2 | Taps "zurückhaltend" | Its card: the meaning, "In rehearsal" with how a conductor says it (*Hier bitte etwas zurückhalten*), and Play buttons for the word and the phrase | #44 |
+| 3 | Taps Add to review, then Done, then goes to Today | The button reads "In review", the lesson completes, and Today's Reviews card shows the marking's two cards due | #44 |

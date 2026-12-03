@@ -1,4 +1,5 @@
 import type { ContentBundle, Track } from '../content/schema'
+import { isPlayable } from '../learn/playable'
 import type { Attempt, LearnerRepository, Progress, SettingValue } from '../learner/repository'
 
 /**
@@ -10,7 +11,8 @@ import type { Attempt, LearnerRepository, Progress, SettingValue } from '../lear
  * - `module`: finish a track, offered instead of a lessons day when the track's
  *   remaining lessons fit in the day's minutes and fill at least half of them.
  *
- * A lessons goal never asks for more lessons than the course has left.
+ * A lessons goal never asks for more lessons than the course has left that can be
+ * played, and a module goal counts only a track's playable lessons (see `isPlayable`).
  *
  * Days alternate between lessons and listening (by local calendar date), so the
  * goal changes from one day to the next and tomorrow's is always the
@@ -78,7 +80,8 @@ export function goalForDay(
   minutes: number,
   now: number,
 ): DailyGoal {
-  const lessonIds = new Set(content.lessons.map((l) => l.id))
+  // Only lessons with a player can be completed, so only they count towards a goal.
+  const lessonIds = new Set(content.lessons.filter(isPlayable).map((l) => l.id))
   const inCourse = (track: Track) => new Set(track.lessonIds.filter((id) => lessonIds.has(id)))
   const remaining = (track: Track) => [...inCourse(track)].filter((id) => !completedBefore.has(id)).length
   const totalLeft = new Set(content.tracks.flatMap((t) => [...inCourse(t)].filter((id) => !completedBefore.has(id)))).size
@@ -86,7 +89,7 @@ export function goalForDay(
 
   if (listeningDay || totalLeft === 0) return { kind: 'listening', target: drillBudget(minutes) }
 
-  // Never ask for more lessons than the course has left.
+  // Never ask for more lessons than the course has left to play.
   const budget = Math.min(lessonBudget(minutes), totalLeft)
   for (const track of content.tracks) {
     const left = remaining(track)

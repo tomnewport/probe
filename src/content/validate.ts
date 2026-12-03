@@ -71,7 +71,17 @@ export function validateContent(data: unknown): ValidationResult {
     c.replies?.forEach((r, j) => expect(`conversations.${i}.replies.${j}.next`, r.next, 'conversations'))
   })
   bundle.stories.forEach((s, i) => expectAudio(`stories.${i}`, s.audioId))
-  bundle.scores.forEach((s, i) => expectAudio(`scores.${i}`, s.audioId))
+  bundle.scores.forEach((s, i) => {
+    expectAudio(`scores.${i}`, s.audioId)
+    const seen = new Set<string>()
+    s.markings?.forEach((m, j) => {
+      if (seen.has(m.markingId)) errors.push(`scores.${i}.markings.${j}.markingId: duplicate marking "${m.markingId}" in ${s.id}`)
+      seen.add(m.markingId)
+      expect(`scores.${i}.markings.${j}.vocabId`, m.vocabId, 'vocab')
+      expect(`scores.${i}.markings.${j}.usageId`, m.usageId, 'vocab')
+    })
+    if (s.markings?.length && !s.map) errors.push(`scores.${i}.markings: marking cards need the excerpt's map`)
+  })
   bundle.lines.forEach((l, i) => expectAudio(`lines.${i}`, l.audioId))
   for (const { path, scene } of bundleScenes(bundle)) scene.lines.forEach((l, i) => expectAudio(`${path}.lines.${i}`, l.audioId))
 

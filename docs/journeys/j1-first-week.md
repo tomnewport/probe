@@ -14,11 +14,11 @@
 | 2 | Taps Start on the Learn card | A short scene first (Karl greets Mira at the stage door: tap through the lines, English on request, or skip it), then the lesson's exercises, not a placeholder: a "New word" card for each unseen word, then typed cards | #119 ✅ turned on by #133 ✅; scene #110 |
 | 3 | Works through every card, including some wrong answers | Wrong answers show the right one and come back later; the lesson ends when every card is right | #23, #24, #26 ✅ wired by #119 ✅ |
 | 4 | Finishes the lesson | The checkpoint: "Lesson complete", today's goal moved on, and the next lesson ("Signing in") offered | #57 ✅ wired by #119 ✅ |
-| 5 | Taps the next lesson, then goes back to Today | The conversation lesson starts. Today now offers "Signing in" and the goal shows one lesson done; the Syllabus shows 1 of 8 Ankommen lessons done | #119 ✅ turned on by #133 ✅ |
+| 5 | Taps the next lesson, then goes back to Today | The conversation lesson starts. Today now offers "Signing in" and the goal shows one lesson done; the Syllabus shows 1 of 7 Ankommen lessons done (the story lesson is "coming soon" and not counted, #124) | #119 ✅ turned on by #133 ✅ |
 | 6 | Taps the Speed drill card on Today and plays the drill to the end | A drill starts in one tap, ends with a result and links back to Today; the Progress screen's Speed chart now has data | #35, #43 ✅ wired by #120 ✅ |
 | 7 | Loses signal and reopens the app | Today and the lesson they were on still load and work from the cache | #13, #14 ✅ |
 | 8 | Comes back the next day | The Reviews card shows reviews due, starts them in one tap, and clearing them counts towards the day's goal | #25 ✅ wired by #123 ✅ (the Reviews screen, `#/reviews`) |
-| 9 | Keeps going through Ankommen | Every lesson can be completed or is skipped over, so Today never gets stuck on a lesson it can't play (the 8th Ankommen lesson is a story, which has no player before #32) | **#124** |
+| 9 | Keeps going through Ankommen | Every lesson can be completed or is skipped over, so Today never gets stuck on a lesson it can't play (the 8th Ankommen lesson is a story, which has no player before #32) | #124 ✅ |
 
 Step 9 is checked by unit tests in #124 rather than in this test, because reaching the 8th lesson through the UI would make the test long and slow.
 

@@ -31,11 +31,20 @@ export interface PackManifest {
 /** Where a content file is served from, relative to the app base. */
 export const contentUrl = (file: string) => `content/${file.replace(/^\/+/, '')}`
 
-/** Audio ids used by a track, in lesson order, without duplicates. */
+/**
+ * Audio ids used by a track, in lesson order, without duplicates. A score item also
+ * brings in the clips of the vocab and usage records its markings link to.
+ */
 export function trackAudioIds(bundle: ContentBundle, trackId: string): string[] {
   const track = bundle.tracks.find((t) => t.id === trackId)
   if (!track) return []
-  const byId = new Map<string, { audioId?: string; examples?: { audioId?: string }[]; scene?: Scene }>()
+  type Item = {
+    audioId?: string
+    examples?: { audioId?: string }[]
+    markings?: { vocabId: string; usageId: string }[]
+    scene?: Scene
+  }
+  const byId = new Map<string, Item>()
   for (const records of [bundle.vocab, bundle.grammar, bundle.conversations, bundle.stories, bundle.scores]) {
     for (const r of records) byId.set(r.id, r)
   }
@@ -44,16 +53,22 @@ export function trackAudioIds(bundle: ContentBundle, trackId: string): string[] 
   const addScene = (scene: Scene | undefined) => {
     for (const line of scene?.lines ?? []) if (line.audioId) ids.add(line.audioId)
   }
+  const add = (itemId: string) => {
+    const item = byId.get(itemId)
+    if (!item) return
+    addScene(item.scene)
+    if (item.audioId) ids.add(item.audioId)
+    for (const e of item.examples ?? []) if (e.audioId) ids.add(e.audioId)
+    // A score's tappable markings open vocab cards that play their own clips.
+    for (const m of item.markings ?? []) {
+      add(m.vocabId)
+      add(m.usageId)
+    }
+  }
   for (const lessonId of track.lessonIds) {
     const lesson = lessons.get(lessonId)
     addScene(lesson?.scene)
-    for (const itemId of lesson?.itemIds ?? []) {
-      const item = byId.get(itemId)
-      if (!item) continue
-      addScene(item.scene)
-      if (item.audioId) ids.add(item.audioId)
-      for (const e of item.examples ?? []) if (e.audioId) ids.add(e.audioId)
-    }
+    for (const itemId of lesson?.itemIds ?? []) add(itemId)
   }
   return [...ids]
 }
