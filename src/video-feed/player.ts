@@ -49,13 +49,14 @@ export function renderVideoPost({
   let remaining = mode.kind === 'feed' ? mode.answerMs : Infinity
   let deadline = 0
   let spent = 0
-  let cached = false
   const answers: VideoAnswer[] = []
+  const url = new URL(`${base}${post.src}`, doc.baseURI).href
 
   const video = el('video', undefined, 'video-post-video')
   video.width = post.width
   video.height = post.height
-  video.controls = true
+  // Controls appear once there is something to play (see the src assignment at the end).
+  video.controls = false
   video.playsInline = true
   video.preload = 'metadata'
   if (post.poster) video.poster = `${base}${post.poster}`
@@ -95,6 +96,8 @@ export function renderVideoPost({
     frame = win.requestAnimationFrame(() => {
       frame = undefined
       if (stopped || busy || doc.hidden) return
+      // The answer window is open: choices take answers from now on (see showQuestion).
+      for (const button of quizRoot.querySelectorAll('button')) button.disabled = false
       shownAt = now()
       deadline = shownAt + remaining
       if (mode.kind !== 'feed') return
@@ -123,6 +126,9 @@ export function renderVideoPost({
     for (const [index, choice] of question.choices.entries()) {
       const button = el('button', choice)
       button.type = 'button'
+      // Enabled when the answer window opens (startClock). Until then submit() ignores answers,
+      // so an enabled button there would silently drop a press.
+      button.disabled = true
       button.addEventListener('click', () => void submit(index))
       choices.append(button)
     }
@@ -181,15 +187,23 @@ export function renderVideoPost({
     if (stopped || unavailable) return
     if (!quiz) mediaStatus.textContent = 'Ready. Play the video to listen.'
   }
-  const saveVideo = () => {
-    if (cached || stopped || unavailable) return
-    cached = true
+  /**
+   * Save the full video before the element first requests it, so that one load reads one source.
+   * The service worker answers feed-video range requests from the cache once a copy is there, with
+   * a constructed 206 response. Chromium's media loader rejects a load whose first ranges came from
+   * the network and later ones from such a response (PIPELINE_ERROR_READ, "data source error"), so
+   * saving the copy while a network load was still buffering broke playback.
+   */
+  const saveVideo = async (): Promise<void> => {
     cacheStatus.textContent = 'Saving video for offline…'
-    void cacheVideo(new URL(`${base}${post.src}`, doc.baseURI).href, controller.signal).then((saved) => {
-      if (!stopped) cacheStatus.textContent = saved ? 'Available offline' : 'Couldn’t save this video for offline.'
-    }).catch(() => {
+    let saved = false
+    try {
+      saved = await cacheVideo(url, controller.signal)
+    } catch {
       if (!stopped) cacheStatus.textContent = 'Couldn’t save this video for offline. You can still watch it online.'
-    })
+      return
+    }
+    if (!stopped) cacheStatus.textContent = saved ? 'Available offline' : 'Couldn’t save this video for offline.'
   }
   const visibility = () => {
     if (doc.hidden) {
@@ -207,15 +221,16 @@ export function renderVideoPost({
   video.addEventListener('play', playing)
   video.addEventListener('canplay', ready)
   video.addEventListener('loadedmetadata', ready)
-  video.addEventListener('loadeddata', saveVideo)
   video.addEventListener('error', failMedia)
   doc.addEventListener('visibilitychange', visibility)
 
-  const url = new URL(`${base}${post.src}`, doc.baseURI).href
-  void resolveUrl(url).then((src) => {
+  void resolveUrl(url).then(async (src) => {
     if (stopped) return
     if (!src) return failMedia()
+    await saveVideo()
+    if (stopped || unavailable) return
     video.src = src
+    video.controls = !(quiz && mode.kind === 'feed')
   }).catch(failMedia)
 
   return {
@@ -229,7 +244,6 @@ export function renderVideoPost({
       video.removeEventListener('play', playing)
       video.removeEventListener('canplay', ready)
       video.removeEventListener('loadedmetadata', ready)
-      video.removeEventListener('loadeddata', saveVideo)
       video.removeEventListener('error', failMedia)
       video.pause()
       video.removeAttribute('src')
