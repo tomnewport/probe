@@ -183,6 +183,9 @@ describe('renderReward', () => {
     const { resolve } = resolver({ 'stage-door': null, balcony: null })
     const reward = await mount({ sceneId: 'stage-door', manifest, resolve, stills, reducedMotion: true }, 'img')
     expect(reward.element.dataset.reward).toBe('still')
+    // Each character's still is tried in turn: Karl's, then Herr Berger's.
+    fire(reward.element.querySelector('img'), 'error')
+    await vi.waitFor(() => expect(reward.element.dataset.character).toBe('herr-berger'))
     fire(reward.element.querySelector('img'), 'error')
     await expect(reward.shown).resolves.toBe('none')
     expect(reward.element.isConnected).toBe(false)
@@ -213,6 +216,52 @@ describe('renderReward', () => {
     expect(video.currentTime).toBe(3)
     expect(reward.element.dataset.state).toBe('skipped')
     expect(onSkip).toHaveBeenCalledOnce()
+  })
+
+  it('offline, tries each character’s still until one loads', async () => {
+    const { resolve } = resolver({ 'stage-door': null, balcony: null })
+    const reward = await mount({ sceneId: 'stage-door', manifest, resolve, stills, reducedMotion: false }, 'img')
+    // Karl's still (the chosen scene's first character) isn't cached: it errors.
+    const first = reward.element.querySelector('img')!
+    expect(reward.element.dataset.character).toBe('karl')
+    fire(first, 'error')
+    // Herr Berger's (from the fallback scene) is tried next and loads.
+    await vi.waitFor(() => expect(reward.element.dataset.character).toBe('herr-berger'))
+    const second = reward.element.querySelector('img')!
+    expect(second).not.toBe(first)
+    expect(second.getAttribute('src')).toBe('/probe/characters/herr-berger-reward.webp?v=1')
+    expect(second.className).toBe(`checkpoint-reward-still reward-motion-${stillMotion('herr-berger')}`)
+    fire(second, 'load')
+    await expect(reward.shown).resolves.toBe('still')
+    expect(reward.element.isConnected).toBe(true)
+  })
+
+  it('a tap before the scene resolves stops it playing: it holds its last frame once loaded', async () => {
+    let answer!: (m: ResolvedMedia | null) => void
+    const resolve = vi.fn((id: string) =>
+      id === 'stage-door'
+        ? new Promise<ResolvedMedia | null>((r) => (answer = r))
+        : Promise.resolve(null),
+    )
+    const onSkip = vi.fn()
+    document.body.innerHTML = '<main></main>'
+    const reward = renderReward(document, { sceneId: 'stage-door', manifest, resolve, stills, reducedMotion: false, onSkip })
+    document.querySelector('main')!.append(reward.element)
+    await vi.waitFor(() => expect(resolve).toHaveBeenCalled())
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play')
+    reward.element.click()
+    expect(reward.element.dataset.state).toBe('skipped')
+    expect(onSkip).toHaveBeenCalledOnce()
+    answer({ entry: entry('stage-door'), src: 'blob:stage-door', poster: '/probe/stage-door-poster.webp', release: () => undefined })
+    await vi.waitFor(() => expect(reward.element.querySelector('video')).not.toBeNull())
+    const video = reward.element.querySelector('video')!
+    expect(play).not.toHaveBeenCalled()
+    Object.defineProperty(video, 'duration', { value: 3, configurable: true })
+    fire(video, 'loadedmetadata')
+    expect(video.currentTime).toBe(3)
+    fire(video, 'loadeddata')
+    await expect(reward.shown).resolves.toBe('scene')
+    play.mockRestore()
   })
 
   it('stop() ends playback and frees the scene', async () => {

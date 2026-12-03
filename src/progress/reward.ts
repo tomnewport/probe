@@ -132,6 +132,20 @@ export function renderReward(doc: Document, opts: RewardOptions): RewardHandle {
   let current: ResolvedMedia | undefined
   const onStops: (() => void)[] = []
   const whenStopped = (settle: () => void) => onStops.push(settle)
+  const isSkipped = () => figure.dataset.state === 'skipped'
+  /** Pauses `v` on its last frame, now or once its duration is known. */
+  const seekToEnd = (v: HTMLVideoElement) => {
+    const seek = () => {
+      try {
+        v.pause()
+        if (Number.isFinite(v.duration)) v.currentTime = v.duration
+      } catch {
+        // Nothing to skip yet.
+      }
+    }
+    seek()
+    if (!Number.isFinite(v.duration)) v.addEventListener('loadedmetadata', seek, { once: true })
+  }
 
   const showScene = async (media: ResolvedMedia): Promise<boolean> => {
     current = media
@@ -162,6 +176,11 @@ export function renderReward(doc: Document, opts: RewardOptions): RewardHandle {
     v.src = media.src
     video = v
     figure.replaceChildren(v)
+    if (isSkipped()) {
+      // Tapped before the scene resolved: don't play it, just hold its last frame.
+      seekToEnd(v)
+      return ok
+    }
     try {
       // Autoplay of a muted inline video is allowed; if a browser refuses, the poster stays.
       void Promise.resolve(v.play()).catch(() => undefined)
@@ -171,20 +190,27 @@ export function renderReward(doc: Document, opts: RewardOptions): RewardHandle {
     return ok
   }
 
+  /**
+   * Tries each character's still in turn until one loads. Stills are cached on first show, not
+   * precached, so offline the first character's may be missing while another's is cached.
+   */
   const showStill = async (characterIds: readonly string[]): Promise<boolean> => {
-    const characterId = characterIds.find((id) => opts.stills?.has(id))
-    if (characterId === undefined) return false
-    const still = opts.stills!.get(characterId)!
-    const img = doc.createElement('img')
-    img.className = `checkpoint-reward-still reward-motion-${stillMotion(characterId)}`
-    img.alt = still.alt
-    figure.dataset.reward = 'still'
-    figure.dataset.character = characterId
-    delete figure.dataset.scene
-    const ok = loaded(img, 'load', whenStopped)
-    img.src = still.src
-    figure.replaceChildren(img)
-    return ok
+    for (const characterId of new Set(characterIds)) {
+      if (stopped) return false
+      const still = opts.stills?.get(characterId)
+      if (!still) continue
+      const img = doc.createElement('img')
+      img.className = `checkpoint-reward-still reward-motion-${stillMotion(characterId)}`
+      img.alt = still.alt
+      figure.dataset.reward = 'still'
+      figure.dataset.character = characterId
+      delete figure.dataset.scene
+      const ok = loaded(img, 'load', whenStopped)
+      img.src = still.src
+      figure.replaceChildren(img)
+      if (await ok) return true
+    }
+    return false
   }
 
   const failed = () => {
@@ -230,14 +256,8 @@ export function renderReward(doc: Document, opts: RewardOptions): RewardHandle {
 
   const skip = () => {
     figure.dataset.state = 'skipped'
-    if (video) {
-      try {
-        video.pause()
-        if (Number.isFinite(video.duration)) video.currentTime = video.duration
-      } catch {
-        // Nothing to skip yet.
-      }
-    }
+    // A scene that hasn't resolved yet checks this state in `showScene` and won't play.
+    if (video) seekToEnd(video)
     opts.onSkip?.()
   }
   figure.addEventListener('click', skip)
