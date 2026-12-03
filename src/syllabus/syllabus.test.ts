@@ -171,6 +171,24 @@ describe('Syllabus screen', () => {
     expect(text(story.querySelector('.syllabus-action')!)).toBe(`Start: ${title}`)
   })
 
+  it('lists a lesson with no player as coming soon and leaves it out of the track count', async () => {
+    const probe = bundle.tracks.find((t) => t.id === 'probe')!
+    const probeLessons = probe.lessonIds.map((id) => bundle.lessons.find((l) => l.id === id)!)
+    const probeUnplayable = probeLessons.filter((l) => !isPlayable(l)).length
+    expect(probeUnplayable).toBeGreaterThan(0)
+    mount('/probe/#/syllabus/probe')
+    await settle()
+    expect(text(root().querySelector('h2')!.nextElementSibling!)).toBe(
+      `0 of ${probeLessons.length - probeUnplayable} lessons done · ${probeUnplayable} more ` +
+        `${probeUnplayable === 1 ? 'lesson' : 'lessons'} coming soon`,
+    )
+    const items = [...root().querySelectorAll('.syllabus-lessons li')]
+    const score = items[probe.lessonIds.indexOf('probe.partitur.zeichen')]
+    const title = bundle.lessons.find((l) => l.id === 'probe.partitur.zeichen')!.title
+    expect(text(score.querySelector('span')!)).toBe(`${title} Score · Coming soon`)
+    expect(text(score.querySelector('.syllabus-action')!)).toBe(`View: ${title}`)
+  })
+
   it('starting a lesson opens it, records it as started and marks a lesson active', async () => {
     const repo = new MemoryRepo()
     const { win } = mount('/probe/#/syllabus/ankommen', { repo })
