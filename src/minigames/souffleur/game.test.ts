@@ -22,6 +22,8 @@ import { LINES_PER_ROUND, OPTION_COUNT, planRound } from './lines'
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../../content/bundle.json'), 'utf8')) as ContentBundle
 const SEED = 11
 const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, ' ').trim()
+/** The German parts of a status, each marked `lang="de"` for screen readers. */
+const germanIn = (el: Element | null | undefined) => [...(el?.querySelectorAll('[lang="de"]') ?? [])].map((s) => s.textContent)
 const firstGrammar = bundle.lessons.find((l) => l.type === 'grammar')!
 const taught: Progress[] = [{ id: firstGrammar.id, status: 'completed', updatedAt: 0 }]
 
@@ -95,6 +97,7 @@ describe('Souffleur', () => {
     expect(g.score()).toBe(`Score: ${points}`)
     expect(text(g.q('.souffleur-line'))).toBe(g.lines[0].de)
     expect(text(g.q('.souffleur-status'))).toBe(`Richtig: „${g.lines[0].de}“ +${points}`)
+    expect(germanIn(g.q('.souffleur-status'))).toEqual(['Richtig:', `„${g.lines[0].de}“`])
     expect(g.q<HTMLImageElement>('.souffleur-toni')!.dataset.pose).toBe('reward')
     // Further taps on the answered line do nothing.
     g.options()[0].click()
@@ -112,6 +115,7 @@ describe('Souffleur', () => {
     g.choose(wrong)
     expect(g.score()).toBe('Score: 0')
     expect(text(g.q('.souffleur-status'))).toBe(`Not „${wrong}“. Toni prompts: „${line.de}“`)
+    expect(germanIn(g.q('.souffleur-status'))).toEqual([`„${wrong}“`, `„${line.de}“`])
     expect(text(g.q('.souffleur-line'))).toBe(line.de)
     expect(g.options().find((b) => b.textContent === wrong)!.dataset.wrong).toBe('true')
     expect(g.options().find((b) => b.textContent === line.answer)!.dataset.correct).toBe('true')
@@ -131,6 +135,7 @@ describe('Souffleur', () => {
     expect(g.q<HTMLImageElement>('.souffleur-toni')!.dataset.pose).toBe('action')
     vi.advanceTimersByTime(3_000)
     expect(text(g.q('.souffleur-status'))).toBe(`The singer dried. Toni prompts: „${g.lines[0].de}“`)
+    expect(germanIn(g.q('.souffleur-status'))).toEqual([`„${g.lines[0].de}“`])
     expect(g.button('Continue')).toBeDefined()
     g.choose(g.lines[0].answer)
     expect(g.score()).toBe('Score: 0')

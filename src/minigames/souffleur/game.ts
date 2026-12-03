@@ -27,6 +27,14 @@ export const GRAMMAR_TRACK_HASH = '#/syllabus/grammatik'
 
 let lineIds = 0
 
+/** German quoted inside an English status, marked so screen readers read it as German. */
+const de = (text: string): HTMLSpanElement => {
+  const span = document.createElement('span')
+  span.lang = 'de'
+  span.textContent = text
+  return span
+}
+
 /** The cast character who prompts: `docs/characters/toni.md`. */
 const TONI = 'toni'
 /** Toni's poses: waiting, about to prompt, and pleased. */
@@ -190,13 +198,13 @@ function startRound(ctx: MinigameContext, options: SouffleurOptions): MinigameSe
             stage.dataset.outcome = 'correct'
             setPose('reward')
             showLine(line, line.answer)
-            status.textContent = `Richtig: „${line.de}“ +${points}`
+            status.replaceChildren(de('Richtig:'), ' ', de(`„${line.de}“`), ` +${points}`)
             timeout = setTimeout(() => {
               if (!stopped) nextLine()
             }, NEXT_MS)
           } else {
             b.dataset.wrong = 'true'
-            prompt(line, buttons, `Not „${form}“.`)
+            prompt(line, buttons, ['Not ', de(`„${form}“`), '.'])
           }
         })
         return b
@@ -213,7 +221,7 @@ function startRound(ctx: MinigameContext, options: SouffleurOptions): MinigameSe
         if (!over && left <= LINE_MS / 3 && toni.dataset.pose === 'neutral') setPose('action')
         if (left <= 0 && !over) {
           over = true
-          prompt(line, buttons, 'The singer dried.')
+          prompt(line, buttons, ['The singer dried.'])
         }
       }
       tick()
@@ -221,7 +229,7 @@ function startRound(ctx: MinigameContext, options: SouffleurOptions): MinigameSe
     }
 
     /** A miss: Toni prompts the whole line, with the right form marked, then Continue. */
-    const prompt = (line: GappedLine, buttons: HTMLButtonElement[], why: string) => {
+    const prompt = (line: GappedLine, buttons: HTMLButtonElement[], why: (string | Node)[]) => {
       clearTimers()
       stage.dataset.outcome = 'missed'
       setPose('action')
@@ -231,7 +239,7 @@ function startRound(ctx: MinigameContext, options: SouffleurOptions): MinigameSe
       }
       showLine(line, line.answer)
       timer.textContent = ''
-      status.textContent = `${why} Toni prompts: „${line.de}“`
+      status.replaceChildren(...why, ' Toni prompts: ', de(`„${line.de}“`))
       const cont = el('button', 'souffleur-continue', 'Continue')
       cont.type = 'button'
       cont.addEventListener('click', () => nextLine())
