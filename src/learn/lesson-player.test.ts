@@ -14,7 +14,7 @@ import {
   lessonFlow,
   NOT_AVAILABLE,
   playLesson,
-  STORY_COMING_SOON,
+  storyAttempt,
   variationAttempt,
   type LessonContent,
 } from './lesson-player'
@@ -49,12 +49,15 @@ describe('lessonFlow', () => {
     expect(lessonFlow(lesson, bundle)).toMatchObject({ kind: 'conversation', startId: lesson.itemIds[0] })
   })
 
-  it('says stories are coming soon', () => {
-    expect(lessonFlow(lessonOfType('story'), bundle)).toEqual({ kind: 'unavailable', message: STORY_COMING_SOON })
+  it('runs the story reader over a story lesson’s stories, in lesson order', () => {
+    const lesson = lessonOfType('story')
+    const flow = lessonFlow(lesson, bundle)
+    expect(flow.kind).toBe('story')
+    if (flow.kind === 'story') expect(flow.stories.map((s) => s.id)).toEqual(lesson.itemIds)
   })
 
   it('has no exercises when the lesson’s records are missing, or for score lessons', () => {
-    for (const type of ['vocab', 'grammar', 'conversation', 'score'] as const) {
+    for (const type of ['vocab', 'grammar', 'conversation', 'story', 'score'] as const) {
       expect(lessonFlow({ id: 'x.1', title: 'X', type, itemIds: ['missing'] }, bundle)).toEqual({
         kind: 'unavailable',
         message: NOT_AVAILABLE,
@@ -107,6 +110,30 @@ describe('answers as attempts', () => {
     const missed = conversationAttempt({ node, reply: spoken, grade: 'missed', responseMs: 900 }, NOW)
     expect(missed.attempt.correct).toBe(false)
     expect(missed.attempt).not.toHaveProperty('answer')
+  })
+
+  it('stores story answers on `<story id>#q<n>`: short by the typed verdict, open unless Missed', () => {
+    const story = bundle.stories[0]
+    const short = { kind: 'short', story, index: 0, question: story.questions[0], result: result('correct') } as const
+    expect(storyAttempt(short, NOW)).toEqual({
+      itemId: `${story.id}#q1`,
+      exerciseType: 'story-short',
+      correct: true,
+      answer: 'x',
+      responseMs: 1200,
+      at: NOW,
+    })
+    expect(storyAttempt({ ...short, result: result('revealed') }, NOW).correct).toBe(false)
+    const open = { kind: 'open', story, index: 2, question: story.questions[2], text: 'An answer.', grade: 'understood', responseMs: 5000 } as const
+    expect(storyAttempt(open, NOW)).toEqual({
+      itemId: `${story.id}#q3`,
+      exerciseType: 'story-open',
+      correct: true,
+      answer: 'An answer.',
+      responseMs: 5000,
+      at: NOW,
+    })
+    expect(storyAttempt({ ...open, grade: 'missed' }, NOW).correct).toBe(false)
   })
 })
 
@@ -260,13 +287,49 @@ describe('playLesson', () => {
     expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
   })
 
-  it('shows a coming-soon message for stories and saves nothing', async () => {
-    const lesson = lessonOfType('story')
-    const session = playLesson({ root, lesson, content: bundle, repo })
+  it('runs a story lesson: saves each answer as an attempt (not a review), then completes with the checkpoint', async () => {
+    // Fixture content, so the test doesn't depend on the published stories.
+    const content: LessonContent = {
+      ...bundle,
+      tracks: [{ id: 't', title: 'Track', lessonIds: ['t.story'] }],
+      lessons: [{ id: 't.story', title: 'Reading', type: 'story', itemIds: ['story.test'] }],
+      stories: [
+        {
+          id: 'story.test',
+          title: 'Ein Test',
+          paragraphs: ['Die Probe ist um zehn.'],
+          glossary: { probe: 'rehearsal' },
+          questions: [
+            { prompt: 'When is the rehearsal?', kind: 'short', answers: ['at ten', 'ten'] },
+            { prompt: 'Say what happens.', kind: 'open', answers: ['There is a rehearsal at ten.', 'The rehearsal is at ten.'] },
+          ],
+        },
+      ],
+    }
+    const playPrompt = Object.assign(vi.fn(() => Promise.resolve()), { stop: vi.fn() })
+    const session = playLesson({ root, lesson: content.lessons[0], content, repo, now: () => NOW, playPrompt })
     await session.ready
-    expect(root.textContent).toBe(STORY_COMING_SOON)
+    expect(root.querySelector('.story-title')?.textContent).toBe('Ein Test')
+    buttonNamed('Probe').click()
+    expect(root.querySelector('.story-gloss')?.textContent).toBe('Probe: rehearsal')
+    buttonNamed('Listen').click()
+    expect(playPrompt).toHaveBeenCalledWith({ audioId: undefined, text: 'Die Probe ist um zehn.' })
+
+    type('at ten')
+    buttonNamed('Continue').click()
+    root.querySelector('textarea')!.value = 'It is at ten.'
+    root.querySelector('form')!.requestSubmit()
+    buttonNamed('Natural').click()
     await session.finished
-    expect(await repo.getProgress(lesson.id)).toBeUndefined()
+
+    const attempts = await repo.listAttempts()
+    expect(attempts.map((a) => [a.itemId, a.exerciseType, a.correct, a.answer])).toEqual([
+      ['story.test#q1', 'story-short', true, 'at ten'],
+      ['story.test#q2', 'story-open', true, 'It is at ten.'],
+    ])
+    expect(await repo.listReviews()).toEqual([])
+    expect(await repo.getProgress('t.story')).toMatchObject({ status: 'completed', completedAt: NOW })
+    expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
   })
 
   it('keeps answers already saved when the learner leaves mid-lesson, and the lesson stays started', async () => {
@@ -301,13 +364,32 @@ describe('playLesson', () => {
     session.dispose()
   })
 
+  it('picks and prefetches media for a story lesson, which has a player since the story reader (#32)', async () => {
+    const picked = { hostId: 'karl', sceneId: 'scene-1', ids: ['scene-1'] }
+    const media = { pick: vi.fn(() => picked), prefetch: vi.fn() }
+    const lesson = lessonOfType('story')
+    const session = playLesson({ root, lesson, content: bundle, repo, now: () => NOW, playAudio: () => {}, media })
+    expect(session.flow.kind).toBe('story')
+    expect(media.pick).toHaveBeenCalledWith(lesson)
+    await session.ready
+    await settle()
+    expect(media.prefetch).toHaveBeenCalledWith(picked.ids)
+    session.dispose()
+  })
+
   it('neither picks nor prefetches media for a lesson without exercises, and a failing prefetch changes nothing', async () => {
     const media = { pick: vi.fn(), prefetch: vi.fn() }
-    const story = playLesson({ root, lesson: lessonOfType('story'), content: bundle, repo, media })
-    await story.ready
+    // A score lesson whose excerpt is missing has no player: it shows "not available".
+    const noPlayer: Lesson = { id: 'x.score', title: 'X', type: 'score', itemIds: ['missing'] }
+    const unavailable = playLesson({ root, lesson: noPlayer, content: bundle, repo, media })
+    expect(unavailable.flow.kind).toBe('unavailable')
+    await unavailable.ready
     await settle()
+    expect(root.textContent).toContain(NOT_AVAILABLE)
     expect(media.pick).not.toHaveBeenCalled()
     expect(media.prefetch).not.toHaveBeenCalled()
+    unavailable.dispose()
+    root.replaceChildren()
 
     const failing = {
       pick: () => ({ hostId: 'karl', sceneId: 's', ids: ['s'] }),
@@ -324,10 +406,10 @@ describe('playLesson', () => {
   })
 
   it('gives every lesson in the course the flow for its type', () => {
-    // Every lesson in the course resolves to a flow: exercises, or a message for stories.
+    // Every lesson in the course resolves to the exercises for its type.
     for (const lesson of bundle.lessons) {
       const flow = lessonFlow(lesson, bundle)
-      expect(flow.kind === 'unavailable' ? lesson.type : flow.kind).toBe(lesson.type)
+      expect(flow.kind, lesson.id).toBe(lesson.type)
     }
     expect(lessonById('ankommen.pfoertner.vocab').type).toBe('vocab')
   })

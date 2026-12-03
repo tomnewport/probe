@@ -62,28 +62,31 @@ describe('currentTrackIds', () => {
       ]),
     ).toEqual(['t2'])
   })
-  it('ignores lessons without a player (story, score), like Today’s next lesson', () => {
-    const withStory = {
+  it('ignores lessons without a player (score), like Today’s next lesson', () => {
+    const withScore = {
       ...content,
       tracks: [{ ...content.tracks[0], lessonIds: ['l1', 'l2', 's1'] }, ...content.tracks.slice(1)],
-      lessons: [...content.lessons, { id: 's1', title: 'S1', type: 'story', itemIds: [] }],
+      lessons: [...content.lessons, { id: 's1', title: 'S1', type: 'score', itemIds: [] }],
     } as unknown as ContentBundle
     const t1Done = [
       { id: 'l1', status: 'completed' as const },
       { id: 'l2', status: 'completed' as const },
     ]
-    expect(currentTrackIds(withStory, t1Done)).toEqual(['t2'])
+    expect(currentTrackIds(withScore, t1Done)).toEqual(['t2'])
     const all = ['l1', 'l2', 'l3', 'l4'].map((id) => ({ id, status: 'completed' as const }))
-    expect(currentTrackIds(withStory, all)).toEqual(['t1', 't2', 't3'])
+    expect(currentTrackIds(withScore, all)).toEqual(['t1', 't2', 't3'])
   })
-  it('moves on from the real first track once its playable lessons are done, story or not', () => {
-    const [first, second] = bundle.tracks
+  it('moves on from a real track once its playable lessons are done, score or not', () => {
     const lessons = new Map(bundle.lessons.map((l) => [l.id, l]))
-    const progress = first.lessonIds
-      .filter((id) => lessons.get(id)?.type !== 'story' && lessons.get(id)?.type !== 'score')
+    const isScore = (id: string) => lessons.get(id)?.type === 'score'
+    const k = bundle.tracks.findIndex((t) => t.lessonIds.some(isScore))
+    expect(k).toBeGreaterThanOrEqual(0) // some track has an unplayable lesson
+    expect(k + 1).toBeLessThan(bundle.tracks.length) // and a track after it
+    const progress = bundle.tracks
+      .slice(0, k + 1)
+      .flatMap((t) => t.lessonIds.filter((id) => !isScore(id)))
       .map((id) => ({ id, status: 'completed' as const }))
-    expect(progress.length).toBeLessThan(first.lessonIds.length) // the track has an unplayable lesson
-    expect(currentTrackIds(bundle, progress)).toEqual([second.id])
+    expect(currentTrackIds(bundle, progress)).toEqual([bundle.tracks[k + 1].id])
   })
   it('is every track once the course is done', () => {
     const all = ['l1', 'l2', 'l3', 'l4'].map((id) => ({ id, status: 'completed' as const }))

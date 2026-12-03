@@ -125,6 +125,19 @@ describe('content schema', () => {
     expect(errorsFor((b) => (b.scores[0].rights = ' '))).toHaveLength(1)
   })
 
+  it('requires at least 2 model answers on an open story question (#32)', () => {
+    const open = { prompt: 'Warum?', kind: 'open' as const, answers: ['Weil.'] }
+    expect(errorsFor((b) => b.stories[0].questions.push(open))).toEqual([expect.stringMatching(/^stories\.0\.questions\.1\.answers:/)])
+    expect(errorsFor((b) => b.stories[0].questions.push({ ...open, answers: ['Weil.', 'Darum.'] }))).toEqual([])
+  })
+
+  it('accepts a story glossary keyed by lower-case words only (#32)', () => {
+    expect(errorsFor((b) => (b.stories[0].glossary = { kommt: 'comes', 'bühnen-probe': 'stage rehearsal' }))).toEqual([])
+    expect(errorsFor((b) => (b.stories[0].glossary = { Anna: 'Anna' }))).toHaveLength(1)
+    expect(errorsFor((b) => (b.stories[0].glossary = { 'um zehn': 'at ten' }))).toHaveLength(1)
+    expect(errorsFor((b) => (b.stories[0].glossary = { kommt: ' ' }))).toHaveLength(1)
+  })
+
   it('requires 2–4 examples and 6–10 variations on a grammar pattern', () => {
     expect(errorsFor((b) => b.grammar[0].examples.splice(1))).toEqual([expect.stringMatching(/^grammar\.0\.examples:/)])
     expect(

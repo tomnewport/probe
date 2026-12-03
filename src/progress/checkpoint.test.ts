@@ -71,21 +71,21 @@ describe('buildCheckpoint', () => {
 })
 
 describe('buildCheckpoint with lessons that have no player', () => {
-  // Track a ends with a story, which can't be played until the story reader (#32).
-  const withStory: SyllabusContent = {
+  // Track a ends with a score lesson, which has no player yet.
+  const withScore: SyllabusContent = {
     tracks: [
-      { id: 'a', title: 'Ankommen', lessonIds: ['a.1', 'a.story'] },
+      { id: 'a', title: 'Ankommen', lessonIds: ['a.1', 'a.score'] },
       { id: 'b', title: 'Probe', lessonIds: ['b.1'] },
     ],
     lessons: [
       { id: 'a.1', title: 'At the stage door', type: 'vocab', itemIds: ['x'] },
-      { id: 'a.story', title: 'First day', type: 'story', itemIds: ['x'] },
+      { id: 'a.score', title: 'First rehearsal', type: 'score', itemIds: ['x'] },
       { id: 'b.1', title: 'Blocking', type: 'grammar', itemIds: ['x'] },
     ],
   }
 
   it('offers the next playable lesson, in the next track, and sizes the goal to playable lessons', () => {
-    const data = buildCheckpoint(withStory, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 0, attempts, NOON)
+    const data = buildCheckpoint(withScore, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 0, attempts, NOON)
     expect(data.nextLesson).toMatchObject({ track: { id: 'b' }, lesson: { id: 'b.1' } })
     // Two playable lessons in the course, not three.
     expect(data.goal.main).toEqual({ kind: 'lessons', target: 2 })
@@ -93,7 +93,7 @@ describe('buildCheckpoint with lessons that have no player', () => {
 
   it('has no next lesson once every playable lesson is done', () => {
     const progress = ['a.1', 'b.1'].map((id) => ({ id, status: 'completed' as const, completedAt: NOON }))
-    const data = buildCheckpoint(withStory, progress, 0, attempts, NOON)
+    const data = buildCheckpoint(withScore, progress, 0, attempts, NOON)
     expect(data.nextLesson).toBeNull()
     expect(data.goal).toMatchObject({ done: 3, total: 3 })
   })

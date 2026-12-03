@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "tracks": [
     {
       "id": "ankommen",
@@ -3196,6 +3196,42 @@
         "Guten Morgen! Sie sind neu hier, oder? Ihr Ausweis ist noch nicht fertig, den holen Sie bitte im KBB ab. Das KBB ist im zweiten Stock. Ihre Garderobe hat die Nummer 214, den Schlüssel bekommen Sie bei mir. Und Ihre Post liegt in Ihrem Postfach, gleich hier links."
       ],
       "audioId": "audio.story.ankommen.pforte",
+      "glossary": {
+        "guten": "good",
+        "morgen": "morning",
+        "sie": "you (formal)",
+        "sind": "are",
+        "neu": "new",
+        "hier": "here",
+        "oder": "aren’t you? (literally “or”)",
+        "ihr": "your (formal)",
+        "ausweis": "pass, ID card",
+        "ist": "is",
+        "noch": "yet, still",
+        "nicht": "not",
+        "fertig": "ready",
+        "den": "it (the pass; also “the”)",
+        "holen": "collect, fetch (abholen: to pick up)",
+        "bitte": "please",
+        "im": "in the",
+        "ab": "pick up (part of abholen)",
+        "das": "the",
+        "zweiten": "second",
+        "ihre": "your (formal)",
+        "hat": "has",
+        "die": "the",
+        "nummer": "number",
+        "bekommen": "get, receive",
+        "bei": "from, at",
+        "mir": "me",
+        "und": "and",
+        "post": "post, mail",
+        "liegt": "is (lying)",
+        "in": "in",
+        "ihrem": "your (formal)",
+        "gleich": "just, right",
+        "links": "on the left"
+      },
       "questions": [
         {
           "prompt": "What is the number of your dressing room?",
@@ -3210,7 +3246,10 @@
         {
           "prompt": "Where do you collect your pass, and who gives you the key?",
           "kind": "open",
-          "answers": ["The pass is collected from the KBB; the stage door keeper gives you the key."]
+          "answers": [
+            "The pass is collected from the KBB; the stage door keeper gives you the key.",
+            "You pick up your pass in the KBB, and the stage door keeper gives you the key to your dressing room."
+          ]
         }
       ]
     },
@@ -3221,6 +3260,41 @@
         "Guten Tag, hier spricht Anna Weber vom KBB. Eine kurze Änderung für morgen: Die Bühnenprobe beginnt nicht um zehn, sondern erst um halb elf. Um 15 Uhr haben Sie dann Kostümanprobe. Rufen Sie mich bitte kurz zurück. Danke und tschüss!"
       ],
       "audioId": "audio.story.ankommen.mailbox",
+      "glossary": {
+        "guten": "good",
+        "tag": "day (Guten Tag: hello)",
+        "hier": "here (hier spricht: this is)",
+        "spricht": "speaks",
+        "anna": "Anna (a name)",
+        "weber": "Weber (a surname)",
+        "vom": "from the",
+        "eine": "a",
+        "kurze": "short, quick",
+        "für": "for",
+        "morgen": "tomorrow",
+        "die": "the",
+        "beginnt": "begins, starts",
+        "nicht": "not",
+        "um": "at",
+        "zehn": "ten",
+        "sondern": "but (rather)",
+        "erst": "only, not until",
+        "halb": "half (halb elf: half past ten)",
+        "elf": "eleven",
+        "uhr": "o’clock",
+        "haben": "have",
+        "sie": "you (formal)",
+        "dann": "then",
+        "kostümanprobe": "costume fitting",
+        "rufen": "call (zurückrufen: to call back)",
+        "mich": "me",
+        "bitte": "please",
+        "kurz": "briefly",
+        "zurück": "back (part of zurückrufen)",
+        "danke": "thank you",
+        "und": "and",
+        "tschüss": "bye"
+      },
       "questions": [
         {
           "prompt": "What time does tomorrow's stage rehearsal start now?",
@@ -3235,7 +3309,10 @@
         {
           "prompt": "What does Anna Weber ask you to do?",
           "kind": "open",
-          "answers": ["Call her back."]
+          "answers": [
+            "Call her back.",
+            "She asks you to call her back."
+          ]
         }
       ]
     },
@@ -3246,6 +3323,41 @@
         "Hallo zusammen, hier ist der Plan für die Endprobenwoche. Am Montag um 18 Uhr ist Klavierhauptprobe, in Kostüm und Maske. Am Dienstag und am Mittwoch haben wir BO, jeweils um zehn Uhr. Am Donnerstag um 18 Uhr ist die Orchesterhauptprobe. Die Generalprobe ist am Freitag um elf, mit Publikum. Und am Samstag um halb acht ist Premiere. Toi, toi, toi!"
       ],
       "audioId": "audio.story.probe.endproben",
+      "glossary": {
+        "hallo": "hello",
+        "zusammen": "everyone (literally “together”)",
+        "hier": "here",
+        "ist": "is",
+        "der": "the",
+        "plan": "plan, schedule",
+        "für": "for",
+        "die": "the",
+        "endprobenwoche": "final rehearsal week",
+        "am": "on (the)",
+        "montag": "Monday",
+        "um": "at",
+        "uhr": "o’clock",
+        "in": "in",
+        "kostüm": "costume",
+        "und": "and",
+        "maske": "make-up",
+        "dienstag": "Tuesday",
+        "mittwoch": "Wednesday",
+        "haben": "have",
+        "wir": "we",
+        "bo": "BO (Bühnenorchesterprobe): stage rehearsal with orchestra",
+        "jeweils": "each time",
+        "zehn": "ten",
+        "donnerstag": "Thursday",
+        "freitag": "Friday",
+        "elf": "eleven",
+        "mit": "with",
+        "publikum": "audience",
+        "samstag": "Saturday",
+        "halb": "half (halb acht: half past seven)",
+        "acht": "eight",
+        "toi": "toi, toi, toi: good luck (said before a show)"
+      },
       "questions": [
         {
           "prompt": "On which day is the piano dress rehearsal (KHP)?",
@@ -3265,7 +3377,10 @@
         {
           "prompt": "What do you wear at the KHP, and which rehearsal has an audience?",
           "kind": "open",
-          "answers": ["Costume and make-up; the GP on Friday has an audience."]
+          "answers": [
+            "Costume and make-up; the GP on Friday has an audience.",
+            "At the KHP you wear costume and make-up, and the dress rehearsal (GP) on Friday is in front of an audience."
+          ]
         }
       ]
     },
@@ -3276,6 +3391,37 @@
         "Gut, danke. Wir machen das noch einmal, zwei Takte nach 12. Bitte nicht schleppen, das ist im Tempo. Vor „Nacht“ keine Luft, binden Sie bitte durch. Und auf mich schauen, ich gebe Ihnen den Einsatz."
       ],
       "audioId": "audio.story.probe.musikalisch",
+      "glossary": {
+        "gut": "good",
+        "danke": "thank you",
+        "wir": "we",
+        "machen": "do",
+        "das": "that; it",
+        "noch": "once more (noch einmal)",
+        "einmal": "once (noch einmal: again)",
+        "zwei": "two",
+        "takte": "bars",
+        "nach": "after",
+        "bitte": "please",
+        "nicht": "not",
+        "ist": "is",
+        "im": "in (the)",
+        "tempo": "tempo",
+        "vor": "before",
+        "nacht": "night",
+        "keine": "no",
+        "luft": "breath (literally “air”)",
+        "sie": "you (formal)",
+        "durch": "through",
+        "und": "and",
+        "auf": "at, on",
+        "mich": "me",
+        "schauen": "look",
+        "ich": "I",
+        "gebe": "give",
+        "ihnen": "you (formal)",
+        "den": "the"
+      },
       "questions": [
         {
           "prompt": "Which rehearsal figure does the conductor count from?",
@@ -3291,7 +3437,8 @@
           "prompt": "What should you not do before \"Nacht\", and what does the conductor say about the tempo?",
           "kind": "open",
           "answers": [
-            "Don't breathe before \"Nacht\"; sing legato through it. Don't drag: it's in tempo."
+            "Don't breathe before \"Nacht\"; sing legato through it. Don't drag: it's in tempo.",
+            "You shouldn’t take a breath before \"Nacht\" but sing through it, and you mustn’t drag because it’s in tempo."
           ]
         }
       ]
@@ -3303,6 +3450,39 @@
         "Okay, wir machen das noch einmal von Ihrem Auftritt. Sie kommen von links hinten, von der Bühne aus gesehen. Gehen Sie langsam bis zur Rampe und bleiben Sie im Licht. Bei Takt 48 drehen Sie sich zum Publikum. Danach machen wir zehn Minuten Pause."
       ],
       "audioId": "audio.story.probe.szenisch",
+      "glossary": {
+        "okay": "OK",
+        "wir": "we",
+        "machen": "do",
+        "das": "that; it",
+        "noch": "once more (noch einmal)",
+        "einmal": "once (noch einmal: again)",
+        "von": "from",
+        "ihrem": "your (formal)",
+        "sie": "you (formal)",
+        "kommen": "come (on)",
+        "links": "left",
+        "der": "the",
+        "bühne": "stage",
+        "aus": "from (von … aus gesehen: as seen from)",
+        "gesehen": "seen",
+        "gehen": "walk, go",
+        "langsam": "slowly",
+        "bis": "as far as",
+        "zur": "to the",
+        "und": "and",
+        "bleiben": "stay",
+        "im": "in the",
+        "bei": "at",
+        "drehen": "turn (sich drehen: to turn round)",
+        "sich": "yourself",
+        "zum": "to the",
+        "publikum": "audience",
+        "danach": "after that",
+        "zehn": "ten",
+        "minuten": "minutes",
+        "pause": "break"
+      },
       "questions": [
         {
           "prompt": "At which bar do you turn to the audience?",
@@ -3314,7 +3494,8 @@
           "prompt": "Where do you come on, and where do you walk to?",
           "kind": "open",
           "answers": [
-            "From the back on the left, as seen from the stage, slowly down to the front edge of the stage."
+            "From the back on the left, as seen from the stage, slowly down to the front edge of the stage.",
+            "You come on upstage left (seen from the stage) and walk slowly to the front of the stage."
           ]
         }
       ]

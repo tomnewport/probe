@@ -204,7 +204,7 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
       if (mine !== token) return
       const summary = summariseSyllabus(bundle, progress)
       const route = resolveRoute(summary, nestedPath(win.location.hash))
-      // A lesson with no exercises (a story, or one whose records are missing) has nothing to
+      // A lesson with no exercises (one whose records are missing) has nothing to
       // interrupt and can't be finished, so it isn't marked started or active.
       const playable = route.view === 'lesson' && lessonFlow(route.lesson.lesson, bundle).kind !== 'unavailable'
       if (playable && route.lesson.status === 'not-started') {
