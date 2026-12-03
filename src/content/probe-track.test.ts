@@ -181,6 +181,7 @@ describe('Probe track', () => {
       ['story.probe.einsatz', 2, 'Bei Buchstabe C', true],
       ['story.probe.einsatz', 3, 'Das Licht', true],
       ['story.probe.einsatz', 3, 'the new light', false],
+      ['story.probe.einsatz', 3, 'neues Licht', false],
       ['story.probe.einsatz', 4, 'zwei Takte vor C', true],
       ['story.probe.einsatz', 5, 'die Souffleuse', true],
     ]
