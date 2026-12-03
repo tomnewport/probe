@@ -33,8 +33,10 @@ export async function keepVideo(url: string, signal?: AbortSignal, onProgress?: 
     }
   }
   // A failed save stops the count, so no second download keeps running and no progress follows it.
+  // Cancelling an already-errored stream (an aborted download) rejects, so those rejections are ignored.
   const save = cache.put(url, response).catch((error: unknown) => {
-    void counted.cancel()
+    counted.cancel().catch(() => {})
+    if (response.body && !response.body.locked) response.body.cancel().catch(() => {})
     throw error
   })
   await Promise.all([save, count()])

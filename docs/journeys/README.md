@@ -16,7 +16,7 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | J2 | Moving phones: export progress, import it on a new device, carry on where they left off | Stub |
 | J3 | Before a rehearsal: download a track's audio pack on Wi-Fi, then practise it in airplane mode with audio | Stub |
 | J4 | Finishing a track: the last lesson of Ankommen, the track at 100% in the Syllabus, and the next track offered | Stub |
-| J5 | A whole course week: daily goals alternating lessons and listening drills, with reviews building up | Stub |
+| [J5](j5-course-week.md) | A course week with days skipped: the 5-day plan of daily goals alternating lessons and listening drills, retros of days practised, and re-planning with no penalty | Spec and test. Reviews building up over the week not yet covered |
 | J6 | Looking a word up mid-rehearsal: Phrasebook search, hear it, add it to reviews, see it come due | Stub |
 | J7 | Score drill: Find the place on an excerpt, at phone size, with keyboard only | Stub |
 | J8 | An app update arrives mid-lesson: the reload prompt waits until the lesson ends | Stub |
