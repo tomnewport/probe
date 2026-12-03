@@ -22,6 +22,8 @@ export interface MediaEnv {
     serviceWorker?: { controller?: unknown }
   }
   fetch?: (url: string, init?: RequestInit & { priority?: 'high' | 'low' | 'auto' }) => Promise<Response>
+  /** Makes and revokes `blob:` URLs (defaults to `URL.createObjectURL` / `URL.revokeObjectURL`). */
+  objectUrls?: { create(blob: Blob): string; revoke(url: string): void }
 }
 
 const browserEnv = (): MediaEnv => ({
@@ -29,6 +31,7 @@ const browserEnv = (): MediaEnv => ({
   caches: globalThis.caches,
   navigator: globalThis.navigator as MediaEnv['navigator'],
   fetch: globalThis.fetch?.bind(globalThis),
+  objectUrls: { create: (blob) => URL.createObjectURL(blob), revoke: (url) => URL.revokeObjectURL(url) },
 })
 
 const withDefaults = (env: MediaEnv = {}) => ({ ...browserEnv(), manifest: mediaManifest, ...env })
@@ -85,11 +88,18 @@ export function lessonMedia(_lesson: Pick<Lesson, 'id'>, opts: LessonMediaOption
   }
 }
 
+/**
+ * Added to a scene video's URL when it is played from the network: the service worker's routes
+ * don't match it (they match the bare content-hashed name), so the browser streams it directly.
+ * See `resolveMedia`.
+ */
+export const NETWORK_ONLY_QUERY = '?stream'
+
 /** At most this many prefetch requests run at once. */
 export const PREFETCH_CONCURRENCY = 2
 
 /**
- * Warms the media cache with `ids` at low priority, two requests at a time. Call it once the
+ * Warms the media cache with `ids` (each asset and its poster) at low priority, two requests at a time. Call it once the
  * first exercise has rendered. Skipped when offline or when Save-Data is on; assets already
  * cached are not fetched again, and failures are silent. With a service worker in control the
  * request goes through its `probe-media` route, which stores it; without one, the response is
@@ -101,7 +111,7 @@ export async function prefetchMedia(ids: readonly string[], env?: MediaEnv): Pro
   const byId = new Map(manifest.entries.map((e) => [e.id, e]))
   const urls = [...new Set(ids.flatMap((id) => {
     const e = byId.get(id)
-    return e ? [mediaUrl(e.src, base)] : []
+    return e ? [mediaUrl(e.src, base), mediaUrl(e.poster, base)] : []
   }))]
   const controlled = Boolean(navigator?.serviceWorker?.controller)
   const warm = async (url: string) => {
@@ -122,31 +132,69 @@ export async function prefetchMedia(ids: readonly string[], env?: MediaEnv): Pro
   await Promise.all(Array.from({ length: Math.min(PREFETCH_CONCURRENCY, queue.length) }, worker))
 }
 
-/** A playable asset: its manifest entry and absolute-to-base URLs. */
+/** A playable asset: its manifest entry and the URLs to give the element. */
 export interface ResolvedMedia {
   entry: MediaEntry
+  /** For a scene, a `blob:` URL when the video is cached (see `resolveMedia`); otherwise a URL against the app base. */
   src: string
-  poster: string
+  /** The poster's URL, or null when offline and it isn't cached (then show frame 0 of the sprite sheet, or nothing). */
+  poster: string | null
+  /** Frees the `blob:` URL, if any. Call it when the element is done with `src`; safe to call more than once. */
+  release(): void
 }
 
 /**
- * The asset to show for `id`, from the cache or the network: its URL if it is cached or the
+ * The asset to show for `id`, from the cache or the network: the asset if it is cached or the
  * device is online. Otherwise null for a reaction, and the precached fallback scene for a scene.
  * Only the cache is consulted, never the network, so callers don't wait on it.
+ *
+ * A scene's video never goes through the service worker's range handling, so it plays on Safari
+ * (which only plays video answered with `206` ranges) and never mixes network and cache-built
+ * ranges in one load (which Chromium rejects, see #142):
+ * - cached (in `probe-media`, or the precached fallback scene, whose precache route has no range
+ *   support): `src` is a `blob:` URL of the cached copy, which every browser can seek in. Call
+ *   `release()` when done with it.
+ * - not cached (online): `src` is the network URL plus `NETWORK_ONLY_QUERY`, which no service
+ *   worker route matches, so a prefetch that finishes mid-play can't switch the load to the cache.
  */
 export async function resolveMedia(id: string, env?: MediaEnv): Promise<ResolvedMedia | null> {
-  const { base, manifest, caches, navigator } = withDefaults(env)
+  const { base, manifest, caches, navigator, objectUrls } = withDefaults(env)
   const entry = manifest.entries.find((e) => e.id === id)
   if (!entry) return null
-  const resolved = (e: MediaEntry): ResolvedMedia => ({ entry: e, src: mediaUrl(e.src, base), poster: mediaUrl(e.poster, base) })
-  const cached = async (url: string) => {
+  const match = async (url: string) => {
     try {
-      return Boolean(await caches?.match(url))
+      return (await caches?.match(url)) ?? undefined
     } catch {
-      return false
+      return undefined
     }
   }
-  if (navigator?.onLine !== false || (await cached(mediaUrl(entry.src, base)))) return resolved(entry)
+  const online = navigator?.onLine !== false
+  const resolved = async (e: MediaEntry, cachedSrc?: Response): Promise<ResolvedMedia> => {
+    const src = mediaUrl(e.src, base)
+    const poster = mediaUrl(e.poster, base)
+    const posterUrl = online || (await match(poster)) ? poster : null
+    const plain = { entry: e, poster: posterUrl, release: () => undefined }
+    if (e.family !== 'scene') return { ...plain, src }
+    const cachedVideo = cachedSrc ?? (await match(src))
+    if (cachedVideo && objectUrls) {
+      try {
+        let blobUrl: string | undefined = objectUrls.create(await cachedVideo.blob())
+        return {
+          ...plain,
+          src: blobUrl,
+          release: () => {
+            if (blobUrl) objectUrls.revoke(blobUrl)
+            blobUrl = undefined
+          },
+        }
+      } catch {
+        // An unreadable cached copy: use the network URL instead.
+      }
+    }
+    return { ...plain, src: `${src}${NETWORK_ONLY_QUERY}` }
+  }
+  const cachedSrc = await match(mediaUrl(entry.src, base))
+  if (online || cachedSrc) return resolved(entry, cachedSrc)
   if (entry.family === 'reaction') return null
   const fallback = manifest.entries.find((e) => e.id === manifest.fallbackScene)
   return fallback ? resolved(fallback) : null

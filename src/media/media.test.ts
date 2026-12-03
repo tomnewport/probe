@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { MEDIA_CACHE, type MediaManifest, type ReactionEntry, type SceneEntry } from './manifest'
-import { createLessonMediaService, lessonMedia, mediaManifest, prefetchMedia, resolveMedia, type MediaEnv } from './media'
+import { createLessonMediaService, lessonMedia, mediaManifest, NETWORK_ONLY_QUERY, prefetchMedia, resolveMedia, type MediaEnv } from './media'
 
 const reaction = (characterId: string, intent: ReactionEntry['intent']): ReactionEntry => ({
   id: `reaction-${characterId}-${intent}`,
@@ -107,8 +107,10 @@ function fakeCaches(cached: string[] = []) {
 describe('prefetchMedia', () => {
   const ids = [...intents.map((i) => `reaction-karl-${i}`), 'stage-door']
   const urlOf = (id: string) => `/probe/${manifest.entries.find((e) => e.id === id)!.src}`
+  const posterOf = (id: string) => `/probe/${manifest.entries.find((e) => e.id === id)!.poster}`
+  const allUrls = ids.flatMap((id) => [urlOf(id), posterOf(id)])
 
-  it('fetches every uncached asset at low priority, at most two at once, and stores it', async () => {
+  it('fetches every uncached asset and poster at low priority, at most two at once, and stores it', async () => {
     const { caches, put } = fakeCaches([urlOf('reaction-karl-approval')])
     let inFlight = 0
     let peak = 0
@@ -120,22 +122,24 @@ describe('prefetchMedia', () => {
     })
     await prefetchMedia(ids, { base: '/probe/', manifest, caches, fetch, navigator: { onLine: true } })
     expect(peak).toBe(2)
-    expect(fetch).toHaveBeenCalledTimes(ids.length - 1)
+    expect(fetch).toHaveBeenCalledTimes(allUrls.length - 1)
     expect(fetch.mock.calls.map((c) => c[0])).not.toContain(urlOf('reaction-karl-approval'))
+    expect(fetch.mock.calls.map((c) => c[0])).toContain(posterOf('reaction-karl-approval'))
+    expect(fetch.mock.calls.map((c) => c[0])).toContain(posterOf('stage-door'))
     for (const [, init] of fetch.mock.calls) expect(init?.priority).toBe('low')
-    expect(put.mock.calls.map((c) => c[0]).sort()).toEqual(ids.slice(1).map(urlOf).sort())
+    expect(put.mock.calls.map((c) => c[0]).sort()).toEqual(allUrls.filter((u) => u !== urlOf('reaction-karl-approval')).sort())
   })
 
   it('stores in the media cache, and leaves storing to the service worker when one is in control', async () => {
     const own = fakeCaches()
     await prefetchMedia(['stage-door'], { manifest, caches: own.caches, fetch: async () => new Response('v'), navigator: {} })
     expect(own.open).toHaveBeenCalledWith(MEDIA_CACHE)
-    expect(own.put).toHaveBeenCalledOnce()
+    expect(own.put).toHaveBeenCalledTimes(2)
 
     const sw = fakeCaches()
     const fetch = vi.fn(async () => new Response('v'))
     await prefetchMedia(['stage-door'], { manifest, caches: sw.caches, fetch, navigator: { serviceWorker: { controller: {} } } })
-    expect(fetch).toHaveBeenCalledOnce()
+    expect(fetch).toHaveBeenCalledTimes(2)
     expect(sw.put).not.toHaveBeenCalled()
   })
 
@@ -155,37 +159,84 @@ describe('prefetchMedia', () => {
       return new Response('v')
     })
     await expect(prefetchMedia([...ids, 'unknown-id'], { manifest, caches, fetch, navigator: {} })).resolves.toBeUndefined()
-    expect(fetch).toHaveBeenCalledTimes(ids.length)
-    expect(put).toHaveBeenCalledTimes(ids.length - 3)
+    expect(fetch).toHaveBeenCalledTimes(allUrls.length)
+    // The approval sheet throws (its poster is fine); the teaching and signature sheets and posters fail.
+    expect(put).toHaveBeenCalledTimes(allUrls.length - 5)
   })
 })
 
 describe('resolveMedia', () => {
-  const env = (onLine: boolean, cached: string[] = []): MediaEnv => ({ base: '/', manifest, caches: fakeCaches(cached).caches, navigator: { onLine } })
+  /** Fake `blob:` URLs, recording what was revoked. */
+  const fakeObjectUrls = () => {
+    let n = 0
+    const revoked: string[] = []
+    return { revoked, create: vi.fn((_blob: Blob) => `blob:test/${++n}`), revoke: vi.fn((url: string) => void revoked.push(url)) }
+  }
+  const env = (onLine: boolean, cached: string[] = [], objectUrls = fakeObjectUrls()): MediaEnv => ({
+    base: '/',
+    manifest,
+    caches: fakeCaches(cached).caches,
+    navigator: { onLine },
+    objectUrls,
+  })
+  const teaching = ['/media/reaction-karl-teaching.0000abcd.webp', '/media/reaction-karl-teaching-poster.0000abcd.webp']
 
-  it('returns the URLs when online, cached or not', async () => {
-    expect(await resolveMedia('reaction-karl-teaching', env(true))).toEqual({
-      entry: manifest.entries.find((e) => e.id === 'reaction-karl-teaching'),
-      src: '/media/reaction-karl-teaching.0000abcd.webp',
-      poster: '/media/reaction-karl-teaching-poster.0000abcd.webp',
-    })
-    expect((await resolveMedia('stage-door', env(true)))?.src).toBe('/media/stage-door.0000abcd.mp4')
+  it('returns a reaction’s URLs when online, cached or not', async () => {
+    for (const cached of [[], teaching]) {
+      const media = await resolveMedia('reaction-karl-teaching', env(true, cached))
+      expect(media).toMatchObject({
+        entry: manifest.entries.find((e) => e.id === 'reaction-karl-teaching'),
+        src: '/media/reaction-karl-teaching.0000abcd.webp',
+        poster: '/media/reaction-karl-teaching-poster.0000abcd.webp',
+      })
+      expect(() => media!.release()).not.toThrow()
+    }
   })
 
-  it('offline, returns a cached asset', async () => {
-    expect((await resolveMedia('reaction-karl-teaching', env(false, ['/media/reaction-karl-teaching.0000abcd.webp'])))?.entry.id).toBe('reaction-karl-teaching')
-    expect((await resolveMedia('stage-door', env(false, ['/media/stage-door.0000abcd.mp4'])))?.entry.id).toBe('stage-door')
+  it('plays an uncached scene from the network past the service worker, so no load mixes network and cached ranges', async () => {
+    const objectUrls = fakeObjectUrls()
+    const media = await resolveMedia('stage-door', env(true, [], objectUrls))
+    expect(media?.src).toBe(`/media/stage-door.0000abcd.mp4${NETWORK_ONLY_QUERY}`)
+    expect(media?.poster).toBe('/media/stage-door-poster.0000abcd.webp')
+    expect(objectUrls.create).not.toHaveBeenCalled()
   })
 
-  it('offline and uncached: nothing for a reaction, the fallback scene for a scene', async () => {
+  it('plays a cached scene from a blob: URL (Safari needs ranges), online or offline, and release() revokes it once', async () => {
+    for (const onLine of [true, false]) {
+      const objectUrls = fakeObjectUrls()
+      const media = (await resolveMedia('stage-door', env(onLine, ['/media/stage-door.0000abcd.mp4', '/media/stage-door-poster.0000abcd.webp'], objectUrls)))!
+      expect(media.entry.id).toBe('stage-door')
+      expect(media.src).toBe('blob:test/1')
+      expect(objectUrls.create.mock.calls[0][0]).toBeInstanceOf(Blob)
+      expect(media.poster).toBe('/media/stage-door-poster.0000abcd.webp')
+      media.release()
+      media.release()
+      expect(objectUrls.revoked).toEqual(['blob:test/1'])
+    }
+  })
+
+  it('offline, returns a cached reaction, without its poster if that isn’t cached', async () => {
+    expect(await resolveMedia('reaction-karl-teaching', env(false, teaching))).toMatchObject({ entry: { id: 'reaction-karl-teaching' }, poster: teaching[1] })
+    expect(await resolveMedia('reaction-karl-teaching', env(false, [teaching[0]]))).toMatchObject({ src: teaching[0], poster: null })
+  })
+
+  it('offline and uncached: nothing for a reaction, the precached fallback scene as a blob: URL for a scene', async () => {
     expect(await resolveMedia('reaction-karl-teaching', env(false))).toBeNull()
-    expect(await resolveMedia('stage-door', env(false))).toMatchObject({ entry: { id: 'balcony' }, src: '/media/balcony.0000abcd.mp4' })
+    const fallback = await resolveMedia('stage-door', env(false, ['/media/balcony.0000abcd.mp4', '/media/balcony-poster.0000abcd.webp']))
+    expect(fallback).toMatchObject({ entry: { id: 'balcony' }, src: 'blob:test/1', poster: '/media/balcony-poster.0000abcd.webp' })
     expect(await resolveMedia('unknown', env(true))).toBeNull()
+  })
+
+  it('reads a real cached Response into a blob with the default object URLs', async () => {
+    const caches = { match: async () => new Response(new Uint8Array([1, 2, 3])), open: async () => ({}) } as unknown as MediaEnv['caches']
+    const media = (await resolveMedia('stage-door', { base: '/', manifest, caches, navigator: { onLine: false } }))!
+    expect(media.src).toMatch(/^blob:/)
+    media.release()
   })
 
   it('treats a failing or missing cache as uncached', async () => {
     const broken = { match: () => Promise.reject(new Error('denied')), open: () => Promise.reject(new Error('denied')) } as unknown as MediaEnv['caches']
     expect(await resolveMedia('reaction-karl-teaching', { manifest, caches: broken, navigator: { onLine: false } })).toBeNull()
-    expect((await resolveMedia('stage-door', { manifest, caches: undefined, navigator: { onLine: false } }))?.entry.id).toBe('balcony')
+    expect(await resolveMedia('stage-door', { manifest, caches: undefined, navigator: { onLine: false } })).toMatchObject({ entry: { id: 'balcony' }, poster: null })
   })
 })

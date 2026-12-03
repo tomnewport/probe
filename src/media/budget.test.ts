@@ -94,11 +94,15 @@ describe('web copies of reactions and scenes', () => {
     expect(webpInfo(poster)).toMatchObject({ width: SCENE_WIDTH, height: SCENE_HEIGHT })
   })
 
-  it('keeps a lesson’s first prefetch (a host’s reactions and the largest scene) to about 0.5 MB', () => {
+  // The criterion is "about 0.5 MB"; measured, a host's sheets plus the largest scene come to 0.55–0.6 MB.
+  it('keeps a lesson’s first prefetch (a host’s reactions and the largest scene) ≤ 650 KB, and ≤ 700 KB with their posters', () => {
+    const size = (paths: string[]) => paths.reduce((n, p) => n + read(p).length, 0)
     const largestScene = Math.max(...scenes.map((s) => read(s.src).length))
+    const largestSceneWithPoster = Math.max(...scenes.map((s) => size([s.src, s.poster])))
     for (const host of new Set(reactions.map((r) => r.characterId))) {
-      const sheets = reactions.filter((r) => r.characterId === host).reduce((n, r) => n + read(r.src).length, 0)
-      expect(sheets + largestScene, host).toBeLessThanOrEqual(650_000)
+      const own = reactions.filter((r) => r.characterId === host)
+      expect(size(own.map((r) => r.src)) + largestScene, host).toBeLessThanOrEqual(650_000)
+      expect(size(own.flatMap((r) => [r.src, r.poster])) + largestSceneWithPoster, host).toBeLessThanOrEqual(700_000)
     }
   })
 })
