@@ -136,7 +136,9 @@ The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus,
 
 ## Syllabus
 
-`src/syllabus/` renders the Syllabus screen from `content/bundle.json` and the learner's progress records (keyed by lesson id), so new tracks need no UI change. `#/syllabus` lists every track with lessons done / total and the overall percentage (completed lessons over all lessons); `#/syllabus/<track id>` lists a track's lessons; `#/syllabus/<lesson id>` opens a lesson, records it as started and marks a lesson active.
+`src/syllabus/` renders the Syllabus screen from `content/bundle.json` and the learner's progress records (keyed by lesson id), so new tracks need no UI change. `#/syllabus` lists every track with lessons done / total and the overall percentage (completed lessons over all playable lessons); `#/syllabus/<track id>` lists a track's lessons; `#/syllabus/<lesson id>` opens a lesson, records it as started and marks a lesson active.
+
+- **Playable lessons:** `isPlayable()` (`src/learn/playable.ts`) is the one place that says which lesson types have a player (vocab, grammar and conversation; stories wait for the story reader, #32). Lessons without one are listed as "Coming soon" (opening one says so), are left out of the done / total counts and percentages (so finishing every playable lesson in a track shows 100%, with "N more lessons coming soon" beside it), are skipped by the next lesson on Today and the checkpoint, and are never counted by a daily goal.
 
 ### Playing a lesson
 
@@ -155,10 +157,10 @@ New versions are not activated automatically: the app shows a "Reload" prompt so
 
 `src/today/` renders the Today screen each time it is shown: progress on today's goal and tomorrow's, then one card each for the next Learn lesson, a Speed drill and the reviews due. `planToday()` (`src/today/plan.ts`) works the plan out from the content bundle, the progress records, `dueCount()`, the daily minutes and today's listening answers, taking the time as an argument.
 
-- The goal rotates daily (`src/today/goals.ts`): days alternate, by local calendar date, between a number of Learn lessons and a number of listening drills, so tomorrow's goal (shown under today's) is the alternative. On a lessons day, if a started track's remaining lessons fit in the day and fill at least half of it, the goal is "Finish <track>" instead. A lessons goal never asks for more lessons than the course has left. Clearing the reviews due is part of every day's goal. The goal is fixed from progress at the start of the day, so it doesn't change while the learner works through it.
+- The goal rotates daily (`src/today/goals.ts`): days alternate, by local calendar date, between a number of Learn lessons and a number of listening drills, so tomorrow's goal (shown under today's) is the alternative. On a lessons day, if a started track's remaining lessons fit in the day and fill at least half of it, the goal is "Finish <track>" instead. A lessons goal never asks for more lessons than the course has left to play, and "Finish <track>" counts only the track's playable lessons. Clearing the reviews due is part of every day's goal. The goal is fixed from progress at the start of the day, so it doesn't change while the learner works through it.
 - Goals are sized to the daily minutes setting (`dailyMinutes`, chosen in Settings: 15, 30, 45 or 60; default 30, the low end of the 30–60 min/day target), at `LESSON_MINUTES` (4) per lesson and `LISTENING_DRILL_MINUTES` (3) per drill, at least one. A lesson counts when its `completedAt` falls on today (local time); a listening drill is every `LISTENING_DRILL_ANSWERS` (10) listening answers (attempts with `exerciseType: 'listening'`) today.
-- The Learn card offers the first lesson in course order (track order, then lesson order) that isn't completed, and starts or continues it in one tap through `#/syllabus/<lesson id>`.
-- The Speed drill card offers one Speed drill, picked at random from those the bundle can play and kept for the rest of the day (seeded by the date, like the bonus game), playable in one tap, plus All drills (the Speed screen). Review sessions aren't built yet, so that card says so instead of offering a start; the review count is real.
+- The Learn card offers the first playable lesson in course order (track order, then lesson order) that isn't completed, and starts or continues it in one tap through `#/syllabus/<lesson id>`.
+- The Speed drill card offers one Speed drill, picked at random from those the bundle can play and kept for the rest of the day (seeded by the date, like the bonus game), playable in one tap, plus All drills (the Speed screen). The Reviews card shows how many reviews are due and, when any are, starts a review session (`#/reviews`) in one tap.
 - Once the goal is reached, a Bonus game card offers a minigame picked at random, kept for the rest of the day.
 
 ## Typed answers

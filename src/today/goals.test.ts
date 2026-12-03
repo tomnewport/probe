@@ -121,6 +121,39 @@ describe('goalForDay', () => {
     expect(goalForDay(small, ids(), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 3 })
   })
 
+  it('counts only playable lessons, so no goal asks for a lesson that has no player', () => {
+    // Track a: 4 vocab lessons then a story; track b: 2 vocab lessons and a score lesson.
+    const unplayable: Pick<ContentBundle, 'tracks' | 'lessons'> = {
+      tracks: [
+        { id: 'a', title: 'Ankommen', lessonIds: ['a.1', 'a.2', 'a.3', 'a.4', 'a.story'] },
+        { id: 'b', title: 'Probe', lessonIds: ['b.1', 'b.2', 'b.score'] },
+      ],
+      lessons: [
+        ...lessons('a', 4),
+        { id: 'a.story', title: 'Story', type: 'story', itemIds: ['x'] },
+        ...lessons('b', 2),
+        { id: 'b.score', title: 'Score', type: 'score', itemIds: ['x'] },
+      ],
+    }
+    // 6 playable lessons in all, under the 7 that fit in 30 minutes.
+    expect(goalForDay(unplayable, ids(), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 6 })
+    // "Finish Ankommen" asks for its 3 playable lessons left, not the story.
+    expect(goalForDay(unplayable, ids('a.1'), 15, LESSONS_DAY)).toEqual({
+      kind: 'module',
+      target: 3,
+      track: { id: 'a', title: 'Ankommen' },
+    })
+    // Ankommen's playable lessons done: it is finished, so Probe is the goal.
+    expect(goalForDay(unplayable, ids('a.1', 'a.2', 'a.3', 'a.4'), 30, LESSONS_DAY)).toEqual({ kind: 'lessons', target: 2 })
+    expect(goalForDay(unplayable, ids('a.1', 'a.2', 'a.3', 'a.4', 'b.1'), 30, LESSONS_DAY)).toMatchObject({
+      kind: 'module',
+      target: 1,
+      track: { id: 'b' },
+    })
+    // Every playable lesson done: back to listening rather than a goal that can't be met.
+    expect(goalForDay(unplayable, ids('a.1', 'a.2', 'a.3', 'a.4', 'b.1', 'b.2'), 30, LESSONS_DAY).kind).toBe('listening')
+  })
+
   it('falls back to listening once every lesson is done', () => {
     const all = ids(...content.lessons.map((l) => l.id))
     expect(goalForDay(content, all, 30, LESSONS_DAY)).toEqual({ kind: 'listening', target: 10 })
