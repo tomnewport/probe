@@ -1,0 +1,974 @@
+{
+  "fallbackScene": "balcony-klose-berger-001",
+  "entries": [
+    {
+      "id": "reaction-frau-klose-approval-001",
+      "family": "reaction",
+      "characterId": "frau-klose",
+      "intent": "approval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Frau Klose: A small bounce or nod into a held thumbs-up.",
+      "src": "media/reaction-frau-klose-approval-001.c63e92a7.webp",
+      "poster": "media/reaction-frau-klose-approval-001-poster.3b88e400.webp"
+    },
+    {
+      "id": "reaction-klose-disapproval-001",
+      "family": "reaction",
+      "characterId": "frau-klose",
+      "intent": "disapproval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Frau Klose: Klose raises an eyebrow, makes a restrained head/body shift and holds a dry sideways glance.",
+      "src": "media/reaction-klose-disapproval-001.5df6a56a.webp",
+      "poster": "media/reaction-klose-disapproval-001-poster.fad70d5c.webp"
+    },
+    {
+      "id": "reaction-frau-klose-time-ticking-001",
+      "family": "reaction",
+      "characterId": "frau-klose",
+      "intent": "time_ticking",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Frau Klose: Wrist-directed finger movements with small foot or weight beats.",
+      "src": "media/reaction-frau-klose-time-ticking-001.d555c2c9.webp",
+      "poster": "media/reaction-frau-klose-time-ticking-001-poster.237da8d3.webp"
+    },
+    {
+      "id": "reaction-frau-klose-teaching-001",
+      "family": "reaction",
+      "characterId": "frau-klose",
+      "intent": "teaching",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Frau Klose: A small gesture toward the viewer’s upper-left teaching space.",
+      "src": "media/reaction-frau-klose-teaching-001.a8a545ba.webp",
+      "poster": "media/reaction-frau-klose-teaching-001-poster.0823c23d.webp"
+    },
+    {
+      "id": "reaction-frau-klose-signature-001",
+      "family": "reaction",
+      "characterId": "frau-klose",
+      "intent": "signature",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Frau Klose: With a tiny shoulder sway, she raises her opera glasses to her eyes, inspects for a moment, lowers them and lifts one critical eyebrow. Her movement is restrained and dryly funny.",
+      "src": "media/reaction-frau-klose-signature-001.6eed9d3c.webp",
+      "poster": "media/reaction-frau-klose-signature-001-poster.1ddeb332.webp"
+    },
+    {
+      "id": "reaction-herr-berger-approval-001",
+      "family": "reaction",
+      "characterId": "herr-berger",
+      "intent": "approval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Herr Berger: A small bounce or nod into a held thumbs-up.",
+      "src": "media/reaction-herr-berger-approval-001.c3099beb.webp",
+      "poster": "media/reaction-herr-berger-approval-001-poster.7d8f95fb.webp"
+    },
+    {
+      "id": "reaction-herr-berger-disapproval-001",
+      "family": "reaction",
+      "characterId": "herr-berger",
+      "intent": "disapproval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Herr Berger: A restrained head/brow movement and a free-hand try-again gesture.",
+      "src": "media/reaction-herr-berger-disapproval-001.a6a95752.webp",
+      "poster": "media/reaction-herr-berger-disapproval-001-poster.5699aa09.webp"
+    },
+    {
+      "id": "reaction-herr-berger-time-ticking-001",
+      "family": "reaction",
+      "characterId": "herr-berger",
+      "intent": "time_ticking",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Herr Berger: Wrist-directed finger movements with small foot or weight beats.",
+      "src": "media/reaction-herr-berger-time-ticking-001.a85bff2e.webp",
+      "poster": "media/reaction-herr-berger-time-ticking-001-poster.28fc7830.webp"
+    },
+    {
+      "id": "reaction-herr-berger-teaching-001",
+      "family": "reaction",
+      "characterId": "herr-berger",
+      "intent": "teaching",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Herr Berger: A small gesture toward the viewer’s upper-left teaching space.",
+      "src": "media/reaction-herr-berger-teaching-001.673a641d.webp",
+      "poster": "media/reaction-herr-berger-teaching-001-poster.46c6d24c.webp"
+    },
+    {
+      "id": "reaction-herr-berger-signature-002",
+      "family": "reaction",
+      "characterId": "herr-berger",
+      "intent": "signature",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Herr Berger: Two restrained claps and weight shifts, with the mouth remaining hidden behind the moustache.",
+      "src": "media/reaction-herr-berger-signature-002.3c383cfa.webp",
+      "poster": "media/reaction-herr-berger-signature-002-poster.176d9da1.webp"
+    },
+    {
+      "id": "reaction-alex-approval-001",
+      "family": "reaction",
+      "characterId": "alex",
+      "intent": "approval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Alex: A compact body bounce into two small thumbs-up gestures.",
+      "src": "media/reaction-alex-approval-001.78bc7eae.webp",
+      "poster": "media/reaction-alex-approval-001-poster.23bffeb1.webp"
+    },
+    {
+      "id": "reaction-alex-disapproval-001",
+      "family": "reaction",
+      "characterId": "alex",
+      "intent": "disapproval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Alex: A restrained head/brow movement and a free-hand try-again gesture.",
+      "src": "media/reaction-alex-disapproval-001.063be7b1.webp",
+      "poster": "media/reaction-alex-disapproval-001-poster.97c9a325.webp"
+    },
+    {
+      "id": "reaction-alex-time-ticking-001",
+      "family": "reaction",
+      "characterId": "alex",
+      "intent": "time_ticking",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Alex: Wrist-directed finger movements with small foot or weight beats.",
+      "src": "media/reaction-alex-time-ticking-001.e19baa34.webp",
+      "poster": "media/reaction-alex-time-ticking-001-poster.60a29494.webp"
+    },
+    {
+      "id": "reaction-alex-teaching-001",
+      "family": "reaction",
+      "characterId": "alex",
+      "intent": "teaching",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Alex: A small gesture toward the viewer’s upper-left teaching space.",
+      "src": "media/reaction-alex-teaching-001.c383e570.webp",
+      "poster": "media/reaction-alex-teaching-001-poster.c29701f6.webp"
+    },
+    {
+      "id": "reaction-alex-signature-001",
+      "family": "reaction",
+      "characterId": "alex",
+      "intent": "signature",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Alex: Beside one big simple stage-control switch, they flip the switch decisively; its small indicator lights and they spring up in a short satisfied hop before settling.",
+      "src": "media/reaction-alex-signature-001.c70c9310.webp",
+      "poster": "media/reaction-alex-signature-001-poster.c313e03e.webp"
+    },
+    {
+      "id": "reaction-vera-approval-001",
+      "family": "reaction",
+      "characterId": "maestra-vera",
+      "intent": "approval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Maestra Vera: Vera bends, makes a small approving hop, lands and holds a clear thumbs-up.",
+      "src": "media/reaction-vera-approval-001.15872268.webp",
+      "poster": "media/reaction-vera-approval-001-poster.0f4b7569.webp"
+    },
+    {
+      "id": "reaction-maestra-vera-disapproval-001",
+      "family": "reaction",
+      "characterId": "maestra-vera",
+      "intent": "disapproval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Maestra Vera: A restrained head/brow movement and a free-hand try-again gesture.",
+      "src": "media/reaction-maestra-vera-disapproval-001.447320ea.webp",
+      "poster": "media/reaction-maestra-vera-disapproval-001-poster.a0296a96.webp"
+    },
+    {
+      "id": "reaction-maestra-vera-time-ticking-001",
+      "family": "reaction",
+      "characterId": "maestra-vera",
+      "intent": "time_ticking",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Maestra Vera: Wrist-directed finger movements with small foot or weight beats.",
+      "src": "media/reaction-maestra-vera-time-ticking-001.31e9a990.webp",
+      "poster": "media/reaction-maestra-vera-time-ticking-001-poster.b936aaac.webp"
+    },
+    {
+      "id": "reaction-maestra-vera-teaching-001",
+      "family": "reaction",
+      "characterId": "maestra-vera",
+      "intent": "teaching",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Maestra Vera: A small gesture toward the viewer’s upper-left teaching space.",
+      "src": "media/reaction-maestra-vera-teaching-001.6b943a84.webp",
+      "poster": "media/reaction-maestra-vera-teaching-001-poster.f2efe8e3.webp"
+    },
+    {
+      "id": "reaction-maestra-vera-signature-001",
+      "family": "reaction",
+      "characterId": "maestra-vera",
+      "intent": "signature",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Maestra Vera: She makes a buoyant conductor bounce, gives one clean baton upbeat and a decisive cut-off, then lands and settles in a poised stance.",
+      "src": "media/reaction-maestra-vera-signature-001.da1a54f6.webp",
+      "poster": "media/reaction-maestra-vera-signature-001-poster.e3246362.webp"
+    },
+    {
+      "id": "reaction-mira-approval-001",
+      "family": "reaction",
+      "characterId": "mira",
+      "intent": "approval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Mira: A small bounce or nod into a held thumbs-up.",
+      "src": "media/reaction-mira-approval-001.e8bfdc9b.webp",
+      "poster": "media/reaction-mira-approval-001-poster.55d9e4c2.webp"
+    },
+    {
+      "id": "reaction-mira-disapproval-001",
+      "family": "reaction",
+      "characterId": "mira",
+      "intent": "disapproval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Mira: A restrained head/brow movement and a free-hand try-again gesture.",
+      "src": "media/reaction-mira-disapproval-001.9cf1c7c7.webp",
+      "poster": "media/reaction-mira-disapproval-001-poster.0fe9dfc1.webp"
+    },
+    {
+      "id": "reaction-mira-time-ticking-001",
+      "family": "reaction",
+      "characterId": "mira",
+      "intent": "time_ticking",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Mira: Wrist-directed finger movements with small foot or weight beats.",
+      "src": "media/reaction-mira-time-ticking-001.d6104433.webp",
+      "poster": "media/reaction-mira-time-ticking-001-poster.9d408df4.webp"
+    },
+    {
+      "id": "reaction-mira-teaching-001",
+      "family": "reaction",
+      "characterId": "mira",
+      "intent": "teaching",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Mira: A small gesture toward the viewer’s upper-left teaching space.",
+      "src": "media/reaction-mira-teaching-001.3cad4b63.webp",
+      "poster": "media/reaction-mira-teaching-001-poster.a25628e4.webp"
+    },
+    {
+      "id": "reaction-mira-signature-001",
+      "family": "reaction",
+      "characterId": "mira",
+      "intent": "signature",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Mira: She bounces onto tiptoes, lifts her chest and opens into ONE sustained high operatic note, then settles with a pleased pose. Her scarf follows the upward bounce slightly.",
+      "src": "media/reaction-mira-signature-001.1178711e.webp",
+      "poster": "media/reaction-mira-signature-001-poster.a9052b7d.webp"
+    },
+    {
+      "id": "reaction-ben-approval-001",
+      "family": "reaction",
+      "characterId": "ben",
+      "intent": "approval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Ben: A small bounce or nod into a held thumbs-up.",
+      "src": "media/reaction-ben-approval-001.59279bf6.webp",
+      "poster": "media/reaction-ben-approval-001-poster.c815361c.webp"
+    },
+    {
+      "id": "reaction-ben-disapproval-001",
+      "family": "reaction",
+      "characterId": "ben",
+      "intent": "disapproval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Ben: A restrained head/brow movement and a free-hand try-again gesture.",
+      "src": "media/reaction-ben-disapproval-001.f21628ca.webp",
+      "poster": "media/reaction-ben-disapproval-001-poster.f71988ab.webp"
+    },
+    {
+      "id": "reaction-ben-time-ticking-001",
+      "family": "reaction",
+      "characterId": "ben",
+      "intent": "time_ticking",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Ben: Wrist-directed finger movements with small foot or weight beats.",
+      "src": "media/reaction-ben-time-ticking-001.b69c8f28.webp",
+      "poster": "media/reaction-ben-time-ticking-001-poster.6076f14c.webp"
+    },
+    {
+      "id": "reaction-ben-teaching-001",
+      "family": "reaction",
+      "characterId": "ben",
+      "intent": "teaching",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Ben: A small gesture toward the viewer’s upper-left teaching space.",
+      "src": "media/reaction-ben-teaching-001.dcc29420.webp",
+      "poster": "media/reaction-ben-teaching-001-poster.f61b83d0.webp"
+    },
+    {
+      "id": "reaction-ben-signature-002",
+      "family": "reaction",
+      "characterId": "ben",
+      "intent": "signature",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Ben: One rounded vowel opens, holds and closes; the figure returns to a closed-mouth final pose.",
+      "src": "media/reaction-ben-signature-002.ed7524f9.webp",
+      "poster": "media/reaction-ben-signature-002-poster.bbfafadf.webp"
+    },
+    {
+      "id": "reaction-nico-approval-001",
+      "family": "reaction",
+      "characterId": "nico",
+      "intent": "approval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Nico: A small bounce or nod into a held thumbs-up.",
+      "src": "media/reaction-nico-approval-001.35aecbf4.webp",
+      "poster": "media/reaction-nico-approval-001-poster.d02aeaf4.webp"
+    },
+    {
+      "id": "reaction-nico-disapproval-001",
+      "family": "reaction",
+      "characterId": "nico",
+      "intent": "disapproval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Nico: A restrained head/brow movement and a free-hand try-again gesture.",
+      "src": "media/reaction-nico-disapproval-001.e1d34a7c.webp",
+      "poster": "media/reaction-nico-disapproval-001-poster.3e12b265.webp"
+    },
+    {
+      "id": "reaction-nico-time-ticking-001",
+      "family": "reaction",
+      "characterId": "nico",
+      "intent": "time_ticking",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Nico: Wrist-directed finger movements with small foot or weight beats.",
+      "src": "media/reaction-nico-time-ticking-001.29692c6b.webp",
+      "poster": "media/reaction-nico-time-ticking-001-poster.dc2109d3.webp"
+    },
+    {
+      "id": "reaction-nico-teaching-001",
+      "family": "reaction",
+      "characterId": "nico",
+      "intent": "teaching",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Nico: Nico makes two small pencil/arm pointing movements toward viewer-upper-left and returns close to the starting teaching pose.",
+      "src": "media/reaction-nico-teaching-001.504cbb8c.webp",
+      "poster": "media/reaction-nico-teaching-001-poster.99125b86.webp"
+    },
+    {
+      "id": "reaction-nico-signature-002",
+      "family": "reaction",
+      "characterId": "nico",
+      "intent": "signature",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Nico: One small hop, a short controlled single-pencil flourish, and a closed-smile settle.",
+      "src": "media/reaction-nico-signature-002.2b1ca196.webp",
+      "poster": "media/reaction-nico-signature-002-poster.54473bec.webp"
+    },
+    {
+      "id": "reaction-ines-approval-001",
+      "family": "reaction",
+      "characterId": "ines",
+      "intent": "approval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Ines: A small bounce or nod into a held thumbs-up.",
+      "src": "media/reaction-ines-approval-001.4f1990ac.webp",
+      "poster": "media/reaction-ines-approval-001-poster.9a130f61.webp"
+    },
+    {
+      "id": "reaction-ines-disapproval-001",
+      "family": "reaction",
+      "characterId": "ines",
+      "intent": "disapproval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Ines: A restrained head/brow movement and a free-hand try-again gesture.",
+      "src": "media/reaction-ines-disapproval-001.9381588e.webp",
+      "poster": "media/reaction-ines-disapproval-001-poster.be03c546.webp"
+    },
+    {
+      "id": "reaction-ines-time-ticking-001",
+      "family": "reaction",
+      "characterId": "ines",
+      "intent": "time_ticking",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Ines: Ines points and taps at the cream band on her left wrist, with small foot/weight beats.",
+      "src": "media/reaction-ines-time-ticking-001.1b1b5e05.webp",
+      "poster": "media/reaction-ines-time-ticking-001-poster.f0f2fac5.webp"
+    },
+    {
+      "id": "reaction-ines-teaching-001",
+      "family": "reaction",
+      "characterId": "ines",
+      "intent": "teaching",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Ines: A small gesture toward the viewer’s upper-left teaching space.",
+      "src": "media/reaction-ines-teaching-001.c8f7be20.webp",
+      "poster": "media/reaction-ines-teaching-001-poster.acd5fa83.webp"
+    },
+    {
+      "id": "reaction-karl-disapproval-001",
+      "family": "reaction",
+      "characterId": "karl",
+      "intent": "disapproval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Karl: A restrained head/brow movement and a free-hand try-again gesture.",
+      "src": "media/reaction-karl-disapproval-001.5e364b94.webp",
+      "poster": "media/reaction-karl-disapproval-001-poster.e06221d3.webp"
+    },
+    {
+      "id": "reaction-karl-time-ticking-001",
+      "family": "reaction",
+      "characterId": "karl",
+      "intent": "time_ticking",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Karl: Wrist-directed finger movements with small foot or weight beats.",
+      "src": "media/reaction-karl-time-ticking-001.274d207e.webp",
+      "poster": "media/reaction-karl-time-ticking-001-poster.ccb09959.webp"
+    },
+    {
+      "id": "reaction-karl-teaching-001",
+      "family": "reaction",
+      "characterId": "karl",
+      "intent": "teaching",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Karl: A small gesture toward the viewer’s upper-left teaching space.",
+      "src": "media/reaction-karl-teaching-001.61e19b3f.webp",
+      "poster": "media/reaction-karl-teaching-001-poster.2937c6ab.webp"
+    },
+    {
+      "id": "reaction-karl-signature-001",
+      "family": "reaction",
+      "characterId": "karl",
+      "intent": "signature",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Karl: He gives one welcoming little bounce and swings his key ring once, then settles with a friendly head nod.",
+      "src": "media/reaction-karl-signature-001.a6cda563.webp",
+      "poster": "media/reaction-karl-signature-001-poster.244856f9.webp"
+    },
+    {
+      "id": "reaction-toni-approval-001",
+      "family": "reaction",
+      "characterId": "toni",
+      "intent": "approval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Toni: A small bounce or nod into a held thumbs-up.",
+      "src": "media/reaction-toni-approval-001.adbd60d3.webp",
+      "poster": "media/reaction-toni-approval-001-poster.cbd8f608.webp"
+    },
+    {
+      "id": "reaction-toni-disapproval-001",
+      "family": "reaction",
+      "characterId": "toni",
+      "intent": "disapproval",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Toni: A restrained head/brow movement and a free-hand try-again gesture.",
+      "src": "media/reaction-toni-disapproval-001.b88e7c0d.webp",
+      "poster": "media/reaction-toni-disapproval-001-poster.20d7e181.webp"
+    },
+    {
+      "id": "reaction-toni-time-ticking-001",
+      "family": "reaction",
+      "characterId": "toni",
+      "intent": "time_ticking",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Toni: Wrist-directed finger movements with small foot or weight beats.",
+      "src": "media/reaction-toni-time-ticking-001.66b0bade.webp",
+      "poster": "media/reaction-toni-time-ticking-001-poster.99a0c70d.webp"
+    },
+    {
+      "id": "reaction-toni-teaching-001",
+      "family": "reaction",
+      "characterId": "toni",
+      "intent": "teaching",
+      "loop": true,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Toni: A small gesture toward the viewer’s upper-left teaching space.",
+      "src": "media/reaction-toni-teaching-001.2268c194.webp",
+      "poster": "media/reaction-toni-teaching-001-poster.10626fb5.webp"
+    },
+    {
+      "id": "reaction-toni-signature-001",
+      "family": "reaction",
+      "characterId": "toni",
+      "intent": "signature",
+      "loop": false,
+      "frameCount": 12,
+      "fps": 12,
+      "sprite": {
+        "columns": 4,
+        "rows": 3,
+        "frameSize": 192
+      },
+      "alt": "Toni: She pops up playfully over the open score, turns ONE page, then peers knowingly over it and settles. Keep the score as the only large prop.",
+      "src": "media/reaction-toni-signature-001.802237b3.webp",
+      "poster": "media/reaction-toni-signature-001-poster.8ac17b29.webp"
+    },
+    {
+      "id": "rehearsal-vera-mira-001",
+      "family": "scene",
+      "characterIds": [
+        "maestra-vera",
+        "mira"
+      ],
+      "mood": "triumphant",
+      "loop": false,
+      "frameCount": 72,
+      "fps": 24,
+      "width": 960,
+      "height": 540,
+      "alt": "The perfect entrance: Vera sweeps the baton; Mira steps into the cue and gives a compact fist pump.",
+      "src": "media/rehearsal-vera-mira-001.c0120fdf.mp4",
+      "poster": "media/rehearsal-vera-mira-001-poster.b298097b.webp"
+    },
+    {
+      "id": "technical-alex-ines-001",
+      "family": "scene",
+      "characterIds": [
+        "alex",
+        "ines"
+      ],
+      "mood": "triumphant",
+      "loop": false,
+      "frameCount": 72,
+      "fps": 24,
+      "width": 960,
+      "height": 540,
+      "alt": "The cue lands: Alex operates the console and the spotlight brightens; Ines raises a clenched hand with a stern expression.",
+      "src": "media/technical-alex-ines-001.bcad5aed.mp4",
+      "poster": "media/technical-alex-ines-001-poster.c0daf467.webp"
+    },
+    {
+      "id": "dressing-room-toni-mira-001",
+      "family": "scene",
+      "characterIds": [
+        "toni",
+        "mira"
+      ],
+      "mood": "triumphant",
+      "loop": false,
+      "frameCount": 72,
+      "fps": 24,
+      "width": 960,
+      "height": 540,
+      "alt": "Found the missing score: Toni presents and opens the score; Mira relaxes and gives a thumbs-up.",
+      "src": "media/dressing-room-toni-mira-001.239cb3ef.mp4",
+      "poster": "media/dressing-room-toni-mira-001-poster.38dde383.webp"
+    },
+    {
+      "id": "stage-door-karl-vera-001",
+      "family": "scene",
+      "characterIds": [
+        "karl",
+        "maestra-vera"
+      ],
+      "mood": "triumphant",
+      "loop": false,
+      "frameCount": 72,
+      "fps": 24,
+      "width": 960,
+      "height": 540,
+      "alt": "The right key: Karl turns the key, opens the door and bounces; Vera responds with a thumbs-up.",
+      "src": "media/stage-door-karl-vera-001.c26d3ee6.mp4",
+      "poster": "media/stage-door-karl-vera-001-poster.cd58282f.webp"
+    },
+    {
+      "id": "balcony-klose-berger-001",
+      "family": "scene",
+      "characterIds": [
+        "frau-klose",
+        "herr-berger"
+      ],
+      "mood": "triumphant",
+      "loop": false,
+      "frameCount": 72,
+      "fps": 24,
+      "width": 960,
+      "height": 540,
+      "alt": "A rare seal of approval: Klose gives a small approving nod; Berger answers with a seated bounce and a thumbs-up.",
+      "src": "media/balcony-klose-berger-001.eb26568b.mp4",
+      "poster": "media/balcony-klose-berger-001-poster.238f8e81.webp"
+    },
+    {
+      "id": "performance-ben-frau-klose-002",
+      "family": "scene",
+      "characterIds": [
+        "ben",
+        "frau-klose"
+      ],
+      "mood": "comedic",
+      "loop": false,
+      "frameCount": 72,
+      "fps": 24,
+      "width": 960,
+      "height": 540,
+      "alt": "The magnificent bow: Ben makes a grand bow with the crown held out; Klose gives a small dry eyebrow/head response.",
+      "src": "media/performance-ben-frau-klose-002.94c2625d.mp4",
+      "poster": "media/performance-ben-frau-klose-002-poster.3ab9b473.webp"
+    },
+    {
+      "id": "meeting-nico-ines-001",
+      "family": "scene",
+      "characterIds": [
+        "nico",
+        "ines"
+      ],
+      "mood": "comedic",
+      "loop": false,
+      "frameCount": 72,
+      "fps": 24,
+      "width": 960,
+      "height": 540,
+      "alt": "A very small staging plan: Nico unfurls a staging scroll; Ines checks and taps her watch before returning to the clipboard.",
+      "src": "media/meeting-nico-ines-001.1871612c.mp4",
+      "poster": "media/meeting-nico-ines-001-poster.8a0d5436.webp"
+    },
+    {
+      "id": "dinner-berger-karl-001",
+      "family": "scene",
+      "characterIds": [
+        "herr-berger",
+        "karl"
+      ],
+      "mood": "comedic",
+      "loop": false,
+      "frameCount": 72,
+      "fps": 24,
+      "width": 960,
+      "height": 540,
+      "alt": "A modest toast: Berger raises his enormous stein; Karl calmly answers with a tiny espresso cup.",
+      "src": "media/dinner-berger-karl-001.3464da17.mp4",
+      "poster": "media/dinner-berger-karl-001-poster.8593c84b.webp"
+    },
+    {
+      "id": "prompt-desk-alex-toni-001",
+      "family": "scene",
+      "characterIds": [
+        "alex",
+        "toni"
+      ],
+      "mood": "comedic",
+      "loop": false,
+      "frameCount": 72,
+      "fps": 24,
+      "width": 960,
+      "height": 540,
+      "alt": "A little more reading light: Alex activates the reading light; Toni squints and shades her forehead with a hand over the open score.",
+      "src": "media/prompt-desk-alex-toni-001.e6eeb242.mp4",
+      "poster": "media/prompt-desk-alex-toni-001-poster.efa38316.webp"
+    }
+  ]
+}
