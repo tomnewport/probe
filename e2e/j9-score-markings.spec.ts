@@ -33,12 +33,15 @@ test.afterEach(() => {
   expect(errors, 'console errors').toEqual([])
 })
 
-test('1. #44 The score lesson in the Probe track shows the excerpt with its markings to tap', async () => {
+test('1. #44 #158 The score lesson in the Probe track can be started and shows the excerpt with its markings to tap', async () => {
   await page.goto('./')
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
   await nav('Syllabus').click()
   await main().getByRole('link', { name: /Probe/ }).first().click()
-  await main().getByRole('link', { name: /: Markings in the score$/ }).click()
+  // A playable lesson (#158): offered to start, not "Coming soon".
+  await expect(main().getByRole('heading', { level: 2, name: 'Probe' })).toBeVisible()
+  await expect(main().getByText(/coming soon/i)).toHaveCount(0)
+  await main().getByRole('link', { name: /^Start\s*: Markings in the score$/ }).click()
   await expect(page).toHaveURL(/#\/syllabus\/probe\.partitur\.zeichen$/)
   await expect(main().getByRole('img', { name: /^Score: Abendlied/ })).toBeVisible()
   await expect(main().getByRole('button', { name: 'Marking: zurückhaltend' })).toBeVisible()

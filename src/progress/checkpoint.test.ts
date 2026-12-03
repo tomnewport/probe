@@ -2,6 +2,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createFeedback } from '../feedback/feedback'
 import type { Progress, ReviewSchedule, SettingValue } from '../learner/repository'
+import { NO_PLAYER_TYPE } from '../learn/playable.test-support'
 import type { SyllabusContent } from '../syllabus/syllabus'
 import {
   CHORD_HZ,
@@ -71,7 +72,7 @@ describe('buildCheckpoint', () => {
 })
 
 describe('buildCheckpoint with lessons that have no player', () => {
-  // Track a ends with a score lesson, which has no player yet.
+  // Track a ends with a lesson of a type that has no player.
   const withScore: SyllabusContent = {
     tracks: [
       { id: 'a', title: 'Ankommen', lessonIds: ['a.1', 'a.score'] },
@@ -79,7 +80,7 @@ describe('buildCheckpoint with lessons that have no player', () => {
     ],
     lessons: [
       { id: 'a.1', title: 'At the stage door', type: 'vocab', itemIds: ['x'] },
-      { id: 'a.score', title: 'First rehearsal', type: 'score', itemIds: ['x'] },
+      { id: 'a.score', title: 'First rehearsal', type: NO_PLAYER_TYPE, itemIds: ['x'] },
       { id: 'b.1', title: 'Blocking', type: 'grammar', itemIds: ['x'] },
     ],
   }

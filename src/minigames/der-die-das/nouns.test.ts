@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { ContentBundle } from '../../content/schema'
+import { NO_PLAYER_TYPE } from '../../learn/playable.test-support'
 import { seededRandom } from '../registry'
 import { currentTrackIds, MIN_MS, NOUNS_PER_ROUND, pickRoundNouns, START_MS, timeLimit, trackNouns } from './nouns'
 
@@ -62,11 +63,11 @@ describe('currentTrackIds', () => {
       ]),
     ).toEqual(['t2'])
   })
-  it('ignores lessons without a player (score), like Today’s next lesson', () => {
+  it('ignores lessons without a player, like Today’s next lesson', () => {
     const withScore = {
       ...content,
       tracks: [{ ...content.tracks[0], lessonIds: ['l1', 'l2', 's1'] }, ...content.tracks.slice(1)],
-      lessons: [...content.lessons, { id: 's1', title: 'S1', type: 'score', itemIds: [] }],
+      lessons: [...content.lessons, { id: 's1', title: 'S1', type: NO_PLAYER_TYPE, itemIds: [] }],
     } as unknown as ContentBundle
     const t1Done = [
       { id: 'l1', status: 'completed' as const },
@@ -76,17 +77,16 @@ describe('currentTrackIds', () => {
     const all = ['l1', 'l2', 'l3', 'l4'].map((id) => ({ id, status: 'completed' as const }))
     expect(currentTrackIds(withScore, all)).toEqual(['t1', 't2', 't3'])
   })
-  it('moves on from a real track once its playable lessons are done, score or not', () => {
+  it('keeps a real track with a score lesson current until the score lesson is done too (#158)', () => {
     const lessons = new Map(bundle.lessons.map((l) => [l.id, l]))
     const isScore = (id: string) => lessons.get(id)?.type === 'score'
     const k = bundle.tracks.findIndex((t) => t.lessonIds.some(isScore))
-    expect(k).toBeGreaterThanOrEqual(0) // some track has an unplayable lesson
+    expect(k).toBeGreaterThanOrEqual(0) // some track has a score lesson
     expect(k + 1).toBeLessThan(bundle.tracks.length) // and a track after it
-    const progress = bundle.tracks
-      .slice(0, k + 1)
-      .flatMap((t) => t.lessonIds.filter((id) => !isScore(id)))
-      .map((id) => ({ id, status: 'completed' as const }))
-    expect(currentTrackIds(bundle, progress)).toEqual([bundle.tracks[k + 1].id])
+    const done = (ids: string[]) => ids.map((id) => ({ id, status: 'completed' as const }))
+    const before = bundle.tracks.slice(0, k + 1).flatMap((t) => t.lessonIds)
+    expect(currentTrackIds(bundle, done(before.filter((id) => !isScore(id))))).toEqual([bundle.tracks[k].id])
+    expect(currentTrackIds(bundle, done(before))).toEqual([bundle.tracks[k + 1].id])
   })
   it('is every track once the course is done', () => {
     const all = ['l1', 'l2', 'l3', 'l4'].map((id) => ({ id, status: 'completed' as const }))

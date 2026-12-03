@@ -6,6 +6,7 @@ import type { ContentBundle } from '../content/schema'
 import type { Attempt, NewAttempt, Progress, ReviewSchedule, Writable } from '../learner/repository'
 import type { LessonContent, LessonRepository } from '../learn/lesson-player'
 import { isPlayable } from '../learn/playable'
+import { NO_PLAYER_TYPE } from '../learn/playable.test-support'
 import { FakeWindow } from '../shell/fake-window'
 import { isLessonActive, setLessonActive } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
@@ -171,22 +172,38 @@ describe('Syllabus screen', () => {
     expect(text(story.querySelector('.syllabus-action')!)).toBe(`Start: ${title}`)
   })
 
-  it('lists a lesson with no player as coming soon and leaves it out of the track count', async () => {
+  it('lists the score lesson as startable and counts it in the track (#158)', async () => {
     const probe = bundle.tracks.find((t) => t.id === 'probe')!
-    const probeLessons = probe.lessonIds.map((id) => bundle.lessons.find((l) => l.id === id)!)
-    const probeUnplayable = probeLessons.filter((l) => !isPlayable(l)).length
-    expect(probeUnplayable).toBeGreaterThan(0)
+    expect(probe.lessonIds.every((id) => isPlayable(bundle.lessons.find((l) => l.id === id)!))).toBe(true)
     mount('/probe/#/syllabus/probe')
     await settle()
-    expect(text(root().querySelector('h2')!.nextElementSibling!)).toBe(
-      `0 of ${probeLessons.length - probeUnplayable} lessons done · ${probeUnplayable} more ` +
-        `${probeUnplayable === 1 ? 'lesson' : 'lessons'} coming soon`,
-    )
+    expect(text(root().querySelector('h2')!.nextElementSibling!)).toBe(`0 of ${probe.lessonIds.length} lessons done`)
     const items = [...root().querySelectorAll('.syllabus-lessons li')]
     const score = items[probe.lessonIds.indexOf('probe.partitur.zeichen')]
     const title = bundle.lessons.find((l) => l.id === 'probe.partitur.zeichen')!.title
-    expect(text(score.querySelector('span')!)).toBe(`${title} Score · Coming soon`)
-    expect(text(score.querySelector('.syllabus-action')!)).toBe(`View: ${title}`)
+    expect(text(score.querySelector('span')!)).toBe(`${title} Score · Not started`)
+    expect(text(score.querySelector('.syllabus-action')!)).toBe(`Start: ${title}`)
+    expect(text(root())).not.toMatch(/coming soon/i)
+  })
+
+  it('lists a lesson with no player as coming soon and leaves it out of the track count', async () => {
+    // No real lesson type lacks a player now, so add one of a stand-in type to the probe track.
+    const later = { id: 'probe.later', title: 'Later', type: NO_PLAYER_TYPE, itemIds: ['x'] }
+    const content = {
+      ...bundle,
+      tracks: bundle.tracks.map((t) => (t.id === 'probe' ? { ...t, lessonIds: [...t.lessonIds, later.id] } : t)),
+      lessons: [...bundle.lessons, later],
+    }
+    const probe = content.tracks.find((t) => t.id === 'probe')!
+    mount('/probe/#/syllabus/probe', { content: content as LessonContent })
+    await settle()
+    expect(text(root().querySelector('h2')!.nextElementSibling!)).toBe(
+      `0 of ${probe.lessonIds.length - 1} lessons done · 1 more lesson coming soon`,
+    )
+    const item = [...root().querySelectorAll('.syllabus-lessons li')][probe.lessonIds.indexOf(later.id)]
+    // The stand-in type has no label of its own; only the status matters here.
+    expect(text(item.querySelector('.syllabus-count')!)).toMatch(/· Coming soon$/)
+    expect(text(item.querySelector('.syllabus-action')!)).toBe('View: Later')
   })
 
   it('starting a lesson opens it, records it as started and marks a lesson active', async () => {

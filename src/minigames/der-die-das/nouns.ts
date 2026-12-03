@@ -34,7 +34,7 @@ const isNoun = (v: VocabItem): v is Noun => v.partOfSpeech === 'noun' && v.artic
  * and not finished. Before they have started any, or once every started track is finished,
  * it is the track of their next lesson (the first track, in course order, with a lesson left
  * to do); when the whole course is done, every track. Like Today's next lesson, only lessons
- * with a player count (`isPlayable`): a lesson with no player yet (a score lesson) can't be
+ * with a player count (`isPlayable`): a lesson with no player yet (none so far) can't be
  * done, so it never keeps a track unfinished.
  */
 export function currentTrackIds(

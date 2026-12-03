@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Lesson, Track } from '../content/schema'
+import { NO_PLAYER_TYPE } from '../learn/playable.test-support'
 import { resolveRoute, summariseSyllabus } from './summary'
 
 const lesson = (id: string): Lesson => ({ id, title: `Lesson ${id}`, type: 'vocab', itemIds: ['v'] })
@@ -77,7 +78,7 @@ describe('summariseSyllabus', () => {
       lessons: [
         lesson('a1'),
         lesson('a2'),
-        { id: 'score', title: 'Markings', type: 'score' as const, itemIds: ['s'] },
+        { id: 'score', title: 'Markings', type: NO_PLAYER_TYPE, itemIds: ['s'] },
         lesson('p1'),
       ],
     }
