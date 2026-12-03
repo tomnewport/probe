@@ -151,6 +151,9 @@ describe('Der-Die-Das-Garderobe', () => {
     expect(swipeRoom(10, SWIPE_PX + 5)).toBe('die')
     expect(swipeRoom(5, 5)).toBeNull()
     expect(swipeRoom(0, -100)).toBeNull()
+    expect(swipeRoom(45, -300)).toBeNull()
+    expect(swipeRoom(-45, -300)).toBeNull()
+    expect(swipeRoom(300, -45)).toBe('das')
 
     const t = await setup()
     const noun = t.nouns[0]

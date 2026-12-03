@@ -40,10 +40,12 @@ export const derDieDas = createDerDieDas()
 
 /**
  * The room a drag goes to: sideways is der (left) or das (right), down is die (the middle
- * room, below the card). Shorter drags, and drags up, go nowhere.
+ * room, below the card). Shorter drags, and mostly upward drags
+ * (even with some sideways drift), go nowhere.
  */
 export function swipeRoom(dx: number, dy: number): Article | null {
   if (Math.max(Math.abs(dx), dy) < SWIPE_PX) return null
+  if (-dy > Math.abs(dx)) return null
   if (dy > Math.abs(dx)) return 'die'
   return dx < 0 ? 'der' : 'das'
 }
@@ -133,7 +135,6 @@ function startRound(ctx: MinigameContext, options: DerDieDasOptions): MinigameSe
     over = false
     count.textContent = `Noun ${index + 1} of ${nouns.length}`
     word.textContent = current.de
-    card.setAttribute('aria-label', `Noun: ${current.de}`)
     delete card.dataset.outcome
     for (const b of roomButtons.values()) {
       delete b.dataset.answer
