@@ -20,6 +20,7 @@ import { AUDIO_CACHE } from './offline/audio-packs'
 import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
 import { mountBackup } from './settings/backup'
+import { createLessonMediaService } from './media/media'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 
@@ -52,11 +53,13 @@ const syllabus = mountSyllabus({
   win: window,
   content,
   repo,
+  // Each lesson picks its host character and checkpoint scene and prefetches them (#116).
   lessons: {
     base,
     recorder,
     cast,
     rewards: createRewards(feedback),
+    media: createLessonMediaService(),
     // Scene lines follow the Sound setting, once the stored value has loaded.
     soundOn: () => feedbackSettings.ready.then(() => feedbackSettings.get().sound),
   },

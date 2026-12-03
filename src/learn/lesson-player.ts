@@ -6,6 +6,7 @@
  */
 import type { ContentBundle, ConversationNode, GrammarPattern, Lesson, Scene, ScoreExcerpt, VocabItem } from '../content/schema'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
+import type { LessonMedia, LessonMediaService } from '../media/media'
 import { FIRST_EXPOSURE_EXERCISE, recordReview } from '../learner/scheduler'
 import { loadCheckpoint, renderCheckpoint, type Rewards } from '../progress/checkpoint'
 import { createPromptPlayer, renderConversation, type ConversationAnswer, type PlayPrompt, type Recorder } from './conversation'
@@ -173,6 +174,11 @@ export interface LessonServices {
   reducedMotion?: boolean
   /** The checkpoint's chord and pulse. */
   rewards?: Rewards
+  /**
+   * Character media (#116): the host's reactions and the checkpoint scene are picked when the
+   * lesson starts and prefetched once its first exercise is on screen.
+   */
+  media?: LessonMediaService
   /** Random source for first-exposure options. */
   random?: () => number
   /** Epoch ms clock for attempts and completion. */
@@ -193,6 +199,8 @@ export interface LessonPlayerOptions extends LessonServices {
 
 export interface LessonSession {
   flow: LessonFlow
+  /** The host character and checkpoint scene picked for this lesson, if it has exercises and media. */
+  media?: LessonMedia
   /** Resolves once the first exercise (or the scene introducing it) is on screen. */
   ready: Promise<void>
   /** Resolves when the checkpoint is shown, or when the session is disposed first. */
@@ -360,15 +368,24 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
     }
   }
 
-  const started = start().catch(() => {
-    const p = doc.createElement('p')
-    p.textContent = NOT_AVAILABLE
-    root.replaceChildren(p)
-  })
+  const media = flow.kind === 'unavailable' ? undefined : opts.media?.pick(lesson)
+
+  const started = start().then(
+    () => {
+      // The first exercise is on screen (after any scenes): warm the cache for the reactions and the checkpoint scene.
+      if (media && !disposed) void Promise.resolve().then(() => opts.media?.prefetch(media.ids)).catch(() => undefined)
+    },
+    () => {
+      const p = doc.createElement('p')
+      p.textContent = NOT_AVAILABLE
+      root.replaceChildren(p)
+    },
+  )
   const ready = Promise.race([started, shown])
 
   return {
     flow,
+    media,
     ready,
     finished,
     dispose() {
