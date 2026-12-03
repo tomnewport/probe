@@ -227,6 +227,12 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 - `clock.ts` reads times aloud: the everyday way on a 12-hour clock (`zehn Uhr`, `Viertel nach zehn`, `halb elf`, `Viertel vor elf`; 18:00 is `sechs Uhr`) and the 24-hour way (`achtzehn Uhr dreißig`). A round has three levels of `SLIPS_PER_LEVEL` (4) calls between 09:00 and 22:00, each level's calls in the order of the day: full hours, then quarters and halves (both everyday), then the 24-hour clock. Each call's tiles are its words plus two decoys (the hour either side, the other preposition, another minute), never ones that would make another correct reading of the time.
 - Times are put together in code, so they have no clips: they are played through the shared audio player (`createAudioPlayer`), which falls back to German speech synthesis, at normal speed or slowly.
 
+### Der-Die-Das-Garderobe
+
+`derDieDas` (`src/minigames/der-die-das/`, route `#/speed/der-die-das`, #51): nouns come one at a time on a card, and the learner swipes each into its room (sideways for der or das, down for die; `swipeRoom()`) or taps the room, before its time runs out. The first noun gets `START_MS` (6 s) and each one after gets `SPEEDUP` (0.9) of the one before, down to `MIN_MS` (2 s) (`timeLimit()`). A round asks up to `NOUNS_PER_ROUND` (20) nouns. A right room scores `SORT_POINTS` (10) plus one per full second left. A wrong room or running out of time shows the noun with its article (`It’s der Pförtner.`) and adds it to review with the phrasebook's `addToReview()` (both flashcard cards, due straight away; a card already in the deck keeps its schedule), then waits for Continue. Journey: [J10](docs/journeys/j10-noun-genders.md).
+
+- The nouns are the vocab nouns of the learner's **current tracks** (`currentTrackIds()` in `nouns.ts`): the tracks with a lesson started or completed that aren't finished; before any is started (or once those are finished) the track of the next lesson; once the course is done, all of them. If those tracks have no nouns (a grammar track), the whole course's nouns are used. Nouns spelled the same are asked once.
+
 ## Phrasebook
 
 `src/phrasebook/` renders the Phrasebook screen: every vocab item in `content/bundle.json` (words, set phrases, roles, departments), nouns shown with their article, in German alphabetical order.
