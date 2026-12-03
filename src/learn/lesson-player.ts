@@ -7,9 +7,12 @@
 import type { Cast } from '../content/cast'
 import type { ContentBundle, ConversationNode, GrammarPattern, Lesson, ScoreExcerpt, Story, VocabItem } from '../content/schema'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
-import type { LessonMedia, LessonMediaService } from '../media/media'
+import { characterImageUrl } from '../characters/image'
+import type { CastEntry } from '../content/characters'
+import { sceneFor, type LessonMedia, type LessonMediaService } from '../media/media'
 import { FIRST_EXPOSURE_EXERCISE, recordReview } from '../learner/scheduler'
 import { loadCheckpoint, renderCheckpoint, type Rewards } from '../progress/checkpoint'
+import { lessonMood, pickRewardLine, renderReward, sceneCharacters, type RewardStill } from '../progress/reward'
 import { createPromptPlayer, renderConversation, type ConversationAnswer, type PlayPrompt, type Recorder } from './conversation'
 import { createAudioPlayer, type AudioPlayer, type PlayAudio } from './first-exposure'
 import { renderFlashcardLesson, seenItemIds, type FlashcardAnswer } from './flashcards'
@@ -18,9 +21,9 @@ import { createGlossary, renderStoryLesson, type StoryAnswer } from './story'
 import { markingCards, renderScoreMarkings } from './score-markings'
 import { loadExcerpt, type LoadedExcerpt } from '../speed/find-the-place'
 
-/** The content a lesson needs: the syllabus plus the records its exercises are made of. */
+/** The content a lesson needs: the syllabus plus the records its exercises are made of (and reward lines, if any). */
 export type LessonContent = Pick<ContentBundle, 'tracks' | 'lessons' | 'vocab' | 'grammar' | 'conversations' | 'stories' | 'audio'> &
-  Partial<Pick<ContentBundle, 'scores'>>
+  Partial<Pick<ContentBundle, 'lines' | 'scores'>>
 
 /** What the lesson screen reads and writes. */
 export type LessonRepository = Pick<
@@ -200,13 +203,16 @@ export interface LessonServices {
   recorder?: Recorder
   /** Speaker names for conversations. */
   cast?: Promise<Cast | undefined>
-  /** The checkpoint's chord and pulse. */
+  /** The checkpoint's chord, pulse and spoken reward line. */
   rewards?: Rewards
   /**
-   * Character media (#116): the host's reactions and the checkpoint scene are picked when the
-   * lesson starts and prefetched once its first exercise is on screen.
+   * Character media (#116): the host's reactions and the checkpoint scenes are picked when the
+   * lesson starts (using the track's cast) and prefetched once its first exercise is on screen.
+   * The checkpoint plays the scene for how the lesson went (#109).
    */
   media?: LessonMediaService
+  /** Show the checkpoint reward without motion; defaults to `prefers-reduced-motion`. */
+  reducedMotion?: boolean
   /** Random source for first-exposure options. */
   random?: () => number
   /** Epoch ms clock for attempts and completion. */
@@ -227,7 +233,7 @@ export interface LessonPlayerOptions extends LessonServices {
 
 export interface LessonSession {
   flow: LessonFlow
-  /** The host character and checkpoint scene picked for this lesson, if it has exercises and media. */
+  /** The host character and checkpoint scenes picked for this lesson, if it has exercises and media. */
   media?: LessonMedia
   /** Resolves once the first exercise is on screen. */
   ready: Promise<void>
@@ -254,8 +260,10 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
   // Writes run one after another, so a card's schedule is read after its previous write.
   let writes: Promise<unknown> = Promise.resolve()
   const answers: { correct: boolean; responseMs: number }[] = []
+  const cards: { cardId: string; correct: boolean }[] = []
   const save = ({ cardId, attempt }: LessonAttempt) => {
     answers.push(attempt)
+    cards.push({ cardId, correct: attempt.correct })
     writes = writes
       .then(() => recordReview(repo, cardId, attempt))
       .catch((error: unknown) => console.warn('Could not save a lesson answer', error))
@@ -274,9 +282,44 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
       if (disposed) return
       const heading = renderCheckpoint(root, data, { rewards: opts.rewards })
       heading.focus()
+      // The reward card goes under the heading; the rest of the checkpoint is already usable.
+      await showReward(heading).catch((error: unknown) => console.warn('Could not show the checkpoint reward', error))
       opts.onComplete?.(heading)
     } finally {
       resolveFinished()
+    }
+  }
+
+  /**
+   * The checkpoint's character reward (#109): the scene picked at lesson start for how the lesson
+   * went, placed under the heading at once and filled when it resolves, plus a spoken line by one
+   * of its characters. Nothing here waits on the network.
+   */
+  const showReward = async (heading: HTMLElement) => {
+    const sceneId = media && sceneFor(media, lessonMood(cards))
+    if (!sceneId || !opts.media) return
+    opts.media.played?.(sceneId)
+    const castEntries = (await opts.cast?.catch(() => undefined)) as readonly Partial<CastEntry>[] | undefined
+    if (disposed) return
+    const stills = new Map<string, RewardStill>()
+    for (const c of castEntries ?? []) {
+      const still = c.images?.poses?.reward
+      if (c.characterId && still && opts.base !== undefined) stills.set(c.characterId, { src: characterImageUrl(opts.base, still.src), alt: still.alt })
+    }
+    const reward = renderReward(doc, {
+      sceneId,
+      manifest: opts.media.manifest,
+      resolve: opts.media.resolve?.bind(opts.media),
+      stills,
+      reducedMotion: opts.reducedMotion,
+      onSkip: () => opts.rewards?.stop?.(),
+    })
+    heading.after(reward.element)
+    stops.push(() => reward.stop())
+    const line = pickRewardLine(content.lines ?? [], sceneCharacters(sceneId, opts.media.manifest), opts.random)
+    if (line) {
+      opts.rewards?.line?.({ audioId: line.audioId, text: line.de })
+      stops.push(() => opts.rewards?.stop?.())
     }
   }
 
@@ -333,6 +376,8 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           onAnswer: (answer) => {
             const attempt = storyAttempt(answer, now())
             answers.push(attempt)
+            // Each question is asked once, so the checkpoint mood is the share answered correctly.
+            cards.push({ cardId: attempt.itemId, correct: attempt.correct })
             writes = writes
               .then(() => repo.addAttempt(attempt))
               .catch((error: unknown) => console.warn('Could not save a lesson answer', error))
@@ -371,7 +416,8 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
     }
   }
 
-  const media = flow.kind === 'unavailable' ? undefined : opts.media?.pick(lesson)
+  const trackCast = content.tracks.find((t) => t.lessonIds.includes(lesson.id))?.cast
+  const media = flow.kind === 'unavailable' ? undefined : opts.media?.pick(lesson, { cast: trackCast })
 
   const ready = start().then(
     () => {

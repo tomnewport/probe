@@ -55,12 +55,13 @@ export function speakerLabel(cast: Cast, who: SpeakerRef): string {
   return c ? `${c.name} · ${c.role}` : (who.speaker ?? '')
 }
 
-/** Every dialogue record in the bundle that names a speaker or character, with its path for messages. */
+/** Every record in the bundle that names a speaker or character (dialogue, audio, track casts), with its path for messages. */
 function dialogueRefs(bundle: ContentBundle): (SpeakerRef & { path: string })[] {
   return [
     ...bundle.conversations.map((c, i) => ({ path: `conversations.${i}`, speaker: c.speaker, characterId: c.characterId })),
     ...bundle.lines.map((l, i) => ({ path: `lines.${i}`, speaker: l.speaker, characterId: l.characterId })),
     ...bundle.audio.map((a, i) => ({ path: `audio.${i}`, characterId: a.characterId })),
+    ...bundle.tracks.flatMap((t, i) => (t.cast ?? []).map((characterId, j) => ({ path: `tracks.${i}.cast.${j}`, characterId }))),
   ]
 }
 

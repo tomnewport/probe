@@ -1,10 +1,11 @@
 {
-  "version": 10,
+  "version": 11,
   "tracks": [
     {
       "id": "ankommen",
       "title": "Ankommen",
       "description": "Arriving at the theatre: stage door, Dispo and KBB.",
+      "cast": ["karl", "mira"],
       "lessonIds": [
         "ankommen.pfoertner.vocab",
         "ankommen.pfoertner.gespraech",
@@ -20,6 +21,7 @@
       "id": "probe",
       "title": "Probe",
       "description": "Musical and staging rehearsals: the rehearsal stages, the conductor and the director, and finding your place in the score.",
+      "cast": ["maestra-vera", "nico", "toni", "ben"],
       "lessonIds": [
         "probe.ablauf.vocab",
         "probe.leute.vocab",

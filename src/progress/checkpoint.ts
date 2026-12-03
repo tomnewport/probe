@@ -1,10 +1,12 @@
 /**
  * The checkpoint: a short break screen shown when a lesson ends, with the
  * lesson's result (correct answers, average response time), progress on today's
- * goal and the next lesson, plus a small reward (animation, chord and haptic
- * pulse) that respects the learner's sound and haptics settings.
+ * goal and the next lesson, plus a small reward (animation, chord, haptic pulse
+ * and an optional spoken line) that respects the learner's sound and haptics
+ * settings. The character reward scene is in `reward.ts`.
  */
 import type { Feedback } from '../feedback/feedback'
+import type { PlayPrompt } from '../learn/conversation'
 import type { Attempt, LearnerRepository, Progress } from '../learner/repository'
 import { dueCount } from '../learner/scheduler'
 import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
@@ -71,6 +73,17 @@ export interface Rewards {
   chord(): void
   /** A short vibration, if haptics are on and the device supports it. */
   pulse(): void
+  /** Speaks a character's reward line in their voice (#109), if sound is on. */
+  line?(line: { audioId?: string; text: string }): void
+  /** Stops a reward line that is still playing. */
+  stop?(): void
+}
+
+/** How reward lines are spoken: a prompt player (clip in the character's voice, else speech) and the sound toggle. */
+export interface RewardVoice {
+  play: PlayPrompt
+  /** Whether sound is on now; read on every line. */
+  enabled(): boolean
 }
 
 /** Major triad (C5, E5, G5), in Hz. */
@@ -84,10 +97,19 @@ export const PULSE_PATTERN: readonly number[] = [40, 60, 40]
  * so they follow the Sound and Haptics toggles and are silent no-ops where the
  * browser lacks the API.
  */
-export function createRewards(feedback: Feedback): Rewards {
+export function createRewards(feedback: Feedback, voice?: RewardVoice): Rewards {
   return {
     chord: () => feedback.sound({ frequencies: CHORD_HZ, seconds: CHORD_SECONDS }),
     pulse: () => feedback.vibrate(PULSE_PATTERN),
+    line(line) {
+      if (!voice?.enabled()) return
+      try {
+        void voice.play(line).catch(() => undefined)
+      } catch {
+        // A reward line that can't play is simply not heard.
+      }
+    },
+    stop: () => voice?.play.stop?.(),
   }
 }
 
