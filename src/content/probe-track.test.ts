@@ -144,7 +144,7 @@ describe('Probe track', () => {
     }
   })
 
-  it('gives each reading story 4–6 questions, at least one of them in-depth, and longer text than a listening item', () => {
+  it('gives each reading story 4–6 questions, at least one of them in-depth, and at least 100 words over several paragraphs', () => {
     for (const [, storyId] of reading) {
       const story = stories.get(storyId)!
       expect(story.questions.length, storyId).toBeGreaterThanOrEqual(4)

@@ -2363,7 +2363,7 @@
       "paragraphs": [
         "Mira ist Sopranistin und singt in dieser Produktion die Pamina. Heute ist ihr erster Tag an der Oper. Die erste Probe beginnt um zehn Uhr auf der Probebühne 2. Mira ist schon um halb zehn da, denn sie möchte niemanden warten lassen.",
         "Zuerst stellt Nico das Regiekonzept vor. Das Stück spielt nicht in einem Märchenwald, sondern in einem alten Hotel. Danach zeigt die Kostümbildnerin ihre Entwürfe. Mira bekommt ein langes grünes Kleid und eine Perücke.",
-        "Nach einer kurzen Pause probt das Ensemble die erste Szene. Der Korrepetitor spielt Klavier, und Maestra Vera dirigiert. Am Anfang ist Mira nervös, aber nach ein paar Takten fühlt sie sich wohl. Am Ende sagt Maestra Vera: „Sehr schön, danke. Morgen machen wir weiter. Bringen Sie dann bitte Ihren Klavierauszug und einen Bleistift mit.“"
+        "Nach einer kurzen Pause probt Mira ihre erste Szene. Der Korrepetitor spielt Klavier, und Maestra Vera dirigiert. Am Anfang ist Mira nervös, aber nach ein paar Takten fühlt sie sich wohl. Am Ende sagt Maestra Vera: „Sehr schön, danke. Morgen machen wir weiter. Bringen Sie dann bitte Ihren Klavierauszug und einen Bleistift mit.“"
       ],
       "glossary": {
         "mira": "Mira (a name)",
@@ -2431,7 +2431,6 @@
         "kurzen": "short",
         "pause": "break",
         "probt": "rehearses",
-        "ensemble": "company, ensemble",
         "szene": "scene",
         "korrepetitor": "répétiteur (rehearsal pianist and coach)",
         "klavier": "piano",
@@ -2526,7 +2525,7 @@
       "paragraphs": [
         "Mira hat heute noch einen wichtigen Termin: Um 14 Uhr singt sie dem Operndirektor vor. Das Haus sucht für die nächste Spielzeit eine Sopranistin für das Ensemble.",
         "Vor dem Vorsingen hat Mira eine halbe Stunde Zeit zum Einsingen. Dann holt Ines, die Inspizientin, sie ab und bringt sie auf die große Bühne. Im Zuschauerraum ist es dunkel. Aus der fünften Reihe ruft eine Stimme: „Herzlich willkommen! Was möchten Sie uns zuerst singen?“",
-        "Mira singt eine Arie der Gräfin aus „Figaros Hochzeit“. Danach fragt der Operndirektor: „Haben Sie auch etwas auf Deutsch dabei?“ Mira singt die Arie der Agathe aus dem „Freischütz“. Dann sagt er nur: „Vielen Dank, das war sehr schön. Sie hören nächste Woche von uns.“",
+        "Mira singt eine Arie der Gräfin aus „Figaros Hochzeit“. Danach fragt der Operndirektor: „Haben Sie auch etwas auf Deutsch dabei?“ Mira singt eine Arie der Agathe aus dem „Freischütz“. Dann sagt er nur: „Vielen Dank, das war sehr schön. Sie hören nächste Woche von uns.“",
         "Mira weiß nicht, ob das gut oder schlecht ist. Aber am Bühneneingang lächelt Karl, der Pförtner. „Keine Sorge, das sagt er zu allen.“"
       ],
       "glossary": {
@@ -2541,7 +2540,7 @@
         "uhr": "o’clock",
         "singt": "sings (vorsingen: to sing for, audition)",
         "sie": "she, her; Sie: you (formal)",
-        "dem": "(to) the",
+        "dem": "the; (to) the",
         "operndirektor": "head of opera (director of the opera company)",
         "vor": "before; (part of vorsingen: to sing for, audition)",
         "das": "the; that",
@@ -2642,7 +2641,11 @@
             "2 o'clock",
             "two o’clock",
             "two o'clock",
-            "two pm"
+            "two pm",
+            "at 2 pm",
+            "at 14:00",
+            "14 Uhr",
+            "um 14 Uhr"
           ]
         },
         {
@@ -2652,7 +2655,9 @@
             "half an hour",
             "30 minutes",
             "thirty minutes",
-            "a half hour"
+            "a half hour",
+            "eine halbe Stunde",
+            "halbe Stunde"
           ]
         },
         {
