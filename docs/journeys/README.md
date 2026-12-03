@@ -12,7 +12,7 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 
 | Id | Journey | Status |
 | --- | --- | --- |
-| [J1](j1-first-week.md) | **MVP.** A new singer's first session and next day: a lesson from Today, the checkpoint, a Speed drill, offline, and the next day's reviews | Spec and test. Step 9 waits on #124 |
+| [J1](j1-first-week.md) | **MVP.** A new singer's first session and next day: a lesson from Today, the checkpoint, a Speed drill, offline, and the next day's reviews | Spec and test. Step 9 is checked by unit tests (#124) |
 | J2 | Moving phones: export progress, import it on a new device, carry on where they left off | Stub |
 | J3 | Before a rehearsal: download a track's audio pack on Wi-Fi, then practise it in airplane mode with audio | Stub |
 | J4 | Finishing a track: the last lesson of Ankommen, the track at 100% in the Syllabus, and the next track offered | Stub |
@@ -20,4 +20,5 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | J6 | Looking a word up mid-rehearsal: Phrasebook search, hear it, add it to reviews, see it come due | Stub |
 | J7 | Score drill: Find the place on an excerpt, at phone size, with keyboard only | Stub |
 | J8 | An app update arrives mid-lesson: the reload prompt waits until the lesson ends | Stub |
-| [J9](j9-noun-genders.md) | Bonus round: sorting nouns into der/die/das rooms against the clock, with mistakes going to reviews | Spec and test |
+| [J9](j9-score-markings.md) | Reading the markings in a score: tap a marking, see what it means and how a conductor says it, add it to reviews | Spec and test |
+| [J10](j10-noun-genders.md) | Bonus round: sorting nouns into der/die/das rooms against the clock, with mistakes going to reviews | Spec and test |

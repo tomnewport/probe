@@ -1,10 +1,10 @@
-# J9: Noun genders in the Garderobe (bonus round)
+# J10: Noun genders in the Garderobe (bonus round)
 
 **Learner:** a singer a few days in, on a phone, who knows some Ankommen words but keeps mixing up der, die and das. Default settings, nothing started yet, so their current track is Ankommen.
 
 **Promise being tested:** a speed round on the nouns they are learning, which gets faster as it goes, and a wrong gender doesn't just cost points: the noun, with its article, comes back in their reviews.
 
-**Test:** [`e2e/j9-noun-genders.spec.ts`](../../e2e/j9-noun-genders.spec.ts). Runs at 390×844 and 1280×800. It reads `content/bundle.json` to know each noun's article (spellings are unique among the round's nouns), so it doesn't depend on which nouns are picked.
+**Test:** [`e2e/j10-noun-genders.spec.ts`](../../e2e/j10-noun-genders.spec.ts). Runs at 390×844 and 1280×800. It reads `content/bundle.json` to know each noun's article (spellings are unique among the round's nouns), so it doesn't depend on which nouns are picked.
 
 ## Steps
 

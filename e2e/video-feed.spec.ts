@@ -26,6 +26,8 @@ test('watch → two answers → like → liked collection, including offline rep
   for (const question of pilot.questions) {
     const choices = first.getByRole('group', { name: question.prompt })
     const answer = choices.getByRole('button', { name: question.choices[question.answerIndex], exact: true })
+    // Choices take answers once the answer window opens, on the frame after they are shown.
+    await expect(answer).toBeEnabled()
     await answer.focus()
     await answer.press('Enter')
   }
@@ -34,6 +36,8 @@ test('watch → two answers → like → liked collection, including offline rep
   await page.getByRole('button', { name: 'Liked (1)', exact: true }).click()
   await expect(page.getByRole('article')).toHaveCount(1)
   await page.getByRole('button', { name: 'Watch post by @nico', exact: true }).click()
+  // The player saves the video before giving the element its source; play once it has one.
+  await expect(page.locator('.video-post-video')).toHaveAttribute('src', /feed-videos\/feed-pilot-01-[a-f0-9]+\.mp4$/)
   await page.locator('.video-post-video').evaluate((v: HTMLVideoElement) => v.play())
   await expect(page.getByText('Available offline', { exact: true })).toBeVisible()
   await page.reload()
@@ -45,6 +49,7 @@ test('watch → two answers → like → liked collection, including offline rep
     await page.getByRole('button', { name: 'Liked (1)', exact: true }).click()
     await page.getByRole('button', { name: 'Watch post by @nico', exact: true }).click()
     const saved = page.locator('.video-post-video')
+    await expect(saved).toHaveAttribute('src', /feed-videos\/feed-pilot-01-[a-f0-9]+\.mp4$/)
     await saved.evaluate((v: HTMLVideoElement) => v.play())
     await expect.poll(() => saved.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0)
     await expect(page.locator('.video-choices')).toHaveCount(0)

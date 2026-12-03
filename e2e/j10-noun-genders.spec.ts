@@ -2,7 +2,7 @@ import { expect, test, type BrowserContext, type Locator, type Page } from '@pla
 import { readFileSync } from 'node:fs'
 
 /**
- * J9: noun genders in the Garderobe (bonus round). Spec: docs/journeys/j9-noun-genders.md.
+ * J10: noun genders in the Garderobe (bonus round). Spec: docs/journeys/j10-noun-genders.md.
  *
  * One test per journey step, run in order on one page. Each noun's article is read from the
  * content bundle, so the test doesn't depend on which nouns the round picks.

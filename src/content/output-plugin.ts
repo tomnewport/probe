@@ -105,6 +105,13 @@ export function collectContentOutput(file: string, castDir = defaultCastDir(file
       }
       const parsed = ScoreMap.safeParse(data)
       if (!parsed.success) throw new Error(`scores.${i}.map: invalid score map ${score.map}: ${parsed.error.message}`)
+      // Marking cards are tapped on the map's boxes, so each must name a marking in the map.
+      const marked = new Set(parsed.data.markings.map((m) => m.id))
+      score.markings?.forEach((m, j) => {
+        if (!marked.has(m.markingId)) {
+          throw new Error(`scores.${i}.markings.${j}.markingId: no marking "${m.markingId}" in ${score.map}`)
+        }
+      })
       json.set(map.url, JSON.stringify(parsed.data))
     }
   })
