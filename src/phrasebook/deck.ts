@@ -20,7 +20,11 @@ export function isInDeck(itemId: string, scheduled: ReadonlySet<string>): boolea
  * Adds the item's cards to the deck, due at `now`, so they count among today's reviews.
  * Cards already in the deck keep their schedule. Returns the cards added.
  */
-export async function addToReview(repo: DeckRepository, itemId: string, now: number): Promise<ReviewSchedule[]> {
+export async function addToReview(
+  repo: Pick<LearnerRepository, 'getReview' | 'putReview'>,
+  itemId: string,
+  now: number,
+): Promise<ReviewSchedule[]> {
   const added: ReviewSchedule[] = []
   for (const id of reviewCardIds(itemId)) {
     if (await repo.getReview(id)) continue

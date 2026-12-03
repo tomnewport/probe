@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { ContentBundle } from '../content/schema'
 import type { Attempt, NewAttempt, Progress, ReviewSchedule, Writable } from '../learner/repository'
 import type { LessonContent, LessonRepository } from '../learn/lesson-player'
+import { isPlayable } from '../learn/playable'
 import { FakeWindow } from '../shell/fake-window'
 import { isLessonActive, setLessonActive } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
@@ -58,9 +59,13 @@ class MemoryRepo implements LessonRepository {
 }
 
 // Expected overall line, worked out like summary.ts so content changes don't touch these tests.
-const overallText = (done: number, total: number) =>
-  `${Math.floor((done / total) * 100)}% of the course done (${done} of ${total} lessons done)`
+const overallText = (done: number, total: number, toCome = 0) =>
+  `${Math.floor((done / total) * 100)}% of the course done (${done} of ${total} lessons done)` +
+  (toCome ? ` ${toCome} more ${toCome === 1 ? 'lesson' : 'lessons'} coming soon.` : '')
+const playable = bundle.lessons.filter(isPlayable)
+const unplayable = bundle.lessons.length - playable.length
 const ankommen = bundle.tracks.find((t) => t.id === 'ankommen')!
+const ankommenPlayable = ankommen.lessonIds.filter((id) => playable.some((l) => l.id === id)).length
 const firstLesson = bundle.lessons.find((l) => l.id === 'ankommen.pfoertner.vocab')!
 
 const settle = async () => {
@@ -95,11 +100,11 @@ describe('Syllabus screen', () => {
       repo: new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed' }]),
     })
     await settle()
-    expect(text(root().querySelector('.syllabus-overall')!)).toBe(overallText(1, bundle.lessons.length))
+    expect(text(root().querySelector('.syllabus-overall')!)).toBe(overallText(1, playable.length, unplayable))
     const links = trackLinks()
     expect(links.map((a) => a.getAttribute('href'))).toEqual(bundle.tracks.map((t) => `#/syllabus/${t.id}`))
     expect(text(links[0])).toContain('Ankommen')
-    expect(text(links[0])).toContain(`1 of ${ankommen.lessonIds.length} lessons done`)
+    expect(text(links[0])).toContain(`1 of ${ankommenPlayable} lessons done`)
     expect(root().querySelector('.syllabus-tracks')!.getAttribute('aria-label')).toBe('Tracks')
     for (const bar of root().querySelectorAll('progress')) expect(bar.getAttribute('aria-hidden')).toBe('true')
   })
@@ -127,7 +132,7 @@ describe('Syllabus screen', () => {
       'Grammar',
     ])
     expect(text(trackLinks().at(-1)!)).toContain('1 of 2 lessons done')
-    expect(text(root().querySelector('.syllabus-overall')!)).toBe(overallText(1, bundle.lessons.length + 3))
+    expect(text(root().querySelector('.syllabus-overall')!)).toBe(overallText(1, playable.length + 3, unplayable))
   })
 
   it('tapping a track lists its lessons with their status and focuses the track heading', async () => {
@@ -150,6 +155,20 @@ describe('Syllabus screen', () => {
     const actions = items.map((li) => li.querySelector<HTMLAnchorElement>('.syllabus-action')!)
     expect(actions.slice(0, 2).map((a) => text(a))).toEqual(['Repeat: At the stage door', 'Start: Signing in'])
     expect(actions[1].getAttribute('href')).toBe('#/syllabus/ankommen.pfoertner.gespraech')
+  })
+
+  it('counts the story lesson now it has a player (#32), so Ankommen has nothing coming soon', async () => {
+    mount('/probe/#/syllabus/ankommen', {
+      repo: new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed' }]),
+    })
+    await settle()
+    expect(ankommenPlayable).toBe(ankommen.lessonIds.length)
+    expect(text(root().querySelector('h2')!.nextElementSibling!)).toBe(`1 of ${ankommenPlayable} lessons done`)
+    const items = [...root().querySelectorAll('.syllabus-lessons li')]
+    const story = items.at(-1)!
+    const title = bundle.lessons.find((l) => l.id === 'ankommen.hoeren')!.title
+    expect(text(story.querySelector('span')!)).toBe(`${title} Story · Not started`)
+    expect(text(story.querySelector('.syllabus-action')!)).toBe(`Start: ${title}`)
   })
 
   it('starting a lesson opens it, records it as started and marks a lesson active', async () => {

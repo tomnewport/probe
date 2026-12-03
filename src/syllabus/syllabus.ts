@@ -55,6 +55,11 @@ export const actionLabel: Record<LessonStatus, string> = {
 }
 
 const lessonsDone = (done: number, total: number) => `${done} of ${total} ${total === 1 ? 'lesson' : 'lessons'} done`
+/** Said of lessons that have no player yet, which the counts leave out. */
+export const COMING_SOON = 'Coming soon'
+/** Action on a lesson with no player yet: opening it says it is coming soon. */
+export const COMING_SOON_ACTION = 'View'
+const lessonsToCome = (n: number) => `${n} more ${n === 1 ? 'lesson' : 'lessons'} coming soon`
 export const routeHash = (id: string) => `#/${SCREEN}/${encodeURIComponent(id)}`
 
 /**
@@ -114,6 +119,7 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
 
   const tracksView = (summary: SyllabusSummary) => {
     const overall = para(el('strong', `${summary.percent}%`), ` of the course done (${lessonsDone(summary.done, summary.total)})`)
+    if (summary.comingSoon) overall.append(' ', el('span', `${lessonsToCome(summary.comingSoon)}.`, 'syllabus-coming-soon'))
     overall.className = 'syllabus-overall'
     const list = el('ul', undefined, 'syllabus-tracks')
     list.setAttribute('aria-label', 'Tracks')
@@ -122,7 +128,9 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
       // Spaces keep the parts apart in the accessible name; flex layout ignores them.
       a.append(el('span', t.track.title, 'syllabus-title'))
       if (t.track.description) a.append(' ', el('span', t.track.description, 'syllabus-description'))
-      a.append(' ', el('span', lessonsDone(t.done, t.total), 'syllabus-count'), bar(t.done, t.total))
+      a.append(' ', el('span', lessonsDone(t.done, t.total), 'syllabus-count'))
+      if (t.comingSoon) a.append(' ', el('span', lessonsToCome(t.comingSoon), 'syllabus-count syllabus-coming-soon'))
+      a.append(bar(t.done, t.total))
       const item = el('li')
       item.append(a)
       list.append(item)
@@ -134,18 +142,20 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
 
   const trackView = (t: TrackSummary) => {
     const h2 = heading(t.track.title)
-    const count = el('p', lessonsDone(t.done, t.total))
+    const count = el('p')
+    count.append(el('span', lessonsDone(t.done, t.total)))
+    if (t.comingSoon) count.append(' · ', el('span', lessonsToCome(t.comingSoon), 'syllabus-coming-soon'))
     const list = el('ol', undefined, 'syllabus-lessons')
-    for (const { lesson, status } of t.lessons) {
+    for (const { lesson, status, playable } of t.lessons) {
       const item = el('li')
       const text = el('span')
       text.append(
         el('span', lesson.title, 'syllabus-title'),
         ' ',
-        el('span', `${typeLabel[lesson.type]} · ${statusLabel[status]}`, 'syllabus-count'),
+        el('span', `${typeLabel[lesson.type]} · ${playable ? statusLabel[status] : COMING_SOON}`, 'syllabus-count'),
       )
       // Visible action first, then the lesson name for screen readers (WCAG 2.5.3).
-      const action = link(routeHash(lesson.id), actionLabel[status], 'syllabus-action')
+      const action = link(routeHash(lesson.id), playable ? actionLabel[status] : COMING_SOON_ACTION, 'syllabus-action')
       action.append(el('span', `: ${lesson.title}`, 'visually-hidden'))
       item.append(text, action)
       list.append(item)
@@ -162,7 +172,7 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
     root.replaceChildren(
       para(link(routeHash(t.track.id), t.track.title, 'syllabus-up')),
       h2,
-      el('p', `Lesson ${position} of ${t.total} · ${typeLabel[lesson.type]} · ${items} ${items === 1 ? 'item' : 'items'}`),
+      el('p', `Lesson ${position} of ${t.lessons.length} · ${typeLabel[lesson.type]} · ${items} ${items === 1 ? 'item' : 'items'}`),
       exercises,
     )
     setTitle(lesson.title)

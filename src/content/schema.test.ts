@@ -211,6 +211,20 @@ describe('content schema', () => {
     ])
   })
 
+  it('links score markings to a vocab item and a usage phrase, once each, on an excerpt with a map', () => {
+    const link = { markingId: 'dir-a', vocabId: 'vocab.atmen', usageId: 'vocab.takt' }
+    const withMap = (b: ContentBundle) => Object.assign(b.scores[0], { map: 'scores/a/map.json' })
+    expect(errorsFor((b) => Object.assign(withMap(b), { markings: [link] }))).toEqual([])
+    expect(errorsFor((b) => Object.assign(withMap(b), { markings: [{ ...link, vocabId: 'vocab.missing', usageId: 'conv.a' }] }))).toEqual([
+      'scores.0.markings.0.vocabId: "vocab.missing" does not match any vocab record',
+      'scores.0.markings.0.usageId: "conv.a" is in conversations, expected vocab',
+    ])
+    expect(errorsFor((b) => Object.assign(withMap(b), { markings: [link, link] }))).toEqual([
+      'scores.0.markings.1.markingId: duplicate marking "dir-a" in score.excerpt-1',
+    ])
+    expect(errorsFor((b) => (b.scores[0].markings = [link]))).toEqual(['scores.0.markings: marking cards need the excerpt\'s map'])
+  })
+
   it('rejects lesson items of the wrong kind', () => {
     expect(errorsFor((b) => (b.lessons[0].itemIds = ['grammar.sie-imperativ']))).toEqual([
       'lessons.0.itemIds.0: "grammar.sie-imperativ" is in grammar, expected vocab',
