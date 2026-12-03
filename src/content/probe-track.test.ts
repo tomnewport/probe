@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { loadContentFile } from './validate'
 import type { Lesson, VocabItem } from './schema'
 import { prefixPairs, reachableNodes } from './track-helpers'
+import { gradeTypedAnswer } from '../learn/grading'
 
 // The Probe track (#62): rehearsal stages, conductor and director instructions, and score references.
 const bundle = loadContentFile(fileURLToPath(new URL('../../content/bundle.json', import.meta.url)))
@@ -161,6 +162,34 @@ describe('Probe track', () => {
       story.questions.forEach((q, i) => {
         if (q.kind === 'short') expect(prefixPairs(q.answers), `${story.id} question ${i + 1}`).toEqual([])
       })
+    }
+  })
+
+  // A B1 learner may answer in the story's own German, article included (#2 grades a missing
+  // or wrong article as wrong), or in English as the story describes it.
+  it('accepts the story’s own German phrase, article included, and the English the story implies', () => {
+    const cases: [string, number, string, boolean][] = [
+      // [story, question (from 1), answer, whether the answer is the text's own words]
+      ['story.probe.erste-probe', 1, 'auf der Probebühne 2', true],
+      ['story.probe.erste-probe', 2, 'in einem alten Hotel', true],
+      ['story.probe.erste-probe', 4, 'Der Korrepetitor', true],
+      ['story.probe.vorsingen', 1, 'Um 14 Uhr', true],
+      ['story.probe.vorsingen', 2, 'eine halbe Stunde', true],
+      ['story.probe.vorsingen', 3, 'die Inspizientin', true],
+      ['story.probe.einsatz', 1, 'Dienstag', true],
+      ['story.probe.einsatz', 1, 'am Dienstag', false],
+      ['story.probe.einsatz', 2, 'Bei Buchstabe C', true],
+      ['story.probe.einsatz', 3, 'Das Licht', true],
+      ['story.probe.einsatz', 3, 'the new light', false],
+      ['story.probe.einsatz', 4, 'zwei Takte vor C', true],
+      ['story.probe.einsatz', 5, 'die Souffleuse', true],
+    ]
+    for (const [storyId, n, answer, fromText] of cases) {
+      const story = stories.get(storyId)!
+      if (fromText) expect(story.paragraphs.join(' '), `${storyId}: "${answer}"`).toContain(answer)
+      const q = story.questions[n - 1]
+      expect(q.kind, `${storyId} question ${n}`).toBe('short')
+      if (q.kind === 'short') expect(gradeTypedAnswer(answer, q.answers), `${storyId} question ${n}: "${answer}"`).toBe('correct')
     }
   })
 

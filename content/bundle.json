@@ -2472,7 +2472,11 @@
             "2",
             "two",
             "Probebühne 2",
-            "rehearsal stage 2"
+            "rehearsal stage 2",
+            "auf der Probebühne 2",
+            "on rehearsal stage 2",
+            "Probebühne zwei",
+            "rehearsal stage two"
           ]
         },
         {
@@ -2484,7 +2488,11 @@
             "in a hotel",
             "a hotel",
             "hotel",
-            "old hotel"
+            "old hotel",
+            "in einem alten Hotel",
+            "ein altes Hotel",
+            "in the hotel",
+            "the hotel"
           ]
         },
         {
@@ -2492,7 +2500,9 @@
           "kind": "short",
           "answers": [
             "green",
-            "grün"
+            "grün",
+            "a green dress",
+            "a green one"
           ]
         },
         {
@@ -2506,7 +2516,10 @@
             "the Korrepetitor",
             "Korrepetitor",
             "the pianist",
-            "pianist"
+            "pianist",
+            "der Korrepetitor",
+            "the accompanist",
+            "accompanist"
           ]
         },
         {
@@ -2645,7 +2658,14 @@
             "at 2 pm",
             "at 14:00",
             "14 Uhr",
-            "um 14 Uhr"
+            "um 14 Uhr",
+            "2 p.m.",
+            "at 2 p.m.",
+            "at 2pm",
+            "2:00 pm",
+            "2:00 p.m.",
+            "um 14:00",
+            "vierzehn Uhr"
           ]
         },
         {
@@ -2657,7 +2677,10 @@
             "thirty minutes",
             "a half hour",
             "eine halbe Stunde",
-            "halbe Stunde"
+            "halbe Stunde",
+            "half hour",
+            "30 Minuten",
+            "dreißig Minuten"
           ]
         },
         {
@@ -2668,7 +2691,8 @@
             "the stage manager",
             "stage manager",
             "the Inspizientin",
-            "Inspizientin"
+            "Inspizientin",
+            "die Inspizientin"
           ]
         },
         {
@@ -2678,7 +2702,10 @@
             "Der Freischütz",
             "Freischütz",
             "Freischutz",
-            "Der Freischutz"
+            "Der Freischutz",
+            "The Freischütz",
+            "The Freischutz",
+            "aus dem Freischütz"
           ]
         },
         {
@@ -2802,7 +2829,8 @@
           "answers": [
             "Tuesday",
             "on Tuesday",
-            "Dienstag"
+            "Dienstag",
+            "am Dienstag"
           ]
         },
         {
@@ -2811,7 +2839,11 @@
           "answers": [
             "C",
             "letter C",
-            "Buchstabe C"
+            "Buchstabe C",
+            "bei Buchstabe C",
+            "at letter C",
+            "at C",
+            "rehearsal letter C"
           ]
         },
         {
@@ -2821,7 +2853,15 @@
             "the light",
             "light",
             "the bright light",
-            "bright light"
+            "bright light",
+            "the new light",
+            "new light",
+            "das Licht",
+            "Licht",
+            "das neue Licht",
+            "neue Licht",
+            "das helle Licht",
+            "helles Licht"
           ]
         },
         {
@@ -2832,7 +2872,10 @@
             "2 bars before C",
             "two bars before letter C",
             "2 bars before letter C",
-            "zwei Takte vor C"
+            "zwei Takte vor C",
+            "zwei Takte vor Buchstabe C",
+            "two measures before C",
+            "2 measures before C"
           ]
         },
         {
@@ -2843,7 +2886,8 @@
             "the prompter",
             "prompter",
             "the Souffleuse",
-            "Souffleuse"
+            "Souffleuse",
+            "die Souffleuse"
           ]
         },
         {
