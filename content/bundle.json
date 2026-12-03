@@ -480,7 +480,7 @@
         "vocab.wagner.maessig",
         "vocab.wagner.bewegt",
         "vocab.breiter",
-        "vocab.wagner.zurueckhaltend",
+        "vocab.zurueckhaltend",
         "vocab.wagner.belebend",
         "vocab.wagner.zart",
         "vocab.wagner.ausdrucksvoll"
@@ -1735,16 +1735,6 @@
       ],
       "partOfSpeech": "adjective",
       "notes": "Of tempo, as in Sehr mäßig bewegt, the Meistersinger prelude. In rehearsal: Etwas bewegter, bitte."
-    },
-    {
-      "id": "vocab.wagner.zurueckhaltend",
-      "de": "zurückhaltend",
-      "en": [
-        "holding back",
-        "held back"
-      ],
-      "partOfSpeech": "adjective",
-      "notes": "Of tempo: slowing a little. In rehearsal: Hier bitte etwas zurückhalten."
     },
     {
       "id": "vocab.wagner.belebend",

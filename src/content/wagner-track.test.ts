@@ -13,7 +13,7 @@ const vocab = new Map(bundle.vocab.map((v) => [v.id, v]))
 const itemsOf = (id: string): VocabItem[] => lessons.find((l) => l.id === id)!.itemIds.map((i) => vocab.get(i)!)
 const germanOf = (id: string) => itemsOf(id).map((v) => v.de)
 const items = [...new Map(lessons.flatMap((l) => l.itemIds).map((id) => [id, vocab.get(id)!])).values()]
-// Items written for this pack; the rest are reused from earlier tracks (e.g. breiter, markieren).
+// Items written for this pack; the rest are reused from earlier tracks (e.g. breiter, markieren, zurückhaltend).
 const own = items.filter((v) => /^(vocab|phrase)\.wagner\./.test(v.id))
 
 describe('Wagner track', () => {
@@ -34,16 +34,23 @@ describe('Wagner track', () => {
     expect(vocab.get('phrase.wagner.sehr-maessig-bewegt')!.notes).toMatch(/Meistersinger/)
   })
 
-  it('feeds Tap a marking: every marking word has a rehearsal usage phrase named in its notes', () => {
+  it('feeds Tap a marking: every marking word has a rehearsal usage phrase, named in its notes or linked by a score', () => {
     const usages = itemsOf('wagner.zeichen.phrasen')
     for (const v of usages) expect(v.partOfSpeech, v.id).toBe('phrase')
+    // Words a score already links (e.g. main's vocab.zurueckhaltend in Abendlied) carry their
+    // usage in the marking's usageId; the card shows it there, so the notes needn't repeat it.
+    const linkedUsage = new Map(bundle.scores.flatMap((s) => s.markings ?? []).map((m) => [m.vocabId, m.usageId]))
     for (const word of itemsOf('wagner.zeichen.vocab')) {
       expect(word.partOfSpeech, word.id).not.toBe('phrase')
       expect(
-        usages.some((u) => word.notes?.includes(u.de)),
-        `${word.id} names one of the usage phrases in its notes`,
+        usages.some((u) => word.notes?.includes(u.de) || linkedUsage.get(word.id) === u.id),
+        `${word.id} names, or a score links it to, one of the usage phrases`,
       ).toBe(true)
     }
+    // The reused score-marking card is the lesson's zurückhaltend, not a second card for it.
+    expect(itemsOf('wagner.zeichen.vocab').filter((v) => v.de === 'zurückhaltend').map((v) => v.id)).toEqual([
+      'vocab.zurueckhaltend',
+    ])
   })
 
   it('covers text work, music language, Fach and logistics as in the plan', () => {
