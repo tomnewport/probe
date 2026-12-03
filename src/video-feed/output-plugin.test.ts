@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { collectVideoFeed } from './output-plugin'
@@ -6,6 +7,9 @@ import { VideoFeedSchema } from './model'
 import { feed, post } from './fixtures.test-support'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
+// Byte-for-byte comparison of the ~1 MB clips. toEqual walks Buffers element by element,
+// which took seconds for ten clips and pushed this test past the timeout under load.
+const digest = (bytes: Buffer | undefined) => bytes && createHash('sha256').update(bytes).digest('hex')
 
 describe('published feed content', () => {
   it('ships exactly the ten rendered clips and reuses their original questions and bytes', () => {
@@ -17,7 +21,10 @@ describe('published feed content', () => {
     ])
     for (const [index, published] of output.manifest.posts.entries()) {
       expect(published.questions).toEqual(authored.posts.find((p: { id: string }) => p.id === published.id).questions)
-      expect(output.videos.get(published.src)).toEqual(readFileSync(output.sources[index]))
+      const shipped = output.videos.get(published.src)
+      const source = readFileSync(output.sources[index])
+      expect(shipped?.length).toBe(source.length)
+      expect(digest(shipped)).toBe(digest(source))
       expect(published.width).toBe(published.height)
     }
     expect(output.manifest.posts.some((p) => p.id === 'feed-post-05')).toBe(false)

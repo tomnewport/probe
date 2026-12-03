@@ -9,7 +9,8 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true
   },
   "include": ["src", "scripts", "vite.config.ts", "vitest.config.ts", "pwa-assets.config.ts", "playwright.config.ts", "e2e"]
 }

@@ -86,6 +86,9 @@ const blocks = (el: Element): string[] =>
   el.tagName === 'UL' ? [...el.children].flatMap(blocks) : [text(el) ?? ''].filter((t) => t !== '')
 const cardText = (id: string) =>
   [...document.getElementById(`today-${id}-title`)!.closest('section')!.children].flatMap(blocks).join(' ')
+// The 5-day plan's rows: each day's heading and lines, separated by " | ".
+const dayRows = () =>
+  [...document.querySelectorAll('#today .today-days > li')].map((li) => [...li.children].map(text).join(' | '))
 const setVisibility = (state: DocumentVisibilityState) => {
   Object.defineProperty(document, 'visibilityState', { value: state, configurable: true })
   document.dispatchEvent(new Event('visibilitychange'))
@@ -134,7 +137,7 @@ describe('Today screen', () => {
     mount()
     await settle()
     const titles = [...root().querySelectorAll('.today-card h2')].map((h) => h.textContent)
-    expect(titles).toEqual(['Today’s goal', 'Learn', 'Speed drill', 'Reviews'])
+    expect(titles).toEqual(['Today’s goal', 'Learn', 'Speed drill', 'Reviews', '5-day plan'])
     expect(cardText('goal')).toBe(
       'Today’s goal 1 of 8 done Learn 7 lessons 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
     )
@@ -149,6 +152,36 @@ describe('Today screen', () => {
       expect(document.getElementById(card.getAttribute('aria-labelledby')!)).not.toBeNull()
     }
     expect(root().querySelector('progress')!.getAttribute('aria-hidden')).toBe('true')
+  })
+
+  it('shows a 5-day plan: today and the next four days, from the content and progress', async () => {
+    mount()
+    await settle()
+    expect(dayRows()).toEqual([
+      'Today | 7 lessons: At the stage door, Signing in, Reading the Dispo and 4 more',
+      'Tomorrow | 10 listening drills',
+      // The lessons planned for today and tomorrow are taken as done.
+      expect.stringMatching(/^Thursday 3 Dec \| 7 lessons: /),
+      'Friday 4 Dec | 10 listening drills',
+      expect.stringMatching(/^Saturday 5 Dec \| /),
+    ])
+    expect(root().querySelectorAll('.today-days h3')).toHaveLength(5)
+  })
+
+  it('shows what was done on a recent day, and re-plans from where the learner is after skipping days', async () => {
+    // One lesson three days ago, nothing since.
+    const repo = new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - 3 * DAY }])
+    repo.listen(3, NOW - 3 * DAY)
+    mount(repo)
+    await settle()
+    const items = [...root().querySelectorAll('.today-days > li')]
+    expect(items.map((li) => li.className)).toEqual([
+      'today-day today-day-retro',
+      ...Array.from({ length: 5 }, () => 'today-day today-day-plan'),
+    ])
+    expect(dayRows()[0]).toBe('Saturday 28 Nov | Completed At the stage door · 3 answers')
+    expect(dayRows()[1]).toMatch(/^Today \| Finish Ankommen: Signing in, /)
+    expect(root().textContent).not.toMatch(/missed|behind|overdue/i)
   })
 
   it('names the Learn link with its visible label, then the lesson', async () => {
@@ -202,7 +235,7 @@ describe('Today screen', () => {
     const { repo } = mount(new MemoryRepo([DONE_TODAY]).minutes(5), { now: () => now, random: () => r })
     await settle()
     const titles = [...root().querySelectorAll('.today-card h2')].map((h) => h.textContent)
-    expect(titles).toEqual(['Today’s goal', 'Bonus game', 'Learn', 'Speed drill', 'Reviews'])
+    expect(titles).toEqual(['Today’s goal', 'Bonus game', 'Learn', 'Speed drill', 'Reviews', '5-day plan'])
     expect(cardText('bonus')).toBe('Bonus game Dispo-Uhr Dispo-Uhr practice. Play')
     const play = document.getElementById('today-bonus-title')!.closest('section')!.querySelector('a')!
     expect(play.getAttribute('href')).toBe('#/speed/dispo')
@@ -330,7 +363,7 @@ describe('Today screen', () => {
     mount(new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - DAY }]))
     await settle()
     expect(cardText('goal')).toBe(
-      'Today’s goal 1 of 8 done Finish Ankommen 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
+      'Today’s goal 1 of 7 done Finish Ankommen 0 of 6 Clear due reviews Done Tomorrow: Do 10 listening drills',
     )
   })
 

@@ -11,8 +11,8 @@ import {
 import { summariseSyllabus, type LessonSummary, type TrackSummary } from '../syllabus/summary'
 
 /**
- * The next Learn lesson: the first lesson in course order that isn't completed, skipping
- * story lessons until they can be played.
+ * The next Learn lesson: the first playable lesson in course order that isn't completed,
+ * skipping lesson types with no player yet (see `isPlayable`).
  */
 export interface NextLesson {
   track: TrackSummary['track']
@@ -82,9 +82,9 @@ export function planToday(
   const summary = summariseSyllabus(content, progress)
   let nextLesson: NextLesson | null = null
   search: for (const t of summary.tracks) {
-    for (const { lesson, status } of t.lessons) {
-      // Story lessons can't be played yet (#32), so they'd never be completed: skip them.
-      if (status !== 'completed' && lesson.type !== 'story') {
+    for (const { lesson, status, playable } of t.lessons) {
+      // A lesson with no player could never be completed, so it would block the course: skip it.
+      if (status !== 'completed' && playable) {
         nextLesson = { track: t.track, lesson, status }
         break search
       }

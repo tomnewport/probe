@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "tracks": [
     {
       "id": "ankommen",
@@ -29,6 +29,7 @@
         "probe.regie.phrasen",
         "probe.partitur.vocab",
         "probe.partitur.striche",
+        "probe.partitur.zeichen",
         "probe.partitur.phrasen",
         "probe.ausgabe.gespraech",
         "probe.hoeren"
@@ -370,6 +371,16 @@
         "vocab.eintragen-partitur",
         "vocab.radieren"
       ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "probe.partitur.zeichen",
+      "title": "Markings in the score",
+      "type": "score",
+      "itemIds": ["score.abendlied"],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
@@ -1526,6 +1537,26 @@
       "de": "Das ist im Tempo",
       "en": ["That's in tempo", "That is in tempo"],
       "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.ruhig",
+      "de": "ruhig",
+      "en": ["calm", "peaceful"],
+      "partOfSpeech": "adjective",
+      "notes": "As a tempo marking: at a calm, unhurried pace."
+    },
+    {
+      "id": "phrase.ruhiger",
+      "de": "Etwas ruhiger, bitte",
+      "en": ["A little calmer, please", "Calmer, please"],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.zurueckhaltend",
+      "de": "zurückhaltend",
+      "en": ["holding back", "slowing down"],
+      "partOfSpeech": "adverb",
+      "notes": "As a marking: hold the tempo back a little. In rehearsal a conductor says zurückhalten."
     },
     {
       "id": "phrase.links-hinten",
@@ -3308,7 +3339,12 @@
       "source": "Original excerpt written for Probe, encoded directly as MEI (scores/abendlied/excerpt.mei); not taken from any edition.",
       "rights": "Original work created for Probe (music and German text); no third-party material, so it may be shown and redistributed with the app.",
       "svg": "scores/abendlied/excerpt.svg",
-      "map": "scores/abendlied/map.json"
+      "map": "scores/abendlied/map.json",
+      "markings": [
+        { "markingId": "tempo-ruhig", "vocabId": "vocab.ruhig", "usageId": "phrase.ruhiger" },
+        { "markingId": "dir-zurueckhaltend", "vocabId": "vocab.zurueckhaltend", "usageId": "phrase.zurueckhalten" },
+        { "markingId": "fermata-end", "vocabId": "vocab.fermate", "usageId": "phrase.nach-der-fermate" }
+      ]
     }
   ],
   "lines": [
