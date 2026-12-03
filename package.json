@@ -13,7 +13,8 @@
     "icons": "pwa-assets-generator",
     "tts": "node scripts/tts.mjs",
     "characters": "node scripts/characters.mjs",
-    "feed-posters": "node scripts/feed-posters.mjs"
+    "feed-posters": "node scripts/feed-posters.mjs",
+    "media": "node scripts/media.mjs"
   },
   "engines": {
     "node": ">=22.18.0"

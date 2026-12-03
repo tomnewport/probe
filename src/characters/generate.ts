@@ -10,17 +10,20 @@ import { AVATAR_BUDGET, AVATAR_SIZE, avatarImagePath, POSE_BUDGET, POSE_HEIGHT, 
  */
 
 /** WebP qualities tried in order; the first result within budget is kept. */
-const QUALITIES = [90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40]
+export const QUALITIES = [90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40]
 
-/** Encodes as lossy WebP with full-quality alpha (keeps the pale rim and soft edges), at the best quality within `budget`. */
-export async function encodeWithin(image: Sharp, budget: number, label: string): Promise<Buffer> {
+/**
+ * Encodes as lossy WebP with full-quality alpha (keeps the pale rim and soft edges), at the best
+ * quality within `budget`, trying `qualities` in order.
+ */
+export async function encodeWithin(image: Sharp, budget: number, label: string, qualities = QUALITIES): Promise<Buffer> {
   const { data, info } = await image.ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const raw = { raw: { width: info.width, height: info.height, channels: info.channels } } as const
-  for (const quality of QUALITIES) {
+  for (const quality of qualities) {
     const out = await sharp(data, raw).webp({ quality, alphaQuality: 100, effort: 6, smartSubsample: true }).toBuffer()
     if (out.length <= budget) return out
   }
-  throw new Error(`${label}: cannot fit within ${budget} bytes at WebP quality ${QUALITIES.at(-1)}`)
+  throw new Error(`${label}: cannot fit within ${budget} bytes at WebP quality ${qualities.at(-1)}`)
 }
 
 /** A pose scaled to `POSE_HEIGHT` px tall, keeping its aspect ratio and transparency. */

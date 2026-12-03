@@ -107,6 +107,20 @@ The pose PNGs in `docs/characters/` are the art reference and are never served (
 - `content/cast.json` lists each character's `images`: the `avatar` and one entry per pose, each with `src` (relative to the app base) and `alt` (e.g. "Karl, reward pose"; the avatar's alt is the name).
 - Caching: character images are not precached. The service worker caches each one in the `probe-images` cache (cache first, no expiry) the first time it is shown, so it works offline from then on. Each `src` in `content/cast.json` ends in `?v=<content hash>`, so after an image is regenerated the next app update points at a new URL and the new image is fetched; the old copy is never served again. `characterImg()` in `src/characters/image.ts` returns the `<img>` at once, loads it lazily and removes it if it is missing or uncached offline, so a picture never holds up an exercise or reward: the text and audio carry on.
 
+## Character animations
+
+The animated character reactions and reward scenes ([design](docs/animations/app-integration.md)) have review masters in `docs/animations/candidates/` (VP9-alpha WebM reactions, 1280×720 scenes). They are never served. The app uses web copies in `public/media/`, which are committed and deploy with the app (same origin, so no raw.githubusercontent.com):
+
+- `npm run media` (`scripts/media.mjs`, `src/media/generate.ts`) rebuilds them with ffmpeg (with `libvpx-vp9` and `libx264`) and `sharp`. It reads [`docs/animations/runtime-selection.json`](docs/animations/runtime-selection.json) and writes, for each selected reaction, a transparent WebP sprite sheet of 12 frames (every other frame of the 24 fps master, so 12 fps; 192 px per frame in a 4×3 grid, decoded with `-c:v libvpx-vp9` so alpha survives) and a frame-0 WebP poster; for each selected scene, a silent 960×540 H.264 MP4 with `+faststart` and a frame-0 WebP poster. Every filename carries a content hash (`media/<id>.<hash>.webp`), and stale files are removed. Commit the output. `npm run build` only copies the committed files and doesn't need ffmpeg.
+- **Manifest:** the script also writes `src/media/manifest.json`, which is bundled with the app (so it is precached and always there offline). Each entry has `id`, `family` (`reaction` or `scene`), `characterId` (reactions) or `characterIds` (scenes), `intent` or `mood`, `loop`, `frameCount`, `fps`, the sprite layout or the video size, `src`, `poster` and `alt`, taken from each master's metadata (`<master>.json` next to it). The build (`src/media/vite-plugin.ts`) fails if a selected id has no metadata, names a character who isn't in the cast (`docs/characters`), or if the manifest or `public/media/` don't match the selection.
+- **Budgets:** sprite sheet ≤ 90 KB, reaction poster ≤ 15 KB, scene MP4 ≤ 300 KB, scene poster ≤ 60 KB (1 KB = 1000 bytes). The script lowers the WebP quality or raises the H.264 CRF until a file fits, and fails if it can't. `src/media/budget.test.ts` checks every committed file: budget, size, transparency, silent faststart MP4, content hash, and that one lesson's first prefetch stays within 650 KB (about 0.6 MB measured), or 700 KB with posters.
+- **Caching:** nothing in `public/media/` is precached, except the fallback scene (`fallbackScene` in the selection) and its poster. Everything else goes into the `probe-media` runtime cache (cache first, range requests on for Safari video, only `200` responses, about 100 entries). `src/media/media.ts` has the runtime side:
+  - `lessonMedia(lesson)` picks the lesson's host character (from the track's cast when it has one, otherwise anyone; not the previous host when there's a choice) and its checkpoint scene (preferably with a cast member; not the previous one) when the lesson starts, and returns the host's reactions and that scene. The lesson session keeps the picks (`session.media`) for the reactions (#117) and the checkpoint (#109).
+  - `prefetchMedia(ids)` warms the cache with each asset and its poster once the lesson's first exercise is on screen: low priority, two requests at a time, skipped offline or with Save-Data on, already cached files skipped, failures silent. That's at most about 0.7 MB the first time and nothing once cached.
+  - `resolveMedia(id)` looks only in the cache, never the network: it returns the asset if it is cached or the device is online; otherwise `null` for a reaction and the fallback scene for a scene. Callers never wait on it to show an exercise or the checkpoint. `poster` is `null` when offline and the poster isn't cached (use frame 0 of the sprite sheet, or nothing).
+  - **Scene video never goes through the service worker's range handling.** A cached scene (in `probe-media`, or the precached fallback, whose precache route can't answer `Range` requests) comes back as a `blob:` URL of the cached copy. Safari plays it, because it only plays video answered with byte ranges. An uncached scene (online) comes back as its network URL plus `?stream`, which no service worker route matches. So a prefetch that finishes mid-play can't switch the load from network ranges to cache-built ones, which Chromium rejects (#142). The caller calls `release()` when the element is done with `src` to free the blob URL.
+- **Changing the selection:** edit `docs/animations/runtime-selection.json` (move an id to `excluded` to withdraw it, or add a reaction or scene whose master and metadata are in `docs/animations/candidates/`; `fallbackScene` must be a selected scene), run `npm run media`, run `npm test`, and commit the selection, `public/media/` and `src/media/manifest.json` together.
+
 ## Generated audio
 
 German clips are generated with Google Cloud Text-to-Speech in GitHub Actions (`.github/workflows/tts.yml`, code in `src/tts/`), never during `npm run build`. Native-speaker recordings (#64) replace them clip by clip.
@@ -197,7 +211,7 @@ Items the learner hasn't seen are introduced first: the lesson starts with one "
 
 ## Minigames
 
-Speed-mode bonus games live in `src/minigames/`. A game implements the `Minigame` interface (`minigame.ts`): an `id` (used in `#/speed/<id>`; never change it once published), a `title`, a `description`, and `start(ctx)`, which renders into `ctx.root` and returns an optional session whose `stop()` is called if the learner leaves mid-game. The context gives the game the shared content bundle (`ctx.content`, the same `content/bundle.json` the lessons use, so games need no content of their own), a `random` source, `addScore(points)` (negative to take points away) and `end()`.
+Speed-mode bonus games live in `src/minigames/`. A game implements the `Minigame` interface (`minigame.ts`): an `id` (used in `#/speed/<id>`; never change it once published), a `title`, a `description`, and `start(ctx)`, which renders into `ctx.root` and returns an optional session whose `stop()` is called if the learner leaves mid-game. The context gives the game the shared content bundle (`ctx.content`, the same `content/bundle.json` the lessons use, so games need no content of their own), a `random` source, `addScore(points)` (negative to take points away) and `end()`. Optional members give a game more when it needs them: `ctx.repo` (learner storage: `addAttempt`, plus `getSetting`/`setSetting` and `listProgress` for games that keep a collection or read which lessons are done), `ctx.base` (the app base URL) and `ctx.cast` (the cast from `content/cast.json`, for character pictures with their content-hashed URLs).
 
 - Register a game by adding it to `MINIGAMES` in `registry.ts`. `pickRandomGame()` picks the bonus game.
 - `runMinigame()` (`runner.ts`) runs a round: it shows the score, and when the game calls `end()` it calls the reward hook (`onReward`, given to `mountSpeed()`) once with `{ gameId, score, endedAt }`, then shows the final score with Play again. Leaving mid-game stops the round without a reward. A round marks the lesson active, so the reload prompt waits.
@@ -215,6 +229,19 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 
 - `clock.ts` reads times aloud: the everyday way on a 12-hour clock (`zehn Uhr`, `Viertel nach zehn`, `halb elf`, `Viertel vor elf`; 18:00 is `sechs Uhr`) and the 24-hour way (`achtzehn Uhr dreißig`). A round has three levels of `SLIPS_PER_LEVEL` (4) calls between 09:00 and 22:00, each level's calls in the order of the day: full hours, then quarters and halves (both everyday), then the 24-hour clock. Each call's tiles are its words plus two decoys (the hour either side, the other preposition, another minute), never ones that would make another correct reading of the time.
 - Times are put together in code, so they have no clips: they are played through the shared audio player (`createAudioPlayer`), which falls back to German speech synthesis, at normal speed or slowly.
+
+### Souffleur
+
+`souffleur` (`src/minigames/souffleur/`, route `#/speed/souffleur`): Toni, the prompter, holds the score while a singer runs a rehearsal line with one word gapped, and the learner picks the right form from four before the singer dries (`LINE_MS`, 10 s, shown as a `role="timer"` countdown and a bar). A right form scores `LINE_POINTS` (10) plus one per full second left, fills the gap and moves on. A wrong form, or running out of time, is a miss: Toni prompts the whole line with the right form marked, then Continue. A round is `LINES_PER_ROUND` (8) lines.
+
+- `lines.ts` builds the lines from the grammar patterns of the grammar lessons the learner has completed (read with `listProgress`), so it needs no content of its own. With nothing taught yet it links to the Grammatik lessons instead. The gap is the word that carries the pattern (the verb of a Sie-imperative, the ending of a polite Könnten/Würden/Hätte, the article or contraction after a preposition, or the verb after `ich`), and the other three options are other forms of the same word, so only grammar tells them apart.
+- Toni's poses (`neutral`, `action`, `reward`) come from `ctx.cast`; all three are fetched when a round starts so they are cached for offline play.
+
+### Der-Die-Das-Garderobe
+
+`derDieDas` (`src/minigames/der-die-das/`, route `#/speed/der-die-das`, #51): nouns come one at a time on a card, and the learner swipes each into its room (sideways for der or das, down for die; `swipeRoom()`) or taps the room, before its time runs out. The first noun gets `START_MS` (6 s) and each one after gets `SPEEDUP` (0.9) of the one before, down to `MIN_MS` (2 s) (`timeLimit()`). A round asks up to `NOUNS_PER_ROUND` (20) nouns. A right room scores `SORT_POINTS` (10) plus one per full second left. A wrong room or running out of time shows the noun with its article (`It’s der Pförtner.`) and adds it to review with the phrasebook's `addToReview()` (both flashcard cards, due straight away; a card already in the deck keeps its schedule), then waits for Continue. Journey: [J10](docs/journeys/j10-noun-genders.md).
+
+- The nouns are the vocab nouns of the learner's **current tracks** (`currentTrackIds()` in `nouns.ts`): the tracks with a lesson started or completed that aren't finished; before any is started (or once those are finished) the track of the next lesson; once the course is done, all of them. If those tracks have no nouns (a grammar track), the whole course's nouns are used. Nouns spelled the same are asked once.
 
 ## Phrasebook
 
@@ -284,6 +311,17 @@ The `grammatik` track teaches one pattern per lesson (a `grammar` lesson of one 
 9. Passive and zu-infinitives in schedules and notices, not yet written
 
 Variation prompts are in English, with the words to use in brackets, so that the expected answer is predictable. Every answer is also listed without its final punctuation. No native speaker has checked these lessons yet, so each lesson's `nativeCheck` is `pending`.
+
+## Wagner track
+
+The `wagner` track follows Grammatik and is the repertoire pack for a Ring or Tristan production (#67): score markings, text work, music language, Fach, props and stage safety, and Ring logistics, as 13 vocab lessons (`wagner.*`).
+
+- New ids are namespaced `vocab.wagner.*` and `phrase.wagner.*`, so they can't collide with other tracks. Words the learner already has are reused rather than duplicated: `vocab.breiter`, `vocab.zurueckhaltend`, `phrase.zurueckhalten` and `phrase.markieren`.
+- `Aufzug` here means an act; in Ankommen `vocab.aufzug` is the lift. This is the one homograph the track tests allow.
+- Tap a marking: each word in `wagner.zeichen.vocab` names its rehearsal usage phrase from `wagner.zeichen.phrasen` in its notes (or is linked by an excerpt's `usageId`), for a `markings` entry to point at.
+- Requisiten-Jagd reads the Ring props pack from the lesson `wagner.requisiten.vocab`: one-word nouns, each with article and plural.
+- Takt-Schlange reads four-digit bar references from `wagner.takte.phrasen`. Each phrase's notes write the number out in words, and a test checks them against `germanNumber()` (1–9999) in `src/content/track-helpers.ts`.
+- Unverified quotations are flagged as such in the item's and lesson's notes. It follows the Ankommen conventions above, and each lesson's `nativeCheck` is `pending`.
 
 ## Checkpoint
 

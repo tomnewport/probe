@@ -431,6 +431,14 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .today-done .today-part-status { font-weight: 700; color: var(--green); }
 .today-item-title { font-weight: 600; }
 .today-item-detail { font-size: 0.875rem; color: var(--muted); }
+/* The 5-day plan: one row per day, past days practised (retros) muted. */
+.today-days { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.today-day { padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.today-day:first-child { border-top: 0; }
+.today-day h3 { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 700; margin: 0; }
+.today-day p { overflow-wrap: anywhere; }
+.today-card .today-day-done { font-size: 0.875rem; color: var(--muted); }
+.today-day-retro h3 { color: var(--muted); }
 /* Full width in its card. */
 .today-action {
   display: flex;
@@ -668,3 +676,74 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
     background: var(--wine);
   }
 }
+
+/* Souffleur (minigame) */
+.souffleur-stage { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); }
+.souffleur-toni { flex: none; width: 96px; height: 96px; object-fit: contain; }
+.souffleur-toni[hidden] { display: none; }
+.souffleur-script { min-width: 0; }
+.souffleur-count, .souffleur-cue { margin: 0; color: var(--muted); }
+.souffleur-line { margin: 0.25rem 0; font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.4; overflow-wrap: anywhere; }
+.souffleur-gap { display: inline-block; min-width: 4ch; border-bottom: 2px solid var(--wine); text-align: center; font-weight: 600; }
+.souffleur-stage[data-outcome='correct'] { outline: 3px solid var(--green); }
+.souffleur-stage[data-outcome='missed'] { border-style: dashed; }
+.souffleur-stage[data-outcome='missed'] .souffleur-gap { color: var(--wine); }
+/* The time left before the singer dries, as a bar that shrinks (--left: 1 to 0). */
+.souffleur-bar { height: 0.375rem; margin-top: 0.75rem; border-radius: 0.25rem; background: var(--timer-track); overflow: hidden; }
+.souffleur-bar::after { content: ''; display: block; height: 100%; width: calc(var(--left, 1) * 100%); background: var(--wine); }
+.souffleur-timer { margin: 0.25rem 0 0; font-variant-numeric: tabular-nums; }
+.souffleur-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+.souffleur-option { min-height: 48px; padding: 0 1rem; font-size: 1.125rem; border: 1px solid var(--option-line); color: var(--ink); }
+.souffleur-option[data-correct='true'] { outline: 3px solid var(--green); opacity: 1; }
+/* Red like a wrong pick elsewhere, and at full opacity so it stays AA when the options are disabled. */
+.souffleur-option[data-wrong='true'] { text-decoration: line-through; border-color: var(--red); color: var(--red); opacity: 1; }
+.souffleur-status { margin: 0.5rem 0 0; min-height: 1.5em; }
+.souffleur-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.souffleur-actions button { min-height: 48px; }
+.souffleur-empty { margin: 0; }
+
+/* Der-Die-Das-Garderobe (minigame) */
+.garderobe-count { margin: 0; color: var(--muted); }
+/* The card's bottom edge empties as its time runs out (--left: 1 to 0). */
+.garderobe-stage { position: relative; display: grid; place-items: center; min-height: 8rem; touch-action: none; }
+.garderobe-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 12rem;
+  max-width: 100%;
+  min-height: 5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--ink);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  transform: translate(var(--dx, 0), var(--dy, 0));
+}
+.garderobe-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 0.375rem;
+  width: calc(var(--left, 1) * 100%);
+  background: var(--wine);
+}
+.garderobe-card[data-dragging='true'] { cursor: grabbing; }
+.garderobe-card[data-outcome='correct'] { outline: 3px solid var(--green); }
+.garderobe-card[data-outcome='missed'] { border-style: dashed; border-color: var(--red); }
+.garderobe-word { font-size: 1.75rem; font-weight: 600; overflow-wrap: anywhere; text-align: center; }
+.garderobe-timer { margin: 0; min-height: 1.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.garderobe-rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.garderobe-room { min-height: 4.5rem; font-size: 1.375rem; font-weight: 600; border: 1px solid var(--option-line); color: var(--ink); }
+.garderobe-room[data-target='true'] { outline: 3px solid var(--wine); background: var(--soft); }
+/* At full opacity, like Dispo-Uhr's tiles, so the answer stays AA while the rooms are disabled. */
+.garderobe-room[data-answer='true'] { outline: 3px solid var(--green); background: var(--green-tint); opacity: 1; }
+.garderobe-room[data-wrong='true'] { text-decoration: line-through; border-color: var(--red); color: var(--red); opacity: 1; }
+.garderobe-status { margin: 0; min-height: 1.5em; }
+.garderobe-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.garderobe-actions button { min-height: 48px; }
