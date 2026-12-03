@@ -488,6 +488,45 @@ describe('playLesson', () => {
       session.dispose()
     })
 
+    it('judges a story lesson’s mood by its answers: comedic when it went badly, triumphant when it went well', async () => {
+      const storyContent = (): LessonContent => ({
+        ...castContent(),
+        tracks: [{ id: 't', title: 'Track', lessonIds: ['t.story'], cast: ['karl', 'mira'] }],
+        lessons: [{ id: 't.story', title: 'Reading', type: 'story', itemIds: ['story.test'] }],
+        stories: [
+          {
+            id: 'story.test',
+            title: 'Ein Test',
+            paragraphs: ['Die Probe ist um zehn.'],
+            glossary: {},
+            questions: [
+              { prompt: 'When is the rehearsal?', kind: 'open', answers: ['It is at ten.', 'At ten.'] },
+              { prompt: 'Where is it?', kind: 'open', answers: ['It is on stage.', 'On stage.'] },
+            ],
+          },
+        ],
+      })
+      const playStory = async (grade: 'Missed' | 'Natural') => {
+        const media = fakeMedia()
+        const content = storyContent()
+        const session = playLesson({ root, lesson: content.lessons[0], content, repo, now: () => NOW, playPrompt: Object.assign(() => Promise.resolve(), { stop: vi.fn() }), media, cast, base: '/probe/', reducedMotion: false })
+        await session.ready
+        while (root.querySelector('textarea')) {
+          root.querySelector('textarea')!.value = 'Keine Ahnung.'
+          root.querySelector('form')!.requestSubmit()
+          buttonNamed(grade).click()
+        }
+        await session.finished
+        const card = root.querySelector<HTMLElement>('.checkpoint-reward')!
+        await vi.waitFor(() => expect(card.querySelector('video')).not.toBeNull())
+        session.dispose()
+        root.replaceChildren()
+        return card.dataset.scene
+      }
+      expect(await playStory('Missed')).toBe(COMEDIC)
+      expect(await playStory('Natural')).toBe(TRIUMPHANT)
+    })
+
     it('shows the character’s reward still when no scene can play', async () => {
       const media = fakeMedia()
       media.resolve.mockResolvedValue(null as never)

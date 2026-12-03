@@ -376,6 +376,8 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           onAnswer: (answer) => {
             const attempt = storyAttempt(answer, now())
             answers.push(attempt)
+            // Each question is asked once, so the checkpoint mood is the share answered correctly.
+            cards.push({ cardId: attempt.itemId, correct: attempt.correct })
             writes = writes
               .then(() => repo.addAttempt(attempt))
               .catch((error: unknown) => console.warn('Could not save a lesson answer', error))

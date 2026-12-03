@@ -25,7 +25,11 @@ export function firstTimeRate(attempts: readonly { cardId: string; correct: bool
   return [...first.values()].filter(Boolean).length / first.size
 }
 
-/** `triumphant` when the lesson went well (at least `GOOD_LESSON_RATE` right first time, or nothing to judge), otherwise `comedic`. */
+/**
+ * `triumphant` when the lesson went well (at least `GOOD_LESSON_RATE` right first time, or nothing
+ * to judge), otherwise `comedic`. "Nothing to judge" is a lesson with no right/wrong answers, such
+ * as score markings, which are self-paced tapping.
+ */
 export function lessonMood(attempts: readonly { cardId: string; correct: boolean }[]): SceneMood {
   const rate = firstTimeRate(attempts)
   return rate === null || rate >= GOOD_LESSON_RATE ? 'triumphant' : 'comedic'
