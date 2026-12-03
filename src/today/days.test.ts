@@ -14,15 +14,16 @@ import {
 } from './days'
 import { planToday } from './plan'
 
-// Track A has six lessons, track B three (one a story, which has no player yet).
+// Track A has six lessons, track B four (one a story, one a score lesson, which has no player yet).
 const content: Pick<ContentBundle, 'tracks' | 'lessons'> = {
   tracks: [
     { id: 'a', title: 'A', lessonIds: ['a.1', 'a.2', 'a.3', 'a.4', 'a.5', 'a.6'] },
-    { id: 'b', title: 'B', lessonIds: ['b.1', 'b.story', 'b.2'] },
+    { id: 'b', title: 'B', lessonIds: ['b.1', 'b.score', 'b.story', 'b.2'] },
   ],
   lessons: [
     ...[1, 2, 3, 4, 5, 6].map((n) => ({ id: `a.${n}`, title: `A${n}`, type: 'vocab' as const, itemIds: ['x'] })),
     { id: 'b.1', title: 'B1', type: 'vocab', itemIds: ['x'] },
+    { id: 'b.score', title: 'B score', type: 'score', itemIds: ['x'] },
     { id: 'b.story', title: 'B story', type: 'story', itemIds: ['x'] },
     { id: 'b.2', title: 'B2', type: 'grammar', itemIds: ['x'] },
   ],
@@ -134,13 +135,19 @@ describe('planDays', () => {
     expect(entries.every((d) => d.goal.kind === 'listening' && d.lessons.length === 0)).toBe(true)
   })
 
-  it('leaves story lessons out of the plan but lists one completed in a retro', () => {
+  it('leaves lessons with no player out of the plan but lists one completed in a retro', () => {
     // Done long enough ago to be out of the retros.
-    const progress = ['a.1', 'a.2', 'a.3', 'a.4', 'a.5', 'a.6', 'b.1'].map((id) => done(id, NOON - 10 * 24 * HOUR))
-    const [today] = plans(days([...progress, done('b.story', NOON - 24 * HOUR)], [], NOON))
+    const progress = ['a.1', 'a.2', 'a.3', 'a.4', 'a.5', 'a.6', 'b.1', 'b.story'].map((id) => done(id, NOON - 10 * 24 * HOUR))
+    const [today] = plans(days([...progress, done('b.score', NOON - 24 * HOUR)], [], NOON))
     expect(today.lessons.map((l) => l.id)).toEqual(['b.2'])
-    const [retro] = days([...progress, done('b.story', NOON - 24 * HOUR)], [], NOON)
-    expect(retro.kind === 'retro' && retroText(retro.done)).toBe('Completed B story')
+    const [retro] = days([...progress, done('b.score', NOON - 24 * HOUR)], [], NOON)
+    expect(retro.kind === 'retro' && retroText(retro.done)).toBe('Completed B score')
+  })
+
+  it('plans story lessons in course order, now they can be played (#32)', () => {
+    const progress = ['a.1', 'a.2', 'a.3', 'a.4', 'a.5', 'a.6', 'b.1'].map((id) => done(id, NOON - 10 * 24 * HOUR))
+    const [today] = plans(days(progress, [], NOON))
+    expect(today.lessons.map((l) => l.id)).toEqual(['b.story', 'b.2'])
   })
 })
 

@@ -71,17 +71,17 @@ describe('summariseSyllabus', () => {
     expect([s.done, s.total, s.percent]).toEqual([1, 2, 50])
   })
 
-  it('counts only playable lessons, so a track whose last lesson is a story reaches 100%', () => {
-    const withStory = {
-      tracks: [track('ankommen', ['a1', 'a2', 'story']), track('probe', ['p1'])],
+  it('counts only playable lessons, so a track whose last lesson has no player reaches 100%', () => {
+    const withScore = {
+      tracks: [track('ankommen', ['a1', 'a2', 'score']), track('probe', ['p1'])],
       lessons: [
         lesson('a1'),
         lesson('a2'),
-        { id: 'story', title: 'Listening', type: 'story' as const, itemIds: ['s'] },
+        { id: 'score', title: 'Markings', type: 'score' as const, itemIds: ['s'] },
         lesson('p1'),
       ],
     }
-    const s = summariseSyllabus(withStory, [
+    const s = summariseSyllabus(withScore, [
       { id: 'a1', status: 'completed' },
       { id: 'a2', status: 'completed' },
     ])
@@ -89,11 +89,11 @@ describe('summariseSyllabus', () => {
     expect(s.tracks[0].lessons.map((l) => [l.lesson.id, l.playable])).toEqual([
       ['a1', true],
       ['a2', true],
-      ['story', false],
+      ['score', false],
     ])
     expect(s.tracks[1]).toMatchObject({ done: 0, total: 1, comingSoon: 0 })
     expect([s.done, s.total, s.comingSoon, s.percent]).toEqual([2, 3, 1, 66])
-    const all = summariseSyllabus(withStory, ['a1', 'a2', 'p1'].map((id) => ({ id, status: 'completed' as const })))
+    const all = summariseSyllabus(withScore, ['a1', 'a2', 'p1'].map((id) => ({ id, status: 'completed' as const })))
     expect(all.percent).toBe(100)
   })
 

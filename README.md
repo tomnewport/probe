@@ -159,7 +159,7 @@ The bottom tab bar (a left rail on wide screens) has four tabs: Today, Syllabus,
 
 `src/syllabus/` renders the Syllabus screen from `content/bundle.json` and the learner's progress records (keyed by lesson id), so new tracks need no UI change. `#/syllabus` lists every track with lessons done / total and the overall percentage (completed lessons over all playable lessons); `#/syllabus/<track id>` lists a track's lessons; `#/syllabus/<lesson id>` opens a lesson, records it as started and marks a lesson active.
 
-- **Playable lessons:** `isPlayable()` (`src/learn/playable.ts`) is the one place that says which lesson types have a player (vocab, grammar and conversation; stories wait for the story reader, #32). Lessons without one are listed as "Coming soon" (opening one says so), are left out of the done / total counts and percentages (so finishing every playable lesson in a track shows 100%, with "N more lessons coming soon" beside it), are skipped by the next lesson on Today and the checkpoint, and are never counted by a daily goal.
+- **Playable lessons:** `isPlayable()` (`src/learn/playable.ts`) is the one place that says which lesson types have a player (vocab, grammar, conversation and story; score lessons aren't counted yet). Lessons without one are listed as "Coming soon" (opening one says so), are left out of the done / total counts and percentages (so finishing every playable lesson in a track shows 100%, with "N more lessons coming soon" beside it), are skipped by the next lesson on Today and the checkpoint, and are never counted by a daily goal.
 
 ### Playing a lesson
 
@@ -168,7 +168,10 @@ Opening a lesson runs its exercises on the lesson screen (`playLesson()` in `src
 - `vocab`: first-exposure cards for items not seen yet (`seenItemIds()` over the stored attempts), then typed flashcards both ways, with the bundle's vocab as extra wrong options.
 - `grammar`: the pattern-variation lesson for the lesson's pattern.
 - `conversation`: the conversation tree from the lesson's first node, with self-grading, speaker names from `content/cast.json` and recorded replies where the browser can record.
-- `story`: "Story lessons are coming soon." (the story reader isn't built). A lesson whose records are missing says its exercises aren't available.
+- `story`: the story reader (`renderStoryLesson()` in `src/learn/story.ts`, #32): the story text with tap-to-translate words, short questions graded by `gradeTypedAnswer()` and in-depth questions self-graded against 2+ model answers.
+- `score`: the excerpt with tappable markings (see Tap a marking).
+
+A lesson whose records are missing says its exercises aren't available.
 
 Every answer is saved straight away through `recordReview()`, one write after another, so reviews come due later and leaving mid-lesson (back, a tab, reload) loses nothing; the lesson stays `started`, and reopening it starts again from the beginning. Attempts are stored as `first-exposure`, `flashcard-de-en`, `flashcard-en-de` (on `<item id>:<direction>`), `pattern-variation` (on `<pattern id>:<variation id>`) and `conversation` (on the node id; Missed is wrong, Understood and Natural are right). When the last exercise is done, the lesson is marked `completed` (keeping the first `completedAt`) and the checkpoint replaces the exercises, with that lesson's answers, today's goal and the next lesson; the lesson is no longer active, so the reload prompt can show.
 

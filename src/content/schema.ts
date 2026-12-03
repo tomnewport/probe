@@ -106,23 +106,36 @@ export const ConversationNode = z.strictObject({
   replies: z.array(z.strictObject({ label: Text, next: Id })).optional(),
 })
 
+/** One question on a story. */
+export const StoryQuestion = z
+  .strictObject({
+    prompt: Text,
+    /** `short` answers are graded by typed rules; `open` (in-depth) ones are self-graded. */
+    kind: z.enum(['short', 'open']),
+    /** Accepted answers (short) or model answers to compare against (open, at least `MODEL_ANSWERS.min`). */
+    answers: Texts,
+  })
+  .refine((q) => q.kind !== 'open' || q.answers.length >= MODEL_ANSWERS.min, {
+    message: `an open question needs at least ${MODEL_ANSWERS.min} model answers`,
+    path: ['answers'],
+  })
+
+/** A glossary key: one word of the story text in lower case, as written (`garderobe`, `zweiten`). */
+const GlossaryWord = z.string().regex(/^\p{Ll}+(?:-\p{Ll}+)*$/u, 'a glossary key is one word in lower case')
+
 /** A short comprehension story with questions. */
 export const Story = z.strictObject({
   id: Id,
   title: Text,
   paragraphs: Texts,
   audioId: Id.optional(),
-  questions: z
-    .array(
-      z.strictObject({
-        prompt: Text,
-        /** `short` answers are graded by typed rules; `open` ones are self-graded. */
-        kind: z.enum(['short', 'open']),
-        /** Accepted answers (short) or model answers to compare against (open). */
-        answers: Texts,
-      }),
-    )
-    .min(1),
+  /**
+   * English for words in the text, shown when the learner taps one: keyed by the word in
+   * lower case as written, so an inflected form gets the meaning it has here. Words not listed
+   * fall back to the bundle's vocab (`de`, without a leading `sich`).
+   */
+  glossary: z.record(GlossaryWord, Text).optional(),
+  questions: z.array(StoryQuestion).min(1),
 })
 
 /**
@@ -243,6 +256,7 @@ export type VocabItem = z.infer<typeof VocabItem>
 export type GrammarPattern = z.infer<typeof GrammarPattern>
 export type ConversationNode = z.infer<typeof ConversationNode>
 export type Story = z.infer<typeof Story>
+export type StoryQuestion = z.infer<typeof StoryQuestion>
 export type ScoreMarkingCard = z.infer<typeof ScoreMarkingCard>
 export type ScoreExcerpt = z.infer<typeof ScoreExcerpt>
 export type SpokenLine = z.infer<typeof SpokenLine>

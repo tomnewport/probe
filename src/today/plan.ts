@@ -12,7 +12,7 @@ import { summariseSyllabus, type LessonSummary, type TrackSummary } from '../syl
 
 /**
  * The next Learn lesson: the first playable lesson in course order that isn't completed,
- * skipping lesson types with no player yet (see `isPlayable`).
+ * skipping lesson types with no player (see `isPlayable`).
  */
 export interface NextLesson {
   track: TrackSummary['track']
