@@ -20,3 +20,4 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | J6 | Looking a word up mid-rehearsal: Phrasebook search, hear it, add it to reviews, see it come due | Stub |
 | J7 | Score drill: Find the place on an excerpt, at phone size, with keyboard only | Stub |
 | J8 | An app update arrives mid-lesson: the reload prompt waits until the lesson ends | Stub |
+| [J9](j9-score-markings.md) | Reading the markings in a score: tap a marking, see what it means and how a conductor says it, add it to reviews | Spec and test |

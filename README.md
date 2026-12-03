@@ -46,6 +46,13 @@ Score drills use pre-engraved excerpts: an SVG plus a JSON map of where each bar
 - Instructions have no recorded or pre-generated clips yet (#73), so they are spoken with the browser's German speech synthesis (`speakInstruction()`); the `playInstruction` option is where clips will plug in, and `stopInstruction` stops one still playing when the drill is destroyed.
 - The SVG is inlined and drawn in `currentColor`, so it follows dark mode, and is labelled `Score: <title>`. `loadExcerpt()` fetches the SVG and map from the precached content folder. The drill is played from the Speed screen and Today (see Speed drills).
 
+## Tap a marking
+
+A `score` lesson (`probe.partitur.zeichen`, "Markings in the score", in the Probe track) shows an engraved excerpt whose German markings can be tapped (`renderScoreMarkings()` in `src/learn/score-markings.ts`). Each opens its vocab card: the word and its meaning, the form as printed when it differs, "In rehearsal" with how a conductor says it, Play buttons for both (clip, or speech synthesis), and "Add to review", which adds the word's typed flashcards to the review deck like the Phrasebook does. Done completes the lesson.
+
+- A score record lists its tappable markings in `markings`: each `markingId` (from the map) with a `vocabId` (the word) and a `usageId` (a vocab phrase). Markings not listed, such as Italian dynamics, aren't tappable. Validation fails on an unknown vocab id or a repeated marking, and the build fails if a `markingId` isn't in the excerpt's map.
+- Each marking button covers its map box (at least 44 px for touch), is outlined, and is named `Marking: <text>` for keyboard and screen-reader use.
+
 ## Learner state
 
 Progress, review schedules, attempts (with response times) and settings are stored in IndexedDB. UI code uses the `LearnerRepository` interface in `src/learner/repository.ts`, never IndexedDB directly; `openLearnerRepository()` in `src/learner/idb.ts` returns the IndexedDB implementation.
@@ -252,10 +259,10 @@ The `ankommen` track covers a guest singer's first day: the stage door (Pförtne
 
 ## Probe track
 
-The `probe` track follows Ankommen and covers musical and staging rehearsals. Its lessons, in order: the rehearsal stages, who runs the rehearsal, the conductor's words and phrases, the director's words and phrases, finding the place in the score, marking the score, score references (phrases), a "Which edition?" conversation, and three listening items (the final rehearsal week, a musical rehearsal, a staging rehearsal).
+The `probe` track follows Ankommen and covers musical and staging rehearsals. Its lessons, in order: the rehearsal stages, who runs the rehearsal, the conductor's words and phrases, the director's words and phrases, finding the place in the score, marking the score, the markings in a score excerpt (a `score` lesson, see Tap a marking), score references (phrases), a "Which edition?" conversation, and three listening items (the final rehearsal week, a musical rehearsal, a staging rehearsal).
 
 - The rehearsal stages include the Dispo abbreviations BO (Bühnenorchesterprobe), KHP (Klavierhauptprobe), OHP (Orchesterhauptprobe) and GP (Generalprobe), each explained in the item's `notes`.
-- Score references are vocab items and phrases with varied anchors (bar number, rehearsal figure or letter, upbeat, beat, page and system), for the score drills to reuse. There are no `scores` records yet: excerpts need the engraving pipeline (#42).
+- Score references are vocab items and phrases with varied anchors (bar number, rehearsal figure or letter, upbeat, beat, page and system), for the score drills to reuse.
 - It follows the Ankommen conventions above: phrases, conversation trees, listening items and the shared test helpers in `src/content/track-helpers.ts`. Its audio files aren't generated yet either.
 - No native speaker has checked this track yet, so each lesson's `nativeCheck` is `pending`; two lessons' notes name points to check (the order of KHP, BO and OHP, and whether *links*/*rechts* are given from the stage or the audience).
 

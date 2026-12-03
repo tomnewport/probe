@@ -141,6 +141,19 @@ export const SpokenLine = z.strictObject({
   audioId: Id.optional(),
 })
 
+/**
+ * A marking in an excerpt's map that the learner can tap to see it as a vocab card: what it
+ * means (`vocabId`) and how a conductor says it in rehearsal (`usageId`, a phrase).
+ */
+export const ScoreMarkingCard = z.strictObject({
+  /** The marking's `id` in the excerpt's map (its MEI `xml:id`). */
+  markingId: Text,
+  /** The vocab item for the marking; "Add to review" schedules its flashcards. */
+  vocabId: Id,
+  /** A vocab phrase: the marking as a conductor would say it in rehearsal. */
+  usageId: Id,
+})
+
 /** An engraved score excerpt. Rendering assets come from the engraving pipeline. */
 export const ScoreExcerpt = z.strictObject({
   id: Id,
@@ -155,6 +168,8 @@ export const ScoreExcerpt = z.strictObject({
   svg: Text.optional(),
   map: Text.optional(),
   audioId: Id.optional(),
+  /** Markings that become vocab cards when tapped; markings not listed aren't tappable. */
+  markings: z.array(ScoreMarkingCard).optional(),
 })
 
 export const LessonType = z.enum(['vocab', 'grammar', 'conversation', 'story', 'score'])
@@ -213,6 +228,7 @@ export type VocabItem = z.infer<typeof VocabItem>
 export type GrammarPattern = z.infer<typeof GrammarPattern>
 export type ConversationNode = z.infer<typeof ConversationNode>
 export type Story = z.infer<typeof Story>
+export type ScoreMarkingCard = z.infer<typeof ScoreMarkingCard>
 export type ScoreExcerpt = z.infer<typeof ScoreExcerpt>
 export type SpokenLine = z.infer<typeof SpokenLine>
 export type LessonType = z.infer<typeof LessonType>

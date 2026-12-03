@@ -193,6 +193,12 @@ describe('renderCheckpoint', () => {
     expect(root.querySelector('.checkpoint-next')?.textContent).toContain('You’ve done every lesson in the course.')
   })
 
+  it('shows a dash, not "0 of 0", when the lesson had nothing to answer', () => {
+    const { root } = render(buildCheckpoint(content, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 2, [], NOON))
+    expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('–')
+    expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('–')
+  })
+
   it('plays the chord and the pulse once, and animates through the .checkpoint class', () => {
     const { root, rewards } = render()
     expect(rewards.chord).toHaveBeenCalledTimes(1)

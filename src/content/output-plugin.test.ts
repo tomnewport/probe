@@ -256,6 +256,16 @@ describe('score excerpt output', () => {
     const malformed = write('malformed', [{ ...score, map: 'scores/a/map.json' }], { 'scores/a/map.json': '{"bars": [' })
     expect(() => collectContentOutput(malformed)).toThrow(/scores\.0\.map: invalid JSON in scores\/a\/map\.json/)
   })
+
+  it('fails when a marking card names a marking that is not in the map', () => {
+    const marked = { ...map, markings: [{ id: 'dir-a', type: 'dir', text: 'ruhig', bar: '1', box: [10, 10, 20, 10] }] }
+    const files = { 'scores/a/map.json': JSON.stringify(marked) }
+    const link = (markingId: string) => [{ ...score, map: 'scores/a/map.json', markings: [{ markingId, vocabId: 'v.a', usageId: 'v.b' }] }]
+    expect(() => collectContentOutput(write('marked', link('dir-a'), files))).not.toThrow()
+    expect(() => collectContentOutput(write('unmarked', link('dir-b'), files))).toThrow(
+      /scores\.0\.markings\.0\.markingId: no marking "dir-b" in scores\/a\/map\.json/,
+    )
+  })
 })
 
 describe('the cast in the build output', () => {
