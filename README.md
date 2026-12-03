@@ -308,6 +308,17 @@ The `grammatik` track teaches one pattern per lesson (a `grammar` lesson of one 
 
 Variation prompts are in English, with the words to use in brackets, so that the expected answer is predictable. Every answer is also listed without its final punctuation. No native speaker has checked these lessons yet, so each lesson's `nativeCheck` is `pending`.
 
+## Wagner track
+
+The `wagner` track follows Grammatik and is the repertoire pack for a Ring or Tristan production (#67): score markings, text work, music language, Fach, props and stage safety, and Ring logistics, as 13 vocab lessons (`wagner.*`).
+
+- New ids are namespaced `vocab.wagner.*` and `phrase.wagner.*`, so they can't collide with other tracks. Words the learner already has are reused rather than duplicated: `vocab.breiter`, `vocab.zurueckhaltend`, `phrase.zurueckhalten` and `phrase.markieren`.
+- `Aufzug` here means an act; in Ankommen `vocab.aufzug` is the lift. This is the one homograph the track tests allow.
+- Tap a marking: each word in `wagner.zeichen.vocab` names its rehearsal usage phrase from `wagner.zeichen.phrasen` in its notes (or is linked by an excerpt's `usageId`), for a `markings` entry to point at.
+- Requisiten-Jagd reads the Ring props pack from the lesson `wagner.requisiten.vocab`: one-word nouns, each with article and plural.
+- Takt-Schlange reads four-digit bar references from `wagner.takte.phrasen`. Each phrase's notes write the number out in words, and a test checks them against `germanNumber()` (1–9999) in `src/content/track-helpers.ts`.
+- Unverified quotations are flagged as such in the item's and lesson's notes. It follows the Ankommen conventions above, and each lesson's `nativeCheck` is `pending`.
+
 ## Checkpoint
 
 `renderCheckpoint()` in `src/progress/checkpoint.ts` renders the short break screen shown after a lesson: "Lesson complete", the correct count (correct answers out of all answers given), the average response time over those answers, progress on today's goal (from `planToday()`, so it counts the lesson just completed) and a one-tap link to the next lesson. `loadCheckpoint(content, repo, attempts, now)` builds its data from the lesson's attempts and the learner's progress, reviews due and `dailyMinutes` setting, so the goal matches the Today screen's; mark the lesson completed first.
