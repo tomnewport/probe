@@ -35,6 +35,18 @@ describe('on-demand feed video cache', () => {
     expect(cache.put).toHaveBeenCalledOnce()
   })
 
+  it('reports download progress against Content-Length while saving the full response', async () => {
+    const { cache } = storage()
+    const chunks = [new Uint8Array(30), new Uint8Array(70)]
+    const body = new ReadableStream<Uint8Array>({ start(c) { for (const chunk of chunks) c.enqueue(chunk); c.close() } })
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status: 200, headers: { 'Content-Length': '100' } })))
+    const onProgress = vi.fn()
+    expect(await keepVideo('https://probe.test/clip.mp4', undefined, onProgress)).toBe(true)
+    expect(onProgress.mock.calls.map(([f]) => f)).toEqual([0.3, 1])
+    const stored = cache.put.mock.calls[0] as unknown as [string, Response]
+    expect((await stored[1].arrayBuffer()).byteLength).toBe(100)
+  })
+
   it('does not fetch an existing download', async () => {
     storage(true)
     const fetchFn = vi.fn()

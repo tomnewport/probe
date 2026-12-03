@@ -16,7 +16,8 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-function setup(kind: 'feed' | 'lesson' = 'feed', cacheVideo = vi.fn(async (_url: string, _signal?: AbortSignal) => true)) {
+type CacheVideo = (url: string, signal?: AbortSignal, onProgress?: (fraction: number) => void) => Promise<boolean>
+function setup(kind: 'feed' | 'lesson' = 'feed', cacheVideo = vi.fn<CacheVideo>(async () => true)) {
   const root = document.createElement('div')
   document.body.replaceChildren(root)
   const answers: VideoAnswer[] = []
@@ -82,16 +83,25 @@ describe('shared square video/question player', () => {
 
   it('saves the full video before the element loads it, so one load never mixes network and cached ranges', async () => {
     let finish!: (saved: boolean) => void
-    const cacheVideo = vi.fn((_url: string, _signal?: AbortSignal) => new Promise<boolean>((resolve) => { finish = resolve }))
+    const cacheVideo = vi.fn<CacheVideo>(() => new Promise<boolean>((resolve) => { finish = resolve }))
     const p = setup('feed', cacheVideo)
     await painted()
     expect(cacheVideo).toHaveBeenCalledOnce()
     expect(cacheVideo.mock.calls[0][0]).toBe(`${location.origin}/probe/${post.src}`)
     expect(p.video.hasAttribute('src')).toBe(false)
     expect(p.video.controls).toBe(false) // nothing to play yet
+    // Playback waits for the download, and the status line says so, with progress when known.
+    const status = p.root.querySelector('[role="status"]')!
+    expect(status.textContent).toBe('Downloading video… It plays when ready.')
     expect(p.root.textContent).toContain('Saving video for offline…')
+    const progress = cacheVideo.mock.calls[0][2]!
+    progress(0.47)
+    expect(status.textContent).toBe('Downloading video… 40%. It plays when ready.')
+    progress(1)
+    expect(status.textContent).toBe('Downloading video… 100%. It plays when ready.')
     finish(true)
     await painted()
+    expect(status.textContent).not.toContain('Downloading')
     expect(p.video.getAttribute('src')).toBe(`${location.origin}/probe/${post.src}`)
     expect(p.video.controls).toBe(true)
     expect(p.root.textContent).toContain('Available offline')
@@ -101,7 +111,7 @@ describe('shared square video/question player', () => {
   })
 
   it('still plays online when the video cannot be saved', async () => {
-    const p = setup('feed', vi.fn(async () => { throw new Error('quota') }))
+    const p = setup('feed', vi.fn<CacheVideo>(async () => { throw new Error('quota') }))
     await painted()
     expect(p.video.getAttribute('src')).toBe(`${location.origin}/probe/${post.src}`)
     expect(p.root.textContent).toContain('You can still watch it online')
@@ -109,7 +119,7 @@ describe('shared square video/question player', () => {
 
   it('cancels the download and never loads the video when stopped while saving', async () => {
     let signal: AbortSignal | undefined
-    const p = setup('feed', vi.fn((_url: string, s?: AbortSignal) => {
+    const p = setup('feed', vi.fn<CacheVideo>((_url, s) => {
       signal = s
       return new Promise<boolean>((_resolve, reject) => s?.addEventListener('abort', () => reject(new Error('aborted'))))
     }))
@@ -135,6 +145,17 @@ describe('shared square video/question player', () => {
     expect(buttons().every((b) => b.disabled)).toBe(true) // question 2, before its window opens
     await painted()
     expect(buttons().every((b) => !b.disabled)).toBe(true)
+    // Back from the background, the window reopens on the next frame: closed until then.
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+    document.dispatchEvent(new Event('visibilitychange'))
+    hidden.mockReturnValue(false)
+    document.dispatchEvent(new Event('visibilitychange'))
+    expect(buttons().every((b) => b.disabled)).toBe(true)
+    await painted()
+    expect(buttons().every((b) => !b.disabled)).toBe(true)
+    buttons()[0].click()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(p.answers).toHaveLength(2)
   })
 
   it('treats a late click as a timeout even before the next timer tick', async () => {
