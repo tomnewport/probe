@@ -9,6 +9,7 @@ import { SPEED_DRILLS, type DrillContent, type SpeedDrill } from '../speed/drill
 import type { ScreenId } from '../shell/routes'
 import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
 import { goalLabel, listeningAnswers, readDailyMinutes } from './goals'
+import { RETRO_DAYS, addDays, dayLabel, planDays, planText, retroText, type DayEntry } from './days'
 import { endOfDay, planToday, startOfDay, type TodayPlan } from './plan'
 
 export type TodayRepository = Pick<LearnerRepository, 'listProgress' | 'listDueReviews' | 'listAttempts' | 'getSetting'>
@@ -51,8 +52,9 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 /**
  * The Today screen: progress on today's rotating goal (sized to the daily
  * minutes setting, with tomorrow's goal underneath), then one card each for the next
- * Learn lesson, a Speed drill and the reviews due. Once the goal is reached, a
- * bonus card offers a minigame picked at random (the same one all day).
+ * Learn lesson, a Speed drill and the reviews due, and last the 5-day plan (see
+ * `./days.ts`). Once the goal is reached, a bonus card offers a minigame picked at
+ * random (the same one all day).
  *
  * The Learn card starts (or continues) its lesson in one tap, through the
  * Syllabus lesson route, and the Speed card plays the day's drill (picked at
@@ -116,6 +118,22 @@ export function mountToday({
     const summary = el('p', goal.done === goal.total ? 'Goal reached' : `${goal.done} of ${goal.total} done`, 'today-goal-summary')
     const tomorrow = el('p', `Tomorrow: ${goalLabel(goal.tomorrow)}`, 'today-goal-tomorrow')
     return card('goal', 'Today’s goal', summary, progress, list, tomorrow)
+  }
+
+  // The 5-day plan (#84): retros of recent days practised, then today and the next four days.
+  const daysView = (entries: readonly DayEntry[]) => {
+    const list = el('ol', undefined, 'today-days')
+    for (const entry of entries) {
+      const li = el('li', undefined, `today-day today-day-${entry.kind}`)
+      li.append(el('h3', dayLabel(entry)))
+      if (entry.kind === 'retro') li.append(el('p', retroText(entry.done), 'today-day-done'))
+      else {
+        if (entry.done) li.append(el('p', `So far: ${retroText(entry.done)}`, 'today-day-done'))
+        li.append(el('p', planText(entry)))
+      }
+      list.append(li)
+    }
+    return card('days', '5-day plan', list)
   }
 
   const learnView = ({ nextLesson }: TodayPlan) => {
@@ -200,11 +218,14 @@ export function mountToday({
       const [progress, due, attempts, dailyMinutes] = await Promise.all([
         learner.listProgress(),
         dueCount(learner, at),
-        learner.listAttempts({ from: startOfDay(at), to: endOfDay(at) }),
+        // Today's, for the goal, and the days before it, for the 5-day plan's retros.
+        learner.listAttempts({ from: addDays(at, -RETRO_DAYS), to: endOfDay(at) }),
         readDailyMinutes(learner),
       ])
       if (mine !== token) return
-      const plan = planToday(bundle, progress, due, at, { dailyMinutes, listeningAnswersToday: listeningAnswers(attempts) })
+      const todays = attempts.filter((a) => a.at >= startOfDay(at))
+      const plan = planToday(bundle, progress, due, at, { dailyMinutes, listeningAnswersToday: listeningAnswers(todays) })
+      const days = planDays(bundle, progress, attempts, plan.goal, dailyMinutes, at)
       const bonusCard = bonusView(plan, at)
       root.replaceChildren(
         goalView(plan),
@@ -212,6 +233,7 @@ export function mountToday({
         learnView(plan),
         speedView(bundle, at),
         reviewsView(plan),
+        daysView(days),
       )
     } catch {
       if (mine !== token) return

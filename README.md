@@ -227,6 +227,12 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 - `clock.ts` reads times aloud: the everyday way on a 12-hour clock (`zehn Uhr`, `Viertel nach zehn`, `halb elf`, `Viertel vor elf`; 18:00 is `sechs Uhr`) and the 24-hour way (`achtzehn Uhr dreißig`). A round has three levels of `SLIPS_PER_LEVEL` (4) calls between 09:00 and 22:00, each level's calls in the order of the day: full hours, then quarters and halves (both everyday), then the 24-hour clock. Each call's tiles are its words plus two decoys (the hour either side, the other preposition, another minute), never ones that would make another correct reading of the time.
 - Times are put together in code, so they have no clips: they are played through the shared audio player (`createAudioPlayer`), which falls back to German speech synthesis, at normal speed or slowly.
 
+### Der-Die-Das-Garderobe
+
+`derDieDas` (`src/minigames/der-die-das/`, route `#/speed/der-die-das`, #51): nouns come one at a time on a card, and the learner swipes each into its room (sideways for der or das, down for die; `swipeRoom()`) or taps the room, before its time runs out. The first noun gets `START_MS` (6 s) and each one after gets `SPEEDUP` (0.9) of the one before, down to `MIN_MS` (2 s) (`timeLimit()`). A round asks up to `NOUNS_PER_ROUND` (20) nouns. A right room scores `SORT_POINTS` (10) plus one per full second left. A wrong room or running out of time shows the noun with its article (`It’s der Pförtner.`) and adds it to review with the phrasebook's `addToReview()` (both flashcard cards, due straight away; a card already in the deck keeps its schedule), then waits for Continue. Journey: [J10](docs/journeys/j10-noun-genders.md).
+
+- The nouns are the vocab nouns of the learner's **current tracks** (`currentTrackIds()` in `nouns.ts`): the tracks with a lesson started or completed that aren't finished; before any is started (or once those are finished) the track of the next lesson; once the course is done, all of them. If those tracks have no nouns (a grammar track), the whole course's nouns are used. Nouns spelled the same are asked once.
+
 ## Phrasebook
 
 `src/phrasebook/` renders the Phrasebook screen: every vocab item in `content/bundle.json` (words, set phrases, roles, departments), nouns shown with their article, in German alphabetical order.
@@ -295,6 +301,17 @@ The `grammatik` track teaches one pattern per lesson (a `grammar` lesson of one 
 9. Passive and zu-infinitives in schedules and notices, not yet written
 
 Variation prompts are in English, with the words to use in brackets, so that the expected answer is predictable. Every answer is also listed without its final punctuation. No native speaker has checked these lessons yet, so each lesson's `nativeCheck` is `pending`.
+
+## Wagner track
+
+The `wagner` track follows Grammatik and is the repertoire pack for a Ring or Tristan production (#67): score markings, text work, music language, Fach, props and stage safety, and Ring logistics, as 13 vocab lessons (`wagner.*`).
+
+- New ids are namespaced `vocab.wagner.*` and `phrase.wagner.*`, so they can't collide with other tracks. Words the learner already has are reused rather than duplicated: `vocab.breiter`, `vocab.zurueckhaltend`, `phrase.zurueckhalten` and `phrase.markieren`.
+- `Aufzug` here means an act; in Ankommen `vocab.aufzug` is the lift. This is the one homograph the track tests allow.
+- Tap a marking: each word in `wagner.zeichen.vocab` names its rehearsal usage phrase from `wagner.zeichen.phrasen` in its notes (or is linked by an excerpt's `usageId`), for a `markings` entry to point at.
+- Requisiten-Jagd reads the Ring props pack from the lesson `wagner.requisiten.vocab`: one-word nouns, each with article and plural.
+- Takt-Schlange reads four-digit bar references from `wagner.takte.phrasen`. Each phrase's notes write the number out in words, and a test checks them against `germanNumber()` (1–9999) in `src/content/track-helpers.ts`.
+- Unverified quotations are flagged as such in the item's and lesson's notes. It follows the Ankommen conventions above, and each lesson's `nativeCheck` is `pending`.
 
 ## Checkpoint
 

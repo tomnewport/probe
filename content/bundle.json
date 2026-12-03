@@ -47,6 +47,26 @@
         "grammatik.dativ-praepositionen",
         "grammatik.wechselpraepositionen"
       ]
+    },
+    {
+      "id": "wagner",
+      "title": "Wagner",
+      "description": "Repertoire pack for a Ring or Tristan production: German markings, text work, music language, Fach, props and stage safety, and Ring logistics.",
+      "lessonIds": [
+        "wagner.zeichen.vocab",
+        "wagner.zeichen.phrasen",
+        "wagner.text.vocab",
+        "wagner.text.phrasen",
+        "wagner.musik.vocab",
+        "wagner.musik.phrasen",
+        "wagner.fach.vocab",
+        "wagner.requisiten.vocab",
+        "wagner.buehne.vocab",
+        "wagner.buehne.phrasen",
+        "wagner.logistik.vocab",
+        "wagner.logistik.phrasen",
+        "wagner.takte.phrasen"
+      ]
     }
   ],
   "lessons": [
@@ -450,6 +470,241 @@
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "wagner.zeichen.vocab",
+      "title": "Wagner's markings",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.wagner.langsam",
+        "vocab.wagner.schmachtend",
+        "vocab.wagner.maessig",
+        "vocab.wagner.bewegt",
+        "vocab.breiter",
+        "vocab.zurueckhaltend",
+        "vocab.wagner.belebend",
+        "vocab.wagner.zart",
+        "vocab.wagner.ausdrucksvoll"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check the Tristan and Meistersinger prelude markings against the old vocal scores used for the Wagner excerpts (#66)."
+      }
+    },
+    {
+      "id": "wagner.zeichen.phrasen",
+      "title": "Markings in rehearsal",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.wagner.langsam-und-schmachtend",
+        "phrase.wagner.sehr-maessig-bewegt",
+        "phrase.wagner.nicht-zu-langsam",
+        "phrase.wagner.nicht-schleppen",
+        "phrase.wagner.da-steht-maessig",
+        "phrase.wagner.bewegter",
+        "phrase.wagner.breiter",
+        "phrase.zurueckhalten",
+        "phrase.wagner.schneller",
+        "phrase.wagner.zart",
+        "phrase.wagner.ausdruck"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "wagner.text.vocab",
+      "title": "Text work",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.wagner.konsonant",
+        "vocab.wagner.vokal",
+        "vocab.wagner.stabreim",
+        "vocab.wagner.textverstaendlichkeit",
+        "vocab.wagner.deutlichkeit",
+        "vocab.wagner.deutlich"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Unverified quotation: the 1876 Bayreuth note under Deutlichkeit is widely cited, but its original wording has not been checked."
+      }
+    },
+    {
+      "id": "wagner.text.phrasen",
+      "title": "Text work in rehearsal",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.wagner.mehr-text",
+        "phrase.wagner.konsonanten-frueher",
+        "phrase.wagner.sprechen-auf-ton",
+        "phrase.wagner.deutlicher",
+        "phrase.wagner.kein-wort",
+        "phrase.wagner.stabreim-betonen"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "wagner.musik.vocab",
+      "title": "Music language",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.wagner.leitmotiv",
+        "vocab.wagner.motiv",
+        "vocab.wagner.vorspiel",
+        "vocab.wagner.szene",
+        "vocab.wagner.durchkomponiert",
+        "vocab.wagner.kraefte-einteilen"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "wagner.musik.phrasen",
+      "title": "Music language in rehearsal",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.wagner.ueber-das-orchester",
+        "phrase.wagner.kraefte-einteilen",
+        "phrase.wagner.ich-markiere",
+        "phrase.wagner.schwertmotiv",
+        "phrase.wagner.dritte-szene",
+        "phrase.markieren"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "wagner.fach.vocab",
+      "title": "Fach",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.wagner.fach",
+        "vocab.wagner.heldentenor",
+        "vocab.wagner.hochdramatische",
+        "vocab.wagner.jugendlich-dramatische",
+        "vocab.wagner.heldenbariton",
+        "vocab.wagner.charaktertenor",
+        "vocab.wagner.spielalt",
+        "phrase.wagner.welches-fach",
+        "phrase.wagner.ich-bin-heldentenor"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check the example roles for each Fach with a répétiteur; houses cast some roles across Fächer."
+      }
+    },
+    {
+      "id": "wagner.requisiten.vocab",
+      "title": "Props in the Ring",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.wagner.schwert",
+        "vocab.wagner.speer",
+        "vocab.wagner.helm",
+        "vocab.wagner.amboss",
+        "vocab.wagner.horn",
+        "vocab.wagner.ring",
+        "vocab.wagner.trank"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "wagner.buehne.vocab",
+      "title": "Stage and safety",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.wagner.versenkung",
+        "vocab.wagner.flugwerk",
+        "vocab.wagner.nebel",
+        "vocab.wagner.dampf",
+        "vocab.wagner.feuer",
+        "vocab.wagner.pyrotechnik",
+        "vocab.wagner.brandschutz",
+        "vocab.wagner.drehbuehne",
+        "vocab.wagner.sicherheitseinweisung"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "wagner.buehne.phrasen",
+      "title": "Safety calls",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.wagner.versenkung-faehrt",
+        "phrase.wagner.drehbuehne-faehrt",
+        "phrase.wagner.nebel",
+        "phrase.wagner.abstand-feuer",
+        "phrase.wagner.hinter-der-markierung",
+        "phrase.wagner.einweisung-um-zehn",
+        "phrase.wagner.notausgang"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check the wording of the safety calls with an Inspizient; houses phrase them differently."
+      }
+    },
+    {
+      "id": "wagner.logistik.vocab",
+      "title": "Ring logistics",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.wagner.ring-zyklus",
+        "vocab.wagner.aufzug",
+        "vocab.wagner.pause",
+        "vocab.wagner.einspringer",
+        "vocab.wagner.einspringen"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "wagner.logistik.phrasen",
+      "title": "Ring logistics phrases",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.wagner.zweiter-aufzug",
+        "phrase.wagner.pause-stunde",
+        "phrase.wagner.wer-springt-ein",
+        "phrase.wagner.springt-fuer-siegfried-ein",
+        "phrase.wagner.zweiter-zyklus"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "wagner.takte.phrasen",
+      "title": "Wagner-sized bar numbers",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.wagner.ab-takt-1284",
+        "phrase.wagner.bis-takt-1017",
+        "phrase.wagner.takt-1417-nicht-1470",
+        "phrase.wagner.noch-einmal-ab-1340",
+        "phrase.wagner.takt-1014-bis-1040",
+        "phrase.wagner.anfangen-takt-1162"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check whether conductors say tausendeinhundert… or elfhundert… for bars 1100–1999."
       }
     }
   ],
@@ -1443,6 +1698,896 @@
       "de": "Bei mir ist das Takt 109",
       "en": ["In my score that's bar 109", "In my copy that is bar 109", "For me that's bar 109"],
       "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.wagner.langsam",
+      "de": "langsam",
+      "en": [
+        "slow"
+      ],
+      "partOfSpeech": "adjective",
+      "notes": "In rehearsal: Nicht zu langsam, bitte."
+    },
+    {
+      "id": "vocab.wagner.schmachtend",
+      "de": "schmachtend",
+      "en": [
+        "languishing",
+        "yearning"
+      ],
+      "partOfSpeech": "adjective",
+      "notes": "As in Langsam und schmachtend, the Tristan prelude. In rehearsal: Schmachtend, aber nicht schleppen."
+    },
+    {
+      "id": "vocab.wagner.maessig",
+      "de": "mäßig",
+      "en": [
+        "moderate"
+      ],
+      "partOfSpeech": "adjective",
+      "notes": "In rehearsal: Da steht mäßig, nicht schnell."
+    },
+    {
+      "id": "vocab.wagner.bewegt",
+      "de": "bewegt",
+      "en": [
+        "with movement",
+        "moving",
+        "flowing"
+      ],
+      "partOfSpeech": "adjective",
+      "notes": "Of tempo, as in Sehr mäßig bewegt, the Meistersinger prelude. In rehearsal: Etwas bewegter, bitte."
+    },
+    {
+      "id": "vocab.wagner.belebend",
+      "de": "belebend",
+      "en": [
+        "quickening",
+        "becoming livelier"
+      ],
+      "partOfSpeech": "adjective",
+      "notes": "Of tempo: getting faster. In rehearsal: Ab hier allmählich schneller."
+    },
+    {
+      "id": "vocab.wagner.zart",
+      "de": "zart",
+      "en": [
+        "tender",
+        "delicate"
+      ],
+      "partOfSpeech": "adjective",
+      "notes": "In rehearsal: Ganz zart, bitte."
+    },
+    {
+      "id": "vocab.wagner.ausdrucksvoll",
+      "de": "ausdrucksvoll",
+      "en": [
+        "expressive"
+      ],
+      "partOfSpeech": "adjective",
+      "notes": "In rehearsal: Mit mehr Ausdruck, bitte."
+    },
+    {
+      "id": "phrase.wagner.langsam-und-schmachtend",
+      "de": "Langsam und schmachtend",
+      "en": [
+        "Slow and languishing",
+        "Slowly and yearningly"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "The tempo marking of the Tristan und Isolde prelude."
+    },
+    {
+      "id": "phrase.wagner.sehr-maessig-bewegt",
+      "de": "Sehr mäßig bewegt",
+      "en": [
+        "Very moderately moving",
+        "With very moderate movement"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "The tempo marking of the Meistersinger prelude."
+    },
+    {
+      "id": "phrase.wagner.nicht-zu-langsam",
+      "de": "Nicht zu langsam, bitte",
+      "en": [
+        "Not too slow, please",
+        "Not too slowly, please"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.nicht-schleppen",
+      "de": "Schmachtend, aber nicht schleppen",
+      "en": [
+        "Languishing, but don't drag",
+        "Yearning, but don't drag"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.da-steht-maessig",
+      "de": "Da steht mäßig, nicht schnell",
+      "en": [
+        "It says moderate, not fast",
+        "It says moderately, not fast"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.bewegter",
+      "de": "Etwas bewegter, bitte",
+      "en": [
+        "A little more movement, please",
+        "Move on a little, please"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.breiter",
+      "de": "Hier bitte breiter",
+      "en": [
+        "Broader here, please",
+        "Please broaden here"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.schneller",
+      "de": "Ab hier allmählich schneller",
+      "en": [
+        "Gradually faster from here",
+        "Getting faster from here"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.zart",
+      "de": "Ganz zart, bitte",
+      "en": [
+        "Very tenderly, please",
+        "Very gently, please"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.ausdruck",
+      "de": "Mit mehr Ausdruck, bitte",
+      "en": [
+        "With more expression, please",
+        "More expression, please"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.wagner.konsonant",
+      "de": "Konsonant",
+      "en": [
+        "consonant"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Konsonanten"
+    },
+    {
+      "id": "vocab.wagner.vokal",
+      "de": "Vokal",
+      "en": [
+        "vowel"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Vokale"
+    },
+    {
+      "id": "vocab.wagner.stabreim",
+      "de": "Stabreim",
+      "en": [
+        "alliterative verse",
+        "alliteration"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Stabreime",
+      "notes": "The alliterative verse of the Ring: words in a line start with the same sound."
+    },
+    {
+      "id": "vocab.wagner.textverstaendlichkeit",
+      "de": "Textverständlichkeit",
+      "en": [
+        "intelligibility of the text",
+        "diction"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "No plural. Whether the audience can understand the words."
+    },
+    {
+      "id": "vocab.wagner.deutlichkeit",
+      "de": "Deutlichkeit",
+      "en": [
+        "clarity",
+        "clearness"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "No plural. Wagner's reported last note to his 1876 Bayreuth cast: „Deutlichkeit! … die kleinen Noten und ihr Text sind die Hauptsache“ (clarity! … the small notes and their words are what matters most). Unverified quotation: widely cited, but its original wording has not been checked against a source."
+    },
+    {
+      "id": "vocab.wagner.deutlich",
+      "de": "deutlich",
+      "en": [
+        "clear",
+        "distinct"
+      ],
+      "partOfSpeech": "adjective",
+      "notes": "Deutlicher, bitte: more clearly, please."
+    },
+    {
+      "id": "phrase.wagner.mehr-text",
+      "de": "Mehr Text",
+      "en": [
+        "More text",
+        "More words"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Make the words come through."
+    },
+    {
+      "id": "phrase.wagner.konsonanten-frueher",
+      "de": "Die Konsonanten früher",
+      "en": [
+        "Consonants earlier",
+        "Earlier consonants",
+        "The consonants earlier"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Put the consonant before the beat, so the vowel lands on it."
+    },
+    {
+      "id": "phrase.wagner.sprechen-auf-ton",
+      "de": "Das ist Sprechen auf Ton",
+      "en": [
+        "That's speaking on pitch",
+        "That is speaking on the note"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Sing it as if speaking the words on the note."
+    },
+    {
+      "id": "phrase.wagner.deutlicher",
+      "de": "Deutlicher, bitte",
+      "en": [
+        "More clearly, please",
+        "Clearer, please"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.kein-wort",
+      "de": "Man versteht kein Wort",
+      "en": [
+        "You can't understand a word",
+        "We can't understand a word"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.stabreim-betonen",
+      "de": "Betonen Sie den Stabreim",
+      "en": [
+        "Bring out the alliteration",
+        "Stress the alliteration"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.wagner.leitmotiv",
+      "de": "Leitmotiv",
+      "en": [
+        "leitmotif",
+        "leading motif"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Leitmotive",
+      "notes": "A theme tied to a character, object or idea, e.g. das Schwertmotiv."
+    },
+    {
+      "id": "vocab.wagner.motiv",
+      "de": "Motiv",
+      "en": [
+        "motif",
+        "motive"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Motive"
+    },
+    {
+      "id": "vocab.wagner.vorspiel",
+      "de": "Vorspiel",
+      "en": [
+        "prelude"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Vorspiele",
+      "notes": "Wagner's operas open with a Vorspiel, not an overture."
+    },
+    {
+      "id": "vocab.wagner.szene",
+      "de": "Szene",
+      "en": [
+        "scene"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Szenen",
+      "notes": "Wagner's acts run in scenes, not numbers: arias and recitatives are not separate."
+    },
+    {
+      "id": "vocab.wagner.durchkomponiert",
+      "de": "durchkomponiert",
+      "en": [
+        "through-composed"
+      ],
+      "partOfSpeech": "adjective",
+      "notes": "Without separate numbers."
+    },
+    {
+      "id": "vocab.wagner.kraefte-einteilen",
+      "de": "sich die Kräfte einteilen",
+      "en": [
+        "to pace oneself",
+        "to pace yourself"
+      ],
+      "partOfSpeech": "verb",
+      "notes": "Pacing a long role. Separable: Teilen Sie sich die Kräfte ein. Also heard: sich die Kraft einteilen."
+    },
+    {
+      "id": "phrase.wagner.ueber-das-orchester",
+      "de": "Sie kommen nicht über das Orchester",
+      "en": [
+        "You're not getting over the orchestra",
+        "You aren't carrying over the orchestra"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Über das Orchester kommen: to be heard over the orchestra."
+    },
+    {
+      "id": "phrase.wagner.kraefte-einteilen",
+      "de": "Teilen Sie sich die Kräfte ein",
+      "en": [
+        "Pace yourself",
+        "Save your strength"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.ich-markiere",
+      "de": "Im ersten Aufzug markiere ich",
+      "en": [
+        "I'm marking in the first act",
+        "I'll mark in the first act"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.schwertmotiv",
+      "de": "Das ist das Schwertmotiv",
+      "en": [
+        "That's the sword motif",
+        "That is the sword motif"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.dritte-szene",
+      "de": "Ab der dritten Szene",
+      "en": [
+        "From the third scene",
+        "From scene three"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.wagner.fach",
+      "de": "Fach",
+      "en": [
+        "voice type",
+        "Fach"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Fächer",
+      "notes": "The category of roles a singer is cast in, e.g. jugendlich-dramatischer Sopran."
+    },
+    {
+      "id": "vocab.wagner.heldentenor",
+      "de": "Heldentenor",
+      "en": [
+        "heroic tenor",
+        "Heldentenor"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Heldentenöre",
+      "notes": "Siegfried, Tristan."
+    },
+    {
+      "id": "vocab.wagner.hochdramatische",
+      "de": "Hochdramatische",
+      "en": [
+        "high dramatic soprano"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Hochdramatischen",
+      "notes": "Short for hochdramatischer Sopran: Brünnhilde, Isolde. Declines like an adjective: eine Hochdramatische."
+    },
+    {
+      "id": "vocab.wagner.jugendlich-dramatische",
+      "de": "Jugendlich-Dramatische",
+      "en": [
+        "young dramatic soprano",
+        "lyric-dramatic soprano"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Jugendlich-Dramatischen",
+      "notes": "Short for jugendlich-dramatischer Sopran: Sieglinde, Elsa. Declines like an adjective: eine Jugendlich-Dramatische."
+    },
+    {
+      "id": "vocab.wagner.heldenbariton",
+      "de": "Heldenbariton",
+      "en": [
+        "heroic baritone",
+        "Heldenbariton"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Heldenbaritone",
+      "notes": "Wotan, the Holländer."
+    },
+    {
+      "id": "vocab.wagner.charaktertenor",
+      "de": "Charaktertenor",
+      "en": [
+        "character tenor"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Charaktertenöre",
+      "notes": "Mime."
+    },
+    {
+      "id": "vocab.wagner.spielalt",
+      "de": "Spielalt",
+      "en": [
+        "character alto",
+        "character mezzo"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "An alto Fach for character and comic roles, where acting matters as much as the voice. Plural rarely used."
+    },
+    {
+      "id": "phrase.wagner.welches-fach",
+      "de": "Welches Fach singen Sie",
+      "en": [
+        "Which Fach do you sing",
+        "What Fach do you sing"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.ich-bin-heldentenor",
+      "de": "Ich bin Heldentenor",
+      "en": [
+        "I'm a heroic tenor",
+        "I am a heroic tenor"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "No article before a voice type or job: Ich bin Heldentenor, not ein Heldentenor."
+    },
+    {
+      "id": "vocab.wagner.schwert",
+      "de": "Schwert",
+      "en": [
+        "sword"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Schwerter",
+      "notes": "Siegfried's sword is Nothung."
+    },
+    {
+      "id": "vocab.wagner.speer",
+      "de": "Speer",
+      "en": [
+        "spear"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Speere",
+      "notes": "Wotan's spear. Calling it: den Speer!"
+    },
+    {
+      "id": "vocab.wagner.helm",
+      "de": "Helm",
+      "en": [
+        "helmet"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Helme",
+      "notes": "Der Tarnhelm: the magic helmet that makes its wearer invisible."
+    },
+    {
+      "id": "vocab.wagner.amboss",
+      "de": "Amboss",
+      "en": [
+        "anvil"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Ambosse"
+    },
+    {
+      "id": "vocab.wagner.horn",
+      "de": "Horn",
+      "en": [
+        "horn"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Hörner",
+      "notes": "Siegfried's horn. Also the orchestral horn."
+    },
+    {
+      "id": "vocab.wagner.ring",
+      "de": "Ring",
+      "en": [
+        "ring"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Ringe"
+    },
+    {
+      "id": "vocab.wagner.trank",
+      "de": "Trank",
+      "en": [
+        "potion",
+        "drink"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Tränke",
+      "notes": "Der Liebestrank: the love potion in Tristan und Isolde."
+    },
+    {
+      "id": "vocab.wagner.versenkung",
+      "de": "Versenkung",
+      "en": [
+        "stage lift",
+        "trap"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Versenkungen",
+      "notes": "A section of the stage floor that goes down and up."
+    },
+    {
+      "id": "vocab.wagner.flugwerk",
+      "de": "Flugwerk",
+      "en": [
+        "flying rig",
+        "flying system"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Flugwerke",
+      "notes": "For flying performers or scenery."
+    },
+    {
+      "id": "vocab.wagner.nebel",
+      "de": "Nebel",
+      "en": [
+        "stage fog",
+        "smoke"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "No plural in this sense. Die Nebelmaschine: the smoke machine."
+    },
+    {
+      "id": "vocab.wagner.dampf",
+      "de": "Dampf",
+      "en": [
+        "steam"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Dämpfe"
+    },
+    {
+      "id": "vocab.wagner.feuer",
+      "de": "Feuer",
+      "en": [
+        "fire"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Feuer",
+      "notes": "Der Feuerzauber: the Magic Fire Music at the end of Die Walküre."
+    },
+    {
+      "id": "vocab.wagner.pyrotechnik",
+      "de": "Pyrotechnik",
+      "en": [
+        "pyrotechnics"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "No plural. The person is der Pyrotechniker or die Pyrotechnikerin."
+    },
+    {
+      "id": "vocab.wagner.brandschutz",
+      "de": "Brandschutz",
+      "en": [
+        "fire safety",
+        "fire protection"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "No plural."
+    },
+    {
+      "id": "vocab.wagner.drehbuehne",
+      "de": "Drehbühne",
+      "en": [
+        "revolve",
+        "revolving stage"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Drehbühnen"
+    },
+    {
+      "id": "vocab.wagner.sicherheitseinweisung",
+      "de": "Sicherheitseinweisung",
+      "en": [
+        "safety briefing"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Sicherheitseinweisungen"
+    },
+    {
+      "id": "phrase.wagner.versenkung-faehrt",
+      "de": "Achtung, die Versenkung fährt",
+      "en": [
+        "Careful, the stage lift is moving",
+        "Watch out, the stage lift is moving"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.drehbuehne-faehrt",
+      "de": "Nicht auf die Drehbühne, solange sie fährt",
+      "en": [
+        "Stay off the revolve while it's moving",
+        "Keep off the revolve while it is moving"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.nebel",
+      "de": "Gleich kommt der Nebel",
+      "en": [
+        "The fog is coming in a moment",
+        "Smoke is coming in a moment"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.abstand-feuer",
+      "de": "Halten Sie Abstand zum Feuer",
+      "en": [
+        "Keep your distance from the fire",
+        "Keep clear of the fire"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.hinter-der-markierung",
+      "de": "Bleiben Sie hinter der Markierung",
+      "en": [
+        "Stay behind the mark"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.einweisung-um-zehn",
+      "de": "Die Sicherheitseinweisung ist um zehn",
+      "en": [
+        "The safety briefing is at ten"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.notausgang",
+      "de": "Wo ist der Notausgang",
+      "en": [
+        "Where is the emergency exit",
+        "Where's the emergency exit"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.wagner.ring-zyklus",
+      "de": "Ring-Zyklus",
+      "en": [
+        "Ring cycle",
+        "cycle"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Ring-Zyklen",
+      "notes": "All four Ring operas in sequence. Also written Ringzyklus."
+    },
+    {
+      "id": "vocab.wagner.aufzug",
+      "de": "Aufzug",
+      "en": [
+        "act"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Aufzüge",
+      "notes": "Wagner's word for an act; also der Akt. Elsewhere der Aufzug is the lift."
+    },
+    {
+      "id": "vocab.wagner.pause",
+      "de": "Pause",
+      "en": [
+        "interval",
+        "intermission"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Pausen",
+      "notes": "In a performance, the interval; in the score, a rest."
+    },
+    {
+      "id": "vocab.wagner.einspringer",
+      "de": "Einspringer",
+      "en": [
+        "stand-in",
+        "replacement singer"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Einspringer",
+      "notes": "Someone who steps in at short notice. A woman is die Einspringerin."
+    },
+    {
+      "id": "vocab.wagner.einspringen",
+      "de": "einspringen",
+      "en": [
+        "to step in",
+        "to jump in"
+      ],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Wer springt heute ein?"
+    },
+    {
+      "id": "phrase.wagner.zweiter-aufzug",
+      "de": "Heute proben wir den zweiten Aufzug",
+      "en": [
+        "Today we're rehearsing the second act",
+        "Today we rehearse act two"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.pause-stunde",
+      "de": "Die Pause dauert eine Stunde",
+      "en": [
+        "The interval is an hour long",
+        "The interval lasts an hour"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.wer-springt-ein",
+      "de": "Wer springt heute ein",
+      "en": [
+        "Who's stepping in today",
+        "Who is stepping in today"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.springt-fuer-siegfried-ein",
+      "de": "Er springt für den Siegfried ein",
+      "en": [
+        "He's stepping in as Siegfried",
+        "He is jumping in as Siegfried"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Roles take the article in rehearsal German: der Siegfried, die Brünnhilde."
+    },
+    {
+      "id": "phrase.wagner.zweiter-zyklus",
+      "de": "Wann beginnt der zweite Zyklus",
+      "en": [
+        "When does the second cycle start",
+        "When does the second cycle begin"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.ab-takt-1284",
+      "de": "Ab Takt 1284",
+      "en": [
+        "From bar 1284",
+        "From measure 1284"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Ab Takt tausendzweihundertvierundachtzig."
+    },
+    {
+      "id": "phrase.wagner.bis-takt-1017",
+      "de": "Bis Takt 1017",
+      "en": [
+        "Up to bar 1017",
+        "To bar 1017"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Bis Takt tausendsiebzehn."
+    },
+    {
+      "id": "phrase.wagner.takt-1417-nicht-1470",
+      "de": "Takt 1417, nicht 1470",
+      "en": [
+        "Bar 1417, not 1470",
+        "Measure 1417, not 1470"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Takt tausendvierhundertsiebzehn, nicht tausendvierhundertsiebzig."
+    },
+    {
+      "id": "phrase.wagner.noch-einmal-ab-1340",
+      "de": "Noch einmal ab Takt 1340",
+      "en": [
+        "Once more from bar 1340",
+        "Again from bar 1340"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Noch einmal ab Takt tausenddreihundertvierzig."
+    },
+    {
+      "id": "phrase.wagner.takt-1014-bis-1040",
+      "de": "Von Takt 1014 bis 1040",
+      "en": [
+        "From bar 1014 to 1040",
+        "Bars 1014 to 1040"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Von Takt tausendvierzehn bis tausendvierzig."
+    },
+    {
+      "id": "phrase.wagner.anfangen-takt-1162",
+      "de": "Wir fangen bei Takt 1162 an",
+      "en": [
+        "We'll start at bar 1162",
+        "We start at bar 1162"
+      ],
+      "partOfSpeech": "phrase",
+      "notes": "Wir fangen bei Takt tausendeinhundertzweiundsechzig an."
     }
   ],
   "grammar": [

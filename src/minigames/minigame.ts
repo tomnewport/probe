@@ -2,7 +2,7 @@ import type { ContentBundle } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
 
 export type MinigameRepository = Pick<LearnerRepository, 'addAttempt'> &
-  Partial<Pick<LearnerRepository, 'getSetting' | 'setSetting'>>
+  Partial<Pick<LearnerRepository, 'getSetting' | 'setSetting' | 'listProgress' | 'listReviews' | 'getReview' | 'putReview'>>
 
 /**
  * The minigame interface. A minigame is a short Speed-mode bonus round that renders
