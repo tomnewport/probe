@@ -80,7 +80,7 @@ test('5. #133 The next lesson starts, and Today and the Syllabus count the finis
   await expect(page.getByText(/^1 of \d+$/)).toBeVisible()
 
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Syllabus' }).click()
-  await expect(main().getByText('1 of 8 lessons done')).toBeVisible()
+  await expect(main().getByText('1 of 7 lessons done')).toBeVisible()
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
 })
 
@@ -186,11 +186,22 @@ async function playLesson(root: Locator, done: RegExp = /^Lesson complete$/) {
     // then the result screen replaces it (possibly since the checks above): wait for that, and
     // only that.
     const finished = root.getByRole('heading', { name: done }).or(root.getByText(done)).first()
-    if ((await root.locator('[data-complete="true"], .flashcards-done').first().isVisible()) || (await finished.isVisible())) {
+    const completeMarker = root.locator('[data-complete="true"], .flashcards-done').first()
+    if ((await completeMarker.isVisible()) || (await finished.isVisible())) {
       await expect(finished).toBeVisible()
       return
     }
-    throw new Error(`No card to answer in:\n${await root.innerText()}`)
+    // Nothing to act on at this instant. The checks above are one-shot, and a screen can still be
+    // rendering its first card: the Reviews screen reads the cards due from IndexedDB after it is
+    // shown, so its session board is briefly empty. Wait (with the usual expect timeout) for
+    // something to act on, then go round again; only if nothing appears is there no card.
+    const editable = root.getByRole('textbox').and(root.locator(':not([readonly]):not([disabled])'))
+    const actionable = cont.or(choice).or(editable).or(completeMarker).or(finished)
+    try {
+      await expect(actionable.first()).toBeVisible()
+    } catch {
+      throw new Error(`No card to answer in:\n${await root.innerText()}`)
+    }
   }
   throw new Error('Gave up after 500 steps')
 }
