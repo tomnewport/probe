@@ -94,7 +94,10 @@ export function renderScene(container: HTMLElement, opts: SceneOptions): ScenePl
   const skip = button('scene-skip', 'Skip scene')
   const controls = el('div', 'scene-controls')
   controls.append(replay, next, skip)
-  root.append(stage, progress, controls, announcer)
+  // The progress line and controls stay on screen (CSS keeps them above the phone tab bar).
+  const footer = el('div', 'scene-footer')
+  footer.append(progress, controls)
+  root.append(stage, footer, announcer)
   container.append(root)
 
   let index = -1

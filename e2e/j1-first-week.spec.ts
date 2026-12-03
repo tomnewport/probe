@@ -65,6 +65,14 @@ test('2. #133 #110 Start on the Learn card opens the lesson: a short scene, then
   await expect(scene.getByRole('img', { name: 'Karl, action pose' })).toBeVisible()
   await expect(scene.getByRole('img', { name: 'Mira, neutral pose' })).toBeVisible()
   await expect(scene.getByText('Karl · Pförtner', { exact: true })).toBeVisible()
+  // Before any scrolling, Next is on screen and not under the phone tab bar.
+  const next = scene.getByRole('button', { name: 'Next' })
+  await expect(next).toBeInViewport()
+  const uncovered = await next.evaluate((b) => {
+    const r = b.getBoundingClientRect()
+    return b.contains(document.elementFromPoint(r.left + r.width / 2, r.bottom - 2))
+  })
+  expect(uncovered, 'Next is not covered').toBe(true)
   await scene.getByRole('button', { name: 'Show English' }).click()
   await expect(scene.getByText(/^Good morning!/)).toBeVisible()
   for (let line = 0; line < 4 && (await scene.getByRole('button', { name: 'Next' }).isVisible()); line++) {

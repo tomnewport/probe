@@ -51,6 +51,10 @@ describe('renderScene', () => {
     expect(q('.scene-line').textContent).toBe('Guten Morgen!')
     expect(q('.scene-line').lang).toBe('de')
     expect(q('.scene-progress').textContent).toBe('Line 1 of 3')
+    // The line count and controls share the footer that CSS keeps above the phone tab bar.
+    const footer = q('.scene-footer')
+    expect(footer.contains(q('.scene-progress'))).toBe(true)
+    for (const name of ['Replay line', 'Next', 'Skip scene']) expect(footer.contains(buttonNamed(name))).toBe(true)
   })
 
   it('announces each line with its speaker', async () => {

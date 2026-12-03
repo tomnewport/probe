@@ -560,7 +560,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .scene { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
 .scene-stage { display: flex; justify-content: center; align-items: flex-end; gap: 0.5rem; cursor: pointer; }
 .scene-character { flex: 1 1 0; min-width: 0; max-width: 16rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-.scene-character .character-img { width: auto; height: auto; max-width: 100%; max-height: 14rem; }
+.scene-character .character-img { width: auto; height: auto; max-width: 100%; max-height: min(14rem, 28vh); }
 .scene-character[data-speaking='false'] .character-img { opacity: 0.75; }
 .scene-bubble-slot { width: 100%; min-height: 0; }
 .scene-bubble {
@@ -590,6 +590,22 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .scene-reveal { min-height: 44px; padding: 0 0.75rem; font-size: 0.875rem; }
 .scene-progress { margin: 0; color: var(--muted); font-size: 0.875rem; text-align: center; }
 .scene-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+/* Keep the line count, Replay, Next and Skip on screen, above the phone tab bar, however tall
+   the line is. The bar is its links' min-height plus their 0.25rem padding top and bottom, plus
+   a 1px border. */
+.scene-footer {
+  position: sticky;
+  bottom: calc(var(--tab-bar-height) + 0.5rem + 1px + env(safe-area-inset-bottom));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--paper);
+  padding-block: 0.5rem;
+}
+@media (min-width: 48rem) {
+  .scene-footer { bottom: 0; }
+}
 .scene-animate .scene-character { animation: scene-in 400ms ease-out both; }
 .scene-animate .scene-character + .scene-character { animation-delay: 120ms; }
 @keyframes scene-in {
