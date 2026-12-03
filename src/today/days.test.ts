@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ContentBundle } from '../content/schema'
 import type { Attempt, Progress } from '../learner/repository'
+import { NO_PLAYER_TYPE } from '../learn/playable.test-support'
 import {
   PLAN_DAYS,
   addDays,
@@ -14,7 +15,7 @@ import {
 } from './days'
 import { planToday } from './plan'
 
-// Track A has six lessons, track B four (one a story, one a score lesson, which has no player yet).
+// Track A has six lessons, track B four (one a story, one of a type with no player).
 const content: Pick<ContentBundle, 'tracks' | 'lessons'> = {
   tracks: [
     { id: 'a', title: 'A', lessonIds: ['a.1', 'a.2', 'a.3', 'a.4', 'a.5', 'a.6'] },
@@ -23,7 +24,7 @@ const content: Pick<ContentBundle, 'tracks' | 'lessons'> = {
   lessons: [
     ...[1, 2, 3, 4, 5, 6].map((n) => ({ id: `a.${n}`, title: `A${n}`, type: 'vocab' as const, itemIds: ['x'] })),
     { id: 'b.1', title: 'B1', type: 'vocab', itemIds: ['x'] },
-    { id: 'b.score', title: 'B score', type: 'score', itemIds: ['x'] },
+    { id: 'b.score', title: 'B score', type: NO_PLAYER_TYPE, itemIds: ['x'] },
     { id: 'b.story', title: 'B story', type: 'story', itemIds: ['x'] },
     { id: 'b.2', title: 'B2', type: 'grammar', itemIds: ['x'] },
   ],
