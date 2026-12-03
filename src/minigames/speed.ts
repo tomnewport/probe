@@ -1,3 +1,4 @@
+import type { CastEntry } from '../content/characters'
 import type { ContentBundle } from '../content/schema'
 import { SPEED_DRILLS, type SpeedDrill, type SpeedDrillContext, type SpeedDrillSession } from '../speed/drills'
 import { setLessonActive } from '../shell/lesson'
@@ -20,6 +21,8 @@ export interface SpeedOptions {
   repo?: Promise<MinigameRepository>
   /** App base URL, for the drills' audio clips and score files. Defaults to `/`. */
   base?: string
+  /** The cast (`content/cast.json`), for the games' character pictures. */
+  cast?: Promise<readonly CastEntry[] | undefined>
   /** Overrides for what the drills are given (e.g. `playAudio`, `fetchFn` in tests). */
   drillOptions?: Partial<Pick<SpeedDrillContext, 'playAudio' | 'fetchFn'>>
   random?: () => number
@@ -57,6 +60,7 @@ export function mountSpeed({
   drills = SPEED_DRILLS,
   repo,
   base = '/',
+  cast,
   drillOptions = {},
   random = Math.random,
   now = Date.now,
@@ -197,6 +201,7 @@ export function mountSpeed({
         content: bundle,
         repo,
         base,
+        cast,
         random,
         now,
         onReward,
