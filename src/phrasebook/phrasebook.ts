@@ -151,7 +151,7 @@ export function mountPhrasebook({ root, content, repo, base, playAudio, now = Da
       listen.addEventListener('click', () => play({ audioId: item.audioId, text: german }))
       actions.append(listen)
     }
-    const add = el('button', ADD)
+    const add = el('button', ADD, 'phrasebook-add')
     add.type = 'button'
     add.dataset.german = german
     setInDeck(add, german, false)
