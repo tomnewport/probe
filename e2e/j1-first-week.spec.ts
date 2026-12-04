@@ -247,24 +247,49 @@ test('10. #32 A story lesson: tap a word for its English, answer the questions, 
  */
 /**
  * The card's prompt keeps clear of the host character: the 96 px character rises from the right
- * end of the reaction slot, and the prompt's content box ends before it, so any prompt wraps
- * before the character instead of running under it.
+ * end of the reaction slot, and the prompt's text ends before it, so any prompt wraps before the
+ * character instead of running under it. The text itself is measured (not the prompt's box, which
+ * doesn't grow when a word overflows it). On a 360 px phone it also checks the longest German
+ * words in the content, which can't wrap at a space, in a copy of the prompt.
  */
 async function expectPromptClearOfCharacter() {
-  const { zone, prompt } = await main()
-    .locator('.flashcards-card')
-    .evaluate((card) => {
-      const slot = card.querySelector(':scope > .reaction-slot')!.getBoundingClientRect()
-      const el = card.querySelector('.flashcards-prompt')!
-      const box = el.getBoundingClientRect()
-      const style = getComputedStyle(el)
-      return {
-        zone: { left: slot.right - 96 },
-        prompt: { right: box.right - parseFloat(style.paddingRight) },
-      }
-    })
-  expect(prompt.right).toBeLessThanOrEqual(zone.left)
+  const measure = () =>
+    main()
+      .locator('.flashcards-card')
+      .evaluate((card, words: string[]) => {
+        const zone = card.querySelector(':scope > .reaction-slot')!.getBoundingClientRect().right - 96
+        const prompt = card.querySelector('.flashcards-prompt')!
+        const textRight = (el: Element) => {
+          const range = document.createRange()
+          range.selectNodeContents(el)
+          return Math.max(...[...range.getClientRects()].map((r) => r.right))
+        }
+        const rights: Record<string, number> = { prompt: textRight(prompt) }
+        for (const word of words) {
+          const probe = prompt.cloneNode() as HTMLElement
+          probe.removeAttribute('id')
+          probe.lang = 'de'
+          probe.textContent = word
+          prompt.after(probe)
+          rights[word] = textRight(probe)
+          probe.remove()
+        }
+        return { zone, rights }
+      }, longWords)
+  const { zone, rights } = await measure()
+  for (const [text, right] of Object.entries(rights)) expect(right, text).toBeLessThanOrEqual(zone)
+  const viewport = page.viewportSize()
+  await page.setViewportSize({ width: 360, height: 780 })
+  try {
+    const narrow = await measure()
+    for (const [text, right] of Object.entries(narrow.rights)) expect(right, `${text} at 360 px`).toBeLessThanOrEqual(narrow.zone)
+  } finally {
+    if (viewport) await page.setViewportSize(viewport)
+  }
 }
+
+/** Long German vocab from the content that has no space to wrap at. */
+const longWords = ['die Bühnenorchesterprobe', 'die Sicherheitseinweisung', 'die Orchesterhauptprobe']
 
 /** Picks options (and Continue) on the "New word" cards until the first typed card is showing. */
 async function toFirstTypedCard(root: Locator) {

@@ -339,7 +339,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .typed-answer:is([data-outcome='wrong'], [data-outcome='revealed']) .typed-answer-feedback { color: var(--red); }
 .flashcards { display: flex; flex-direction: column; gap: 0.75rem; }
 .flashcards-progress, .flashcards-direction { margin: 0; color: var(--muted); }
-.flashcards-prompt { margin: 0; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; }
+.flashcards-prompt { margin: 0; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; hyphens: auto; overflow-wrap: break-word; }
 .flashcards-card { display: flex; flex-direction: column; gap: 0.5rem; }
 .flashcards-continue { align-self: flex-start; min-height: 48px; }
 .flashcards-listen { align-self: flex-start; min-height: 48px; }
@@ -645,7 +645,8 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .reaction-slot { position: relative; height: 0; pointer-events: none; }
 .flashcards-card > .reaction-slot { margin-bottom: -0.5rem; }
 /* While the slot is there, the prompt and direction keep clear of the 96 px character, so a long
-   prompt wraps before it instead of running under it. The slot stays for the whole lesson, so this never shifts. */
+   prompt wraps before it instead of running under it (a single long German word hyphenates or breaks, see
+   .flashcards-prompt). The slot stays for the whole lesson, so this never shifts. */
 .flashcards-card:has(> .reaction-slot) :is(.flashcards-prompt, .flashcards-direction) { padding-right: calc(96px + 0.25rem); }
 .character-reaction {
   position: absolute;
