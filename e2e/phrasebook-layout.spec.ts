@@ -45,3 +45,20 @@ test('Add to review is in one right-hand column, top-aligned with the headword, 
   const after = await box(inReview)
   expect({ x: after.x, width: after.width }).toEqual(positions[0])
 })
+
+test('At large text sizes the entry text stays readable and the buttons wrap below it', async ({ page }) => {
+  await page.goto('./#/phrasebook')
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' })
+  for (const german of [noun, verb, phrase]) {
+    const li = entry(page, german)
+    const add = li.getByRole('button', { name: `Add to review: ${german}`, exact: true })
+    await expect(add).toBeVisible()
+    const text = await box(li.locator('.phrasebook-text'))
+    const row = await box(li)
+    // The text keeps the row's full width rather than being squeezed out by the button.
+    expect(text.width).toBeGreaterThan(row.width * 0.9)
+    const button = await box(add)
+    expect(button.y).toBeGreaterThanOrEqual(text.y + text.height)
+    expect(button.x + button.width).toBeLessThanOrEqual(row.x + row.width + 1)
+  }
+})
