@@ -17,7 +17,7 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | J3 | Before a rehearsal: download a track's audio pack on Wi-Fi, then practise it in airplane mode with audio | Stub |
 | J4 | Finishing a track: the last lesson of Ankommen, the track at 100% in the Syllabus, and the next track offered | Stub |
 | [J5](j5-course-week.md) | A course week with days skipped: the 5-day plan of daily goals alternating lessons and listening drills, retros of days practised, and re-planning with no penalty | Spec and test. Reviews building up over the week not yet covered |
-| J6 | Looking a word up mid-rehearsal: Phrasebook search, hear it, add it to reviews, see it come due | Stub |
+| [J6](j6-phrasebook-lookup.md) | Looking a word up mid-rehearsal: Phrasebook search and a compound's word breakdown; then hear it, add it to reviews, see it come due | Spec and test for search and word breakdowns. Hearing, adding to reviews and coming due not yet covered |
 | J7 | Score drill: Find the place on an excerpt, at phone size, with keyboard only | Stub |
 | J8 | An app update arrives mid-lesson: the reload prompt waits until the lesson ends | Stub |
 | [J9](j9-score-markings.md) | Reading the markings in a score: tap a marking, see what it means and how a conductor says it, add it to reviews | Spec and test |
