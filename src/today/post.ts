@@ -83,3 +83,71 @@ export function postMedia(doc: Document, figures: readonly PostFigure[], base: s
   }
   return square
 }
+
+/** What a post card shows; see `fillPostCard`. */
+export interface PostCard {
+  /** The card kind, for its class and title id: `today-post-<kind>`, `today-<kind>-title`. */
+  kind: string
+  title: string
+  /** Text after the title in the header's context line, e.g. the track: "Learn · Ankommen". */
+  context?: string
+  /** The handle in the header, e.g. `@mira`. */
+  handle: string
+  /** Who the header's avatar shows. */
+  avatar: Omit<PostFigure, 'pose'>
+  /** The media area (see `postMedia`), or null for none. */
+  media: Node | null
+  /** This card's part of today's goal is done. */
+  done?: boolean
+  caption: Node[]
+  actions?: Node[]
+}
+
+/**
+ * Fills `article` as a post card in Today's feed, labelled by its title. Inside it, a region with
+ * the same name holds the header (avatar, handle, title and context, Done badge), the media, the
+ * caption and the action row, so the card is a landmark as well as a feed item.
+ */
+export function fillPostCard(
+  article: HTMLElement,
+  base: string | undefined,
+  { kind, title, context, handle, avatar, media, done, caption, actions = [] }: PostCard,
+): HTMLElement {
+  const doc = article.ownerDocument
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) => {
+    const node = doc.createElement(tag)
+    if (text !== undefined) node.textContent = text
+    if (className) node.className = className
+    return node
+  }
+  const titleId = `today-${kind}-title`
+  article.className = `today-post today-post-${kind}`
+  article.tabIndex = 0
+  article.setAttribute('aria-labelledby', titleId)
+  const body = el('section', undefined, 'today-post-body')
+  body.setAttribute('aria-labelledby', titleId)
+
+  const header = el('header', undefined, 'today-post-header')
+  const who = el('div', undefined, 'today-post-who')
+  const h2 = el('h2', title)
+  h2.id = titleId
+  const line = el('div', undefined, 'today-post-context')
+  line.append(h2)
+  if (context) line.append(el('span', ` · ${context}`))
+  who.append(el('p', handle, 'today-post-handle'), line)
+  header.append(postAvatar(doc, avatar, base), who)
+  if (done) header.append(el('span', 'Done', 'today-badge'))
+  body.append(header)
+
+  if (media) body.append(media)
+  const captionEl = el('div', undefined, 'today-post-caption')
+  captionEl.append(...caption)
+  body.append(captionEl)
+  if (actions.length) {
+    const row = el('div', undefined, 'today-post-actions')
+    row.append(...actions)
+    body.append(row)
+  }
+  article.replaceChildren(body)
+  return article
+}

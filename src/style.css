@@ -61,6 +61,8 @@
 .video-choices { display: grid; gap: 0.5rem; }
 .video-choices button { text-align: left; padding-block: 0.75rem; }
 .video-post-body > button:not(.video-watch) { margin: 0.5rem 1rem 1rem; }
+/* Liked videos (#/videos, #161): the same posts, in a centred column like Today's feed. */
+#videos .video-feed-status, #videos .video-feed-list { max-width: 30rem; margin-inline: auto; }
 /* Dark mode: the same hues on a deep warm background, lightened to meet AA. */
 @media (prefers-color-scheme: dark) {
   :root {
@@ -490,6 +492,13 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .today-item-detail { font-size: 0.875rem; color: var(--muted); }
 .today-post-actions { display: grid; gap: 0.5rem; padding: 0.5rem 1rem 1rem; }
 .today-post-caption:last-child { padding-bottom: 1rem; }
+/* Today's Video card (#161): the square post itself plays in the card, then its questions. */
+.today-video-media { border-block: 1px solid var(--line); }
+.today-video-media .video-watch { border-top: 0; }
+.today-video-still { display: grid; aspect-ratio: 1; background: var(--soft); }
+.today-video-still img { width: 100%; height: 100%; object-fit: contain; }
+.today-post .video-post-notice { padding: 0; font-weight: 700; }
+.today-post .video-post-notice:focus { outline: none; }
 /* The 5-day plan: one row per day, past days practised (retros) muted. */
 .today-days { list-style: none; padding: 0; margin: 0; }
 .today-day { padding: 0.5rem 0; border-top: 1px solid var(--line); }

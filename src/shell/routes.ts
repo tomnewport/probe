@@ -1,6 +1,7 @@
 /**
  * Screens of the app shell. The four tabs appear in the bottom navigation;
- * Settings is reached from the header, and Speed (the minigames) and Reviews from Today.
+ * Settings is reached from the header, and Speed (the minigames), Reviews and Liked videos
+ * (`videos`) from Today.
  *
  * Routes live in the URL hash (`#/syllabus`), so every deep link loads the same
  * precached index.html: this works offline and on GitHub Pages, which has no
@@ -8,10 +9,10 @@
  */
 export const TABS = ['today', 'syllabus', 'phrasebook', 'progress'] as const
 export type TabId = (typeof TABS)[number]
-export type ScreenId = TabId | 'settings' | 'speed' | 'reviews'
+export type ScreenId = TabId | 'settings' | 'speed' | 'reviews' | 'videos'
 
 export const START: ScreenId = 'today'
-const SCREENS: readonly ScreenId[] = [...TABS, 'settings', 'speed', 'reviews']
+const SCREENS: readonly ScreenId[] = [...TABS, 'settings', 'speed', 'reviews', 'videos']
 
 export const isTab = (screen: ScreenId): screen is TabId => (TABS as readonly string[]).includes(screen)
 
@@ -48,3 +49,14 @@ export function nestedPath(hash: string): string[] {
 
 /** The hash for a screen: empty for the start screen. */
 export const hashFor = (screen: ScreenId): string => (screen === START ? '' : `#/${screen}`)
+
+/**
+ * Routes that have moved, by their old hash: the video feed was a Speed minigame until it became
+ * Today's Video card and the Liked videos screen (#161).
+ */
+const MOVED: Readonly<Record<string, string>> = { '#/speed/video-feed': '#/videos' }
+
+/** The hash a moved route now lives at, or null if `hash` hasn't moved. Any query is dropped. */
+export function movedHash(hash: string): string | null {
+  return MOVED[hash.split('?')[0].replace(/\/+$/, '')] ?? null
+}

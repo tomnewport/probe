@@ -23,3 +23,4 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | [J9](j9-score-markings.md) | Reading the markings in a score: tap a marking, see what it means and how a conductor says it, add it to reviews | Spec and test |
 | [J10](j10-noun-genders.md) | Bonus round: sorting nouns into der/die/das rooms against the clock, with mistakes going to reviews | Spec and test |
 | [J11](j11-souffleur.md) | Bonus round: Souffleur prompts lines from the grammar already learned, after the first Grammatik lesson | Spec and test |
+| [J12](j12-todays-video.md) | Today's video: one cast video a day in Today's feed, two timed questions, a like for both right, liked videos replayed offline, a new one the next day | Spec and test |
