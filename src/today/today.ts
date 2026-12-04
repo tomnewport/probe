@@ -306,9 +306,9 @@ export function mountToday({
         learner.listAttempts({ from: addDays(at, -RETRO_DAYS), to: endOfDay(at) }),
         readDailyMinutes(learner),
       ])
-      // The Video card handles its own failures, so the rest of Today never waits on them.
-      await videoCard?.refresh(at)
       if (mine !== token) return
+      // The Video card loads and handles its failures on its own, so the rest of Today never waits on it.
+      void videoCard?.refresh(at)
       const todays = attempts.filter((a) => a.at >= startOfDay(at))
       const plan = planToday(bundle, progress, due, at, { dailyMinutes, listeningAnswersToday: listeningAnswers(todays) })
       const days = planDays(bundle, progress, attempts, plan.goal, dailyMinutes, at)

@@ -174,6 +174,9 @@ export function createVideoCard(
     })
   }
 
+  // Until the first refresh settles, the card says it's loading, so Today can show it straight away.
+  showMessage([el('p', 'Loading today’s video…', 'today-item-title')], false)
+
   async function refresh(at: number): Promise<void> {
     if (player) return
     const mine = ++version

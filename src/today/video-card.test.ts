@@ -250,4 +250,17 @@ describe('Today’s Video card (#161)', () => {
       'Today’s goal', 'Learn', 'Video', 'Reviews', 'Speed drill', '5-day plan',
     ])
   })
+
+  it('doesn’t hold up the rest of Today while the videos are still loading', async () => {
+    let arrive: (value: VideoFeed) => void = () => {}
+    const t = await mount(memoryRepo(), { loadFeed: () => new Promise<VideoFeed>((resolve) => (arrive = resolve)) })
+    expect([...t.root.querySelectorAll('h2')].map((h) => h.textContent)).toEqual([
+      'Today’s goal', 'Learn', 'Video', 'Reviews', 'Speed drill', '5-day plan',
+    ])
+    expect(text(t.card()!.querySelector('.today-post-caption')!)).toBe('Loading today’s video…')
+    arrive(feed)
+    await settle()
+    expect(t.card()!.dataset.postId).toBe(post.id)
+    expect(text(t.card()!.querySelector('.today-video-caption')!)).toBe(post.caption)
+  })
 })
