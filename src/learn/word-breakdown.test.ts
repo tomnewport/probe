@@ -60,6 +60,8 @@ describe('renderGermanWord (#138)', () => {
     click(probe)
     expect(tips()).toEqual(['rehearsal'])
     expect(probe.getAttribute('aria-expanded')).toBe('true')
+    // Screen readers announce a name change on the focused button, so the English is in its name.
+    expect(probe.getAttribute('aria-label')).toBe('Probe, part of Probebühne: rehearsal')
     const tip = document.getElementById(probe.getAttribute('aria-describedby')!)
     expect(tip?.getAttribute('role')).toBe('tooltip')
     expect(tip?.textContent).toBe('rehearsal')
@@ -67,6 +69,7 @@ describe('renderGermanWord (#138)', () => {
     expect(tips()).toEqual([])
     expect(probe.getAttribute('aria-expanded')).toBe('false')
     expect(probe.hasAttribute('aria-describedby')).toBe(false)
+    expect(probe.getAttribute('aria-label')).toBe('Probe, part of Probebühne')
     expect(word.textContent).toBe('die Probebühne')
   })
 
@@ -79,6 +82,8 @@ describe('renderGermanWord (#138)', () => {
     click(buehne)
     expect(tips()).toEqual(['stage'])
     expect(probe.getAttribute('aria-expanded')).toBe('false')
+    expect(probe.getAttribute('aria-label')).toBe('Probe, part of Probebühne')
+    expect(buehne.getAttribute('aria-label')).toBe('bühne, part of Probebühne: stage')
     click(parts(other)[1])
     expect(tips()).toEqual(['full'])
     click(document.body)
@@ -87,6 +92,7 @@ describe('renderGermanWord (#138)', () => {
     click(buehne)
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     expect(tips()).toEqual([])
+    expect(buehne.getAttribute('aria-label')).toBe('bühne, part of Probebühne')
     expect(document.activeElement).toBe(buehne)
   })
 })

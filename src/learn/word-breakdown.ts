@@ -21,7 +21,7 @@ export function renderGermanWord(doc: Document, item: VocabItem, className?: str
   word.classList.add('word-breakdown')
   if (item.partOfSpeech === 'noun' && item.article) word.append(`${item.article} `)
 
-  let open: { button: HTMLButtonElement; tip: HTMLElement } | undefined
+  let open: { button: HTMLButtonElement; tip: HTMLElement; label: string } | undefined
   const onDocClick = (e: Event) => {
     if (open && !open.button.contains(e.target as Node)) close()
   }
@@ -35,6 +35,7 @@ export function renderGermanWord(doc: Document, item: VocabItem, className?: str
   function close() {
     if (!open) return
     open.button.setAttribute('aria-expanded', 'false')
+    open.button.setAttribute('aria-label', open.label)
     open.button.removeAttribute('aria-describedby')
     open.tip.remove()
     open = undefined
@@ -50,7 +51,8 @@ export function renderGermanWord(doc: Document, item: VocabItem, className?: str
     button.className = 'word-part'
     button.textContent = part.de
     // The name starts with the visible text (WCAG 2.5.3), then says which word it is part of.
-    button.setAttribute('aria-label', `${part.de}, part of ${item.de}`)
+    const label = `${part.de}, part of ${item.de}`
+    button.setAttribute('aria-label', label)
     button.setAttribute('aria-expanded', 'false')
     button.addEventListener('click', () => {
       const wasOpen = open?.button === button
@@ -65,7 +67,10 @@ export function renderGermanWord(doc: Document, item: VocabItem, className?: str
       wrap.append(tip)
       button.setAttribute('aria-expanded', 'true')
       button.setAttribute('aria-describedby', tip.id)
-      open = { button, tip }
+      // A description change on the focused button isn't announced, but a name change is: while
+      // the tooltip is open the name ends with the part's English, so screen readers read it.
+      button.setAttribute('aria-label', `${label}: ${part.en}`)
+      open = { button, tip, label }
       doc.addEventListener('click', onDocClick, true)
       doc.addEventListener('keydown', onKey)
     })

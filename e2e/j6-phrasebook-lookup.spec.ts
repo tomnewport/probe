@@ -43,11 +43,36 @@ test('1. #27 Searching the Phrasebook finds the word, with its article and meani
 })
 
 test('2. #138 Each part of the compound is underlined and shows its English when tapped', async () => {
-  const part = (name: string) => entry().getByRole('button', { name: `${name}, part of Klavierhauptprobe`, exact: true })
+  // While a part's tooltip is open, its name also ends with the English (so screen readers say it).
+  const part = (name: string, english?: string) =>
+    entry().getByRole('button', { name: `${name}, part of Klavierhauptprobe${english ? `: ${english}` : ''}`, exact: true })
   await expect(entry().locator('.word-part')).toHaveText(['Klavier', 'haupt', 'probe'])
-  // Each part has its own underline.
-  const underline = await part('haupt').evaluate((el) => getComputedStyle(el).backgroundSize)
-  expect(underline).toMatch(/3px$/)
+  // Each part has its own 3px underline. Those before the last stop short of the next part, so
+  // there's a gap between them; the last one runs the part's full width.
+  const underline = (name: string) =>
+    part(name).evaluate((el) => {
+      // The computed size may be `calc(100% - 3px) 3px`, so resolve the width against the part's box.
+      const size = getComputedStyle(el).backgroundSize
+      const split = size.lastIndexOf(' ')
+      const box = el.clientWidth
+      const outer = document.createElement('div')
+      outer.style.cssText = `position:absolute;visibility:hidden;width:${box}px`
+      const inner = document.createElement('div')
+      inner.style.width = size.slice(0, split)
+      outer.append(inner)
+      document.body.append(outer)
+      const width = inner.getBoundingClientRect().width
+      outer.remove()
+      return { width, height: parseFloat(size.slice(split + 1)), box }
+    })
+  for (const name of ['Klavier', 'haupt']) {
+    const { width, height, box } = await underline(name)
+    expect(height).toBe(3)
+    expect(width).toBeLessThan(box)
+  }
+  const last = await underline('probe')
+  expect(last.height).toBe(3)
+  expect(last.width).toBeCloseTo(last.box, 0)
 
   const tooltip = entry().getByRole('tooltip')
   await expect(tooltip).toHaveCount(0)
@@ -56,7 +81,7 @@ test('2. #138 Each part of the compound is underlined and shows its English when
     await expect(tooltip).toHaveCount(1)
     await expect(tooltip).toHaveText(english)
     await expect(tooltip).toBeVisible()
-    await expect(part(name)).toHaveAttribute('aria-expanded', 'true')
+    await expect(part(name, english)).toHaveAttribute('aria-expanded', 'true')
   }
   // Tapping elsewhere hides it.
   await page.getByRole('heading', { level: 1, name: 'Phrasebook' }).click()
