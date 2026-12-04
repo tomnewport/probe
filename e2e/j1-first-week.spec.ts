@@ -104,6 +104,10 @@ test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, w
   expect(character.height).toBe(96)
   expect(character.y + character.height).toBeLessThanOrEqual(options.y + 1)
   expect(character.x + character.width).toBeGreaterThan(options.x + options.width / 2)
+  // The prompt's text never runs under the character, here or on a typed card, however long it is.
+  await expectPromptClearOfCharacter()
+  await toFirstTypedCard(main())
+  await expectPromptClearOfCharacter()
 
   await playLesson(main())
   const checkpoint = main()
@@ -241,6 +245,41 @@ test('10. #32 A story lesson: tap a word for its English, answer the questions, 
  * types it when the card comes back. Stops when `done` (the checkpoint heading by default)
  * appears.
  */
+/**
+ * The card's prompt keeps clear of the host character: the 96 px character rises from the right
+ * end of the reaction slot, and the prompt's content box ends before it, so any prompt wraps
+ * before the character instead of running under it.
+ */
+async function expectPromptClearOfCharacter() {
+  const { zone, prompt } = await main()
+    .locator('.flashcards-card')
+    .evaluate((card) => {
+      const slot = card.querySelector(':scope > .reaction-slot')!.getBoundingClientRect()
+      const el = card.querySelector('.flashcards-prompt')!
+      const box = el.getBoundingClientRect()
+      const style = getComputedStyle(el)
+      return {
+        zone: { left: slot.right - 96 },
+        prompt: { right: box.right - parseFloat(style.paddingRight) },
+      }
+    })
+  expect(prompt.right).toBeLessThanOrEqual(zone.left)
+}
+
+/** Picks options (and Continue) on the "New word" cards until the first typed card is showing. */
+async function toFirstTypedCard(root: Locator) {
+  const field = root.getByRole('textbox').and(root.locator(':not([readonly]):not([disabled])'))
+  const choice = root.getByRole('group', { name: 'Choose the English' })
+  const cont = root.getByRole('button', { name: 'Continue' })
+  for (let step = 0; step < 50; step++) {
+    if (await field.first().isVisible()) return
+    if (await cont.isVisible()) await cont.click()
+    else if (await choice.isVisible()) await choice.getByRole('button').first().click()
+    else await expect(field.or(cont).or(choice).first()).toBeVisible()
+  }
+  await expect(field.first()).toBeVisible()
+}
+
 async function playLesson(root: Locator, done: RegExp = /^Lesson complete$/) {
   const known = new Map<string, string>()
   for (let step = 0; step < 500; step++) {

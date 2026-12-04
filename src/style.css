@@ -638,11 +638,15 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 /*
  * Character reactions (#117): the host sits low on the right, just above the answer input. The
  * slot takes no space, so a reaction appearing or ending moves nothing; the character rises from
- * it over the prompt's right-hand side and never reaches the input, feedback or Continue below.
+ * it on the right, beside the prompt (which keeps clear of it), and never reaches the input,
+ * feedback or Continue below.
  * Decorative and click-through.
  */
 .reaction-slot { position: relative; height: 0; pointer-events: none; }
 .flashcards-card > .reaction-slot { margin-bottom: -0.5rem; }
+/* While the slot is there, the prompt and direction keep clear of the 96 px character, so a long
+   prompt wraps before it instead of running under it. The slot stays for the whole lesson, so this never shifts. */
+.flashcards-card:has(> .reaction-slot) :is(.flashcards-prompt, .flashcards-direction) { padding-right: calc(96px + 0.25rem); }
 .character-reaction {
   position: absolute;
   right: 0;

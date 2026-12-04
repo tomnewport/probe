@@ -776,6 +776,48 @@ describe('playLesson', () => {
       await settle()
       expect(root.querySelector('.character-reaction[data-intent="signature"]')).toBeNull()
     })
+
+    it('plays the signature when a story lesson completes the day’s goal, with no reactions during the story', async () => {
+      // One story lesson in the course, so finishing it completes the day's goal.
+      const content: LessonContent = {
+        ...vocabContent(),
+        tracks: [{ id: 't', title: 'Track', lessonIds: ['t.story'] }],
+        lessons: [{ id: 't.story', title: 'Reading', type: 'story', itemIds: ['story.test'] }],
+        stories: [
+          {
+            id: 'story.test',
+            title: 'Ein Test',
+            paragraphs: ['Die Probe ist um zehn.'],
+            glossary: {},
+            questions: [{ prompt: 'When is the rehearsal?', kind: 'open', answers: ['It is at ten.', 'At ten.'] }],
+          },
+        ],
+      }
+      const media = fakeMedia()
+      const session = playLesson({
+        root,
+        lesson: content.lessons[0],
+        content,
+        repo,
+        now: () => NOW,
+        playPrompt: Object.assign(() => Promise.resolve(), { stop: vi.fn() }),
+        media: media as never,
+        reactionsOn: () => true,
+        reducedMotion: false,
+      })
+      await session.ready
+      expect(session.reactions?.hostId).toBe(HOST)
+      expect(root.querySelector('.reaction-slot')).toBeNull()
+      root.querySelector('textarea')!.value = 'It is at ten.'
+      root.querySelector('form')!.requestSubmit()
+      buttonNamed('Natural').click()
+      await session.finished
+      await settle()
+      const signature = root.querySelector<HTMLElement>('.checkpoint h2 + .reaction-slot .character-reaction')
+      expect(signature?.dataset.intent).toBe('signature')
+      expect(typeof (await repo.getSetting(SIGNATURE_DAY_SETTING))).toBe('number')
+      session.dispose()
+    })
   })
 
   it('gives every lesson in the course the flow for its type', () => {

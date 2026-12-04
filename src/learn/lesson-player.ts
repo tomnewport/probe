@@ -251,7 +251,7 @@ export interface LessonSession {
   flow: LessonFlow
   /** The host character and checkpoint scenes picked for this lesson, if it has exercises and media. */
   media?: LessonMedia
-  /** The host character's reactions, for lessons with typed or first-exposure cards (#117). */
+  /** The host character's reactions (#117): on typed and first-exposure cards, and the checkpoint signature for any lesson. */
   reactions?: ReactionHost
   /** Resolves once the first exercise (or the scene introducing it) is on screen. */
   ready: Promise<void>
@@ -272,6 +272,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
   const doc = root.ownerDocument
   const now = opts.now ?? (() => Date.now())
   const flow = lessonFlow(lesson, content)
+  const reactsToCards = flow.kind === 'vocab' || flow.kind === 'grammar'
   let disposed = false
   const stops: (() => void)[] = []
 
@@ -281,7 +282,8 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
   const cards: { cardId: string; correct: boolean }[] = []
   const save = ({ cardId, attempt }: LessonAttempt) => {
     // A first-exposure answer introduces the word rather than testing it, so the host doesn't react to it.
-    if (attempt.exerciseType !== LESSON_EXERCISES.intro) reactions?.handle({ type: 'answer', itemId: cardId, correct: attempt.correct })
+    // Only vocab and grammar cards have a slot for the host; other lessons get just the checkpoint signature.
+    if (reactsToCards && attempt.exerciseType !== LESSON_EXERCISES.intro) reactions?.handle({ type: 'answer', itemId: cardId, correct: attempt.correct })
     answers.push(attempt)
     cards.push({ cardId, correct: attempt.correct })
     writes = writes
@@ -498,9 +500,10 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
 
   const trackCast = content.tracks.find((t) => t.lessonIds.includes(lesson.id))?.cast
   const media = flow.kind === 'unavailable' ? undefined : opts.media?.pick(lesson, { cast: trackCast })
-  // The host reacts on typed and first-exposure cards (vocab and grammar lessons).
+  // Every lesson with media has a host: it plays the signature at the checkpoint whatever the
+  // lesson kind. Only vocab and grammar cards give it a slot during the exercises.
   const reactions: ReactionHost | undefined =
-    media && opts.media && opts.reactionsOn && (flow.kind === 'vocab' || flow.kind === 'grammar')
+    media && opts.media && opts.reactionsOn
       ? createReactionHost(doc, {
           hostId: media.hostId,
           manifest: opts.media.manifest,
