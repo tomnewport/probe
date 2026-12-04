@@ -89,7 +89,7 @@ describe('Reviews screen', () => {
     // Today's goal counts the reviews cleared.
     win.history.back()
     await settle()
-    expect(text(document.getElementById('today-reviews-title')!.closest('section')!.querySelector('p'))).toBe('No reviews due.')
+    expect(text(document.getElementById('today-reviews-title')!.closest('article')!.querySelector('.today-post-caption p'))).toBe('No reviews due.')
     expect(text(document.getElementById('today-goal-title')!.closest('section'))).toContain('Clear due reviews Done')
   })
 

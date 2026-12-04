@@ -406,39 +406,97 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .listening-drill-said { margin: 0; font-weight: 600; }
 .listening-drill-listen, .listening-drill-continue { align-self: flex-start; min-height: 48px; }
 
-/* Today */
+/* Today (#160): a compact goal strip, then a feed of post cards like the listening feed's
+   (.video-post): full-bleed on phones, a centred column of at most 480px on wider screens. No
+   transitions or animation, so nothing moves under prefers-reduced-motion either. */
 #today { display: flex; flex-direction: column; gap: 1rem; }
-.today-card { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; padding: 0 1rem 1rem; }
-.today-card h2 { font-size: 1.125rem; margin: 0.75rem 0 0.25rem; }
-/* Learn and Speed are told apart by their tags: wine on soft, blue on its tint. */
-#today-learn-title,
-#today-speed-title {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 700;
-  padding: 0.125rem 0.75rem;
-  border-radius: 999px;
-}
-#today-learn-title { color: var(--wine); background: var(--soft); }
-#today-speed-title { color: var(--blue); background: var(--blue-tint); }
-.today-card p { margin: 0.25rem 0; }
-.today-card progress { display: block; width: 100%; height: 0.5rem; }
+.today-goal,
+.today-feed { width: 100%; max-width: 30rem; margin-inline: auto; box-sizing: border-box; }
+.today-goal { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; padding: 0.5rem 1rem 0.75rem; }
+.today-goal h2 { font-size: 1rem; margin: 0.25rem 0; }
+.today-goal p { margin: 0.25rem 0; }
+.today-goal progress { display: block; width: 100%; height: 0.5rem; }
 .today-goal-summary { font-weight: 600; }
-.today-card .today-goal-tomorrow { font-size: 0.875rem; margin-top: 0.5rem; color: var(--muted); }
-.today-goal-parts { list-style: none; padding: 0; margin: 0.5rem 0 0; }
-.today-goal-parts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.25rem 0; }
+.today-goal .today-goal-tomorrow { font-size: 0.875rem; margin-top: 0.25rem; color: var(--muted); }
+.today-goal-parts { list-style: none; padding: 0; margin: 0.25rem 0 0; font-size: 0.9375rem; }
+.today-goal-parts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.125rem 0; }
 .today-part-status { font-size: 0.875rem; }
 .today-done .today-part-status { font-weight: 700; color: var(--green); }
-.today-item-title { font-weight: 600; }
+
+.today-feed { display: grid; gap: 1.5rem; }
+.today-post { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; scroll-margin-top: 1rem; }
+.today-post:focus { outline: none; }
+.today-post:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Phones: the cards run edge to edge. */
+@media (max-width: 47.99rem) {
+  .today-feed {
+    width: auto;
+    max-width: none;
+    margin-left: calc(-1 * max(1rem, env(safe-area-inset-left)));
+    margin-right: calc(-1 * max(1rem, env(safe-area-inset-right)));
+  }
+  .today-post { border-radius: 0; border-inline: 0; }
+  .today-post:focus-visible { outline-offset: -2px; }
+}
+.today-post-header { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; }
+.today-post-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--soft);
+}
+.today-post-avatar-img { width: 100%; height: 100%; object-fit: cover; }
+.today-post-initial { font-family: var(--font-serif); font-weight: 700; color: var(--wine); }
+.today-post-who { flex: 1; min-width: 0; }
+.today-post-handle { margin: 0; font-weight: 700; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.today-post-context { font-size: 0.875rem; color: var(--muted); }
+.today-post-context h2 { display: inline; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 700; margin: 0; }
+/* Learn and Speed are told apart by their tags: wine on soft, blue on its tint. */
+#today-learn-title,
+#today-speed-title { display: inline-block; padding: 0 0.5rem; border-radius: 999px; }
+#today-learn-title { color: var(--wine); background: var(--soft); }
+#today-speed-title { color: var(--blue); background: var(--blue-tint); }
+/* Done: green on white (5:1), as a pill. */
+.today-badge {
+  flex: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  padding: 0.0625rem 0.625rem;
+}
+/* A square picture: the character's pose on a tinted square, or their avatar if it can't load. */
+.today-post-media {
+  display: flex;
+  justify-content: center;
+  aspect-ratio: 1;
+  background: var(--soft);
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+}
+.today-post-figure { flex: 1 1 0; min-width: 0; max-width: 70%; display: flex; align-items: flex-end; justify-content: center; }
+.today-post-pose { display: block; height: 92%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; }
+.today-post-fallback { align-self: center; width: min(8rem, 70%); aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.today-post-media .today-post-initial { align-self: center; font-size: 4rem; }
+.today-post-caption { padding: 0.75rem 1rem 0; overflow-wrap: anywhere; }
+.today-post-caption p { margin: 0.25rem 0; }
+.today-post-days .today-post-caption { padding-bottom: 0.75rem; border-top: 1px solid var(--line); }
+.today-item-title { font-weight: 700; }
 .today-item-detail { font-size: 0.875rem; color: var(--muted); }
+.today-post-actions { display: grid; gap: 0.5rem; padding: 0.5rem 1rem 1rem; }
+.today-post-caption:last-child { padding-bottom: 1rem; }
 /* The 5-day plan: one row per day, past days practised (retros) muted. */
-.today-days { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.today-days { list-style: none; padding: 0; margin: 0; }
 .today-day { padding: 0.5rem 0; border-top: 1px solid var(--line); }
 .today-day:first-child { border-top: 0; }
 .today-day h3 { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 700; margin: 0; }
 .today-day p { overflow-wrap: anywhere; }
-.today-card .today-day-done { font-size: 0.875rem; color: var(--muted); }
+.today-post .today-day-done { font-size: 0.875rem; color: var(--muted); }
 .today-day-retro h3 { color: var(--muted); }
 /* Full width in its card. */
 .today-action {
@@ -451,9 +509,10 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   border-radius: 0.625rem;
   text-decoration: none;
 }
-/* The speed card's action is secondary, as in the mock-up. */
-[aria-labelledby='today-speed-title'] .today-action { background: var(--card); color: var(--wine); font-weight: 600; }
-[aria-labelledby='today-speed-title'] .today-action:hover { background: var(--soft); border-color: var(--wine); }
+.today-post-actions .today-action { margin-top: 0; }
+/* "All drills" on the Speed card is secondary. */
+.today-action.today-action-secondary { background: var(--card); color: var(--wine); font-weight: 600; }
+.today-action.today-action-secondary:hover { background: var(--soft); border-color: var(--wine); }
 
 /* Speed: minigames */
 #speed { display: flex; flex-direction: column; gap: 0.75rem; }
@@ -519,15 +578,20 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 }
 .phrasebook-count { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
 .phrasebook-entries { list-style: none; padding: 0; margin: 0.5rem 0 0; }
-.phrasebook-entries li { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; padding: 0.75rem 0; }
+/* Text on the left, buttons on the right, top-aligned with the headword, so "Add to review"
+   sits in the same place on every entry whatever its length (#139). The text never gets
+   narrower than 8rem: at large text sizes the buttons wrap below instead of hiding it. */
+.phrasebook-entries li { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-start; padding: 0.75rem 0; }
 .phrasebook-entries li[hidden] { display: none; }
 /* Divide visible rows only, so a filtered list never starts with a stray border. */
 .phrasebook-entries li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid var(--line); }
-.phrasebook-text { display: flex; flex-direction: column; min-width: 0; }
+.phrasebook-text { display: flex; flex-direction: column; flex: 1 1 8rem; min-width: 0; overflow-wrap: break-word; }
 .phrasebook-de { font-weight: 600; }
 .phrasebook-detail { font-size: 0.875rem; color: var(--muted); }
-.phrasebook-actions { display: flex; gap: 0.5rem; }
-.phrasebook-actions button { min-height: 48px; }
+.phrasebook-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-left: auto; }
+.phrasebook-actions button { min-height: 48px; padding: 0.25rem 0.75rem; }
+/* One width for "Add to review" and "In review", so the column doesn't jump when it changes. */
+.phrasebook-add { width: 8.5rem; }
 
 /* Progress: speed metric */
 .speed h2 { font-size: 1.125rem; margin: 0.75rem 0 0.25rem; }
