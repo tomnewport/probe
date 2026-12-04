@@ -519,15 +519,20 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 }
 .phrasebook-count { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
 .phrasebook-entries { list-style: none; padding: 0; margin: 0.5rem 0 0; }
-.phrasebook-entries li { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; padding: 0.75rem 0; }
+/* Text on the left, buttons on the right, top-aligned with the headword, so "Add to review"
+   sits in the same place on every entry whatever its length (#139). The text never gets
+   narrower than 8rem: at large text sizes the buttons wrap below instead of hiding it. */
+.phrasebook-entries li { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-start; padding: 0.75rem 0; }
 .phrasebook-entries li[hidden] { display: none; }
 /* Divide visible rows only, so a filtered list never starts with a stray border. */
 .phrasebook-entries li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid var(--line); }
-.phrasebook-text { display: flex; flex-direction: column; min-width: 0; }
+.phrasebook-text { display: flex; flex-direction: column; flex: 1 1 8rem; min-width: 0; overflow-wrap: break-word; }
 .phrasebook-de { font-weight: 600; }
 .phrasebook-detail { font-size: 0.875rem; color: var(--muted); }
-.phrasebook-actions { display: flex; gap: 0.5rem; }
-.phrasebook-actions button { min-height: 48px; }
+.phrasebook-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-left: auto; }
+.phrasebook-actions button { min-height: 48px; padding: 0.25rem 0.75rem; }
+/* One width for "Add to review" and "In review", so the column doesn't jump when it changes. */
+.phrasebook-add { width: 8.5rem; }
 
 /* Progress: speed metric */
 .speed h2 { font-size: 1.125rem; margin: 0.75rem 0 0.25rem; }
