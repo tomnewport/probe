@@ -81,10 +81,20 @@ export const VocabItem = z
     plural: Text.optional(),
     notes: Text.optional(),
     audioId: Id.optional(),
+    /**
+     * A compound word's parts, in order, each spelled as it appears in `de` (so they join to
+     * exactly `de`), with that part's English. A linking letter (`-n-`, `-s-`) stays on the part
+     * before it: `Bühnen` + `eingang`. Shown as a word breakdown outside drills.
+     */
+    parts: z.array(z.strictObject({ de: Text, en: Text })).min(2).optional(),
   })
   .refine((v) => v.partOfSpeech !== 'noun' || v.article !== undefined, {
     message: 'nouns must have an article',
     path: ['article'],
+  })
+  .refine((v) => v.parts === undefined || v.parts.map((p) => p.de).join('') === v.de, {
+    message: 'parts must join to exactly the word (`de`)',
+    path: ['parts'],
   })
 
 const Example = z.strictObject({
