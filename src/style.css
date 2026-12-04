@@ -339,7 +339,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .typed-answer:is([data-outcome='wrong'], [data-outcome='revealed']) .typed-answer-feedback { color: var(--red); }
 .flashcards { display: flex; flex-direction: column; gap: 0.75rem; }
 .flashcards-progress, .flashcards-direction { margin: 0; color: var(--muted); }
-.flashcards-prompt { margin: 0; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; }
+.flashcards-prompt { margin: 0; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; hyphens: auto; overflow-wrap: break-word; }
 .flashcards-card { display: flex; flex-direction: column; gap: 0.5rem; }
 .flashcards-continue { align-self: flex-start; min-height: 48px; }
 .flashcards-listen { align-self: flex-start; min-height: 48px; }
@@ -697,6 +697,38 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 }
 @media (prefers-reduced-motion: reduce) {
   .checkpoint-reward-still { animation: none; }
+}
+
+/*
+ * Character reactions (#117): the host sits low on the right, just above the answer input. The
+ * slot takes no space, so a reaction appearing or ending moves nothing; the character rises from
+ * it on the right, beside the prompt (which keeps clear of it), and never reaches the input,
+ * feedback or Continue below.
+ * Decorative and click-through.
+ */
+.reaction-slot { position: relative; height: 0; pointer-events: none; }
+.flashcards-card > .reaction-slot { margin-bottom: -0.5rem; }
+/* While the slot is there, the prompt and direction keep clear of the 96 px character, so a long
+   prompt wraps before it instead of running under it (a single long German word hyphenates or breaks, see
+   .flashcards-prompt). The slot stays for the whole lesson, so this never shifts. */
+.flashcards-card:has(> .reaction-slot) :is(.flashcards-prompt, .flashcards-direction) { padding-right: calc(96px + 0.25rem); }
+.character-reaction {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.character-reaction-rows { width: 100%; }
+.character-reaction-rows,
+.character-reaction-sheet { display: block; will-change: transform; }
+.character-reaction-sheet { height: 100%; max-width: none; }
+.character-reaction-poster { display: block; width: 100%; height: 100%; object-fit: contain; }
+@keyframes character-reaction-rows { to { transform: translateY(-100%); } }
+@keyframes character-reaction-columns { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .character-reaction-rows, .character-reaction-sheet { animation: none !important; }
 }
 
 /* Character scenes (before an exercise). The entrance is skipped under reduced motion. */

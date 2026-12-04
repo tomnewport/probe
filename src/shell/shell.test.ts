@@ -110,12 +110,13 @@ describe('app shell', () => {
     expect(minutes.disabled).toBe(true)
   })
 
-  it('labels the sound and haptics toggles, disabled until the stored values load', () => {
+  it('labels the sound, haptics and character reactions toggles, disabled until the stored values load', () => {
     const settings = document.querySelector<HTMLElement>('section[data-screen="settings"]')!
     const toggles = [...settings.querySelectorAll<HTMLInputElement>('.toggles input')]
     expect(toggles.map((input) => [input.id, input.type, input.closest('label')?.textContent?.trim(), input.disabled])).toEqual([
       ['setting-sound', 'checkbox', 'Sound effects', true],
       ['setting-haptics', 'checkbox', 'Vibration', true],
+      ['setting-reactions', 'checkbox', 'Character reactions', true],
     ])
     expect(document.getElementById('toggles-announcer')!.getAttribute('role')).toBe('status')
   })

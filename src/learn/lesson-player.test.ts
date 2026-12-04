@@ -15,6 +15,7 @@ import {
   lessonFlow,
   NOT_AVAILABLE,
   playLesson,
+  SIGNATURE_DAY_SETTING,
   storyAttempt,
   variationAttempt,
   type LessonContent,
@@ -645,6 +646,177 @@ describe('playLesson', () => {
       await session.finished
       expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
       expect(root.querySelector('.checkpoint-reward')).toBeNull()
+    })
+  })
+
+  describe('character reactions (#117)', () => {
+    const HOST = 'frau-klose'
+    const oneLessonContent = (): LessonContent => {
+      const c = vocabContent()
+      // One lesson in the course, so finishing it completes the day's goal (a lessons day).
+      return { ...c, tracks: [{ ...c.tracks[0], lessonIds: ['t.words'] }] }
+    }
+    const fakeMedia = (resolveMedia?: (id: string) => Promise<unknown>) => ({
+      pick: vi.fn(() => ({ hostId: HOST, scenes: {}, ids: [] })),
+      prefetch: vi.fn(),
+      resolve: vi.fn(
+        resolveMedia ??
+          (async (id: string) => {
+            const entry = mediaManifest.entries.find((e) => e.id === id)!
+            return { entry, src: `/probe/${entry.src}`, poster: `/probe/${entry.poster}`, release: () => undefined }
+          }),
+      ),
+    })
+    const reaction = () => root.querySelector<HTMLElement>('.character-reaction')
+    const start = async (opts: { reactionsOn?: () => boolean; media?: ReturnType<typeof fakeMedia>; reducedMotion?: boolean; content?: LessonContent } = {}) => {
+      const content = opts.content ?? vocabContent()
+      const media = opts.media ?? fakeMedia()
+      const session = playLesson({
+        root,
+        lesson: content.lessons[0],
+        content,
+        repo,
+        now: () => NOW,
+        playAudio: () => {},
+        media: media as never,
+        reactionsOn: 'reactionsOn' in opts ? opts.reactionsOn : () => true,
+        reducedMotion: opts.reducedMotion ?? false,
+      })
+      await session.ready
+      await settle()
+      return { session, media }
+    }
+
+    it('teaches on a first-exposure card, low on the right just above the answer options', async () => {
+      const { session } = await start()
+      expect(session.reactions?.hostId).toBe(HOST)
+      const slot = root.querySelector<HTMLElement>('.flashcards-card > .reaction-slot')!
+      expect(slot.nextElementSibling?.matches('.multiple-choice')).toBe(true)
+      expect(reaction()?.dataset).toMatchObject({ intent: 'teaching', character: HOST })
+      expect(reaction()?.getAttribute('aria-hidden')).toBe('true')
+      // The options are still focused: the reaction never takes input.
+      expect(document.activeElement?.classList.contains('multiple-choice-option')).toBe(true)
+      session.dispose()
+    })
+
+    it('stops teaching on the typed cards, which have the slot just above the input, and approves every third right answer', async () => {
+      const { session } = await start()
+      answerVocab(true)
+      answerVocab(true)
+      await settle()
+      const slot = root.querySelector<HTMLElement>('.flashcards-card > .reaction-slot')!
+      expect(slot.nextElementSibling?.matches('.typed-answer')).toBe(true)
+      expect(reaction()).toBeNull()
+      answerVocab(true)
+      answerVocab(true)
+      await settle()
+      expect(reaction()).toBeNull()
+      answerVocab(true)
+      await settle()
+      expect(reaction()?.dataset.intent).toBe('approval')
+      session.dispose()
+    })
+
+    it('disapproves only on the second miss of a card', async () => {
+      const { session } = await start()
+      answerVocab(true)
+      answerVocab(true)
+      const missed = prompt()
+      answerVocab(false)
+      await settle()
+      expect(reaction()).toBeNull()
+      while (prompt() !== missed) answerVocab(true)
+      answerVocab(false)
+      await settle()
+      expect(reaction()?.dataset.intent).toBe('disapproval')
+      session.dispose()
+    })
+
+    it('shows the poster frame under reduced motion', async () => {
+      const { session } = await start({ reducedMotion: true })
+      expect(reaction()?.querySelector('.character-reaction-poster')).not.toBeNull()
+      session.dispose()
+    })
+
+    it('shows nothing when Character reactions is off, or without the setting', async () => {
+      const off = await start({ reactionsOn: () => false })
+      expect(reaction()).toBeNull()
+      expect(off.media.resolve).not.toHaveBeenCalled()
+      off.session.dispose()
+      root.replaceChildren()
+      const absent = await start({ reactionsOn: undefined })
+      expect(absent.session.reactions).toBeUndefined()
+      expect(root.querySelector('.reaction-slot')).toBeNull()
+      absent.session.dispose()
+    })
+
+    it('carries on as before when a reaction isn’t cached and the device is offline', async () => {
+      const { session } = await start({ media: fakeMedia(async () => null) })
+      expect(reaction()).toBeNull()
+      while (root.querySelector('input, .multiple-choice-option')) answerVocab(true)
+      await session.finished
+      expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
+    })
+
+    it('plays the signature at the checkpoint once a day, when the day’s goal is complete', async () => {
+      const content = oneLessonContent()
+      const first = await start({ content })
+      while (root.querySelector('input, .multiple-choice-option')) answerVocab(true)
+      await first.session.finished
+      await settle()
+      const signature = root.querySelector<HTMLElement>('.checkpoint h2 + .reaction-slot .character-reaction')
+      expect(signature?.dataset.intent).toBe('signature')
+      expect(typeof (await repo.getSetting(SIGNATURE_DAY_SETTING))).toBe('number')
+
+      // The same lesson again later that day: the goal is still complete, but no second signature.
+      root.replaceChildren()
+      const second = await start({ content })
+      while (root.querySelector('input, .multiple-choice-option')) answerVocab(true)
+      await second.session.finished
+      await settle()
+      expect(root.querySelector('.character-reaction[data-intent="signature"]')).toBeNull()
+    })
+
+    it('plays the signature when a story lesson completes the day’s goal, with no reactions during the story', async () => {
+      // One story lesson in the course, so finishing it completes the day's goal.
+      const content: LessonContent = {
+        ...vocabContent(),
+        tracks: [{ id: 't', title: 'Track', lessonIds: ['t.story'] }],
+        lessons: [{ id: 't.story', title: 'Reading', type: 'story', itemIds: ['story.test'] }],
+        stories: [
+          {
+            id: 'story.test',
+            title: 'Ein Test',
+            paragraphs: ['Die Probe ist um zehn.'],
+            glossary: {},
+            questions: [{ prompt: 'When is the rehearsal?', kind: 'open', answers: ['It is at ten.', 'At ten.'] }],
+          },
+        ],
+      }
+      const media = fakeMedia()
+      const session = playLesson({
+        root,
+        lesson: content.lessons[0],
+        content,
+        repo,
+        now: () => NOW,
+        playPrompt: Object.assign(() => Promise.resolve(), { stop: vi.fn() }),
+        media: media as never,
+        reactionsOn: () => true,
+        reducedMotion: false,
+      })
+      await session.ready
+      expect(session.reactions?.hostId).toBe(HOST)
+      expect(root.querySelector('.reaction-slot')).toBeNull()
+      root.querySelector('textarea')!.value = 'It is at ten.'
+      root.querySelector('form')!.requestSubmit()
+      buttonNamed('Natural').click()
+      await session.finished
+      await settle()
+      const signature = root.querySelector<HTMLElement>('.checkpoint h2 + .reaction-slot .character-reaction')
+      expect(signature?.dataset.intent).toBe('signature')
+      expect(typeof (await repo.getSetting(SIGNATURE_DAY_SETTING))).toBe('number')
+      session.dispose()
     })
   })
 

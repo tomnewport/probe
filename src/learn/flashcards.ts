@@ -265,6 +265,13 @@ export interface FlashcardLessonOptions {
   onAnswer?: (answer: FlashcardAnswer) => void
   /** Called once, when every card has been answered correctly. */
   onComplete?: () => void
+  /** Called as each card is shown, e.g. so the host character can react to a first-exposure card. */
+  onCard?: (card: SessionCard) => void
+  /**
+   * The host character's reaction slot (#117). It is placed on each typed, grammar and
+   * first-exposure card just above the answer input, and takes no space there.
+   */
+  reactionSlot?: HTMLElement
   /** Clock, injectable for tests. */
   now?: () => number
 }
@@ -357,6 +364,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
 
     card.replaceChildren()
     card.dataset.kind = current.kind
+    opts.onCard?.(current)
     if (current.kind === 'intro') {
       showIntro(current)
       return
@@ -374,7 +382,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     heading.className = 'flashcards-direction'
     heading.textContent = current.direction === 'de-en' ? 'German → English' : 'English → German'
     const prompt = promptElement(current.prompt, current.promptLang)
-    card.append(heading, prompt)
+    card.append(heading, prompt, ...slot())
 
     const field = renderTypedAnswer(card, {
       accepted: current.accepted,
@@ -387,6 +395,11 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     // So a screen reader announces the word being asked when focus lands on the field.
     field.input.setAttribute('aria-describedby', prompt.id)
     field.input.focus()
+  }
+
+  /** The reaction slot, if any, to place just above the answer input. */
+  function slot(): HTMLElement[] {
+    return opts.reactionSlot ? [opts.reactionSlot] : []
   }
 
   function promptElement(text: string, lang?: string): HTMLElement {
@@ -405,7 +418,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     heading.className = 'flashcards-direction'
     heading.textContent = 'Grammar'
     const prompt = promptElement(current.prompt)
-    card.append(heading, prompt)
+    card.append(heading, prompt, ...slot())
     const field = renderTypedAnswer(card, {
       accepted: current.accepted,
       label: 'Type it in German',
@@ -493,7 +506,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     listen.className = 'flashcards-listen'
     listen.textContent = 'Listen again'
     listen.addEventListener('click', () => playAudio(word))
-    card.append(heading, prompt, listen)
+    card.append(heading, prompt, listen, ...slot())
 
     const choice = renderMultipleChoice(card, {
       options: current.options,

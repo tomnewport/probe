@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { SettingValue } from '../learner/repository'
 import {
   HAPTICS_SETTING,
+  REACTIONS_SETTING,
   SOUND_SETTING,
   bindFeedbackToggles,
   browserFeedbackEnvironment,
@@ -52,27 +53,33 @@ function fakeAudio() {
   return { create, oscillators, close }
 }
 
-const ON: FeedbackSettings = { sound: true, haptics: true }
-const OFF: FeedbackSettings = { sound: false, haptics: false }
+const ON: FeedbackSettings = { sound: true, haptics: true, reactions: true }
+const OFF: FeedbackSettings = { sound: false, haptics: false, reactions: false }
+/** Sound and haptics turned off, reactions left at their default. */
+const QUIET: FeedbackSettings = { ...OFF, reactions: true }
 const TONE = { frequencies: [440, 660], seconds: 0.3 }
 
 describe('setting keys', () => {
   it('match the names in the learner repository', () => {
     expect(SOUND_SETTING).toBe('sound')
     expect(HAPTICS_SETTING).toBe('haptics')
+    expect(REACTIONS_SETTING).toBe('reactions')
   })
 })
 
 describe('loadFeedbackSettings', () => {
-  it('turns sound and haptics on unless stored as false', async () => {
+  it('turns sound, haptics and character reactions on unless stored as false', async () => {
+    expect(await loadFeedbackSettings(new MemorySettings({ reactions: false }))).toEqual({ ...ON, reactions: false })
     expect(await loadFeedbackSettings(new MemorySettings())).toEqual(ON)
-    expect(await loadFeedbackSettings(new MemorySettings({ sound: false, haptics: true }))).toEqual({
+    expect(await loadFeedbackSettings(new MemorySettings({ sound: false, haptics: true, reactions: true }))).toEqual({
       sound: false,
       haptics: true,
+      reactions: true,
     })
-    expect(await loadFeedbackSettings(new MemorySettings({ sound: true, haptics: false }))).toEqual({
+    expect(await loadFeedbackSettings(new MemorySettings({ sound: true, haptics: false, reactions: true }))).toEqual({
       sound: true,
       haptics: false,
+      reactions: true,
     })
   })
 })
@@ -105,13 +112,13 @@ describe('createFeedback', () => {
     expect(audio.create).not.toHaveBeenCalled()
     expect(vibrate).not.toHaveBeenCalled()
 
-    settings = { sound: false, haptics: true }
+    settings = { sound: false, haptics: true, reactions: false }
     feedback.sound(TONE)
     feedback.vibrate([20])
     expect(audio.create).not.toHaveBeenCalled()
     expect(vibrate).toHaveBeenCalledTimes(1)
 
-    settings = { sound: true, haptics: false }
+    settings = { sound: true, haptics: false, reactions: false }
     feedback.sound(TONE)
     feedback.vibrate([20])
     expect(audio.create).toHaveBeenCalledTimes(1)
@@ -175,7 +182,7 @@ describe('createFeedbackSettings', () => {
     const store = createFeedbackSettings(new MemorySettings({ haptics: false }))
     expect(store.get()).toEqual(OFF)
     await store.ready
-    expect(store.get()).toEqual({ sound: true, haptics: false })
+    expect(store.get()).toEqual({ sound: true, haptics: false, reactions: true })
   })
 
   it('stores a change under the setting key and applies it at once', async () => {
@@ -183,10 +190,10 @@ describe('createFeedbackSettings', () => {
     const store = createFeedbackSettings(repo)
     await store.set('sound', false)
     expect(repo.values).toEqual({ [SOUND_SETTING]: false })
-    expect(store.get()).toEqual({ sound: false, haptics: true })
+    expect(store.get()).toEqual({ sound: false, haptics: true, reactions: true })
     await store.set('haptics', false)
     expect(repo.values).toEqual({ [SOUND_SETTING]: false, [HAPTICS_SETTING]: false })
-    expect(store.get()).toEqual(OFF)
+    expect(store.get()).toEqual(QUIET)
   })
 
   it('still applies the change for the session when the write fails', async () => {
@@ -195,7 +202,7 @@ describe('createFeedbackSettings', () => {
     await store.ready
     repo.failWrites = true
     await expect(store.set('sound', false)).rejects.toThrow()
-    expect(store.get()).toEqual({ sound: false, haptics: true })
+    expect(store.get()).toEqual({ sound: false, haptics: true, reactions: true })
     expect(repo.values).toEqual({})
   })
 
@@ -203,7 +210,7 @@ describe('createFeedbackSettings', () => {
     const repo = new MemorySettings({ sound: false })
     const store = createFeedbackSettings(Promise.resolve(repo))
     await store.ready
-    expect(store.get()).toEqual({ sound: false, haptics: true })
+    expect(store.get()).toEqual({ sound: false, haptics: true, reactions: true })
     await store.set('sound', true)
     expect(repo.values[SOUND_SETTING]).toBe(true)
   })
@@ -233,7 +240,7 @@ describe('createFeedbackSettings', () => {
     await store.ready
     await expect(store.set('sound', false)).rejects.toThrow()
     await expect(store.set('haptics', false)).rejects.toThrow()
-    expect(store.get()).toEqual(OFF)
+    expect(store.get()).toEqual(QUIET)
     const vibrate = vi.fn(() => true)
     const audio = fakeAudio()
     const feedback = createFeedback({ vibrate, createAudioContext: audio.create }, store.get)
@@ -332,5 +339,21 @@ describe('bindFeedbackToggles', () => {
     await flush()
     expect(onChange).toHaveBeenCalledTimes(3)
     expect(onError).toHaveBeenCalledTimes(2)
+  })
+
+  it('binds the Character reactions box (#117): on by default, stored when turned off', async () => {
+    const repo = new MemorySettings()
+    const store = createFeedbackSettings(repo)
+    const reactions = document.createElement('input')
+    reactions.type = 'checkbox'
+    reactions.disabled = true
+    await bindFeedbackToggles({ reactions }, store)
+    expect(reactions.checked).toBe(true)
+    expect(reactions.disabled).toBe(false)
+    toggle(reactions)
+    await flush()
+    expect(repo.values[REACTIONS_SETTING]).toBe(false)
+    expect(store.get().reactions).toBe(false)
+    expect(store.get().sound).toBe(true)
   })
 })
