@@ -93,6 +93,8 @@ function startRound(ctx: MinigameContext, options: SouffleurOptions): MinigameSe
   let interval: ReturnType<typeof setInterval> | undefined
   let timeout: ReturnType<typeof setTimeout> | undefined
   const clearTimers = () => {
+    // The countdown has stopped: the host character stops showing time running out (#117).
+    ctx.timer?.(null)
     if (interval !== undefined) clearInterval(interval)
     if (timeout !== undefined) clearTimeout(timeout)
     interval = timeout = undefined
@@ -217,6 +219,7 @@ function startRound(ctx: MinigameContext, options: SouffleurOptions): MinigameSe
         const left = LINE_MS - elapsed
         setLeft(left / LINE_MS)
         timer.textContent = `${Math.max(0, Math.ceil(left / 1000))} s`
+        ctx.timer?.(over ? null : Math.min(1, elapsed / LINE_MS))
         // In the last third Toni gets ready to prompt.
         if (!over && left <= LINE_MS / 3 && toni.dataset.pose === 'neutral') setPose('action')
         if (left <= 0 && !over) {

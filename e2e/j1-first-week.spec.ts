@@ -93,7 +93,18 @@ test('2. #133 #110 Start on the Learn card opens the lesson: a short scene, then
   await expect(main().getByRole('group', { name: 'Choose the English' })).toBeVisible()
 })
 
-test('3–4. #133 #109 Working through every card ends on the checkpoint, with a character reward', async () => {
+test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, with a character reward', async () => {
+  // The lesson's host character teaches on a "New word" card: decorative, low on the right,
+  // above the options and never over them.
+  const reaction = main().locator('.flashcards-card .reaction-slot .character-reaction')
+  await expect(reaction).toHaveAttribute('data-intent', 'teaching')
+  await expect(reaction).toHaveAttribute('aria-hidden', 'true')
+  const options = (await main().getByRole('group', { name: 'Choose the English' }).boundingBox())!
+  const character = (await reaction.boundingBox())!
+  expect(character.height).toBe(96)
+  expect(character.y + character.height).toBeLessThanOrEqual(options.y + 1)
+  expect(character.x + character.width).toBeGreaterThan(options.x + options.width / 2)
+
   await playLesson(main())
   const checkpoint = main()
   await expect(checkpoint.getByRole('heading', { name: 'Lesson complete' })).toBeVisible()

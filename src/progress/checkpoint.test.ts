@@ -169,7 +169,7 @@ describe('createRewards', () => {
   it('respects the toggles', () => {
     const vibrate = vi.fn(() => true)
     const createAudioContext = vi.fn()
-    const settings = { sound: false, haptics: false }
+    const settings = { sound: false, haptics: false, reactions: true }
     const rewards = createRewards(createFeedback({ vibrate, createAudioContext }, () => settings))
     rewards.chord()
     rewards.pulse()

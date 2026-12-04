@@ -635,6 +635,33 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   .checkpoint-reward-still { animation: none; }
 }
 
+/*
+ * Character reactions (#117): the host sits low on the right, just above the answer input. The
+ * slot takes no space, so a reaction appearing or ending moves nothing; the character rises from
+ * it over the prompt's right-hand side and never reaches the input, feedback or Continue below.
+ * Decorative and click-through.
+ */
+.reaction-slot { position: relative; height: 0; pointer-events: none; }
+.flashcards-card > .reaction-slot { margin-bottom: -0.5rem; }
+.character-reaction {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.character-reaction-rows { width: 100%; }
+.character-reaction-rows,
+.character-reaction-sheet { display: block; will-change: transform; }
+.character-reaction-sheet { height: 100%; max-width: none; }
+.character-reaction-poster { display: block; width: 100%; height: 100%; object-fit: contain; }
+@keyframes character-reaction-rows { to { transform: translateY(-100%); } }
+@keyframes character-reaction-columns { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .character-reaction-rows, .character-reaction-sheet { animation: none !important; }
+}
+
 /* Character scenes (before an exercise). The entrance is skipped under reduced motion. */
 .scene { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
 .scene-stage { display: flex; justify-content: center; align-items: flex-end; gap: 0.5rem; cursor: pointer; }

@@ -1,5 +1,6 @@
 import type { CastEntry } from '../content/characters'
 import type { ContentBundle } from '../content/schema'
+import type { ReactionHost } from '../media/character-reaction'
 import type { Minigame, MinigameContext, MinigameRepository, MinigameResult, MinigameSession, RewardHook } from './minigame'
 
 export interface RunOptions {
@@ -17,6 +18,8 @@ export interface RunOptions {
   onReward?: RewardHook
   /** Called when the round ends, after the reward hook, to show the result. */
   onEnd?: (result: MinigameResult) => void
+  /** The round's host character (#117), which shows time running out on the game's countdown. */
+  reactions?: ReactionHost
 }
 
 export interface MinigameRun {
@@ -41,6 +44,7 @@ export function runMinigame({
   now = Date.now,
   onReward,
   onEnd,
+  reactions,
 }: RunOptions): MinigameRun {
   const doc = root.ownerDocument
   let session: MinigameSession | void = undefined
@@ -56,13 +60,16 @@ export function runMinigame({
     scoreLine.textContent = `Score: ${score}`
   }
   showScore()
-  root.replaceChildren(scoreLine, board)
+  // The host's slot sits between the score and the board, so a reaction rises beside the score
+  // and never covers the game's controls.
+  root.replaceChildren(scoreLine, ...(reactions ? [reactions.slot] : []), board)
 
   const finish = () => {
     if (ended) return
     ended = true
     // The game should have stopped its own timers; stop it anyway so none outlive the round.
     session?.stop?.()
+    reactions?.dispose()
     const result: MinigameResult = { gameId: game.id, score, endedAt: now() }
     try {
       void Promise.resolve(onReward?.(result)).catch(() => {})
@@ -88,6 +95,10 @@ export function runMinigame({
       return score
     },
     end: finish,
+    timer(used) {
+      if (ended) return
+      reactions?.handle(used === null ? { type: 'timer-stop' } : { type: 'timer', used })
+    },
   }
 
   const run: MinigameRun = {
@@ -95,6 +106,7 @@ export function runMinigame({
       if (ended) return
       ended = true
       session?.stop?.()
+      reactions?.dispose()
     },
     get ended() {
       return ended
@@ -107,6 +119,7 @@ export function runMinigame({
     if (ended) session?.stop?.()
   } catch {
     ended = true
+    reactions?.dispose()
     const p = doc.createElement('p')
     p.textContent = 'This game couldn’t start.'
     root.replaceChildren(p)
