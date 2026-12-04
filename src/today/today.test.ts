@@ -546,6 +546,19 @@ describe('Today screen', () => {
     expect([...post('learn').querySelectorAll<HTMLImageElement>('.today-post-media img')].map((i) => i.alt)).toEqual(['Karl, neutral pose'])
   })
 
+  it('fronts the bonus game with Alex in the reward pose', async () => {
+    mount(new MemoryRepo([DONE_TODAY]).minutes(5), { cast: Promise.resolve(CAST), random: () => 0.75 })
+    await settle()
+    const h = post('bonus').querySelector('header')!
+    expect([text(h.querySelector('.today-post-handle')!), text(h.querySelector('.today-post-context')!)]).toEqual([
+      '@alex',
+      'Bonus game',
+    ])
+    expect([...post('bonus').querySelectorAll<HTMLImageElement>('.today-post-media img')].map((i) => i.alt)).toEqual([
+      'Alex, reward pose',
+    ])
+  })
+
   it('shows the avatar on the tinted square when a picture can’t be loaded, then the initial: never a broken image', async () => {
     mount(new MemoryRepo(), { cast: Promise.resolve(CAST) })
     await settle()
