@@ -1,0 +1,64 @@
+import { expect, test, type Locator, type Page } from '@playwright/test'
+
+// #139: "Add to review" sits in the same place on every Phrasebook entry, whatever the
+// entry's type or length, at the narrowest phone width we support.
+test.use({ viewport: { width: 360, height: 800 } })
+
+const noun = 'der Abgang'
+const verb = 'abnehmen'
+const phrase = 'Achtung, die Versenkung fährt'
+
+const entry = (page: Page, german: string) =>
+  page.locator('.phrasebook-entries li').filter({ has: page.locator('.phrasebook-de', { hasText: german }) }).first()
+
+async function box(locator: Locator) {
+  const b = await locator.boundingBox()
+  expect(b).not.toBeNull()
+  return b!
+}
+
+test('Add to review is in one right-hand column, top-aligned with the headword, in both states', async ({ page }) => {
+  await page.goto('./#/phrasebook')
+  const positions = []
+  for (const german of [noun, verb, phrase]) {
+    const li = entry(page, german)
+    const add = li.getByRole('button', { name: `Add to review: ${german}`, exact: true })
+    await expect(add).toBeVisible()
+    const button = await box(add)
+    const headword = await box(li.locator('.phrasebook-de'))
+    const row = await box(li)
+    // Beside the text, not wrapped below it: its top lines up with the headword's.
+    expect(Math.abs(button.y - headword.y)).toBeLessThan(1)
+    // In the row's right-hand edge, and a comfortable touch target.
+    expect(Math.abs(button.x + button.width - (row.x + row.width))).toBeLessThan(1)
+    expect(button.height).toBeGreaterThanOrEqual(44)
+    positions.push({ x: button.x, width: button.width })
+  }
+  expect(positions[1]).toEqual(positions[0])
+  expect(positions[2]).toEqual(positions[0])
+
+  // Once added, the "In review" state keeps the same place and width.
+  const li = entry(page, verb)
+  await li.getByRole('button', { name: `Add to review: ${verb}`, exact: true }).click()
+  const inReview = li.getByRole('button', { name: `In review: ${verb}`, exact: true })
+  await expect(inReview).toBeVisible()
+  const after = await box(inReview)
+  expect({ x: after.x, width: after.width }).toEqual(positions[0])
+})
+
+test('At large text sizes the entry text stays readable and the buttons wrap below it', async ({ page }) => {
+  await page.goto('./#/phrasebook')
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' })
+  for (const german of [noun, verb, phrase]) {
+    const li = entry(page, german)
+    const add = li.getByRole('button', { name: `Add to review: ${german}`, exact: true })
+    await expect(add).toBeVisible()
+    const text = await box(li.locator('.phrasebook-text'))
+    const row = await box(li)
+    // The text keeps the row's full width rather than being squeezed out by the button.
+    expect(text.width).toBeGreaterThan(row.width * 0.9)
+    const button = await box(add)
+    expect(button.y).toBeGreaterThanOrEqual(text.y + text.height)
+    expect(button.x + button.width).toBeLessThanOrEqual(row.x + row.width + 1)
+  }
+})
