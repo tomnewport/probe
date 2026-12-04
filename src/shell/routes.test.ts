@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hashFor, isTab, nestedPath, parseHash, TABS } from './routes'
+import { hashFor, isTab, movedHash, nestedPath, parseHash, TABS } from './routes'
 
 describe('routes', () => {
   it('has the four tabs in order', () => {
@@ -18,6 +18,7 @@ describe('routes', () => {
     ['#/speed', 'speed'],
     ['#/speed/dispo-uhr', 'speed'],
     ['#/reviews', 'reviews'],
+    ['#/videos', 'videos'],
     ['#/syllabus/lesson-1', 'syllabus'],
     ['#/progress?x=1', 'progress'],
     ['#/nowhere', null],
@@ -30,10 +31,20 @@ describe('routes', () => {
   })
 
   it('round-trips every screen through its hash', () => {
-    for (const screen of [...TABS, 'settings', 'speed', 'reviews'] as const) {
+    for (const screen of [...TABS, 'settings', 'speed', 'reviews', 'videos'] as const) {
       expect(parseHash(hashFor(screen))).toBe(screen)
     }
     expect(hashFor('today')).toBe('')
+  })
+
+  it('redirects the old video feed game to Liked videos (#161), and nothing else', () => {
+    expect(movedHash('#/speed/video-feed')).toBe('#/videos')
+    expect(movedHash('#/speed/video-feed/')).toBe('#/videos')
+    expect(movedHash('#/speed/video-feed?x=1')).toBe('#/videos')
+    expect(movedHash('#/speed')).toBeNull()
+    expect(movedHash('#/speed/dispo-uhr')).toBeNull()
+    expect(movedHash('#/videos')).toBeNull()
+    expect(movedHash('')).toBeNull()
   })
 
   it('knows which screens are tabs', () => {

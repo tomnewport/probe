@@ -4,7 +4,7 @@ export type FeedRepository = Pick<LearnerRepository, 'getSetting' | 'setSetting'
 export interface PostState { availableAt: number; likedAt?: number }
 const key = (id: string) => `video-feed.post.${id}`
 
-export async function readPostState(repo: FeedRepository, id: string): Promise<PostState> {
+export async function readPostState(repo: Pick<FeedRepository, 'getSetting'>, id: string): Promise<PostState> {
   const value = await repo.getSetting(key(id))
   if (value === undefined) return { availableAt: 0 }
   try {

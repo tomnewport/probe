@@ -2,6 +2,7 @@ import type { LearnerRepository } from '../learner/repository'
 import { dueCount } from '../learner/scheduler'
 import type { Minigame } from '../minigames/minigame'
 import { MINIGAMES, pickRandomGame, seededRandom } from '../minigames/registry'
+import { dateSeed } from '../minigames/random'
 import { drillHash, gameHash, speedHash } from '../minigames/speed'
 import { REVIEW_SESSION_CAP } from '../reviews/session'
 import { reviewsHash } from '../reviews/reviews'
@@ -12,7 +13,8 @@ import { goalLabel, listeningAnswers, readDailyMinutes } from './goals'
 import { RETRO_DAYS, addDays, dayLabel, planDays, planText, retroText, type DayEntry } from './days'
 import { endOfDay, planToday, startOfDay, type TodayPlan } from './plan'
 import { cardFront, handle, type CardKind } from './fronts'
-import { postAvatar, postMedia, type PostCastMember, type PostFigure } from './post'
+import { fillPostCard, postMedia, type PostCastMember, type PostFigure } from './post'
+import { createVideoCard, type VideoCardOptions } from './video-card'
 
 export type TodayRepository = Pick<LearnerRepository, 'listProgress' | 'listDueReviews' | 'listAttempts' | 'getSetting'>
 
@@ -38,6 +40,8 @@ export interface TodayOptions {
   cast?: Promise<readonly PostCastMember[] | undefined>
   /** App base URL for the character images; without it no images are shown. */
   base?: string
+  /** Today's video (#161): where the feed's likes are kept, and test overrides. Without it, no Video card. */
+  video?: VideoCardOptions
 }
 
 export interface Today {
@@ -46,11 +50,6 @@ export interface Today {
 }
 
 const SCREEN: ScreenId = 'today'
-// The local date as a number, e.g. 20261130, to seed the day's bonus pick.
-const dateSeed = (at: number) => {
-  const d = new Date(at)
-  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()
-}
 // A different seed for the day's Speed drill, so it doesn't follow the bonus game's pick.
 const DRILL_SEED = 0x5eed
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
@@ -58,7 +57,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 /**
  * The Today screen (#160): a compact strip with progress on today's rotating goal (sized to the
  * daily minutes setting, with tomorrow's goal underneath), then a feed of post-style cards (the
- * WAI-ARIA feed pattern): the next Learn lesson, the reviews due, a Speed drill, a bonus game once
+ * WAI-ARIA feed pattern): the next Learn lesson, today's video (#161, see `./video-card.ts`), the reviews due, a Speed drill, a bonus game once
  * the goal is reached, and last the 5-day plan (see `./days.ts`). Each card is fronted by a cast
  * character (see `./fronts.ts`): a header with their avatar, handle and the card's context, a
  * square picture, a caption, and the card's action. A card whose part of the goal is done says
@@ -86,6 +85,7 @@ export function mountToday({
   random,
   cast = Promise.resolve(undefined),
   base,
+  video,
 }: TodayOptions): Today {
   const doc = root.ownerDocument
   let token = 0
@@ -105,6 +105,8 @@ export function mountToday({
   // The cast as last loaded; set at the start of each render.
   let members: readonly PostCastMember[] = []
   const member = (characterId: string) => members.find((c) => c.characterId === characterId)
+  // Today's video: one card, kept across renders so a post being watched isn't interrupted.
+  const videoCard = video && createVideoCard(doc, { base: base ?? '/', now, member }, video)
 
   interface Post {
     kind: CardKind
@@ -121,44 +123,21 @@ export function mountToday({
     actions?: Node[]
   }
 
-  /**
-   * A post card: an `article` in the feed, labelled by its title. Inside it, a region with the
-   * same name holds the header (avatar, handle, title and context, Done badge), the media square,
-   * the caption and the action row, so the card is a landmark as before as well as a feed item.
-   */
-  const post = ({ kind, title, context, track, media, done, caption, actions = [] }: Post) => {
+  /** A post card in the feed (see `fillPostCard`), fronted by the card kind's character. */
+  const post = ({ kind, title, context, track, media, done, caption, actions }: Post) => {
     const front = cardFront(kind, track)
-    const titleId = `today-${kind}-title`
-    const article = el('article', undefined, `today-post today-post-${kind}`)
-    article.tabIndex = 0
-    article.setAttribute('aria-labelledby', titleId)
-    const body = el('section', undefined, 'today-post-body')
-    body.setAttribute('aria-labelledby', titleId)
-
-    const header = el('header', undefined, 'today-post-header')
-    const who = el('div', undefined, 'today-post-who')
-    const h2 = el('h2', title)
-    h2.id = titleId
-    const line = el('div', undefined, 'today-post-context')
-    line.append(h2)
-    if (context) line.append(el('span', ` · ${context}`))
-    who.append(el('p', handle(front.characterId), 'today-post-handle'), line)
-    header.append(postAvatar(doc, { characterId: front.characterId, member: member(front.characterId) }, base), who)
-    if (done) header.append(el('span', 'Done', 'today-badge'))
-    body.append(header)
-
     const figures = media === undefined ? [{ ...front, member: member(front.characterId) }] : media
-    if (figures) body.append(postMedia(doc, figures, base))
-    const captionEl = el('div', undefined, 'today-post-caption')
-    captionEl.append(...caption)
-    body.append(captionEl)
-    if (actions.length) {
-      const row = el('div', undefined, 'today-post-actions')
-      row.append(...actions)
-      body.append(row)
-    }
-    article.append(body)
-    return article
+    return fillPostCard(el('article'), base, {
+      kind,
+      title,
+      context,
+      handle: handle(front.characterId),
+      avatar: { characterId: front.characterId, member: member(front.characterId) },
+      media: figures ? postMedia(doc, figures, base) : null,
+      done,
+      caption,
+      actions,
+    })
   }
 
   /** The feed: Page Down and Page Up move focus to the next and previous card (WAI-ARIA feed pattern). */
@@ -319,6 +298,7 @@ export function mountToday({
     try {
       const at = now()
       const [bundle, learner, people] = await Promise.all([content, repo, cast.catch(() => undefined)])
+      members = people ?? []
       const [progress, due, attempts, dailyMinutes] = await Promise.all([
         learner.listProgress(),
         dueCount(learner, at),
@@ -326,15 +306,16 @@ export function mountToday({
         learner.listAttempts({ from: addDays(at, -RETRO_DAYS), to: endOfDay(at) }),
         readDailyMinutes(learner),
       ])
+      // The Video card handles its own failures, so the rest of Today never waits on them.
+      await videoCard?.refresh(at)
       if (mine !== token) return
-      members = people ?? []
       const todays = attempts.filter((a) => a.at >= startOfDay(at))
       const plan = planToday(bundle, progress, due, at, { dailyMinutes, listeningAnswersToday: listeningAnswers(todays) })
       const days = planDays(bundle, progress, attempts, plan.goal, dailyMinutes, at)
       const bonusCard = bonusView(plan, at)
       root.replaceChildren(
         goalView(plan),
-        feed([learnView(plan), reviewsView(plan), speedView(bundle, plan, at), ...(bonusCard ? [bonusCard] : []), daysView(days)]),
+        feed([learnView(plan), ...(videoCard ? [videoCard.article] : []), reviewsView(plan), speedView(bundle, plan, at), ...(bonusCard ? [bonusCard] : []), daysView(days)]),
       )
     } catch {
       if (mine !== token) return
@@ -351,6 +332,8 @@ export function mountToday({
       current = screen
       if (screen === SCREEN) return render()
       token++
+      // Leaving Today stops the video; a post left mid-way stays reserved (cooling down).
+      videoCard?.stop()
       return Promise.resolve()
     },
   }

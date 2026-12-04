@@ -12,6 +12,7 @@ describe('who fronts each Today card', () => {
   it('maps each card kind to a cast character, in a pose their sheet has', () => {
     expect(CARD_FRONTS).toEqual({
       learn: { characterId: 'mira', pose: 'neutral' },
+      video: { characterId: 'nico', pose: 'neutral' },
       reviews: { characterId: 'toni', pose: 'neutral' },
       speed: { characterId: 'maestra-vera', pose: 'action' },
       bonus: { characterId: 'alex', pose: 'reward' },
