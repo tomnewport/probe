@@ -11,6 +11,8 @@ import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syll
 import { goalLabel, listeningAnswers, readDailyMinutes } from './goals'
 import { RETRO_DAYS, addDays, dayLabel, planDays, planText, retroText, type DayEntry } from './days'
 import { endOfDay, planToday, startOfDay, type TodayPlan } from './plan'
+import { cardFront, handle, type CardKind } from './fronts'
+import { postAvatar, postMedia, type PostCastMember, type PostFigure } from './post'
 
 export type TodayRepository = Pick<LearnerRepository, 'listProgress' | 'listDueReviews' | 'listAttempts' | 'getSetting'>
 
@@ -32,6 +34,10 @@ export interface TodayOptions {
    * same all day, even after a reload or relaunch, with nothing stored.
    */
   random?: () => number
+  /** The cast (`content/cast.json`), for the characters fronting each card; without it, their initials. */
+  cast?: Promise<readonly PostCastMember[] | undefined>
+  /** App base URL for the character images; without it no images are shown. */
+  base?: string
 }
 
 export interface Today {
@@ -50,18 +56,22 @@ const DRILL_SEED = 0x5eed
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 /**
- * The Today screen: progress on today's rotating goal (sized to the daily
- * minutes setting, with tomorrow's goal underneath), then one card each for the next
- * Learn lesson, a Speed drill and the reviews due, and last the 5-day plan (see
- * `./days.ts`). Once the goal is reached, a bonus card offers a minigame picked at
- * random (the same one all day).
+ * The Today screen (#160): a compact strip with progress on today's rotating goal (sized to the
+ * daily minutes setting, with tomorrow's goal underneath), then a feed of post-style cards (the
+ * WAI-ARIA feed pattern): the next Learn lesson, the reviews due, a Speed drill, a bonus game once
+ * the goal is reached, and last the 5-day plan (see `./days.ts`). Each card is fronted by a cast
+ * character (see `./fronts.ts`): a header with their avatar, handle and the card's context, a
+ * square picture, a caption, and the card's action. A card whose part of the goal is done says
+ * "Done" in its header.
  *
  * The Learn card starts (or continues) its lesson in one tap, through the
  * Syllabus lesson route, and the Speed card plays the day's drill (picked at
  * random, the same one all day) in one tap. When reviews are due, the Reviews card
- * starts a review session (`#/reviews`) in one tap.
+ * starts a review session (`#/reviews`) in one tap. The bonus game is picked at random
+ * too, the same one all day.
  * Everything comes from the precached content bundle and IndexedDB, so
- * the screen works offline. It re-renders each time it is shown, and when the
+ * the screen works offline (a character picture that isn't cached falls back to the avatar,
+ * see `./post.ts`). It re-renders each time it is shown, and when the
  * app comes back to the foreground while Today is showing (an installed PWA is
  * usually resumed, not reopened), so the plan follows the learner's progress
  * and the date.
@@ -74,6 +84,8 @@ export function mountToday({
   games = MINIGAMES,
   drills = SPEED_DRILLS,
   random,
+  cast = Promise.resolve(undefined),
+  base,
 }: TodayOptions): Today {
   const doc = root.ownerDocument
   let token = 0
@@ -90,13 +102,85 @@ export function mountToday({
     if (className) node.className = className
     return node
   }
-  const card = (id: string, title: string, ...body: Node[]) => {
-    const section = el('section', undefined, 'today-card')
+  // The cast as last loaded; set at the start of each render.
+  let members: readonly PostCastMember[] = []
+  const member = (characterId: string) => members.find((c) => c.characterId === characterId)
+
+  interface Post {
+    kind: CardKind
+    title: string
+    /** Text after the title in the header's context line, e.g. the track: "Learn · Ankommen". */
+    context?: string
+    /** Fronted by the track's cast, for a Learn card. */
+    track?: Parameters<typeof cardFront>[1]
+    /** Figures for the media square; by default the fronting character in their pose. Null for none. */
+    media?: PostFigure[] | null
+    /** This card's part of today's goal is done. */
+    done?: boolean
+    caption: Node[]
+    actions?: Node[]
+  }
+
+  /**
+   * A post card: an `article` in the feed, labelled by its title. Inside it, a region with the
+   * same name holds the header (avatar, handle, title and context, Done badge), the media square,
+   * the caption and the action row, so the card is a landmark as before as well as a feed item.
+   */
+  const post = ({ kind, title, context, track, media, done, caption, actions = [] }: Post) => {
+    const front = cardFront(kind, track)
+    const titleId = `today-${kind}-title`
+    const article = el('article', undefined, `today-post today-post-${kind}`)
+    article.tabIndex = 0
+    article.setAttribute('aria-labelledby', titleId)
+    const body = el('section', undefined, 'today-post-body')
+    body.setAttribute('aria-labelledby', titleId)
+
+    const header = el('header', undefined, 'today-post-header')
+    const who = el('div', undefined, 'today-post-who')
     const h2 = el('h2', title)
-    h2.id = `today-${id}-title`
-    section.setAttribute('aria-labelledby', h2.id)
-    section.append(h2, ...body)
-    return section
+    h2.id = titleId
+    const line = el('div', undefined, 'today-post-context')
+    line.append(h2)
+    if (context) line.append(el('span', ` · ${context}`))
+    who.append(el('p', handle(front.characterId), 'today-post-handle'), line)
+    header.append(postAvatar(doc, { characterId: front.characterId, member: member(front.characterId) }, base), who)
+    if (done) header.append(el('span', 'Done', 'today-badge'))
+    body.append(header)
+
+    const figures = media === undefined ? [{ ...front, member: member(front.characterId) }] : media
+    if (figures) body.append(postMedia(doc, figures, base))
+    const captionEl = el('div', undefined, 'today-post-caption')
+    captionEl.append(...caption)
+    body.append(captionEl)
+    if (actions.length) {
+      const row = el('div', undefined, 'today-post-actions')
+      row.append(...actions)
+      body.append(row)
+    }
+    article.append(body)
+    return article
+  }
+
+  /** The feed: Page Down and Page Up move focus to the next and previous card (WAI-ARIA feed pattern). */
+  const feed = (articles: HTMLElement[]) => {
+    const list = el('div', undefined, 'today-feed')
+    list.setAttribute('role', 'feed')
+    list.setAttribute('aria-label', 'Today’s practice')
+    articles.forEach((a, i) => {
+      a.setAttribute('aria-posinset', String(i + 1))
+      a.setAttribute('aria-setsize', String(articles.length))
+    })
+    list.append(...articles)
+    list.addEventListener('keydown', (e) => {
+      if (e.key !== 'PageDown' && e.key !== 'PageUp') return
+      const at = (e.target as Element).closest?.('article')
+      const i = articles.indexOf(at as HTMLElement)
+      if (i < 0) return
+      const next = articles[e.key === 'PageDown' ? i + 1 : i - 1]
+      e.preventDefault()
+      next?.focus()
+    })
+    return list
   }
 
   const goalView = ({ goal }: TodayPlan) => {
@@ -117,7 +201,13 @@ export function mountToday({
     part('Clear due reviews', goal.reviewsCleared)
     const summary = el('p', goal.done === goal.total ? 'Goal reached' : `${goal.done} of ${goal.total} done`, 'today-goal-summary')
     const tomorrow = el('p', `Tomorrow: ${goalLabel(goal.tomorrow)}`, 'today-goal-tomorrow')
-    return card('goal', 'Today’s goal', summary, progress, list, tomorrow)
+    // A compact strip above the feed, not a post card.
+    const strip = el('section', undefined, 'today-goal')
+    const h2 = el('h2', 'Today’s goal')
+    h2.id = 'today-goal-title'
+    strip.setAttribute('aria-labelledby', h2.id)
+    strip.append(h2, summary, progress, list, tomorrow)
+    return strip
   }
 
   // The 5-day plan (#84): retros of recent days practised, then today and the next four days.
@@ -133,11 +223,14 @@ export function mountToday({
       }
       list.append(li)
     }
-    return card('days', '5-day plan', list)
+    return post({ kind: 'days', title: '5-day plan', media: null, caption: [list] })
   }
 
-  const learnView = ({ nextLesson }: TodayPlan) => {
-    if (!nextLesson) return card('learn', 'Learn', el('p', 'You’ve done every lesson in the course.'))
+  const learnView = ({ nextLesson, goal }: TodayPlan) => {
+    const done = goal.main.kind !== 'listening' && goal.mainDone >= goal.main.target
+    if (!nextLesson) {
+      return post({ kind: 'learn', title: 'Learn', done, caption: [el('p', 'You’ve done every lesson in the course.', 'today-item-title')] })
+    }
     const { track, lesson, status } = nextLesson
     const action = el('a', undefined, 'today-action')
     action.href = routeHash(lesson.id)
@@ -146,38 +239,43 @@ export function mountToday({
     // an absolutely positioned span, naming the link "Start : …".
     action.textContent = actionLabel[status]
     action.setAttribute('aria-label', `${actionLabel[status]}: ${lesson.title}`)
-    return card(
-      'learn',
-      'Learn',
-      el('p', lesson.title, 'today-item-title'),
-      el('p', `${track.title} · ${typeLabel[lesson.type]}`, 'today-item-detail'),
-      action,
-    )
+    // The lesson's scene (#145), where it has one: its characters in their poses.
+    const media = lesson.scene?.characters.map(({ characterId, pose }) => ({ characterId, pose, member: member(characterId) }))
+    return post({
+      kind: 'learn',
+      title: 'Learn',
+      context: track.title,
+      track,
+      media,
+      done,
+      caption: [el('p', lesson.title, 'today-item-title'), el('p', `${track.title} · ${typeLabel[lesson.type]}`, 'today-item-detail')],
+      actions: [action],
+    })
   }
 
-  const speedView = (bundle: Partial<DrillContent>, at: number) => {
+  const speedView = (bundle: Partial<DrillContent>, plan: TodayPlan, at: number) => {
     const day = startOfDay(at)
     if (drillPick?.day !== day) {
       const playable = drills.filter((d) => d.available(bundle))
       drillPick = { day, drill: pickRandomGame(playable, random ?? seededRandom(dateSeed(at) ^ DRILL_SEED)) }
     }
-    const more = el('a', 'All drills', 'today-action')
+    const { goal } = plan
+    const done = goal.main.kind === 'listening' && goal.mainDone >= goal.main.target
+    const more = el('a', 'All drills', 'today-action today-action-secondary')
     more.href = speedHash
     more.setAttribute('aria-label', 'All drills: every drill and bonus game')
     const { drill } = drillPick
-    if (!drill) return card('speed', 'Speed drill', el('p', 'No drills yet.'), more)
+    if (!drill) return post({ kind: 'speed', title: 'Speed drill', done, caption: [el('p', 'No drills yet.', 'today-item-title')], actions: [more] })
     const play = el('a', 'Play', 'today-action')
     play.href = drillHash(drill.id)
     play.setAttribute('aria-label', `Play: ${drill.title}`)
-    return card(
-      'speed',
-      'Speed drill',
-      el('p', drill.title, 'today-item-title'),
-      el('p', drill.description, 'today-item-detail'),
-      play,
-      doc.createTextNode(' '),
-      more,
-    )
+    return post({
+      kind: 'speed',
+      title: 'Speed drill',
+      done,
+      caption: [el('p', drill.title, 'today-item-title'), el('p', drill.description, 'today-item-detail')],
+      actions: [play, more],
+    })
   }
 
   const bonusView = (plan: TodayPlan, at: number) => {
@@ -189,17 +287,17 @@ export function mountToday({
     const play = el('a', 'Play', 'today-action')
     play.href = gameHash(game.id)
     play.setAttribute('aria-label', `Play: ${game.title}`)
-    return card(
-      'bonus',
-      'Bonus game',
-      el('p', game.title, 'today-item-title'),
-      el('p', game.description, 'today-item-detail'),
-      play,
-    )
+    return post({
+      kind: 'bonus',
+      title: 'Bonus game',
+      caption: [el('p', game.title, 'today-item-title'), el('p', game.description, 'today-item-detail')],
+      actions: [play],
+    })
   }
 
-  const reviewsView = ({ reviewsDue }: TodayPlan) => {
-    if (reviewsDue === 0) return card('reviews', 'Reviews', el('p', 'No reviews due.'))
+  const reviewsView = ({ reviewsDue, goal }: TodayPlan) => {
+    const done = goal.reviewsCleared
+    if (reviewsDue === 0) return post({ kind: 'reviews', title: 'Reviews', done, caption: [el('p', 'No reviews due.', 'today-item-title')] })
     const start = el('a', 'Start', 'today-action')
     start.href = reviewsHash
     start.setAttribute('aria-label', `Start: ${plural(reviewsDue, 'review', 'reviews')}`)
@@ -207,14 +305,20 @@ export function mountToday({
       reviewsDue > REVIEW_SESSION_CAP
         ? [el('p', `A session asks the ${REVIEW_SESSION_CAP} most overdue.`, 'today-item-detail')]
         : []
-    return card('reviews', 'Reviews', el('p', `${plural(reviewsDue, 'review', 'reviews')} due`, 'today-item-title'), ...detail, start)
+    return post({
+      kind: 'reviews',
+      title: 'Reviews',
+      done,
+      caption: [el('p', `${plural(reviewsDue, 'review', 'reviews')} due`, 'today-item-title'), ...detail],
+      actions: [start],
+    })
   }
 
   async function render(): Promise<void> {
     const mine = ++token
     try {
       const at = now()
-      const [bundle, learner] = await Promise.all([content, repo])
+      const [bundle, learner, people] = await Promise.all([content, repo, cast.catch(() => undefined)])
       const [progress, due, attempts, dailyMinutes] = await Promise.all([
         learner.listProgress(),
         dueCount(learner, at),
@@ -223,17 +327,14 @@ export function mountToday({
         readDailyMinutes(learner),
       ])
       if (mine !== token) return
+      members = people ?? []
       const todays = attempts.filter((a) => a.at >= startOfDay(at))
       const plan = planToday(bundle, progress, due, at, { dailyMinutes, listeningAnswersToday: listeningAnswers(todays) })
       const days = planDays(bundle, progress, attempts, plan.goal, dailyMinutes, at)
       const bonusCard = bonusView(plan, at)
       root.replaceChildren(
         goalView(plan),
-        ...(bonusCard ? [bonusCard] : []),
-        learnView(plan),
-        speedView(bundle, at),
-        reviewsView(plan),
-        daysView(days),
+        feed([learnView(plan), reviewsView(plan), speedView(bundle, plan, at), ...(bonusCard ? [bonusCard] : []), daysView(days)]),
       )
     } catch {
       if (mine !== token) return
