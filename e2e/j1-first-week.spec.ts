@@ -40,7 +40,7 @@ test.afterEach(() => {
   expect(errors, 'console errors').toEqual([])
 })
 
-test('1. First open: Today offers a goal, the first lesson, a Speed drill and reviews', async () => {
+test('1. #160 First open: Today offers a goal, then a feed with the first lesson, reviews and a Speed drill', async () => {
   await page.goto('./')
   // Let the service worker take control now, as it would after a first visit, so step 7 can go offline.
   await page.evaluate(() => navigator.serviceWorker.ready)
@@ -52,6 +52,11 @@ test('1. First open: Today offers a goal, the first lesson, a Speed drill and re
   await expect(card('Learn').getByRole('link', { name: 'Start: At the stage door' })).toBeVisible()
   await expect(card('Speed drill')).toBeVisible()
   await expect(card('Reviews')).toBeVisible()
+  // #160: the cards are posts in a feed.
+  const feed = main().getByRole('feed')
+  for (const name of ['Learn', 'Reviews', 'Speed drill']) {
+    await expect(feed.getByRole('article', { name, exact: true })).toBeVisible()
+  }
 })
 
 test('2. #133 #110 Start on the Learn card opens the lesson: a short scene, then its exercises', async () => {

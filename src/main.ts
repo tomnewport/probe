@@ -79,8 +79,9 @@ const syllabus = mountSyllabus({
   },
 })
 
-// Today: the goal, the next Learn lesson, a Speed drill and the reviews due.
-const today = mountToday({ root: $('today'), content, repo })
+// Today: the goal, then a feed of cards fronted by the cast: the next Learn lesson, the reviews
+// due, a Speed drill, a bonus game once the goal is reached, and the 5-day plan.
+const today = mountToday({ root: $('today'), content, repo, cast, base })
 
 // Reviews: a session of the cards due, started from Today's Reviews card.
 const reviews = mountReviews({ root: $('reviews'), content, repo, base, recorder, cast })
