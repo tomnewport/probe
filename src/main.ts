@@ -23,6 +23,14 @@ import { mountBackup } from './settings/backup'
 import { createLessonMediaService } from './media/media'
 import { mountVideos } from './video-feed/videos'
 import { speedReactionHost } from './media/character-reaction'
+import { captureLogs, createLogBuffer } from './report/log'
+import { mountReport, mountReportIntro } from './report/report-ui'
+import { isLessonActive } from './shell/lesson'
+import { nestedPath, parseHash } from './shell/routes'
+
+// Recent console messages and errors, kept in memory for feedback reports (#85).
+const logs = createLogBuffer()
+captureLogs(window, logs)
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 
@@ -227,3 +235,37 @@ void bindFeedbackToggles(
 
 // Settings: export progress to a file and import it (e.g. on a new phone), until sync exists.
 mountBackup({ root: $('backup'), repo })
+
+// Feedback (#85): the header's Feedback button opens a report that is sent as a pre-filled
+// GitHub issue. A first-run notice explains it and that a free GitHub account is needed.
+mountReport({
+  doc: document,
+  button: $<HTMLButtonElement>('report-open'),
+  logs,
+  isOnline: () => navigator.onLine,
+  open: (url) => {
+    window.open(url, '_blank', 'noopener')
+  },
+  getContext: () => {
+    const hash = location.hash || '#/'
+    const lessonId = isLessonActive() && parseHash(hash) === 'syllabus' ? nestedPath(hash)[0] : undefined
+    return {
+      route: hash,
+      lessonId,
+      appVersion: __APP_VERSION__,
+      browser: navigator.userAgent,
+      viewport: `${innerWidth}×${innerHeight}`,
+    }
+  },
+  // Only what helps reproduce a problem; no progress or other learner data.
+  getState: () => ({
+    screen: parseHash(location.hash),
+    lessonActive: isLessonActive(),
+    online: navigator.onLine,
+    installed: matchMedia('(display-mode: standalone)').matches,
+    serviceWorker: Boolean(navigator.serviceWorker?.controller),
+    settings: feedbackSettings.get(),
+    language: navigator.language,
+  }),
+})
+void mountReportIntro($('report-intro'), repo)

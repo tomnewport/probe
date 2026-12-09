@@ -196,6 +196,93 @@ progress::-moz-progress-bar { background: var(--wine); border-radius: 999px; }
   background: transparent;
 }
 .settings-link[aria-current='page'] { background: var(--soft); font-weight: 700; }
+/* Feedback (#85): in the header beside Settings, so it never covers lesson controls. */
+.report-open {
+  /* An icon, so Settings still fits on the first row at 360px. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+.report-open svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.report-open:hover { background: var(--soft); }
+.report-intro {
+  max-width: 40rem;
+  margin: 0.5rem auto;
+  padding: 0.75rem 1rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+}
+.report-intro h2 { margin: 0 0 0.25rem; font-size: 1.125rem; }
+.report-intro p { margin: 0 0 0.5rem; }
+.report-intro[hidden] { display: none; }
+.report-dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--ink);
+  padding: 1rem 1.25rem;
+}
+.report-dialog::backdrop { background: color-mix(in srgb, var(--paper) 75%, transparent); }
+.report-dialog h2 { margin-top: 0; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.report-primary { background: var(--wine); color: var(--on-wine); font-weight: 700; }
+.report-primary:hover { background: var(--wine2); border-color: var(--wine2); }
+.report-kinds { border: 0; padding: 0; margin: 0; }
+.report-kinds legend { padding: 0; margin-bottom: 0.25rem; }
+.report-kinds label { display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem; }
+.report-kinds input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--wine); }
+.report-dialog label[for='report-text'] { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+#report-text {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  border: 2px solid var(--wine);
+  border-radius: 0.625rem;
+  background: var(--card);
+  color: var(--ink);
+  caret-color: var(--wine);
+  padding: 0.5rem;
+}
+.report-error { color: var(--wine); font-weight: 600; margin: 0.25rem 0 0; }
+.report-error:empty { display: none; }
+.report-picked-text { font-weight: 600; overflow-wrap: anywhere; }
+.report-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 40vh;
+  overflow: auto;
+  background: var(--soft);
+  color: var(--ink);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+}
+.report-note { color: var(--muted); font-size: 0.875rem; }
+/* Select mode: a bar at the top says what to do; the element under the pointer is outlined. */
+.report-select-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(0.5rem, env(safe-area-inset-top)) 1rem 0.5rem;
+  background: var(--card);
+  border-bottom: 2px solid var(--wine);
+}
+.report-select-bar[hidden] { display: none; }
+.report-select-bar p { margin: 0; font-weight: 600; }
+.report-selecting body *:hover:not(.report-select-bar, .report-select-bar *) { outline: 2px dashed var(--wine); outline-offset: 2px; }
+.report-picked { outline: 3px solid var(--wine) !important; outline-offset: 2px; }
 
 #update { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding-block: 0.5rem; }
 #update[hidden] { display: none; }
