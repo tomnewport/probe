@@ -127,6 +127,14 @@ test('4. #84 Skips three days: the plan picks up where they are, with no penalty
   await expect(row('Tuesday 1 Dec')).toContainText('Completed At the stage door')
   await expect(row('Today')).toContainText(/Signing in/)
   await expect(plan()).not.toContainText(/missed|behind|overdue|late/i)
+  // A new day brings a new post on the Video card (#161). Let its poster and avatar load, and so be
+  // cached, as they would for a learner who opened Today online, before step 5 goes offline.
+  const video = page.getByRole('region', { name: 'Video', exact: true })
+  await expect(video.locator('.video-watch')).toBeVisible()
+  await video.scrollIntoViewIfNeeded()
+  await expect
+    .poll(() => video.locator('img').evaluateAll((imgs) => imgs.length > 0 && imgs.every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0)))
+    .toBe(true)
 })
 
 test('5. #84 Offline: the plan still loads from the cache', async () => {

@@ -1,10 +1,10 @@
-# J12: Sending feedback from a lesson
+# J13: Sending feedback from a lesson
 
 **Learner:** a singer partway through a lesson who spots something worth reporting: a mistake in the German, a bug, something confusing. Default settings, a fresh device.
 
 **Promise being tested:** the app explains up front that feedback matters and needs a free GitHub account; from any screen, the learner can send general feedback or feedback about a part of the screen they tap, choose its type, write it, see exactly what will be posted publicly, and open GitHub with the issue filled in. Offline, nothing is lost.
 
-**Test:** [`e2e/j12-feedback.spec.ts`](../../e2e/j12-feedback.spec.ts). Runs at 390×844 and 1280×800. GitHub itself is never loaded: the test checks the link the app would open.
+**Test:** [`e2e/j13-feedback.spec.ts`](../../e2e/j13-feedback.spec.ts). Runs at 390×844 and 1280×800. GitHub itself is never loaded: the test checks the link the app would open.
 
 ## Steps
 

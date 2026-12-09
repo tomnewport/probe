@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "tracks": [
     {
       "id": "ankommen",
@@ -781,7 +781,8 @@
       "en": ["stage door", "artists' entrance"],
       "partOfSpeech": "noun",
       "article": "der",
-      "plural": "Bühneneingänge"
+      "plural": "Bühneneingänge",
+      "parts": [{ "de": "Bühnen", "en": "stage" }, { "de": "eingang", "en": "entrance" }]
     },
     {
       "id": "vocab.hausausweis",
@@ -790,7 +791,8 @@
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Hausausweise",
-      "notes": "Often just der Ausweis."
+      "notes": "Often just der Ausweis.",
+      "parts": [{ "de": "Haus", "en": "house" }, { "de": "ausweis", "en": "pass" }]
     },
     {
       "id": "vocab.eintragen",
@@ -822,7 +824,8 @@
       "en": ["pigeonhole", "mailbox"],
       "partOfSpeech": "noun",
       "article": "das",
-      "plural": "Postfächer"
+      "plural": "Postfächer",
+      "parts": [{ "de": "Post", "en": "post" }, { "de": "fach", "en": "compartment" }]
     },
     {
       "id": "vocab.probebuehne",
@@ -830,7 +833,8 @@
       "en": ["rehearsal stage"],
       "partOfSpeech": "noun",
       "article": "die",
-      "plural": "Probebühnen"
+      "plural": "Probebühnen",
+      "parts": [{ "de": "Probe", "en": "rehearsal" }, { "de": "bühne", "en": "stage" }]
     },
     {
       "id": "vocab.aufzug",
@@ -864,7 +868,8 @@
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Probenpläne",
-      "notes": "The longer-term plan for the production; the Dispo has the final times."
+      "notes": "The longer-term plan for the production; the Dispo has the final times.",
+      "parts": [{ "de": "Proben", "en": "rehearsals" }, { "de": "plan", "en": "plan" }]
     },
     {
       "id": "vocab.probe",
@@ -881,7 +886,8 @@
       "en": ["stage rehearsal"],
       "partOfSpeech": "noun",
       "article": "die",
-      "plural": "Bühnenproben"
+      "plural": "Bühnenproben",
+      "parts": [{ "de": "Bühnen", "en": "stage" }, { "de": "probe", "en": "rehearsal" }]
     },
     {
       "id": "vocab.anprobe",
@@ -969,7 +975,8 @@
       "en": ["mobile number"],
       "partOfSpeech": "noun",
       "article": "die",
-      "plural": "Handynummern"
+      "plural": "Handynummern",
+      "parts": [{ "de": "Handy", "en": "mobile phone" }, { "de": "nummer", "en": "number" }]
     },
     {
       "id": "vocab.krankmelden",
@@ -1110,7 +1117,8 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Stellproben",
-      "notes": "Setting positions and moves on stage."
+      "notes": "Setting positions and moves on stage.",
+      "parts": [{ "de": "Stell", "en": "placing" }, { "de": "probe", "en": "rehearsal" }]
     },
     {
       "id": "vocab.sitzprobe",
@@ -1119,7 +1127,8 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Sitzproben",
-      "notes": "Singers and orchestra together for the first time, seated, without staging."
+      "notes": "Singers and orchestra together for the first time, seated, without staging.",
+      "parts": [{ "de": "Sitz", "en": "sitting" }, { "de": "probe", "en": "rehearsal" }]
     },
     {
       "id": "vocab.klavierhauptprobe",
@@ -1128,7 +1137,8 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Klavierhauptproben",
-      "notes": "KHP on the Dispo: a run on stage in costume and make-up, with piano instead of the orchestra."
+      "notes": "KHP on the Dispo: a run on stage in costume and make-up, with piano instead of the orchestra.",
+      "parts": [{ "de": "Klavier", "en": "piano" }, { "de": "haupt", "en": "main" }, { "de": "probe", "en": "rehearsal" }]
     },
     {
       "id": "vocab.buehnenorchesterprobe",
@@ -1137,7 +1147,8 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Bühnenorchesterproben",
-      "notes": "BO on the Dispo: the first rehearsals on stage with the orchestra in the pit."
+      "notes": "BO on the Dispo: the first rehearsals on stage with the orchestra in the pit.",
+      "parts": [{ "de": "Bühnen", "en": "stage" }, { "de": "orchester", "en": "orchestra" }, { "de": "probe", "en": "rehearsal" }]
     },
     {
       "id": "vocab.orchesterhauptprobe",
@@ -1146,7 +1157,8 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Orchesterhauptproben",
-      "notes": "OHP on the Dispo: a run with orchestra, costume, make-up and lighting before the GP. Many houses write just HP (Hauptprobe)."
+      "notes": "OHP on the Dispo: a run with orchestra, costume, make-up and lighting before the GP. Many houses write just HP (Hauptprobe).",
+      "parts": [{ "de": "Orchester", "en": "orchestra" }, { "de": "haupt", "en": "main" }, { "de": "probe", "en": "rehearsal" }]
     },
     {
       "id": "vocab.generalprobe",
@@ -1155,7 +1167,8 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Generalproben",
-      "notes": "GP on the Dispo: the last run before the premiere, often with an invited audience."
+      "notes": "GP on the Dispo: the last run before the premiere, often with an invited audience.",
+      "parts": [{ "de": "General", "en": "general" }, { "de": "probe", "en": "rehearsal" }]
     },
     {
       "id": "vocab.premiere",
@@ -1198,7 +1211,8 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Regieassistenzen",
-      "notes": "The role, used for anyone in it; the person is der Regieassistent or die Regieassistentin."
+      "notes": "The role, used for anyone in it; the person is der Regieassistent or die Regieassistentin.",
+      "parts": [{ "de": "Regie", "en": "directing" }, { "de": "assistenz", "en": "assistance" }]
     },
     {
       "id": "vocab.korrepetitor",
@@ -1216,7 +1230,8 @@
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Studienleiter",
-      "notes": "A woman is die Studienleiterin."
+      "notes": "A woman is die Studienleiterin.",
+      "parts": [{ "de": "Studien", "en": "studies" }, { "de": "leiter", "en": "head" }]
     },
     {
       "id": "vocab.inspizient",
@@ -1233,7 +1248,8 @@
       "en": ["orchestra pit", "pit"],
       "partOfSpeech": "noun",
       "article": "der",
-      "plural": "Orchestergräben"
+      "plural": "Orchestergräben",
+      "parts": [{ "de": "Orchester", "en": "orchestra" }, { "de": "graben", "en": "pit" }]
     },
     {
       "id": "vocab.einsatz",
@@ -1398,7 +1414,8 @@
       "en": ["bar number"],
       "partOfSpeech": "noun",
       "article": "die",
-      "plural": "Taktzahlen"
+      "plural": "Taktzahlen",
+      "parts": [{ "de": "Takt", "en": "bar" }, { "de": "zahl", "en": "number" }]
     },
     {
       "id": "vocab.ziffer",
@@ -1458,7 +1475,8 @@
       "en": ["vocal score", "piano-vocal score"],
       "partOfSpeech": "noun",
       "article": "der",
-      "plural": "Klavierauszüge"
+      "plural": "Klavierauszüge",
+      "parts": [{ "de": "Klavier", "en": "piano" }, { "de": "auszug", "en": "extract" }]
     },
     {
       "id": "vocab.ausgabe",
@@ -1499,7 +1517,8 @@
       "en": ["breath mark"],
       "partOfSpeech": "noun",
       "article": "das",
-      "plural": "Atemzeichen"
+      "plural": "Atemzeichen",
+      "parts": [{ "de": "Atem", "en": "breath" }, { "de": "zeichen", "en": "sign" }]
     },
     {
       "id": "vocab.zaesur",
@@ -1821,7 +1840,8 @@
         "expressive"
       ],
       "partOfSpeech": "adjective",
-      "notes": "In rehearsal: Mit mehr Ausdruck, bitte."
+      "notes": "In rehearsal: Mit mehr Ausdruck, bitte.",
+      "parts": [{ "de": "ausdrucks", "en": "expression" }, { "de": "voll", "en": "full" }]
     },
     {
       "id": "phrase.wagner.langsam-und-schmachtend",
@@ -1945,7 +1965,8 @@
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Stabreime",
-      "notes": "The alliterative verse of the Ring: words in a line start with the same sound."
+      "notes": "The alliterative verse of the Ring: words in a line start with the same sound.",
+      "parts": [{ "de": "Stab", "en": "stave" }, { "de": "reim", "en": "rhyme" }]
     },
     {
       "id": "vocab.wagner.textverstaendlichkeit",
@@ -1956,7 +1977,8 @@
       ],
       "partOfSpeech": "noun",
       "article": "die",
-      "notes": "No plural. Whether the audience can understand the words."
+      "notes": "No plural. Whether the audience can understand the words.",
+      "parts": [{ "de": "Text", "en": "text" }, { "de": "verständlichkeit", "en": "intelligibility" }]
     },
     {
       "id": "vocab.wagner.deutlichkeit",
@@ -2047,7 +2069,8 @@
       "partOfSpeech": "noun",
       "article": "das",
       "plural": "Leitmotive",
-      "notes": "A theme tied to a character, object or idea, e.g. das Schwertmotiv."
+      "notes": "A theme tied to a character, object or idea, e.g. das Schwertmotiv.",
+      "parts": [{ "de": "Leit", "en": "leading" }, { "de": "motiv", "en": "motif" }]
     },
     {
       "id": "vocab.wagner.motiv",
@@ -2169,7 +2192,8 @@
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Heldentenöre",
-      "notes": "Siegfried, Tristan."
+      "notes": "Siegfried, Tristan.",
+      "parts": [{ "de": "Helden", "en": "hero" }, { "de": "tenor", "en": "tenor" }]
     },
     {
       "id": "vocab.wagner.hochdramatische",
@@ -2180,7 +2204,8 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Hochdramatischen",
-      "notes": "Short for hochdramatischer Sopran: Brünnhilde, Isolde. Declines like an adjective: eine Hochdramatische."
+      "notes": "Short for hochdramatischer Sopran: Brünnhilde, Isolde. Declines like an adjective: eine Hochdramatische.",
+      "parts": [{ "de": "Hoch", "en": "high" }, { "de": "dramatische", "en": "dramatic (soprano)" }]
     },
     {
       "id": "vocab.wagner.jugendlich-dramatische",
@@ -2204,7 +2229,8 @@
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Heldenbaritone",
-      "notes": "Wotan, the Holländer."
+      "notes": "Wotan, the Holländer.",
+      "parts": [{ "de": "Helden", "en": "hero" }, { "de": "bariton", "en": "baritone" }]
     },
     {
       "id": "vocab.wagner.charaktertenor",
@@ -2215,7 +2241,8 @@
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Charaktertenöre",
-      "notes": "Mime."
+      "notes": "Mime.",
+      "parts": [{ "de": "Charakter", "en": "character" }, { "de": "tenor", "en": "tenor" }]
     },
     {
       "id": "vocab.wagner.spielalt",
@@ -2226,7 +2253,8 @@
       ],
       "partOfSpeech": "noun",
       "article": "der",
-      "notes": "An alto Fach for character and comic roles, where acting matters as much as the voice. Plural rarely used."
+      "notes": "An alto Fach for character and comic roles, where acting matters as much as the voice. Plural rarely used.",
+      "parts": [{ "de": "Spiel", "en": "acting" }, { "de": "alt", "en": "alto" }]
     },
     {
       "id": "phrase.wagner.welches-fach",
@@ -2345,7 +2373,8 @@
       "partOfSpeech": "noun",
       "article": "das",
       "plural": "Flugwerke",
-      "notes": "For flying performers or scenery."
+      "notes": "For flying performers or scenery.",
+      "parts": [{ "de": "Flug", "en": "flight" }, { "de": "werk", "en": "mechanism" }]
     },
     {
       "id": "vocab.wagner.nebel",
@@ -2398,7 +2427,8 @@
       ],
       "partOfSpeech": "noun",
       "article": "der",
-      "notes": "No plural."
+      "notes": "No plural.",
+      "parts": [{ "de": "Brand", "en": "fire" }, { "de": "schutz", "en": "protection" }]
     },
     {
       "id": "vocab.wagner.drehbuehne",
@@ -2409,7 +2439,8 @@
       ],
       "partOfSpeech": "noun",
       "article": "die",
-      "plural": "Drehbühnen"
+      "plural": "Drehbühnen",
+      "parts": [{ "de": "Dreh", "en": "turning" }, { "de": "bühne", "en": "stage" }]
     },
     {
       "id": "vocab.wagner.sicherheitseinweisung",
@@ -2419,7 +2450,8 @@
       ],
       "partOfSpeech": "noun",
       "article": "die",
-      "plural": "Sicherheitseinweisungen"
+      "plural": "Sicherheitseinweisungen",
+      "parts": [{ "de": "Sicherheits", "en": "safety" }, { "de": "einweisung", "en": "briefing" }]
     },
     {
       "id": "phrase.wagner.versenkung-faehrt",

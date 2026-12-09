@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 
 /**
- * J12: sending feedback from a lesson. Spec: docs/journeys/j12-feedback.md.
+ * J13: sending feedback from a lesson. Spec: docs/journeys/j13-feedback.md.
  *
  * One test per journey step, run in order on one page, at phone and desktop sizes. GitHub is
  * never loaded: window.open is replaced so the test can read the link the app would open.

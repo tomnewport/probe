@@ -10,6 +10,7 @@ import type { Marking } from '../score/map'
 import type { LoadedExcerpt } from '../speed/find-the-place'
 import type { PlayAudio } from './first-exposure'
 import { germanForm } from './german-form'
+import { renderGermanWord } from './word-breakdown'
 
 /** A tappable marking with the records its card shows. */
 export interface MarkingCard {
@@ -138,10 +139,13 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
     for (const b of buttons) b.setAttribute('aria-pressed', String(b === from))
     const word = germanForm(card.item)
 
-    const heading = german('h3', word, 'score-marking-de')
-    heading.id = 'score-marking-title'
+    // A compound is split into its parts, each tappable for its English (#138). The card is named
+    // by the word itself rather than by the heading, whose parts are buttons with their own names.
+    const heading: HTMLElement = el('h3', 'score-marking-de')
+    heading.lang = 'de'
+    heading.append(renderGermanWord(doc, card.item))
     heading.tabIndex = -1
-    panel.setAttribute('aria-labelledby', heading.id)
+    panel.setAttribute('aria-label', word)
 
     const printed = card.marking.text && card.marking.text !== word ? el('p', 'score-marking-printed', 'Printed: ') : undefined
     if (printed && card.marking.text) printed.append(german('span', card.marking.text, ''))

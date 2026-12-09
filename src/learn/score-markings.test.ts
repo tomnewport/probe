@@ -11,7 +11,7 @@ import { dueCount } from '../learner/scheduler'
 import { ScoreMap } from '../score/map'
 import type { LoadedExcerpt } from '../speed/find-the-place'
 import { lessonFlow, playLesson } from './lesson-player'
-import { ADD_TO_REVIEW, IN_REVIEW, markingCards, renderScoreMarkings } from './score-markings'
+import { ADD_TO_REVIEW, IN_REVIEW, markingCards, renderScoreMarkings, type MarkingCard } from './score-markings'
 
 const contentDir = resolve(__dirname, '../../content')
 const bundle = JSON.parse(readFileSync(resolve(contentDir, 'bundle.json'), 'utf8')) as ContentBundle
@@ -59,7 +59,7 @@ describe('markingCards', () => {
 })
 
 describe('renderScoreMarkings', () => {
-  const render = (overrides: { onDone?: () => void } = {}) => {
+  const render = (overrides: { onDone?: () => void; cards?: MarkingCard[] } = {}) => {
     const playAudio = vi.fn()
     renderScoreMarkings(root, {
       score,
@@ -82,6 +82,21 @@ describe('renderScoreMarkings', () => {
     const ruhig = excerpt.map.markings.find((m) => m.id === 'tempo-ruhig')!
     expect(marks[0].style.left).toBe(`${((ruhig.box[0] - vx) / vw) * 100}%`)
     expect(root.querySelector('.score-marking-card')?.hasAttribute('hidden')).toBe(true)
+  })
+
+  it('splits a compound word on its card into parts that show their English when tapped (#138)', () => {
+    const cards = markingCards(score, excerpt.map.markings, bundle.vocab)
+    const atemzeichen = bundle.vocab.find((v) => v.id === 'vocab.atemzeichen')!
+    render({ cards: cards.map((c, i) => (i === 0 ? { ...c, item: atemzeichen } : c)) })
+    button('Marking: Ruhig').click()
+    const card = root.querySelector<HTMLElement>('.score-marking-card')!
+    expect(card.getAttribute('aria-label')).toBe('das Atemzeichen')
+    const heading = card.querySelector('h3')!
+    expect(heading.textContent).toBe('das Atemzeichen')
+    const parts = [...heading.querySelectorAll<HTMLButtonElement>('button.word-part')]
+    expect(parts.map((b) => b.textContent)).toEqual(['Atem', 'zeichen'])
+    parts[0].click()
+    expect(heading.querySelector('[role="tooltip"]')?.textContent).toBe('breath')
   })
 
   it('opens a tapped marking’s card: meaning, rehearsal usage and audio for both', () => {
