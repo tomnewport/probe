@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath } from 'node:url'
+import { readFileSync } from 'node:fs'
 import { contentValidation } from './src/content/vite-plugin'
 import { contentOutput } from './src/content/output-plugin'
 import { AUDIO_CACHE } from './src/offline/audio-packs'
@@ -13,10 +14,15 @@ import { fallbackSceneFiles, mediaValidation, readMediaManifest } from './src/me
 // GitHub Pages serves project sites at /<repo>/. The deploy workflow sets BASE_PATH.
 const base = process.env.BASE_PATH ?? '/'
 const root = fileURLToPath(new URL('.', import.meta.url))
+// The app version shown in feedback reports (#85): package version, plus the commit on CI.
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }
+const sha = process.env.GITHUB_SHA?.slice(0, 7)
+const appVersion = sha ? `${pkg.version}+${sha}` : pkg.version
 const contentFile = fileURLToPath(new URL('./content/bundle.json', import.meta.url))
 
 export default defineConfig({
   base,
+  define: { __APP_VERSION__: JSON.stringify(appVersion) },
   plugins: [
     // Fails the build if content/bundle.json doesn't match src/content/schema.ts.
     contentValidation(contentFile),

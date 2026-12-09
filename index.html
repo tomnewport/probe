@@ -11,8 +11,10 @@
       <span class="brand">Probe</span>
       <p id="status" aria-live="polite"></p>
       <button id="install" hidden>Install app</button>
+      <button id="report-open" class="report-open" type="button" aria-haspopup="dialog" title="Feedback"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4zM12 8v3M12 13.5v.5" /></svg><span class="visually-hidden">Feedback</span></button>
       <a class="settings-link" href="#/settings" data-screen="settings">Settings</a>
     </header>
+    <aside id="report-intro" class="report-intro" aria-label="About feedback" hidden></aside>
     <div id="update" hidden>
       <span>New version available.</span>
       <button id="reload">Reload</button>
