@@ -1,7 +1,7 @@
 import { dateSeed } from '../minigames/random'
 import { dailyRandom, pickDailyPost, readDailyVideo, writeDailyVideo } from '../video-feed/daily'
 import { loadVideoFeed, type VideoFeed, type VideoPost } from '../video-feed/model'
-import { characterIdOf, playFeedPost, readStates, watchButton, type PlayerHooks } from '../video-feed/play'
+import { characterIdOf, playFeedPost, posterImage, readStates, watchButton, type PlayerHooks } from '../video-feed/play'
 import type { VideoPlayer } from '../video-feed/player'
 import type { FeedRepository, PostState } from '../video-feed/state'
 import { videosHash } from '../video-feed/videos'
@@ -103,16 +103,8 @@ export function createVideoCard(
   const still = (post: VideoPost) => {
     const square = el('div', undefined, 'video-post-body today-video-media')
     const frame = el('div', undefined, 'today-video-still')
-    if (post.poster) {
-      const image = el('img')
-      image.src = `${base}${post.poster}`
-      image.alt = ''
-      image.loading = 'lazy'
-      image.width = post.width
-      image.height = post.height
-      image.addEventListener('error', () => image.remove(), { once: true })
-      frame.append(image)
-    }
+    const image = posterImage(doc, post, base)
+    if (image) frame.append(image)
     square.append(frame)
     return square
   }

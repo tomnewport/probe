@@ -30,18 +30,23 @@ export function watchButton(doc: Document, post: VideoPost, base: string, onClic
   b.type = 'button'
   b.setAttribute('aria-label', label)
   b.addEventListener('click', onClick)
-  if (post.poster) {
-    const image = element(doc, 'img')
-    image.src = `${base}${post.poster}`
-    image.alt = ''
-    image.loading = 'lazy'
-    image.width = post.width
-    image.height = post.height
-    image.addEventListener('error', () => image.remove(), { once: true })
-    b.append(image)
-  }
+  const image = posterImage(doc, post, base)
+  if (image) b.append(image)
   b.append(element(doc, 'span', label))
   return b
+}
+
+/** A post's poster as a decorative, lazy `<img>` that removes itself if it fails to load; null if the post has none. */
+export function posterImage(doc: Document, post: VideoPost, base: string): HTMLImageElement | null {
+  if (!post.poster) return null
+  const image = element(doc, 'img')
+  image.src = `${base}${post.poster}`
+  image.alt = ''
+  image.loading = 'lazy'
+  image.width = post.width
+  image.height = post.height
+  image.addEventListener('error', () => image.remove(), { once: true })
+  return image
 }
 
 /** A post's state, for each post. */
