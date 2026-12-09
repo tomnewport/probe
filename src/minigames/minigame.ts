@@ -39,6 +39,12 @@ export interface MinigameContext {
   readonly score: number
   /** Ends the round. Calls after the first are ignored. */
   end(): void
+  /**
+   * Reports a per-item countdown, so the host character can show time running out (#117):
+   * the share of the item's time used up (0 to 1) on each tick, then `null` once the learner has
+   * answered or the item has timed out. Optional: games without a countdown never call it.
+   */
+  timer?(used: number | null): void
 }
 
 export interface MinigameSession {

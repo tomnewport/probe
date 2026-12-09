@@ -1,7 +1,7 @@
 /**
  * Haptics and sound: the one helper for vibration and short sounds, so rewards
  * behave the same everywhere and follow the learner's Sound and Haptics toggles
- * in Settings.
+ * in Settings. The Character reactions toggle (#117) is stored alongside them.
  *
  * Callers use `Feedback` and never touch `navigator.vibrate` or Web Audio
  * directly. Each call is a silent no-op when its toggle is off or the browser
@@ -12,26 +12,33 @@ import type { LearnerRepository } from '../learner/repository'
 /** Setting keys for the toggles (see `Setting` in `src/learner/repository.ts`). */
 export const SOUND_SETTING = 'sound'
 export const HAPTICS_SETTING = 'haptics'
+/** Character reactions during exercises (#117). */
+export const REACTIONS_SETTING = 'reactions'
 
-/** Whether sounds and vibration are on. */
+/** Whether sounds, vibration and character reactions are on. */
 export interface FeedbackSettings {
   sound: boolean
   haptics: boolean
+  reactions: boolean
 }
 
 export type FeedbackKind = keyof FeedbackSettings
 
-const SETTING_KEY: Record<FeedbackKind, string> = { sound: SOUND_SETTING, haptics: HAPTICS_SETTING }
+const SETTING_KEY: Record<FeedbackKind, string> = { sound: SOUND_SETTING, haptics: HAPTICS_SETTING, reactions: REACTIONS_SETTING }
 
 /** Reads the toggles. Each is on unless it has been stored as `false`. */
 export async function loadFeedbackSettings(repo: Pick<LearnerRepository, 'getSetting'>): Promise<FeedbackSettings> {
-  const [sound, haptics] = await Promise.all([repo.getSetting(SOUND_SETTING), repo.getSetting(HAPTICS_SETTING)])
-  return { sound: sound !== false, haptics: haptics !== false }
+  const [sound, haptics, reactions] = await Promise.all([
+    repo.getSetting(SOUND_SETTING),
+    repo.getSetting(HAPTICS_SETTING),
+    repo.getSetting(REACTIONS_SETTING),
+  ])
+  return { sound: sound !== false, haptics: haptics !== false, reactions: reactions !== false }
 }
 
 /** The current toggles, shared by every `Feedback` and the Settings screen. */
 export interface FeedbackSettingsStore {
-  /** The toggles now. Both are off until the stored values have loaded. */
+  /** The toggles now. All are off until the stored values have loaded. */
   get(): FeedbackSettings
   /** Resolves once the stored values have loaded. */
   ready: Promise<void>
@@ -49,14 +56,14 @@ type SettingsRepository = Pick<LearnerRepository, 'getSetting' | 'setSetting'>
 export function createFeedbackSettings(repository: SettingsRepository | Promise<SettingsRepository>): FeedbackSettingsStore {
   const repo = Promise.resolve(repository)
   // Nothing plays until the learner's choice is known, so a stored "off" is never overridden.
-  let current: FeedbackSettings = { sound: false, haptics: false }
+  let current: FeedbackSettings = { sound: false, haptics: false, reactions: false }
   const ready = repo.then(loadFeedbackSettings).then(
     (loaded) => {
       current = loaded
     },
     () => {
       // Unreadable storage: fall back to the defaults.
-      current = { sound: true, haptics: true }
+      current = { sound: true, haptics: true, reactions: true }
     },
   )
   return {
@@ -167,7 +174,7 @@ export interface FeedbackToggleCallbacks {
  * `onError` is told.
  */
 export async function bindFeedbackToggles(
-  inputs: Record<FeedbackKind, HTMLInputElement>,
+  inputs: Partial<Record<FeedbackKind, HTMLInputElement>>,
   store: FeedbackSettingsStore,
   { onChange, onError }: FeedbackToggleCallbacks = {},
 ): Promise<void> {
@@ -175,6 +182,7 @@ export async function bindFeedbackToggles(
   const settings = store.get()
   for (const kind of Object.keys(inputs) as FeedbackKind[]) {
     const input = inputs[kind]
+    if (!input) continue
     input.checked = settings[kind]
     input.disabled = false
     input.addEventListener('change', async () => {

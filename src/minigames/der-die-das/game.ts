@@ -60,6 +60,8 @@ function startRound(ctx: MinigameContext, options: DerDieDasOptions): MinigameSe
   let interval: ReturnType<typeof setInterval> | undefined
   let timeout: ReturnType<typeof setTimeout> | undefined
   const clearTimers = () => {
+    // The countdown has stopped: the host character stops showing time running out (#117).
+    ctx.timer?.(null)
     if (interval !== undefined) clearInterval(interval)
     if (timeout !== undefined) clearTimeout(timeout)
     interval = timeout = undefined
@@ -150,6 +152,7 @@ function startRound(ctx: MinigameContext, options: DerDieDasOptions): MinigameSe
       const left = Math.max(0, limit - elapsed)
       stage.style.setProperty('--left', String(left / limit))
       timer.textContent = `${Math.ceil(left / 1000)} s`
+      ctx.timer?.(over ? null : Math.min(1, elapsed / limit))
       if (elapsed >= limit && !over) miss(null)
     }
     tick()

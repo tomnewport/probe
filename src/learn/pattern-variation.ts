@@ -64,6 +64,10 @@ export interface PatternLessonOptions {
   onAnswer?: (answer: VariationAnswer) => void
   /** Called once, when every variation has been answered correctly. */
   onComplete?: () => void
+  /** Called as each variation is shown. */
+  onCard?: (card: VariationCard) => void
+  /** The host character's reaction slot (#117), placed just above the answer input; it takes no space. */
+  reactionSlot?: HTMLElement
   /** Clock, injectable for tests. */
   now?: () => number
 }
@@ -186,7 +190,8 @@ export function renderPatternLesson(container: HTMLElement, opts: PatternLessonO
       prompt.className = 'flashcards-prompt'
       prompt.id = `pattern-prompt-${++nextPromptId}`
       prompt.textContent = current.prompt
-      card.replaceChildren(prompt)
+      card.replaceChildren(prompt, ...(opts.reactionSlot ? [opts.reactionSlot] : []))
+      opts.onCard?.(current)
 
       const field = renderTypedAnswer(card, {
         accepted: current.accepted,
