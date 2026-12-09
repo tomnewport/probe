@@ -156,6 +156,8 @@ function startRound(ctx: MinigameContext, options: DispoUhrOptions): MinigameSes
     timeouts.add(t)
   }
   const clearTimers = () => {
+    // The countdown has stopped: the host character stops showing time running out (#117).
+    ctx.timer?.(null)
     if (interval !== undefined) clearInterval(interval)
     interval = undefined
     for (const t of timeouts) clearTimeout(t)
@@ -263,6 +265,7 @@ function startRound(ctx: MinigameContext, options: DispoUhrOptions): MinigameSes
       const elapsed = now() - started
       setFall(elapsed / SLIP_MS)
       timer.textContent = `${Math.max(0, Math.ceil((SLIP_MS - elapsed) / 1000))} s`
+      ctx.timer?.(over ? null : Math.min(1, elapsed / SLIP_MS))
       if (elapsed >= SLIP_MS && !over) {
         over = true
         miss(slip, tiles, 'Too late.')

@@ -9,6 +9,8 @@ import type { LearnerRepository, NewAttempt } from '../learner/repository'
 import { characterImageUrl } from '../characters/image'
 import type { CastEntry } from '../content/characters'
 import { sceneFor, type LessonMedia, type LessonMediaService } from '../media/media'
+import { createReactionHost, type ReactionHost } from '../media/character-reaction'
+import { dayNumber } from '../today/goals'
 import { FIRST_EXPOSURE_EXERCISE, recordReview } from '../learner/scheduler'
 import { loadCheckpoint, renderCheckpoint, type Rewards } from '../progress/checkpoint'
 import { lessonMood, pickRewardLine, renderReward, sceneCharacters, type RewardStill } from '../progress/reward'
@@ -37,7 +39,11 @@ export type LessonRepository = Pick<
   | 'putReview'
   | 'listDueReviews'
   | 'getSetting'
->
+> &
+  Partial<Pick<LearnerRepository, 'setSetting'>>
+
+/** Setting key for the day (see `dayNumber`) the host's signature reaction last played (#117). */
+export const SIGNATURE_DAY_SETTING = 'reactionSignatureDay'
 
 /** `exerciseType` of the attempts each exercise stores. */
 export const LESSON_EXERCISES = {
@@ -215,7 +221,13 @@ export interface LessonServices {
    * The checkpoint plays the scene for how the lesson went (#109).
    */
   media?: LessonMediaService
-  /** Skips scene entrance animations and shows the checkpoint reward without motion; defaults to `prefers-reduced-motion`. */
+  /**
+   * The Character reactions setting (#117), read before each reaction. With `media`, the host
+   * reacts during typed, grammar and first-exposure cards, and plays its signature at the
+   * checkpoint once a day when the day's goal is complete. Off when absent.
+   */
+  reactionsOn?: () => boolean
+  /** Skips scene entrance animations and shows the checkpoint reward and reactions without motion; defaults to `prefers-reduced-motion`. */
   reducedMotion?: boolean
   /** Random source for first-exposure options. */
   random?: () => number
@@ -239,6 +251,8 @@ export interface LessonSession {
   flow: LessonFlow
   /** The host character and checkpoint scenes picked for this lesson, if it has exercises and media. */
   media?: LessonMedia
+  /** The host character's reactions (#117): on typed and first-exposure cards, and the checkpoint signature for any lesson. */
+  reactions?: ReactionHost
   /** Resolves once the first exercise (or the scene introducing it) is on screen. */
   ready: Promise<void>
   /** Resolves when the checkpoint is shown, or when the session is disposed first. */
@@ -258,6 +272,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
   const doc = root.ownerDocument
   const now = opts.now ?? (() => Date.now())
   const flow = lessonFlow(lesson, content)
+  const reactsToCards = flow.kind === 'vocab' || flow.kind === 'grammar'
   let disposed = false
   const stops: (() => void)[] = []
 
@@ -266,6 +281,9 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
   const answers: { correct: boolean; responseMs: number }[] = []
   const cards: { cardId: string; correct: boolean }[] = []
   const save = ({ cardId, attempt }: LessonAttempt) => {
+    // A first-exposure answer introduces the word rather than testing it, so the host doesn't react to it.
+    // Only vocab and grammar cards have a slot for the host; other lessons get just the checkpoint signature.
+    if (reactsToCards && attempt.exerciseType !== LESSON_EXERCISES.intro) reactions?.handle({ type: 'answer', itemId: cardId, correct: attempt.correct })
     answers.push(attempt)
     cards.push({ cardId, correct: attempt.correct })
     writes = writes
@@ -288,6 +306,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
       heading.focus()
       // The reward card goes under the heading; the rest of the checkpoint is already usable.
       await showReward(heading).catch((error: unknown) => console.warn('Could not show the checkpoint reward', error))
+      if (!disposed) await showSignature(heading, data.goal.done >= data.goal.total).catch(() => undefined)
       opts.onComplete?.(heading)
     } finally {
       resolveFinished()
@@ -359,6 +378,18 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
     }
   }
 
+  /**
+   * The host's signature reaction (#117), once a day when the day's goal is complete: on the
+   * right just under the checkpoint heading, clear of the next-lesson link.
+   */
+  const showSignature = async (heading: HTMLElement, goalComplete: boolean) => {
+    if (!reactions || !goalComplete) return
+    const stored = await repo.getSetting(SIGNATURE_DAY_SETTING).catch(() => undefined)
+    if (disposed) return
+    heading.after(reactions.slot)
+    reactions.goalComplete(dayNumber(now()), typeof stored === 'number' ? stored : undefined)
+  }
+
   const start = async () => {
     if (flow.kind !== 'unavailable') {
       const scenes = [lesson.scene, flow.kind === 'grammar' ? flow.pattern.scene : undefined]
@@ -382,6 +413,8 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           distractors: content.vocab,
           playAudio,
           random: opts.random,
+          reactionSlot: reactions?.slot,
+          onCard: (card) => reactions?.handle({ type: card.kind === 'intro' ? 'first-exposure' : 'item' }),
           onAnswer: (answer) => save(flashcardAttempt(answer, now())),
           onComplete: () => void complete(),
         })
@@ -390,6 +423,8 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
       case 'grammar':
         renderPatternLesson(root, {
           pattern: flow.pattern,
+          reactionSlot: reactions?.slot,
+          onCard: () => reactions?.handle({ type: 'item' }),
           onAnswer: (answer) => save(variationAttempt(answer, now())),
           onComplete: () => void complete(),
         })
@@ -465,6 +500,20 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
 
   const trackCast = content.tracks.find((t) => t.lessonIds.includes(lesson.id))?.cast
   const media = flow.kind === 'unavailable' ? undefined : opts.media?.pick(lesson, { cast: trackCast })
+  // Every lesson with media has a host: it plays the signature at the checkpoint whatever the
+  // lesson kind. Only vocab and grammar cards give it a slot during the exercises.
+  const reactions: ReactionHost | undefined =
+    media && opts.media && opts.reactionsOn
+      ? createReactionHost(doc, {
+          hostId: media.hostId,
+          manifest: opts.media.manifest,
+          resolve: opts.media.resolve?.bind(opts.media),
+          enabled: opts.reactionsOn,
+          reducedMotion: opts.reducedMotion,
+          onSignature: (day) => void repo.setSetting?.(SIGNATURE_DAY_SETTING, day).catch(() => undefined),
+        })
+      : undefined
+  if (reactions) stops.push(() => reactions.dispose())
 
   const started = start().then(
     () => {
@@ -482,6 +531,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
   return {
     flow,
     media,
+    reactions,
     ready,
     finished,
     dispose() {

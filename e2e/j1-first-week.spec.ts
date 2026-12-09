@@ -98,7 +98,22 @@ test('2. #133 #110 Start on the Learn card opens the lesson: a short scene, then
   await expect(main().getByRole('group', { name: 'Choose the English' })).toBeVisible()
 })
 
-test('3–4. #133 #109 Working through every card ends on the checkpoint, with a character reward', async () => {
+test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, with a character reward', async () => {
+  // The lesson's host character teaches on a "New word" card: decorative, low on the right,
+  // above the options and never over them.
+  const reaction = main().locator('.flashcards-card .reaction-slot .character-reaction')
+  await expect(reaction).toHaveAttribute('data-intent', 'teaching')
+  await expect(reaction).toHaveAttribute('aria-hidden', 'true')
+  const options = (await main().getByRole('group', { name: 'Choose the English' }).boundingBox())!
+  const character = (await reaction.boundingBox())!
+  expect(character.height).toBe(96)
+  expect(character.y + character.height).toBeLessThanOrEqual(options.y + 1)
+  expect(character.x + character.width).toBeGreaterThan(options.x + options.width / 2)
+  // The prompt's text never runs under the character, here or on a typed card, however long it is.
+  await expectPromptClearOfCharacter()
+  await toFirstTypedCard(main())
+  await expectPromptClearOfCharacter()
+
   await playLesson(main())
   const checkpoint = main()
   await expect(checkpoint.getByRole('heading', { name: 'Lesson complete' })).toBeVisible()
@@ -235,6 +250,66 @@ test('10. #32 A story lesson: tap a word for its English, answer the questions, 
  * types it when the card comes back. Stops when `done` (the checkpoint heading by default)
  * appears.
  */
+/**
+ * The card's prompt keeps clear of the host character: the 96 px character rises from the right
+ * end of the reaction slot, and the prompt's text ends before it, so any prompt wraps before the
+ * character instead of running under it. The text itself is measured (not the prompt's box, which
+ * doesn't grow when a word overflows it). On a 360 px phone it also checks the longest German
+ * words in the content, which can't wrap at a space, in a copy of the prompt.
+ */
+async function expectPromptClearOfCharacter() {
+  const measure = () =>
+    main()
+      .locator('.flashcards-card')
+      .evaluate((card, words: string[]) => {
+        const zone = card.querySelector(':scope > .reaction-slot')!.getBoundingClientRect().right - 96
+        const prompt = card.querySelector('.flashcards-prompt')!
+        const textRight = (el: Element) => {
+          const range = document.createRange()
+          range.selectNodeContents(el)
+          return Math.max(...[...range.getClientRects()].map((r) => r.right))
+        }
+        const rights: Record<string, number> = { prompt: textRight(prompt) }
+        for (const word of words) {
+          const probe = prompt.cloneNode() as HTMLElement
+          probe.removeAttribute('id')
+          probe.lang = 'de'
+          probe.textContent = word
+          prompt.after(probe)
+          rights[word] = textRight(probe)
+          probe.remove()
+        }
+        return { zone, rights }
+      }, longWords)
+  const { zone, rights } = await measure()
+  for (const [text, right] of Object.entries(rights)) expect(right, text).toBeLessThanOrEqual(zone)
+  const viewport = page.viewportSize()
+  await page.setViewportSize({ width: 360, height: 780 })
+  try {
+    const narrow = await measure()
+    for (const [text, right] of Object.entries(narrow.rights)) expect(right, `${text} at 360 px`).toBeLessThanOrEqual(narrow.zone)
+  } finally {
+    if (viewport) await page.setViewportSize(viewport)
+  }
+}
+
+/** Long German vocab from the content that has no space to wrap at. */
+const longWords = ['die Bühnenorchesterprobe', 'die Sicherheitseinweisung', 'die Orchesterhauptprobe']
+
+/** Picks options (and Continue) on the "New word" cards until the first typed card is showing. */
+async function toFirstTypedCard(root: Locator) {
+  const field = root.getByRole('textbox').and(root.locator(':not([readonly]):not([disabled])'))
+  const choice = root.getByRole('group', { name: 'Choose the English' })
+  const cont = root.getByRole('button', { name: 'Continue' })
+  for (let step = 0; step < 50; step++) {
+    if (await field.first().isVisible()) return
+    if (await cont.isVisible()) await cont.click()
+    else if (await choice.isVisible()) await choice.getByRole('button').first().click()
+    else await expect(field.or(cont).or(choice).first()).toBeVisible()
+  }
+  await expect(field.first()).toBeVisible()
+}
+
 async function playLesson(root: Locator, done: RegExp = /^Lesson complete$/) {
   const known = new Map<string, string>()
   for (let step = 0; step < 500; step++) {

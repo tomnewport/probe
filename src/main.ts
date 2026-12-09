@@ -22,6 +22,7 @@ import { persistenceLabel, requestPersistence } from './offline/storage'
 import { mountBackup } from './settings/backup'
 import { createLessonMediaService } from './media/media'
 import { mountVideos } from './video-feed/videos'
+import { speedReactionHost } from './media/character-reaction'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 
@@ -61,6 +62,9 @@ const playRewardLine: PlayPrompt = Object.assign(
 )
 const rewards = createRewards(feedback, { play: playRewardLine, enabled: () => feedbackSettings.get().sound })
 
+// Character media (#116): one service, so a Speed round's host isn't the last lesson's host.
+const lessonMedia = createLessonMediaService()
+
 // Lessons play their exercises on the lesson screen, then show the checkpoint.
 const syllabus = mountSyllabus({
   root: $('syllabus'),
@@ -74,7 +78,9 @@ const syllabus = mountSyllabus({
     recorder,
     cast,
     rewards,
-    media: createLessonMediaService(),
+    media: lessonMedia,
+    // The host's reactions during exercises follow the Character reactions setting (#117).
+    reactionsOn: () => feedbackSettings.get().reactions,
     // Scene lines follow the Sound setting, once the stored value has loaded.
     soundOn: () => feedbackSettings.ready.then(() => feedbackSettings.get().sound),
   },
@@ -98,7 +104,16 @@ const progress = mountProgress({ root: $('progress'), repo })
 
 // Speed: the Speed drills and the minigames, reading the same content bundle. Reached from
 // Today. Drill answers are stored as attempts, so they show on Progress.
-const speed = mountSpeed({ root: $('speed'), win: window, content, repo, base, cast })
+// A timed game's host character shows time running out (#117), following the Character reactions setting.
+const speed = mountSpeed({
+  root: $('speed'),
+  win: window,
+  content,
+  repo,
+  base,
+  cast,
+  reactions: () => speedReactionHost(document, lessonMedia, { enabled: () => feedbackSettings.get().reactions }),
+})
 
 // App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, Reviews, Liked videos, and hash routes.
 mountShell(document, window, (screen) => {
@@ -189,11 +204,15 @@ async function renderPacks() {
 }
 renderPacks()
 
-// Settings: sound and haptics toggles.
-const toggleNames = { sound: 'Sound effects', haptics: 'Vibration' }
+// Settings: sound, haptics and character reactions toggles.
+const toggleNames = { sound: 'Sound effects', haptics: 'Vibration', reactions: 'Character reactions' }
 const togglesAnnouncer = $('toggles-announcer')
 void bindFeedbackToggles(
-  { sound: $<HTMLInputElement>('setting-sound'), haptics: $<HTMLInputElement>('setting-haptics') },
+  {
+    sound: $<HTMLInputElement>('setting-sound'),
+    haptics: $<HTMLInputElement>('setting-haptics'),
+    reactions: $<HTMLInputElement>('setting-reactions'),
+  },
   feedbackSettings,
   {
     // Cleared on every change, so a stale error goes and a repeated failure is announced again.

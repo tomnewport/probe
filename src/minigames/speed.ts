@@ -7,6 +7,7 @@ import { movedHash, nestedPath, parseHash, type ScreenId } from '../shell/routes
 import { pageTitle } from '../shell/shell'
 import type { Minigame, MinigameRepository, RewardHook } from './minigame'
 import { MINIGAMES } from './registry'
+import type { ReactionHost } from '../media/character-reaction'
 import { runMinigame, type MinigameRun } from './runner'
 
 export interface SpeedOptions {
@@ -29,6 +30,8 @@ export interface SpeedOptions {
   now?: () => number
   /** The reward hook, called once each time a round ends. */
   onReward?: RewardHook
+  /** Makes a host character for each game round (#117); none when absent or it returns undefined. */
+  reactions?: () => ReactionHost | undefined
 }
 
 export interface Speed {
@@ -65,6 +68,7 @@ export function mountSpeed({
   random = Math.random,
   now = Date.now,
   onReward,
+  reactions,
 }: SpeedOptions): Speed {
   const doc = root.ownerDocument
   let token = 0
@@ -205,6 +209,7 @@ export function mountSpeed({
         random,
         now,
         onReward,
+        reactions: reactions?.(),
         onEnd: ({ score }) => {
           run = null
           setLessonActive(false)

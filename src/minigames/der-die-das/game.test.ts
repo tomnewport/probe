@@ -198,3 +198,35 @@ describe('Der-Die-Das-Garderobe', () => {
     expect(t.ended).toHaveLength(0)
   })
 })
+
+describe('Der-Die-Das-Garderobe with a host character (#117)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('reports its countdown, so the host ticks in the last 30%, and stops it when the learner answers', async () => {
+    const root = document.createElement('div')
+    document.body.replaceChildren(root)
+    const slot = document.createElement('div')
+    const reactions = { hostId: 'karl', slot, handle: vi.fn(), goalComplete: vi.fn(), playing: undefined, dispose: vi.fn() }
+    const run = runMinigame({ root, game: createDerDieDas(), content: bundle, random: seededRandom(SEED), reactions })
+    await flush()
+    // The host sits between the score and the board, clear of the rooms.
+    expect(root.children[1]).toBe(slot)
+    expect(root.children[2]?.classList.contains('minigame-board')).toBe(true)
+    const limit = timeLimit(0)
+    vi.advanceTimersByTime(limit * 0.75)
+    const timers = reactions.handle.mock.calls.map(([e]) => e).filter((e) => e.type === 'timer')
+    expect(timers.at(-1)!.used).toBeGreaterThanOrEqual(0.7)
+    expect(timers.at(-1)!.used).toBeLessThan(1)
+    reactions.handle.mockClear()
+    const noun = pickRoundNouns(bundle, [], seededRandom(SEED))[0]
+    root.querySelector<HTMLButtonElement>(`.garderobe-room[data-article="${noun.article}"]`)!.click()
+    expect(reactions.handle).toHaveBeenCalledWith({ type: 'timer-stop' })
+    run.stop()
+    expect(reactions.dispose).toHaveBeenCalled()
+  })
+})
