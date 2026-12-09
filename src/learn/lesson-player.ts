@@ -14,6 +14,7 @@ import { dayNumber } from '../today/goals'
 import { FIRST_EXPOSURE_EXERCISE, recordReview } from '../learner/scheduler'
 import { loadCheckpoint, renderCheckpoint, type Rewards } from '../progress/checkpoint'
 import { lessonMood, pickRewardLine, renderReward, sceneCharacters, type RewardStill } from '../progress/reward'
+import { loadModulePictures, renderModulePictures } from '../progress/module-pictures'
 import { createPromptPlayer, renderConversation, type ConversationAnswer, type PlayPrompt, type Recorder } from './conversation'
 import { createAudioPlayer, speakGerman, type AudioPlayer, type PlayAudio } from './first-exposure'
 import { renderFlashcardLesson, seenItemIds, type FlashcardAnswer } from './flashcards'
@@ -305,12 +306,27 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
       const heading = renderCheckpoint(root, data, { rewards: opts.rewards })
       heading.focus()
       // The reward card goes under the heading; the rest of the checkpoint is already usable.
-      await showReward(heading).catch((error: unknown) => console.warn('Could not show the checkpoint reward', error))
+      const hasModulePicture = await showModulePicture(heading, existing?.status !== 'completed').catch(() => false)
+      if (!disposed && !hasModulePicture) await showReward(heading).catch((error: unknown) => console.warn('Could not show the checkpoint reward', error))
       if (!disposed) await showSignature(heading, data.goal.done >= data.goal.total).catch(() => undefined)
       opts.onComplete?.(heading)
     } finally {
       resolveFinished()
     }
+  }
+
+  const showModulePicture = async (heading: HTMLElement, firstCompletion: boolean): Promise<boolean> => {
+    if (!firstCompletion) return false
+    const [progress, cast] = await Promise.all([repo.listProgress(), opts.cast?.catch(() => undefined)])
+    if (disposed) return false
+    const pictures = (await loadModulePictures(content, progress, cast, repo)).filter((p) =>
+      p.newlyUnlocked && content.tracks.find((t) => t.id === p.track.id)?.lessonIds.includes(lesson.id),
+    )
+    if (disposed) return false
+    if (!pictures.length) return false
+    heading.after(renderModulePictures(doc, pictures, { base: opts.base, kind: 'unlock' }))
+    // Keep the ordinary scene as a fallback when the cast artwork is unavailable.
+    return pictures.some((picture) => picture.image !== undefined)
   }
 
   // Scenes: the lesson's own, then (for a grammar lesson) the pattern's, before the exercises;

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
-import type { Attempt } from '../learner/repository'
+import type { Attempt, SettingValue } from '../learner/repository'
 import { mountProgress, type ProgressRepository } from './progress'
 
 const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
@@ -13,7 +13,11 @@ const NOW = new Date(2026, 11, 2, 12).getTime()
 
 class MemoryRepo implements ProgressRepository {
   ranges: { from?: number; to?: number }[] = []
+  settings = new Map<string, SettingValue>()
   constructor(public attempts: Attempt[] = []) {}
+  async listProgress() { return [] }
+  async getSetting(key: string) { return this.settings.get(key) }
+  async setSetting(id: string, value: SettingValue) { this.settings.set(id, value); return { id, value, updatedAt: NOW } }
   async listAttempts(range: { from?: number; to?: number } = {}) {
     this.ranges.push(range)
     const { from = -Infinity, to = Infinity } = range
@@ -36,7 +40,7 @@ const root = () => document.getElementById('progress')!
 const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, ' ').trim()
 
 async function show(repo: ProgressRepository | Promise<ProgressRepository>) {
-  const progress = mountProgress({ root: root(), repo: Promise.resolve(repo), now: () => NOW })
+  const progress = mountProgress({ root: root(), repo: Promise.resolve(repo), content: Promise.resolve({ tracks: [], lessons: [] }), now: () => NOW })
   await progress.onScreen('progress')
   return progress
 }
@@ -123,7 +127,9 @@ describe('Progress screen: speed', () => {
   })
 
   it('says so when attempts can’t be read', async () => {
-    await show({ listAttempts: () => Promise.reject(new Error('blocked')) })
+    const repo = new MemoryRepo()
+    repo.listAttempts = () => Promise.reject(new Error('blocked'))
+    await show(repo)
     expect(text(root())).toBe('Your progress is unavailable right now.')
   })
 
