@@ -97,3 +97,21 @@ test('A long compound stays on one line, and its tooltip does not cover its next
   }
   expect(tip.x + tip.width).toBeLessThanOrEqual(360)
 })
+
+// #138: keeping a compound on one line is for Phrasebook rows only. Elsewhere (e.g. the score
+// marking card's large heading) a long compound may wrap between its parts rather than overflow.
+test('Outside the Phrasebook a compound may wrap, so it never overflows a narrow card', async ({ page }) => {
+  await page.goto('./#/phrasebook')
+  const word = entry(page, 'die Textverständlichkeit').locator('.word-breakdown')
+  await expect(word).toHaveCSS('white-space', 'nowrap')
+  const whiteSpace = await word.evaluate((el) => {
+    const card = document.createElement('div')
+    card.style.width = '8rem'
+    card.append(el.cloneNode(true))
+    document.body.append(card)
+    const result = getComputedStyle(card.firstElementChild as Element).whiteSpace
+    card.remove()
+    return result
+  })
+  expect(whiteSpace).toBe('normal')
+})

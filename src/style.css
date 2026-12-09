@@ -598,12 +598,13 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
    words, with a tooltip covering the next part. Its text column is at least as wide as the word,
    so on a narrow phone the buttons wrap below the entry instead. Only when even the whole row is
    too narrow for the longest compound (very large text) may it break between parts, rather than
-   scroll sideways. */
+   scroll sideways. Scoped to the Phrasebook: elsewhere (e.g. the score marking card) a long
+   compound may still wrap between parts rather than overflow its card. */
 .phrasebook-entries li { container-type: inline-size; }
-.word-breakdown { white-space: nowrap; }
+.phrasebook-entries .word-breakdown { white-space: nowrap; }
 .phrasebook-text:has(.word-breakdown) { min-width: min-content; }
 @container (max-width: 14em) {
-  .word-breakdown { white-space: normal; }
+  .phrasebook-entries .word-breakdown { white-space: normal; }
   .phrasebook-text:has(.word-breakdown) { min-width: 0; }
 }
 /* inline-block, so the tooltip opens below the part's underline rather than over it. */
