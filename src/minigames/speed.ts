@@ -3,7 +3,7 @@ import type { ContentBundle } from '../content/schema'
 import { SPEED_DRILLS, type SpeedDrill, type SpeedDrillContext, type SpeedDrillSession } from '../speed/drills'
 import { setLessonActive } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
-import { nestedPath, parseHash, type ScreenId } from '../shell/routes'
+import { movedHash, nestedPath, parseHash, type ScreenId } from '../shell/routes'
 import { pageTitle } from '../shell/shell'
 import type { Minigame, MinigameRepository, RewardHook } from './minigame'
 import { MINIGAMES } from './registry'
@@ -280,6 +280,8 @@ export function mountSpeed({
   // Links between the list and a game, and back/forward between them.
   const onLocation = () => {
     if (!shown || parseHash(win.location.hash) !== SCREEN || win.location.hash === renderedHash) return
+    // A moved route (the old video feed game) is the shell's to redirect.
+    if (movedHash(win.location.hash) !== null) return
     void render('target')
   }
   win.addEventListener('popstate', onLocation)

@@ -57,6 +57,26 @@ describe('startNavigation', () => {
     expect(reloaded.stack).toEqual(first.win.stack)
   })
 
+  describe('moved routes (#161)', () => {
+    it('opens Liked videos from an old link to the video feed game, with Today underneath', () => {
+      const { win, nav, changes } = start('/probe/#/speed/video-feed')
+      expect(nav.current).toBe('videos')
+      expect(changes).toEqual([['videos', true]])
+      expect(win.stack).toEqual({ urls: ['/probe/', '/probe/#/videos'], index: 1 })
+      win.history.back()
+      expect(nav.current).toBe('today')
+    })
+
+    it('redirects a followed link to the video feed game, without leaving it in history', () => {
+      const { win, nav, changes } = start('/probe/')
+      nav.navigate('speed')
+      win.followHash('#/speed/video-feed')
+      expect(nav.current).toBe('videos')
+      expect(changes.at(-1)).toEqual(['videos', false])
+      expect(win.stack.urls).toEqual(['/probe/', '/probe/#/speed', '/probe/#/videos'])
+    })
+  })
+
   it('replaces an unknown route with Today', () => {
     const { win, nav } = start('/probe/#/nowhere')
     expect(nav.current).toBe('today')

@@ -318,6 +318,11 @@ describe('runMinigame', () => {
 })
 
 describe('MINIGAMES', () => {
+  it('no longer lists the video feed: it is Today’s Video card and Liked videos now (#161)', () => {
+    expect(MINIGAMES.map((g) => g.id)).not.toContain('video-feed')
+    expect(MINIGAMES.map((g) => g.title)).not.toContain('Video feed')
+  })
+
   it('gives every game and drill a unique id, since ids are routes', () => {
     const ids = [...MINIGAMES, ...SPEED_DRILLS].map((g) => g.id)
     expect(new Set(ids).size).toBe(ids.length)

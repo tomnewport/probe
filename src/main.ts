@@ -21,6 +21,7 @@ import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
 import { mountBackup } from './settings/backup'
 import { createLessonMediaService } from './media/media'
+import { mountVideos } from './video-feed/videos'
 import { speedReactionHost } from './media/character-reaction'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -85,9 +86,12 @@ const syllabus = mountSyllabus({
   },
 })
 
-// Today: the goal, then a feed of cards fronted by the cast: the next Learn lesson, the reviews
-// due, a Speed drill, a bonus game once the goal is reached, and the 5-day plan.
-const today = mountToday({ root: $('today'), content, repo, cast, base })
+// Today: the goal, then a feed of cards fronted by the cast: the next Learn lesson, today's video,
+// the reviews due, a Speed drill, a bonus game once the goal is reached, and the 5-day plan.
+const today = mountToday({ root: $('today'), content, repo, cast, base, video: { repo } })
+
+// Liked videos: the posts liked from Today's Video card, to rewatch without questions.
+const videos = mountVideos({ root: $('videos'), repo, base })
 
 // Reviews: a session of the cards due, started from Today's Reviews card.
 const reviews = mountReviews({ root: $('reviews'), content, repo, base, recorder, cast })
@@ -111,7 +115,7 @@ const speed = mountSpeed({
   reactions: () => speedReactionHost(document, lessonMedia, { enabled: () => feedbackSettings.get().reactions }),
 })
 
-// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, Reviews, and hash routes.
+// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, Reviews, Liked videos, and hash routes.
 mountShell(document, window, (screen) => {
   void today.onScreen(screen)
   void syllabus.onScreen(screen)
@@ -119,6 +123,7 @@ mountShell(document, window, (screen) => {
   void progress.onScreen(screen)
   void speed.onScreen(screen)
   void reviews.onScreen(screen)
+  void videos.onScreen(screen)
 })
 
 // Connectivity indicator

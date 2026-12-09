@@ -1,4 +1,4 @@
-import { START, hashFor, isTab, parseHash, type ScreenId } from './routes'
+import { START, hashFor, isTab, movedHash, parseHash, type ScreenId } from './routes'
 
 /** The parts of `window` the navigator uses, so tests can pass a fake. */
 export interface NavWindow {
@@ -61,6 +61,12 @@ export function startNavigation(win: NavWindow, onChange: ScreenChange): Navigat
   }
   const entry = (): EntryState =>
     isEntryState(history.state) ? history.state : { probeScreen: current, aboveStart: false }
+  // A moved route (an old link or bookmark) is replaced by where it lives now, as a fresh entry.
+  const redirect = () => {
+    const moved = movedHash(location.hash)
+    if (moved !== null) history.replaceState(null, '', `${location.pathname}${location.search}${moved}`)
+  }
+  redirect()
   // The hash the last event or write left us on; see the hashchange listener.
   let lastHash = location.hash
 
@@ -93,6 +99,7 @@ export function startNavigation(win: NavWindow, onChange: ScreenChange): Navigat
   // Back/forward, or a hash edited by hand or followed from a plain link.
   const sync = () => {
     popping = false
+    redirect()
     let screen = parseHash(location.hash)
     if (screen === null) {
       screen = START
