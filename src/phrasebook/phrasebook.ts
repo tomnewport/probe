@@ -1,5 +1,6 @@
 import type { ContentBundle } from '../content/schema'
 import { createAudioPlayer, type PlayAudio } from '../learn/first-exposure'
+import { renderGermanWord } from '../learn/word-breakdown'
 import type { ScreenId } from '../shell/routes'
 import { addToReview, isInDeck, type DeckRepository } from './deck'
 import { buildEntries, matches, type PhrasebookEntry } from './search'
@@ -130,9 +131,8 @@ export function mountPhrasebook({ root, content, repo, base, playAudio, now = Da
   ): HTMLLIElement {
     const li = el('li')
     const text = el('div', undefined, 'phrasebook-text')
-    const de = el('span', german, 'phrasebook-de')
-    de.lang = 'de'
-    text.append(de)
+    // Compounds are split into their parts, each tappable for its English (#138).
+    text.append(renderGermanWord(doc, item, 'phrasebook-de'))
     if (item.plural) {
       const plural = el('span', `Plural: `, 'phrasebook-detail')
       const form = el('span', item.plural)

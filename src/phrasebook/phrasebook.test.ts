@@ -109,6 +109,20 @@ describe('Phrasebook screen', () => {
     expect(visible()).toEqual(ALL)
   })
 
+  it('splits compounds into parts, each showing its English when tapped (#138)', async () => {
+    mount()
+    await settle()
+    const entry = rows()[ALL.indexOf('die Probebühne')]
+    const parts = [...entry.querySelectorAll<HTMLButtonElement>('.phrasebook-de button.word-part')]
+    expect(parts.map((b) => b.textContent)).toEqual(['Probe', 'bühne'])
+    click(parts[1])
+    expect(entry.querySelector('[role="tooltip"]')?.textContent).toBe('stage')
+    click(parts[1])
+    expect(entry.querySelector('[role="tooltip"]')).toBeNull()
+    // A word that isn't a compound has no parts.
+    expect(rows()[ALL.indexOf('der Pförtner')].querySelector('button.word-part')).toBeNull()
+  })
+
   it('offers audio only for entries that have a clip, and plays it', async () => {
     const { playAudio } = mount()
     await settle()

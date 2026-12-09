@@ -112,6 +112,29 @@ describe('content schema', () => {
     expect(errorsFor((b) => delete b.vocab[0].article)).toEqual(['vocab.0.article: nouns must have an article'])
   })
 
+  it('lets a compound list its parts, which must join to exactly the word (#138)', () => {
+    const takt = { de: 'Takt', en: 'bar' }
+    expect(errorsFor((b) => Object.assign(b.vocab[0], { de: 'Taktzahl', parts: [takt, { de: 'zahl', en: 'number' }] }))).toEqual([])
+    expect(errorsFor((b) => Object.assign(b.vocab[0], { de: 'Taktzahl', parts: [takt, { de: 'Zahl', en: 'number' }] }))).toEqual([
+      'vocab.0.parts: parts must join to exactly the word (`de`)',
+    ])
+    expect(errorsFor((b) => Object.assign(b.vocab[0], { parts: [takt] }))).toEqual([expect.stringMatching(/^vocab\.0\.parts:/)])
+    expect(errorsFor((b) => Object.assign(b.vocab[0], { de: 'Taktzahl', parts: [takt, { de: 'zahl' }] }))).toEqual([
+      expect.stringMatching(/^vocab\.0\.parts\.1\.en:/),
+    ])
+  })
+
+  it('splits the checked-in compounds into parts that each have an English meaning (#138)', () => {
+    const bundle = loadContentFile(bundleFile)
+    const compounds = bundle.vocab.filter((v) => v.parts)
+    expect(compounds.map((v) => v.id)).toEqual(expect.arrayContaining(['vocab.probebuehne', 'vocab.klavierhauptprobe']))
+    expect(bundle.vocab.find((v) => v.id === 'vocab.klavierhauptprobe')?.parts).toEqual([
+      { de: 'Klavier', en: 'piano' },
+      { de: 'haupt', en: 'main' },
+      { de: 'probe', en: 'rehearsal' },
+    ])
+  })
+
   it('requires at least two model answers on a conversation prompt', () => {
     expect(errorsFor((b) => (b.conversations[0].modelAnswers = ['Ja, gern.']))).toEqual([
       expect.stringMatching(/^conversations\.0\.modelAnswers:/),
