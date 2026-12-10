@@ -1,4 +1,4 @@
-# J21: Reading and hearing the Evening Star score
+# J22: Reading and hearing the Evening Star score
 
 A singer wants to check the opening of Wolfram’s aria and practise the German for a dynamic instruction.
 

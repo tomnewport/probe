@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('J21: plays and explains the Evening Star score from the downloaded Wagner audio pack', async ({ page, context }) => {
+test('J22: plays and explains the Evening Star score from the downloaded Wagner audio pack', async ({ page, context }) => {
   await page.goto('./')
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()

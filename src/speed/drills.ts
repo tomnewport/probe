@@ -8,7 +8,10 @@ import { createAudioPlayer, createPracticeSpeech, type PlayAudio } from '../lear
 import type { LearnerRepository } from '../learner/repository'
 import { keepInAudioCache } from '../offline/audio-packs'
 import { LISTENING_DRILL_ANSWERS } from '../today/goals'
+import { createBackstageNoise, DEFAULT_NOISE_LEVEL, type BackstageNoise, type NoiseLevel } from './backstage-noise'
 import { loadExcerpt, renderFindThePlaceDrill, type LoadedExcerpt } from './find-the-place'
+import { buildCallRound, playableRoles } from './inspizient-calls'
+import { renderInspizientDrill } from './inspizient-drill'
 import { renderListeningDrill } from './listening-drill'
 
 /** The parts of the content bundle the drills are built from. */
@@ -27,6 +30,8 @@ export interface SpeedDrillContext {
   fetchFn?: (url: string) => Promise<Response>
   /** Plays a phrase; defaults to the bundle's clips with the speech fallback. */
   playAudio?: PlayAudio
+  /** Makes the Inspizient drill's backstage noise; defaults to Web Audio noise. */
+  createNoise?: (level: NoiseLevel) => BackstageNoise
   /** Called once when the drill has finished and shown its result. */
   onComplete(): void
   /** Called once if the drill fails after it started (e.g. its score can't be loaded). */
@@ -152,5 +157,40 @@ export const findThePlaceDrill: SpeedDrill = {
   },
 }
 
+// The noise level the learner last chose, kept for Play again and later rounds while the app is open.
+let inspizientNoiseLevel: NoiseLevel = DEFAULT_NOISE_LEVEL
+
+export const inspizientDrill: SpeedDrill = {
+  id: 'inspizient',
+  title: 'Inspizient calls',
+  description: 'Catch your call on the backstage tannoy, through the noise.',
+  available: (content) => playableRoles(content.lines).length > 0,
+  start(ctx) {
+    const roles = playableRoles(ctx.content.lines)
+    if (roles.length === 0) throw new Error('No Inspizient calls')
+    const role = roles[Math.min(roles.length - 1, Math.floor(ctx.random() * roles.length))]
+    const calls = buildCallRound(ctx.content.lines, role, ctx.random)
+    const player = ctx.playAudio
+      ? null
+      : createAudioPlayer({ clips: ctx.content.audio, base: ctx.base, onPlayed: (url) => void keepInAudioCache(url) })
+    const noise = (ctx.createNoise ?? ((level) => createBackstageNoise({ level })))(inspizientNoiseLevel)
+    const drill = renderInspizientDrill(ctx.root, {
+      role,
+      calls,
+      playAudio: ctx.playAudio ?? player!,
+      noise,
+      onLevel: (level) => (inspizientNoiseLevel = level),
+      repo: ctx.repo,
+      onComplete: () => ctx.onComplete(),
+    })
+    return {
+      stop() {
+        drill.destroy()
+        player?.stop()
+      },
+    }
+  },
+}
+
 /** Every Speed drill, in the order the Speed screen lists them. */
-export const SPEED_DRILLS: readonly SpeedDrill[] = [listeningDrill, findThePlaceDrill]
+export const SPEED_DRILLS: readonly SpeedDrill[] = [listeningDrill, findThePlaceDrill, inspizientDrill]
