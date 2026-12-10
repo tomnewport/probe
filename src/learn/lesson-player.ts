@@ -490,7 +490,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
         if (disposed) return
         const playAudio = opts.playAudio ?? (opts.base !== undefined ? createAudioPlayer({ clips: content.audio, base: opts.base }) : undefined)
         stops.push(() => (playAudio as Partial<AudioPlayer> | undefined)?.stop?.())
-        renderFlashcardLesson(root, {
+        const session = renderFlashcardLesson(root, {
           items: flow.items,
           isSeen: (id) => seen.has(id),
           distractors: content.vocab,
@@ -501,6 +501,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           onAnswer: (answer) => save(flashcardAttempt(answer, now())),
           onComplete: () => void exercisesDone(),
         })
+        stops.push(session.dispose)
         return
       }
       case 'grammar':
