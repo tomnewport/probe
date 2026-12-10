@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "tracks": [
     {
       "id": "ankommen",
@@ -85,6 +85,22 @@
         "vorstellung.phrasen",
         "vorstellung.applaus.gespraech",
         "vorstellung.hoeren"
+      ]
+    },
+    {
+      "id": "technik",
+      "title": "Technik",
+      "description": "Backstage departments: costume fittings (Kostüm), make-up and wigs (Maske) and props (Requisite), with Alex from the stage crew.",
+      "cast": ["alex"],
+      "lessonIds": [
+        "technik.kostuem.vocab",
+        "technik.maske.vocab",
+        "technik.requisite.vocab",
+        "technik.phrasen",
+        "technik.kostuem.anprobe",
+        "technik.maske.gespraech",
+        "technik.requisite.gespraech",
+        "technik.hoeren"
       ]
     },
     {
@@ -1231,6 +1247,156 @@
       "title": "Listening: calls and notes",
       "type": "story",
       "itemIds": ["story.vorstellung.durchsagen", "story.vorstellung.notizen"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "technik.kostuem.vocab",
+      "title": "Costume and fittings",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.anprobe",
+        "vocab.technik.kostuem",
+        "vocab.technik.kostuembildner",
+        "vocab.technik.gewandmeister",
+        "vocab.technik.schneiderei",
+        "vocab.technik.ankleider",
+        "vocab.technik.masse",
+        "vocab.technik.umzug",
+        "vocab.technik.korsett",
+        "vocab.technik.reissverschluss",
+        "vocab.technik.eng",
+        "vocab.technik.weit",
+        "vocab.technik.aendern"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check whether Gewandmeister is the usual word for whoever runs a fitting, and Umzug for a quick change."
+      }
+    },
+    {
+      "id": "technik.maske.vocab",
+      "title": "In make-up",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.maske",
+        "vocab.technik.maskenbildner",
+        "vocab.technik.schminken",
+        "vocab.technik.abschminken",
+        "vocab.technik.peruecke",
+        "vocab.technik.bart",
+        "vocab.technik.mastix",
+        "vocab.technik.puder",
+        "vocab.technik.wimpern",
+        "vocab.technik.allergie"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check Mastix as the everyday word for spirit gum."
+      }
+    },
+    {
+      "id": "technik.requisite.vocab",
+      "title": "Props",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.requisit",
+        "vocab.technik.requisite",
+        "vocab.technik.requisiteur",
+        "vocab.technik.requisitentisch",
+        "vocab.technik.degen",
+        "vocab.technik.brief",
+        "vocab.technik.faecher",
+        "vocab.technik.tablett",
+        "vocab.technik.kerze",
+        "vocab.technik.zerbrechlich",
+        "vocab.technik.abgeben",
+        "vocab.technik.hinter-der-buehne"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "technik.phrasen",
+      "title": "Backstage phrases",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.technik.wann-anprobe",
+        "phrase.technik.zu-eng",
+        "phrase.technik.nicht-atmen",
+        "phrase.technik.hinknien",
+        "phrase.technik.hilfe-umzug",
+        "phrase.technik.reissverschluss-klemmt",
+        "phrase.technik.wann-maske",
+        "phrase.technik.allergisch",
+        "phrase.technik.peruecke-rutscht",
+        "phrase.technik.wo-requisitentisch",
+        "phrase.technik.mir-fehlt",
+        "phrase.technik.wo-ablegen"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "technik.kostuem.anprobe",
+      "title": "At the fitting",
+      "type": "conversation",
+      "itemIds": [
+        "conv.technik.anprobe",
+        "conv.technik.anprobe-kabine",
+        "conv.technik.anprobe-passt",
+        "conv.technik.anprobe-eng",
+        "conv.technik.anprobe-knien",
+        "conv.technik.anprobe-ende"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "technik.maske.gespraech",
+      "title": "In the make-up chair",
+      "type": "conversation",
+      "itemIds": [
+        "conv.technik.maske",
+        "conv.technik.maske-latex",
+        "conv.technik.maske-peruecke",
+        "conv.technik.maske-rutscht",
+        "conv.technik.maske-fertig"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "technik.requisite.gespraech",
+      "title": "Props with Alex",
+      "type": "conversation",
+      "itemIds": [
+        "conv.technik.alex",
+        "conv.technik.alex-brief",
+        "conv.technik.alex-degen",
+        "conv.technik.alex-zurueck",
+        "conv.technik.alex-fehlt"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check Gasse for the wings as a singer hears it backstage."
+      }
+    },
+    {
+      "id": "technik.hoeren",
+      "title": "Listening: backstage messages",
+      "type": "story",
+      "itemIds": ["story.technik.anprobe", "story.technik.maske"],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
@@ -5780,6 +5946,396 @@
         "de": ["Das war eine schöne Vorstellung"]
       },
       "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.technik.kostuem",
+      "de": "Kostüm",
+      "en": ["costume"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Kostüme"
+    },
+    {
+      "id": "vocab.technik.kostuembildner",
+      "de": "Kostümbildner",
+      "en": ["costume designer"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Kostümbildner",
+      "notes": "Designs the costumes; the workshop makes them. die Kostümbildnerin for a woman."
+    },
+    {
+      "id": "vocab.technik.gewandmeister",
+      "de": "Gewandmeister",
+      "en": ["costume cutter", "cutter", "costume supervisor"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Gewandmeister",
+      "notes": "Cuts and fits the costumes and runs your fitting. die Gewandmeisterin for a woman."
+    },
+    {
+      "id": "vocab.technik.schneiderei",
+      "de": "Schneiderei",
+      "en": ["costume workshop", "wardrobe"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Schneidereien",
+      "notes": "The house's costume workshop, often split into Damenschneiderei and Herrenschneiderei."
+    },
+    {
+      "id": "vocab.technik.ankleider",
+      "de": "Ankleider",
+      "en": ["dresser"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Ankleider",
+      "notes": "Helps you dress for the show and through quick changes. die Ankleiderin for a woman."
+    },
+    {
+      "id": "vocab.technik.masse",
+      "de": "Maße",
+      "en": ["measurements"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Plural. Maße nehmen: to take measurements."
+    },
+    {
+      "id": "vocab.technik.umzug",
+      "de": "Umzug",
+      "en": ["costume change", "change"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Umzüge",
+      "notes": "Backstage, a change of costume: ein schneller Umzug is a quick change. Elsewhere it means moving house."
+    },
+    {
+      "id": "vocab.technik.korsett",
+      "de": "Korsett",
+      "en": ["corset"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Korsetts"
+    },
+    {
+      "id": "vocab.technik.reissverschluss",
+      "de": "Reißverschluss",
+      "en": ["zip"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Reißverschlüsse"
+    },
+    {
+      "id": "vocab.technik.eng",
+      "de": "eng",
+      "en": ["tight"],
+      "partOfSpeech": "adjective",
+      "notes": "zu eng: too tight."
+    },
+    {
+      "id": "vocab.technik.weit",
+      "de": "weit",
+      "en": ["loose", "wide"],
+      "partOfSpeech": "adjective",
+      "notes": "zu weit: too loose. weiter machen: to let out."
+    },
+    {
+      "id": "vocab.technik.aendern",
+      "de": "ändern",
+      "en": ["to alter", "to change"],
+      "partOfSpeech": "verb",
+      "notes": "Das ändern wir bis Donnerstag: we'll alter that by Thursday."
+    },
+    {
+      "id": "vocab.technik.maskenbildner",
+      "de": "Maskenbildner",
+      "en": ["make-up artist", "makeup artist"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Maskenbildner",
+      "notes": "Does your make-up and looks after the wigs. die Maskenbildnerin for a woman."
+    },
+    {
+      "id": "vocab.technik.schminken",
+      "de": "schminken",
+      "en": ["to make up", "to do make-up"],
+      "partOfSpeech": "verb",
+      "notes": "Sie werden um sechs geschminkt: you'll be made up at six."
+    },
+    {
+      "id": "vocab.technik.abschminken",
+      "de": "abschminken",
+      "en": ["to take off make-up", "to remove make-up"],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Ich schminke mich ab."
+    },
+    {
+      "id": "vocab.technik.peruecke",
+      "de": "Perücke",
+      "en": ["wig"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Perücken"
+    },
+    {
+      "id": "vocab.technik.bart",
+      "de": "Bart",
+      "en": ["beard"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Bärte",
+      "notes": "Ein angeklebter Bart: a stuck-on beard."
+    },
+    {
+      "id": "vocab.technik.mastix",
+      "de": "Mastix",
+      "en": ["spirit gum"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "The glue for stuck-on beards and wigs. No plural."
+    },
+    {
+      "id": "vocab.technik.puder",
+      "de": "Puder",
+      "en": ["powder"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "Face powder. Usually no plural."
+    },
+    {
+      "id": "vocab.technik.wimpern",
+      "de": "Wimpern",
+      "en": ["eyelashes", "lashes"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Plural; one lash is die Wimper. künstliche Wimpern: false eyelashes."
+    },
+    {
+      "id": "vocab.technik.allergie",
+      "de": "Allergie",
+      "en": ["allergy"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Allergien",
+      "notes": "allergisch gegen: allergic to."
+    },
+    {
+      "id": "vocab.technik.requisite",
+      "de": "Requisite",
+      "en": ["props department", "prop room"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "The department, and the room where props are kept. No plural in this sense; one prop is das Requisit."
+    },
+    {
+      "id": "vocab.technik.requisiteur",
+      "de": "Requisiteur",
+      "en": ["props master", "props person"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Requisiteure",
+      "notes": "Said the French way. die Requisiteurin for a woman."
+    },
+    {
+      "id": "vocab.technik.requisitentisch",
+      "de": "Requisitentisch",
+      "en": ["props table"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Requisitentische",
+      "parts": [
+        {
+          "de": "Requisiten",
+          "en": "props"
+        },
+        {
+          "de": "tisch",
+          "en": "table"
+        }
+      ]
+    },
+    {
+      "id": "vocab.technik.degen",
+      "de": "Degen",
+      "en": ["rapier", "épée"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Degen",
+      "notes": "A thin duelling sword; das Schwert is a broad one."
+    },
+    {
+      "id": "vocab.technik.brief",
+      "de": "Brief",
+      "en": ["letter"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Briefe"
+    },
+    {
+      "id": "vocab.technik.faecher",
+      "de": "Fächer",
+      "en": ["fan"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Fächer",
+      "notes": "The hand-held kind."
+    },
+    {
+      "id": "vocab.technik.tablett",
+      "de": "Tablett",
+      "en": ["tray"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Tabletts"
+    },
+    {
+      "id": "vocab.technik.kerze",
+      "de": "Kerze",
+      "en": ["candle"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Kerzen",
+      "notes": "On stage often eine LED-Kerze."
+    },
+    {
+      "id": "vocab.technik.zerbrechlich",
+      "de": "zerbrechlich",
+      "en": ["fragile", "breakable"],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab.technik.abgeben",
+      "de": "abgeben",
+      "en": ["to hand in", "to hand back"],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Ich gebe den Degen nach der Szene ab."
+    },
+    {
+      "id": "vocab.technik.hinter-der-buehne",
+      "de": "hinter der Bühne",
+      "en": ["backstage"],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "phrase.technik.wann-anprobe",
+      "de": "Wann ist meine Anprobe",
+      "en": ["When is my fitting", "When's my fitting"],
+      "alternatives": {
+        "en": ["When is my costume fitting", "What time is my fitting"],
+        "de": ["Wann habe ich Anprobe"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.technik.zu-eng",
+      "de": "Das ist etwas zu eng",
+      "en": ["That's a bit too tight", "That is a bit too tight"],
+      "alternatives": {
+        "en": ["It's a bit too tight", "It is a bit too tight", "That's slightly too tight"],
+        "de": ["Das ist ein bisschen zu eng", "Es ist etwas zu eng"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.technik.nicht-atmen",
+      "de": "Darin kann ich nicht atmen",
+      "en": ["I can't breathe in this", "I cannot breathe in this"],
+      "alternatives": {
+        "en": ["I can't breathe in it", "I am not able to breathe in this"],
+        "de": ["Ich kann darin nicht atmen"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "A singer's question at a corset fitting."
+    },
+    {
+      "id": "phrase.technik.hinknien",
+      "de": "Ich muss mich darin hinknien",
+      "en": ["I have to kneel in this", "I need to kneel in this"],
+      "alternatives": {
+        "en": ["I've got to kneel in this", "I have to kneel down in this"],
+        "de": ["Darin muss ich mich hinknien"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "At a fitting, singers say what the staging needs: knien (kneel), laufen (run), liegen (lie down)."
+    },
+    {
+      "id": "phrase.technik.hilfe-umzug",
+      "de": "Ich brauche Hilfe beim Umzug",
+      "en": ["I need help with the costume change", "I need help with the change"],
+      "alternatives": {
+        "en": ["I need help with the quick change", "I need some help with the change"],
+        "de": ["Beim Umzug brauche ich Hilfe"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.technik.reissverschluss-klemmt",
+      "de": "Der Reißverschluss klemmt",
+      "en": ["The zip is stuck", "The zipper is stuck"],
+      "alternatives": {
+        "en": ["The zip's stuck", "The zip is jammed"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.technik.wann-maske",
+      "de": "Wann muss ich in die Maske",
+      "en": ["When do I need to be in make-up", "When do I have to go to make-up"],
+      "alternatives": {
+        "en": ["When do I have to be in make-up", "When do I need to go to make-up", "When do I go to make-up"],
+        "de": ["Wann soll ich in die Maske kommen"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.technik.allergisch",
+      "de": "Ich bin allergisch gegen Latex",
+      "en": ["I'm allergic to latex", "I am allergic to latex"],
+      "alternatives": {
+        "en": ["I have a latex allergy", "I've got a latex allergy"],
+        "de": ["Ich habe eine Latexallergie"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.technik.peruecke-rutscht",
+      "de": "Die Perücke rutscht",
+      "en": ["The wig is slipping", "The wig's slipping"],
+      "alternatives": {
+        "en": ["My wig is slipping", "The wig keeps slipping"],
+        "de": ["Meine Perücke rutscht"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.technik.wo-requisitentisch",
+      "de": "Wo ist der Requisitentisch",
+      "en": ["Where is the props table", "Where's the props table"],
+      "alternatives": {
+        "en": ["Where is the prop table", "Where can I find the props table"],
+        "de": ["Wo steht der Requisitentisch"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.technik.mir-fehlt",
+      "de": "Mir fehlt ein Requisit",
+      "en": ["I'm missing a prop", "I am missing a prop"],
+      "alternatives": {
+        "en": ["A prop is missing", "One of my props is missing"],
+        "de": ["Ein Requisit fehlt"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "fehlen works the other way round: mir fehlt, literally 'to me is missing'."
+    },
+    {
+      "id": "phrase.technik.wo-ablegen",
+      "de": "Wo lege ich das nach der Szene ab",
+      "en": ["Where do I put this after the scene", "Where do I leave this after the scene"],
+      "alternatives": {
+        "en": ["Where should I put this after the scene", "Where do I put it after the scene"],
+        "de": ["Wohin lege ich das nach der Szene"]
+      },
+      "partOfSpeech": "phrase"
     }
   ],
   "grammar": [
@@ -6831,6 +7387,227 @@
       "prompt": "Achtung, es geht los. Bis gleich auf der Bühne!",
       "translation": "Here we go, it's starting. See you on stage!",
       "modelAnswers": ["Bis gleich! Toi, toi, toi!", "Bis gleich auf der Bühne!"]
+    },
+    {
+      "id": "conv.technik.anprobe",
+      "speaker": "Gewandmeisterin",
+      "prompt": "Hallo, kommen Sie rein! Das ist Ihr Kostüm für den ersten Akt. Ziehen Sie es bitte einmal an.",
+      "translation": "Hello, come in! This is your costume for the first act. Please try it on.",
+      "modelAnswers": ["Gern. Wo kann ich mich umziehen?", "Danke. Soll ich die Schuhe auch anziehen?"],
+      "replies": [
+        {
+          "label": "Wo kann ich mich umziehen?",
+          "next": "conv.technik.anprobe-kabine"
+        },
+        {
+          "label": "Gern.",
+          "next": "conv.technik.anprobe-passt"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.anprobe-kabine",
+      "speaker": "Gewandmeisterin",
+      "prompt": "Gleich hier hinter dem Vorhang. Sagen Sie Bescheid, wenn Sie fertig sind.",
+      "translation": "Just here behind the curtain. Let me know when you're ready.",
+      "modelAnswers": ["Alles klar, danke.", "Danke, ich bin gleich so weit."],
+      "replies": [
+        {
+          "label": "Ich bin fertig.",
+          "next": "conv.technik.anprobe-passt"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.anprobe-passt",
+      "speaker": "Gewandmeisterin",
+      "prompt": "So, wie fühlt sich das an? Passt alles?",
+      "translation": "So, how does that feel? Does everything fit?",
+      "modelAnswers": [
+        "Die Jacke ist etwas zu eng, besonders beim Atmen.",
+        "Ja, sehr gut. Nur die Ärmel sind etwas zu lang."
+      ],
+      "replies": [
+        {
+          "label": "Das ist etwas zu eng.",
+          "next": "conv.technik.anprobe-eng"
+        },
+        {
+          "label": "Kann ich mich darin hinknien?",
+          "next": "conv.technik.anprobe-knien"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.anprobe-eng",
+      "speaker": "Gewandmeisterin",
+      "prompt": "Kein Problem, das machen wir weiter. Atmen Sie bitte einmal tief ein.",
+      "translation": "No problem, we'll let it out. Please take a deep breath.",
+      "modelAnswers": ["Ja, so ist es schon besser.", "Hier unten ist es noch ein bisschen eng."],
+      "replies": [
+        {
+          "label": "So ist es besser.",
+          "next": "conv.technik.anprobe-ende"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.anprobe-knien",
+      "speaker": "Gewandmeisterin",
+      "prompt": "Probieren Sie es ruhig aus. Im zweiten Akt liegen Sie ja am Boden.",
+      "translation": "Go ahead and try it. In the second act you're lying on the floor, after all.",
+      "modelAnswers": ["Ja, das geht gut.", "Das geht, aber an den Knien ist es sehr eng."],
+      "replies": [
+        {
+          "label": "Das geht gut.",
+          "next": "conv.technik.anprobe-ende"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.anprobe-ende",
+      "speaker": "Gewandmeisterin",
+      "prompt": "Gut. Dann ändern wir das bis Donnerstag. Die zweite Anprobe ist am Donnerstag um 14 Uhr.",
+      "translation": "Good. Then we'll alter it by Thursday. The second fitting is on Thursday at 2 pm.",
+      "modelAnswers": ["Donnerstag um 14 Uhr, das passt. Vielen Dank!", "Gut, bis Donnerstag. Danke schön!"]
+    },
+    {
+      "id": "conv.technik.maske",
+      "speaker": "Maskenbildner",
+      "prompt": "Guten Abend! Setzen Sie sich bitte. Haben Sie Allergien?",
+      "translation": "Good evening! Please have a seat. Do you have any allergies?",
+      "modelAnswers": ["Ja, ich bin allergisch gegen Latex.", "Nein, ich habe keine Allergien."],
+      "replies": [
+        {
+          "label": "Ja, gegen Latex.",
+          "next": "conv.technik.maske-latex"
+        },
+        {
+          "label": "Nein, keine.",
+          "next": "conv.technik.maske-peruecke"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.maske-latex",
+      "speaker": "Maskenbildner",
+      "prompt": "Gut, dass Sie das sagen. Dann nehme ich einen anderen Kleber.",
+      "translation": "Good that you mention it. Then I'll use a different glue.",
+      "modelAnswers": ["Danke, das ist sehr nett.", "Danke. Bei der Anprobe habe ich es auch gesagt."],
+      "replies": [
+        {
+          "label": "Danke.",
+          "next": "conv.technik.maske-peruecke"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.maske-peruecke",
+      "speaker": "Maskenbildner",
+      "prompt": "So, jetzt kommt die Perücke. Sitzt sie gut, oder drückt sie irgendwo?",
+      "translation": "Right, now the wig. Does it sit well, or is it pressing anywhere?",
+      "modelAnswers": ["Sie sitzt gut, danke.", "Hinten links drückt sie ein bisschen."],
+      "replies": [
+        {
+          "label": "Sie sitzt gut.",
+          "next": "conv.technik.maske-fertig"
+        },
+        {
+          "label": "Sie rutscht ein bisschen.",
+          "next": "conv.technik.maske-rutscht"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.maske-rutscht",
+      "speaker": "Maskenbildner",
+      "prompt": "Dann stecke ich sie noch einmal fest. Ist das jetzt besser?",
+      "translation": "Then I'll pin it again. Is that better now?",
+      "modelAnswers": ["Ja, viel besser. Danke!", "Ja, jetzt sitzt sie gut."],
+      "replies": [
+        {
+          "label": "Ja, viel besser.",
+          "next": "conv.technik.maske-fertig"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.maske-fertig",
+      "speaker": "Maskenbildner",
+      "prompt": "Fertig! Nach der Vorstellung kommen Sie bitte zum Abschminken wieder her.",
+      "translation": "Done! After the performance, please come back here to take your make-up off.",
+      "modelAnswers": ["Mache ich. Vielen Dank!", "Alles klar, bis nachher!"]
+    },
+    {
+      "id": "conv.technik.alex",
+      "speaker": "Technik",
+      "characterId": "alex",
+      "prompt": "Hallo, ich bin Alex von der Technik. Ihre Requisiten liegen hier auf dem Requisitentisch.",
+      "translation": "Hi, I'm Alex from the stage crew. Your props are here on the props table.",
+      "modelAnswers": [
+        "Hallo Alex! Wo ist mein Brief für die zweite Szene?",
+        "Danke! Wo lege ich die Requisiten nach der Szene ab?"
+      ],
+      "replies": [
+        {
+          "label": "Wo ist mein Brief?",
+          "next": "conv.technik.alex-brief"
+        },
+        {
+          "label": "Wo lege ich das danach ab?",
+          "next": "conv.technik.alex-zurueck"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.alex-brief",
+      "speaker": "Technik",
+      "characterId": "alex",
+      "prompt": "Der Brief liegt ganz links, neben dem Fächer. Den Degen bekommen Sie kurz vor dem Auftritt von der Requisiteurin.",
+      "translation": "The letter is on the far left, next to the fan. The props master gives you the rapier just before your entrance.",
+      "modelAnswers": ["Danke. Ist der Degen schwer?", "Alles klar. Und das Glas im dritten Akt?"],
+      "replies": [
+        {
+          "label": "Ist der Degen echt?",
+          "next": "conv.technik.alex-degen"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.alex-degen",
+      "speaker": "Technik",
+      "characterId": "alex",
+      "prompt": "Echt genug. Er ist aus Aluminium, aber fuchteln Sie bitte trotzdem nicht damit herum.",
+      "translation": "Real enough. It's aluminium, but please don't wave it about all the same.",
+      "modelAnswers": ["Versprochen!", "Keine Sorge, ich bin vorsichtig."],
+      "replies": [
+        {
+          "label": "Keine Sorge.",
+          "next": "conv.technik.alex-zurueck"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.alex-zurueck",
+      "speaker": "Technik",
+      "characterId": "alex",
+      "prompt": "Nach der Szene legen Sie alles wieder hier auf den Tisch. Das Glas ist zerbrechlich, also bitte nicht in der Gasse abstellen.",
+      "translation": "After the scene, put everything back here on the table. The glass is fragile, so please don't leave it in the wings.",
+      "modelAnswers": ["Alles klar, alles zurück auf den Tisch.", "Verstanden. Und wenn mir etwas fehlt?"],
+      "replies": [
+        {
+          "label": "Und wenn mir etwas fehlt?",
+          "next": "conv.technik.alex-fehlt"
+        }
+      ]
+    },
+    {
+      "id": "conv.technik.alex-fehlt",
+      "speaker": "Technik",
+      "characterId": "alex",
+      "prompt": "Dann sagen Sie es sofort der Requisite oder mir. Wir sind immer hinter der Bühne.",
+      "translation": "Then tell the props department or me straight away. We're always backstage.",
+      "modelAnswers": ["Super, danke, Alex!", "Gut zu wissen. Danke!"]
     }
   ],
   "stories": [
@@ -8192,6 +8969,145 @@
           ]
         }
       ]
+    },
+    {
+      "id": "story.technik.anprobe",
+      "title": "Eine neue Anprobe",
+      "paragraphs": [
+        "Hallo, hier ist Petra Wolf aus der Schneiderei. Ihre zweite Anprobe ist leider nicht am Donnerstag, sondern schon am Mittwoch um 15 Uhr.",
+        "Die Kostümbildnerin ist auch dabei und möchte den Umzug im zweiten Akt sehen. Ihr Ankleider zeigt Ihnen, wie das schnell geht. Wir sind im dritten Stock, Raum 312. Bis Mittwoch!"
+      ],
+      "audioId": "audio.story.technik.anprobe",
+      "glossary": {
+        "hallo": "hello",
+        "hier": "here (hier ist: this is)",
+        "ist": "is",
+        "petra": "Petra (a name)",
+        "wolf": "Wolf (a surname)",
+        "aus": "from",
+        "der": "the",
+        "schneiderei": "costume workshop",
+        "ihre": "your (formal)",
+        "zweite": "second",
+        "anprobe": "fitting",
+        "leider": "unfortunately",
+        "nicht": "not",
+        "am": "on (the)",
+        "donnerstag": "Thursday",
+        "sondern": "but (rather)",
+        "schon": "already (here: earlier)",
+        "mittwoch": "Wednesday",
+        "um": "at",
+        "uhr": "o’clock",
+        "die": "the",
+        "kostümbildnerin": "costume designer",
+        "auch": "also",
+        "dabei": "there, present",
+        "und": "and",
+        "möchte": "would like",
+        "den": "the",
+        "umzug": "costume change",
+        "im": "in the",
+        "zweiten": "second",
+        "akt": "act",
+        "sehen": "to see",
+        "ihr": "your (formal)",
+        "ankleider": "dresser",
+        "zeigt": "shows",
+        "ihnen": "you (formal)",
+        "wie": "how",
+        "das": "that, it",
+        "schnell": "quickly",
+        "geht": "goes, works",
+        "wir": "we",
+        "sind": "are",
+        "dritten": "third",
+        "stock": "floor (dritter Stock: third floor)",
+        "raum": "room",
+        "bis": "until (Bis Mittwoch: see you on Wednesday)"
+      },
+      "questions": [
+        {
+          "prompt": "On which day is your second fitting now?",
+          "kind": "short",
+          "answers": ["Wednesday", "on Wednesday", "Mittwoch"]
+        },
+        {
+          "prompt": "Which room is the costume workshop in?",
+          "kind": "short",
+          "answers": ["312", "room 312", "Raum 312"]
+        },
+        {
+          "prompt": "What does the costume designer want to see?",
+          "kind": "open",
+          "answers": ["The costume change in the second act.", "She wants to see the quick change in act two."]
+        }
+      ]
+    },
+    {
+      "id": "story.technik.maske",
+      "title": "Vor der Generalprobe",
+      "paragraphs": [
+        "Guten Morgen, hier ist Jonas aus der Maske. Heute ist die Generalprobe, und Sie sind um 17.30 Uhr bei uns in der Maske.",
+        "Bitte kommen Sie ungeschminkt und mit sauberen Haaren. Die Perücke dauert ungefähr vierzig Minuten. Nach der Probe können Sie sich bei uns abschminken. Bis später!"
+      ],
+      "audioId": "audio.story.technik.maske",
+      "glossary": {
+        "guten": "good",
+        "morgen": "morning (Guten Morgen: good morning)",
+        "hier": "here (hier ist: this is)",
+        "ist": "is",
+        "jonas": "Jonas (a name)",
+        "aus": "from",
+        "der": "the",
+        "maske": "make-up department",
+        "heute": "today",
+        "die": "the",
+        "generalprobe": "dress rehearsal",
+        "und": "and",
+        "sie": "you (formal)",
+        "sind": "are",
+        "um": "at",
+        "uhr": "o’clock",
+        "bei": "with, at (bei uns: with us)",
+        "uns": "us",
+        "in": "in",
+        "bitte": "please",
+        "kommen": "come",
+        "ungeschminkt": "without make-up",
+        "mit": "with",
+        "sauberen": "clean",
+        "haaren": "hair",
+        "perücke": "wig",
+        "dauert": "takes (time)",
+        "ungefähr": "about",
+        "vierzig": "forty",
+        "minuten": "minutes",
+        "nach": "after",
+        "probe": "rehearsal",
+        "können": "can",
+        "sich": "yourself (sich abschminken: to take off your make-up)",
+        "abschminken": "take off make-up",
+        "bis": "until (Bis später: see you later)",
+        "später": "later"
+      },
+      "questions": [
+        {
+          "prompt": "What time are you due in make-up? (use the 24-hour clock)",
+          "kind": "short",
+          "answers": ["17.30", "17:30", "1730"]
+        },
+        {
+          "prompt": "How long does the wig take, in minutes?",
+          "kind": "short",
+          "answers": ["40", "forty", "vierzig"]
+        },
+        {
+          "prompt": "How should you arrive?",
+          "kind": "open",
+          "answers": ["Without make-up and with clean hair.", "Not made up, and with my hair washed."]
+        }
+      ]
     }
   ],
   "scores": [
@@ -8529,6 +9445,18 @@
       "file": "audio/vorstellung/notizen.mp3",
       "source": "tts",
       "transcript": "Hallo zusammen, das war eine schöne Vorstellung, vielen Dank! Nur ein paar Notizen. Im zweiten Akt standen Sie nicht ganz im Licht, bitte einen Schritt weiter nach vorne. Und der Chor war beim Auftritt etwas zu spät. Jetzt noch die Applausordnung für morgen: Zuerst kommt der Chor, dann die kleinen Partien, dann der Graf und die Gräfin. Zum Schluss holen wir den Dirigenten. Wir verbeugen uns alle zusammen. Toi, toi, toi für morgen!"
+    },
+    {
+      "id": "audio.story.technik.anprobe",
+      "file": "audio/technik/anprobe.mp3",
+      "source": "tts",
+      "transcript": "Hallo, hier ist Petra Wolf aus der Schneiderei. Ihre zweite Anprobe ist leider nicht am Donnerstag, sondern schon am Mittwoch um 15 Uhr. Die Kostümbildnerin ist auch dabei und möchte den Umzug im zweiten Akt sehen. Ihr Ankleider zeigt Ihnen, wie das schnell geht. Wir sind im dritten Stock, Raum 312. Bis Mittwoch!"
+    },
+    {
+      "id": "audio.story.technik.maske",
+      "file": "audio/technik/maske.mp3",
+      "source": "tts",
+      "transcript": "Guten Morgen, hier ist Jonas aus der Maske. Heute ist die Generalprobe, und Sie sind um 17.30 Uhr bei uns in der Maske. Bitte kommen Sie ungeschminkt und mit sauberen Haaren. Die Perücke dauert ungefähr vierzig Minuten. Nach der Probe können Sie sich bei uns abschminken. Bis später!"
     }
   ]
 }
