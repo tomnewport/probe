@@ -116,17 +116,19 @@ test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, w
 
   if (testInfo.project.name === 'phone') {
     const viewport = page.viewportSize()!
-    await page.setViewportSize({ ...viewport, height: 562 })
+    await page.setViewportSize({ ...viewport, height: 480 })
     const answer = main().getByRole('textbox')
     await answer.fill('the stage door keeper')
-    await expect(main().locator('.flashcards-prompt')).toHaveText('der Bühneneingang')
+    const prompt = main().locator('.flashcards-prompt')
+    await expect(prompt).toHaveText('der Bühneneingang')
     await answer.fill('t')
     await main().getByRole('button', { name: "I don't know" }).click()
     const feedback = main().locator('.typed-answer-feedback')
-    const wordParts = main().locator('.flashcards-breakdown')
     const continueButton = main().getByRole('button', { name: 'Continue', exact: true })
     await expect(feedback).toHaveText('Answer: the stage door')
-    for (const element of [feedback, wordParts, continueButton]) {
+    await expect(prompt.locator('.word-part')).toHaveCount(2)
+    await expect(prompt).toBeFocused()
+    for (const element of [feedback, prompt, continueButton]) {
       await expect.poll(() => uncovered(element), { message: `${element} is clear of the tab bar` }).toBe(true)
     }
     await page.setViewportSize(viewport)

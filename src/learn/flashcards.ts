@@ -10,6 +10,7 @@ import type { Attempt } from '../learner/repository'
 import { renderConversation, type ConversationAnswer, type ConversationOptions } from './conversation'
 import { germanForm } from './german-form'
 import { renderGermanWord } from './word-breakdown'
+import { renderWordInfo, renderWordInfoDisclosure } from './word-info'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from './first-exposure'
 import type { VariationCard } from './pattern-variation'
 import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
@@ -31,8 +32,8 @@ export interface Flashcard {
   /** Language of the prompt and of the expected answer. */
   promptLang: 'de' | 'en'
   answerLang: 'de' | 'en'
-  /** Annotated German word, available to explain the scored answer. */
-  compound?: VocabItem
+  /** Optional word-parts or information card for the scored answer. */
+  reference?: VocabItem
 }
 
 /** The review card id for an item asked in one direction, e.g. `vocab.pfoertner:de-en`. */
@@ -59,7 +60,7 @@ export function buildCards(items: readonly VocabItem[]): Flashcard[] {
       accepted: deEnAnswers(item),
       promptLang: 'de',
       answerLang: 'en',
-      ...(item.parts ? { compound: item } : {}),
+      ...(item.parts || item.wordInfo ? { reference: item } : {}),
     }),
   )
   const enDe = items.map(
@@ -72,7 +73,7 @@ export function buildCards(items: readonly VocabItem[]): Flashcard[] {
       accepted: vocabAnswers(item, 'de'),
       promptLang: 'en',
       answerLang: 'de',
-      ...(item.parts ? { compound: item } : {}),
+      ...(item.parts || item.wordInfo ? { reference: item } : {}),
     }),
   )
   return [...deEn, ...enDe]
@@ -95,8 +96,8 @@ export interface IntroCard {
   options: readonly string[]
   /** The item's first English meaning. */
   answer: string
-  /** Annotated German word, available to explain the scored choice. */
-  compound?: VocabItem
+  /** Optional word-parts or information card for the new term. */
+  reference?: VocabItem
 }
 
 /** Any card in a lesson. */
@@ -168,7 +169,7 @@ export function buildIntroCards(items: readonly VocabItem[], opts: IntroOptions 
       audioId: item.audioId,
       options: shuffle([item.en[0], ...wrong], random),
       answer: item.en[0],
-      ...(item.parts ? { compound: item } : {}),
+      ...(item.parts || item.wordInfo ? { reference: item } : {}),
     }
   })
 }
@@ -301,8 +302,8 @@ export interface FlashcardLesson {
 
 /**
  * Renders a typed-flashcard lesson into `container`. A miss reveals the correct answer and
- * queues the card again after Continue or Enter. A compound with annotated parts pauses
- * after any grade so the learner can explore those parts. Other correct answers advance.
+ * queues the card again after Continue or Enter. A card with word parts or a reference
+ * pauses after scoring so the learner can read it. Other correct answers advance.
  */
 export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLessonOptions): FlashcardLesson {
   const queue = new FlashcardQueue<SessionCard>(
@@ -411,7 +412,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       lang: current.answerLang,
       matcher: opts.matcher,
       now: opts.now,
-      onResult: (result) => onResult(current, result, current.answerLang),
+      onResult: (result) => onResult(current, result, current.answerLang, current.direction === 'de-en' ? prompt : field.feedback),
     })
     // So a screen reader announces the word being asked when focus lands on the field.
     field.input.setAttribute('aria-describedby', prompt.id)
@@ -489,11 +490,14 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
   }
 
   /** Scoring is recorded immediately. A reveal gives the learner time to read before advancing. */
-  function onResult(current: SessionCard, result: TypedAnswerResult, answerLang: string) {
+  function onResult(current: SessionCard, result: TypedAnswerResult, answerLang: string, wordDisplay?: HTMLElement) {
     opts.onAnswer?.({ card: current, result })
     const correct = result.outcome === 'correct'
-    const compound = current.kind === 'intro' || current.kind === 'typed' ? current.compound : undefined
-    if (correct && !compound) {
+    const reference = current.kind === 'intro' || current.kind === 'typed' ? current.reference : undefined
+    const hasParts = !!reference?.parts
+    // First exposure already offers the information by the prompt.
+    const info = current.kind === 'typed' ? reference?.wordInfo : undefined
+    if (correct && !hasParts && !info) {
       // Consecutive correct cards announce distinct text after the field is replaced.
       const answer = document.createElement('span')
       answer.lang = answerLang
@@ -513,25 +517,61 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       if (pendingGrade !== undefined) next(pendingGrade)
     })
 
-    if (compound) {
+    let focus: HTMLElement | undefined
+    if (reference?.parts && wordDisplay) {
       reveal = new AbortController()
-      const breakdown = document.createElement('p')
-      breakdown.className = 'flashcards-breakdown'
-      breakdown.tabIndex = -1
-      breakdown.append('Word parts: ', renderGermanWord(document, compound, undefined, reveal.signal))
-      card.append(breakdown, cont)
-      breakdown.focus({ preventScroll: true })
-      // Scrolling only to the word parts can leave Continue below the visible area.
-      cont.scrollIntoView({ block: 'nearest' })
-    } else {
-      card.append(cont)
-      if (current.kind === 'intro') cont.focus()
+      const word = renderGermanWord(document, reference, undefined, reveal.signal)
+      if (answerLang === 'en') {
+        wordDisplay.replaceChildren(word)
+      } else {
+        const answer = wordDisplay.querySelector('strong') ?? document.createElement('strong')
+        answer.lang = 'de'
+        if (result.answer === germanForm(reference)) answer.replaceChildren(word)
+        else answer.replaceChildren(result.answer, ' · ', word)
+        if (correct) wordDisplay.append(' ', answer)
+      }
+      wordDisplay.tabIndex = -1
+      focus = wordDisplay
     }
+    if (reference && info) {
+      const disclosure = renderWordInfoDisclosure(document, germanForm(reference), info)
+      card.append(disclosure)
+      // Tab reaches the info button. Enter on the group still advances the scored card.
+      disclosure.tabIndex = -1
+      focus ??= disclosure
+    }
+    card.append(cont)
+    if (current.kind === 'intro') focus ??= cont
+    focus?.focus({ preventScroll: hasParts })
+    // Keep the inline word parts focused and clear the bottom tab bar for Continue.
+    if (hasParts) cont.scrollIntoView({ block: 'nearest' })
+  }
+
+  /** Introduce a new term before starting its first-exposure choice or its timer. */
+  function showIntro(current: IntroCard) {
+    delete card.dataset.direction
+    const info = current.reference?.wordInfo
+    if (!info) {
+      showIntroQuestion(current)
+      return
+    }
+
+    const panel = renderWordInfo(document, current.prompt, info)
+    panel.tabIndex = -1
+    const start = document.createElement('button')
+    start.type = 'button'
+    start.className = 'flashcards-continue'
+    start.textContent = 'Continue'
+    start.addEventListener('click', () => {
+      card.replaceChildren()
+      showIntroQuestion(current)
+    }, { once: true })
+    card.append(panel, start)
+    panel.focus()
   }
 
   /** First exposure: the German with audio, and a choice of English meanings. */
-  function showIntro(current: IntroCard) {
-    delete card.dataset.direction
+  function showIntroQuestion(current: IntroCard) {
     const heading = document.createElement('p')
     heading.className = 'flashcards-direction'
     heading.textContent = 'New word'
@@ -542,7 +582,11 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     listen.className = 'flashcards-listen'
     listen.textContent = 'Listen again'
     listen.addEventListener('click', () => playAudio(word))
-    card.append(heading, prompt, listen, ...slot())
+    card.append(heading, prompt)
+    if (current.reference?.wordInfo) {
+      card.append(renderWordInfoDisclosure(document, current.prompt, current.reference.wordInfo))
+    }
+    card.append(listen, ...slot())
 
     const choice = renderMultipleChoice(card, {
       options: current.options,
@@ -550,7 +594,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       label: 'Choose the English',
       lang: 'en',
       now: opts.now,
-      onResult: (result) => onResult(current, result, 'en'),
+      onResult: (result) => onResult(current, result, 'en', prompt),
     })
     choice.root.setAttribute('aria-describedby', prompt.id)
     choice.buttons[0]?.focus()

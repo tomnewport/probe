@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "tracks": [
     {
       "id": "ankommen",
@@ -1498,7 +1498,11 @@
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Dispos",
-      "notes": "Short for Disposition: who is called when and where. The Tagesdispo for the next day usually goes up in the afternoon."
+      "notes": "Short for Disposition: who is called when and where. The Tagesdispo for the next day usually goes up in the afternoon.",
+      "wordInfo": {
+        "explanation": "The theatre’s daily call schedule. It tells you who is needed, when, where, and for what. Look here for the current details of your own call.",
+        "fact": "Dispo is short for Disposition. The daily sheet may also be called the Tagesdispo."
+      }
     },
     {
       "id": "vocab.probenplan",
@@ -1581,7 +1585,11 @@
       "en": ["artistic administration office", "KBB"],
       "partOfSpeech": "noun",
       "article": "das",
-      "notes": "Künstlerisches Betriebsbüro: plans rehearsals, publishes the Dispo, and handles guests' contracts, accommodation and sick calls."
+      "notes": "Künstlerisches Betriebsbüro: plans rehearsals, publishes the Dispo, and handles guests' contracts, accommodation and sick calls.",
+      "wordInfo": {
+        "explanation": "The Künstlerisches Betriebsbüro coordinates rehearsals and performances. For a visiting singer, it’s a point of contact for calls, changes to the schedule and practical arrangements.",
+        "fact": "The office that puts the daily schedule together is often the same one you call if you’re ill."
+      }
     },
     {
       "id": "vocab.gast",
@@ -1990,7 +1998,11 @@
       "article": "die",
       "plural": "Sitzproben",
       "notes": "Singers and orchestra together for the first time, seated, without staging.",
-      "parts": [{ "de": "Sitz", "en": "sitting" }, { "de": "probe", "en": "rehearsal" }]
+      "parts": [{ "de": "Sitz", "en": "sitting" }, { "de": "probe", "en": "rehearsal" }],
+      "wordInfo": {
+        "explanation": "A music rehearsal in which the singers and orchestra work together without staging. It’s a chance to hear how the voices, instruments and conductor fit together.",
+        "fact": "The name means ‘seated rehearsal’. In English-speaking opera houses, you may hear the German term too."
+      }
     },
     {
       "id": "vocab.klavierhauptprobe",
@@ -2000,7 +2012,11 @@
       "article": "die",
       "plural": "Klavierhauptproben",
       "notes": "KHP on the Dispo: a run on stage in costume and make-up, with piano instead of the orchestra.",
-      "parts": [{ "de": "Klavier", "en": "piano" }, { "de": "haupt", "en": "main" }, { "de": "probe", "en": "rehearsal" }]
+      "parts": [{ "de": "Klavier", "en": "piano" }, { "de": "haupt", "en": "main" }, { "de": "probe", "en": "rehearsal" }],
+      "wordInfo": {
+        "explanation": "A stage run in which the piano stands in for the orchestra, so the company can work through the production on stage with costumes and make-up.",
+        "fact": "In Probe’s rehearsal schedules, it’s abbreviated KHP. Check the house’s own abbreviations when you read a call sheet."
+      }
     },
     {
       "id": "vocab.buehnenorchesterprobe",
@@ -2010,7 +2026,11 @@
       "article": "die",
       "plural": "Bühnenorchesterproben",
       "notes": "BO on the Dispo: the first rehearsals on stage with the orchestra in the pit.",
-      "parts": [{ "de": "Bühnen", "en": "stage" }, { "de": "orchester", "en": "orchestra" }, { "de": "probe", "en": "rehearsal" }]
+      "parts": [{ "de": "Bühnen", "en": "stage" }, { "de": "orchester", "en": "orchestra" }, { "de": "probe", "en": "rehearsal" }],
+      "wordInfo": {
+        "explanation": "A rehearsal that brings together the staged action and the live orchestra. Singers rehearse their moves while coordinating with the conductor and pit.",
+        "fact": "Look for BO in the schedule. It’s distinct from a Sitzprobe, which concentrates on the music without staging."
+      }
     },
     {
       "id": "vocab.orchesterhauptprobe",
@@ -2020,7 +2040,11 @@
       "article": "die",
       "plural": "Orchesterhauptproben",
       "notes": "OHP on the Dispo: a run with orchestra, costume, make-up and lighting before the GP. Many houses write just HP (Hauptprobe).",
-      "parts": [{ "de": "Orchester", "en": "orchestra" }, { "de": "haupt", "en": "main" }, { "de": "probe", "en": "rehearsal" }]
+      "parts": [{ "de": "Orchester", "en": "orchestra" }, { "de": "haupt", "en": "main" }, { "de": "probe", "en": "rehearsal" }],
+      "wordInfo": {
+        "explanation": "A dress run with the orchestra as well as the production’s costumes, make-up and lighting. It comes in the final stage of rehearsals, before the Generalprobe.",
+        "fact": "The abbreviation you’ll see in Probe is OHP. A house may use HP or HPO for a Hauptprobe with orchestra."
+      }
     },
     {
       "id": "vocab.generalprobe",
@@ -3796,7 +3820,11 @@
       "partOfSpeech": "noun",
       "article": "das",
       "plural": "Fächer",
-      "notes": "The category of roles a singer is cast in, e.g. jugendlich-dramatischer Sopran."
+      "notes": "The category of roles a singer is cast in, e.g. jugendlich-dramatischer Sopran.",
+      "wordInfo": {
+        "explanation": "A casting category for a singer and the roles that suit their voice. It is more specific than soprano, tenor or baritone alone.",
+        "fact": "The everyday German word also means a subject or speciality. In opera, asking about someone’s Fach is asking what kind of roles they sing."
+      }
     },
     {
       "id": "vocab.wagner.heldentenor",
@@ -3809,7 +3837,11 @@
       "article": "der",
       "plural": "Heldentenöre",
       "notes": "Siegfried, Tristan.",
-      "parts": [{ "de": "Helden", "en": "hero" }, { "de": "tenor", "en": "tenor" }]
+      "parts": [{ "de": "Helden", "en": "hero" }, { "de": "tenor", "en": "tenor" }],
+      "wordInfo": {
+        "explanation": "A tenor Fach for demanding dramatic roles that ask for vocal weight and stamina. ‘Heroic tenor’ is a useful gloss, and English speakers often use Heldentenor itself.",
+        "fact": "The title roles in Wagner’s Siegfried and Tristan und Isolde are examples."
+      }
     },
     {
       "id": "vocab.wagner.hochdramatische",
@@ -3821,7 +3853,11 @@
       "article": "die",
       "plural": "Hochdramatischen",
       "notes": "Short for hochdramatischer Sopran: Brünnhilde, Isolde. Declines like an adjective: eine Hochdramatische.",
-      "parts": [{ "de": "Hoch", "en": "high" }, { "de": "dramatische", "en": "dramatic (soprano)" }]
+      "parts": [{ "de": "Hoch", "en": "high" }, { "de": "dramatische", "en": "dramatic (soprano)" }],
+      "wordInfo": {
+        "explanation": "Shorthand for a singer in the hochdramatischer Sopran Fach. It refers to the soprano category used for some of the weightiest dramatic roles.",
+        "fact": "Brünnhilde and Isolde are examples. The word behaves like an adjective: eine Hochdramatische, die Hochdramatische."
+      }
     },
     {
       "id": "vocab.wagner.jugendlich-dramatische",
@@ -3870,7 +3906,11 @@
       "partOfSpeech": "noun",
       "article": "der",
       "notes": "An alto Fach for character and comic roles, where acting matters as much as the voice. Plural rarely used.",
-      "parts": [{ "de": "Spiel", "en": "acting" }, { "de": "alt", "en": "alto" }]
+      "parts": [{ "de": "Spiel", "en": "acting" }, { "de": "alt", "en": "alto" }],
+      "wordInfo": {
+        "explanation": "An alto Fach for character roles where acting and characterisation are part of the casting. ‘Character alto’ gives the general idea.",
+        "fact": "The Spiel in the name points to acting or playing a role."
+      }
     },
     {
       "id": "phrase.wagner.welches-fach",
@@ -4661,7 +4701,11 @@
       "partOfSpeech": "noun",
       "article": "der",
       "plural": "Intendanten",
-      "notes": "Runs the whole theatre, often across opera, drama and ballet. die Intendantin for a woman."
+      "notes": "Runs the whole theatre, often across opera, drama and ballet. die Intendantin for a woman.",
+      "wordInfo": {
+        "explanation": "The person who leads the theatre as an institution. In a theatre with several companies, the remit can extend across opera, spoken drama and ballet.",
+        "fact": "The Operndirektor runs the opera department. An Intendant’s brief can cover the whole house."
+      }
     },
     {
       "id": "vocab.vorsingen.operndirektor",
@@ -5645,7 +5689,11 @@
           "de": "spielleiter",
           "en": "director"
         }
-      ]
+      ],
+      "wordInfo": {
+        "explanation": "The person who looks after an existing production during its run. They watch performances and give notes to keep the staging in shape.",
+        "fact": "One of their jobs can be setting the Applausordnung, the order in which the cast comes out to bow."
+      }
     },
     {
       "id": "vocab.vorstellung.applaus",

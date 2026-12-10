@@ -113,8 +113,7 @@ describe('renderTypedAnswer', () => {
     expect(status?.textContent).toBe('Answer: die Probe')
     expect(status?.querySelector('strong')?.lang).toBe('de')
     expect(input.readOnly).toBe(true)
-    expect(dontKnow.getAttribute('aria-disabled')).toBe('true')
-    expect(dontKnow.disabled).toBe(false)
+    expect(dontKnow.hidden).toBe(true)
     // Typing the revealed answer afterwards does not count as correct.
     input.value = 'die Probe'
     input.dispatchEvent(new Event('input'))
