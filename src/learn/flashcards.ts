@@ -542,7 +542,9 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     }
     card.append(cont)
     if (current.kind === 'intro') focus ??= cont
-    focus?.focus()
+    focus?.focus({ preventScroll: hasParts })
+    // Keep the inline word parts focused and clear the bottom tab bar for Continue.
+    if (hasParts) cont.scrollIntoView({ block: 'nearest' })
   }
 
   /** Introduce a new term before starting its first-exposure choice or its timer. */

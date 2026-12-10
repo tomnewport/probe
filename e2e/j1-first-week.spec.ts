@@ -98,7 +98,7 @@ test('2. #133 #110 Start on the Learn card opens the lesson: a short scene, then
   await expect(main().getByRole('group', { name: 'Choose the English' })).toBeVisible()
 })
 
-test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, with a character reward', async () => {
+test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, with a character reward', async ({}, testInfo) => {
   // The lesson's host character teaches on a "New word" card: decorative, low on the right,
   // above the options and never over them.
   const reaction = main().locator('.flashcards-card .reaction-slot .character-reaction')
@@ -113,6 +113,26 @@ test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, w
   await expectPromptClearOfCharacter()
   await toFirstTypedCard(main())
   await expectPromptClearOfCharacter()
+
+  if (testInfo.project.name === 'phone') {
+    const viewport = page.viewportSize()!
+    await page.setViewportSize({ ...viewport, height: 480 })
+    const answer = main().getByRole('textbox')
+    await answer.fill('the stage door keeper')
+    const prompt = main().locator('.flashcards-prompt')
+    await expect(prompt).toHaveText('der Bühneneingang')
+    await answer.fill('t')
+    await main().getByRole('button', { name: "I don't know" }).click()
+    const feedback = main().locator('.typed-answer-feedback')
+    const continueButton = main().getByRole('button', { name: 'Continue', exact: true })
+    await expect(feedback).toHaveText('Answer: the stage door')
+    await expect(prompt.locator('.word-part')).toHaveCount(2)
+    await expect(prompt).toBeFocused()
+    for (const element of [feedback, prompt, continueButton]) {
+      await expect.poll(() => uncovered(element), { message: `${element} is clear of the tab bar` }).toBe(true)
+    }
+    await page.setViewportSize(viewport)
+  }
 
   await playLesson(main())
   const checkpoint = main()
