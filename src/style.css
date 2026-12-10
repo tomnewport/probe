@@ -741,6 +741,18 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .speed-table td { padding: 0.25rem 0.75rem 0.25rem 0; text-align: start; border-bottom: 1px solid var(--line); }
 .speed-table td { font-variant-numeric: tabular-nums; }
 
+/* Module pictures: only completed modules load their cached character reward image. */
+.module-pictures { margin-block: 1rem 2rem; }
+.module-picture-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.module-picture { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); }
+.module-picture h3, .module-picture h4 { margin: 0 0 0.75rem; font-size: 1.125rem; }
+.module-picture-art { display: flex; align-items: center; justify-content: center; min-height: 10rem; padding: 1rem; border-radius: 0.5rem; background: var(--soft); text-align: center; color: var(--muted); }
+.module-picture-art img { display: block; height: 12rem; max-width: 100%; object-fit: contain; }
+.module-picture-status { margin: 0.75rem 0 0; font-size: 0.875rem; }
+.module-picture[data-unlocked='true'] { border-color: var(--green); }
+.module-picture[data-unlocked='true'] .module-picture-status { color: var(--green); font-weight: 700; }
+.checkpoint .module-pictures { margin-block: 0; }
+
 /* Checkpoint (after a lesson). The entrance animation is skipped under reduced motion. */
 .checkpoint { display: flex; flex-direction: column; gap: 1rem; animation: checkpoint-in 400ms ease-out; }
 .checkpoint h2 { margin: 0.5rem 0 0; }

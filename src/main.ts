@@ -107,8 +107,8 @@ const reviews = mountReviews({ root: $('reviews'), content, repo, base, recorder
 // Phrasebook: every vocab item, searchable by German or English, with audio and "Add to review".
 const phrasebook = mountPhrasebook({ root: $('phrasebook'), content, repo, base })
 
-// Progress: the speed metric, worked out from the attempts stored on the device.
-const progress = mountProgress({ root: $('progress'), repo })
+// Progress: earned module pictures and the speed metric, from the learner's stored progress.
+const progress = mountProgress({ root: $('progress'), repo, content, cast, base })
 
 // Speed: the Speed drills and the minigames, reading the same content bundle. Reached from
 // Today. Drill answers are stored as attempts, so they show on Progress.

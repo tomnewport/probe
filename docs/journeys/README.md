@@ -15,7 +15,7 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | [J1](j1-first-week.md) | **MVP.** A new singer's first session and next day: a lesson from Today, the checkpoint, a Speed drill, offline, and the next day's reviews | Spec and test. Step 9 is checked by unit tests (#124) |
 | J2 | Moving phones: export progress, import it on a new device, carry on where they left off | Stub |
 | J3 | Before a rehearsal: download a track's audio pack on Wi-Fi, then practise it in airplane mode with audio | Stub |
-| J4 | Finishing a track: the last lesson of Ankommen, the track at 100% in the Syllabus, and the next track offered | Stub |
+| [J4](j4-module-picture.md) | Finishing Ankommen: the last lesson, an unlocked module picture, the next track offered, and the picture collection offline | Spec and test |
 | [J5](j5-course-week.md) | A course week with days skipped: the 5-day plan of daily goals alternating lessons and listening drills, retros of days practised, and re-planning with no penalty | Spec and test. Reviews building up over the week not yet covered |
 | [J6](j6-phrasebook-lookup.md) | Looking a word up mid-rehearsal: Phrasebook search and a compound's word breakdown; then hear it, add it to reviews, see it come due | Spec and test for search and word breakdowns. Hearing, adding to reviews and coming due not yet covered |
 | J7 | Score drill: Find the place on an excerpt, at phone size, with keyboard only | Stub |

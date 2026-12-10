@@ -343,6 +343,12 @@ It enters with a short animation (skipped under `prefers-reduced-motion`) and pl
 - Fallbacks: the chosen scene (cached, or streamed online); offline and uncached, or if it can't play, the precached fallback scene; then one of the scene's characters' `reward` still from #108 with a two-second CSS motion (lift, nod, tilt or bounce, after the "Reward animation direction" in their sheet; no motion under reduced motion); if no image loads, the card is removed and the checkpoint looks as before.
 - Spoken reward lines are optional: a spoken line (`lines`) with `"reward": true` and a `characterId` may play when that character is in the scene, in their voice (a generated clip, else speech synthesis) through `createRewards(feedback, { play, enabled })`. It follows the Sound toggle, plays alongside the chord and pulse, and stops when the card is tapped or the learner leaves. The scenes themselves are silent.
 
+**Module pictures (#59).** Finishing every playable lesson in a module unlocks its picture at the checkpoint, with a link to the collection on Progress. Ankommen uses Karl, Probe uses Maestra Vera, Grammatik uses Toni and Wagner uses Nico, using the existing web-sized reward poses. The picture replaces the ordinary lesson scene when its artwork is available; replaying a completed lesson does not award it again.
+
+- Unlocks are stored as `module-picture.<track id>` settings, so they survive reloads, content additions and progress export/import. Already-completed modules receive their pictures when Progress is opened.
+- The collection shows earned pictures and locked placeholders with the lesson count. Locked modules never request images. Pictures keep the existing on-demand `probe-images` cache; missing or uncached images leave the completion text and navigation usable.
+- Journey: [J4](docs/journeys/j4-module-picture.md), including the last Ankommen lesson, its picture, the next track and the collection offline.
+
 ## Haptics and sound
 
 All vibration and short sounds go through the `Feedback` helper in `src/feedback/feedback.ts`, never `navigator.vibrate` or Web Audio directly. `feedback.vibrate(pattern)` uses the Vibration API and `feedback.sound({ frequencies, seconds })` plays soft sine tones through Web Audio. Each is a silent no-op when its toggle is off or the browser lacks the API (iOS Safari has no Vibration API), and never throws.
