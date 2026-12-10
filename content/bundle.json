@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "tracks": [
     {
       "id": "ankommen",
@@ -1017,42 +1017,133 @@
       "id": "phrase.neu-hier",
       "de": "Ich bin neu hier",
       "en": ["I'm new here", "I am new here"],
+      "alternatives": {
+        "en": [
+          "I'm a newcomer here",
+          "I'm new to this place",
+          "I'm new around here"
+        ],
+        "de": [
+          "Ich bin hier neu",
+          "Ich bin neu an diesem Ort"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.um-zehn-probe",
       "de": "Ich habe um zehn Probe",
       "en": ["I have a rehearsal at ten", "I've got a rehearsal at ten", "I have rehearsal at ten"],
+      "alternatives": {
+        "en": [
+          "I'm rehearsing at ten",
+          "I've got rehearsal at ten",
+          "My rehearsal is at ten",
+          "I'm at rehearsal at ten",
+          "I'm in rehearsal at ten",
+          "I have a rehearsal scheduled for ten"
+        ],
+        "de": [
+          "Um zehn habe ich Probe",
+          "Ich habe um zehn eine Probe",
+          "Um zehn bin ich bei der Probe",
+          "Ich bin um zehn bei der Probe",
+          "Meine Probe ist um zehn",
+          "Um zehn bin ich bei einer Probe",
+          "Ich habe um zehn meine Probe"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wo-ist-das-kbb",
       "de": "Wo ist das KBB",
       "en": ["Where is the KBB", "Where's the KBB"],
+      "alternatives": {
+        "en": [
+          "Where can I find the KBB",
+          "Where can I find KBB",
+          "Whereabouts is the KBB"
+        ],
+        "de": [
+          "Wo finde ich das KBB",
+          "Wo befindet sich das KBB",
+          "Wo liegt das KBB"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wo-probebuehne",
       "de": "Wo finde ich die Probebühne",
       "en": ["Where can I find the rehearsal stage", "Where do I find the rehearsal stage"],
+      "alternatives": {
+        "en": [
+          "Where is the rehearsal stage",
+          "Whereabouts is the rehearsal stage"
+        ],
+        "de": [
+          "Wo befindet sich die Probebühne",
+          "Wo liegt die Probebühne",
+          "Wo ist die Bühne für die Proben"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wo-garderobe",
       "de": "Wo ist meine Garderobe",
       "en": ["Where is my dressing room", "Where's my dressing room"],
+      "alternatives": {
+        "en": [
+          "Where can I find my dressing room",
+          "Whereabouts is my dressing room"
+        ],
+        "de": [
+          "Wo finde ich meine Garderobe",
+          "Wo befindet sich meine Garderobe",
+          "Wo liegt meine Garderobe"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.ausweis-abholen",
       "de": "Kann ich meinen Ausweis abholen",
       "en": ["Can I collect my pass", "Can I pick up my pass"],
+      "alternatives": {
+        "en": [
+          "May I collect my pass",
+          "May I pick up my pass",
+          "Could I collect my pass",
+          "Could I pick up my pass"
+        ],
+        "de": [
+          "Darf ich meinen Ausweis abholen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.dispo-raus",
       "de": "Ist die Dispo für morgen schon raus",
       "en": ["Is tomorrow's schedule out yet", "Is the schedule for tomorrow out yet"],
+      "alternatives": {
+        "en": [
+          "Has tomorrow's schedule been published yet",
+          "Is the schedule for tomorrow available yet",
+          "Has the call sheet for tomorrow gone out yet",
+          "Has tomorrow's schedule come out yet",
+          "Has the schedule for tomorrow been released yet",
+          "Is tomorrow's plan out yet"
+        ],
+        "de": [
+          "Ist die Dispo für morgen schon veröffentlicht",
+          "Ist der Plan für morgen schon raus",
+          "Ist der Tagesplan für morgen schon draußen",
+          "Ist der Plan für morgen schon veröffentlicht"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "raus (heraus) is everyday speech for published."
     },
@@ -1060,36 +1151,165 @@
       "id": "phrase.bin-ich-eingeteilt",
       "de": "Bin ich morgen eingeteilt",
       "en": ["Am I called tomorrow", "Am I scheduled tomorrow"],
+      "alternatives": {
+        "en": [
+          "Am I on the schedule tomorrow",
+          "Have I been scheduled for tomorrow",
+          "Am I rostered tomorrow",
+          "Am I on tomorrow",
+          "Do I have a call tomorrow",
+          "Am I down to work tomorrow",
+          "Have I been assigned for tomorrow",
+          "Am I scheduled to work tomorrow"
+        ],
+        "de": [
+          "Bin ich für morgen eingeteilt",
+          "Stehe ich morgen auf dem Plan",
+          "Habe ich morgen einen Einsatz",
+          "Bin ich morgen auf dem Plan",
+          "Bin ich morgen eingeplant",
+          "Bin ich morgen zum Dienst eingeteilt"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wann-probe-morgen",
       "de": "Wann fängt die Probe morgen an",
       "en": ["When does the rehearsal start tomorrow", "When does tomorrow's rehearsal start"],
+      "alternatives": {
+        "en": [
+          "What time does rehearsal start tomorrow",
+          "When is rehearsal starting tomorrow",
+          "At what time does tomorrow's rehearsal begin",
+          "When does rehearsal begin tomorrow",
+          "What time is rehearsal tomorrow",
+          "When does tomorrow's rehearsal get underway",
+          "When will rehearsal start tomorrow",
+          "At what time does rehearsal start tomorrow"
+        ],
+        "de": [
+          "Um wie viel Uhr beginnt die Probe morgen",
+          "Wann beginnt morgen die Probe",
+          "Wann geht die Probe morgen los",
+          "Wann geht morgen die Probe los",
+          "Wann ist morgen Probenbeginn",
+          "Zu welcher Uhrzeit beginnt morgen die Probe",
+          "Wann geht es morgen mit der Probe los",
+          "Um wie viel Uhr startet die Probe morgen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wegen-probe-anrufen",
       "de": "Ich rufe wegen der Probe morgen an",
       "en": ["I'm calling about tomorrow's rehearsal", "I am calling about tomorrow's rehearsal", "I'm calling about the rehearsal tomorrow"],
+      "alternatives": {
+        "en": [
+          "I'm calling regarding tomorrow's rehearsal",
+          "I'm phoning about tomorrow's rehearsal",
+          "I'm calling about the rehearsal scheduled for tomorrow",
+          "I am calling about the rehearsal tomorrow",
+          "I'm calling in connection with tomorrow's rehearsal",
+          "I'm calling about the rehearsal that's on tomorrow",
+          "I'm ringing about tomorrow's rehearsal",
+          "I'm calling concerning the rehearsal tomorrow"
+        ],
+        "de": [
+          "Ich rufe wegen der morgigen Probe an",
+          "Ich telefoniere wegen der Probe morgen",
+          "Ich melde mich telefonisch wegen der Probe morgen",
+          "Ich rufe wegen der Probe für morgen an",
+          "Ich rufe an wegen der morgigen Probe",
+          "Ich telefoniere wegen der morgigen Probe",
+          "Ich melde mich wegen der Probe morgen telefonisch",
+          "Ich rufe wegen der für morgen angesetzten Probe an"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.krankmelden",
       "de": "Ich muss mich leider krankmelden",
       "en": ["I'm afraid I have to call in sick", "Unfortunately I have to call in sick", "I have to call in sick"],
+      "alternatives": {
+        "en": [
+          "I'm sorry, but I have to call in sick",
+          "I unfortunately need to call in sick",
+          "Sadly, I have to report that I'm ill",
+          "I must unfortunately call in sick",
+          "Unfortunately, I need to call in sick",
+          "I'm sorry, I have to call in sick",
+          "I'm afraid I need to report sick",
+          "I have to report sick, unfortunately",
+          "I'm sorry to say I have to call in sick",
+          "Unfortunately, I have to report that I'm sick"
+        ],
+        "de": [
+          "Ich muss mich leider krank melden",
+          "Leider muss ich mich krankmelden",
+          "Es tut mir leid, ich muss mich krankmelden",
+          "Leider muss ich mich krank melden",
+          "Leider muss ich mich als krank melden",
+          "Ich muss leider Bescheid geben, dass ich krank bin",
+          "Es tut mir leid, ich muss mich krank melden"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.zurueckrufen",
       "de": "Könnten Sie mich bitte zurückrufen",
       "en": ["Could you call me back, please", "Could you please call me back", "Could you call me back please"],
+      "alternatives": {
+        "en": [
+          "Would you please call me back",
+          "Could you return my call, please",
+          "Would you mind calling me back, please",
+          "Would you call me back, please",
+          "Could you give me a call back, please",
+          "Could you please return my call",
+          "Would you be able to call me back, please",
+          "Would you please return my call",
+          "Would you kindly call me back"
+        ],
+        "de": [
+          "Würden Sie mich bitte zurückrufen",
+          "Wären Sie so freundlich, mich zurückzurufen",
+          "Könnten Sie mich zurückrufen, bitte",
+          "Wären Sie so nett, mich zurückzurufen",
+          "Dürfte ich Sie bitten, mich zurückzurufen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wiederholen",
       "de": "Könnten Sie das bitte wiederholen",
       "en": ["Could you repeat that, please", "Could you please repeat that", "Could you repeat that please"],
+      "alternatives": {
+        "en": [
+          "Would you repeat that, please",
+          "Could you say that again, please",
+          "Would you mind repeating that, please",
+          "Could you repeat that for me, please",
+          "Would you say that again, please",
+          "Could you repeat it, please",
+          "Would you mind saying that again, please",
+          "Could you please say that once more",
+          "Would you repeat that once more, please"
+        ],
+        "de": [
+          "Würden Sie das bitte wiederholen",
+          "Könnten Sie das bitte noch einmal sagen",
+          "Wären Sie so freundlich, das zu wiederholen",
+          "Würden Sie das bitte noch einmal sagen",
+          "Wären Sie so freundlich, das noch einmal zu sagen",
+          "Könnten Sie das bitte nochmals sagen",
+          "Dürfte ich Sie bitten, das zu wiederholen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1553,36 +1773,137 @@
       "id": "phrase.noch-einmal-ab-d",
       "de": "Noch einmal ab Buchstabe D",
       "en": ["Once more from letter D", "Again from letter D"],
+      "alternatives": {
+        "en": [
+          "Once again, starting at letter D",
+          "Let's do it again from letter D",
+          "Repeat from letter D",
+          "Let's go again from letter D",
+          "Start again from letter D",
+          "Let's take it again from letter D",
+          "Again, starting at D"
+        ],
+        "de": [
+          "Nochmals ab Buchstabe D",
+          "Ab Buchstabe D noch einmal",
+          "Wieder ab dem Buchstaben D",
+          "Wiederholen wir ab Buchstabe D",
+          "Fangen wir noch einmal bei Buchstabe D an",
+          "Nochmals von Buchstabe D an",
+          "Erneut ab Buchstabe D"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.anfangen-takt-48",
       "de": "Wir fangen bei Takt 48 an",
       "en": ["We'll start at bar 48", "We start at bar 48", "Let's start at bar 48"],
+      "alternatives": {
+        "en": [
+          "We'll begin at bar 48",
+          "Let's begin at bar 48",
+          "We begin at bar 48",
+          "We'll start at measure 48",
+          "Let's start at measure 48",
+          "We'll begin at bar number 48",
+          "We begin at measure 48",
+          "Let's take it from bar 48",
+          "We'll start from bar 48"
+        ],
+        "de": [
+          "Wir beginnen bei Takt 48",
+          "Wir starten bei Takt 48",
+          "Wir beginnen bei Takt Nummer 48",
+          "Wir starten ab Takt 48",
+          "Wir beginnen ab Takt 48",
+          "Wir nehmen Takt 48 als Anfang"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.nicht-schleppen",
       "de": "Nicht schleppen",
       "en": ["Don't drag", "Do not drag"],
+      "alternatives": {
+        "en": [
+          "Don't let it drag",
+          "Don't lag behind",
+          "Don't let the tempo drag",
+          "Don't fall behind the beat",
+          "Keep it from dragging",
+          "Don't let it lag"
+        ],
+        "de": [
+          "Nicht hinterherhinken",
+          "Nicht hinter dem Tempo zurückbleiben"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.nicht-eilen",
       "de": "Nicht eilen",
       "en": ["Don't rush", "Do not rush"],
+      "alternatives": {
+        "en": [
+          "Don't hurry",
+          "Don't go too fast",
+          "No rushing",
+          "Keep from rushing"
+        ],
+        "de": [
+          "Nicht hasten",
+          "Nicht vorauseilen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.auf-mich-schauen",
       "de": "Bitte auf mich schauen",
       "en": ["Please watch me", "Please look at me", "Watch me, please"],
+      "alternatives": {
+        "en": [
+          "Please keep your eyes on me",
+          "Please keep looking at me"
+        ],
+        "de": [
+          "Bitte zu mir schauen",
+          "Bitte den Blick auf mich richten",
+          "Bitte mich im Blick behalten",
+          "Auf mich schauen, bitte",
+          "Bitte den Blick auf mich halten"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.einsatz-geben",
       "de": "Ich gebe Ihnen den Einsatz",
       "en": ["I'll give you the cue", "I'll give you your entry", "I'll cue you"],
+      "alternatives": {
+        "en": [
+          "I'll give you the signal to come in",
+          "I'll signal your entrance",
+          "I'll give you your cue",
+          "I will give you the cue",
+          "I'll give you the entry cue",
+          "I'll show you when to come in",
+          "I'll give you your entrance cue"
+        ],
+        "de": [
+          "Ich zeige Ihnen den Einsatz an",
+          "Ich signalisiere Ihnen den Einsatz",
+          "Ich werde Ihnen den Einsatz geben",
+          "Ich gebe Ihnen das Zeichen zum Einsatz",
+          "Ich werde Ihnen das Einsatzzeichen geben",
+          "Ich zeige Ihnen, wann Sie einsetzen sollen",
+          "Ich signalisiere Ihnen, wann Sie einsetzen",
+          "Ich gebe Ihnen das Signal für Ihren Einsatz"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1595,24 +1916,88 @@
       "id": "phrase.keine-luft",
       "de": "Keine Luft hier, binden",
       "en": ["No breath here, legato", "Don't breathe here, keep it legato"],
+      "alternatives": {
+        "en": [
+          "No breathing here; keep it connected",
+          "Don't take a breath here; sing it legato",
+          "No breath here; stay legato"
+        ],
+        "de": [
+          "Hier nicht atmen, sondern binden",
+          "Hier ohne Atem weiterbinden",
+          "Hier durchbinden, ohne Luft zu holen",
+          "Hier keine Luft holen, gebunden bleiben",
+          "Hier ohne Atempause binden"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.zurueckhalten",
       "de": "Hier bitte etwas zurückhalten",
       "en": ["Hold back a little here, please", "Please hold back a little here"],
+      "alternatives": {
+        "en": [
+          "Please ease back a little here",
+          "Hold back slightly here, please",
+          "Please pull back a little here",
+          "Please keep it slightly restrained here",
+          "Ease off a little here, please",
+          "Please hold it back a little here"
+        ],
+        "de": [
+          "Hier bitte ein wenig zurücknehmen",
+          "Bitte hier etwas zurückhaltender sein",
+          "Bitte hier etwas zurücknehmen",
+          "Hier bitte ein bisschen zurückschrauben",
+          "Hier bitte leicht bremsen",
+          "Hier bitte ein wenig zurückhaltender"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.markieren",
       "de": "Sie können gerne markieren",
       "en": ["Feel free to mark", "You can mark"],
+      "alternatives": {
+        "en": [
+          "You're welcome to mark it",
+          "You may mark it if you like",
+          "You can sing it lightly if you like",
+          "You may sing it without using your full voice",
+          "You may mark your part"
+        ],
+        "de": [
+          "Sie dürfen gerne markieren",
+          "Sie können es gerne markieren",
+          "Sie können gerne leicht singen",
+          "Sie können Ihre Partie gerne markieren",
+          "Sie können gerne mit reduziertem Einsatz singen",
+          "Sie können gerne mit weniger Stimme singen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.im-tempo",
       "de": "Das ist im Tempo",
       "en": ["That's in tempo", "That is in tempo"],
+      "alternatives": {
+        "en": [
+          "That's at the right tempo",
+          "That is at tempo",
+          "It's in tempo",
+          "This is in tempo",
+          "That is at the correct tempo",
+          "This is at tempo"
+        ],
+        "de": [
+          "Das ist im richtigen Tempo",
+          "Das ist im korrekten Tempo",
+          "Es ist im Tempo"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1626,6 +2011,19 @@
       "id": "phrase.ruhiger",
       "de": "Etwas ruhiger, bitte",
       "en": ["A little calmer, please", "Calmer, please"],
+      "alternatives": {
+        "en": [
+          "A bit calmer, please",
+          "A little more calmly, please",
+          "A touch calmer, please"
+        ],
+        "de": [
+          "Ein wenig ruhiger, bitte",
+          "Bitte etwas ruhiger",
+          "Ein bisschen ruhiger, bitte",
+          "Einen Hauch ruhiger, bitte"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1639,6 +2037,21 @@
       "id": "phrase.links-hinten",
       "de": "Sie kommen von links hinten",
       "en": ["You come on from the back left", "You enter at the back on the left"],
+      "alternatives": {
+        "en": [
+          "You come in from the rear left",
+          "Enter from the back left",
+          "You enter from the rear on the left"
+        ],
+        "de": [
+          "Sie treten von links hinten auf",
+          "Sie kommen hinten links herein",
+          "Sie betreten die Bühne von hinten links",
+          "Sie kommen von der linken hinteren Bühnenseite",
+          "Sie treten hinten links auf die Bühne",
+          "Kommen Sie von hinten links herein"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Whether links means the singer's left or the audience's varies: ask which side."
     },
@@ -1646,132 +2059,439 @@
       "id": "phrase.von-der-buehne",
       "de": "Von der Bühne aus gesehen",
       "en": ["As seen from the stage", "Seen from the stage"],
+      "alternatives": {
+        "en": [
+          "From the stage's point of view",
+          "Viewed from the stage",
+          "As viewed from the stage",
+          "Looking at it from the stage"
+        ],
+        "de": [
+          "Aus Sicht der Bühne",
+          "Von der Bühne betrachtet",
+          "Wenn man von der Bühne aus schaut"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.im-licht",
       "de": "Bleiben Sie im Licht",
       "en": ["Stay in the light", "Stay in your light"],
+      "alternatives": {
+        "en": [
+          "Remain in the light",
+          "Keep to your light",
+          "Stay inside your light"
+        ],
+        "de": [
+          "Verbleiben Sie im Licht",
+          "Halten Sie sich in Ihrem Licht auf"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.zur-rampe",
       "de": "Gehen Sie bitte zur Rampe",
       "en": ["Please go down to the front of the stage", "Please go downstage"],
+      "alternatives": {
+        "en": [
+          "Please move downstage",
+          "Please go to the front of the stage",
+          "Please walk to the downstage edge",
+          "Please head to the front of the stage"
+        ],
+        "de": [
+          "Gehen Sie zur Bühnenrampe, bitte",
+          "Bitte gehen Sie nach vorn zur Rampe",
+          "Begeben Sie sich bitte zur Rampe",
+          "Bitte begeben Sie sich zur Bühnenrampe",
+          "Gehen Sie bitte an die Bühnenvorderkante",
+          "Bitte gehen Sie nach vorne zur Rampe"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.weiter-vorne",
       "de": "Etwas weiter nach vorne",
       "en": ["A little further downstage", "A bit further forward"],
+      "alternatives": {
+        "en": [
+          "A little farther forward",
+          "A little more downstage",
+          "Move a little farther toward the front",
+          "A little farther toward the front",
+          "Just a little farther downstage",
+          "A little farther toward the audience",
+          "Move a little farther forward"
+        ],
+        "de": [
+          "Ein wenig weiter nach vorn",
+          "Noch ein Stück weiter nach vorne",
+          "Etwas weiter in Richtung Bühnenvorderseite",
+          "Ein wenig weiter Richtung Bühnenvorderkante",
+          "Noch etwas weiter nach vorne",
+          "Ein kleines Stück weiter zur Rampe",
+          "Bewegen Sie sich etwas weiter nach vorn"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.zum-publikum",
       "de": "Drehen Sie sich zum Publikum",
       "en": ["Turn to the audience", "Turn towards the audience"],
+      "alternatives": {
+        "en": [
+          "Turn yourself toward the audience",
+          "Turn to face the audience"
+        ],
+        "de": [
+          "Wenden Sie sich dem Publikum zu",
+          "Drehen Sie sich so, dass Sie zum Publikum schauen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.was-will-die-figur",
       "de": "Was will die Figur hier",
       "en": ["What does the character want here", "What does the character want at this point"],
+      "alternatives": {
+        "en": [
+          "What is the character after here",
+          "What is the character trying to get here",
+          "What does this character want at this moment",
+          "What is the character seeking here",
+          "What is it that the character wants here"
+        ],
+        "de": [
+          "Was ist das Ziel der Figur hier",
+          "Was will die Figur an dieser Stelle erreichen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.von-ihrem-auftritt",
       "de": "Noch einmal von Ihrem Auftritt",
       "en": ["Again from your entrance", "Once more from your entrance"],
+      "alternatives": {
+        "en": [
+          "Once again, starting with your entrance",
+          "Let's go again from your entrance",
+          "Again, beginning with your entrance",
+          "Let us go once more from your entrance",
+          "Repeat it from your entrance",
+          "Start again with your entrance",
+          "Once more, beginning at your entrance"
+        ],
+        "de": [
+          "Noch einmal ab Ihrem Auftritt",
+          "Wiederholen Sie es ab Ihrem Auftritt",
+          "Noch einmal, beginnend mit Ihrem Auftritt",
+          "Wiederholen wir es ab Ihrem Auftritt",
+          "Nochmals ab Ihrem Auftritt",
+          "Beginnen Sie noch einmal mit Ihrem Auftritt",
+          "Noch einmal, ab dem Moment Ihres Auftritts"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.ihre-position",
       "de": "Das ist Ihre Position",
       "en": ["This is your position", "This is your mark"],
+      "alternatives": {
+        "en": [
+          "That is your place",
+          "This is where you are positioned",
+          "That is your spot",
+          "This is your place on stage",
+          "This is your spot",
+          "Here is your position"
+        ],
+        "de": [
+          "Das ist Ihr Standort",
+          "Hier ist Ihre Position",
+          "Das ist Ihr Platz",
+          "Das ist Ihre Stelle",
+          "Hier ist Ihr Standort",
+          "Dort ist Ihre Position"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.kurze-pause",
       "de": "Wir machen eine kurze Pause",
       "en": ["We'll take a short break", "Let's take a short break", "We are taking a short break"],
+      "alternatives": {
+        "en": [
+          "We'll have a brief break",
+          "Let's have a brief break",
+          "We are going to take a short break",
+          "We will take a brief break",
+          "Let us take a short break",
+          "We are going to have a brief break",
+          "We will pause for a short break"
+        ],
+        "de": [
+          "Wir legen eine kurze Pause ein",
+          "Wir machen kurz Pause",
+          "Wir nehmen uns eine kurze Pause",
+          "Wir machen eine kleine Pause"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.zwei-vor-12",
       "de": "Zwei Takte vor Ziffer 12",
       "en": ["Two bars before figure 12", "Two bars before rehearsal number 12"],
+      "alternatives": {
+        "en": [
+          "Two measures before rehearsal number 12",
+          "Two bars before rehearsal figure 12",
+          "Two measures before figure 12"
+        ],
+        "de": [
+          "Zwei Takte vor der Ziffer 12",
+          "Zwei Takte vor Probenziffer 12",
+          "Zwei Takte vor der Probenziffer 12"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.drei-nach-f",
       "de": "Drei nach Buchstabe F",
       "en": ["Three bars after letter F", "Three after letter F"],
+      "alternatives": {
+        "en": [
+          "Three bars past letter F",
+          "Three measures after the F marking",
+          "Three measures after letter F",
+          "Three bars on from letter F",
+          "Three measures past F"
+        ],
+        "de": [
+          "Drei Takte nach Buchstabe F",
+          "Drei Takte hinter dem Buchstaben F",
+          "Drei nach der Stelle mit Buchstabe F",
+          "Drei Takte nach F"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.auftakt-zu-12",
       "de": "Ab dem Auftakt zu Ziffer 12",
       "en": ["From the upbeat to figure 12", "From the pickup to figure 12"],
+      "alternatives": {
+        "en": [
+          "Starting at the pickup leading into figure 12",
+          "Beginning with the upbeat to figure 12",
+          "From the anacrusis to figure 12",
+          "Starting from the pickup into figure 12",
+          "From the upbeat leading to figure 12"
+        ],
+        "de": [
+          "Beginnend mit dem Auftakt vor Ziffer 12",
+          "Vom Auftakt zu Ziffer 12 an"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.ab-takt-48",
       "de": "Ab Takt 48",
       "en": ["From bar 48", "From measure 48"],
+      "alternatives": {
+        "en": [
+          "Starting at bar 48",
+          "Beginning from measure 48",
+          "Beginning at bar 48",
+          "Starting with measure 48"
+        ],
+        "de": [
+          "Ab dem 48. Takt",
+          "Beginnend mit Takt 48",
+          "Von Takt 48 an",
+          "Beginnend ab Takt 48"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.seite-system",
       "de": "Seite 37, zweites System",
       "en": ["Page 37, second system", "Page 37, second line"],
+      "alternatives": {
+        "en": [
+          "Page 37, the second staff system",
+          "On page 37, the second system",
+          "Page 37, system two"
+        ],
+        "de": [
+          "Auf Seite 37, das zweite System",
+          "Seite 37, System zwei"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.auf-drei",
       "de": "Auf drei",
       "en": ["On three", "On beat three"],
+      "alternatives": {
+        "en": [
+          "On count three",
+          "On the third beat"
+        ],
+        "de": [
+          "Zählzeit drei",
+          "Auf Zählzeit drei"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.nach-der-fermate",
       "de": "Nach der Fermate",
       "en": ["After the fermata", "After the pause"],
+      "alternatives": {
+        "en": [
+          "Once the fermata is over",
+          "Following the fermata",
+          "Once the fermata has ended"
+        ],
+        "de": [
+          "Wenn die Fermate vorbei ist",
+          "Im Anschluss an die Fermate",
+          "Nachdem die Fermate gehalten wurde"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.ohne-wiederholung",
       "de": "Ohne Wiederholung",
       "en": ["Without the repeat", "No repeat"],
+      "alternatives": {
+        "en": [
+          "Skipping the repeat",
+          "Without repeating",
+          "Do not take the repeat",
+          "Leaving out the repeat",
+          "Omit the repeat"
+        ],
+        "de": [
+          "Ohne die Wiederholung",
+          "Die Wiederholung auslassen",
+          "Nicht wiederholen",
+          "Die Wiederholung entfällt",
+          "Ohne zu wiederholen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.mit-strich",
       "de": "Mit Strich",
       "en": ["With the cut", "Observing the cut"],
+      "alternatives": {
+        "en": [
+          "Taking the cut",
+          "Including the cut"
+        ],
+        "de": [
+          "Unter Berücksichtigung des Strichs",
+          "Den Strich beachten",
+          "Unter Einhaltung des Strichs"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.ab-wo",
       "de": "Ab wo, bitte",
       "en": ["From where, please", "Where from, please"],
+      "alternatives": {
+        "en": [
+          "Where should we start, please",
+          "At what point, please",
+          "Which point should we start from, please",
+          "Where do we pick up, please",
+          "From which point, please",
+          "Where should it begin, please"
+        ],
+        "de": [
+          "Von welcher Stelle an, bitte",
+          "Ab welcher Stelle, bitte",
+          "Wo sollen wir anfangen, bitte",
+          "Ab welcher Stelle sollen wir beginnen, bitte",
+          "Wo setzen wir ein, bitte",
+          "Von wo aus, bitte"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.andere-ausgabe",
       "de": "Ich habe eine andere Ausgabe",
       "en": ["I have a different edition", "I've got a different edition"],
+      "alternatives": {
+        "en": [
+          "I have another edition",
+          "I have a different score edition",
+          "I am using a different edition"
+        ],
+        "de": [
+          "Bei mir liegt eine andere Ausgabe vor",
+          "Ich arbeite mit einer anderen Ausgabe",
+          "Ich habe eine andere Partiturausgabe",
+          "Ich verwende eine andere Ausgabe"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.welche-seite",
       "de": "Auf welcher Seite",
       "en": ["Which page", "On which page"],
+      "alternatives": {
+        "en": [
+          "What page"
+        ],
+        "de": [
+          "Welche Seite ist es"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.bei-mir-takt",
       "de": "Bei mir ist das Takt 109",
       "en": ["In my score that's bar 109", "In my copy that is bar 109", "For me that's bar 109"],
+      "alternatives": {
+        "en": [
+          "In my score, it's bar 109",
+          "In my part, that's bar 109",
+          "My copy has that as bar 109",
+          "In my score, this is bar 109",
+          "In my version, that falls at bar 109",
+          "Bar 109 in my score"
+        ],
+        "de": [
+          "In meiner Partitur ist das Takt 109",
+          "Bei mir ist das Takt Nummer 109",
+          "In meiner Ausgabe ist das Takt 109",
+          "In meiner Stimme ist das Takt 109"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1850,6 +2570,17 @@
         "Slow and languishing",
         "Slowly and yearningly"
       ],
+      "alternatives": {
+        "en": [
+          "Slow and yearning",
+          "Slowly, with a yearning quality"
+        ],
+        "de": [
+          "Langsam und sehnsüchtig",
+          "Langsam und voller Sehnsucht",
+          "Langsam und sehnsuchtsvoll"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "The tempo marking of the Tristan und Isolde prelude."
     },
@@ -1860,6 +2591,19 @@
         "Very moderately moving",
         "With very moderate movement"
       ],
+      "alternatives": {
+        "en": [
+          "Very moderately animated",
+          "With a very moderate pace",
+          "Very moderately paced",
+          "At a very moderate pace"
+        ],
+        "de": [
+          "Sehr maßvoll bewegt",
+          "In sehr mäßigem Tempo bewegt",
+          "Mit sehr mäßiger Bewegung"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "The tempo marking of the Meistersinger prelude."
     },
@@ -1870,6 +2614,18 @@
         "Not too slow, please",
         "Not too slowly, please"
       ],
+      "alternatives": {
+        "en": [
+          "Please don't go too slowly",
+          "Please keep it from getting too slow",
+          "Please keep it from being too slow",
+          "Please, not at too slow a pace"
+        ],
+        "de": [
+          "Bitte nicht allzu langsam",
+          "Bitte nicht übermäßig langsam"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1879,6 +2635,17 @@
         "Languishing, but don't drag",
         "Yearning, but don't drag"
       ],
+      "alternatives": {
+        "en": [
+          "Yearning, but without dragging",
+          "Languishing, but keep it moving",
+          "Yearning, but don't let the tempo drag"
+        ],
+        "de": [
+          "Sehnsüchtig, aber ohne zu schleppen",
+          "Schmachtend, aber ohne zu schleppen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1888,6 +2655,19 @@
         "It says moderate, not fast",
         "It says moderately, not fast"
       ],
+      "alternatives": {
+        "en": [
+          "It says moderately, not quickly",
+          "The marking says moderate, not fast",
+          "The score says moderate, not fast",
+          "It is marked moderate, not quick"
+        ],
+        "de": [
+          "Da steht moderat, nicht schnell",
+          "Hier steht mäßig, nicht rasch",
+          "Die Angabe lautet mäßig, nicht schnell"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1897,6 +2677,20 @@
         "A little more movement, please",
         "Move on a little, please"
       ],
+      "alternatives": {
+        "en": [
+          "A touch more movement, please",
+          "A little more animated, please",
+          "A little livelier, please",
+          "Please make it a little more animated"
+        ],
+        "de": [
+          "Etwas lebhafter, bitte",
+          "Bitte ein wenig bewegter",
+          "Bitte etwas lebhafter",
+          "Ein wenig mehr Bewegung, bitte"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1906,6 +2700,17 @@
         "Broader here, please",
         "Please broaden here"
       ],
+      "alternatives": {
+        "en": [
+          "A broader feel here, please",
+          "Make it broader here, please",
+          "Broader at this point, please",
+          "Give it more breadth here, please"
+        ],
+        "de": [
+          "An dieser Stelle bitte breiter"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1915,6 +2720,20 @@
         "Gradually faster from here",
         "Getting faster from here"
       ],
+      "alternatives": {
+        "en": [
+          "From this point, gradually speed up",
+          "Gradually pick up speed from here",
+          "From here, gradually get faster",
+          "A gradual increase in speed from here"
+        ],
+        "de": [
+          "Von hier an nach und nach schneller",
+          "Ab dieser Stelle das Tempo allmählich steigern",
+          "Ab hier allmählich das Tempo erhöhen",
+          "Von hier an zunehmend schneller"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1924,6 +2743,17 @@
         "Very tenderly, please",
         "Very gently, please"
       ],
+      "alternatives": {
+        "en": [
+          "Very delicately, please",
+          "With great tenderness, please"
+        ],
+        "de": [
+          "Bitte ganz behutsam",
+          "Ganz sanft, bitte",
+          "Bitte sehr zart"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -1933,6 +2763,18 @@
         "With more expression, please",
         "More expression, please"
       ],
+      "alternatives": {
+        "en": [
+          "Please add more expression",
+          "With greater expressiveness, please"
+        ],
+        "de": [
+          "Bitte mit stärkerem Ausdruck",
+          "Mehr Ausdruckskraft, bitte",
+          "Bitte ausdrucksvoller",
+          "Mit mehr Ausdruckskraft, bitte"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2008,6 +2850,19 @@
         "More text",
         "More words"
       ],
+      "alternatives": {
+        "en": [
+          "Let more of the text come through",
+          "Bring out more of the words",
+          "More of the words need to come through",
+          "Make the text more audible"
+        ],
+        "de": [
+          "Den Text stärker herausbringen",
+          "Mehr vom Text verständlich machen",
+          "Die Worte stärker hörbar machen"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Make the words come through."
     },
@@ -2019,6 +2874,19 @@
         "Earlier consonants",
         "The consonants earlier"
       ],
+      "alternatives": {
+        "en": [
+          "Place the consonants earlier",
+          "Bring the consonants in sooner",
+          "Bring the consonants forward",
+          "The consonants need to come earlier"
+        ],
+        "de": [
+          "Die Konsonanten zeitiger",
+          "Die Konsonanten vorziehen",
+          "Konsonanten früher ansetzen"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Put the consonant before the beat, so the vowel lands on it."
     },
@@ -2029,6 +2897,17 @@
         "That's speaking on pitch",
         "That is speaking on the note"
       ],
+      "alternatives": {
+        "en": [
+          "That's speech on a pitch",
+          "That's speaking while staying on the note",
+          "That is spoken delivery on pitch"
+        ],
+        "de": [
+          "Das nennt man Sprechen auf einem Ton",
+          "Das ist Sprechen auf einer Tonhöhe"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Sing it as if speaking the words on the note."
     },
@@ -2039,6 +2918,19 @@
         "More clearly, please",
         "Clearer, please"
       ],
+      "alternatives": {
+        "en": [
+          "Please articulate more clearly",
+          "More distinct, please",
+          "Please make it clearer",
+          "Please enunciate more clearly"
+        ],
+        "de": [
+          "Bitte verständlicher",
+          "Bitte artikulieren Sie deutlicher",
+          "Bitte klarer artikulieren"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2048,6 +2940,20 @@
         "You can't understand a word",
         "We can't understand a word"
       ],
+      "alternatives": {
+        "en": [
+          "Not a word is intelligible",
+          "No one can make out a word",
+          "You cannot make out a single word",
+          "Not a single word can be understood"
+        ],
+        "de": [
+          "Man kann kein einziges Wort verstehen",
+          "Kein Wort ist verständlich",
+          "Man versteht überhaupt nichts",
+          "Es ist kein einziges Wort zu verstehen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2057,6 +2963,19 @@
         "Bring out the alliteration",
         "Stress the alliteration"
       ],
+      "alternatives": {
+        "en": [
+          "Emphasize the alliteration",
+          "Make the alliteration stand out",
+          "Bring out the alliterative pattern",
+          "Give the alliteration more emphasis"
+        ],
+        "de": [
+          "Heben Sie den Stabreim hervor",
+          "Geben Sie dem Stabreim mehr Gewicht",
+          "Betonen Sie die Alliteration"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2131,6 +3050,20 @@
         "You're not getting over the orchestra",
         "You aren't carrying over the orchestra"
       ],
+      "alternatives": {
+        "en": [
+          "Your voice isn't projecting over the orchestra",
+          "You're not being heard above the orchestra",
+          "You aren't coming through over the orchestra",
+          "Your sound isn't carrying over the orchestra"
+        ],
+        "de": [
+          "Sie setzen sich nicht gegen das Orchester durch",
+          "Ihre Stimme trägt nicht über das Orchester",
+          "Sie sind über dem Orchester nicht zu hören",
+          "Sie kommen akustisch nicht über das Orchester"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Über das Orchester kommen: to be heard over the orchestra."
     },
@@ -2141,6 +3074,20 @@
         "Pace yourself",
         "Save your strength"
       ],
+      "alternatives": {
+        "en": [
+          "Manage your energy",
+          "Use your strength sparingly",
+          "Conserve your energy",
+          "Budget your strength"
+        ],
+        "de": [
+          "Haushalten Sie mit Ihren Kräften",
+          "Gehen Sie mit Ihrer Kraft umsichtig um",
+          "Teilen Sie Ihre Energie gut ein",
+          "Sparen Sie Ihre Kräfte"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2150,6 +3097,23 @@
         "I'm marking in the first act",
         "I'll mark in the first act"
       ],
+      "alternatives": {
+        "en": [
+          "In act one, I sing lightly",
+          "I will sing lightly in the first act",
+          "I'll mark my part in act one",
+          "I'm only marking in the first act",
+          "In the first act, I won't sing at full voice"
+        ],
+        "de": [
+          "Im ersten Akt singe ich nur angedeutet",
+          "Im ersten Aufzug singe ich nicht voll aus",
+          "Im ersten Akt markiere ich nur",
+          "Im ersten Aufzug singe ich nur angedeutet",
+          "Im ersten Akt singe ich nicht mit voller Stimme",
+          "Im ersten Aufzug werde ich nur markieren"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2168,6 +3132,19 @@
         "From the third scene",
         "From scene three"
       ],
+      "alternatives": {
+        "en": [
+          "Starting with the third scene",
+          "Beginning at scene three",
+          "As of the third scene"
+        ],
+        "de": [
+          "Ab Szene drei",
+          "Von der dritten Szene an",
+          "Ab der Szene drei",
+          "Von Szene drei an"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2263,6 +3240,20 @@
         "Which Fach do you sing",
         "What Fach do you sing"
       ],
+      "alternatives": {
+        "en": [
+          "Which Fach are you",
+          "What Fach are you",
+          "Which vocal Fach do you sing",
+          "What is your Fach"
+        ],
+        "de": [
+          "Welches Stimmfach singen Sie",
+          "In welchem Fach singen Sie",
+          "Welches Stimmfach haben Sie",
+          "Was ist Ihr Stimmfach"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2272,6 +3263,20 @@
         "I'm a heroic tenor",
         "I am a heroic tenor"
       ],
+      "alternatives": {
+        "en": [
+          "I sing heroic tenor",
+          "I'm a heldentenor",
+          "I am a heldentenor",
+          "My voice type is heroic tenor"
+        ],
+        "de": [
+          "Ich singe Heldentenor",
+          "Mein Fach ist Heldentenor",
+          "Ich bin im Fach Heldentenor",
+          "Mein Stimmfach ist Heldentenor"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "No article before a voice type or job: Ich bin Heldentenor, not ein Heldentenor."
     },
@@ -2460,6 +3465,23 @@
         "Careful, the stage lift is moving",
         "Watch out, the stage lift is moving"
       ],
+      "alternatives": {
+        "en": [
+          "Caution, the stage lift is moving",
+          "Look out, the stage lift is moving",
+          "Warning, the stage lift is moving",
+          "Careful, the stage lift is in motion",
+          "Heads up, the stage lift is moving",
+          "Take care, the stage lift is moving"
+        ],
+        "de": [
+          "Vorsicht, die Versenkung fährt",
+          "Achtung, die Versenkung bewegt sich",
+          "Vorsicht, die Versenkung ist in Bewegung",
+          "Achtung, die Bühnenversenkung fährt",
+          "Aufgepasst, die Versenkung bewegt sich"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2469,6 +3491,22 @@
         "Stay off the revolve while it's moving",
         "Keep off the revolve while it is moving"
       ],
+      "alternatives": {
+        "en": [
+          "Don't go on the revolve while it's moving",
+          "Keep off the revolving stage while it is moving",
+          "Do not step onto the revolve while it is moving",
+          "Stay off the revolving stage while it is in motion",
+          "Do not go onto the revolve while it is moving",
+          "Keep off the revolve as long as it is moving"
+        ],
+        "de": [
+          "Betreten Sie die Drehbühne nicht, solange sie fährt",
+          "Gehen Sie nicht auf die Drehbühne, solange sie fährt",
+          "Betreten Sie die Drehbühne nicht, solange sie in Bewegung ist",
+          "Solange die Drehbühne fährt, dürfen Sie nicht darauf gehen"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2478,6 +3516,23 @@
         "The fog is coming in a moment",
         "Smoke is coming in a moment"
       ],
+      "alternatives": {
+        "en": [
+          "The fog will be here shortly",
+          "The smoke will be here in a moment",
+          "The fog will arrive shortly",
+          "Fog is coming in a moment",
+          "The smoke will arrive shortly",
+          "The fog is about to come in"
+        ],
+        "de": [
+          "Der Nebel kommt gleich",
+          "Gleich zieht der Nebel auf",
+          "Der Nebel kommt in Kürze",
+          "In einem Moment kommt der Nebel",
+          "Der Nebel setzt gleich ein"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2487,6 +3542,21 @@
         "Keep your distance from the fire",
         "Keep clear of the fire"
       ],
+      "alternatives": {
+        "en": [
+          "Stay a safe distance from the fire",
+          "Stay clear of the fire",
+          "Keep away from the fire",
+          "Keep back from the fire"
+        ],
+        "de": [
+          "Halten Sie sich vom Feuer fern",
+          "Bleiben Sie auf Abstand zum Feuer",
+          "Halten Sie sich in sicherer Entfernung vom Feuer",
+          "Gehen Sie nicht nahe ans Feuer",
+          "Bleiben Sie vom Feuer weg"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2495,6 +3565,15 @@
       "en": [
         "Stay behind the mark"
       ],
+      "alternatives": {
+        "en": [
+          "Remain behind the mark",
+          "Keep behind the mark"
+        ],
+        "de": [
+          "Halten Sie sich hinter der Markierung auf"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2503,6 +3582,22 @@
       "en": [
         "The safety briefing is at ten"
       ],
+      "alternatives": {
+        "en": [
+          "The safety orientation is at ten",
+          "The safety briefing starts at ten",
+          "The safety briefing takes place at ten",
+          "The safety briefing is scheduled for ten",
+          "The safety induction is at ten",
+          "Safety orientation is at ten o'clock"
+        ],
+        "de": [
+          "Um zehn findet die Sicherheitseinweisung statt",
+          "Die Sicherheitsunterweisung ist um zehn",
+          "Die Sicherheitseinweisung findet um zehn statt",
+          "Um zehn ist die Sicherheitsunterweisung"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2512,6 +3607,15 @@
         "Where is the emergency exit",
         "Where's the emergency exit"
       ],
+      "alternatives": {
+        "en": [
+          "Where can I find the emergency exit"
+        ],
+        "de": [
+          "Wo befindet sich der Notausgang",
+          "Wo liegt der Notausgang"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2578,6 +3682,18 @@
         "Today we're rehearsing the second act",
         "Today we rehearse act two"
       ],
+      "alternatives": {
+        "en": [
+          "We're rehearsing act two today",
+          "Today we are rehearsing the second act",
+          "We rehearse act two today",
+          "Our rehearsal today is of the second act"
+        ],
+        "de": [
+          "Heute proben wir Akt zwei",
+          "Wir proben heute den zweiten Akt"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2587,6 +3703,21 @@
         "The interval is an hour long",
         "The interval lasts an hour"
       ],
+      "alternatives": {
+        "en": [
+          "The interval lasts for an hour",
+          "The break is one hour long",
+          "The interval is one hour long",
+          "The break lasts an hour",
+          "The interval lasts one hour"
+        ],
+        "de": [
+          "Die Pause ist eine Stunde lang",
+          "Die Pause währt eine Stunde",
+          "Eine Stunde dauert die Pause",
+          "Die Pause beträgt eine Stunde"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2596,6 +3727,19 @@
         "Who's stepping in today",
         "Who is stepping in today"
       ],
+      "alternatives": {
+        "en": [
+          "Who is filling in today",
+          "Who will cover today",
+          "Who is substituting today",
+          "Who is standing in today",
+          "Who is the replacement today"
+        ],
+        "de": [
+          "Wer übernimmt heute die Vertretung",
+          "Wer springt heute als Ersatz ein"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2605,6 +3749,13 @@
         "He's stepping in as Siegfried",
         "He is jumping in as Siegfried"
       ],
+      "alternatives": {
+        "en": [
+          "He is filling in as Siegfried",
+          "He is standing in for Siegfried",
+          "He is substituting for Siegfried"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Roles take the article in rehearsal German: der Siegfried, die Brünnhilde."
     },
@@ -2615,6 +3766,23 @@
         "When does the second cycle start",
         "When does the second cycle begin"
       ],
+      "alternatives": {
+        "en": [
+          "When does the second cycle commence",
+          "When is the second cycle due to start",
+          "When will the second cycle start",
+          "When will the second cycle begin",
+          "When is the second cycle starting",
+          "When does cycle two begin"
+        ],
+        "de": [
+          "Wann startet der zweite Zyklus",
+          "Wann fängt der zweite Zyklus an",
+          "Wann startet Zyklus zwei",
+          "Wann geht der zweite Zyklus los",
+          "Zu welchem Zeitpunkt beginnt der zweite Zyklus"
+        ]
+      },
       "partOfSpeech": "phrase"
     },
     {
@@ -2624,6 +3792,23 @@
         "From bar 1284",
         "From measure 1284"
       ],
+      "alternatives": {
+        "en": [
+          "Starting at bar 1284",
+          "Beginning at measure 1284",
+          "From bar number 1284",
+          "Starting from measure 1284",
+          "Beginning from bar 1284",
+          "Start at bar 1284"
+        ],
+        "de": [
+          "Ab dem 1284. Takt",
+          "Ab Takt Nummer 1284",
+          "Wir beginnen ab Takt 1284",
+          "Beginnend mit Takt 1284",
+          "Ab Takt eintausendzweihundertvierundachtzig"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Ab Takt tausendzweihundertvierundachtzig."
     },
@@ -2634,6 +3819,19 @@
         "Up to bar 1017",
         "To bar 1017"
       ],
+      "alternatives": {
+        "en": [
+          "As far as bar 1017",
+          "As far as measure 1017",
+          "Ending at bar 1017"
+        ],
+        "de": [
+          "Bis zum 1017. Takt",
+          "Bis Takt Nummer 1017",
+          "Bis zum Takt 1017",
+          "Bis Takt eintausendsiebzehn"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Bis Takt tausendsiebzehn."
     },
@@ -2644,6 +3842,22 @@
         "Bar 1417, not 1470",
         "Measure 1417, not 1470"
       ],
+      "alternatives": {
+        "en": [
+          "Bar 1417, rather than 1470",
+          "It's measure 1417, not 1470",
+          "Bar 1417, not bar 1470",
+          "It is bar 1417, not 1470",
+          "Bar 1417, not measure 1470"
+        ],
+        "de": [
+          "Gemeint ist Takt 1417, nicht 1470",
+          "Takt 1417 und nicht 1470",
+          "Nicht Takt 1470, sondern Takt 1417",
+          "Es ist Takt 1417, nicht 1470",
+          "Takt eintausendvierhundertsiebzehn, nicht 1470"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Takt tausendvierhundertsiebzehn, nicht tausendvierhundertsiebzig."
     },
@@ -2654,6 +3868,23 @@
         "Once more from bar 1340",
         "Again from bar 1340"
       ],
+      "alternatives": {
+        "en": [
+          "One more time from bar 1340",
+          "Let's repeat from bar 1340",
+          "Repeat once more from bar 1340",
+          "Again, starting at bar 1340",
+          "Let's do it once more from bar 1340"
+        ],
+        "de": [
+          "Nochmals ab Takt 1340",
+          "Wiederholen wir ab Takt 1340",
+          "Noch einmal, beginnend bei Takt 1340",
+          "Wir machen es noch einmal ab Takt 1340",
+          "Noch eine Wiederholung ab Takt 1340",
+          "Ein weiteres Mal ab Takt 1340"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Noch einmal ab Takt tausenddreihundertvierzig."
     },
@@ -2664,6 +3895,18 @@
         "From bar 1014 to 1040",
         "Bars 1014 to 1040"
       ],
+      "alternatives": {
+        "en": [
+          "From bar 1014 up to 1040",
+          "The passage from bars 1014 to 1040"
+        ],
+        "de": [
+          "Von Takt 1014 bis Takt 1040",
+          "Der Abschnitt von Takt 1014 bis 1040",
+          "Der Bereich von Takt 1014 bis 1040",
+          "Von Takt eintausendvierzehn bis eintausendvierzig"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Von Takt tausendvierzehn bis tausendvierzig."
     },
@@ -2674,6 +3917,23 @@
         "We'll start at bar 1162",
         "We start at bar 1162"
       ],
+      "alternatives": {
+        "en": [
+          "We will begin at bar 1162",
+          "We'll begin with bar 1162",
+          "We will start at bar 1162",
+          "We start from bar 1162",
+          "We will begin with measure 1162"
+        ],
+        "de": [
+          "Wir beginnen bei Takt 1162",
+          "Wir starten bei Takt 1162",
+          "Wir fangen bei Takt eintausendeinhundertzweiundsechzig an",
+          "Bei Takt 1162 fangen wir an",
+          "Wir nehmen Takt 1162 als Anfang",
+          "Wir beginnen mit Takt 1162"
+        ]
+      },
       "partOfSpeech": "phrase",
       "notes": "Wir fangen bei Takt tausendeinhundertzweiundsechzig an."
     }

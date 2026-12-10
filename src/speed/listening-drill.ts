@@ -8,6 +8,8 @@ import type { VocabItem } from '../content/schema'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
 import { germanForm } from '../learn/flashcards'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from '../learn/first-exposure'
+import { normaliseAnswer } from '../learn/grading'
+import { sharesVocabAnswer, vocabAnswers } from '../learn/vocab-answers'
 
 /** Options shown for each phrase, including the answer. */
 export const LISTENING_OPTIONS = 4
@@ -45,16 +47,14 @@ function shuffle<T>(values: readonly T[], random: () => number): T[] {
   return out
 }
 
-const key = (meaning: string) => meaning.trim().toLowerCase()
-
 /**
  * One question per item, in the order given. Each has `LISTENING_OPTIONS` options: the
  * item's first English meaning and three wrong ones taken from the other drill items and
  * `distractors`. To keep them plausible, wrong options come from items of the same part of
  * speech first (a phrase is offered other phrases' meanings), then from any item. A wrong
  * option is never one of the item's own meanings, nor the meaning of an item that shares
- * one of them (a synonym, which would also be right). Throws if there aren't enough
- * meanings to offer four options.
+ * an accepted answer in either language (a synonym, which would also be right). Throws if
+ * there aren't enough meanings to offer four options.
  */
 export function buildListeningQuestions(
   items: readonly VocabItem[],
@@ -63,8 +63,8 @@ export function buildListeningQuestions(
   const random = opts.random ?? Math.random
   const pool = [...items, ...(opts.distractors ?? [])]
   return items.map((item) => {
-    const own = new Set(item.en.map(key))
-    const candidates = pool.filter((other) => other.id !== item.id && !other.en.some((m) => own.has(key(m))))
+    const own = new Set(vocabAnswers(item, 'en').map(normaliseAnswer))
+    const candidates = pool.filter((other) => other.id !== item.id && !sharesVocabAnswer(item, other))
     const same = shuffle(
       candidates.filter((c) => c.partOfSpeech === item.partOfSpeech),
       random,
@@ -78,8 +78,8 @@ export function buildListeningQuestions(
     for (const other of [...same, ...rest]) {
       if (wrong.length === LISTENING_OPTIONS - 1) break
       const meaning = other.en[0]
-      if (used.has(key(meaning))) continue
-      used.add(key(meaning))
+      if (used.has(normaliseAnswer(meaning))) continue
+      used.add(normaliseAnswer(meaning))
       wrong.push(meaning)
     }
     if (wrong.length < LISTENING_OPTIONS - 1) {

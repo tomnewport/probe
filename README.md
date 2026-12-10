@@ -210,6 +210,10 @@ Vocab, grammar and story short answers are all graded by `gradeTypedAnswer()` in
 
 `renderFlashcardLesson()` in `src/learn/flashcards.ts` runs a typed-flashcard lesson for a list of vocab items, built on the typed-answer field. Each item is asked DE→EN (any listed English meaning is accepted) and EN→DE (nouns must include their article, e.g. `der Pförtner`); all DE→EN cards come first. A correct answer moves on; after a wrong answer, "almost" or "I don't know", the correct answer is shown until Continue (or Enter) and the card is requeued `REQUEUE_GAP` (3) cards later. The lesson ends only when every card has been answered correctly.
 
+For phrase cards (#170), put reviewed rephrasings in `alternatives.en` and `alternatives.de` in `content/bundle.json`. `en[0]` and `de` still supply the prompts and revealed answers, and the existing English meanings also count. Lessons and reviews use the alternatives offline. First exposure and listening choices exclude items that share an accepted answer in either language.
+
+For new batches, use the lesson context and notes to propose up to ten alternatives per direction. Check each for the same meaning, register and musical or staging references before adding it. The content validator catches duplicates and prefixes that would advance the card before the learner finished typing. Keep the viewpoint of `links hinten` open as explained in its phrase note.
+
 Items the learner hasn't seen are introduced first: the lesson starts with one "New word" card per unseen item, showing the German, playing its audio and asking for the English meaning from up to `INTRO_OPTIONS` (4) options (wrong options are other lesson items' meanings, then the optional `distractors`). Each of these is asked once, right or wrong; after a wrong choice the answer is shown until Continue. From then on the item is only asked as typed cards. Whether an item is seen comes from the `isSeen` option (default: nothing seen); `seenItemIds(attempts)` treats any item with a recorded attempt as seen, so recording the first-exposure answer from `onAnswer` (its card has `kind: 'intro'`) marks the item seen. Audio is played by the `playAudio` option: `createAudioPlayer()` in `src/learn/first-exposure.ts` plays the item's clip (from the downloaded audio pack when offline) and falls back to the browser's German speech synthesis when the item has no clip or it can't be played; the default uses speech synthesis only.
 
 ## Pattern variations
@@ -351,6 +355,12 @@ It enters with a short animation (skipped under `prefers-reduced-motion`) and pl
 - The card is added at once and filled when the scene resolves, so the next-lesson link is never held up. The poster shows at once; the video plays muted and inline (`muted playsinline`), once, holding its last frame. A tap skips it to the end. Under `prefers-reduced-motion` only the poster is shown.
 - Fallbacks: the chosen scene (cached, or streamed online); offline and uncached, or if it can't play, the precached fallback scene; then one of the scene's characters' `reward` still from #108 with a two-second CSS motion (lift, nod, tilt or bounce, after the "Reward animation direction" in their sheet; no motion under reduced motion); if no image loads, the card is removed and the checkpoint looks as before.
 - Spoken reward lines are optional: a spoken line (`lines`) with `"reward": true` and a `characterId` may play when that character is in the scene, in their voice (a generated clip, else speech synthesis) through `createRewards(feedback, { play, enabled })`. It follows the Sound toggle, plays alongside the chord and pulse, and stops when the card is tapped or the learner leaves. The scenes themselves are silent.
+
+**Module pictures (#59).** Finishing every playable lesson in a module unlocks its picture at the checkpoint, with a link to the collection on Progress. Ankommen uses Karl, Probe uses Maestra Vera, Grammatik uses Toni and Wagner uses Nico, using the existing web-sized reward poses. The picture replaces the ordinary lesson scene when its artwork is available; replaying a completed lesson does not award it again.
+
+- Unlocks are stored as `module-picture.<track id>` settings, so they survive reloads, content additions and progress export/import. Already-completed modules receive their pictures when Progress is opened.
+- The collection shows earned pictures and locked placeholders with the lesson count. Locked modules never request images. Pictures keep the existing on-demand `probe-images` cache; missing or uncached images leave the completion text and navigation usable.
+- Journey: [J4](docs/journeys/j4-module-picture.md), including the last Ankommen lesson, its picture, the next track and the collection offline.
 
 ## Haptics and sound
 

@@ -1,13 +1,18 @@
 import type { LearnerRepository } from '../learner/repository'
 import type { ScreenId } from '../shell/routes'
+import type { CastEntry } from '../content/characters'
+import { loadModulePictures, renderModulePictures, type ModuleContent } from './module-pictures'
 import { DAY_NAMES, DAY_NAMES_LONG, exerciseTypeLabel, formatSeconds, speedWeek, weekStart, type SpeedSeries } from './speed'
 
-export type ProgressRepository = Pick<LearnerRepository, 'listAttempts'>
+export type ProgressRepository = Pick<LearnerRepository, 'listAttempts' | 'listProgress' | 'getSetting' | 'setSetting'>
 
 export interface ProgressOptions {
   /** The element inside the Progress screen, below its `h1`, that the screen renders into. */
   root: HTMLElement
   repo: Promise<ProgressRepository>
+  content: Promise<ModuleContent>
+  cast?: Promise<readonly CastEntry[] | undefined>
+  base?: string
   /** The clock, in epoch ms (tests pass a fixed one). */
   now?: () => number
 }
@@ -39,7 +44,7 @@ const HEIGHT = BASELINE + 24
  * screen says so. Each chart is an image whose accessible name lists every
  * day's value, and the same figures are available as a table.
  */
-export function mountProgress({ root, repo, now = Date.now }: ProgressOptions): ProgressScreen {
+export function mountProgress({ root, repo, content, cast, base, now = Date.now }: ProgressOptions): ProgressScreen {
   const doc = root.ownerDocument
   let token = 0
   let current: ScreenId | undefined
@@ -153,9 +158,18 @@ export function mountProgress({ root, repo, now = Date.now }: ProgressOptions): 
       const learner = await repo
       const monday = weekStart(at)
       const nextMonday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7)
-      const attempts = await learner.listAttempts({ from: monday.getTime(), to: nextMonday.getTime() })
+      const [attempts, completed, bundle, characters] = await Promise.all([
+        learner.listAttempts({ from: monday.getTime(), to: nextMonday.getTime() }),
+        learner.listProgress(),
+        content,
+        cast?.catch(() => undefined),
+      ])
+      const pictures = await loadModulePictures(bundle, completed, characters, learner)
       if (mine !== token) return
-      root.replaceChildren(speedView(speedWeek(attempts, at).series))
+      root.replaceChildren(
+        renderModulePictures(doc, pictures, { base }),
+        speedView(speedWeek(attempts, at).series),
+      )
     } catch {
       if (mine !== token) return
       root.replaceChildren(el('p', 'Your progress is unavailable right now.'))

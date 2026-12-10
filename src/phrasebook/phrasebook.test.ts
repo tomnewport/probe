@@ -88,6 +88,28 @@ describe('Phrasebook screen', () => {
     expect(text(rows()[ALL.indexOf('der Pförtner')])).toContain('stage door keeper; porter')
   })
 
+  it('keeps phrase alternatives out of the displayed entries and their primary audio', async () => {
+    const phrase: ContentBundle['vocab'][number] = {
+      id: 'phrase.wait',
+      de: 'Warten Sie bitte',
+      en: ['Please wait', 'Wait here'],
+      partOfSpeech: 'phrase',
+      audioId: 'audio.wait',
+      alternatives: { en: ['Hold on please'], de: ['Bitte warten Sie'] },
+    }
+    const { playAudio } = mount(undefined, {
+      content: { vocab: [phrase], audio: [{ id: 'audio.wait', file: 'audio/wait.mp3', source: 'recorded' }] },
+    })
+    await settle()
+    expect(rows()).toHaveLength(1)
+    expect(visible()).toEqual(['Warten Sie bitte'])
+    expect(text(rows()[0].querySelector('.phrasebook-en')!)).toBe('Please wait; Wait here')
+    expect(root().textContent).not.toContain('Hold on please')
+    expect(root().textContent).not.toContain('Bitte warten Sie')
+    click(button('Play: Warten Sie bitte'))
+    expect(playAudio).toHaveBeenCalledWith({ audioId: 'audio.wait', text: 'Warten Sie bitte' })
+  })
+
   it('searches German and English, umlaut-insensitively', async () => {
     mount()
     await settle()

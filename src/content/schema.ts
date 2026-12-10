@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { normaliseAnswer, prefixPairs } from '../learn/grading'
 
 /**
  * Content schema shared by lessons, games and (later) the content API.
@@ -16,6 +17,12 @@ export const Id = z
 
 const Text = z.string().trim().min(1)
 const Texts = z.array(Text).min(1)
+
+const TranslationAlternatives = z
+  .strictObject({ en: Texts.optional(), de: Texts.optional() })
+  .refine((a) => a.en !== undefined || a.de !== undefined, {
+    message: 'alternatives must provide English or German answers',
+  })
 
 /** An audio file. `source` lets recordings replace generated speech one clip at a time. */
 export const AudioClip = z.strictObject({
@@ -75,6 +82,8 @@ export const VocabItem = z
     de: Text,
     /** Accepted English meanings; the first is the one shown. */
     en: Texts,
+    /** Reviewed phrase answers, used for grading while `de` and `en[0]` stay primary. */
+    alternatives: TranslationAlternatives.optional(),
     partOfSpeech: z.enum(['noun', 'verb', 'adjective', 'adverb', 'phrase', 'other']),
     /** Required for nouns, so EN→DE answers can require the article. */
     article: z.enum(['der', 'die', 'das']).optional(),
@@ -95,6 +104,34 @@ export const VocabItem = z
   .refine((v) => v.parts === undefined || v.parts.map((p) => p.de).join('') === v.de, {
     message: 'parts must join to exactly the word (`de`)',
     path: ['parts'],
+  })
+  .superRefine((v, ctx) => {
+    if (!v.alternatives) return
+    if (v.partOfSpeech !== 'phrase') {
+      ctx.addIssue({ code: 'custom', message: 'translation alternatives are only supported for phrases', path: ['alternatives'] })
+      return
+    }
+    for (const language of ['en', 'de'] as const) {
+      const alternatives = v.alternatives[language]
+      if (!alternatives) continue
+      const primary = language === 'en' ? v.en : [v.de]
+      // Text already reports blank answers; they have no useful prefix comparison.
+      if ([...primary, ...alternatives].some((answer) => normaliseAnswer(answer) === '')) continue
+      const seen = new Set(primary.map(normaliseAnswer))
+      alternatives.forEach((answer, i) => {
+        const key = normaliseAnswer(answer)
+        if (seen.has(key)) {
+          ctx.addIssue({ code: 'custom', message: 'duplicate accepted answer after grading normalization', path: ['alternatives', language, i] })
+        }
+        seen.add(key)
+      })
+      // Existing answers remain valid as authored; alternatives must add no new conflict.
+      const existing = new Set(prefixPairs(primary))
+      const conflicts = prefixPairs([...primary, ...alternatives]).filter((pair) => !existing.has(pair))
+      if (conflicts.length) {
+        ctx.addIssue({ code: 'custom', message: `accepted answers have a typing prefix conflict: ${conflicts.join('; ')}`, path: ['alternatives', language] })
+      }
+    }
   })
 
 const Example = z.strictObject({

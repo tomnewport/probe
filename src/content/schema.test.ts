@@ -265,6 +265,64 @@ describe('content schema', () => {
   })
 })
 
+describe('phrase translation alternatives', () => {
+  const phrase: ContentBundle['vocab'][number] = {
+    id: 'phrase.wait',
+    de: 'Warten Sie bitte',
+    en: ['Please wait', 'Wait here'],
+    partOfSpeech: 'phrase',
+  }
+  const check = (alternatives: unknown) => errorsFor((b) => b.vocab.push(Object.assign({ ...phrase }, { alternatives })))
+
+  it('accepts reviewed answers in either or both languages without changing primary forms', () => {
+    expect(check({ en: ['Hold on please'] })).toEqual([])
+    expect(check({ de: ['Bitte warten Sie'] })).toEqual([])
+    expect(check({ en: ['Hold on please'], de: ['Bitte warten Sie'] })).toEqual([])
+  })
+
+  it('requires nonempty answers, at least one language, and known language keys', () => {
+    expect(check({})).toEqual([expect.stringMatching(/^vocab\.2\.alternatives:/)])
+    expect(check({ en: [] })).toEqual([expect.stringMatching(/^vocab\.2\.alternatives\.en:/)])
+    expect(check({ de: [' '] })).toEqual([expect.stringMatching(/^vocab\.2\.alternatives\.de\.0:/)])
+    expect(check({ en: ['Hold on please'], fr: ['Attendez'] })).toEqual([expect.stringMatching(/^vocab\.2\.alternatives:/)])
+  })
+
+  it('restricts alternatives to phrases, preserving noun article requirements', () => {
+    expect(errorsFor((b) => (b.vocab[0].alternatives = { de: ['Takt'] }))).toEqual([
+      'vocab.0.alternatives: translation alternatives are only supported for phrases',
+    ])
+    expect(errorsFor((b) => Object.assign(b.vocab[0], { article: undefined, alternatives: { de: ['Takt'] } }))).toContain(
+      'vocab.0.article: nouns must have an article',
+    )
+    expect(errorsFor((b) => (b.vocab[1].alternatives = { en: ['breathe'] }))).toEqual([
+      'vocab.1.alternatives: translation alternatives are only supported for phrases',
+    ])
+  })
+
+  it('rejects aliases duplicating primary, previous or other alternative answers under grading normalization', () => {
+    expect(check({ en: [' PLEASE   WAIT '] })).toEqual([expect.stringContaining('alternatives.en.0: duplicate accepted answer')])
+    expect(check({ en: ['wait here'] })).toEqual([expect.stringContaining('alternatives.en.0: duplicate accepted answer')])
+    expect(check({ de: ['Bitte warten Sie', 'bitte  WARTEN Sie'] })).toEqual([
+      expect.stringContaining('alternatives.de.1: duplicate accepted answer'),
+    ])
+    expect(errorsFor((b) => b.vocab.push({ ...phrase, de: 'Grüßen Sie ihn', alternatives: { de: ['Gruessen Sie ihn'] } }))).toEqual([
+      expect.stringContaining('alternatives.de.0: duplicate accepted answer'),
+    ])
+  })
+
+  it('rejects newly introduced typing prefixes in both languages and in either direction', () => {
+    expect(check({ en: ['Please wait here'] })).toEqual([expect.stringContaining('alternatives.en: accepted answers have a typing prefix conflict')])
+    expect(check({ de: ['Warten Sie'] })).toEqual([expect.stringContaining('alternatives.de: accepted answers have a typing prefix conflict')])
+    expect(check({ de: ['Bitte warten Sie', 'Bitte warten Sie hier'] })).toEqual([
+      expect.stringContaining('alternatives.de: accepted answers have a typing prefix conflict'),
+    ])
+  })
+
+  it('preserves the existing safe final-punctuation exception', () => {
+    expect(check({ en: ['Please wait!'], de: ['Warten Sie bitte.'] })).toEqual([])
+  })
+})
+
 describe('scenes', () => {
   const scene = (): NonNullable<ContentBundle['lessons'][0]['scene']> => ({
     characters: [

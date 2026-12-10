@@ -251,6 +251,29 @@ describe('playLesson', () => {
     expect(await repo.getProgress('t.words')).toMatchObject({ status: 'completed', completedAt: NOW - DAY_MS })
   })
 
+  it('unlocks the module picture on its last lesson, without awarding it again on a replay', async () => {
+    const content = vocabContent()
+    for (const id of ['vocab.pfoertner', 'vocab.probe']) {
+      await repo.addAttempt({ itemId: id, exerciseType: 'listening', correct: true, responseMs: 1, at: 0 })
+    }
+    await repo.putProgress({ id: 't.next', status: 'completed', completedAt: NOW - DAY_MS })
+    const opts = { root, lesson: content.lessons[0], content, repo, now: () => NOW }
+    const first = playLesson(opts)
+    await first.ready
+    while (root.querySelector('input')) answerVocab(true)
+    await first.finished
+    expect(root.querySelector('.module-pictures h3')?.textContent).toBe('Picture unlocked')
+    expect(root.querySelector('.module-picture h4')?.textContent).toBe('Track')
+    expect(await repo.getSetting('module-picture.t')).toBe(true)
+    first.dispose()
+    const again = playLesson(opts)
+    await again.ready
+    while (root.querySelector('input')) answerVocab(true)
+    await again.finished
+    expect(root.querySelector('.module-pictures')).toBeNull()
+    expect(await repo.getSetting('module-picture.t')).toBe(true)
+  })
+
   it('runs a grammar lesson’s pattern variations and saves each on its variation card', async () => {
     const lesson = lessonOfType('grammar')
     const pattern = bundle.grammar.find((g) => g.id === lesson.itemIds[0])!
@@ -587,11 +610,11 @@ describe('playLesson', () => {
       session.dispose()
     })
 
-    it('judges a story lesson’s mood by its answers: comedic when it went badly, triumphant when it went well', async () => {
+    it('judges a non-final story lesson’s mood by its answers: comedic when it went badly, triumphant when it went well', async () => {
       const storyContent = (): LessonContent => ({
         ...castContent(),
-        tracks: [{ id: 't', title: 'Track', lessonIds: ['t.story'], cast: ['karl', 'mira'] }],
-        lessons: [{ id: 't.story', title: 'Reading', type: 'story', itemIds: ['story.test'] }],
+        tracks: [{ id: 't', title: 'Track', lessonIds: ['t.story', 't.words'], cast: ['karl', 'mira'] }],
+        lessons: [{ id: 't.story', title: 'Reading', type: 'story', itemIds: ['story.test'] }, vocabContent().lessons[0]],
         stories: [
           {
             id: 'story.test',
