@@ -3,6 +3,8 @@
  * meaning from four options against a timer. The timer starts when the audio ends; the
  * phrase can be replayed, but the timer keeps running. Each answer is stored as an attempt
  * with its response time, and the drill shows the current streak and average response time.
+ * When it ends, every phrase asked is listed for an untimed review: the German, its meaning,
+ * and the learner's answer.
  */
 import type { VocabItem } from '../content/schema'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
@@ -167,6 +169,9 @@ export interface ListeningDrill {
   destroy(): void
 }
 
+/** Keeps review heading ids unique when several drills are on one page. */
+let reviewIds = 0
+
 /** How often the visible timer updates. */
 const TICK_MS = 100
 
@@ -182,7 +187,7 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
   const now = opts.now ?? (() => performance.now())
   const clock = opts.clock ?? Date.now
   const playAudio: PlayAudio = opts.playAudio ?? (({ text }) => speakGerman(text))
-  const answers: { correct: boolean; responseMs: number }[] = []
+  const answers: ListeningAnswer[] = []
 
   const doc = container.ownerDocument
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) => {
@@ -233,7 +238,7 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
         `Drill complete: ${s.correct} of ${s.answered} correct, average ${formatSeconds(s.averageMs ?? 0)}.`,
       )
       done.tabIndex = -1
-      card.replaceChildren(done)
+      card.replaceChildren(done, renderReview())
       done.focus()
       opts.onComplete?.(s)
       return
@@ -285,9 +290,10 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
         const responseMs = startedAt === undefined ? 0 : Math.max(0, now() - startedAt)
         timer.textContent = formatSeconds(responseMs)
         const correct = result.outcome === 'correct'
-        answers.push({ correct, responseMs })
+        const answer: ListeningAnswer = { question, choice: result.input, correct, responseMs }
+        answers.push(answer)
         record(question, result.input, correct, responseMs)
-        opts.onAnswer?.({ question, choice: result.input, correct, responseMs })
+        opts.onAnswer?.(answer)
         showStats()
         if (correct) {
           const answer = doc.createElement('span')
@@ -314,6 +320,36 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
     })
     choice.buttons[0]?.focus()
     play()
+  }
+
+  /**
+   * The untimed review shown with the result: every phrase asked, in session order, with its
+   * German, its meaning, the learner's answer and whether it was right. Built only from the
+   * answers already given, so reading it stores nothing and changes no stats.
+   */
+  function renderReview(): HTMLElement {
+    const section = el('section', 'listening-drill-review')
+    const heading = el('h3', 'listening-drill-review-title', 'Review the phrases')
+    heading.id = `listening-drill-review-${reviewIds++}`
+    section.setAttribute('aria-labelledby', heading.id)
+    const list = el('ol', 'listening-drill-review-list')
+    for (const { question, choice, correct } of answers) {
+      const item = el('li', `listening-drill-review-item ${correct ? 'is-correct' : 'is-wrong'}`)
+      const german = el('p', 'listening-drill-review-german', question.text)
+      german.lang = 'de'
+      const meaning = el('p', 'listening-drill-review-meaning', question.answer)
+      meaning.lang = 'en'
+      const yours = el('p', 'listening-drill-review-answer')
+      const outcome = el('span', 'listening-drill-review-outcome', correct ? 'Correct' : 'Wrong')
+      const chosen = doc.createElement('span')
+      chosen.lang = 'en'
+      chosen.textContent = choice
+      yours.append(outcome, ': you chose ', chosen)
+      item.append(german, meaning, yours)
+      list.append(item)
+    }
+    section.append(heading, list)
+    return section
   }
 
   function record(question: ListeningQuestion, choice: string, correct: boolean, responseMs: number) {
