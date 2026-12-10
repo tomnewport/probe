@@ -382,6 +382,8 @@ describe('speaking prompt with online transcription', () => {
     expect(q('.speaking-transcript-text')!.textContent).toBe('ich bin der (different) neue Sänger (different)')
     expect(q('.speaking-model-text')!.textContent).toBe('Ich bin die (different) neue Sängerin. (different)')
     expect(q('.speaking-transcript-text mark .visually-hidden')!.textContent).toBe(' (different)')
+    // English text inside the German paragraph, so it is read with English pronunciation.
+    expect(q('.speaking-transcript-text mark .visually-hidden')!.lang).toBe('en')
   })
 
   it('shows the score and proposes Good enough from 0.8; one tap accepts it', async () => {

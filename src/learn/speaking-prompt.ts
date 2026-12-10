@@ -142,6 +142,7 @@ const diffText = (className: string, words: DiffWord[]): HTMLParagraphElement =>
       // Screen readers mostly don't announce <mark>, so say it too.
       const hidden = document.createElement('span')
       hidden.className = 'visually-hidden'
+      hidden.lang = 'en'
       hidden.textContent = ' (different)'
       mark.append(hidden)
       p.append(mark)
