@@ -15,7 +15,7 @@ export const REPORT_REPO = 'https://github.com/tomnewport/probe'
  * practical limit. Logs, then app state, are cut to stay under it. The learner's words never are.
  */
 export const MAX_URL_LENGTH = 8000
-/** Longest feedback text, in characters. Even fully percent-encoded it fits under the limit. */
+/** Longest feedback text in UTF-16 code units. Encoding can make the URL longer. */
 export const MAX_TEXT_LENGTH = 1000
 
 export type ReportKind = 'like' | 'language' | 'bug' | 'confusing' | 'feature' | 'other'
@@ -64,6 +64,8 @@ export interface BuiltReport {
   title: string
   body: string
   url: string
+  /** Whether the URL carries the title and body, or just opens the template. */
+  prefilled: boolean
   /** Log lines left out to fit the link limit. */
   logsDropped: number
   /** Whether the app state was left out to fit the link limit. */
@@ -72,10 +74,14 @@ export interface BuiltReport {
 
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim()
 
+function shorten(text: string, length: number): string {
+  const characters = [...text]
+  if (characters.length <= length) return text
+  return `${characters.slice(0, length - 1).join('').trimEnd()}…`
+}
+
 export function reportTitle(kind: ReportKind, text: string): string {
-  const summary = oneLine(text)
-  const short = summary.length > 60 ? `${summary.slice(0, 59).trimEnd()}…` : summary
-  return `[Feedback] ${kindInfo(kind).label}: ${short}`
+  return `[Feedback] ${kindInfo(kind).label}: ${shorten(oneLine(text), 60)}`
 }
 
 const code = (s: string) => `\`${s.replace(/`/g, "'")}\``
@@ -119,14 +125,17 @@ function reportBody(input: ReportInput, logs: LogEntry[], logsDropped: number, i
   return lines.join('\n')
 }
 
-export function issueUrl(repo: string, template: string, title: string, body: string): string {
-  const q = new URLSearchParams({ template, title, body })
+export function issueUrl(repo: string, template: string, title?: string, body?: string): string {
+  const q = new URLSearchParams({ template })
+  if (title !== undefined) q.set('title', title)
+  if (body !== undefined) q.set('body', body)
   return `${repo}/issues/new?${q.toString()}`
 }
 
 /**
  * The report and its link. Older log lines are dropped one at a time until the link fits, then
- * the app state; the learner's text and the context are always kept.
+ * the app state. If the core report still exceeds the link limit, open the template alone
+ * and keep the draft available to copy.
  */
 export function buildReport(input: ReportInput, { repo = REPORT_REPO, maxLength = MAX_URL_LENGTH } = {}): BuiltReport {
   const title = reportTitle(input.kind, input.text)
@@ -139,6 +148,7 @@ export function buildReport(input: ReportInput, { repo = REPORT_REPO, maxLength 
       title,
       body,
       url: issueUrl(repo, template, title, body),
+      prefilled: true,
       logsDropped: all.length - keep,
       stateDropped: !includeState && input.state !== undefined,
     }
@@ -155,7 +165,9 @@ export function buildReport(input: ReportInput, { repo = REPORT_REPO, maxLength 
   }
   report = build(lo, true)
   if (report.url.length <= maxLength) return report
-  return build(0, false)
+  report = build(0, false)
+  if (report.url.length <= maxLength) return report
+  return { ...report, url: issueUrl(repo, template), prefilled: false }
 }
 
 /** A CSS selector path for an element, for a developer to find it again. */
@@ -185,5 +197,5 @@ export function selectorFor(el: Element, root?: Element): string {
 export function describeElement(el: Element): SelectedElement {
   const label = el.getAttribute('aria-label') ?? el.getAttribute('alt') ?? ''
   const text = oneLine(label || (el as HTMLElement).innerText || el.textContent || '')
-  return { text: text.length > 120 ? `${text.slice(0, 119)}…` : text, selector: selectorFor(el) }
+  return { text: shorten(text, 120), selector: selectorFor(el) }
 }

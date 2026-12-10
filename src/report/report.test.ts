@@ -30,6 +30,15 @@ describe('buildReport', () => {
     expect(params(report.url).get('body')).toBe(report.body)
   })
 
+  it('preserves punctuation, line breaks and Unicode when the prefill link is decoded', () => {
+    const text = 'Pförtner & A+B #2 = 50% 😀\n“界”'
+    const report = buildReport(input({ text }))
+    expect(report.prefilled).toBe(true)
+    expect(params(report.url).get('title')).toBe(report.title)
+    expect(params(report.url).get('body')).toBe(report.body)
+    expect(report.body).toContain(text)
+  })
+
   it('includes the type, the text, the screen, lesson, version, browser and screen size', () => {
     const { body } = buildReport(input())
     expect(body).toContain('**Type:** A bug in the app')
@@ -83,9 +92,21 @@ describe('buildReport', () => {
     expect(report.body).toContain(text)
   })
 
-  it('fits the longest allowed text in the worst encoding', () => {
-    const report = buildReport(input({ text: '😀'.repeat(MAX_TEXT_LENGTH / 2), element: { text: 'z'.repeat(120), selector: 'a > b' } }))
+  it('shortens an emoji title without splitting a character', () => {
+    const report = buildReport(input({ text: '😀'.repeat(MAX_TEXT_LENGTH / 2) }))
+    expect(report.prefilled).toBe(true)
+    expect(report.title).toContain(`${'😀'.repeat(59)}…`)
+    expect(params(report.url).get('title')).toBe(report.title)
+  })
+
+  it('opens the template without an oversized query and retains the learner’s full draft', () => {
+    const text = '界'.repeat(MAX_TEXT_LENGTH)
+    const report = buildReport(input({ text }))
+    expect(report.prefilled).toBe(false)
     expect(report.url.length).toBeLessThanOrEqual(MAX_URL_LENGTH)
+    expect([...params(report.url)]).toEqual([['template', 'feedback-bug.md']])
+    expect(report.body).toContain(text)
+    expect(report.body).toContain(context.route)
   })
 })
 

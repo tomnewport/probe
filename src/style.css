@@ -238,8 +238,8 @@ progress::-moz-progress-bar { background: var(--wine); border-radius: 999px; }
 .report-kinds legend { padding: 0; margin-bottom: 0.25rem; }
 .report-kinds label { display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem; }
 .report-kinds input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--wine); }
-.report-dialog label[for='report-text'] { display: block; font-weight: 600; margin-bottom: 0.25rem; }
-#report-text {
+.report-dialog label[for='report-text'], .report-dialog label[for='report-copy-text'] { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+#report-text, #report-copy-text {
   box-sizing: border-box;
   width: 100%;
   font: inherit;

@@ -72,7 +72,7 @@ describe('feedback flow', () => {
     press('Open GitHub to send')
     expect(open).toHaveBeenCalledWith(report.url)
     expect(new URL(report.url).searchParams.get('template')).toBe('feedback-language.md')
-    expect(heading()).toBe('Thank you')
+    expect(heading()).toBe('Finish on GitHub')
     press('Close')
     expect(dialog.open).toBe(false)
   })
