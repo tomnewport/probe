@@ -418,6 +418,21 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   flex: 1 1 12rem;
   padding: 0 0.75rem;
 }
+.typed-answer-punctuation { display: none; }
+@media (any-pointer: coarse) {
+  .typed-answer-punctuation {
+    display: flex;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .typed-answer-punctuation button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    touch-action: manipulation;
+  }
+}
 .typed-answer-feedback { flex-basis: 100%; margin: 0; min-height: 1.5em; }
 /* Feedback colours; the words ("Correct", "Not quite. Answer: …") say it too. */
 .typed-answer[data-outcome='correct'] input { border-color: var(--green); }

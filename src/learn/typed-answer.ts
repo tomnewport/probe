@@ -56,6 +56,15 @@ export interface TypedAnswer {
   dontKnow: HTMLButtonElement
 }
 
+const PUNCTUATION_KEYS = [
+  [',', 'comma'],
+  ['.', 'period'],
+  ['?', 'question mark'],
+  ['!', 'exclamation mark'],
+  ["'", 'apostrophe'],
+  ['-', 'hyphen'],
+] as const
+
 let nextId = 0
 
 /**
@@ -95,6 +104,29 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   input.enterKeyHint = 'done'
   if (opts.lang) input.lang = opts.lang
 
+  const punctuation = document.createElement('div')
+  punctuation.className = 'typed-answer-punctuation'
+  punctuation.setAttribute('role', 'group')
+  punctuation.setAttribute('aria-label', 'Punctuation')
+  const keys = PUNCTUATION_KEYS.map(([character, name]) => {
+    const key = document.createElement('button')
+    key.type = 'button'
+    key.textContent = character
+    key.setAttribute('aria-label', `Insert ${name}`)
+    // Keep the keyboard open and retain the selection when a key is tapped.
+    key.addEventListener('pointerdown', (e) => {
+      if (document.activeElement === input) e.preventDefault()
+    })
+    key.addEventListener('click', () => {
+      if (input.readOnly) return
+      input.focus()
+      input.setRangeText(character, input.selectionStart ?? input.value.length, input.selectionEnd ?? input.value.length, 'end')
+      input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: character }))
+    })
+    return key
+  })
+  punctuation.append(...keys)
+
   const dontKnow = document.createElement('button')
   dontKnow.type = 'button'
   dontKnow.textContent = "I don't know"
@@ -104,7 +136,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   feedback.className = 'typed-answer-feedback'
   feedback.setAttribute('role', 'status')
 
-  root.append(label, input, dontKnow, feedback)
+  root.append(label, punctuation, input, dontKnow, feedback)
   container.append(root)
 
   let done = false
@@ -112,6 +144,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     done = true
     input.readOnly = true
     dontKnow.setAttribute('aria-disabled', 'true')
+    keys.forEach((key) => (key.disabled = true))
     root.dataset.outcome = outcome
     opts.onResult({ outcome, input: input.value, answer, responseMs: now() - started })
   }

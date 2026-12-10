@@ -189,10 +189,10 @@ describe('renderFlashcardLesson', () => {
 
   it('reveals each primary translation after a missed phrase with alternatives', () => {
     render([wait])
-    ;(container.querySelector('.typed-answer button') as HTMLButtonElement).click()
+    ;(container.querySelector('.typed-answer > button') as HTMLButtonElement).click()
     expect(container.querySelector('.typed-answer-feedback')?.textContent).toBe('Answer: Please wait')
     continueButton()!.click()
-    ;(container.querySelector('.typed-answer button') as HTMLButtonElement).click()
+    ;(container.querySelector('.typed-answer > button') as HTMLButtonElement).click()
     expect(container.querySelector('.typed-answer-feedback')?.textContent).toBe('Answer: Warten Sie bitte')
   })
 
@@ -284,7 +284,7 @@ describe('renderFlashcardLesson', () => {
 
   it("requeues a card after I don't know", () => {
     render([pfoertner])
-    ;(container.querySelector('.typed-answer button') as HTMLButtonElement).click()
+    ;(container.querySelector('.typed-answer > button') as HTMLButtonElement).click()
     expect(answers[0].result.outcome).toBe('revealed')
     continueButton()!.click()
     expect(prompt()).toBe('stage door keeper')

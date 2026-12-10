@@ -318,8 +318,11 @@ describe('phrase translation alternatives', () => {
     ])
   })
 
-  it('preserves the existing safe final-punctuation exception', () => {
-    expect(check({ en: ['Please wait!'], de: ['Warten Sie bitte.'] })).toEqual([])
+  it('rejects alternatives that only add optional punctuation', () => {
+    expect(check({ en: ['Please wait!'], de: ['Warten Sie, bitte.'] })).toEqual([
+      expect.stringContaining('alternatives.en.0: duplicate accepted answer'),
+      expect.stringContaining('alternatives.de.0: duplicate accepted answer'),
+    ])
   })
 })
 

@@ -196,13 +196,13 @@ New versions are not activated automatically: the app shows a "Reload" prompt so
 
 ## Typed answers
 
-Learn mode's typed answers use `renderTypedAnswer()` in `src/learn/typed-answer.ts`. The field has autocomplete, autocorrect, autocapitalize and spellcheck off, has no Submit button (the answer is accepted on the keystroke that makes it correct), and offers "I don't know" to reveal the answer. A field holding only `.`, `!`, `?` or spaces is cleared as it is typed (text being edited is never rewritten), so the final punctuation of an answer that was already accepted (answers are listed with and without it) doesn't spill into the next card's field. Tolerance rules are a pluggable `Matcher` returning `correct`, `almost` or `wrong`; only `correct` accepts while typing, and Enter commits the field and reports the matcher's verdict (`almost` or `wrong`), showing the answer. The default is the shared grading rules below.
+Learn mode's typed answers use `renderTypedAnswer()` in `src/learn/typed-answer.ts`. The field has autocomplete, autocorrect, autocapitalize and spellcheck off, has no Submit button (the answer is accepted on the keystroke that makes it correct), and offers "I don't know" to reveal the answer. A field holding only `.`, `!`, `?` or spaces is cleared as it is typed (text being edited is never rewritten), so the final punctuation of an answer that was already accepted doesn't spill into the next card's field. Tolerance rules are a pluggable `Matcher` returning `correct`, `almost` or `wrong`; only `correct` accepts while typing, and Enter commits the field and reports the matcher's verdict (`almost` or `wrong`), showing the answer. On touch devices, the answer field offers keys for comma, period, question mark, exclamation mark, apostrophe and hyphen alongside the device keyboard. The default matcher uses the shared grading rules below.
 
 ### Grading rules
 
 Vocab, grammar and story short answers are all graded by `gradeTypedAnswer()` in `src/learn/grading.ts` (decided in #2), the typed-answer field's default matcher:
 
-- **Correct:** an accepted answer, ignoring case and surrounding whitespace, with `ae`/`oe`/`ue` accepted for `ä`/`ö`/`ü` and `ss` for `ß`.
+- **Correct:** an accepted answer, ignoring case, surrounding whitespace, final `.`, `?` or `!`, and an optional comma before a final `please` or `bitte`. Straight and curly apostrophes compare alike. The grader accepts `ae`/`oe`/`ue` for `ä`/`ö`/`ü` and `ss` for `ß`.
 - **Almost:** one edit (Levenshtein distance 1, after the normalisation above) from an accepted answer of 5 or more letters, not counting a leading article. The spelling is shown and the card is requeued, as for a wrong answer.
 - **Wrong:** everything else. A mistake in or next to an article anywhere in the answer (`der`/`die`/`das`, and the case and number forms `den`/`dem`/`des` and `ein`/`eine`/`einen`/`einem`/`einer`/`eines`) is always wrong, even when it is one edit away.
 
@@ -293,7 +293,7 @@ It is played from the Speed screen and Today (see Speed drills).
 
 The `ankommen` track covers a guest singer's first day: the stage door (Pförtner), reading the Dispo and dealing with the KBB, in person and on the phone. Its lessons, in order: stage-door words, the stage-door conversation, Dispo words, KBB words, two KBB conversations (at the office, on the phone), first-day phrases, and two listening items.
 
-- Words and phrases are `vocab` items; phrases have `partOfSpeech: 'phrase'`, ids starting `phrase.`, and no final punctuation in German or English, so the typed answer is accepted as it is typed.
+- Words and phrases are `vocab` items; phrases have `partOfSpeech: 'phrase'`, ids starting `phrase.`, and no final punctuation in German or English. Learners can include optional sentence punctuation in their answers.
 - No accepted answer of an item may be a prefix of another (e.g. *guest* and *guest artist*): typed answers are accepted on the matching keystroke, so the longer form could never be typed in full. Only final punctuation may be added (grammar answers list `…Moment!` and `…Moment`), since the typed-answer field clears punctuation typed after an accepted answer. A test checks this across the whole bundle.
 - Each conversation lesson lists every node of one tree, root first; replies branch to the other nodes.
 - Listening items are `story` records with TTS audio whose transcript is the story text. The audio files aren't generated yet (#73), so the build warns that they are missing.
