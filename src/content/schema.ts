@@ -89,6 +89,8 @@ export const VocabItem = z
     article: z.enum(['der', 'die', 'das']).optional(),
     plural: Text.optional(),
     notes: Text.optional(),
+    /** A teaching card for a term that needs more context than its English gloss. */
+    wordInfo: z.strictObject({ explanation: Text, fact: Text.optional() }).optional(),
     audioId: Id.optional(),
     /**
      * A compound word's parts, in order, each spelled as it appears in `de` (so they join to
