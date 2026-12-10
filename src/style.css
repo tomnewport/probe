@@ -468,6 +468,17 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .speaking-record[aria-pressed="true"] { font-weight: 700; }
 .speaking-status { margin: 0; min-height: 1.5em; }
 .speaking-model-text { font-weight: 600; }
+/* Online transcription: words that differ from the closest model answer are underlined, not only coloured. */
+.speaking-transcript p, .speaking-score, .speaking-transcript-problem { margin: 0; }
+.speaking-transcript-text { font-weight: 600; }
+mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoration: underline wavy var(--red); text-underline-offset: 3px; border-radius: 0.125rem; }
+.speaking-score { font-weight: 600; }
+.speaking-transcript-problem { color: var(--muted); }
+.speaking-notice { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem 0.75rem; border-left: 3px solid var(--gold); background: var(--soft); }
+.speaking-notice p { margin: 0; }
+.speaking-notice-dismiss { min-height: 48px; align-self: flex-start; }
+/* The grade the score proposes is outlined until the learner accepts it or picks the other. */
+.speaking-grades .speaking-grade[data-proposed="true"]:not([aria-disabled="true"]) { border-width: 3px; border-color: var(--wine); }
 /* A self-grade has no right answer, so the chosen grade is marked like a revealed answer, never struck through like a wrong pick. */
 .speaking-grades .speaking-grade[data-chosen="true"],
 .conversation-grades .conversation-grade[data-chosen="true"] { text-decoration: none; border-width: 3px; border-color: var(--wine); background: var(--soft); color: var(--wine); font-weight: 700; opacity: 1; }

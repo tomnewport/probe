@@ -1,11 +1,21 @@
 /**
- * Speaking prompt, the offline speaking flow: the learner records their answer, plays it
- * back next to the model recording, and grades it themselves, Wrong or Good enough.
- * Nothing here needs a connection: the recording stays in memory, the model clip is served
- * from the downloaded audio pack (falling back to speech synthesis), and the grade is the
- * learner's own.
+ * Speaking prompt: the learner records their answer, plays it back next to the model
+ * recording, and grades it, Wrong or Good enough.
+ *
+ * Offline (the flow from #39) nothing needs a connection: the recording stays in memory, the
+ * model clip is served from the downloaded audio pack (falling back to speech synthesis), and
+ * the grade is the learner's own.
+ *
+ * Online, with a `Transcriber` (the browser's speech recognition), what they said is also
+ * transcribed and compared with the closest model answer: the words that differ are
+ * highlighted, the similarity score (see `similarity.ts`) proposes a grade, and one tap on
+ * either grade accepts or overrides it. Without a connection, without speech recognition, or
+ * if recognition fails, it is the offline flow.
  */
 import { speakGermanToEnd, type PlayPrompt, type Recorder } from './conversation'
+import { closestModel, diffWords, proposedGrade, type DiffWord } from './similarity'
+import { TranscriptionError, type Transcriber } from './speech-recognition'
+import type { LearnerRepository } from '../learner/repository'
 
 /** The learner's self-grade for a spoken answer. */
 export type SpeakingGrade = 'wrong' | 'good-enough'
@@ -25,6 +35,18 @@ export interface SpeakingItem {
   promptLang?: string
   /** The model answer, in German: its text and, if there is one, the id of its clip. */
   model: { text: string; audioId?: string }
+  /** Other acceptable answers, in German; a transcript is compared with the closest answer. */
+  alternatives?: readonly string[]
+}
+
+/** What online transcription made of the answer, and the grade it proposed. */
+export interface SpeakingScore {
+  transcript: string
+  /** The model answer (or alternative) closest to the transcript. */
+  closest: string
+  /** Normalised Levenshtein similarity of the transcript to `closest`, 0–1. */
+  similarity: number
+  proposed: SpeakingGrade
 }
 
 export interface SpeakingAnswer {
@@ -32,6 +54,35 @@ export interface SpeakingAnswer {
   grade: SpeakingGrade
   /** The learner's recording; absent if they compared without recording. */
   recording?: Blob
+  /** The transcript and its score; absent when the answer wasn't transcribed (offline flow). */
+  score?: SpeakingScore
+}
+
+/**
+ * The one-time privacy note shown before online transcription is first used: `seen` once
+ * the learner has dismissed it, and `dismiss` to remember that (e.g. `speechNoticeSetting()`).
+ */
+export interface SpeechNotice {
+  seen: boolean
+  dismiss(): void
+}
+
+export const SPEECH_NOTICE_TEXT =
+  'When you are online, what you record is also sent to Google (in Chrome) or Apple (in Safari) to turn it into text and score it.'
+
+/** Learner setting that is `true` once the privacy note has been dismissed. */
+export const SPEECH_NOTICE_SETTING = 'speech-recognition.notice-seen'
+
+/** The privacy note's state, kept in learner settings so it is only shown once. */
+export async function loadSpeechNotice(repo: Pick<LearnerRepository, 'getSetting' | 'setSetting'>): Promise<SpeechNotice> {
+  const notice: SpeechNotice = {
+    seen: (await repo.getSetting(SPEECH_NOTICE_SETTING)) === true,
+    dismiss() {
+      notice.seen = true
+      void repo.setSetting(SPEECH_NOTICE_SETTING, true).catch(() => undefined)
+    },
+  }
+  return notice
 }
 
 export interface SpeakingPromptOptions {
@@ -43,6 +94,15 @@ export interface SpeakingPromptOptions {
   recorder?: Recorder
   /** Plays the model answer, e.g. `createPromptPlayer()`; defaults to speech synthesis only. */
   playModel?: PlayPrompt
+  /**
+   * Transcribes the answer when online, e.g. `createSpeechTranscriber()`. Without one, or
+   * offline, it is the offline flow.
+   */
+  transcriber?: Transcriber
+  /** Whether there is a connection; defaults to `navigator.onLine`. */
+  isOnline?: () => boolean
+  /** The one-time privacy note before transcription; without it, the note is shown every time. */
+  speechNotice?: SpeechNotice
   /** Called once, when the learner grades their answer. */
   onAnswer?: (answer: SpeakingAnswer) => void
   /** Turns a recording into a URL to play it back; defaults to `URL.createObjectURL`. */
@@ -65,13 +125,43 @@ const button = (className: string, text: string): HTMLButtonElement => {
   return b
 }
 
+
+/** A text whose words not matching the other text are highlighted. */
+const diffText = (className: string, words: DiffWord[]): HTMLParagraphElement => {
+  const p = document.createElement('p')
+  p.className = className
+  p.lang = 'de'
+  words.forEach(({ word, match }, k) => {
+    if (k > 0) p.append(' ')
+    if (match) {
+      p.append(word)
+    } else {
+      const mark = document.createElement('mark')
+      mark.className = 'speaking-diff'
+      mark.textContent = word
+      p.append(mark)
+    }
+  })
+  return p
+}
+
+/** Why a transcript couldn't be scored, for the learner. */
+const transcriptionProblem = (error: unknown): string =>
+  error instanceof TranscriptionError && error.code === 'network'
+    ? "No connection, so your answer wasn't transcribed. Compare it with the model and grade yourself."
+    : error === 'empty'
+      ? "Couldn't make out any words. Compare your answer with the model and grade yourself."
+      : "Speech recognition didn't work this time. Compare your answer with the model and grade yourself."
+
 /**
  * Renders a speaking prompt into `container`. The prompt is shown with Record; Stop ends
  * the recording and shows it (to play back) next to the model answer's text and a Play
- * model button. The learner then grades themselves Wrong or Good enough.
+ * model button. Online, with a transcriber, it also shows what was recognised against the
+ * closest model answer, with the differences highlighted, the similarity score and the grade
+ * it proposes. The learner then grades it Wrong or Good enough: one tap accepts or overrides.
  */
 export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromptOptions): SpeakingPrompt {
-  const { item, recorder } = opts
+  const { item, recorder, transcriber } = opts
   const playModel: PlayPrompt =
     opts.playModel ??
     Object.assign(({ text }: { text: string }) => speakGermanToEnd(text), {
@@ -79,6 +169,8 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
     })
   const objectUrl = opts.objectUrl ?? ((blob: Blob) => URL.createObjectURL(blob))
   const revokeObjectUrl = opts.revokeObjectUrl ?? ((url: string) => URL.revokeObjectURL(url))
+  const isOnline = opts.isOnline ?? (() => globalThis.navigator?.onLine !== false)
+  const notice = opts.speechNotice ?? { seen: false, dismiss: () => {} }
   let recordingUrl: string | undefined
   // Set once the learner compares (with or without a recording); later clicks are ignored.
   let compared = false
@@ -107,62 +199,121 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
 
   // Without a recorder, or if the microphone can't be used, compare without a recording.
   const compareWithout = button('speaking-compare', 'Compare with the model')
-  compareWithout.addEventListener('click', () => compare(undefined))
+  compareWithout.addEventListener('click', () => compare(undefined, undefined))
 
-  if (recorder) {
+  // Transcription is offered with a transcriber while online; whether it is still online is
+  // checked again when recording starts.
+  const canTranscribe = () => transcriber !== undefined && isOnline()
+
+  /** What the learner can do to answer: Record (with a recorder or transcription), or compare. */
+  const controls = (): HTMLElement[] => {
+    if (!recorder && !canTranscribe()) {
+      status.textContent = "This browser can't record. Say your answer aloud, then compare."
+      return [status, compareWithout]
+    }
     const record = button('speaking-record', 'Record')
     record.setAttribute('aria-pressed', 'false')
     let recording = false
-    // Set while `recorder.start()` is pending (e.g. the permission prompt is open).
+    // Set while starting (e.g. the permission prompt is open).
     let starting = false
-    // Set while `recorder.stop()` is pending, so a double tap on Stop can't start a new recording.
+    // Set while stopping, so a double tap on Stop can't start a new recording.
     let stopping = false
+    // Whether this recording is being transcribed, and whether the recorder is recording it.
+    let listening = false
+    let recordingWithRecorder = false
+    const cantRecord = (message: string) => {
+      status.textContent = message
+      if (!compareWithout.isConnected) card.append(compareWithout)
+    }
     record.addEventListener('click', async () => {
       if (compared || starting || stopping) return
       if (!recording) {
         starting = true
+        listening = canTranscribe()
+        let recorderStarted: boolean
         try {
-          await recorder.start()
-        } catch {
-          status.textContent = "Can't use the microphone. Say your answer aloud, then compare."
-          if (!compareWithout.isConnected) card.append(compareWithout)
-          return
+          const [rec, tr] = await Promise.allSettled([
+            recorder ? recorder.start() : Promise.reject(new Error('no recorder')),
+            listening ? transcriber!.start() : Promise.reject(new Error('not transcribing')),
+          ])
+          recorderStarted = rec.status === 'fulfilled'
+          // Without transcription, it is the offline flow.
+          if (listening && tr.status === 'rejected') listening = false
         } finally {
           starting = false
         }
+        if (recorder && !recorderStarted) {
+          if (listening) transcriber!.abort()
+          listening = false
+          cantRecord("Can't use the microphone. Say your answer aloud, then compare.")
+          return
+        }
+        if (!recorderStarted && !listening) {
+          cantRecord("Can't listen to your answer. Say it aloud, then compare.")
+          return
+        }
+        const release = () => {
+          if (recorderStarted) void recorder!.stop().catch(() => undefined)
+          if (listening) transcriber!.abort()
+        }
         // Disposed while the microphone was starting: release it at once.
         if (compared) {
-          void recorder.stop()
+          release()
           return
         }
         recording = true
-        stopRecording = () => void recorder.stop()
+        stopRecording = release
         record.textContent = 'Stop'
         record.setAttribute('aria-pressed', 'true')
-        status.textContent = 'Recording…'
+        status.textContent = recorderStarted ? 'Recording…' : 'Listening…'
+        recordingWithRecorder = recorderStarted
         return
       }
       recording = false
       stopping = true
       stopRecording = undefined
       record.setAttribute('aria-disabled', 'true')
-      let audio: Blob | undefined
-      try {
-        audio = await recorder.stop()
-      } catch {
-        // The recording was lost: compare without it.
-      } finally {
-        stopping = false
-      }
-      compare(audio)
+      if (listening) status.textContent = 'Transcribing…'
+      const [audio, transcript] = await Promise.allSettled([
+        recordingWithRecorder ? recorder!.stop() : Promise.resolve(undefined),
+        listening ? transcriber!.stop() : Promise.resolve(undefined),
+      ])
+      stopping = false
+      compare(
+        // A lost recording: compare without it.
+        audio.status === 'fulfilled' ? audio.value : undefined,
+        !listening
+          ? undefined
+          : transcript.status === 'rejected'
+            ? { error: transcript.reason }
+            : transcript.value
+              ? { transcript: transcript.value }
+              : { error: 'empty' },
+      )
     })
-    card.append(record, status)
-  } else {
-    status.textContent = "This browser can't record. Say your answer aloud, then compare."
-    card.append(status, compareWithout)
+    return [record, status]
   }
 
-  function compare(recording: Blob | undefined) {
+  if (canTranscribe() && !notice.seen) {
+    const note = document.createElement('div')
+    note.className = 'speaking-notice'
+    note.setAttribute('role', 'note')
+    const text = document.createElement('p')
+    text.textContent = SPEECH_NOTICE_TEXT
+    const ok = button('speaking-notice-dismiss', 'Got it')
+    ok.addEventListener('click', () => {
+      notice.dismiss()
+      const next = controls()
+      note.replaceWith(...next)
+      next[0].focus()
+    })
+    note.append(text, ok)
+    card.append(note)
+  } else {
+    card.append(...controls())
+  }
+
+  function compare(recording: Blob | undefined, transcription: { transcript: string } | { error: unknown } | undefined) {
     if (compared) return
     compared = true
     root.dataset.phase = 'grade'
@@ -185,31 +336,67 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
       first = yours
     }
 
+    let score: SpeakingScore | undefined
+    let diff: ReturnType<typeof diffWords> | undefined
+    if (transcription && 'transcript' in transcription) {
+      const { transcript } = transcription
+      const { model: closest, similarity } = closestModel(transcript, [item.model.text, ...(item.alternatives ?? [])])
+      score = { transcript, closest, similarity, proposed: proposedGrade(similarity) }
+      diff = diffWords(transcript, closest)
+      const said = document.createElement('div')
+      said.className = 'speaking-transcript'
+      const label = document.createElement('p')
+      label.textContent = 'You said:'
+      said.append(label, diffText('speaking-transcript-text', diff.said))
+      children.push(said)
+      first ??= said
+    } else if (transcription) {
+      const problem = document.createElement('p')
+      problem.className = 'speaking-transcript-problem'
+      problem.textContent = transcriptionProblem(transcription.error)
+      children.push(problem)
+    }
+
+    const modelAnswer = score?.closest ?? item.model.text
     const model = document.createElement('div')
     model.className = 'speaking-model'
     const modelLabel = document.createElement('p')
-    modelLabel.textContent = 'Model answer:'
-    const modelText = document.createElement('p')
-    modelText.className = 'speaking-model-text'
-    modelText.lang = 'de'
-    modelText.textContent = item.model.text
+    modelLabel.textContent = score && score.closest !== item.model.text ? 'Closest model answer:' : 'Model answer:'
+    const modelText = diff
+      ? diffText('speaking-model-text', diff.model)
+      : Object.assign(document.createElement('p'), { className: 'speaking-model-text', lang: 'de', textContent: modelAnswer })
     const play = button('flashcards-listen speaking-play-model', 'Play model')
     play.addEventListener('click', () => {
       playModel.stop?.()
-      void playModel({ audioId: item.model.audioId, text: item.model.text }).catch(() => undefined)
+      // Only the main model answer has a clip; an alternative is spoken.
+      const audioId = modelAnswer === item.model.text ? item.model.audioId : undefined
+      void playModel({ audioId, text: modelAnswer }).catch(() => undefined)
     })
     model.append(modelLabel, modelText, play)
     children.push(model)
 
+    if (score) {
+      const match = document.createElement('p')
+      match.className = 'speaking-score'
+      const percent = Math.round(score.similarity * 100)
+      const proposedLabel = SPEAKING_GRADES.find((g) => g.grade === score.proposed)!.label
+      match.textContent = `Match: ${percent}%. Proposed grade: ${proposedLabel}.`
+      children.push(match)
+    }
+
     const grades = document.createElement('fieldset')
     grades.className = 'multiple-choice speaking-grades'
     const legend = document.createElement('legend')
-    legend.textContent = 'How did you do?'
+    legend.textContent = score ? 'Accept the proposed grade, or change it:' : 'How did you do?'
     grades.append(legend)
     let graded = false
     const gradeButtons = SPEAKING_GRADES.map(({ grade, label }) => {
       const b = button('multiple-choice-option speaking-grade', label)
       b.dataset.grade = grade
+      if (score?.proposed === grade) {
+        b.dataset.proposed = 'true'
+        b.setAttribute('aria-label', `${label} (proposed)`)
+      }
       b.addEventListener('click', () => {
         if (graded) return
         graded = true
@@ -217,7 +404,7 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
         b.dataset.chosen = 'true'
         root.dataset.phase = 'done'
         playModel.stop?.()
-        opts.onAnswer?.({ item, grade, ...(recording ? { recording } : {}) })
+        opts.onAnswer?.({ item, grade, ...(recording ? { recording } : {}), ...(score ? { score } : {}) })
       })
       return b
     })
