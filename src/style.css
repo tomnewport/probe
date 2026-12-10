@@ -465,6 +465,7 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .flashcards-progress, .flashcards-direction { margin: 0; color: var(--muted); }
 .flashcards-prompt { margin: 0; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; hyphens: auto; overflow-wrap: break-word; }
 .flashcards-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.flashcards-breakdown { margin: 0.25rem 0; }
 .flashcards-continue { align-self: flex-start; min-height: 48px; }
 .flashcards-listen { align-self: flex-start; min-height: 48px; }
 .pattern-title { margin: 0; font-size: 1.25rem; }
