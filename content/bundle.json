@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "tracks": [
     {
       "id": "ankommen",
@@ -101,6 +101,25 @@
         "technik.maske.gespraech",
         "technik.requisite.gespraech",
         "technik.hoeren"
+      ]
+    },
+    {
+      "id": "alltag",
+      "title": "Alltag",
+      "description": "Living in a production town: travel, housing, and the registration and tax words a guest meets (vocabulary, not advice).",
+      "lessonIds": [
+        "alltag.reise.vocab",
+        "alltag.wohnung.vocab",
+        "alltag.papiere.vocab",
+        "alltag.phrasen",
+        "alltag.reise.gespraech",
+        "alltag.wohnung.gespraech",
+        "alltag.papiere.gespraech",
+        "alltag.hoeren"
+      ],
+      "cast": [
+        "herr-berger",
+        "frau-klose"
       ]
     },
     {
@@ -1397,6 +1416,175 @@
       "title": "Listening: backstage messages",
       "type": "story",
       "itemIds": ["story.technik.anprobe", "story.technik.maske"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "alltag.reise.vocab",
+      "title": "Getting there",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.alltag.hauptbahnhof",
+        "vocab.alltag.zug",
+        "vocab.alltag.gleis",
+        "vocab.alltag.fahrkarte",
+        "vocab.alltag.deutschlandticket",
+        "vocab.alltag.verspaetung",
+        "vocab.alltag.anschluss",
+        "vocab.alltag.umsteigen",
+        "vocab.alltag.ausfallen",
+        "vocab.alltag.strassenbahn",
+        "vocab.alltag.haltestelle",
+        "vocab.alltag.aussteigen",
+        "vocab.vorsingen.reisekosten"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check Gleis against Bahnsteig as the word a traveller hears for the platform."
+      }
+    },
+    {
+      "id": "alltag.wohnung.vocab",
+      "title": "Your flat",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.unterkunft",
+        "vocab.alltag.wohnung",
+        "vocab.alltag.zimmer",
+        "vocab.alltag.moebliert",
+        "vocab.alltag.vermieter",
+        "vocab.alltag.miete",
+        "vocab.alltag.nebenkosten",
+        "vocab.alltag.warmmiete",
+        "vocab.alltag.kaution",
+        "vocab.alltag.mietvertrag",
+        "vocab.alltag.wg",
+        "vocab.alltag.untermiete",
+        "vocab.schluessel",
+        "vocab.alltag.klingel",
+        "vocab.alltag.briefkasten",
+        "vocab.alltag.muell",
+        "vocab.alltag.waschmaschine"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "alltag.papiere.vocab",
+      "title": "Registration and tax (vocabulary, not advice)",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.alltag.anmeldung",
+        "vocab.alltag.sich-anmelden",
+        "vocab.alltag.sich-abmelden",
+        "vocab.alltag.buergeramt",
+        "vocab.alltag.meldebescheinigung",
+        "vocab.alltag.wohnungsgeberbestaetigung",
+        "vocab.alltag.termin",
+        "vocab.alltag.reisepass",
+        "vocab.alltag.formular",
+        "vocab.alltag.finanzamt",
+        "vocab.alltag.steuer-id",
+        "vocab.alltag.steuernummer",
+        "vocab.alltag.lohnsteuer",
+        "vocab.alltag.steuererklaerung",
+        "vocab.alltag.krankenversicherung",
+        "vocab.alltag.sozialversicherungsnummer",
+        "vocab.alltag.bankverbindung",
+        "vocab.alltag.rundfunkbeitrag",
+        "vocab.alltag.quittung"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Registration, tax and insurance words are vocabulary, not advice: notes say what a word means, never what to do. Check Bürgeramt against Bürgerbüro and Einwohnermeldeamt as the everyday name."
+      }
+    },
+    {
+      "id": "alltag.phrasen",
+      "title": "Everyday phrases",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.alltag.welches-gleis",
+        "phrase.alltag.zug-verspaetung",
+        "phrase.alltag.anschluss-verpasst",
+        "phrase.alltag.zum-theater",
+        "phrase.alltag.welche-linie",
+        "phrase.alltag.wo-aussteigen",
+        "phrase.alltag.einziehen",
+        "phrase.alltag.schluessel-holen",
+        "phrase.alltag.warmmiete",
+        "phrase.alltag.wlan",
+        "phrase.alltag.termin-anmeldung",
+        "phrase.alltag.formular-helfen",
+        "phrase.alltag.was-bedeutet",
+        "phrase.alltag.quittung"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "alltag.reise.gespraech",
+      "title": "At the tram stop with Herr Berger",
+      "type": "conversation",
+      "itemIds": [
+        "conv.alltag.berger",
+        "conv.alltag.berger-linie",
+        "conv.alltag.berger-fahrkarte",
+        "conv.alltag.berger-aussteigen",
+        "conv.alltag.berger-ende"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "alltag.wohnung.gespraech",
+      "title": "Moving in with Frau Klose",
+      "type": "conversation",
+      "itemIds": [
+        "conv.alltag.klose",
+        "conv.alltag.klose-briefkasten",
+        "conv.alltag.klose-wlan",
+        "conv.alltag.klose-muell",
+        "conv.alltag.klose-ende"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check the bin colours, which differ between towns."
+      }
+    },
+    {
+      "id": "alltag.papiere.gespraech",
+      "title": "Papers for the KBB (vocabulary, not advice)",
+      "type": "conversation",
+      "itemIds": [
+        "conv.alltag.kbb",
+        "conv.alltag.kbb-liste",
+        "conv.alltag.kbb-pass",
+        "conv.alltag.kbb-keine",
+        "conv.alltag.kbb-bank"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Registration, tax and insurance words are vocabulary, not advice: notes say what a word means, never what to do. Check Abrechnung and Lohnbuchhaltung as the words a KBB uses for pay."
+      }
+    },
+    {
+      "id": "alltag.hoeren",
+      "title": "Listening: a station and two messages",
+      "type": "story",
+      "itemIds": [
+        "story.alltag.durchsage",
+        "story.alltag.vermieterin",
+        "story.alltag.kbb"
+      ],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
@@ -6387,6 +6575,971 @@
         "de": ["Wohin lege ich das nach der Szene"]
       },
       "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.alltag.hauptbahnhof",
+      "de": "Hauptbahnhof",
+      "en": [
+        "main station",
+        "central station"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Hauptbahnhöfe",
+      "notes": "Written Hbf on signs and tickets.",
+      "parts": [
+        {
+          "de": "Haupt",
+          "en": "main"
+        },
+        {
+          "de": "bahnhof",
+          "en": "station"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.zug",
+      "de": "Zug",
+      "en": [
+        "train"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Züge"
+    },
+    {
+      "id": "vocab.alltag.gleis",
+      "de": "Gleis",
+      "en": [
+        "platform",
+        "track"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Gleise",
+      "notes": "Strictly the track; Gleis 7 is what the board and the announcements give. der Bahnsteig is the platform itself."
+    },
+    {
+      "id": "vocab.alltag.fahrkarte",
+      "de": "Fahrkarte",
+      "en": [
+        "ticket"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Fahrkarten",
+      "notes": "Also das Ticket.",
+      "parts": [
+        {
+          "de": "Fahr",
+          "en": "travel"
+        },
+        {
+          "de": "karte",
+          "en": "card"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.deutschlandticket",
+      "de": "Deutschlandticket",
+      "en": [
+        "Germany-wide travel pass",
+        "Deutschlandticket"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Deutschlandtickets",
+      "notes": "A monthly pass for local and regional buses, trams and trains across Germany; long-distance trains such as the ICE are not included.",
+      "parts": [
+        {
+          "de": "Deutschland",
+          "en": "Germany"
+        },
+        {
+          "de": "ticket",
+          "en": "ticket"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.verspaetung",
+      "de": "Verspätung",
+      "en": [
+        "lateness",
+        "delay"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Verspätungen",
+      "notes": "Der Zug hat zehn Minuten Verspätung: the train is ten minutes late."
+    },
+    {
+      "id": "vocab.alltag.anschluss",
+      "de": "Anschluss",
+      "en": [
+        "connection"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Anschlüsse",
+      "notes": "The next train or bus of a journey: den Anschluss verpassen, to miss the connection."
+    },
+    {
+      "id": "vocab.alltag.umsteigen",
+      "de": "umsteigen",
+      "en": [
+        "to change trains",
+        "to transfer"
+      ],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Ich steige in Würzburg um. Also used for buses and trams."
+    },
+    {
+      "id": "vocab.alltag.ausfallen",
+      "de": "ausfallen",
+      "en": [
+        "to be cancelled",
+        "to be canceled"
+      ],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Der Zug fällt aus. Also used of a rehearsal that is not happening."
+    },
+    {
+      "id": "vocab.alltag.strassenbahn",
+      "de": "Straßenbahn",
+      "en": [
+        "tram",
+        "streetcar"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Straßenbahnen",
+      "notes": "Also die Tram.",
+      "parts": [
+        {
+          "de": "Straßen",
+          "en": "street"
+        },
+        {
+          "de": "bahn",
+          "en": "railway"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.haltestelle",
+      "de": "Haltestelle",
+      "en": [
+        "stop",
+        "tram stop",
+        "bus stop"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Haltestellen"
+    },
+    {
+      "id": "vocab.alltag.aussteigen",
+      "de": "aussteigen",
+      "en": [
+        "to get off",
+        "to get out"
+      ],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Ich steige am Theaterplatz aus. The opposite is einsteigen."
+    },
+    {
+      "id": "vocab.alltag.wohnung",
+      "de": "Wohnung",
+      "en": [
+        "apartment",
+        "flat"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Wohnungen"
+    },
+    {
+      "id": "vocab.alltag.zimmer",
+      "de": "Zimmer",
+      "en": [
+        "room"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Zimmer"
+    },
+    {
+      "id": "vocab.alltag.moebliert",
+      "de": "möbliert",
+      "en": [
+        "furnished"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab.alltag.vermieter",
+      "de": "Vermieter",
+      "en": [
+        "landlord"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Vermieter",
+      "notes": "die Vermieterin for a woman."
+    },
+    {
+      "id": "vocab.alltag.miete",
+      "de": "Miete",
+      "en": [
+        "rent"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Mieten"
+    },
+    {
+      "id": "vocab.alltag.nebenkosten",
+      "de": "Nebenkosten",
+      "en": [
+        "additional costs",
+        "utilities"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Plural only. Heating, water and similar costs, on top of the rent.",
+      "parts": [
+        {
+          "de": "Neben",
+          "en": "additional"
+        },
+        {
+          "de": "kosten",
+          "en": "costs"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.warmmiete",
+      "de": "Warmmiete",
+      "en": [
+        "rent including utilities",
+        "total rent"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Warmmieten",
+      "notes": "The rent with the Nebenkosten included; die Kaltmiete is the rent without them.",
+      "parts": [
+        {
+          "de": "Warm",
+          "en": "warm"
+        },
+        {
+          "de": "miete",
+          "en": "rent"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.kaution",
+      "de": "Kaution",
+      "en": [
+        "deposit"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Kautionen",
+      "notes": "Money paid to the landlord at the start of a let and returned at the end."
+    },
+    {
+      "id": "vocab.alltag.mietvertrag",
+      "de": "Mietvertrag",
+      "en": [
+        "tenancy agreement",
+        "lease",
+        "rental agreement"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Mietverträge",
+      "parts": [
+        {
+          "de": "Miet",
+          "en": "rent"
+        },
+        {
+          "de": "vertrag",
+          "en": "contract"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.wg",
+      "de": "WG",
+      "en": [
+        "shared flat",
+        "flatshare"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "WGs",
+      "notes": "Wohngemeinschaft: a flat shared by people who each rent a room."
+    },
+    {
+      "id": "vocab.alltag.untermiete",
+      "de": "Untermiete",
+      "en": [
+        "sublet"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "zur Untermiete wohnen: to rent a room or flat from its tenant, not from the owner."
+    },
+    {
+      "id": "vocab.alltag.klingel",
+      "de": "Klingel",
+      "en": [
+        "doorbell"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Klingeln"
+    },
+    {
+      "id": "vocab.alltag.briefkasten",
+      "de": "Briefkasten",
+      "en": [
+        "letterbox",
+        "mailbox"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Briefkästen",
+      "parts": [
+        {
+          "de": "Brief",
+          "en": "letter"
+        },
+        {
+          "de": "kasten",
+          "en": "box"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.muell",
+      "de": "Müll",
+      "en": [
+        "rubbish",
+        "trash",
+        "garbage"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "No plural. Sorted into bins (Tonnen) by colour; which colour takes what varies from town to town."
+    },
+    {
+      "id": "vocab.alltag.waschmaschine",
+      "de": "Waschmaschine",
+      "en": [
+        "washing machine"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Waschmaschinen",
+      "parts": [
+        {
+          "de": "Wasch",
+          "en": "washing"
+        },
+        {
+          "de": "maschine",
+          "en": "machine"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.anmeldung",
+      "de": "Anmeldung",
+      "en": [
+        "registration",
+        "address registration"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Anmeldungen",
+      "notes": "Registering an address with the town. Also any sign-up, e.g. for a course."
+    },
+    {
+      "id": "vocab.alltag.sich-anmelden",
+      "de": "sich anmelden",
+      "en": [
+        "to register"
+      ],
+      "partOfSpeech": "verb",
+      "notes": "Ich melde mich an. Also to sign up, or to say you have arrived, e.g. at the stage door."
+    },
+    {
+      "id": "vocab.alltag.sich-abmelden",
+      "de": "sich abmelden",
+      "en": [
+        "to deregister"
+      ],
+      "partOfSpeech": "verb",
+      "notes": "The opposite of sich anmelden."
+    },
+    {
+      "id": "vocab.alltag.buergeramt",
+      "de": "Bürgeramt",
+      "en": [
+        "citizens' office",
+        "residents' office"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Bürgerämter",
+      "notes": "The town's office for registering an address and for ID documents. Also called Bürgerbüro or Einwohnermeldeamt.",
+      "parts": [
+        {
+          "de": "Bürger",
+          "en": "citizen"
+        },
+        {
+          "de": "amt",
+          "en": "office"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.meldebescheinigung",
+      "de": "Meldebescheinigung",
+      "en": [
+        "certificate of registration",
+        "proof of address"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Meldebescheinigungen",
+      "notes": "The paper the Bürgeramt issues after an Anmeldung.",
+      "parts": [
+        {
+          "de": "Melde",
+          "en": "registration"
+        },
+        {
+          "de": "bescheinigung",
+          "en": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.wohnungsgeberbestaetigung",
+      "de": "Wohnungsgeberbestätigung",
+      "en": [
+        "landlord's confirmation"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Wohnungsgeberbestätigungen",
+      "notes": "A form in which the landlord confirms that someone has moved in.",
+      "parts": [
+        {
+          "de": "Wohnungs",
+          "en": "flat"
+        },
+        {
+          "de": "geber",
+          "en": "giver"
+        },
+        {
+          "de": "bestätigung",
+          "en": "confirmation"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.termin",
+      "de": "Termin",
+      "en": [
+        "appointment"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Termine",
+      "notes": "Also any fixed date or slot in a diary."
+    },
+    {
+      "id": "vocab.alltag.reisepass",
+      "de": "Reisepass",
+      "en": [
+        "passport"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Reisepässe",
+      "notes": "Often just der Pass.",
+      "parts": [
+        {
+          "de": "Reise",
+          "en": "travel"
+        },
+        {
+          "de": "pass",
+          "en": "pass"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.formular",
+      "de": "Formular",
+      "en": [
+        "form"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Formulare"
+    },
+    {
+      "id": "vocab.alltag.finanzamt",
+      "de": "Finanzamt",
+      "en": [
+        "tax office"
+      ],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Finanzämter",
+      "parts": [
+        {
+          "de": "Finanz",
+          "en": "finance"
+        },
+        {
+          "de": "amt",
+          "en": "office"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.steuer-id",
+      "de": "Steuer-ID",
+      "en": [
+        "tax ID",
+        "personal tax number"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Steuer-Identifikationsnummer: a personal tax number that stays the same for life."
+    },
+    {
+      "id": "vocab.alltag.steuernummer",
+      "de": "Steuernummer",
+      "en": [
+        "tax number"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Steuernummern",
+      "notes": "A number given by a local Finanzamt, e.g. to the self-employed; not the same as the Steuer-ID.",
+      "parts": [
+        {
+          "de": "Steuer",
+          "en": "tax"
+        },
+        {
+          "de": "nummer",
+          "en": "number"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.lohnsteuer",
+      "de": "Lohnsteuer",
+      "en": [
+        "wage tax",
+        "income tax on wages"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "No plural. Income tax that an employer deducts from wages.",
+      "parts": [
+        {
+          "de": "Lohn",
+          "en": "wage"
+        },
+        {
+          "de": "steuer",
+          "en": "tax"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.steuererklaerung",
+      "de": "Steuererklärung",
+      "en": [
+        "tax return"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Steuererklärungen",
+      "parts": [
+        {
+          "de": "Steuer",
+          "en": "tax"
+        },
+        {
+          "de": "erklärung",
+          "en": "declaration"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.krankenversicherung",
+      "de": "Krankenversicherung",
+      "en": [
+        "health insurance"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Krankenversicherungen",
+      "parts": [
+        {
+          "de": "Kranken",
+          "en": "sickness"
+        },
+        {
+          "de": "versicherung",
+          "en": "insurance"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.sozialversicherungsnummer",
+      "de": "Sozialversicherungsnummer",
+      "en": [
+        "social security number",
+        "national insurance number"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Sozialversicherungsnummern",
+      "notes": "The number of the state pension insurance account.",
+      "parts": [
+        {
+          "de": "Sozial",
+          "en": "social"
+        },
+        {
+          "de": "versicherungs",
+          "en": "insurance"
+        },
+        {
+          "de": "nummer",
+          "en": "number"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.bankverbindung",
+      "de": "Bankverbindung",
+      "en": [
+        "bank details"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Bankverbindungen",
+      "notes": "The IBAN and the account holder's name, e.g. for paying a fee.",
+      "parts": [
+        {
+          "de": "Bank",
+          "en": "bank"
+        },
+        {
+          "de": "verbindung",
+          "en": "connection"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.rundfunkbeitrag",
+      "de": "Rundfunkbeitrag",
+      "en": [
+        "broadcasting fee",
+        "TV licence fee"
+      ],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Rundfunkbeiträge",
+      "notes": "A fee per household for public radio and television; its letters come from the Beitragsservice.",
+      "parts": [
+        {
+          "de": "Rundfunk",
+          "en": "broadcasting"
+        },
+        {
+          "de": "beitrag",
+          "en": "contribution"
+        }
+      ]
+    },
+    {
+      "id": "vocab.alltag.quittung",
+      "de": "Quittung",
+      "en": [
+        "receipt"
+      ],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Quittungen"
+    },
+    {
+      "id": "phrase.alltag.welches-gleis",
+      "de": "Von welchem Gleis fährt der Zug nach Köln",
+      "en": [
+        "Which platform does the train to Cologne leave from",
+        "Which platform does the Cologne train leave from"
+      ],
+      "alternatives": {
+        "en": [
+          "What platform does the train to Cologne leave from",
+          "Which platform is the train to Cologne"
+        ],
+        "de": [
+          "Auf welchem Gleis fährt der Zug nach Köln"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.zug-verspaetung",
+      "de": "Mein Zug hat Verspätung",
+      "en": [
+        "My train is late",
+        "My train is delayed"
+      ],
+      "alternatives": {
+        "en": [
+          "My train is running late",
+          "My train has been delayed"
+        ],
+        "de": [
+          "Mein Zug ist verspätet"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.anschluss-verpasst",
+      "de": "Ich habe meinen Anschluss verpasst",
+      "en": [
+        "I missed my connection",
+        "I've missed my connection"
+      ],
+      "alternatives": {
+        "en": [
+          "I have missed my connection"
+        ],
+        "de": [
+          "Ich habe den Anschluss verpasst"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.zum-theater",
+      "de": "Wie komme ich zum Theater",
+      "en": [
+        "How do I get to the theatre",
+        "How do I get to the theater"
+      ],
+      "alternatives": {
+        "en": [
+          "How can I get to the theatre",
+          "How can I get to the theater"
+        ],
+        "de": [
+          "Wie kommt man zum Theater"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.welche-linie",
+      "de": "Welche Linie fährt zum Theater",
+      "en": [
+        "Which line goes to the theatre",
+        "Which line goes to the theater"
+      ],
+      "alternatives": {
+        "en": [
+          "Which tram goes to the theatre",
+          "Which bus goes to the theatre"
+        ],
+        "de": [
+          "Welche Linie fährt zum Opernhaus"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.wo-aussteigen",
+      "de": "Wo muss ich aussteigen",
+      "en": [
+        "Where do I get off",
+        "Where do I have to get off"
+      ],
+      "alternatives": {
+        "en": [
+          "Where should I get off",
+          "Where must I get off"
+        ],
+        "de": [
+          "Wo steige ich aus"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.einziehen",
+      "de": "Wann kann ich einziehen",
+      "en": [
+        "When can I move in"
+      ],
+      "alternatives": {
+        "en": [
+          "What time can I move in",
+          "When am I able to move in"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.schluessel-holen",
+      "de": "Wo bekomme ich den Schlüssel",
+      "en": [
+        "Where do I get the key",
+        "Where can I get the key"
+      ],
+      "alternatives": {
+        "en": [
+          "Where do I pick up the key",
+          "Where can I pick up the key"
+        ],
+        "de": [
+          "Wo kann ich den Schlüssel abholen"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.warmmiete",
+      "de": "Ist das die Warmmiete",
+      "en": [
+        "Is that the rent including utilities",
+        "Does that include utilities"
+      ],
+      "alternatives": {
+        "en": [
+          "Is that including utilities",
+          "Is that the total rent"
+        ],
+        "de": [
+          "Ist das warm"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.wlan",
+      "de": "Wie ist das WLAN-Passwort",
+      "en": [
+        "What's the Wi-Fi password",
+        "What is the Wi-Fi password"
+      ],
+      "alternatives": {
+        "en": [
+          "What's the wifi password",
+          "What is the wifi password"
+        ],
+        "de": [
+          "Wie lautet das WLAN-Passwort"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.termin-anmeldung",
+      "de": "Ich brauche einen Termin für die Anmeldung",
+      "en": [
+        "I need an appointment to register",
+        "I need an appointment for the registration"
+      ],
+      "alternatives": {
+        "en": [
+          "I need an appointment for registration",
+          "I need an appointment so I can register"
+        ],
+        "de": [
+          "Ich brauche einen Termin zur Anmeldung"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.formular-helfen",
+      "de": "Können Sie mir mit dem Formular helfen",
+      "en": [
+        "Can you help me with the form",
+        "Could you help me with the form"
+      ],
+      "alternatives": {
+        "en": [
+          "Can you help me with this form",
+          "Could you help me with this form"
+        ],
+        "de": [
+          "Können Sie mir beim Formular helfen",
+          "Könnten Sie mir mit dem Formular helfen"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.was-bedeutet",
+      "de": "Was bedeutet dieses Wort",
+      "en": [
+        "What does this word mean"
+      ],
+      "alternatives": {
+        "en": [
+          "What does that word mean",
+          "What is the meaning of this word"
+        ],
+        "de": [
+          "Was heißt dieses Wort"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.alltag.quittung",
+      "de": "Kann ich bitte eine Quittung haben",
+      "en": [
+        "Can I have a receipt, please",
+        "Could I have a receipt, please"
+      ],
+      "alternatives": {
+        "en": [
+          "Can I get a receipt, please",
+          "May I have a receipt, please"
+        ],
+        "de": [
+          "Könnte ich bitte eine Quittung haben"
+        ]
+      },
+      "partOfSpeech": "phrase"
     }
   ],
   "grammar": [
@@ -7659,6 +8812,262 @@
       "prompt": "Dann sagen Sie es sofort der Requisite oder mir. Wir sind immer hinter der Bühne.",
       "translation": "Then tell the props department or me straight away. We're always backstage.",
       "modelAnswers": ["Super, danke, Alex!", "Gut zu wissen. Danke!"]
+    },
+    {
+      "id": "conv.alltag.berger",
+      "speaker": "Herr Berger",
+      "characterId": "herr-berger",
+      "prompt": "Guten Tag! Sie sehen aus, als ob Sie etwas suchen. Kann ich Ihnen helfen?",
+      "translation": "Good afternoon! You look as if you are looking for something. Can I help you?",
+      "modelAnswers": [
+        "Ja, gern. Wie komme ich zum Theater?",
+        "Danke! Welche Linie fährt zum Theater?"
+      ],
+      "replies": [
+        {
+          "label": "Wie komme ich zum Theater?",
+          "next": "conv.alltag.berger-linie"
+        },
+        {
+          "label": "Wo bekomme ich eine Fahrkarte?",
+          "next": "conv.alltag.berger-fahrkarte"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.berger-linie",
+      "speaker": "Herr Berger",
+      "characterId": "herr-berger",
+      "prompt": "Zum Theater? Da nehmen Sie die Linie 4 Richtung Altstadt. Die kommt alle zehn Minuten.",
+      "translation": "To the theatre? Take the number 4 towards the old town. It comes every ten minutes.",
+      "modelAnswers": [
+        "Danke! Wo muss ich aussteigen?",
+        "Und wo bekomme ich eine Fahrkarte?"
+      ],
+      "replies": [
+        {
+          "label": "Wo muss ich aussteigen?",
+          "next": "conv.alltag.berger-aussteigen"
+        },
+        {
+          "label": "Wo bekomme ich eine Fahrkarte?",
+          "next": "conv.alltag.berger-fahrkarte"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.berger-fahrkarte",
+      "speaker": "Herr Berger",
+      "characterId": "herr-berger",
+      "prompt": "Am Automaten dort drüben oder in der App. Haben Sie ein Deutschlandticket? Das gilt auch in der Straßenbahn.",
+      "translation": "From the machine over there or in the app. Do you have a Deutschlandticket? It is valid on the tram too.",
+      "modelAnswers": [
+        "Ja, ich habe ein Deutschlandticket.",
+        "Nein, ich kaufe eine Fahrkarte am Automaten."
+      ],
+      "replies": [
+        {
+          "label": "Ja, habe ich. Wo muss ich aussteigen?",
+          "next": "conv.alltag.berger-aussteigen"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.berger-aussteigen",
+      "speaker": "Herr Berger",
+      "characterId": "herr-berger",
+      "prompt": "Steigen Sie am Theaterplatz aus, das ist die fünfte Haltestelle. Ich bin dreißig Jahre Straßenbahn gefahren, ich kenne jede Haltestelle!",
+      "translation": "Get off at Theaterplatz, that is the fifth stop. I drove trams for thirty years, I know every stop!",
+      "modelAnswers": [
+        "Wirklich? Vielen Dank für die Hilfe!",
+        "Toll! Fahren Sie auch zum Theater?"
+      ],
+      "replies": [
+        {
+          "label": "Fahren Sie auch zum Theater?",
+          "next": "conv.alltag.berger-ende"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.berger-ende",
+      "speaker": "Herr Berger",
+      "characterId": "herr-berger",
+      "prompt": "Heute nicht, aber am Samstag gehe ich in die Oper. Singen Sie da etwa mit?",
+      "translation": "Not today, but on Saturday I am going to the opera. Are you singing in it, by any chance?",
+      "modelAnswers": [
+        "Ja, ich singe am Samstag! Bis dann!",
+        "Ja, ich bin Gast in der Produktion. Viel Spaß am Samstag!"
+      ]
+    },
+    {
+      "id": "conv.alltag.klose",
+      "speaker": "Frau Klose",
+      "characterId": "frau-klose",
+      "prompt": "Herzlich willkommen! Ich bin Frau Klose. Hier sind Ihre Schlüssel: der große für die Haustür, der kleine für die Wohnung.",
+      "translation": "Welcome! I am Frau Klose. Here are your keys: the big one for the front door, the small one for the flat.",
+      "modelAnswers": [
+        "Vielen Dank! Wo ist der Briefkasten?",
+        "Danke! Wie ist das WLAN-Passwort?"
+      ],
+      "replies": [
+        {
+          "label": "Wo ist der Briefkasten?",
+          "next": "conv.alltag.klose-briefkasten"
+        },
+        {
+          "label": "Wie ist das WLAN-Passwort?",
+          "next": "conv.alltag.klose-wlan"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.klose-briefkasten",
+      "speaker": "Frau Klose",
+      "characterId": "frau-klose",
+      "prompt": "Unten neben der Haustür. Ich schreibe gleich Ihren Namen auf den Briefkasten und an die Klingel.",
+      "translation": "Downstairs next to the front door. I will put your name on the letterbox and by the doorbell right away.",
+      "modelAnswers": [
+        "Danke, das ist sehr nett.",
+        "Super. Und wohin kommt der Müll?"
+      ],
+      "replies": [
+        {
+          "label": "Und wohin kommt der Müll?",
+          "next": "conv.alltag.klose-muell"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.klose-wlan",
+      "speaker": "Frau Klose",
+      "characterId": "frau-klose",
+      "prompt": "Das Passwort steht auf dem Zettel am Kühlschrank. Die Waschmaschine ist im Keller, die können Sie gern benutzen.",
+      "translation": "The password is on the note on the fridge. The washing machine is in the cellar; you are welcome to use it.",
+      "modelAnswers": [
+        "Perfekt, danke!",
+        "Danke! Und wohin kommt der Müll?"
+      ],
+      "replies": [
+        {
+          "label": "Und wohin kommt der Müll?",
+          "next": "conv.alltag.klose-muell"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.klose-muell",
+      "speaker": "Frau Klose",
+      "characterId": "frau-klose",
+      "prompt": "Die Tonnen stehen im Hof: gelb für Verpackungen, blau für Papier, braun für Bioabfall und schwarz für den Rest.",
+      "translation": "The bins are in the courtyard: yellow for packaging, blue for paper, brown for food waste and black for everything else.",
+      "modelAnswers": [
+        "Alles klar, danke für die Erklärung.",
+        "Gelb, blau, braun, schwarz. Das merke ich mir!"
+      ],
+      "replies": [
+        {
+          "label": "Danke!",
+          "next": "conv.alltag.klose-ende"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.klose-ende",
+      "speaker": "Frau Klose",
+      "characterId": "frau-klose",
+      "prompt": "Gern! Und hier ist noch die Wohnungsgeberbestätigung für Ihre Anmeldung beim Bürgeramt.",
+      "translation": "You are welcome! And here is the landlord’s confirmation for your registration at the Bürgeramt.",
+      "modelAnswers": [
+        "Danke, die brauche ich für meinen Termin.",
+        "Vielen Dank! Wo ist das Bürgeramt?"
+      ]
+    },
+    {
+      "id": "conv.alltag.kbb",
+      "speaker": "KBB",
+      "prompt": "Schön, dass Sie da sind. Für die Abrechnung brauche ich noch ein paar Angaben von Ihnen.",
+      "translation": "Good to see you. For the payroll I still need a few details from you.",
+      "modelAnswers": [
+        "Natürlich. Was brauchen Sie?",
+        "Gern. Hier ist mein Reisepass."
+      ],
+      "replies": [
+        {
+          "label": "Was brauchen Sie?",
+          "next": "conv.alltag.kbb-liste"
+        },
+        {
+          "label": "Hier ist mein Reisepass.",
+          "next": "conv.alltag.kbb-pass"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.kbb-liste",
+      "speaker": "KBB",
+      "prompt": "Ihre Steuer-ID, Ihre Bankverbindung und eine Kopie von Ihrem Reisepass.",
+      "translation": "Your tax ID, your bank details and a copy of your passport.",
+      "modelAnswers": [
+        "Hier ist mein Pass. Die Steuer-ID schicke ich Ihnen per E-Mail.",
+        "Ich habe leider keine Steuer-ID."
+      ],
+      "replies": [
+        {
+          "label": "Ich habe keine Steuer-ID.",
+          "next": "conv.alltag.kbb-keine"
+        },
+        {
+          "label": "Hier ist meine Steuer-ID.",
+          "next": "conv.alltag.kbb-bank"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.kbb-pass",
+      "speaker": "KBB",
+      "prompt": "Danke, den kopiere ich kurz. Haben Sie auch eine Steuer-ID?",
+      "translation": "Thanks, I will just copy it. Do you have a tax ID too?",
+      "modelAnswers": [
+        "Ja, die Nummer habe ich hier.",
+        "Nein, ich wohne nicht in Deutschland."
+      ],
+      "replies": [
+        {
+          "label": "Ja, hier ist sie.",
+          "next": "conv.alltag.kbb-bank"
+        },
+        {
+          "label": "Nein, ich habe keine.",
+          "next": "conv.alltag.kbb-keine"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.kbb-keine",
+      "speaker": "KBB",
+      "prompt": "Kein Problem, das ist bei Gästen nicht selten. Das kläre ich mit der Lohnbuchhaltung.",
+      "translation": "No problem, that is not unusual with guests. I will sort it out with payroll.",
+      "modelAnswers": [
+        "Danke. Brauchen Sie sonst noch etwas?",
+        "Gut, vielen Dank."
+      ],
+      "replies": [
+        {
+          "label": "Brauchen Sie sonst noch etwas?",
+          "next": "conv.alltag.kbb-bank"
+        }
+      ]
+    },
+    {
+      "id": "conv.alltag.kbb-bank",
+      "speaker": "KBB",
+      "prompt": "Nur noch Ihre Bankverbindung. Schreiben Sie Ihre IBAN bitte hier auf das Formular.",
+      "translation": "Just your bank details. Please write your IBAN here on the form.",
+      "modelAnswers": [
+        "Gern. Haben Sie einen Kuli?",
+        "Ich habe sie nicht im Kopf. Kann ich sie Ihnen per E-Mail schicken?"
+      ]
     }
   ],
   "stories": [
@@ -9159,6 +10568,231 @@
           "answers": ["Without make-up and with clean hair.", "Not made up, and with my hair washed."]
         }
       ]
+    },
+    {
+      "id": "story.alltag.durchsage",
+      "title": "Eine Durchsage am Bahnhof",
+      "paragraphs": [
+        "Achtung an Gleis 7. Der ICE nach München, planmäßige Abfahrt 14 Uhr 12, hat heute etwa 20 Minuten Verspätung.",
+        "Der Zug fährt heute von Gleis 9. Reisende nach Nürnberg steigen bitte in Würzburg um. Wir bitten um Entschuldigung."
+      ],
+      "audioId": "audio.story.alltag.durchsage",
+      "glossary": {
+        "achtung": "attention",
+        "an": "at",
+        "gleis": "platform, track",
+        "der": "the",
+        "ice": "ICE (a high-speed train)",
+        "nach": "to (a place)",
+        "münchen": "Munich",
+        "planmäßige": "scheduled",
+        "abfahrt": "departure",
+        "uhr": "o’clock (14 Uhr 12: 14:12)",
+        "hat": "has",
+        "heute": "today",
+        "etwa": "about",
+        "minuten": "minutes",
+        "verspätung": "delay (Verspätung haben: to be late)",
+        "zug": "train",
+        "fährt": "leaves, goes",
+        "von": "from",
+        "reisende": "passengers, travellers",
+        "nürnberg": "Nuremberg",
+        "steigen": "change (umsteigen: to change trains)",
+        "bitte": "please",
+        "in": "in, at",
+        "würzburg": "Würzburg (a city)",
+        "um": "part of umsteigen; um Entschuldigung: for forgiveness",
+        "wir": "we",
+        "bitten": "ask",
+        "entschuldigung": "apology (wir bitten um Entschuldigung: we apologise)"
+      },
+      "questions": [
+        {
+          "prompt": "Which platform does the train leave from today?",
+          "kind": "short",
+          "answers": [
+            "9",
+            "platform 9",
+            "Gleis 9"
+          ]
+        },
+        {
+          "prompt": "About how late is the train?",
+          "kind": "short",
+          "answers": [
+            "20 minutes",
+            "about 20 minutes",
+            "twenty minutes"
+          ]
+        },
+        {
+          "prompt": "Where do passengers to Nuremberg change trains?",
+          "kind": "short",
+          "answers": [
+            "Würzburg",
+            "in Würzburg",
+            "at Würzburg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story.alltag.vermieterin",
+      "title": "Eine Nachricht von Frau Klose",
+      "paragraphs": [
+        "Guten Tag, hier ist Klose. Ich bin ab Freitag eine Woche bei meiner Schwester in Hamburg.",
+        "Am Montag gegen zehn Uhr kommt ein Techniker für die Heizung. Er hat einen Schlüssel. Und der Bioabfall wird am Mittwoch abgeholt, die braune Tonne steht im Hof. Bis bald!"
+      ],
+      "audioId": "audio.story.alltag.vermieterin",
+      "glossary": {
+        "guten": "good",
+        "tag": "day (Guten Tag: hello)",
+        "hier": "here (hier ist: this is)",
+        "ist": "is",
+        "klose": "Klose (a surname)",
+        "ich": "I",
+        "bin": "am",
+        "ab": "from",
+        "freitag": "Friday",
+        "eine": "a, one",
+        "woche": "week",
+        "bei": "at, with",
+        "meiner": "my",
+        "schwester": "sister",
+        "in": "in",
+        "hamburg": "Hamburg",
+        "am": "on (the)",
+        "montag": "Monday",
+        "gegen": "around (a time)",
+        "zehn": "ten",
+        "uhr": "o’clock",
+        "kommt": "comes",
+        "ein": "a",
+        "techniker": "engineer, technician",
+        "für": "for",
+        "die": "the",
+        "heizung": "heating",
+        "er": "he",
+        "hat": "has",
+        "einen": "a",
+        "schlüssel": "key",
+        "und": "and",
+        "der": "the",
+        "bioabfall": "food waste",
+        "wird": "is (passive)",
+        "mittwoch": "Wednesday",
+        "abgeholt": "collected",
+        "braune": "brown",
+        "tonne": "bin",
+        "steht": "stands, is",
+        "im": "in the",
+        "hof": "courtyard",
+        "bis": "until",
+        "bald": "soon (Bis bald: see you soon)"
+      },
+      "questions": [
+        {
+          "prompt": "On which day does the heating engineer come?",
+          "kind": "short",
+          "answers": [
+            "Monday",
+            "on Monday",
+            "Montag"
+          ]
+        },
+        {
+          "prompt": "On which day is the food waste collected?",
+          "kind": "short",
+          "answers": [
+            "Wednesday",
+            "on Wednesday",
+            "Mittwoch"
+          ]
+        },
+        {
+          "prompt": "Where is Frau Klose going, and for how long?",
+          "kind": "open",
+          "answers": [
+            "To her sister in Hamburg, for a week.",
+            "She is visiting her sister in Hamburg for one week."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story.alltag.kbb",
+      "title": "Eine Nachricht vom KBB",
+      "paragraphs": [
+        "Guten Tag, hier ist Sandra Becker aus dem KBB. Für Ihre Abrechnung fehlt uns noch Ihre Steuer-ID.",
+        "Schicken Sie uns die Nummer bitte per E-Mail, oder bringen Sie sie am Donnerstag zur Probe mit. Vielen Dank und bis Donnerstag!"
+      ],
+      "audioId": "audio.story.alltag.kbb",
+      "glossary": {
+        "guten": "good",
+        "tag": "day (Guten Tag: hello)",
+        "hier": "here (hier ist: this is)",
+        "ist": "is",
+        "sandra": "Sandra (a name)",
+        "becker": "Becker (a surname)",
+        "aus": "from",
+        "dem": "the",
+        "kbb": "artistic administration office",
+        "für": "for",
+        "ihre": "your (formal)",
+        "abrechnung": "payroll, statement of pay",
+        "fehlt": "is missing",
+        "uns": "us (fehlt uns: we are missing)",
+        "noch": "still",
+        "steuer-id": "tax ID",
+        "schicken": "send",
+        "sie": "you (formal); it",
+        "die": "the",
+        "nummer": "number",
+        "bitte": "please",
+        "per": "by",
+        "e-mail": "email",
+        "oder": "or",
+        "bringen": "bring (mitbringen: to bring along)",
+        "am": "on (the)",
+        "donnerstag": "Thursday",
+        "zur": "to the",
+        "probe": "rehearsal",
+        "mit": "along (part of mitbringen)",
+        "vielen": "many",
+        "dank": "thanks",
+        "und": "and",
+        "bis": "until (bis Donnerstag: see you on Thursday)"
+      },
+      "questions": [
+        {
+          "prompt": "What is the KBB still missing?",
+          "kind": "short",
+          "answers": [
+            "tax ID",
+            "your tax ID",
+            "the tax ID",
+            "Steuer-ID"
+          ]
+        },
+        {
+          "prompt": "On which day could you bring it to rehearsal?",
+          "kind": "short",
+          "answers": [
+            "Thursday",
+            "on Thursday",
+            "Donnerstag"
+          ]
+        },
+        {
+          "prompt": "What are the two ways of getting it to the KBB?",
+          "kind": "open",
+          "answers": [
+            "By email, or by bringing it to rehearsal on Thursday.",
+            "Send the number by email or bring it along to the rehearsal on Thursday."
+          ]
+        }
+      ]
     }
   ],
   "scores": [
@@ -9508,6 +11142,25 @@
       "file": "audio/technik/maske.mp3",
       "source": "tts",
       "transcript": "Guten Morgen, hier ist Jonas aus der Maske. Heute ist die Generalprobe, und Sie sind um 17.30 Uhr bei uns in der Maske. Bitte kommen Sie ungeschminkt und mit sauberen Haaren. Die Perücke dauert ungefähr vierzig Minuten. Nach der Probe können Sie sich bei uns abschminken. Bis später!"
+    },
+    {
+      "id": "audio.story.alltag.durchsage",
+      "file": "audio/alltag/durchsage.mp3",
+      "source": "tts",
+      "transcript": "Achtung an Gleis 7. Der ICE nach München, planmäßige Abfahrt 14 Uhr 12, hat heute etwa 20 Minuten Verspätung. Der Zug fährt heute von Gleis 9. Reisende nach Nürnberg steigen bitte in Würzburg um. Wir bitten um Entschuldigung."
+    },
+    {
+      "id": "audio.story.alltag.vermieterin",
+      "file": "audio/alltag/vermieterin.mp3",
+      "source": "tts",
+      "transcript": "Guten Tag, hier ist Klose. Ich bin ab Freitag eine Woche bei meiner Schwester in Hamburg. Am Montag gegen zehn Uhr kommt ein Techniker für die Heizung. Er hat einen Schlüssel. Und der Bioabfall wird am Mittwoch abgeholt, die braune Tonne steht im Hof. Bis bald!",
+      "characterId": "frau-klose"
+    },
+    {
+      "id": "audio.story.alltag.kbb",
+      "file": "audio/alltag/kbb.mp3",
+      "source": "tts",
+      "transcript": "Guten Tag, hier ist Sandra Becker aus dem KBB. Für Ihre Abrechnung fehlt uns noch Ihre Steuer-ID. Schicken Sie uns die Nummer bitte per E-Mail, oder bringen Sie sie am Donnerstag zur Probe mit. Vielen Dank und bis Donnerstag!"
     }
   ]
 }
