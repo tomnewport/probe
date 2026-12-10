@@ -201,10 +201,19 @@ export const StoryQuestion = z
     kind: z.enum(['short', 'open']),
     /** Accepted answers (short) or model answers to compare against (open, at least `MODEL_ANSWERS.min`). */
     answers: Texts,
+    /**
+     * For a short question whose answer is an ordinal (`the second floor`): its value, and the
+     * noun that may follow it, so `2`, `2nd` and `second` are accepted too (#171).
+     */
+    ordinal: z.strictObject({ value: z.number().int().min(1).max(10), noun: Text.optional() }).optional(),
   })
   .refine((q) => q.kind !== 'open' || q.answers.length >= MODEL_ANSWERS.min, {
     message: `an open question needs at least ${MODEL_ANSWERS.min} model answers`,
     path: ['answers'],
+  })
+  .refine((q) => q.kind === 'short' || q.ordinal === undefined, {
+    message: 'only a short question can have an ordinal',
+    path: ['ordinal'],
   })
 
 /** A glossary key: one word of the story text in lower case, as written (`garderobe`, `zweiten`). */

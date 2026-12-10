@@ -273,3 +273,47 @@ describe('the course’s stories', () => {
     }
   })
 })
+
+describe('the KBB floor question (#171)', () => {
+  const bundle = ContentBundle.parse(JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')))
+  const story = bundle.stories.find((s) => s.questions.some((q) => q.prompt === 'Which floor is the KBB on?'))!
+  const question = story.questions.find((q) => q.prompt === 'Which floor is the KBB on?')!
+
+  const answer = (text: string, commit: boolean) => {
+    document.body.innerHTML = '<div id="c"></div>'
+    const answers: StoryAnswer[] = []
+    renderStoryLesson(document.getElementById('c')!, {
+      stories: [{ ...story, audioId: undefined, questions: [question] }],
+      gloss: createGlossary(bundle.vocab),
+      onAnswer: (a) => answers.push(a),
+      onComplete: () => {},
+    })
+    const field = document.querySelector<HTMLInputElement>('.story-question input')!
+    field.value = text
+    field.dispatchEvent(new Event('input', { bubbles: true }))
+    if (commit) field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    return { answers, feedback: document.querySelector('.typed-answer-feedback')!.textContent }
+  }
+
+  it('is in the story that places the KBB im zweiten Stock', () => {
+    expect(story.paragraphs.join(' ')).toContain('im zweiten Stock')
+    expect(question.ordinal).toEqual({ value: 2, noun: 'floor' })
+  })
+
+  it('accepts 2, 2nd, second, second floor and the second floor as correct', () => {
+    for (const text of ['2', '2nd', 'second', 'second floor', 'the second floor']) {
+      const { answers, feedback } = answer(text, true)
+      expect(answers, text).toHaveLength(1)
+      expect(answers[0].kind === 'short' && answers[0].result.outcome, text).toBe('correct')
+      expect(feedback, text).not.toContain('Not quite')
+    }
+  })
+
+  it('keeps floors 1 and 3 wrong', () => {
+    for (const text of ['1', '3', '3rd floor']) {
+      const { answers, feedback } = answer(text, true)
+      expect(answers[0].kind === 'short' && answers[0].result.outcome, text).toBe('wrong')
+      expect(feedback, text).toBe('Not quite. Answer: the second floor')
+    }
+  })
+})
