@@ -21,6 +21,7 @@ import {
   type LessonContent,
 } from './lesson-player'
 import type { PlayAudio } from './first-exposure'
+import { deEnAnswers } from './vocab-answers'
 
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
 const lessonById = (id: string) => bundle.lessons.find((l) => l.id === id)!
@@ -189,7 +190,7 @@ describe('playLesson', () => {
       buttonNamed('Continue').click()
       return
     }
-    type(prompt() === german(v.id) ? v.en[0] : german(v.id))
+    type(prompt() === german(v.id) ? deEnAnswers(v)[0] : german(v.id))
   }
 
   it('runs a vocab lesson: first exposure for unseen items, then typed cards both ways; saves and schedules every answer', async () => {

@@ -13,7 +13,7 @@ import { renderMultipleChoice, speakGerman, type PlayAudio } from './first-expos
 import type { VariationCard } from './pattern-variation'
 import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
 import { normaliseAnswer } from './grading'
-import { sharesVocabAnswer, uniqueAnswers, vocabAnswers } from './vocab-answers'
+import { deEnAnswers, sharesVocabAnswer, uniqueAnswers, vocabAnswers } from './vocab-answers'
 
 export type Direction = 'de-en' | 'en-de'
 
@@ -42,8 +42,8 @@ export { germanForm }
 
 /**
  * Two cards per item. All DE→EN cards come first (recognition), then all EN→DE cards
- * (production), each in the lesson's item order. EN→DE answers for nouns must include the
- * article.
+ * (production), each in the lesson's item order. Noun answers must include the article in
+ * both directions: the German one for EN→DE, and `the` for DE→EN (#168).
  */
 export function buildCards(items: readonly VocabItem[]): Flashcard[] {
   const deEn = items.map(
@@ -53,7 +53,7 @@ export function buildCards(items: readonly VocabItem[]): Flashcard[] {
       itemId: item.id,
       direction: 'de-en',
       prompt: germanForm(item),
-      accepted: vocabAnswers(item, 'en'),
+      accepted: deEnAnswers(item),
       promptLang: 'de',
       answerLang: 'en',
     }),

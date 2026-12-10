@@ -9,6 +9,7 @@ import { openLearnerRepository } from '../learner/idb'
 import type { LearnerRepository } from '../learner/repository'
 import { DAY_MS } from '../learner/scheduler'
 import type { Recorder } from '../learn/conversation'
+import { deEnAnswers } from '../learn/vocab-answers'
 import { FakeWindow } from '../shell/fake-window'
 import { isLessonActive, setLessonActive } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
@@ -72,7 +73,7 @@ describe('Reviews screen', () => {
     // Arriving from Today puts focus on the screen's heading, then the field is a Tab away.
     expect(document.activeElement).toBe(screen().querySelector('h1'))
 
-    type(item('vocab.pfoertner').en[0])
+    type(deEnAnswers(item('vocab.pfoertner'))[0])
     await settle()
     const heading = root().querySelector('h2')!
     expect(heading.textContent).toBe('Reviews complete')
@@ -99,7 +100,7 @@ describe('Reviews screen', () => {
     mount('/probe/#/reviews', 1)
     await settle()
     expect(text(root().querySelector('.reviews-intro'))).toBe('1 card to review.')
-    type(item('vocab.pfoertner').en[0])
+    type(deEnAnswers(item('vocab.pfoertner'))[0])
     await settle()
     expect(text(root().querySelector('.reviews-more'))).toBe('1 more review due.')
     const goal = root().querySelector('section[aria-labelledby="reviews-goal-title"]')!
@@ -149,7 +150,7 @@ describe('Reviews screen', () => {
     await schedule('vocab.probe:de-en', DAY_MS)
     const win = mount('/probe/#/reviews')
     await settle()
-    type(item('vocab.pfoertner').en[0])
+    type(deEnAnswers(item('vocab.pfoertner'))[0])
     win.history.back()
     await settle()
     expect(isLessonActive()).toBe(false)

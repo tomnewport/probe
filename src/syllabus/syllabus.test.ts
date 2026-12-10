@@ -315,7 +315,7 @@ describe('Syllabus screen', () => {
 
       option(word.en[0]).click()
       expect(prompt()).toBe(`${word.article} ${word.de}`)
-      type(word.en[0])
+      type(`the ${word.en[0]}`)
       type(`${word.article} ${word.de}`)
       await settle()
 
