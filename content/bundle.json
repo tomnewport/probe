@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "tracks": [
     {
       "id": "ankommen",
@@ -53,6 +53,23 @@
         "vorsingen.vorsingen.gespraech",
         "vorsingen.vertrag.vocab",
         "vorsingen.hoeren"
+      ]
+    },
+    {
+      "id": "buehne",
+      "title": "Bühne",
+      "description": "Stage and orchestra: the BO, the dress rehearsals and the GP on stage, with the pit, the monitors, the set, the light and notes from the house.",
+      "cast": ["ines", "maestra-vera", "nico"],
+      "lessonIds": [
+        "buehne.ablauf.vocab",
+        "buehne.graben.vocab",
+        "buehne.bo.gespraech",
+        "buehne.buehnenbild.vocab",
+        "buehne.phrasen",
+        "buehne.partitur.phrasen",
+        "buehne.kritik.vocab",
+        "buehne.kritik.gespraech",
+        "buehne.hoeren"
       ]
     },
     {
@@ -916,6 +933,162 @@
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
       }
+    },
+    {
+      "id": "buehne.ablauf.vocab",
+      "title": "From the rehearsal room to the stage",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.buehnenorchesterprobe",
+        "vocab.klavierhauptprobe",
+        "vocab.orchesterhauptprobe",
+        "vocab.generalprobe",
+        "vocab.premiere",
+        "vocab.buehne.buehne",
+        "vocab.buehne.hauptprobe",
+        "vocab.buehne.endproben",
+        "vocab.buehne.publikum",
+        "vocab.buehne.oeffentlich"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check whether houses write HP or OHP on the Dispo."
+      }
+    },
+    {
+      "id": "buehne.graben.vocab",
+      "title": "The pit and the monitors",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.orchestergraben",
+        "vocab.buehne.orchester",
+        "vocab.buehne.konzertmeister",
+        "vocab.buehne.monitor",
+        "vocab.buehne.kamera",
+        "vocab.buehne.lautsprecher",
+        "vocab.buehne.zudecken",
+        "vocab.buehne.balance",
+        "vocab.buehne.akustik",
+        "vocab.buehne.verzoegerung",
+        "vocab.buehne.buehnenmusik"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check that singers say zudecken for an orchestra drowning them out."
+      }
+    },
+    {
+      "id": "buehne.bo.gespraech",
+      "title": "Stopped at the BO",
+      "type": "conversation",
+      "itemIds": [
+        "conv.buehne.bo",
+        "conv.buehne.bo-lautsprecher",
+        "conv.buehne.bo-monitor",
+        "conv.buehne.bo-position",
+        "conv.buehne.bo-weiter"
+      ],
+      "nativeCheck": { "status": "pending", "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6." }
+    },
+    {
+      "id": "buehne.buehnenbild.vocab",
+      "title": "Set and light",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.buehne.buehnenbild",
+        "vocab.buehne.kulisse",
+        "vocab.buehne.vorhang",
+        "vocab.buehne.eiserner-vorhang",
+        "vocab.buehne.seitenbuehne",
+        "vocab.buehne.hinterbuehne",
+        "vocab.buehne.gasse",
+        "vocab.buehne.markierung",
+        "vocab.buehne.scheinwerfer",
+        "vocab.buehne.verfolger",
+        "vocab.buehne.umbau",
+        "vocab.buehne.beleuchtungsprobe"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check whether Gassen are counted from the front in every house."
+      }
+    },
+    {
+      "id": "buehne.phrasen",
+      "title": "Stage phrases",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.buehne.orchester-nicht-hoeren",
+        "phrase.buehne.monitor-nicht-sehen",
+        "phrase.buehne.lautsprecher-lauter",
+        "phrase.buehne.zu-laut",
+        "phrase.buehne.hinter-dem-orchester",
+        "phrase.buehne.auf-den-monitor",
+        "phrase.buehne.verdeckt",
+        "phrase.buehne.wir-unterbrechen",
+        "phrase.buehne.wir-machen-weiter",
+        "phrase.buehne.achtung-umbau",
+        "phrase.buehne.kritik-nach-der-probe",
+        "phrase.buehne.gp-oeffentlich",
+        "phrase.buehne.aus-welcher-gasse"
+      ],
+      "nativeCheck": { "status": "pending", "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6." }
+    },
+    {
+      "id": "buehne.partitur.phrasen",
+      "title": "Score references on stage",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.buehne.ab-ziffer-30-mit-orchester",
+        "phrase.buehne.weiter-zwei-vor-30",
+        "phrase.buehne.vorhang-ziffer-3",
+        "phrase.buehne.umbau-ziffer-62",
+        "phrase.buehne.auftritt-drei-nach-k",
+        "phrase.buehne.licht-takt-112",
+        "phrase.buehne.mit-auftakt",
+        "phrase.buehne.nach-dem-vorspiel",
+        "phrase.buehne.bis-zum-aktschluss",
+        "phrase.buehne.schlag-nicht-klang"
+      ],
+      "nativeCheck": { "status": "pending", "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6." }
+    },
+    {
+      "id": "buehne.kritik.vocab",
+      "title": "Notes from the house",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.buehne.kritik",
+        "vocab.buehne.notiz",
+        "vocab.buehne.korrektur",
+        "vocab.buehne.unterbrechen",
+        "vocab.buehne.weitermachen",
+        "vocab.buehne.sichtbar",
+        "vocab.buehne.verdeckt",
+        "vocab.buehne.zuschauerraum",
+        "vocab.buehne.regiepult",
+        "vocab.regieassistenz"
+      ],
+      "nativeCheck": { "status": "pending", "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6." }
+    },
+    {
+      "id": "buehne.kritik.gespraech",
+      "title": "Notes after the KHP",
+      "type": "conversation",
+      "itemIds": [
+        "conv.buehne.kritik",
+        "conv.buehne.kritik-position",
+        "conv.buehne.kritik-umbau",
+        "conv.buehne.kritik-gasse",
+        "conv.buehne.kritik-ende"
+      ],
+      "nativeCheck": { "status": "pending", "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6." }
+    },
+    {
+      "id": "buehne.hoeren",
+      "title": "Listening: calls and notes",
+      "type": "story",
+      "itemIds": ["story.buehne.vor-der-bo", "story.buehne.kritik"],
+      "nativeCheck": { "status": "pending", "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6." }
     }
   ],
   "vocab": [
@@ -4516,6 +4689,535 @@
         "de": ["Wann erfahre ich es"]
       },
       "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.buehne.buehne",
+      "de": "Bühne",
+      "en": ["stage"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Bühnen",
+      "notes": "Auf der Bühne: on stage. Zur Bühne: to the stage."
+    },
+    {
+      "id": "vocab.buehne.hauptprobe",
+      "de": "Hauptprobe",
+      "en": ["dress rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Hauptproben",
+      "notes": "HP on the Dispo. A KHP has piano, an OHP the orchestra.",
+      "parts": [{ "de": "Haupt", "en": "main" }, { "de": "probe", "en": "rehearsal" }]
+    },
+    {
+      "id": "vocab.buehne.endproben",
+      "de": "Endproben",
+      "en": ["final rehearsals", "final rehearsal period"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Usually plural: the weeks on stage from the first BO to the premiere. Die Endprobenwoche: the final rehearsal week.",
+      "parts": [{ "de": "End", "en": "final" }, { "de": "proben", "en": "rehearsals" }]
+    },
+    {
+      "id": "vocab.buehne.publikum",
+      "de": "Publikum",
+      "en": ["audience"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "notes": "Singular in German: Das Publikum ist da."
+    },
+    {
+      "id": "vocab.buehne.oeffentlich",
+      "de": "öffentlich",
+      "en": ["open to the public", "public"],
+      "partOfSpeech": "adjective",
+      "notes": "Eine öffentliche Generalprobe: a final dress rehearsal with an audience."
+    },
+    {
+      "id": "vocab.buehne.orchester",
+      "de": "Orchester",
+      "en": ["orchestra"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Orchester"
+    },
+    {
+      "id": "vocab.buehne.konzertmeister",
+      "de": "Konzertmeister",
+      "en": ["concertmaster", "leader"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Konzertmeister",
+      "notes": "The first violin, who leads the orchestra. A woman is die Konzertmeisterin.",
+      "parts": [{ "de": "Konzert", "en": "concert" }, { "de": "meister", "en": "master" }]
+    },
+    {
+      "id": "vocab.buehne.monitor",
+      "de": "Monitor",
+      "en": ["monitor", "screen"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Monitore",
+      "notes": "A screen in the wings or at the front of the circle showing the conductor, so you can follow the beat without looking into the pit."
+    },
+    {
+      "id": "vocab.buehne.kamera",
+      "de": "Kamera",
+      "en": ["camera"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Kameras",
+      "notes": "The camera on the conductor that feeds the monitors."
+    },
+    {
+      "id": "vocab.buehne.lautsprecher",
+      "de": "Lautsprecher",
+      "en": ["loudspeaker", "speaker"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Lautsprecher",
+      "notes": "Speakers in the wings relay the orchestra, so you can hear it on stage.",
+      "parts": [{ "de": "Laut", "en": "loud" }, { "de": "sprecher", "en": "speaker" }]
+    },
+    {
+      "id": "vocab.buehne.zudecken",
+      "de": "zudecken",
+      "en": ["to drown out", "to cover"],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Das Orchester deckt Sie zu, the orchestra is drowning you out."
+    },
+    {
+      "id": "vocab.buehne.balance",
+      "de": "Balance",
+      "en": ["balance"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Between stage and pit: who is too loud or too soft."
+    },
+    {
+      "id": "vocab.buehne.akustik",
+      "de": "Akustik",
+      "en": ["acoustics"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Singular in German: Die Akustik ist hier schwierig."
+    },
+    {
+      "id": "vocab.buehne.verzoegerung",
+      "de": "Verzögerung",
+      "en": ["delay", "time lag"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Verzögerungen",
+      "notes": "On stage the sound from the pit arrives late, so singers follow the conductor's beat, not the sound."
+    },
+    {
+      "id": "vocab.buehne.buehnenmusik",
+      "de": "Bühnenmusik",
+      "en": ["stage band", "onstage music"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Musicians playing on or behind the stage, often following a monitor or a second conductor.",
+      "parts": [{ "de": "Bühnen", "en": "stage" }, { "de": "musik", "en": "music" }]
+    },
+    {
+      "id": "vocab.buehne.buehnenbild",
+      "de": "Bühnenbild",
+      "en": ["set", "stage design"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Bühnenbilder",
+      "parts": [{ "de": "Bühnen", "en": "stage" }, { "de": "bild", "en": "picture" }]
+    },
+    {
+      "id": "vocab.buehne.kulisse",
+      "de": "Kulisse",
+      "en": ["flat", "piece of scenery"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Kulissen",
+      "notes": "Hinter den Kulissen: behind the scenes."
+    },
+    {
+      "id": "vocab.buehne.vorhang",
+      "de": "Vorhang",
+      "en": ["curtain"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Vorhänge",
+      "notes": "Der Vorhang geht auf: the curtain goes up."
+    },
+    {
+      "id": "vocab.buehne.eiserner-vorhang",
+      "de": "Eiserne Vorhang",
+      "en": ["safety curtain", "fire curtain"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "Often just der Eiserne: the fireproof curtain between stage and auditorium. Ein Eiserner Vorhang without der."
+    },
+    {
+      "id": "vocab.buehne.seitenbuehne",
+      "de": "Seitenbühne",
+      "en": ["side stage", "wing space"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Seitenbühnen",
+      "parts": [{ "de": "Seiten", "en": "side" }, { "de": "bühne", "en": "stage" }]
+    },
+    {
+      "id": "vocab.buehne.hinterbuehne",
+      "de": "Hinterbühne",
+      "en": ["rear stage"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Hinterbühnen",
+      "parts": [{ "de": "Hinter", "en": "rear" }, { "de": "bühne", "en": "stage" }]
+    },
+    {
+      "id": "vocab.buehne.gasse",
+      "de": "Gasse",
+      "en": ["wing", "entrance between the wings"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Gassen",
+      "notes": "The gap between two side flats where you wait and enter, counted from the front: die zweite Gasse links."
+    },
+    {
+      "id": "vocab.buehne.markierung",
+      "de": "Markierung",
+      "en": ["spike mark", "tape mark"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Markierungen",
+      "notes": "Coloured tape on the stage floor marking a position."
+    },
+    {
+      "id": "vocab.buehne.scheinwerfer",
+      "de": "Scheinwerfer",
+      "en": ["spotlight", "lantern"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Scheinwerfer",
+      "parts": [{ "de": "Schein", "en": "light" }, { "de": "werfer", "en": "thrower" }]
+    },
+    {
+      "id": "vocab.buehne.verfolger",
+      "de": "Verfolger",
+      "en": ["followspot", "follow spot"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Verfolger",
+      "notes": "The spotlight that follows a singer, and the person who works it."
+    },
+    {
+      "id": "vocab.buehne.umbau",
+      "de": "Umbau",
+      "en": ["scene change", "set change"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Umbauten"
+    },
+    {
+      "id": "vocab.buehne.beleuchtungsprobe",
+      "de": "Beleuchtungsprobe",
+      "en": ["lighting rehearsal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Beleuchtungsproben",
+      "parts": [{ "de": "Beleuchtungs", "en": "lighting" }, { "de": "probe", "en": "rehearsal" }]
+    },
+    {
+      "id": "vocab.buehne.kritik",
+      "de": "Kritik",
+      "en": ["notes", "rehearsal notes"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "After a stage rehearsal the director and conductor give Kritik: corrections for the next run, not a review."
+    },
+    {
+      "id": "vocab.buehne.notiz",
+      "de": "Notiz",
+      "en": ["note", "written note"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Notizen",
+      "notes": "Die Regieassistenz schreibt Notizen mit."
+    },
+    {
+      "id": "vocab.buehne.korrektur",
+      "de": "Korrektur",
+      "en": ["correction"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Korrekturen"
+    },
+    {
+      "id": "vocab.buehne.unterbrechen",
+      "de": "unterbrechen",
+      "en": ["to stop", "to interrupt"],
+      "partOfSpeech": "verb",
+      "notes": "Not separable: Wir unterbrechen hier."
+    },
+    {
+      "id": "vocab.buehne.weitermachen",
+      "de": "weitermachen",
+      "en": ["to carry on", "to continue"],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Wir machen weiter ab Ziffer 30."
+    },
+    {
+      "id": "vocab.buehne.sichtbar",
+      "de": "sichtbar",
+      "en": ["visible"],
+      "partOfSpeech": "adjective",
+      "notes": "Von hier sind Sie nicht sichtbar."
+    },
+    {
+      "id": "vocab.buehne.verdeckt",
+      "de": "verdeckt",
+      "en": ["masked", "blocked from view"],
+      "partOfSpeech": "adjective",
+      "notes": "Someone or something is between you and the audience."
+    },
+    {
+      "id": "vocab.buehne.zuschauerraum",
+      "de": "Zuschauerraum",
+      "en": ["auditorium", "house"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Zuschauerräume",
+      "notes": "During stage rehearsals the director and conductor's assistants sit out here, in the dark.",
+      "parts": [{ "de": "Zuschauer", "en": "spectator" }, { "de": "raum", "en": "room" }]
+    },
+    {
+      "id": "vocab.buehne.regiepult",
+      "de": "Regiepult",
+      "en": ["production desk", "director's desk"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Regiepulte",
+      "notes": "The desk set up in the stalls for stage rehearsals, with a microphone to the stage.",
+      "parts": [{ "de": "Regie", "en": "direction" }, { "de": "pult", "en": "desk" }]
+    },
+    {
+      "id": "phrase.buehne.orchester-nicht-hoeren",
+      "de": "Ich höre das Orchester nicht",
+      "en": ["I can't hear the orchestra", "I cannot hear the orchestra"],
+      "alternatives": {
+        "en": ["I can't hear the pit", "I cannot hear the pit"],
+        "de": ["Ich kann das Orchester nicht hören"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.monitor-nicht-sehen",
+      "de": "Ich sehe den Monitor nicht",
+      "en": ["I can't see the monitor", "I cannot see the monitor"],
+      "alternatives": {
+        "en": ["I can't see the screen", "I cannot see the screen"],
+        "de": ["Ich kann den Monitor nicht sehen"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.lautsprecher-lauter",
+      "de": "Können Sie den Lautsprecher lauter machen",
+      "en": ["Could you turn the speaker up", "Can you turn the speaker up"],
+      "alternatives": {
+        "en": [
+          "Could you turn up the speaker",
+          "Can you turn up the speaker",
+          "Could you make the speaker louder"
+        ],
+        "de": ["Könnten Sie den Lautsprecher lauter machen"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.zu-laut",
+      "de": "Das Orchester ist zu laut",
+      "en": ["The orchestra is too loud"],
+      "alternatives": {
+        "en": ["The orchestra's too loud", "The pit is too loud"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.hinter-dem-orchester",
+      "de": "Sie sind hinter dem Orchester",
+      "en": ["You're behind the orchestra", "You are behind the orchestra"],
+      "alternatives": {
+        "en": ["You're late against the orchestra", "You're dragging behind the orchestra"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "From the pit: you are late against the orchestra."
+    },
+    {
+      "id": "phrase.buehne.auf-den-monitor",
+      "de": "Schauen Sie auf den Monitor",
+      "en": ["Watch the monitor", "Look at the monitor"],
+      "alternatives": {
+        "en": ["Keep an eye on the monitor", "Watch the screen"],
+        "de": ["Bitte auf den Monitor schauen"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.verdeckt",
+      "de": "Sie sind verdeckt",
+      "en": ["You're masked", "You are masked"],
+      "alternatives": {
+        "en": ["You're hidden", "You are hidden", "We can't see you"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "Someone or something is between you and the audience."
+    },
+    {
+      "id": "phrase.buehne.wir-unterbrechen",
+      "de": "Wir unterbrechen hier",
+      "en": ["We'll stop here", "Let's stop here"],
+      "alternatives": {
+        "en": ["We're stopping here", "We are stopping here"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.wir-machen-weiter",
+      "de": "Wir machen weiter",
+      "en": ["Let's carry on", "We'll carry on"],
+      "alternatives": {
+        "en": ["Let's continue", "We'll continue", "We're carrying on"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.achtung-umbau",
+      "de": "Achtung, Umbau",
+      "en": ["Careful, scene change", "Watch out, scene change"],
+      "alternatives": {
+        "en": ["Mind the scene change", "Look out, scene change"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.kritik-nach-der-probe",
+      "de": "Kritik gibt es nach der Probe",
+      "en": ["Notes after the rehearsal", "There are notes after the rehearsal"],
+      "alternatives": {
+        "en": ["Notes come after the rehearsal", "We'll give notes after the rehearsal"],
+        "de": ["Nach der Probe gibt es Kritik"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.gp-oeffentlich",
+      "de": "Die Generalprobe ist öffentlich",
+      "en": ["The final dress rehearsal is open to the public"],
+      "alternatives": {
+        "en": ["The dress rehearsal is open to the public", "The GP is open to the public"],
+        "de": ["Die GP ist öffentlich"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.aus-welcher-gasse",
+      "de": "Aus welcher Gasse komme ich",
+      "en": ["Which wing do I enter from", "Which wing do I come on from"],
+      "alternatives": {
+        "en": ["Which wing do I come in from", "From which wing do I enter"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.ab-ziffer-30-mit-orchester",
+      "de": "Ab Ziffer 30 mit Orchester",
+      "en": ["From figure 30 with orchestra", "From rehearsal number 30 with orchestra"],
+      "alternatives": {
+        "en": ["From figure 30 with the orchestra", "From rehearsal figure 30 with orchestra"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.weiter-zwei-vor-30",
+      "de": "Wir machen weiter zwei Takte vor Ziffer 30",
+      "en": ["We'll carry on two bars before figure 30", "We continue two bars before figure 30"],
+      "alternatives": {
+        "en": ["Let's carry on two bars before figure 30", "We'll continue two bars before figure 30"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.vorhang-ziffer-3",
+      "de": "Der Vorhang geht bei Ziffer 3 auf",
+      "en": ["The curtain goes up at figure 3", "The curtain rises at figure 3"],
+      "alternatives": {
+        "en": ["The curtain opens at figure 3", "Curtain up at figure 3"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.umbau-ziffer-62",
+      "de": "Der Umbau ist bei Ziffer 62",
+      "en": ["The scene change is at figure 62"],
+      "alternatives": {
+        "en": ["The set change is at figure 62", "The scene change comes at figure 62"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.auftritt-drei-nach-k",
+      "de": "Ihr Auftritt ist drei Takte nach Buchstabe K",
+      "en": ["Your entrance is three bars after letter K"],
+      "alternatives": {
+        "en": ["You enter three bars after letter K", "Your entrance comes three bars after letter K"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.licht-takt-112",
+      "de": "Das Licht wechselt auf Takt 112",
+      "en": ["The light changes on bar 112", "The lighting changes on bar 112"],
+      "alternatives": {
+        "en": ["The light changes at bar 112", "The lighting changes at bar 112"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.mit-auftakt",
+      "de": "Mit Auftakt",
+      "en": ["With the upbeat", "With the pickup"],
+      "alternatives": {
+        "en": ["Including the upbeat", "Including the pickup"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.nach-dem-vorspiel",
+      "de": "Wir beginnen nach dem Vorspiel",
+      "en": ["We'll start after the prelude", "We start after the prelude"],
+      "alternatives": {
+        "en": ["Let's start after the prelude", "We'll begin after the prelude"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.bis-zum-aktschluss",
+      "de": "Bis zum Aktschluss",
+      "en": ["To the end of the act", "Up to the end of the act"],
+      "alternatives": {
+        "en": ["Until the end of the act", "Through to the end of the act"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.buehne.schlag-nicht-klang",
+      "de": "Folgen Sie dem Schlag, nicht dem Klang",
+      "en": ["Follow the beat, not the sound"],
+      "alternatives": {
+        "en": ["Follow my beat, not the sound", "Go with the beat, not the sound"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "From the stage the pit sounds late; the conductor's beat on the monitor is on time."
     }
   ],
   "grammar": [
@@ -5288,6 +5990,109 @@
         "Vielen Dank für die Einladung. Auf Wiedersehen!",
         "Danke, dass ich vorsingen durfte. Auf Wiedersehen!"
       ]
+    },
+    {
+      "id": "conv.buehne.bo",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Danke, wir unterbrechen hier. Sie waren etwas hinter dem Orchester. Hören Sie den Graben gut?",
+      "translation": "Thank you, we'll stop here. You were a little behind the orchestra. Can you hear the pit well?",
+      "modelAnswers": ["Nein, ich höre das Orchester kaum.", "Ehrlich gesagt sehe ich den Monitor nicht gut."],
+      "replies": [
+        { "label": "Ich höre das Orchester kaum.", "next": "conv.buehne.bo-lautsprecher" },
+        { "label": "Ich sehe den Monitor nicht.", "next": "conv.buehne.bo-monitor" }
+      ]
+    },
+    {
+      "id": "conv.buehne.bo-lautsprecher",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Das kennen wir. Wir lassen den Lautsprecher in der ersten Gasse lauter machen. Und folgen Sie meinem Schlag, nicht dem Klang.",
+      "translation": "We know that one. We'll have the speaker in the first wing turned up. And follow my beat, not the sound.",
+      "modelAnswers": ["Danke, das hilft. Ab wo machen wir weiter?", "Gut, ich schaue mehr auf Sie."],
+      "replies": [{ "label": "Ab wo machen wir weiter?", "next": "conv.buehne.bo-weiter" }]
+    },
+    {
+      "id": "conv.buehne.bo-monitor",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Der Monitor hängt vorne am Rang, in der Mitte. Können Sie ihn jetzt sehen?",
+      "translation": "The monitor hangs at the front of the circle, in the middle. Can you see it now?",
+      "modelAnswers": ["Ja, jetzt sehe ich Sie gut.", "Von meiner Position aus leider nicht."],
+      "replies": [
+        { "label": "Ja, jetzt sehe ich Sie.", "next": "conv.buehne.bo-weiter" },
+        { "label": "Von meiner Position aus nicht.", "next": "conv.buehne.bo-position" }
+      ]
+    },
+    {
+      "id": "conv.buehne.bo-position",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Dann gehen Sie einen Schritt weiter nach vorne. Ich sage der Regie Bescheid.",
+      "translation": "Then go one step further downstage. I'll let the director know.",
+      "modelAnswers": ["Gut, so sehe ich Sie.", "Danke, von hier geht es."],
+      "replies": [{ "label": "So sehe ich Sie.", "next": "conv.buehne.bo-weiter" }]
+    },
+    {
+      "id": "conv.buehne.bo-weiter",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Gut. Wir machen weiter zwei Takte vor Ziffer 30, mit Auftakt.",
+      "translation": "Good. We'll carry on two bars before figure 30, with the upbeat.",
+      "modelAnswers": ["Zwei vor 30, mit Auftakt. Alles klar.", "Danke. Zwei Takte vor Ziffer 30."]
+    },
+    {
+      "id": "conv.buehne.kritik",
+      "speaker": "Regie",
+      "characterId": "nico",
+      "prompt": "So, Kritik. Im zweiten Akt waren Sie bei Ihrem Auftritt nicht im Licht.",
+      "translation": "Right, notes. In the second act you weren't in your light at your entrance.",
+      "modelAnswers": [
+        "Entschuldigung, wo genau soll ich stehen?",
+        "Der Umbau war noch nicht fertig, deshalb war ich zu spät."
+      ],
+      "replies": [
+        { "label": "Wo genau soll ich stehen?", "next": "conv.buehne.kritik-position" },
+        { "label": "Der Umbau war noch nicht fertig.", "next": "conv.buehne.kritik-umbau" }
+      ]
+    },
+    {
+      "id": "conv.buehne.kritik-position",
+      "speaker": "Regie",
+      "characterId": "nico",
+      "prompt": "Auf Ihrer Markierung, einen Schritt weiter vorne. Dort kommt der Verfolger.",
+      "translation": "On your spike mark, one step further downstage. That's where the followspot picks you up.",
+      "modelAnswers": ["Alles klar, einen Schritt weiter vorne.", "Gut, auf der Markierung. Danke."],
+      "replies": [{ "label": "Alles klar.", "next": "conv.buehne.kritik-ende" }]
+    },
+    {
+      "id": "conv.buehne.kritik-umbau",
+      "speaker": "Regie",
+      "characterId": "nico",
+      "prompt": "Ah, danke, das klären wir mit der Technik. Warten Sie in der Gasse, bis die Inspizientin Sie schickt.",
+      "translation": "Ah, thanks, we'll sort that out with the stage crew. Wait in the wing until the stage manager sends you on.",
+      "modelAnswers": ["Gut, ich warte auf das Zeichen.", "In welcher Gasse soll ich warten?"],
+      "replies": [
+        { "label": "Ich warte auf das Zeichen.", "next": "conv.buehne.kritik-ende" },
+        { "label": "In welcher Gasse?", "next": "conv.buehne.kritik-gasse" }
+      ]
+    },
+    {
+      "id": "conv.buehne.kritik-gasse",
+      "speaker": "Regie",
+      "characterId": "nico",
+      "prompt": "In der zweiten Gasse links, von der Bühne aus gesehen.",
+      "translation": "In the second wing on the left, seen from the stage.",
+      "modelAnswers": ["Zweite Gasse links. Danke!", "Alles klar, von der Bühne aus gesehen."],
+      "replies": [{ "label": "Danke!", "next": "conv.buehne.kritik-ende" }]
+    },
+    {
+      "id": "conv.buehne.kritik-ende",
+      "speaker": "Regie",
+      "characterId": "nico",
+      "prompt": "Sonst war das sehr schön. Morgen ist Orchesterhauptprobe, um 18 Uhr. Gute Nacht!",
+      "translation": "Otherwise that was very good. Tomorrow is the orchestra dress rehearsal, at 6 pm. Good night!",
+      "modelAnswers": ["Danke, gute Nacht!", "Vielen Dank, bis morgen!"]
     }
   ],
   "stories": [
@@ -6308,6 +7113,189 @@
           ]
         }
       ]
+    },
+    {
+      "id": "story.buehne.vor-der-bo",
+      "title": "Vor der BO",
+      "paragraphs": [
+        "Achtung, hier ist die Inspizienz. In fünf Minuten beginnt die Bühnenorchesterprobe, erster Akt. Alle Damen und Herren für den Anfang bitte auf die Bühne. Das Orchester sitzt schon im Graben.",
+        "Der Vorhang ist am Anfang offen. Achtung beim Umbau nach Ziffer 62: Der Bühnenwagen fährt. Kritik gibt es nach der Probe im Zuschauerraum. Danke!"
+      ],
+      "audioId": "audio.story.buehne.vor-der-bo",
+      "glossary": {
+        "achtung": "attention; careful (Achtung beim …: careful during …)",
+        "hier": "here (hier ist: this is)",
+        "ist": "is",
+        "die": "the",
+        "inspizienz": "stage management (the stage manager's desk)",
+        "in": "in",
+        "fünf": "five",
+        "minuten": "minutes",
+        "beginnt": "begins",
+        "bühnenorchesterprobe": "stage and orchestra rehearsal (BO)",
+        "erster": "first",
+        "akt": "act",
+        "alle": "all",
+        "damen": "ladies",
+        "und": "and",
+        "herren": "gentlemen",
+        "für": "for",
+        "den": "the",
+        "anfang": "beginning, start",
+        "bitte": "please",
+        "auf": "onto",
+        "bühne": "stage",
+        "das": "the",
+        "orchester": "orchestra",
+        "sitzt": "is sitting",
+        "schon": "already",
+        "im": "in the",
+        "graben": "pit (orchestra pit)",
+        "der": "the",
+        "vorhang": "curtain",
+        "am": "at the",
+        "offen": "open",
+        "beim": "during the, at the",
+        "umbau": "scene change",
+        "nach": "after",
+        "ziffer": "rehearsal figure",
+        "bühnenwagen": "stage wagon (a moving platform)",
+        "fährt": "moves",
+        "kritik": "notes (after a rehearsal)",
+        "gibt": "there are (es gibt: there is, there are)",
+        "es": "it (es gibt: there is, there are)",
+        "probe": "rehearsal",
+        "zuschauerraum": "auditorium",
+        "danke": "thank you"
+      },
+      "questions": [
+        {
+          "prompt": "In how many minutes does the rehearsal begin?",
+          "kind": "short",
+          "answers": ["5", "five", "fünf", "in 5 minutes", "in five minutes"]
+        },
+        {
+          "prompt": "Where are the notes given?",
+          "kind": "short",
+          "answers": [
+            "auditorium",
+            "in the auditorium",
+            "the auditorium",
+            "house",
+            "in the house",
+            "Zuschauerraum",
+            "im Zuschauerraum"
+          ]
+        },
+        {
+          "prompt": "What happens after figure 62, and why should you take care?",
+          "kind": "open",
+          "answers": [
+            "There is a scene change, and the stage wagon moves.",
+            "Nach Ziffer 62 ist der Umbau: Der Bühnenwagen fährt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story.buehne.kritik",
+      "title": "Kritik nach der KHP",
+      "paragraphs": [
+        "Danke, alle zusammen, das war eine gute Klavierhauptprobe. Ein paar Notizen für morgen. Im ersten Akt sind viele zu spät aus der Gasse gekommen. Bitte warten Sie auf das Zeichen der Inspizientin.",
+        "Mira, im zweiten Akt waren Sie oft nicht im Licht. Ihre Markierung ist jetzt einen Meter weiter vorne. Und beim Duett waren Sie hinter dem Bühnenbild verdeckt. Morgen ist Orchesterhauptprobe um 18 Uhr, Maske ab 16.30 Uhr. Gute Nacht!"
+      ],
+      "audioId": "audio.story.buehne.kritik",
+      "glossary": {
+        "danke": "thank you",
+        "alle": "all (alle zusammen: everyone)",
+        "zusammen": "together (alle zusammen: everyone)",
+        "das": "that; the",
+        "war": "was",
+        "eine": "a",
+        "gute": "good",
+        "klavierhauptprobe": "piano dress rehearsal (KHP)",
+        "ein": "a (ein paar: a few)",
+        "paar": "few (ein paar: a few)",
+        "notizen": "notes",
+        "für": "for",
+        "morgen": "tomorrow",
+        "im": "in the",
+        "ersten": "first",
+        "akt": "act",
+        "sind": "(sind … gekommen: came)",
+        "viele": "many (people)",
+        "zu": "too",
+        "spät": "late",
+        "aus": "out of",
+        "der": "the; of the",
+        "gasse": "wing (entrance between the wings)",
+        "gekommen": "come (sind … gekommen: came)",
+        "bitte": "please",
+        "warten": "wait",
+        "sie": "you (formal)",
+        "auf": "for (warten auf: to wait for)",
+        "zeichen": "signal, cue",
+        "inspizientin": "stage manager (woman)",
+        "mira": "Mira (a name)",
+        "zweiten": "second",
+        "waren": "were",
+        "oft": "often",
+        "nicht": "not",
+        "licht": "light",
+        "ihre": "your",
+        "markierung": "spike mark",
+        "ist": "is",
+        "jetzt": "now",
+        "einen": "one, a",
+        "meter": "metre",
+        "weiter": "further",
+        "vorne": "downstage, at the front",
+        "und": "and",
+        "beim": "in the, during the",
+        "duett": "duet",
+        "hinter": "behind",
+        "dem": "the",
+        "bühnenbild": "set",
+        "verdeckt": "masked, hidden",
+        "orchesterhauptprobe": "orchestra dress rehearsal (OHP)",
+        "um": "at",
+        "uhr": "o’clock",
+        "maske": "make-up (department)",
+        "ab": "from",
+        "nacht": "night"
+      },
+      "questions": [
+        {
+          "prompt": "Which rehearsal has just finished?",
+          "kind": "short",
+          "answers": [
+            "piano dress rehearsal",
+            "the piano dress rehearsal",
+            "KHP",
+            "the KHP",
+            "Klavierhauptprobe",
+            "die Klavierhauptprobe"
+          ]
+        },
+        {
+          "prompt": "How far forward is Mira's mark now?",
+          "kind": "short",
+          "answers": ["one metre", "a metre", "1 metre", "one meter", "a meter", "1 meter", "einen Meter"]
+        },
+        {
+          "prompt": "What time is make-up tomorrow?",
+          "kind": "short",
+          "answers": ["16.30", "16:30", "4.30", "4:30", "half past four", "halb fünf"]
+        },
+        {
+          "prompt": "What went wrong in the first act, and what should everyone do tomorrow?",
+          "kind": "open",
+          "answers": [
+            "Many people came on late from the wings; tomorrow they wait for the stage manager's cue.",
+            "Viele sind zu spät aus der Gasse gekommen. Morgen warten alle auf das Zeichen der Inspizientin."
+          ]
+        }
+      ]
     }
   ],
   "scores": [
@@ -6618,6 +7606,20 @@
       "file": "audio/vorsingen/ergebnis.mp3",
       "source": "tts",
       "transcript": "Guten Tag, hier ist noch einmal Lena Schneider vom KBB. Vielen Dank für Ihr Vorsingen am Freitag. Der Operndirektor war sehr zufrieden. Leider haben wir in dieser Spielzeit keine Partie für Ihr Fach. Wir möchten Sie aber gern für die nächste Spielzeit als Gast vormerken. Ihre Reisekosten bekommen Sie natürlich zurück. Schicken Sie uns dafür bitte Ihre Fahrkarten. Alles Gute und auf Wiederhören!"
+    },
+    {
+      "id": "audio.story.buehne.vor-der-bo",
+      "file": "audio/buehne/vor-der-bo.mp3",
+      "source": "tts",
+      "characterId": "ines",
+      "transcript": "Achtung, hier ist die Inspizienz. In fünf Minuten beginnt die Bühnenorchesterprobe, erster Akt. Alle Damen und Herren für den Anfang bitte auf die Bühne. Das Orchester sitzt schon im Graben. Der Vorhang ist am Anfang offen. Achtung beim Umbau nach Ziffer 62: Der Bühnenwagen fährt. Kritik gibt es nach der Probe im Zuschauerraum. Danke!"
+    },
+    {
+      "id": "audio.story.buehne.kritik",
+      "file": "audio/buehne/kritik.mp3",
+      "source": "tts",
+      "characterId": "nico",
+      "transcript": "Danke, alle zusammen, das war eine gute Klavierhauptprobe. Ein paar Notizen für morgen. Im ersten Akt sind viele zu spät aus der Gasse gekommen. Bitte warten Sie auf das Zeichen der Inspizientin. Mira, im zweiten Akt waren Sie oft nicht im Licht. Ihre Markierung ist jetzt einen Meter weiter vorne. Und beim Duett waren Sie hinter dem Bühnenbild verdeckt. Morgen ist Orchesterhauptprobe um 18 Uhr, Maske ab 16.30 Uhr. Gute Nacht!"
     }
   ]
 }
