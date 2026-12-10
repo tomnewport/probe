@@ -1,6 +1,7 @@
 import type { ContentBundle } from '../content/schema'
 import { createAudioPlayer, type PlayAudio } from '../learn/first-exposure'
 import { renderGermanWord } from '../learn/word-breakdown'
+import { renderWordInfoDisclosure } from '../learn/word-info'
 import type { ScreenId } from '../shell/routes'
 import { addToReview, isInDeck, type DeckRepository } from './deck'
 import { buildEntries, matches, type PhrasebookEntry } from './search'
@@ -142,6 +143,7 @@ export function mountPhrasebook({ root, content, repo, base, playAudio, now = Da
     }
     text.append(el('span', item.en.join('; '), 'phrasebook-en'))
     if (item.notes) text.append(el('span', item.notes, 'phrasebook-detail'))
+    if (item.wordInfo) text.append(renderWordInfoDisclosure(doc, german, item.wordInfo))
 
     const actions = el('div', undefined, 'phrasebook-actions')
     if (item.audioId && clips.has(item.audioId)) {

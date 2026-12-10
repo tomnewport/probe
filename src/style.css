@@ -466,6 +466,44 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .flashcards-prompt { margin: 0; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; hyphens: auto; overflow-wrap: break-word; }
 .flashcards-card { display: flex; flex-direction: column; gap: 0.5rem; }
 .flashcards-breakdown { margin: 0.25rem 0; }
+.word-info {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--wine);
+  border-radius: 0.75rem;
+  background: var(--soft);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.word-info h3 { margin: 0; font-size: 1.375rem; }
+.word-info p { margin: 0.5rem 0 0; }
+.word-info .word-info-fact { padding-top: 0.625rem; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+.word-info-disclosure > .word-info { margin-block: 0.25rem 0.5rem; }
+.word-info-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.word-info-button span {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+.word-info-button[aria-expanded='true'] span { background: var(--wine); color: var(--on-wine); }
 .flashcards-continue { align-self: flex-start; min-height: 48px; }
 .flashcards-listen { align-self: flex-start; min-height: 48px; }
 .pattern-title { margin: 0; font-size: 1.25rem; }
@@ -777,6 +815,9 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
    scroll sideways. Scoped to the Phrasebook: elsewhere (e.g. the score marking card) a long
    compound may still wrap between parts rather than overflow its card. */
 .phrasebook-entries li { container-type: inline-size; }
+@container (max-width: 28rem) {
+  .phrasebook-text:has(.word-info-button[aria-expanded='true']) { flex-basis: 100%; }
+}
 .phrasebook-entries .word-breakdown { white-space: nowrap; }
 .phrasebook-text:has(.word-breakdown) { min-width: min-content; }
 @container (max-width: 14em) {
