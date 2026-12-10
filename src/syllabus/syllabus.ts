@@ -168,13 +168,19 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
   const lessonView = (t: TrackSummary, { lesson }: LessonSummary, position: number, bundle: LessonContent, learner: LessonRepository) => {
     const h2 = heading(lesson.title)
     const items = lesson.itemIds.length
-    const exercises = el('div', undefined, 'lesson-exercises')
-    root.replaceChildren(
-      para(link(routeHash(t.track.id), t.track.title, 'syllabus-up')),
+    const header = el('header', undefined, 'syllabus-lesson-header')
+    const back = link(routeHash(t.track.id), t.track.title, 'syllabus-up')
+    back.setAttribute('aria-label', `${t.track.title} track`)
+    const arrow = el('span', '‹')
+    arrow.setAttribute('aria-hidden', 'true')
+    back.prepend(arrow)
+    header.append(
+      back,
       h2,
       el('p', `Lesson ${position} of ${t.lessons.length} · ${typeLabel[lesson.type]} · ${items} ${items === 1 ? 'item' : 'items'}`),
-      exercises,
     )
+    const exercises = el('div', undefined, 'lesson-exercises')
+    root.replaceChildren(header, exercises)
     setTitle(lesson.title)
     const current = playLesson({
       ...lessons,
