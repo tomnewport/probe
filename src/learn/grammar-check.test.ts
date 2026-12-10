@@ -46,6 +46,17 @@ describe('createGrammarChecker', () => {
     }
   })
 
+  it('takes a multi-word vocab noun\'s gender only from adjective + noun, not from a name like der NV Bühne', () => {
+    const local = createGrammarChecker({
+      vocab: [
+        { de: 'NV Bühne', partOfSpeech: 'noun', article: 'der' },
+        { de: 'die kleine Probebühne', partOfSpeech: 'noun', article: 'die' },
+      ],
+    })
+    expect(local('Auf welcher Bühne ist die Probe?').issues).toEqual([])
+    expect(local('Ich bin auf dem Probebühne.').issues).toHaveLength(1)
+  })
+
   it('checks article and possessive agreement with the noun', () => {
     expect(corrections('Ich habe einen Passfoto dabei.')).toEqual(['einen Passfoto → ein Passfoto'])
     expect(corrections('Das ist meine Ausweis.')).toEqual(['meine Ausweis → mein Ausweis'])
