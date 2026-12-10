@@ -1774,7 +1774,10 @@
           "Has the call sheet for tomorrow gone out yet",
           "Has tomorrow's schedule come out yet",
           "Has the schedule for tomorrow been released yet",
-          "Is tomorrow's plan out yet"
+          "Is tomorrow's plan out yet",
+          "Is tomorrow's rehearsal schedule out yet",
+          "Is the rehearsal schedule for tomorrow out yet",
+          "Has tomorrow's rehearsal schedule been published yet"
         ],
         "de": [
           "Ist die Dispo für morgen schon veröffentlicht",
@@ -1784,7 +1787,7 @@
         ]
       },
       "partOfSpeech": "phrase",
-      "notes": "raus (heraus) is everyday speech for published."
+      "notes": "raus (heraus) is everyday speech for published. The Dispo is the whole daily schedule (rehearsals, fittings, Maske, performances), not only the rehearsals."
     },
     {
       "id": "phrase.bin-ich-eingeteilt",
