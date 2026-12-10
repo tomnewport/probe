@@ -48,6 +48,7 @@ export function speedWeek(attempts: readonly Attempt[], now: number): SpeedWeek 
   )
   const byType = new Map<string, number[][]>()
   for (const attempt of attempts) {
+    if (UNTIMED_TYPES.has(attempt.exerciseType)) continue
     if (!attempt.correct || !Number.isFinite(attempt.responseMs) || attempt.responseMs < 0) continue
     if (attempt.at < dayStarts[0] || attempt.at >= dayStarts[7]) continue
     const day = dayStarts.findIndex((start, i) => attempt.at >= start && attempt.at < dayStarts[i + 1])
@@ -64,6 +65,12 @@ export function speedWeek(attempts: readonly Attempt[], now: number): SpeedWeek 
   return { dayStarts, series }
 }
 
+/**
+ * Exercise types whose response time measures nothing: letting an Inspizient call for someone
+ * else pass is right, but its time is just the wait. They are left out of the speed metric.
+ */
+const UNTIMED_TYPES = new Set(['inspizient-call:other'])
+
 const KNOWN_TYPES: Record<string, string> = {
   'first-exposure': 'New words',
   'flashcard-de-en': 'Flashcards, German to English',
@@ -75,6 +82,7 @@ const KNOWN_TYPES: Record<string, string> = {
   'find-the-place:rehearsal': 'Find the place, rehearsal mark',
   'find-the-place:auftakt': 'Find the place, Auftakt',
   'find-the-place:word': 'Find the place, word',
+  'inspizient-call': 'Inspizient calls',
 }
 
 /** A readable name for an exercise type: known types by name, others from their id (`speed-drill` → `Speed drill`). */

@@ -25,7 +25,7 @@ export interface SpeedOptions {
   /** The cast (`content/cast.json`), for the games' character pictures. */
   cast?: Promise<readonly CastEntry[] | undefined>
   /** Overrides for what the drills are given (e.g. `playAudio`, `fetchFn` in tests). */
-  drillOptions?: Partial<Pick<SpeedDrillContext, 'playAudio' | 'fetchFn'>>
+  drillOptions?: Partial<Pick<SpeedDrillContext, 'playAudio' | 'fetchFn' | 'createNoise'>>
   random?: () => number
   now?: () => number
   /** The reward hook, called once each time a round ends. */

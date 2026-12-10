@@ -1,14 +1,15 @@
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ContentBundle } from '../content/schema'
 import type { Attempt, NewAttempt } from '../learner/repository'
 import { mountSpeed } from '../minigames/speed'
 import { FakeWindow } from '../shell/fake-window'
 import { isLessonActive, setLessonActive } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
-import { LISTENING_DRILL_PHRASES, SPEED_DRILLS, findThePlaceDrill, listeningDrill, listeningPool } from './drills'
+import { LISTENING_DRILL_PHRASES, SPEED_DRILLS, findThePlaceDrill, inspizientDrill, listeningDrill, listeningPool } from './drills'
+import type { BackstageNoise, NoiseLevel } from './backstage-noise'
 
 // Test against the real markup in index.html and the real content bundle.
 const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
@@ -73,7 +74,7 @@ describe('Speed drills on the Speed screen', () => {
     setLessonActive(false)
   })
 
-  it('lists the listening drill and Find the place alongside the games, each with its own route', async () => {
+  it('lists the listening drill, Find the place and Inspizient calls alongside the games, each with its own route', async () => {
     const win = new FakeWindow('/probe/#/speed')
     const speed = mountSpeed({ root: root(), win, content: Promise.resolve(bundle) })
     mountShell(document, win, (s) => void speed.onScreen(s))
@@ -81,8 +82,8 @@ describe('Speed drills on the Speed screen', () => {
     expect([...root().querySelectorAll('h2')].map(text)).toEqual(['Drills', 'Games'])
     const drills = root().querySelector('ul[aria-label="Drills"]')!
     const links = [...drills.querySelectorAll<HTMLAnchorElement>('a')]
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['#/speed/listening', '#/speed/find-the-place'])
-    expect(links.map((a) => a.getAttribute('aria-label'))).toEqual(['Play: Listening drill', 'Play: Find the place'])
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['#/speed/listening', '#/speed/find-the-place', '#/speed/inspizient'])
+    expect(links.map((a) => a.getAttribute('aria-label'))).toEqual(['Play: Listening drill', 'Play: Find the place', 'Play: Inspizient calls'])
     const games = root().querySelector('ul[aria-label="Games"]')!
     expect(games.querySelector('a')!.getAttribute('href')).toBe('#/speed/weg-zur-buehne')
   })
@@ -163,6 +164,67 @@ describe('Speed drills on the Speed screen', () => {
     expect(isLessonActive()).toBe(false)
   })
 
+  it('plays Inspizient calls with backstage noise, saving one attempt per call, and keeps the noise level for Play again', async () => {
+    const levels: NoiseLevel[] = []
+    const events: string[] = []
+    const createNoise = (level: NoiseLevel): BackstageNoise => {
+      levels.push(level)
+      let current = level
+      return {
+        get level() {
+          return current
+        },
+        setLevel: (l) => {
+          current = l
+          events.push(`level:${l}`)
+        },
+        play: () => events.push('play'),
+        pause: () => events.push('pause'),
+        stop: () => events.push('stop'),
+      }
+    }
+    const repo = new AttemptLog()
+    const win = new FakeWindow('/probe/#/speed/inspizient')
+    const speed = mountSpeed({
+      root: root(),
+      win,
+      content: Promise.resolve(bundle),
+      games: [],
+      repo: Promise.resolve(repo),
+      random: () => 0.3,
+      drillOptions: { playAudio: () => Promise.resolve(), createNoise },
+    })
+    mountShell(document, win, (s) => void speed.onScreen(s))
+    await settle()
+    expect(text(root().querySelector('h2'))).toBe('Inspizient calls')
+    expect(levels).toEqual(['busy'])
+    const loud = root().querySelector<HTMLInputElement>('input[type="radio"][value="loud"]')!
+    loud.checked = true
+    loud.dispatchEvent(new Event('change'))
+    vi.useFakeTimers()
+    button('Start')!.click()
+    // Tap for every call: the learner's are caught, the others are mistakes shown until Continue.
+    for (let i = 0; i < 60 && !root().querySelector('.inspizient-done'); i++) {
+      const cont = button('Continue')
+      if (cont) cont.click()
+      else button('That’s me!')!.click()
+      await vi.advanceTimersByTimeAsync(1300)
+    }
+    vi.useRealTimers()
+    expect(root().querySelector('.inspizient-done')).not.toBeNull()
+    expect(repo.attempts).toHaveLength(12)
+    for (const a of repo.attempts) {
+      expect(a.answer).toBe('tap')
+      expect(a.correct).toBe(a.exerciseType === 'inspizient-call')
+    }
+    expect(events).toContain('level:loud')
+    expect(events.at(-1)).toBe('stop')
+    expect(isLessonActive()).toBe(false)
+    button('Play again')!.click()
+    await settle()
+    expect(levels).toEqual(['busy', 'loud'])
+  })
+
   it('stops a drill when the learner leaves mid-drill', async () => {
     const { win, repo } = mount('/probe/#/speed')
     await settle()
@@ -190,7 +252,8 @@ describe('listeningPool', () => {
 
 describe('SPEED_DRILLS', () => {
   it('are available for the real bundle and not for an empty one', () => {
-    expect(SPEED_DRILLS.map((d) => d.available(bundle))).toEqual([true, true])
+    expect(SPEED_DRILLS.map((d) => d.available(bundle))).toEqual([true, true, true])
+    expect(inspizientDrill.available({})).toBe(false)
     expect(listeningDrill.available({})).toBe(false)
     expect(findThePlaceDrill.available({ scores: bundle.scores.map((s) => ({ ...s, svg: undefined })) })).toBe(false)
   })

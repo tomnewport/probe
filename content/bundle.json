@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 23,
   "tracks": [
     {
       "id": "ankommen",
@@ -11904,6 +11904,97 @@
       "de": "Also rechts, wenn Sie zum Publikum schauen.",
       "en": "So on your right when you face the audience.",
       "audioId": "audio.weg-zur-buehne.direction.also-rechts"
+    },
+    {
+      "id": "inspizient.call.naumann-buehne",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Frau Naumann, bitte zur Bühne!",
+      "en": "Ms Naumann to the stage, please!"
+    },
+    {
+      "id": "inspizient.call.herr-neumann-maske",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Herr Neumann, bitte in die Maske!",
+      "en": "Mr Neumann to make-up, please!"
+    },
+    {
+      "id": "inspizient.call.solisten-buehne",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Alle Solistinnen und Solisten, bitte zur Bühne!",
+      "en": "All soloists to the stage, please!"
+    },
+    {
+      "id": "inspizient.call.damenchor-buehne",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Die Damen des Chores, bitte zur Bühne!",
+      "en": "Ladies of the chorus to the stage, please!"
+    },
+    {
+      "id": "inspizient.call.damenchor-maske",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Die Damen des Chores, bitte in die Maske!",
+      "en": "Ladies of the chorus to make-up, please!"
+    },
+    {
+      "id": "inspizient.call.herrenchor-buehne",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Die Herren des Chores, bitte zur Bühne!",
+      "en": "Gentlemen of the chorus to the stage, please!"
+    },
+    {
+      "id": "inspizient.call.herrenchor-maske",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Die Herren des Chores, bitte in die Maske!",
+      "en": "Gentlemen of the chorus to make-up, please!"
+    },
+    {
+      "id": "inspizient.call.chor-buehne",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Der gesamte Chor, bitte zur Bühne!",
+      "en": "The whole chorus to the stage, please!"
+    },
+    {
+      "id": "inspizient.call.kinderchor-buehne",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Der Kinderchor, bitte zur Bühne!",
+      "en": "The children’s chorus to the stage, please!"
+    },
+    {
+      "id": "inspizient.call.statisterie-buehne",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Die Statisterie, bitte zur Bühne!",
+      "en": "The extras to the stage, please!"
+    },
+    {
+      "id": "inspizient.call.ballett-buehne",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Das Ballett, bitte zur Bühne!",
+      "en": "The ballet to the stage, please!"
+    },
+    {
+      "id": "inspizient.call.orchester-graben",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Das Orchester, bitte in den Graben!",
+      "en": "The orchestra to the pit, please!"
+    },
+    {
+      "id": "inspizient.call.alle-buehne",
+      "speaker": "Inspizient",
+      "characterId": "ines",
+      "de": "Alle Mitwirkenden des ersten Aktes, bitte zur Bühne!",
+      "en": "Everyone in Act One to the stage, please!"
     }
   ],
   "audio": [
