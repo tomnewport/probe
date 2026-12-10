@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "tracks": [
     {
       "id": "ankommen",
@@ -38,6 +38,21 @@
         "probe.lesen.erste-probe",
         "probe.lesen.vorsingen",
         "probe.lesen.einsatz"
+      ]
+    },
+    {
+      "id": "vorsingen",
+      "title": "Vorsingen",
+      "description": "Auditions: getting a slot, singing for the panel, and the contract words that follow (vocabulary, not advice).",
+      "cast": ["mira", "maestra-vera"],
+      "lessonIds": [
+        "vorsingen.bewerbung.vocab",
+        "vorsingen.termin.anruf",
+        "vorsingen.vorsingen.vocab",
+        "vorsingen.phrasen",
+        "vorsingen.vorsingen.gespraech",
+        "vorsingen.vertrag.vocab",
+        "vorsingen.hoeren"
       ]
     },
     {
@@ -761,6 +776,140 @@
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check whether conductors say tausendeinhundert… or elfhundert… for bars 1100–1999."
+      }
+    },
+    {
+      "id": "vorsingen.bewerbung.vocab",
+      "title": "Getting an audition",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.vorsingen.vorsingen",
+        "vocab.vorsingen.vorsingtermin",
+        "vocab.vorsingen.einladung",
+        "vocab.vorsingen.bewerbung",
+        "vocab.vorsingen.lebenslauf",
+        "vocab.vorsingen.repertoireliste",
+        "vocab.vorsingen.agentur",
+        "vocab.vorsingen.intendant",
+        "vocab.vorsingen.operndirektor",
+        "vocab.vorsingen.ensemble",
+        "vocab.wagner.fach"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "vorsingen.termin.anruf",
+      "title": "Confirming your slot",
+      "type": "conversation",
+      "itemIds": [
+        "conv.vorsingen.anruf",
+        "conv.vorsingen.bestaetigen",
+        "conv.vorsingen.bis-freitag",
+        "conv.vorsingen.pianist",
+        "conv.vorsingen.frage",
+        "conv.vorsingen.einsingen"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "vorsingen.vorsingen.vocab",
+      "title": "At the audition",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.vorsingen.arie",
+        "vocab.vorsingen.partie",
+        "vocab.vorsingen.rezitativ",
+        "vocab.vorsingen.dialog",
+        "vocab.vorsingen.noten",
+        "vocab.vorsingen.einsingen",
+        "vocab.vorsingen.begleiten",
+        "vocab.vorsingen.vom-blatt-singen",
+        "vocab.vorsingen.zusage",
+        "vocab.vorsingen.absage",
+        "vocab.korrepetitor",
+        "vocab.klavierauszug"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "vorsingen.phrasen",
+      "title": "Audition phrases",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.vorsingen.termin-bestaetigen",
+        "phrase.vorsingen.noten-dabei",
+        "phrase.vorsingen.wo-einsingen",
+        "phrase.vorsingen.beginne-mit",
+        "phrase.vorsingen.fliessender",
+        "phrase.vorsingen.was-noch",
+        "phrase.vorsingen.auf-deutsch",
+        "phrase.vorsingen.ab-rezitativ",
+        "phrase.vorsingen.das-reicht",
+        "phrase.vorsingen.wir-melden-uns",
+        "phrase.vorsingen.danke-einladung",
+        "phrase.vorsingen.wann-bescheid"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "vorsingen.vorsingen.gespraech",
+      "title": "In front of the panel",
+      "type": "conversation",
+      "itemIds": [
+        "conv.vorsingen.panel",
+        "conv.vorsingen.panel-pianist",
+        "conv.vorsingen.panel-noch",
+        "conv.vorsingen.panel-deutsch",
+        "conv.vorsingen.panel-auswahl",
+        "conv.vorsingen.panel-dank"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "vorsingen.vertrag.vocab",
+      "title": "Contract words (vocabulary, not advice)",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.vertrag",
+        "vocab.vorsingen.engagement",
+        "vocab.vorsingen.festengagement",
+        "vocab.vorsingen.gastvertrag",
+        "vocab.vorsingen.gage",
+        "vocab.vorsingen.abendgage",
+        "vocab.vorsingen.nv-buehne",
+        "vocab.vorsingen.spielzeit",
+        "vocab.vorsingen.provision",
+        "vocab.vorsingen.reisekosten",
+        "vocab.vorsingen.unterschreiben"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Contract and fee words are vocabulary, not advice: notes say what a word means, never what to do."
+      }
+    },
+    {
+      "id": "vorsingen.hoeren",
+      "title": "Listening: audition news",
+      "type": "story",
+      "itemIds": ["story.vorsingen.einladung", "story.vorsingen.ergebnis"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
       }
     }
   ],
@@ -3933,6 +4082,435 @@
       },
       "partOfSpeech": "phrase",
       "notes": "Wir fangen bei Takt tausendeinhundertzweiundsechzig an."
+    },
+    {
+      "id": "vocab.vorsingen.vorsingen",
+      "de": "Vorsingen",
+      "en": ["audition"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Vorsingen",
+      "notes": "From vorsingen, to sing for someone: Ich singe am Freitag vor. A Vorspiel is an audition for instrumentalists."
+    },
+    {
+      "id": "vocab.vorsingen.vorsingtermin",
+      "de": "Vorsingtermin",
+      "en": ["audition slot", "audition date", "audition appointment"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Vorsingtermine",
+      "parts": [
+        {
+          "de": "Vorsing",
+          "en": "audition"
+        },
+        {
+          "de": "termin",
+          "en": "appointment"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorsingen.einladung",
+      "de": "Einladung",
+      "en": ["invitation"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Einladungen"
+    },
+    {
+      "id": "vocab.vorsingen.bewerbung",
+      "de": "Bewerbung",
+      "en": ["application"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Bewerbungen"
+    },
+    {
+      "id": "vocab.vorsingen.lebenslauf",
+      "de": "Lebenslauf",
+      "en": ["CV", "résumé", "resume"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Lebensläufe"
+    },
+    {
+      "id": "vocab.vorsingen.repertoireliste",
+      "de": "Repertoireliste",
+      "en": ["repertoire list"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Repertoirelisten",
+      "parts": [
+        {
+          "de": "Repertoire",
+          "en": "repertoire"
+        },
+        {
+          "de": "liste",
+          "en": "list"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorsingen.agentur",
+      "de": "Agentur",
+      "en": ["agency"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Agenturen",
+      "notes": "Your agent: der Agent or die Agentin."
+    },
+    {
+      "id": "vocab.vorsingen.intendant",
+      "de": "Intendant",
+      "en": ["general director", "intendant"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Intendanten",
+      "notes": "Runs the whole theatre, often across opera, drama and ballet. die Intendantin for a woman."
+    },
+    {
+      "id": "vocab.vorsingen.operndirektor",
+      "de": "Operndirektor",
+      "en": ["head of opera", "opera director"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Operndirektoren",
+      "notes": "Plans the opera season and its casting. die Operndirektorin for a woman."
+    },
+    {
+      "id": "vocab.vorsingen.ensemble",
+      "de": "Ensemble",
+      "en": ["ensemble", "company"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Ensembles",
+      "notes": "The house's own singers, on season contracts. Guests are not part of it."
+    },
+    {
+      "id": "vocab.vorsingen.arie",
+      "de": "Arie",
+      "en": ["aria"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Arien"
+    },
+    {
+      "id": "vocab.vorsingen.partie",
+      "de": "Partie",
+      "en": ["role", "part"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Partien",
+      "notes": "A sung role in opera: die Partie der Gräfin. die Rolle is used too."
+    },
+    {
+      "id": "vocab.vorsingen.rezitativ",
+      "de": "Rezitativ",
+      "en": ["recitative"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Rezitative"
+    },
+    {
+      "id": "vocab.vorsingen.dialog",
+      "de": "Dialog",
+      "en": ["spoken dialogue", "dialogue"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Dialoge",
+      "notes": "The spoken scenes in Singspiel and operetta, e.g. Die Zauberflöte."
+    },
+    {
+      "id": "vocab.vorsingen.noten",
+      "de": "Noten",
+      "en": ["sheet music", "music", "score"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Plural: your music, the copies you bring. One written note is die Note."
+    },
+    {
+      "id": "vocab.vorsingen.einsingen",
+      "de": "sich einsingen",
+      "en": ["to warm up"],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Ich singe mich ein. Wo kann ich mich einsingen?"
+    },
+    {
+      "id": "vocab.vorsingen.begleiten",
+      "de": "begleiten",
+      "en": ["to accompany"],
+      "partOfSpeech": "verb",
+      "notes": "Der Korrepetitor begleitet Sie: the repetiteur plays for you."
+    },
+    {
+      "id": "vocab.vorsingen.vom-blatt-singen",
+      "de": "vom Blatt singen",
+      "en": ["to sight-sing", "to sight-read"],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab.vorsingen.zusage",
+      "de": "Zusage",
+      "en": ["acceptance", "offer"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Zusagen",
+      "notes": "A yes: an offer from the house, or your acceptance of one."
+    },
+    {
+      "id": "vocab.vorsingen.absage",
+      "de": "Absage",
+      "en": ["rejection", "refusal"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Absagen",
+      "notes": "A no. Also a cancellation, as in absagen (to cancel)."
+    },
+    {
+      "id": "vocab.vorsingen.engagement",
+      "de": "Engagement",
+      "en": ["engagement", "booking"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Engagements",
+      "notes": "Said the French way. A job at a house: for one production as a guest, or for the season."
+    },
+    {
+      "id": "vocab.vorsingen.festengagement",
+      "de": "Festengagement",
+      "en": ["permanent contract", "ensemble contract"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Festengagements",
+      "notes": "A season contract as a member of the ensemble.",
+      "parts": [
+        {
+          "de": "Fest",
+          "en": "permanent"
+        },
+        {
+          "de": "engagement",
+          "en": "engagement"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorsingen.gastvertrag",
+      "de": "Gastvertrag",
+      "en": ["guest contract"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Gastverträge",
+      "parts": [
+        {
+          "de": "Gast",
+          "en": "guest"
+        },
+        {
+          "de": "vertrag",
+          "en": "contract"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorsingen.gage",
+      "de": "Gage",
+      "en": ["fee", "pay"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Gagen",
+      "notes": "A performer's pay. Said the French way."
+    },
+    {
+      "id": "vocab.vorsingen.abendgage",
+      "de": "Abendgage",
+      "en": ["fee per performance", "performance fee"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Abendgagen",
+      "notes": "Pay for each performance, as guests are often paid.",
+      "parts": [
+        {
+          "de": "Abend",
+          "en": "evening"
+        },
+        {
+          "de": "gage",
+          "en": "fee"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorsingen.nv-buehne",
+      "de": "NV Bühne",
+      "en": ["standard stage contract", "NV Bühne"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "Normalvertrag Bühne: the collective agreement behind most contracts for singers at German public theatres."
+    },
+    {
+      "id": "vocab.vorsingen.spielzeit",
+      "de": "Spielzeit",
+      "en": ["season"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Spielzeiten",
+      "notes": "A theatre season, usually from late summer to early summer."
+    },
+    {
+      "id": "vocab.vorsingen.provision",
+      "de": "Provision",
+      "en": ["commission"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Provisionen",
+      "notes": "The share of a fee that an agency is paid."
+    },
+    {
+      "id": "vocab.vorsingen.reisekosten",
+      "de": "Reisekosten",
+      "en": ["travel expenses", "travel costs"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Plural only."
+    },
+    {
+      "id": "vocab.vorsingen.unterschreiben",
+      "de": "unterschreiben",
+      "en": ["to sign"],
+      "partOfSpeech": "verb",
+      "notes": "den Vertrag unterschreiben: to sign the contract."
+    },
+    {
+      "id": "phrase.vorsingen.termin-bestaetigen",
+      "de": "Ich möchte meinen Vorsingtermin bestätigen",
+      "en": ["I'd like to confirm my audition slot", "I would like to confirm my audition slot"],
+      "alternatives": {
+        "en": [
+          "I'd like to confirm my audition date",
+          "I'd like to confirm my audition appointment",
+          "I want to confirm my audition slot"
+        ],
+        "de": ["Ich würde gern meinen Vorsingtermin bestätigen", "Ich würde meinen Vorsingtermin gern bestätigen"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorsingen.noten-dabei",
+      "de": "Ich habe meine Noten dabei",
+      "en": ["I've got my music with me", "I have my music with me"],
+      "alternatives": {
+        "en": ["I've brought my music", "I have brought my music", "I have my sheet music with me"],
+        "de": ["Meine Noten habe ich dabei"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorsingen.wo-einsingen",
+      "de": "Wo kann ich mich einsingen",
+      "en": ["Where can I warm up"],
+      "alternatives": {
+        "en": ["Where am I able to warm up", "Where can I do my warm-up"],
+        "de": ["Wo darf ich mich einsingen"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorsingen.beginne-mit",
+      "de": "Ich beginne mit der Arie der Gräfin",
+      "en": ["I'll start with the Countess's aria", "I will start with the Countess's aria"],
+      "alternatives": {
+        "en": [
+          "I'll begin with the Countess's aria",
+          "I'll start with the aria of the Countess",
+          "I'm starting with the Countess's aria"
+        ],
+        "de": ["Ich fange mit der Arie der Gräfin an"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "The Countess: die Gräfin in Figaros Hochzeit."
+    },
+    {
+      "id": "phrase.vorsingen.fliessender",
+      "de": "Etwas fließender, bitte",
+      "en": ["A little more flowing, please", "A bit more flowing, please"],
+      "alternatives": {
+        "en": ["Slightly more flowing, please"],
+        "de": ["Bitte etwas fließender"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "To the pianist, about your tempo."
+    },
+    {
+      "id": "phrase.vorsingen.was-noch",
+      "de": "Was haben Sie noch auf Ihrer Liste",
+      "en": ["What else do you have on your list", "What else is on your list"],
+      "alternatives": {
+        "en": ["What else have you got on your list"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "The panel, asking for your next aria."
+    },
+    {
+      "id": "phrase.vorsingen.auf-deutsch",
+      "de": "Haben Sie auch etwas auf Deutsch",
+      "en": ["Do you have anything in German as well", "Have you got anything in German too"],
+      "alternatives": {
+        "en": ["Do you also have something in German", "Do you have something in German too"],
+        "de": ["Haben Sie auch etwas Deutsches"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorsingen.ab-rezitativ",
+      "de": "Bitte ab dem Rezitativ",
+      "en": ["From the recitative, please"],
+      "alternatives": {
+        "en": ["Please start from the recitative", "Please begin from the recitative"],
+        "de": ["Ab dem Rezitativ, bitte"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorsingen.das-reicht",
+      "de": "Danke, das reicht",
+      "en": ["Thank you, that's enough", "Thanks, that's enough"],
+      "alternatives": {
+        "en": ["Thank you, that is enough", "Thanks, that is enough", "Thank you, that will do"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "How a panel stops you, often in the middle of an aria."
+    },
+    {
+      "id": "phrase.vorsingen.wir-melden-uns",
+      "de": "Wir melden uns bei Ihnen",
+      "en": ["We'll be in touch", "We will be in touch"],
+      "alternatives": {
+        "en": ["We'll get back to you", "We will get back to you", "We'll contact you"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorsingen.danke-einladung",
+      "de": "Vielen Dank für die Einladung",
+      "en": ["Thank you very much for the invitation", "Many thanks for the invitation"],
+      "alternatives": {
+        "en": ["Thanks a lot for the invitation", "Thank you for the invitation", "Thank you for inviting me"],
+        "de": ["Danke für die Einladung"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorsingen.wann-bescheid",
+      "de": "Wann bekomme ich Bescheid",
+      "en": ["When will I hear back", "When will I find out"],
+      "alternatives": {
+        "en": ["When will I get an answer", "When do I hear back"],
+        "de": ["Wann erfahre ich es"]
+      },
+      "partOfSpeech": "phrase"
     }
   ],
   "grammar": [
@@ -4533,6 +5111,178 @@
       "prompt": "Ja, genau, Takt 109. Bei Ihnen dann ab dem Auftakt zu Takt 109.",
       "translation": "Yes, exactly, bar 109. So for you, from the upbeat to bar 109.",
       "modelAnswers": ["Alles klar, danke.", "Gut, ab dem Auftakt zu Takt 109. Danke."]
+    },
+    {
+      "id": "conv.vorsingen.anruf",
+      "speaker": "KBB",
+      "prompt": "Künstlerisches Betriebsbüro, Schneider, guten Tag.",
+      "translation": "Artistic administration, Schneider speaking, hello.",
+      "modelAnswers": [
+        "Guten Tag, ich möchte meinen Vorsingtermin bestätigen.",
+        "Guten Tag, ich rufe wegen des Vorsingens am Freitag an."
+      ],
+      "replies": [
+        {
+          "label": "Ich möchte meinen Termin bestätigen.",
+          "next": "conv.vorsingen.bestaetigen"
+        },
+        {
+          "label": "Ich habe eine Frage zum Vorsingen.",
+          "next": "conv.vorsingen.frage"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorsingen.bestaetigen",
+      "speaker": "KBB",
+      "prompt": "Gern. Ich sehe Sie hier: Freitag, 11.20 Uhr, auf der Probebühne 2. Passt das noch?",
+      "translation": "Of course. I can see you here: Friday, 11:20, on rehearsal stage 2. Does that still suit you?",
+      "modelAnswers": [
+        "Ja, das passt. Vielen Dank.",
+        "Ja, perfekt. Gibt es einen Pianisten, oder bringe ich jemanden mit?"
+      ],
+      "replies": [
+        {
+          "label": "Ja, das passt.",
+          "next": "conv.vorsingen.bis-freitag"
+        },
+        {
+          "label": "Gibt es einen Pianisten?",
+          "next": "conv.vorsingen.pianist"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorsingen.bis-freitag",
+      "speaker": "KBB",
+      "prompt": "Schön. Dann bis Freitag, und toi, toi, toi!",
+      "translation": "Good. See you on Friday then, and break a leg!",
+      "modelAnswers": ["Danke, bis Freitag!", "Vielen Dank. Auf Wiederhören!"]
+    },
+    {
+      "id": "conv.vorsingen.pianist",
+      "speaker": "KBB",
+      "prompt": "Ja, unser Korrepetitor begleitet Sie. Bringen Sie bitte Ihre Noten mit.",
+      "translation": "Yes, our repetiteur will accompany you. Please bring your music.",
+      "modelAnswers": ["Natürlich, ich habe meine Noten dabei.", "Gut. Kann ich vorher kurz mit ihm sprechen?"]
+    },
+    {
+      "id": "conv.vorsingen.frage",
+      "speaker": "KBB",
+      "prompt": "Ja, bitte. Was möchten Sie wissen?",
+      "translation": "Yes, go ahead. What would you like to know?",
+      "modelAnswers": ["Wo kann ich mich vor dem Vorsingen einsingen?", "Wie viele Arien soll ich mitbringen?"],
+      "replies": [
+        {
+          "label": "Wo kann ich mich einsingen?",
+          "next": "conv.vorsingen.einsingen"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorsingen.einsingen",
+      "speaker": "KBB",
+      "prompt": "Ab elf Uhr können Sie sich in Raum 104 einsingen. Melden Sie sich einfach beim Pförtner.",
+      "translation": "From eleven o'clock you can warm up in room 104. Just report to the stage door.",
+      "modelAnswers": ["Wunderbar, vielen Dank. Auf Wiederhören!", "Danke schön. Raum 104, ab elf Uhr."]
+    },
+    {
+      "id": "conv.vorsingen.panel",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Guten Tag, herzlich willkommen! Was möchten Sie uns zuerst singen?",
+      "translation": "Hello, and welcome! What would you like to sing for us first?",
+      "modelAnswers": [
+        "Guten Tag! Ich beginne mit der Arie der Gräfin aus „Figaros Hochzeit“.",
+        "Ich würde gern mit „Dove sono“ anfangen."
+      ],
+      "replies": [
+        {
+          "label": "Ich beginne mit der Gräfin.",
+          "next": "conv.vorsingen.panel-noch"
+        },
+        {
+          "label": "Darf ich kurz mit dem Pianisten sprechen?",
+          "next": "conv.vorsingen.panel-pianist"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorsingen.panel-pianist",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Natürlich. Sagen Sie ihm ruhig, welches Tempo Sie möchten.",
+      "translation": "Of course. Go ahead and tell him the tempo you'd like.",
+      "modelAnswers": [
+        "Etwas fließender, bitte. Ungefähr so.",
+        "Nicht zu langsam, bitte. Und nach der Fermate warte ich kurz."
+      ],
+      "replies": [
+        {
+          "label": "Etwas fließender, bitte.",
+          "next": "conv.vorsingen.panel-noch"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorsingen.panel-noch",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Danke, das war schön. Was haben Sie noch auf Ihrer Liste?",
+      "translation": "Thank you, that was lovely. What else do you have on your list?",
+      "modelAnswers": [
+        "Ich habe noch eine Arie der Agathe aus dem „Freischütz“.",
+        "Ich könnte auch etwas auf Deutsch singen, zum Beispiel die Pamina."
+      ],
+      "replies": [
+        {
+          "label": "Ich habe auch eine deutsche Arie.",
+          "next": "conv.vorsingen.panel-deutsch"
+        },
+        {
+          "label": "Was möchten Sie hören?",
+          "next": "conv.vorsingen.panel-auswahl"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorsingen.panel-deutsch",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Sehr gut, die hören wir gern. Bitte nur bis zum Ende der ersten Seite.",
+      "translation": "Very good, we'd like to hear that. Only to the end of the first page, please.",
+      "modelAnswers": ["Gern. Ich fange am Anfang an.", "Alles klar, bis zum Ende der ersten Seite."],
+      "replies": [
+        {
+          "label": "Gern.",
+          "next": "conv.vorsingen.panel-dank"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorsingen.panel-auswahl",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Dann hätten wir gern die Agathe, bitte ab dem Rezitativ.",
+      "translation": "Then we'd like the Agathe, please, from the recitative.",
+      "modelAnswers": ["Sehr gern, ab dem Rezitativ.", "Gern. Einen Moment, ich gebe dem Pianisten die Noten."],
+      "replies": [
+        {
+          "label": "Gern, ab dem Rezitativ.",
+          "next": "conv.vorsingen.panel-dank"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorsingen.panel-dank",
+      "speaker": "Dirigentin",
+      "characterId": "maestra-vera",
+      "prompt": "Vielen Dank, das reicht uns. Sie hören von uns.",
+      "translation": "Thank you very much, that's enough for us. You'll hear from us.",
+      "modelAnswers": [
+        "Vielen Dank für die Einladung. Auf Wiedersehen!",
+        "Danke, dass ich vorsingen durfte. Auf Wiedersehen!"
+      ]
     }
   ],
   "stories": [
@@ -5390,6 +6140,169 @@
           ]
         }
       ]
+    },
+    {
+      "id": "story.vorsingen.einladung",
+      "title": "Eine Einladung zum Vorsingen",
+      "paragraphs": [
+        "Guten Tag, hier spricht Lena Schneider vom KBB. Wir möchten Sie gern zum Vorsingen einladen: am Freitag um 11.20 Uhr auf der Probebühne 2.",
+        "Bitte bringen Sie zwei Arien mit, eine davon auf Deutsch. Unser Korrepetitor begleitet Sie. Ab elf Uhr können Sie sich in Raum 104 einsingen. Bitte bestätigen Sie den Termin bis Mittwoch. Vielen Dank und bis bald!"
+      ],
+      "audioId": "audio.story.vorsingen.einladung",
+      "glossary": {
+        "guten": "good",
+        "tag": "day (Guten Tag: hello)",
+        "hier": "here (hier spricht: this is)",
+        "spricht": "speaks",
+        "lena": "Lena (a name)",
+        "schneider": "Schneider (a surname)",
+        "vom": "from the",
+        "kbb": "artistic administration office",
+        "wir": "we",
+        "möchten": "would like",
+        "sie": "you (formal)",
+        "gern": "gladly (möchten … gern: would like to)",
+        "zum": "to the, for the",
+        "vorsingen": "audition",
+        "einladen": "invite",
+        "am": "on (the)",
+        "freitag": "Friday",
+        "um": "at",
+        "uhr": "o’clock",
+        "auf": "on; in (auf Deutsch: in German)",
+        "der": "the",
+        "probebühne": "rehearsal stage",
+        "bitte": "please",
+        "bringen": "bring (mitbringen: to bring along)",
+        "zwei": "two",
+        "arien": "arias",
+        "mit": "along (part of mitbringen)",
+        "eine": "one",
+        "davon": "of them",
+        "deutsch": "German",
+        "unser": "our",
+        "korrepetitor": "repetiteur (coach-pianist)",
+        "begleitet": "accompanies",
+        "ab": "from",
+        "elf": "eleven",
+        "können": "can",
+        "sich": "yourself (sich einsingen: to warm up)",
+        "in": "in",
+        "raum": "room",
+        "einsingen": "warm up",
+        "bestätigen": "confirm",
+        "den": "the",
+        "termin": "appointment, slot",
+        "bis": "by, until (bis bald: see you soon)",
+        "mittwoch": "Wednesday",
+        "vielen": "many (Vielen Dank: thank you very much)",
+        "dank": "thanks",
+        "und": "and",
+        "bald": "soon"
+      },
+      "questions": [
+        {
+          "prompt": "How many arias should you bring?",
+          "kind": "short",
+          "answers": ["2", "two", "zwei"]
+        },
+        {
+          "prompt": "Where can you warm up?",
+          "kind": "short",
+          "answers": ["room 104", "in room 104", "104", "Raum 104", "in Raum 104"]
+        },
+        {
+          "prompt": "What does Lena Schneider ask you to do by Wednesday?",
+          "kind": "open",
+          "answers": ["Confirm the audition slot.", "She asks you to confirm the appointment by Wednesday."]
+        }
+      ]
+    },
+    {
+      "id": "story.vorsingen.ergebnis",
+      "title": "Nach dem Vorsingen",
+      "paragraphs": [
+        "Guten Tag, hier ist noch einmal Lena Schneider vom KBB. Vielen Dank für Ihr Vorsingen am Freitag. Der Operndirektor war sehr zufrieden.",
+        "Leider haben wir in dieser Spielzeit keine Partie für Ihr Fach. Wir möchten Sie aber gern für die nächste Spielzeit als Gast vormerken. Ihre Reisekosten bekommen Sie natürlich zurück. Schicken Sie uns dafür bitte Ihre Fahrkarten. Alles Gute und auf Wiederhören!"
+      ],
+      "audioId": "audio.story.vorsingen.ergebnis",
+      "glossary": {
+        "guten": "good",
+        "tag": "day (Guten Tag: hello)",
+        "hier": "here (hier ist: this is)",
+        "ist": "is",
+        "noch": "still (noch einmal: once more)",
+        "einmal": "once (noch einmal: again)",
+        "lena": "Lena (a name)",
+        "schneider": "Schneider (a surname)",
+        "vom": "from the",
+        "kbb": "artistic administration office",
+        "vielen": "many (Vielen Dank: thank you very much)",
+        "dank": "thanks",
+        "für": "for",
+        "ihr": "your (formal)",
+        "vorsingen": "audition",
+        "am": "on (the)",
+        "freitag": "Friday",
+        "der": "the",
+        "operndirektor": "head of opera",
+        "war": "was",
+        "sehr": "very",
+        "zufrieden": "pleased, satisfied",
+        "leider": "unfortunately",
+        "haben": "have",
+        "wir": "we",
+        "in": "in",
+        "dieser": "this",
+        "spielzeit": "season",
+        "keine": "no",
+        "partie": "role (in an opera)",
+        "fach": "voice type",
+        "möchten": "would like",
+        "sie": "you (formal)",
+        "aber": "but",
+        "gern": "gladly (möchten … gern: would like to)",
+        "die": "the",
+        "nächste": "next",
+        "als": "as",
+        "gast": "guest artist",
+        "vormerken": "note down, keep in mind (for later)",
+        "ihre": "your (formal)",
+        "reisekosten": "travel expenses",
+        "bekommen": "get (zurückbekommen: to get back)",
+        "natürlich": "of course",
+        "zurück": "back",
+        "schicken": "send",
+        "uns": "us",
+        "dafür": "for that",
+        "bitte": "please",
+        "fahrkarten": "tickets (for travel)",
+        "alles": "everything (Alles Gute: all the best)",
+        "gute": "good",
+        "und": "and",
+        "auf": "on (Auf Wiederhören: goodbye, on the phone)",
+        "wiederhören": "hearing again (Auf Wiederhören: goodbye, on the phone)"
+      },
+      "questions": [
+        {
+          "prompt": "Is there a role for you this season? (yes or no)",
+          "kind": "short",
+          "answers": ["no", "nein"]
+        },
+        {
+          "prompt": "What should you send the KBB?",
+          "kind": "short",
+          "answers": ["your tickets", "the tickets", "tickets", "train tickets", "travel tickets", "Fahrkarten"]
+        },
+        {
+          "prompt": "What does the house offer you instead?",
+          "kind": "open",
+          "answers": [
+            "To note you down as a guest for next season.",
+            "They'd like to keep you in mind as a guest next season, and they'll pay your travel costs."
+          ]
+        }
+      ]
     }
   ],
   "scores": [
@@ -5688,6 +6601,18 @@
       "id": "audio.weg-zur-buehne.direction.also-rechts",
       "file": "audio/weg-zur-buehne/direction-also-rechts.mp3",
       "source": "tts"
+    },
+    {
+      "id": "audio.story.vorsingen.einladung",
+      "file": "audio/vorsingen/einladung.mp3",
+      "source": "tts",
+      "transcript": "Guten Tag, hier spricht Lena Schneider vom KBB. Wir möchten Sie gern zum Vorsingen einladen: am Freitag um 11.20 Uhr auf der Probebühne 2. Bitte bringen Sie zwei Arien mit, eine davon auf Deutsch. Unser Korrepetitor begleitet Sie. Ab elf Uhr können Sie sich in Raum 104 einsingen. Bitte bestätigen Sie den Termin bis Mittwoch. Vielen Dank und bis bald!"
+    },
+    {
+      "id": "audio.story.vorsingen.ergebnis",
+      "file": "audio/vorsingen/ergebnis.mp3",
+      "source": "tts",
+      "transcript": "Guten Tag, hier ist noch einmal Lena Schneider vom KBB. Vielen Dank für Ihr Vorsingen am Freitag. Der Operndirektor war sehr zufrieden. Leider haben wir in dieser Spielzeit keine Partie für Ihr Fach. Wir möchten Sie aber gern für die nächste Spielzeit als Gast vormerken. Ihre Reisekosten bekommen Sie natürlich zurück. Schicken Sie uns dafür bitte Ihre Fahrkarten. Alles Gute und auf Wiederhören!"
     }
   ]
 }
