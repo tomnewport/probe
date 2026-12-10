@@ -9,6 +9,8 @@ import type { ConversationNode, VocabItem } from '../content/schema'
 import type { Attempt } from '../learner/repository'
 import { renderConversation, type ConversationAnswer, type ConversationOptions } from './conversation'
 import { germanForm } from './german-form'
+import { renderGermanWord } from './word-breakdown'
+import { renderWordInfo, renderWordInfoDisclosure } from './word-info'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from './first-exposure'
 import type { VariationCard } from './pattern-variation'
 import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
@@ -30,6 +32,8 @@ export interface Flashcard {
   /** Language of the prompt and of the expected answer. */
   promptLang: 'de' | 'en'
   answerLang: 'de' | 'en'
+  /** Optional word-parts or information card for the scored answer. */
+  reference?: VocabItem
 }
 
 /** The review card id for an item asked in one direction, e.g. `vocab.pfoertner:de-en`. */
@@ -56,6 +60,7 @@ export function buildCards(items: readonly VocabItem[]): Flashcard[] {
       accepted: deEnAnswers(item),
       promptLang: 'de',
       answerLang: 'en',
+      ...(item.parts || item.wordInfo ? { reference: item } : {}),
     }),
   )
   const enDe = items.map(
@@ -68,6 +73,7 @@ export function buildCards(items: readonly VocabItem[]): Flashcard[] {
       accepted: vocabAnswers(item, 'de'),
       promptLang: 'en',
       answerLang: 'de',
+      ...(item.parts || item.wordInfo ? { reference: item } : {}),
     }),
   )
   return [...deEn, ...enDe]
@@ -90,6 +96,8 @@ export interface IntroCard {
   options: readonly string[]
   /** The item's first English meaning. */
   answer: string
+  /** Optional word-parts or information card for the new term. */
+  reference?: VocabItem
 }
 
 /** Any card in a lesson. */
@@ -161,6 +169,7 @@ export function buildIntroCards(items: readonly VocabItem[], opts: IntroOptions 
       audioId: item.audioId,
       options: shuffle([item.en[0], ...wrong], random),
       answer: item.en[0],
+      ...(item.parts || item.wordInfo ? { reference: item } : {}),
     }
   })
 }
@@ -287,12 +296,14 @@ let nextPromptId = 0
 export interface FlashcardLesson {
   root: HTMLElement
   queue: FlashcardQueue<SessionCard>
+  /** Closes any open word-part tooltip when leaving the session. */
+  dispose(): void
 }
 
 /**
- * Renders a typed-flashcard lesson into `container`. A correct answer moves straight to the
- * next card. After a miss, the correct answer stays on screen (shown by the typed-answer
- * field) until the learner presses Continue or Enter; the card is then requeued.
+ * Renders a typed-flashcard lesson into `container`. A miss reveals the correct answer and
+ * queues the card again after Continue or Enter. A card with word parts or a reference
+ * pauses after scoring so the learner can read it. Other correct answers advance.
  */
 export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLessonOptions): FlashcardLesson {
   const queue = new FlashcardQueue<SessionCard>(
@@ -321,21 +332,26 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
   root.append(progress, card, status)
   container.append(root)
 
-  let awaitingContinue = false
+  let pendingGrade: boolean | undefined
+  let reveal: AbortController | undefined
+  const clearReveal = () => {
+    reveal?.abort()
+    reveal = undefined
+  }
 
   const next = (correct: boolean) => {
-    awaitingContinue = false
+    pendingGrade = undefined
+    clearReveal()
     queue.answer(correct)
     show()
   }
 
-  // Enter in the read-only field or on Continue continues after a miss. Capture phase, so
-  // this sees the keydown before the field does, and the Enter that commits a wrong answer
-  // doesn't also skip past it.
+  // Capture Enter to advance a scored card. The key that commits a wrong answer reaches
+  // the field after this check, so it cannot also skip past the answer reveal.
   card.addEventListener(
     'keydown',
     (e) => {
-      if (!awaitingContinue || e.key !== 'Enter' || e.isComposing) return
+      if (pendingGrade === undefined || e.key !== 'Enter' || e.isComposing) return
       // Enter on another button on the card (Listen again, an answered option) does that
       // button's own thing rather than moving on.
       if (e.target instanceof HTMLButtonElement && !e.target.classList.contains('flashcards-continue')) return
@@ -346,7 +362,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
         return
       }
       e.stopPropagation()
-      next(false)
+      next(pendingGrade)
     },
     true,
   )
@@ -396,7 +412,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       lang: current.answerLang,
       matcher: opts.matcher,
       now: opts.now,
-      onResult: (result) => onResult(current, result, current.answerLang),
+      onResult: (result) => onResult(current, result, current.answerLang, current.direction === 'de-en' ? prompt : field.feedback),
     })
     // So a screen reader announces the word being asked when focus lands on the field.
     field.input.setAttribute('aria-describedby', prompt.id)
@@ -473,12 +489,16 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     })
   }
 
-  /** A correct answer moves straight on; anything else shows Continue until the learner moves on. */
-  function onResult(current: SessionCard, result: TypedAnswerResult, answerLang: string) {
+  /** Scoring is recorded immediately. A reveal gives the learner time to read before advancing. */
+  function onResult(current: SessionCard, result: TypedAnswerResult, answerLang: string, wordDisplay?: HTMLElement) {
     opts.onAnswer?.({ card: current, result })
-    if (result.outcome === 'correct') {
-      // Includes the answer so consecutive correct cards don't repeat identical text,
-      // which some screen readers would not announce again.
+    const correct = result.outcome === 'correct'
+    const reference = current.kind === 'intro' || current.kind === 'typed' ? current.reference : undefined
+    const hasParts = !!reference?.parts
+    // First exposure already offers the information by the prompt.
+    const info = current.kind === 'typed' ? reference?.wordInfo : undefined
+    if (correct && !hasParts && !info) {
+      // Consecutive correct cards announce distinct text after the field is replaced.
       const answer = document.createElement('span')
       answer.lang = answerLang
       answer.textContent = result.answer
@@ -486,22 +506,70 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       next(true)
       return
     }
+
     status.textContent = ''
-    awaitingContinue = true
+    pendingGrade = correct
     const cont = document.createElement('button')
     cont.type = 'button'
     cont.className = 'flashcards-continue'
     cont.textContent = 'Continue'
     cont.addEventListener('click', () => {
-      if (awaitingContinue) next(false)
+      if (pendingGrade !== undefined) next(pendingGrade)
     })
+
+    let focus: HTMLElement | undefined
+    if (reference?.parts && wordDisplay) {
+      reveal = new AbortController()
+      const word = renderGermanWord(document, reference, undefined, reveal.signal)
+      if (answerLang === 'en') {
+        wordDisplay.replaceChildren(word)
+      } else {
+        const answer = wordDisplay.querySelector('strong') ?? document.createElement('strong')
+        answer.lang = 'de'
+        if (result.answer === germanForm(reference)) answer.replaceChildren(word)
+        else answer.replaceChildren(result.answer, ' · ', word)
+        if (correct) wordDisplay.append(' ', answer)
+      }
+      wordDisplay.tabIndex = -1
+      focus = wordDisplay
+    }
+    if (reference && info) {
+      const disclosure = renderWordInfoDisclosure(document, germanForm(reference), info)
+      card.append(disclosure)
+      // Tab reaches the info button. Enter on the group still advances the scored card.
+      disclosure.tabIndex = -1
+      focus ??= disclosure
+    }
     card.append(cont)
-    return cont
+    if (current.kind === 'intro') focus ??= cont
+    focus?.focus()
+  }
+
+  /** Introduce a new term before starting its first-exposure choice or its timer. */
+  function showIntro(current: IntroCard) {
+    delete card.dataset.direction
+    const info = current.reference?.wordInfo
+    if (!info) {
+      showIntroQuestion(current)
+      return
+    }
+
+    const panel = renderWordInfo(document, current.prompt, info)
+    panel.tabIndex = -1
+    const start = document.createElement('button')
+    start.type = 'button'
+    start.className = 'flashcards-continue'
+    start.textContent = 'Continue'
+    start.addEventListener('click', () => {
+      card.replaceChildren()
+      showIntroQuestion(current)
+    }, { once: true })
+    card.append(panel, start)
+    panel.focus()
   }
 
   /** First exposure: the German with audio, and a choice of English meanings. */
-  function showIntro(current: IntroCard) {
-    delete card.dataset.direction
+  function showIntroQuestion(current: IntroCard) {
     const heading = document.createElement('p')
     heading.className = 'flashcards-direction'
     heading.textContent = 'New word'
@@ -512,7 +580,11 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     listen.className = 'flashcards-listen'
     listen.textContent = 'Listen again'
     listen.addEventListener('click', () => playAudio(word))
-    card.append(heading, prompt, listen, ...slot())
+    card.append(heading, prompt)
+    if (current.reference?.wordInfo) {
+      card.append(renderWordInfoDisclosure(document, current.prompt, current.reference.wordInfo))
+    }
+    card.append(listen, ...slot())
 
     const choice = renderMultipleChoice(card, {
       options: current.options,
@@ -520,11 +592,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       label: 'Choose the English',
       lang: 'en',
       now: opts.now,
-      onResult: (result) => {
-        const cont = onResult(current, result, 'en')
-        // The chosen option no longer does anything; move focus to Continue.
-        cont?.focus()
-      },
+      onResult: (result) => onResult(current, result, 'en', prompt),
     })
     choice.root.setAttribute('aria-describedby', prompt.id)
     choice.buttons[0]?.focus()
@@ -532,5 +600,5 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
   }
 
   show()
-  return { root, queue }
+  return { root, queue, dispose: clearReveal }
 }

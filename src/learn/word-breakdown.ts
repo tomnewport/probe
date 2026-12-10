@@ -2,15 +2,15 @@ import type { VocabItem } from '../content/schema'
 import { germanForm } from './german-form'
 
 /**
- * A vocab item's German as shown outside drills (the Phrasebook, a score marking's card): nouns
+ * A vocab item's German in the Phrasebook, a score marking's card or after scoring: nouns
  * with their article, and a compound word (one with `parts`) split into its parts. Each part has
- * its own thick underline and is a button; tapping it shows a small tooltip with that part's
+ * its own underline and is a button; tapping it shows a small tooltip with that part's
  * English, and tapping it again, another part, anywhere else or pressing Escape hides it.
  *
- * Never used in drills, where the parts would give the answer away. The tooltip only exists while
- * it is shown, so the element's text is always the word itself (`die Probebühne`).
+ * Keep the parts hidden before scoring. The tooltip only exists while it is shown.
+ * A practice session can abort its reveal to close the tooltip when moving to another card.
  */
-export function renderGermanWord(doc: Document, item: VocabItem, className?: string): HTMLSpanElement {
+export function renderGermanWord(doc: Document, item: VocabItem, className?: string, signal?: AbortSignal): HTMLSpanElement {
   const word = doc.createElement('span')
   word.lang = 'de'
   if (className) word.className = className
@@ -43,6 +43,8 @@ export function renderGermanWord(doc: Document, item: VocabItem, className?: str
     doc.removeEventListener('keydown', onKey)
   }
 
+  signal?.addEventListener('abort', close, { once: true })
+
   item.parts.forEach((part, i) => {
     const wrap = doc.createElement('span')
     wrap.className = 'word-part-wrap'
@@ -55,6 +57,7 @@ export function renderGermanWord(doc: Document, item: VocabItem, className?: str
     button.setAttribute('aria-label', label)
     button.setAttribute('aria-expanded', 'false')
     button.addEventListener('click', () => {
+      if (signal?.aborted) return
       const wasOpen = open?.button === button
       close()
       if (wasOpen) return
