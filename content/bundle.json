@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "tracks": [
     {
       "id": "ankommen",
@@ -70,6 +70,21 @@
         "buehne.kritik.vocab",
         "buehne.kritik.gespraech",
         "buehne.hoeren"
+      ]
+    },
+    {
+      "id": "vorstellung",
+      "title": "Vorstellung",
+      "description": "Show night: the Inspizient's calls, backstage exchanges, curtain calls and the Abendspielleiter's notes.",
+      "cast": ["ines", "mira"],
+      "lessonIds": [
+        "vorstellung.abend.vocab",
+        "vorstellung.durchsagen.phrasen",
+        "vorstellung.inspizienz.gespraech",
+        "vorstellung.applaus.vocab",
+        "vorstellung.phrasen",
+        "vorstellung.applaus.gespraech",
+        "vorstellung.hoeren"
       ]
     },
     {
@@ -1089,6 +1104,137 @@
       "type": "story",
       "itemIds": ["story.buehne.vor-der-bo", "story.buehne.kritik"],
       "nativeCheck": { "status": "pending", "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6." }
+    },
+    {
+      "id": "vorstellung.abend.vocab",
+      "title": "Show night",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.vorstellung.vorstellung",
+        "vocab.vorstellung.mitwirkende",
+        "vocab.vorstellung.einlass",
+        "vocab.vorstellung.beginn",
+        "vocab.vorstellung.klingelzeichen",
+        "vocab.wagner.pause",
+        "vocab.vorstellung.durchsage",
+        "vocab.buehne.lautsprecher",
+        "vocab.vorstellung.ausrufen",
+        "vocab.vorstellung.dran-sein",
+        "vocab.inspizient",
+        "vocab.vorstellung.inspizientenpult"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "vorstellung.durchsagen.phrasen",
+      "title": "The Inspizient's calls",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.vorstellung.noch-fuenfzehn",
+        "phrase.vorstellung.erster-akt-buehne",
+        "phrase.vorstellung.bitte-zur-buehne",
+        "phrase.vorstellung.ruhe",
+        "phrase.vorstellung.wir-beginnen",
+        "phrase.vorstellung.noch-zehn-pause",
+        "phrase.vorstellung.alle-schlussapplaus",
+        "phrase.vorstellung.gleich-dran",
+        "phrase.vorstellung.bin-da",
+        "phrase.vorstellung.komme-sofort",
+        "phrase.vorstellung.schon-ausgerufen",
+        "phrase.vorstellung.naechster-auftritt"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check the wording of the calls with an Inspizient; houses phrase them differently."
+      }
+    },
+    {
+      "id": "vorstellung.inspizienz.gespraech",
+      "title": "Ines before the show",
+      "type": "conversation",
+      "itemIds": [
+        "conv.vorstellung.ines",
+        "conv.vorstellung.ines-fertig",
+        "conv.vorstellung.ines-maske",
+        "conv.vorstellung.ines-lautsprecher",
+        "conv.vorstellung.ines-seite",
+        "conv.vorstellung.ines-applaus"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "vorstellung.applaus.vocab",
+      "title": "Curtain calls and notes",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.vorstellung.abendspielleiter",
+        "vocab.vorstellung.applaus",
+        "vocab.vorstellung.schlussapplaus",
+        "vocab.vorstellung.applausordnung",
+        "vocab.vorstellung.sich-verbeugen",
+        "vocab.vorstellung.verbeugung",
+        "vocab.buehne.vorhang",
+        "vocab.vorstellung.solovorhang",
+        "vocab.buehne.kritik",
+        "vocab.vorstellung.haenger"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "vorstellung.phrasen",
+      "title": "Backstage and after the show",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.vorstellung.toi-toi-toi",
+        "phrase.vorstellung.wie-viele-vorhaenge",
+        "phrase.vorstellung.wann-verbeuge-ich-mich",
+        "phrase.vorstellung.zusammen-verbeugen",
+        "phrase.vorstellung.nicht-im-licht",
+        "phrase.vorstellung.abgang-zu-frueh",
+        "phrase.vorstellung.achte-darauf",
+        "phrase.vorstellung.hatte-haenger",
+        "phrase.vorstellung.schoene-vorstellung"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check the replies to toi, toi, toi: whether singers avoid danke is reported but not well sourced."
+      }
+    },
+    {
+      "id": "vorstellung.applaus.gespraech",
+      "title": "In the wings with Mira",
+      "type": "conversation",
+      "itemIds": [
+        "conv.vorstellung.mira",
+        "conv.vorstellung.mira-nervoes",
+        "conv.vorstellung.mira-applaus",
+        "conv.vorstellung.mira-ordnung",
+        "conv.vorstellung.mira-verbeugen",
+        "conv.vorstellung.mira-los"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check whether colleagues backstage would say du rather than Sie here."
+      }
+    },
+    {
+      "id": "vorstellung.hoeren",
+      "title": "Listening: calls and notes",
+      "type": "story",
+      "itemIds": ["story.vorstellung.durchsagen", "story.vorstellung.notizen"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
     }
   ],
   "vocab": [
@@ -5218,6 +5364,422 @@
       },
       "partOfSpeech": "phrase",
       "notes": "From the stage the pit sounds late; the conductor's beat on the monitor is on time."
+    },
+    {
+      "id": "vocab.vorstellung.vorstellung",
+      "de": "Vorstellung",
+      "en": ["performance", "show"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Vorstellungen",
+      "notes": "Heute Abend ist Vorstellung: there's a show tonight. Also an introduction, from sich vorstellen."
+    },
+    {
+      "id": "vocab.vorstellung.mitwirkende",
+      "de": "Mitwirkende",
+      "en": ["cast and company", "performers"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "notes": "Plural: everyone taking part in the show. One of them is der or die Mitwirkende."
+    },
+    {
+      "id": "vocab.vorstellung.durchsage",
+      "de": "Durchsage",
+      "en": ["announcement", "tannoy call"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Durchsagen",
+      "notes": "What the Inspizient says over the backstage speakers."
+    },
+    {
+      "id": "vocab.vorstellung.ausrufen",
+      "de": "ausrufen",
+      "en": ["to call over the tannoy", "to page"],
+      "partOfSpeech": "verb",
+      "notes": "Separable: Die Inspizientin ruft Sie aus. A call is der Ruf."
+    },
+    {
+      "id": "vocab.vorstellung.dran-sein",
+      "de": "dran sein",
+      "en": ["to be on next", "to be up"],
+      "partOfSpeech": "verb",
+      "notes": "Spoken German: Sie sind gleich dran, you're on in a moment."
+    },
+    {
+      "id": "vocab.vorstellung.inspizientenpult",
+      "de": "Inspizientenpult",
+      "en": ["prompt desk", "stage manager's desk"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Inspizientenpulte",
+      "notes": "Where the Inspizient calls the show, usually in the wings.",
+      "parts": [
+        {
+          "de": "Inspizienten",
+          "en": "stage manager's"
+        },
+        {
+          "de": "pult",
+          "en": "desk"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorstellung.einlass",
+      "de": "Einlass",
+      "en": ["admission", "doors"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "When the audience is let in: Einlass ist um 19 Uhr. No plural in this sense."
+    },
+    {
+      "id": "vocab.vorstellung.beginn",
+      "de": "Beginn",
+      "en": ["start", "beginning"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "No plural. Bis zum Beginn: until the start. Vorstellungsbeginn: curtain up."
+    },
+    {
+      "id": "vocab.vorstellung.klingelzeichen",
+      "de": "Klingelzeichen",
+      "en": ["bell", "warning bell"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Klingelzeichen",
+      "notes": "Rings for the audience before the show and at the end of the interval.",
+      "parts": [
+        {
+          "de": "Klingel",
+          "en": "bell"
+        },
+        {
+          "de": "zeichen",
+          "en": "signal"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorstellung.abendspielleiter",
+      "de": "Abendspielleiter",
+      "en": ["show director", "revival director"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Abendspielleiter",
+      "notes": "Looks after a production once it is in the repertoire: watches the shows, gives notes and sets the curtain-call order. die Abendspielleiterin for a woman.",
+      "parts": [
+        {
+          "de": "Abend",
+          "en": "evening"
+        },
+        {
+          "de": "spielleiter",
+          "en": "director"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorstellung.applaus",
+      "de": "Applaus",
+      "en": ["applause"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "No plural."
+    },
+    {
+      "id": "vocab.vorstellung.schlussapplaus",
+      "de": "Schlussapplaus",
+      "en": ["curtain call", "final applause"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "No plural. The applause at the end, when the whole cast comes out.",
+      "parts": [
+        {
+          "de": "Schluss",
+          "en": "final"
+        },
+        {
+          "de": "applaus",
+          "en": "applause"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorstellung.applausordnung",
+      "de": "Applausordnung",
+      "en": ["curtain-call order", "bow order"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Applausordnungen",
+      "notes": "Who comes out when at the curtain call, set by the Abendspielleiter.",
+      "parts": [
+        {
+          "de": "Applaus",
+          "en": "applause"
+        },
+        {
+          "de": "ordnung",
+          "en": "order"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorstellung.sich-verbeugen",
+      "de": "sich verbeugen",
+      "en": ["to bow", "to take a bow"],
+      "partOfSpeech": "verb",
+      "notes": "Ich verbeuge mich, wir verbeugen uns."
+    },
+    {
+      "id": "vocab.vorstellung.verbeugung",
+      "de": "Verbeugung",
+      "en": ["bow"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Verbeugungen"
+    },
+    {
+      "id": "vocab.vorstellung.solovorhang",
+      "de": "Solovorhang",
+      "en": ["solo bow", "solo curtain call"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Solovorhänge",
+      "notes": "Coming out alone in front of the curtain.",
+      "parts": [
+        {
+          "de": "Solo",
+          "en": "solo"
+        },
+        {
+          "de": "vorhang",
+          "en": "curtain"
+        }
+      ]
+    },
+    {
+      "id": "vocab.vorstellung.haenger",
+      "de": "Hänger",
+      "en": ["memory slip", "blank"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Hänger",
+      "notes": "Ich hatte einen Hänger: I went blank."
+    },
+    {
+      "id": "phrase.vorstellung.noch-fuenfzehn",
+      "de": "Noch fünfzehn Minuten bis zum Beginn",
+      "en": ["Fifteen minutes to the start", "Fifteen minutes until the start"],
+      "alternatives": {
+        "en": ["Fifteen minutes to curtain up", "Fifteen minutes to go", "15 minutes to the start"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.erster-akt-buehne",
+      "de": "Alle Mitwirkenden des ersten Akts bitte zur Bühne",
+      "en": ["Everyone in act one to the stage, please", "Everyone in the first act to the stage, please"],
+      "alternatives": {
+        "en": [
+          "All act one performers to the stage, please",
+          "All performers in act one to the stage please",
+          "Act one beginners to the stage, please"
+        ]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "Akt and Aufzug both mean act; Wagner's scores say Aufzug."
+    },
+    {
+      "id": "phrase.vorstellung.bitte-zur-buehne",
+      "de": "Bitte zur Bühne",
+      "en": ["To the stage, please", "Please come to the stage"],
+      "alternatives": {
+        "en": ["Please go to the stage", "Stage, please"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.wir-beginnen",
+      "de": "Achtung, wir beginnen",
+      "en": ["Attention, we're starting", "Attention, we are starting"],
+      "alternatives": {
+        "en": ["Attention please, we're starting", "Stand by, we're starting", "Attention, we're beginning"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.ruhe",
+      "de": "Ruhe hinter der Bühne, bitte",
+      "en": ["Quiet backstage, please", "Silence backstage, please"],
+      "alternatives": {
+        "en": ["Quiet behind the stage, please", "Silence behind the stage, please"],
+        "de": ["Bitte Ruhe hinter der Bühne"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.noch-zehn-pause",
+      "de": "Noch zehn Minuten Pause",
+      "en": ["Ten minutes of the interval left", "Ten minutes left in the interval"],
+      "alternatives": {
+        "en": [
+          "Ten more minutes of interval",
+          "Ten minutes of the intermission left",
+          "Ten minutes left in the intermission"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.alle-schlussapplaus",
+      "de": "Bitte alle zum Schlussapplaus",
+      "en": ["Everyone to the curtain call, please", "Everybody to the curtain call, please"],
+      "alternatives": {
+        "en": [
+          "Everyone for the curtain call, please",
+          "All to the curtain call please",
+          "Everyone to the final bows, please"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.gleich-dran",
+      "de": "Sie sind gleich dran",
+      "en": ["You're on in a moment", "You are on in a moment"],
+      "alternatives": {
+        "en": ["You're on soon", "You're up in a moment", "You're on next"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.bin-da",
+      "de": "Ich bin da",
+      "en": ["I'm here", "I am here"],
+      "alternatives": {
+        "en": ["Here", "I'm in position"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.komme-sofort",
+      "de": "Ich komme sofort",
+      "en": ["I'm coming right away", "I am coming right away"],
+      "alternatives": {
+        "en": ["I'll be right there", "Coming right away", "I'm coming now"],
+        "de": ["Ich komme gleich"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.schon-ausgerufen",
+      "de": "Wurde ich schon ausgerufen",
+      "en": ["Have I been called yet", "Have I already been called"],
+      "alternatives": {
+        "en": ["Was I called already", "Have they called me yet", "Was I called yet"],
+        "de": ["Bin ich schon ausgerufen worden"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.naechster-auftritt",
+      "de": "Wann ist mein nächster Auftritt",
+      "en": ["When is my next entrance", "When's my next entrance"],
+      "alternatives": {
+        "en": ["When do I go on next", "When am I on next"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.toi-toi-toi",
+      "de": "Toi, toi, toi",
+      "en": ["Break a leg", "Good luck"],
+      "alternatives": {
+        "en": ["Best of luck", "Have a good show"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "Said before a show or an audition. Some singers answer with toi, toi, toi or nothing at all rather than danke; how widely is for the native-speaker check (#6)."
+    },
+    {
+      "id": "phrase.vorstellung.wie-viele-vorhaenge",
+      "de": "Wie viele Vorhänge machen wir",
+      "en": ["How many curtain calls are we doing", "How many curtain calls do we do"],
+      "alternatives": {
+        "en": ["How many curtain calls are we taking", "How many bows are we taking"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.wann-verbeuge-ich-mich",
+      "de": "Wann verbeuge ich mich",
+      "en": ["When do I take my bow", "When do I bow"],
+      "alternatives": {
+        "en": ["When should I take my bow", "When is my bow"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.zusammen-verbeugen",
+      "de": "Wir verbeugen uns zusammen",
+      "en": ["We bow together", "We take our bow together"],
+      "alternatives": {
+        "en": ["We're bowing together", "We take a bow together"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.nicht-im-licht",
+      "de": "Im zweiten Akt standen Sie nicht im Licht",
+      "en": ["In act two you weren't in your light", "In the second act you weren't in your light"],
+      "alternatives": {
+        "en": [
+          "You weren't in your light in act two",
+          "In act two you were out of your light",
+          "In the second act you were not in the light"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.abgang-zu-frueh",
+      "de": "Der Abgang war zu früh",
+      "en": ["The exit was too early", "Your exit was too early"],
+      "alternatives": {
+        "en": ["The exit was a bit early", "You went off too early"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.achte-darauf",
+      "de": "Danke, ich achte darauf",
+      "en": ["Thanks, I'll watch out for that", "Thank you, I'll watch out for that"],
+      "alternatives": {
+        "en": [
+          "Thanks, I'll keep an eye on that",
+          "Thanks, I'll pay attention to that",
+          "Thank you, I will watch out for that"
+        ]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.hatte-haenger",
+      "de": "Ich hatte einen Hänger",
+      "en": ["I had a memory slip", "I went blank"],
+      "alternatives": {
+        "en": ["I had a blank", "My mind went blank", "I dried"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.vorstellung.schoene-vorstellung",
+      "de": "Schöne Vorstellung",
+      "en": ["Lovely show", "Good show"],
+      "alternatives": {
+        "en": ["Nice show", "Great show", "A lovely performance"],
+        "de": ["Das war eine schöne Vorstellung"]
+      },
+      "partOfSpeech": "phrase"
     }
   ],
   "grammar": [
@@ -6093,6 +6655,182 @@
       "prompt": "Sonst war das sehr schön. Morgen ist Orchesterhauptprobe, um 18 Uhr. Gute Nacht!",
       "translation": "Otherwise that was very good. Tomorrow is the orchestra dress rehearsal, at 6 pm. Good night!",
       "modelAnswers": ["Danke, gute Nacht!", "Vielen Dank, bis morgen!"]
+    },
+    {
+      "id": "conv.vorstellung.ines",
+      "speaker": "Inspizientin",
+      "characterId": "ines",
+      "prompt": "Guten Abend! Ich bin Ines, ich mache heute die Inspizienz. Sind Sie schon fertig in der Maske?",
+      "translation": "Good evening! I'm Ines, I'm calling the show tonight. Are you done in make-up yet?",
+      "modelAnswers": ["Guten Abend! Ja, ich bin fertig.", "Nein, noch nicht. Ich brauche noch zehn Minuten."],
+      "replies": [
+        {
+          "label": "Ja, ich bin fertig.",
+          "next": "conv.vorstellung.ines-fertig"
+        },
+        {
+          "label": "Nein, noch nicht.",
+          "next": "conv.vorstellung.ines-maske"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorstellung.ines-maske",
+      "speaker": "Inspizientin",
+      "characterId": "ines",
+      "prompt": "Kein Problem, wir haben noch zwanzig Minuten. Ich rufe Sie aus, wenn Sie dran sind.",
+      "translation": "No problem, we still have twenty minutes. I'll call you over the tannoy when you're on.",
+      "modelAnswers": ["Danke. Wo höre ich die Durchsagen?", "Gut, danke. Ich komme dann sofort."],
+      "replies": [
+        {
+          "label": "Wo höre ich die Durchsagen?",
+          "next": "conv.vorstellung.ines-lautsprecher"
+        },
+        {
+          "label": "Danke, ich komme dann.",
+          "next": "conv.vorstellung.ines-fertig"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorstellung.ines-lautsprecher",
+      "speaker": "Inspizientin",
+      "characterId": "ines",
+      "prompt": "Hier in der Garderobe ist ein Lautsprecher. Wenn Sie nichts hören, sagen Sie mir Bescheid.",
+      "translation": "There's a speaker here in the dressing room. If you can't hear anything, let me know.",
+      "modelAnswers": ["Alles klar, danke.", "Gut, ich sage Ihnen Bescheid."],
+      "replies": [
+        {
+          "label": "Alles klar, danke.",
+          "next": "conv.vorstellung.ines-fertig"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorstellung.ines-fertig",
+      "speaker": "Inspizientin",
+      "characterId": "ines",
+      "prompt": "Prima. Ihr erster Auftritt ist im ersten Akt, nach der Arie der Gräfin. Wissen Sie, von welcher Seite?",
+      "translation": "Great. Your first entrance is in act one, after the Countess's aria. Do you know from which side?",
+      "modelAnswers": ["Von links, oder?", "Nein, sagen Sie es mir bitte noch einmal."],
+      "replies": [
+        {
+          "label": "Von links, oder?",
+          "next": "conv.vorstellung.ines-seite"
+        },
+        {
+          "label": "Nein, sagen Sie es mir bitte.",
+          "next": "conv.vorstellung.ines-seite"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorstellung.ines-seite",
+      "speaker": "Inspizientin",
+      "characterId": "ines",
+      "prompt": "Von rechts, von der Bühne aus gesehen. Kommen Sie bitte fünf Minuten vorher zum Inspizientenpult.",
+      "translation": "From the right, as seen from the stage. Please come to the prompt desk five minutes beforehand.",
+      "modelAnswers": ["Von rechts, fünf Minuten vorher. Alles klar.", "Gut. Und nach der Vorstellung?"],
+      "replies": [
+        {
+          "label": "Und nach der Vorstellung?",
+          "next": "conv.vorstellung.ines-applaus"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorstellung.ines-applaus",
+      "speaker": "Inspizientin",
+      "characterId": "ines",
+      "prompt": "Zum Schlussapplaus rufe ich alle aus. Die Applausordnung hängt neben dem Pult.",
+      "translation": "I'll call everyone for the curtain call. The curtain-call order is up next to the desk.",
+      "modelAnswers": ["Danke, dann bis gleich!", "Vielen Dank. Toi, toi, toi!"]
+    },
+    {
+      "id": "conv.vorstellung.mira",
+      "speaker": "Sopranistin",
+      "characterId": "mira",
+      "prompt": "Toi, toi, toi! Ist das Ihre erste Vorstellung hier?",
+      "translation": "Break a leg! Is this your first show here?",
+      "modelAnswers": ["Toi, toi, toi! Ja, die erste.", "Ja, und ich bin ein bisschen nervös."],
+      "replies": [
+        {
+          "label": "Ja, ich bin ein bisschen nervös.",
+          "next": "conv.vorstellung.mira-nervoes"
+        },
+        {
+          "label": "Toi, toi, toi! Ja, die erste.",
+          "next": "conv.vorstellung.mira-applaus"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorstellung.mira-nervoes",
+      "speaker": "Sopranistin",
+      "characterId": "mira",
+      "prompt": "Das ist ganz normal. Ines ruft uns rechtzeitig aus, und die Souffleuse ist auch da.",
+      "translation": "That's completely normal. Ines will call us in good time, and the prompter is there too.",
+      "modelAnswers": ["Gut zu wissen, danke.", "Danke, das hilft. Und wenn ich einen Hänger habe?"],
+      "replies": [
+        {
+          "label": "Gut zu wissen.",
+          "next": "conv.vorstellung.mira-applaus"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorstellung.mira-applaus",
+      "speaker": "Sopranistin",
+      "characterId": "mira",
+      "prompt": "Kennen Sie schon die Applausordnung? Beim Schlussapplaus kommen wir zusammen raus.",
+      "translation": "Do you know the curtain-call order yet? We come out together at the curtain call.",
+      "modelAnswers": ["Nein, wo hängt sie?", "Ja. Aber wann verbeugen wir uns?"],
+      "replies": [
+        {
+          "label": "Nein, wo hängt sie?",
+          "next": "conv.vorstellung.mira-ordnung"
+        },
+        {
+          "label": "Wann verbeugen wir uns?",
+          "next": "conv.vorstellung.mira-verbeugen"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorstellung.mira-ordnung",
+      "speaker": "Sopranistin",
+      "characterId": "mira",
+      "prompt": "Neben dem Inspizientenpult. Erst der Chor, dann die kleinen Partien, dann wir.",
+      "translation": "Next to the prompt desk. First the chorus, then the small roles, then us.",
+      "modelAnswers": ["Danke. Und wann verbeugen wir uns?", "Alles klar, nach den kleinen Partien."],
+      "replies": [
+        {
+          "label": "Und wann verbeugen wir uns?",
+          "next": "conv.vorstellung.mira-verbeugen"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorstellung.mira-verbeugen",
+      "speaker": "Sopranistin",
+      "characterId": "mira",
+      "prompt": "Ganz am Ende. Wir verbeugen uns zusammen, dann holen wir den Dirigenten.",
+      "translation": "Right at the end. We bow together, then we bring on the conductor.",
+      "modelAnswers": ["Alles klar, danke!", "Gut. Wie viele Vorhänge machen wir?"],
+      "replies": [
+        {
+          "label": "Alles klar, danke!",
+          "next": "conv.vorstellung.mira-los"
+        }
+      ]
+    },
+    {
+      "id": "conv.vorstellung.mira-los",
+      "speaker": "Sopranistin",
+      "characterId": "mira",
+      "prompt": "Achtung, es geht los. Bis gleich auf der Bühne!",
+      "translation": "Here we go, it's starting. See you on stage!",
+      "modelAnswers": ["Bis gleich! Toi, toi, toi!", "Bis gleich auf der Bühne!"]
     }
   ],
   "stories": [
@@ -7296,6 +8034,164 @@
           ]
         }
       ]
+    },
+    {
+      "id": "story.vorstellung.durchsagen",
+      "title": "Durchsagen vor der Vorstellung",
+      "paragraphs": [
+        "Guten Abend, meine Damen und Herren, hier ist die Inspizienz. Noch fünfzehn Minuten bis zum Beginn der Vorstellung. Das Orchester bitte in den Graben.",
+        "Noch fünf Minuten. Alle Mitwirkenden des ersten Akts bitte zur Bühne. Frau Neumann und Herr Wolf, bitte zur Bühne. Ruhe hinter der Bühne, bitte. Achtung, wir beginnen."
+      ],
+      "audioId": "audio.story.vorstellung.durchsagen",
+      "glossary": {
+        "guten": "good",
+        "abend": "evening (Guten Abend: good evening)",
+        "meine": "my",
+        "damen": "ladies",
+        "und": "and",
+        "herren": "gentlemen (meine Damen und Herren: ladies and gentlemen)",
+        "hier": "here (hier ist: this is)",
+        "ist": "is",
+        "die": "the",
+        "inspizienz": "stage management (the Inspizient's desk)",
+        "noch": "still (noch fünf Minuten: five more minutes)",
+        "fünfzehn": "fifteen",
+        "minuten": "minutes",
+        "bis": "until",
+        "zum": "to the",
+        "beginn": "start",
+        "der": "of the; the",
+        "vorstellung": "performance",
+        "das": "the",
+        "orchester": "orchestra",
+        "bitte": "please",
+        "in": "into",
+        "den": "the",
+        "graben": "pit (orchestra pit)",
+        "fünf": "five",
+        "alle": "all",
+        "mitwirkenden": "performers, cast and company",
+        "des": "of the",
+        "ersten": "first",
+        "akts": "act (des ersten Akts: of act one)",
+        "zur": "to the",
+        "bühne": "stage",
+        "frau": "Ms, Mrs",
+        "neumann": "Neumann (a surname)",
+        "herr": "Mr",
+        "wolf": "Wolf (a surname)",
+        "ruhe": "quiet, silence",
+        "hinter": "behind (hinter der Bühne: backstage)",
+        "achtung": "attention",
+        "wir": "we",
+        "beginnen": "begin, start"
+      },
+      "questions": [
+        {
+          "prompt": "How many minutes to the start at the first call?",
+          "kind": "short",
+          "answers": ["15", "fifteen", "fünfzehn"]
+        },
+        {
+          "prompt": "Where should the orchestra go?",
+          "kind": "short",
+          "answers": ["the pit", "into the pit", "orchestra pit", "the orchestra pit", "Graben", "in den Graben"]
+        },
+        {
+          "prompt": "What does the Inspizientin ask everyone backstage for, just before the start?",
+          "kind": "open",
+          "answers": ["Quiet backstage.", "She asks for quiet behind the stage, then says they are starting."]
+        }
+      ]
+    },
+    {
+      "id": "story.vorstellung.notizen",
+      "title": "Notizen nach der Vorstellung",
+      "paragraphs": [
+        "Hallo zusammen, das war eine schöne Vorstellung, vielen Dank! Nur ein paar Notizen. Im zweiten Akt standen Sie nicht ganz im Licht, bitte einen Schritt weiter nach vorne. Und der Chor war beim Auftritt etwas zu spät.",
+        "Jetzt noch die Applausordnung für morgen: Zuerst kommt der Chor, dann die kleinen Partien, dann der Graf und die Gräfin. Zum Schluss holen wir den Dirigenten. Wir verbeugen uns alle zusammen. Toi, toi, toi für morgen!"
+      ],
+      "audioId": "audio.story.vorstellung.notizen",
+      "glossary": {
+        "hallo": "hello",
+        "zusammen": "together (Hallo zusammen: hello, everyone)",
+        "das": "that",
+        "war": "was",
+        "eine": "a",
+        "schöne": "lovely",
+        "vorstellung": "performance",
+        "vielen": "many (vielen Dank: thank you very much)",
+        "dank": "thanks",
+        "nur": "only, just",
+        "ein": "a",
+        "paar": "few (ein paar: a few)",
+        "notizen": "notes",
+        "im": "in the",
+        "zweiten": "second",
+        "akt": "act",
+        "standen": "stood, were standing",
+        "sie": "you (formal)",
+        "nicht": "not",
+        "ganz": "quite, entirely",
+        "licht": "light",
+        "bitte": "please",
+        "einen": "a, one",
+        "schritt": "step",
+        "weiter": "further",
+        "nach": "to (nach vorne: forward)",
+        "vorne": "front",
+        "und": "and",
+        "der": "the",
+        "chor": "chorus",
+        "beim": "at the, on the",
+        "auftritt": "entrance",
+        "etwas": "somewhat, a bit",
+        "zu": "too",
+        "spät": "late",
+        "jetzt": "now",
+        "noch": "still (jetzt noch: and now)",
+        "die": "the",
+        "applausordnung": "curtain-call order",
+        "für": "for",
+        "morgen": "tomorrow",
+        "zuerst": "first",
+        "kommt": "comes",
+        "dann": "then",
+        "kleinen": "small",
+        "partien": "roles",
+        "graf": "Count",
+        "gräfin": "Countess",
+        "zum": "to the (zum Schluss: at the end)",
+        "schluss": "end",
+        "holen": "fetch, bring on",
+        "wir": "we",
+        "den": "the",
+        "dirigenten": "conductor",
+        "verbeugen": "bow (sich verbeugen: to bow)",
+        "uns": "ourselves (wir verbeugen uns: we bow)",
+        "alle": "all",
+        "toi": "toi, toi, toi: break a leg (said before a show)"
+      },
+      "questions": [
+        {
+          "prompt": "Who comes out first at the curtain call?",
+          "kind": "short",
+          "answers": ["the chorus", "chorus", "der Chor"]
+        },
+        {
+          "prompt": "Who is brought on last?",
+          "kind": "short",
+          "answers": ["the conductor", "conductor", "der Dirigent", "den Dirigenten", "Dirigent"]
+        },
+        {
+          "prompt": "What was wrong in act two, and what is the fix?",
+          "kind": "open",
+          "answers": [
+            "You weren't quite in your light; take a step forward.",
+            "The singer wasn't fully in the light and should stand one step further forward."
+          ]
+        }
+      ]
     }
   ],
   "scores": [
@@ -7620,6 +8516,19 @@
       "source": "tts",
       "characterId": "nico",
       "transcript": "Danke, alle zusammen, das war eine gute Klavierhauptprobe. Ein paar Notizen für morgen. Im ersten Akt sind viele zu spät aus der Gasse gekommen. Bitte warten Sie auf das Zeichen der Inspizientin. Mira, im zweiten Akt waren Sie oft nicht im Licht. Ihre Markierung ist jetzt einen Meter weiter vorne. Und beim Duett waren Sie hinter dem Bühnenbild verdeckt. Morgen ist Orchesterhauptprobe um 18 Uhr, Maske ab 16.30 Uhr. Gute Nacht!"
+    },
+    {
+      "id": "audio.story.vorstellung.durchsagen",
+      "file": "audio/vorstellung/durchsagen.mp3",
+      "source": "tts",
+      "characterId": "ines",
+      "transcript": "Guten Abend, meine Damen und Herren, hier ist die Inspizienz. Noch fünfzehn Minuten bis zum Beginn der Vorstellung. Das Orchester bitte in den Graben. Noch fünf Minuten. Alle Mitwirkenden des ersten Akts bitte zur Bühne. Frau Neumann und Herr Wolf, bitte zur Bühne. Ruhe hinter der Bühne, bitte. Achtung, wir beginnen."
+    },
+    {
+      "id": "audio.story.vorstellung.notizen",
+      "file": "audio/vorstellung/notizen.mp3",
+      "source": "tts",
+      "transcript": "Hallo zusammen, das war eine schöne Vorstellung, vielen Dank! Nur ein paar Notizen. Im zweiten Akt standen Sie nicht ganz im Licht, bitte einen Schritt weiter nach vorne. Und der Chor war beim Auftritt etwas zu spät. Jetzt noch die Applausordnung für morgen: Zuerst kommt der Chor, dann die kleinen Partien, dann der Graf und die Gräfin. Zum Schluss holen wir den Dirigenten. Wir verbeugen uns alle zusammen. Toi, toi, toi für morgen!"
     }
   ]
 }
