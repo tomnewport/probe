@@ -24,9 +24,9 @@ const treeOf = (lessonId: string) => {
 }
 
 describe('Technik track', () => {
-  it('sits after the other scenario tracks, before Grammatik, with Alex as its cast', () => {
+  it('sits after Vorstellung, before Grammatik, with Alex as its cast', () => {
     const ids = bundle.tracks.map((t) => t.id)
-    expect(ids.indexOf('technik')).toBe(ids.indexOf('grammatik') - 1)
+    expect(ids.indexOf('technik')).toBeLessThan(ids.indexOf('grammatik'))
     expect(ids.indexOf('technik')).toBeGreaterThan(ids.indexOf('probe'))
     // The plan's order: … Bühne, Vorstellung, Technik, Alltag, Kantine.
     if (ids.includes('vorstellung')) expect(ids.indexOf('technik')).toBe(ids.indexOf('vorstellung') + 1)

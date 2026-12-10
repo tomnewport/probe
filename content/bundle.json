@@ -104,6 +104,21 @@
       ]
     },
     {
+      "id": "kantine",
+      "title": "Kantine",
+      "description": "The canteen and colleagues: ordering and paying at the counter, small talk at the table, and du or Sie, with Ben and Mira.",
+      "cast": ["ben", "mira"],
+      "lessonIds": [
+        "kantine.theke.vocab",
+        "kantine.bestellen.phrasen",
+        "kantine.theke.gespraech",
+        "kantine.kollegen.vocab",
+        "kantine.smalltalk.phrasen",
+        "kantine.ben.gespraech",
+        "kantine.hoeren"
+      ]
+    },
+    {
       "id": "grammatik",
       "title": "Grammatik",
       "description": "One grammar pattern per lesson, in the order rehearsals need them, practised in theatre sentences.",
@@ -1397,6 +1412,146 @@
       "title": "Listening: backstage messages",
       "type": "story",
       "itemIds": ["story.technik.anprobe", "story.technik.maske"],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "kantine.theke.vocab",
+      "title": "At the counter",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.kantine.kantine",
+        "vocab.kantine.theke",
+        "vocab.kantine.speiseplan",
+        "vocab.kantine.tagesgericht",
+        "vocab.kantine.vegetarisch",
+        "vocab.kantine.beilage",
+        "vocab.kantine.nachtisch",
+        "vocab.kantine.getraenk",
+        "vocab.technik.tablett",
+        "vocab.kantine.kasse",
+        "vocab.kantine.bar-zahlen",
+        "vocab.kantine.mit-karte-zahlen",
+        "vocab.kantine.zum-mitnehmen",
+        "vocab.kantine.mittagspause"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "kantine.bestellen.phrasen",
+      "title": "Ordering and paying",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.kantine.was-gibt-es-heute",
+        "phrase.kantine.tagesgericht-bitte",
+        "phrase.kantine.etwas-vegetarisches",
+        "phrase.kantine.ohne-sosse",
+        "phrase.kantine.kaffee-mitnehmen",
+        "phrase.kantine.das-ist-alles",
+        "phrase.kantine.was-macht-das",
+        "phrase.kantine.mit-karte",
+        "phrase.kantine.zahle-bar",
+        "phrase.kantine.leider-nur-bar",
+        "phrase.kantine.wo-besteck"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "kantine.theke.gespraech",
+      "title": "At the Kantine counter",
+      "type": "conversation",
+      "itemIds": [
+        "conv.kantine.theke",
+        "conv.kantine.theke-heute",
+        "conv.kantine.theke-suppe",
+        "conv.kantine.theke-beilage",
+        "conv.kantine.theke-getraenk",
+        "conv.kantine.theke-kasse",
+        "conv.kantine.theke-karte",
+        "conv.kantine.theke-bar"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check whether Kantine staff would say du or Sie to a new guest."
+      }
+    },
+    {
+      "id": "kantine.kollegen.vocab",
+      "title": "Colleagues, du and Sie",
+      "type": "vocab",
+      "itemIds": [
+        "vocab.kantine.kollege",
+        "vocab.vorsingen.ensemble",
+        "vocab.gast",
+        "vocab.kantine.produktion",
+        "vocab.kantine.duzen",
+        "vocab.kantine.siezen",
+        "vocab.kantine.das-du-anbieten",
+        "vocab.kantine.per-du-sein",
+        "vocab.kantine.platz",
+        "vocab.kantine.frei",
+        "vocab.kantine.sich-dazusetzen",
+        "vocab.kantine.feierabend"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "kantine.smalltalk.phrasen",
+      "title": "Small talk at the table",
+      "type": "vocab",
+      "itemIds": [
+        "phrase.kantine.mahlzeit",
+        "phrase.kantine.guten-appetit",
+        "phrase.kantine.noch-frei",
+        "phrase.kantine.dazusetzen",
+        "phrase.kantine.setz-dich",
+        "phrase.kantine.wollen-wir-uns-duzen",
+        "phrase.kantine.gerne-freut-mich",
+        "phrase.kantine.wie-lange-ensemble",
+        "phrase.kantine.nur-diese-produktion",
+        "phrase.kantine.was-singst-du",
+        "phrase.kantine.wie-war-probe",
+        "phrase.kantine.bis-spaeter",
+        "phrase.kantine.schoenen-feierabend"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check Mahlzeit as a lunchtime greeting in theatres, and who offers du to whom."
+      }
+    },
+    {
+      "id": "kantine.ben.gespraech",
+      "title": "Lunch with Ben",
+      "type": "conversation",
+      "itemIds": [
+        "conv.kantine.ben",
+        "conv.kantine.ben-frei",
+        "conv.kantine.ben-produktion",
+        "conv.kantine.ben-haus",
+        "conv.kantine.ben-du",
+        "conv.kantine.ben-ensemble"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Ben's du habits (du among singers; waiting for the management or the conductor to offer it) are reported, not sourced: check them."
+      }
+    },
+    {
+      "id": "kantine.hoeren",
+      "title": "Listening: the menu and a message",
+      "type": "story",
+      "itemIds": ["story.kantine.speiseplan", "story.kantine.nachricht"],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
@@ -6336,6 +6491,446 @@
         "de": ["Wohin lege ich das nach der Szene"]
       },
       "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.kantine.kantine",
+      "de": "Kantine",
+      "en": ["canteen", "staff canteen"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Kantinen",
+      "notes": "The house's own canteen, used by singers, orchestra, crew and office staff."
+    },
+    {
+      "id": "vocab.kantine.theke",
+      "de": "Theke",
+      "en": ["counter", "serving counter"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Theken"
+    },
+    {
+      "id": "vocab.kantine.speiseplan",
+      "de": "Speiseplan",
+      "en": ["menu", "weekly menu"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Speisepläne",
+      "parts": [
+        {
+          "de": "Speise",
+          "en": "food, dish"
+        },
+        {
+          "de": "plan",
+          "en": "plan"
+        }
+      ]
+    },
+    {
+      "id": "vocab.kantine.tagesgericht",
+      "de": "Tagesgericht",
+      "en": ["dish of the day", "daily special"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Tagesgerichte",
+      "parts": [
+        {
+          "de": "Tages",
+          "en": "day's"
+        },
+        {
+          "de": "gericht",
+          "en": "dish"
+        }
+      ]
+    },
+    {
+      "id": "vocab.kantine.vegetarisch",
+      "de": "vegetarisch",
+      "en": ["vegetarian"],
+      "partOfSpeech": "adjective",
+      "notes": "etwas Vegetarisches: something vegetarian."
+    },
+    {
+      "id": "vocab.kantine.beilage",
+      "de": "Beilage",
+      "en": ["side dish", "accompaniment"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Beilagen",
+      "notes": "Rice, pasta, potatoes or salad with the main dish."
+    },
+    {
+      "id": "vocab.kantine.nachtisch",
+      "de": "Nachtisch",
+      "en": ["dessert", "pudding"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Nachtische",
+      "parts": [
+        {
+          "de": "Nach",
+          "en": "after"
+        },
+        {
+          "de": "tisch",
+          "en": "table"
+        }
+      ]
+    },
+    {
+      "id": "vocab.kantine.getraenk",
+      "de": "Getränk",
+      "en": ["drink", "beverage"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Getränke"
+    },
+    {
+      "id": "vocab.kantine.kasse",
+      "de": "Kasse",
+      "en": ["till", "checkout", "cash desk"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Kassen"
+    },
+    {
+      "id": "vocab.kantine.bar-zahlen",
+      "de": "bar zahlen",
+      "en": ["to pay cash", "to pay in cash"],
+      "partOfSpeech": "verb",
+      "notes": "Ich zahle bar. Bargeld: cash."
+    },
+    {
+      "id": "vocab.kantine.mit-karte-zahlen",
+      "de": "mit Karte zahlen",
+      "en": ["to pay by card", "to pay with a card"],
+      "partOfSpeech": "verb",
+      "notes": "Kartenzahlung: card payment."
+    },
+    {
+      "id": "vocab.kantine.zum-mitnehmen",
+      "de": "zum Mitnehmen",
+      "en": ["to take away", "to go", "takeaway"],
+      "partOfSpeech": "other",
+      "notes": "Einen Kaffee zum Mitnehmen: a coffee to take away."
+    },
+    {
+      "id": "vocab.kantine.mittagspause",
+      "de": "Mittagspause",
+      "en": ["lunch break"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Mittagspausen",
+      "parts": [
+        {
+          "de": "Mittags",
+          "en": "midday"
+        },
+        {
+          "de": "pause",
+          "en": "break"
+        }
+      ]
+    },
+    {
+      "id": "vocab.kantine.kollege",
+      "de": "Kollege",
+      "en": ["colleague"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Kollegen",
+      "notes": "A woman is eine Kollegin (die Kolleginnen). Liebe Kolleginnen und Kollegen: dear colleagues."
+    },
+    {
+      "id": "vocab.kantine.produktion",
+      "de": "Produktion",
+      "en": ["production", "staging"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Produktionen",
+      "notes": "One staging of a work, with its own rehearsals and cast."
+    },
+    {
+      "id": "vocab.kantine.duzen",
+      "de": "duzen",
+      "en": ["to say du", "to call someone du"],
+      "partOfSpeech": "verb",
+      "notes": "Wir duzen uns: we say du to each other."
+    },
+    {
+      "id": "vocab.kantine.siezen",
+      "de": "siezen",
+      "en": ["to say Sie", "to call someone Sie"],
+      "partOfSpeech": "verb",
+      "notes": "Wir siezen uns: we say Sie to each other."
+    },
+    {
+      "id": "vocab.kantine.das-du-anbieten",
+      "de": "das Du anbieten",
+      "en": ["to offer du", "to suggest saying du"],
+      "partOfSpeech": "verb",
+      "notes": "Er hat mir das Du angeboten: he suggested we say du."
+    },
+    {
+      "id": "vocab.kantine.per-du-sein",
+      "de": "per du sein",
+      "en": ["to be on du terms", "to be on first-name terms"],
+      "partOfSpeech": "verb",
+      "notes": "Wir sind per du: we say du to each other."
+    },
+    {
+      "id": "vocab.kantine.platz",
+      "de": "Platz",
+      "en": ["seat", "place"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Plätze",
+      "notes": "Ist hier noch ein Platz frei? Is there a free seat here?"
+    },
+    {
+      "id": "vocab.kantine.frei",
+      "de": "frei",
+      "en": ["free", "not taken"],
+      "partOfSpeech": "adjective",
+      "notes": "Of a seat: Ist hier noch frei? Is this seat free?"
+    },
+    {
+      "id": "vocab.kantine.sich-dazusetzen",
+      "de": "sich dazusetzen",
+      "en": ["to join someone at the table", "to sit down with someone"],
+      "partOfSpeech": "verb",
+      "notes": "Darf ich mich dazusetzen? Setz dich doch dazu!"
+    },
+    {
+      "id": "vocab.kantine.feierabend",
+      "de": "Feierabend",
+      "en": ["end of the working day", "knocking-off time"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "notes": "Usually singular. Feierabend haben: to be finished for the day. Schönen Feierabend: have a good evening."
+    },
+    {
+      "id": "phrase.kantine.was-gibt-es-heute",
+      "de": "Was gibt es heute",
+      "en": ["What's on today", "What is there today"],
+      "alternatives": {
+        "en": ["What's on the menu today", "What do you have today"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.tagesgericht-bitte",
+      "de": "Ich hätte gern das Tagesgericht",
+      "en": ["I'd like the dish of the day", "I would like the dish of the day"],
+      "alternatives": {
+        "en": ["I'll have the dish of the day", "I'd like the daily special"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.etwas-vegetarisches",
+      "de": "Gibt es auch etwas Vegetarisches",
+      "en": ["Is there anything vegetarian", "Is there something vegetarian too"],
+      "alternatives": {
+        "en": ["Do you have anything vegetarian", "Have you got anything vegetarian"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.ohne-sosse",
+      "de": "Ohne Soße, bitte",
+      "en": ["Without sauce, please", "No sauce, please"],
+      "alternatives": {
+        "en": ["Without the sauce, please"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.kaffee-mitnehmen",
+      "de": "Einen Kaffee zum Mitnehmen, bitte",
+      "en": ["A coffee to take away, please", "A coffee to go, please"],
+      "alternatives": {
+        "en": ["A takeaway coffee, please"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.das-ist-alles",
+      "de": "Das ist alles",
+      "en": ["That's all", "That's everything"],
+      "alternatives": {
+        "en": ["That is all", "That is everything"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.was-macht-das",
+      "de": "Was macht das",
+      "en": ["How much is that", "How much does that come to"],
+      "alternatives": {
+        "en": ["What does that come to", "How much is it"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "Asked at the till. The answer: Das macht 6,40 Euro."
+    },
+    {
+      "id": "phrase.kantine.mit-karte",
+      "de": "Kann ich mit Karte zahlen",
+      "en": ["Can I pay by card", "Can I pay with a card"],
+      "alternatives": {
+        "en": ["Could I pay by card", "Is it OK to pay by card"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.zahle-bar",
+      "de": "Ich zahle bar",
+      "en": ["I'll pay cash", "I'll pay in cash"],
+      "alternatives": {
+        "en": ["I'm paying cash", "I am paying in cash"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.leider-nur-bar",
+      "de": "Leider nur bar",
+      "en": ["Cash only, I'm afraid", "Sorry, cash only"],
+      "alternatives": {
+        "en": ["Only cash, I'm afraid", "Unfortunately only cash"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.wo-besteck",
+      "de": "Wo finde ich das Besteck",
+      "en": ["Where can I find the cutlery", "Where is the cutlery"],
+      "alternatives": {
+        "en": ["Where do I find the cutlery", "Where's the cutlery"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.mahlzeit",
+      "de": "Mahlzeit",
+      "en": ["Enjoy your lunch", "Lunchtime greetings"],
+      "alternatives": {
+        "en": ["Hi, enjoy your lunch", "Have a nice lunch"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "A lunchtime greeting at work, answered with Mahlzeit. How widely it is used in theatres is for the native-speaker check (#6)."
+    },
+    {
+      "id": "phrase.kantine.guten-appetit",
+      "de": "Guten Appetit",
+      "en": ["Enjoy your meal", "Bon appétit"],
+      "alternatives": {
+        "en": ["Enjoy your food", "Bon appetit"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.noch-frei",
+      "de": "Ist hier noch frei",
+      "en": ["Is this seat free", "Is this seat taken"],
+      "alternatives": {
+        "en": ["Is anyone sitting here", "Is this place free"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.dazusetzen",
+      "de": "Darf ich mich dazusetzen",
+      "en": ["May I join you", "Can I join you"],
+      "alternatives": {
+        "en": ["Mind if I join you", "Could I join you"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.setz-dich",
+      "de": "Setz dich doch",
+      "en": ["Do sit down", "Have a seat"],
+      "alternatives": {
+        "en": ["Why don't you sit down", "Sit down, go on"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "The du form. With Sie: Setzen Sie sich doch."
+    },
+    {
+      "id": "phrase.kantine.wollen-wir-uns-duzen",
+      "de": "Wollen wir uns duzen",
+      "en": ["Shall we say du", "Shall we use du"],
+      "alternatives": {
+        "en": ["Should we say du", "Shall we use first names"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "One way to offer du. Who offers it to whom is for the native-speaker check (#6)."
+    },
+    {
+      "id": "phrase.kantine.gerne-freut-mich",
+      "de": "Gerne, das freut mich",
+      "en": ["Yes, I'd like that", "Gladly, that's nice"],
+      "alternatives": {
+        "en": ["I'd like that", "Yes, gladly"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.wie-lange-ensemble",
+      "de": "Wie lange bist du schon im Ensemble",
+      "en": ["How long have you been in the ensemble", "How long have you been with the company"],
+      "alternatives": {
+        "en": ["How long have you been in the company", "How long have you been a member of the ensemble"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.nur-diese-produktion",
+      "de": "Ich bin nur für diese Produktion hier",
+      "en": ["I'm only here for this production", "I am only here for this production"],
+      "alternatives": {
+        "en": ["I'm just here for this production", "I'm only here for this show"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.was-singst-du",
+      "de": "Was singst du in dieser Produktion",
+      "en": ["What are you singing in this production", "What are you singing in this show"],
+      "alternatives": {
+        "en": ["Which role are you singing in this production", "What's your role in this production"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.wie-war-probe",
+      "de": "Wie war die Probe",
+      "en": ["How was the rehearsal", "How did the rehearsal go"],
+      "alternatives": {
+        "en": ["How was rehearsal", "How did rehearsal go"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.bis-spaeter",
+      "de": "Bis später auf der Probe",
+      "en": ["See you later at the rehearsal", "See you at rehearsal later"],
+      "alternatives": {
+        "en": ["See you later at rehearsal", "See you at the rehearsal later"]
+      },
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.kantine.schoenen-feierabend",
+      "de": "Schönen Feierabend",
+      "en": ["Have a good evening", "Enjoy your evening"],
+      "alternatives": {
+        "en": ["Have a nice evening", "Enjoy the rest of your evening"]
+      },
+      "partOfSpeech": "phrase",
+      "notes": "Said when someone finishes work for the day."
     }
   ],
   "grammar": [
@@ -7608,6 +8203,206 @@
       "prompt": "Dann sagen Sie es sofort der Requisite oder mir. Wir sind immer hinter der Bühne.",
       "translation": "Then tell the props department or me straight away. We're always backstage.",
       "modelAnswers": ["Super, danke, Alex!", "Gut zu wissen. Danke!"]
+    },
+    {
+      "id": "conv.kantine.theke",
+      "speaker": "Kantine",
+      "prompt": "Hallo! Was darf's sein?",
+      "translation": "Hello! What can I get you?",
+      "modelAnswers": ["Hallo! Was gibt es heute?", "Ich hätte gern das Tagesgericht, bitte."],
+      "replies": [
+        {
+          "label": "Was gibt es heute?",
+          "next": "conv.kantine.theke-heute"
+        },
+        {
+          "label": "Das Tagesgericht, bitte.",
+          "next": "conv.kantine.theke-beilage"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.theke-heute",
+      "speaker": "Kantine",
+      "prompt": "Das Tagesgericht ist Gulasch, und dann gibt es noch eine Gemüsesuppe.",
+      "translation": "The dish of the day is goulash, and there's also a vegetable soup.",
+      "modelAnswers": ["Gibt es auch etwas Vegetarisches?", "Dann nehme ich das Gulasch, bitte."],
+      "replies": [
+        {
+          "label": "Ist die Suppe vegetarisch?",
+          "next": "conv.kantine.theke-suppe"
+        },
+        {
+          "label": "Dann das Gulasch, bitte.",
+          "next": "conv.kantine.theke-beilage"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.theke-suppe",
+      "speaker": "Kantine",
+      "prompt": "Ja, die Suppe ist vegetarisch. Möchten Sie Brot dazu?",
+      "translation": "Yes, the soup is vegetarian. Would you like bread with it?",
+      "modelAnswers": ["Ja, gerne, mit Brot.", "Nein danke, ohne Brot, bitte."],
+      "replies": [
+        {
+          "label": "Ja, gerne.",
+          "next": "conv.kantine.theke-getraenk"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.theke-beilage",
+      "speaker": "Kantine",
+      "prompt": "Gern. Mit Nudeln oder mit Reis?",
+      "translation": "Sure. With pasta or with rice?",
+      "modelAnswers": ["Mit Reis, bitte.", "Mit Nudeln, aber ohne Soße, bitte."],
+      "replies": [
+        {
+          "label": "Mit Reis, bitte.",
+          "next": "conv.kantine.theke-getraenk"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.theke-getraenk",
+      "speaker": "Kantine",
+      "prompt": "Bitte schön. Noch etwas zu trinken, oder einen Nachtisch?",
+      "translation": "Here you are. Anything to drink, or a dessert?",
+      "modelAnswers": ["Einen Kaffee zum Mitnehmen, bitte.", "Nein danke, das ist alles."],
+      "replies": [
+        {
+          "label": "Einen Kaffee zum Mitnehmen, bitte.",
+          "next": "conv.kantine.theke-kasse"
+        },
+        {
+          "label": "Nein danke, das ist alles.",
+          "next": "conv.kantine.theke-kasse"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.theke-kasse",
+      "speaker": "Kantine",
+      "prompt": "Zahlen Sie dann bitte hier an der Kasse. Bar oder mit Karte?",
+      "translation": "Then please pay here at the till. Cash or card?",
+      "modelAnswers": ["Kann ich mit Karte zahlen?", "Ich zahle bar."],
+      "replies": [
+        {
+          "label": "Kann ich mit Karte zahlen?",
+          "next": "conv.kantine.theke-karte"
+        },
+        {
+          "label": "Ich zahle bar.",
+          "next": "conv.kantine.theke-bar"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.theke-karte",
+      "speaker": "Kantine",
+      "prompt": "Tut mir leid, die Kartenzahlung geht heute nicht. Leider nur bar.",
+      "translation": "Sorry, card payment isn't working today. Cash only, I'm afraid.",
+      "modelAnswers": ["Kein Problem, dann zahle ich bar.", "Oh, Moment, ich schaue mal, ob ich Bargeld habe."],
+      "replies": [
+        {
+          "label": "Kein Problem, dann zahle ich bar.",
+          "next": "conv.kantine.theke-bar"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.theke-bar",
+      "speaker": "Kantine",
+      "prompt": "Danke schön, und hier ist Ihr Wechselgeld. Guten Appetit!",
+      "translation": "Thank you, and here's your change. Enjoy your meal!",
+      "modelAnswers": ["Danke schön! Schönen Tag noch!", "Danke, Ihnen auch!"]
+    },
+    {
+      "id": "conv.kantine.ben",
+      "speaker": "Bass",
+      "characterId": "ben",
+      "prompt": "Mahlzeit! Sie sind der neue Gast, oder? Setzen Sie sich doch zu uns.",
+      "translation": "Enjoy your lunch! You're the new guest, aren't you? Come and sit with us.",
+      "modelAnswers": ["Mahlzeit! Danke, ist hier noch frei?", "Danke! Ja, ich bin nur für diese Produktion hier."],
+      "replies": [
+        {
+          "label": "Danke! Ist hier noch frei?",
+          "next": "conv.kantine.ben-frei"
+        },
+        {
+          "label": "Ja, ich bin nur für diese Produktion hier.",
+          "next": "conv.kantine.ben-produktion"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.ben-frei",
+      "speaker": "Bass",
+      "characterId": "ben",
+      "prompt": "Ja, klar. Ich bin Ben, ich singe den Bartolo. Wollen wir uns duzen?",
+      "translation": "Yes, of course. I'm Ben, I'm singing Bartolo. Shall we say du?",
+      "modelAnswers": ["Gerne, das freut mich.", "Ja, gerne! Sagt man hier im Haus immer du?"],
+      "replies": [
+        {
+          "label": "Gerne, das freut mich.",
+          "next": "conv.kantine.ben-du"
+        },
+        {
+          "label": "Gerne. Sagt man hier im Haus immer du?",
+          "next": "conv.kantine.ben-haus"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.ben-produktion",
+      "speaker": "Bass",
+      "characterId": "ben",
+      "prompt": "Für den Figaro? Schön! Ich bin Ben, ich singe den Bartolo. Wollen wir uns duzen?",
+      "translation": "For the Figaro? Lovely! I'm Ben, I'm singing Bartolo. Shall we say du?",
+      "modelAnswers": ["Gerne, das freut mich.", "Ja, gerne. Freut mich, Ben!"],
+      "replies": [
+        {
+          "label": "Gerne, das freut mich.",
+          "next": "conv.kantine.ben-du"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.ben-haus",
+      "speaker": "Bass",
+      "characterId": "ben",
+      "prompt": "Unter Sängern meistens, ja. Bei der Intendanz und bei der Dirigentin warte ich lieber, bis sie es mir anbieten.",
+      "translation": "Among singers mostly, yes. With the management and the conductor I'd rather wait until they offer it.",
+      "modelAnswers": ["Gut zu wissen. Dann gerne du!", "Danke, das ist hilfreich."],
+      "replies": [
+        {
+          "label": "Gut zu wissen. Dann gerne du!",
+          "next": "conv.kantine.ben-du"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.ben-du",
+      "speaker": "Bass",
+      "characterId": "ben",
+      "prompt": "Super. Und, wie war deine erste Probe?",
+      "translation": "Great. So, how was your first rehearsal?",
+      "modelAnswers": ["Gut, aber ziemlich lang!", "Sehr schön. Wie lange bist du schon im Ensemble?"],
+      "replies": [
+        {
+          "label": "Gut, danke. Wie lange bist du schon im Ensemble?",
+          "next": "conv.kantine.ben-ensemble"
+        }
+      ]
+    },
+    {
+      "id": "conv.kantine.ben-ensemble",
+      "speaker": "Bass",
+      "characterId": "ben",
+      "prompt": "Seit acht Jahren. Wenn du Fragen hast, frag einfach. Guten Appetit!",
+      "translation": "For eight years. If you have any questions, just ask. Enjoy your meal!",
+      "modelAnswers": ["Danke, Ben! Guten Appetit!", "Das ist nett, danke. Bis später auf der Probe!"]
     }
   ],
   "stories": [
@@ -9108,6 +9903,163 @@
           "answers": ["Without make-up and with clean hair.", "Not made up, and with my hair washed."]
         }
       ]
+    },
+    {
+      "id": "story.kantine.speiseplan",
+      "title": "Der Speiseplan",
+      "paragraphs": [
+        "Schau mal, da hängt der Speiseplan. Das Tagesgericht ist heute Gulasch mit Nudeln oder Reis, für 5,20 Euro. Vegetarisch gibt es eine Gemüsesuppe mit Brot, die kostet 3,80 Euro.",
+        "Zum Nachtisch gibt es Apfelkuchen für 2,10 Euro, und ein Kaffee kostet 1,50 Euro. Oh, und da steht: heute leider keine Kartenzahlung, nur bar. Hast du Bargeld dabei?"
+      ],
+      "audioId": "audio.story.kantine.speiseplan",
+      "glossary": {
+        "schau": "look (schau mal: have a look)",
+        "mal": "just (softens a request)",
+        "da": "there",
+        "hängt": "hangs, is up",
+        "der": "the",
+        "speiseplan": "menu",
+        "das": "the",
+        "tagesgericht": "dish of the day",
+        "ist": "is",
+        "heute": "today",
+        "gulasch": "goulash",
+        "mit": "with",
+        "nudeln": "pasta, noodles",
+        "oder": "or",
+        "reis": "rice",
+        "für": "for",
+        "euro": "euros",
+        "vegetarisch": "vegetarian (as a dish)",
+        "gibt": "gives (es gibt: there is)",
+        "es": "it (es gibt: there is)",
+        "eine": "a",
+        "gemüsesuppe": "vegetable soup",
+        "brot": "bread",
+        "die": "it, that one; the",
+        "kostet": "costs",
+        "zum": "for (zum Nachtisch: for dessert)",
+        "nachtisch": "dessert",
+        "apfelkuchen": "apple cake",
+        "und": "and",
+        "ein": "a",
+        "kaffee": "coffee",
+        "oh": "oh",
+        "steht": "stands (da steht: it says there)",
+        "leider": "unfortunately",
+        "keine": "no",
+        "kartenzahlung": "card payment",
+        "nur": "only",
+        "bar": "cash, in cash",
+        "hast": "have (du hast: you have)",
+        "du": "you (informal)",
+        "bargeld": "cash",
+        "dabei": "with you, on you"
+      },
+      "questions": [
+        {
+          "prompt": "How much is the dish of the day?",
+          "kind": "short",
+          "answers": ["5,20", "5.20", "€5.20"]
+        },
+        {
+          "prompt": "What is the vegetarian dish?",
+          "kind": "short",
+          "answers": ["vegetable soup", "the vegetable soup", "soup", "Gemüsesuppe"]
+        },
+        {
+          "prompt": "How can you pay today?",
+          "kind": "short",
+          "answers": ["cash", "in cash", "only cash", "bar", "nur bar"]
+        },
+        {
+          "prompt": "What does Mira ask at the end?",
+          "kind": "open",
+          "answers": ["Whether I have cash on me.", "She asks if I've got any cash with me."]
+        }
+      ]
+    },
+    {
+      "id": "story.kantine.nachricht",
+      "title": "Eine Nachricht von Ben",
+      "paragraphs": [
+        "Hallo, hier ist Ben. Wir sind schon in der Kantine, am großen Tisch am Fenster. Komm doch dazu, wir halten dir einen Platz frei.",
+        "Die Probe fängt heute erst um 14 Uhr an, wir haben also eine Stunde Mittagspause. Und nach der Probe gehen ein paar Kollegen noch etwas trinken. Kommst du mit? Bis gleich!"
+      ],
+      "audioId": "audio.story.kantine.nachricht",
+      "glossary": {
+        "hallo": "hello",
+        "hier": "here (hier ist: this is)",
+        "ist": "is",
+        "ben": "Ben",
+        "wir": "we",
+        "sind": "are",
+        "schon": "already",
+        "in": "in",
+        "der": "the",
+        "kantine": "canteen",
+        "am": "at the",
+        "großen": "big",
+        "tisch": "table",
+        "fenster": "window",
+        "komm": "come",
+        "doch": "do, why not (softens: komm doch dazu: do come and join us)",
+        "dazu": "along, to join us",
+        "halten": "hold, keep",
+        "dir": "for you (informal)",
+        "einen": "a",
+        "platz": "seat",
+        "frei": "free (einen Platz frei halten: to keep a seat free)",
+        "die": "the",
+        "probe": "rehearsal",
+        "fängt": "starts (anfangen: to start)",
+        "heute": "today",
+        "erst": "not until",
+        "um": "at",
+        "uhr": "o'clock",
+        "an": "(part of anfangen: to start)",
+        "haben": "have",
+        "also": "so",
+        "eine": "one, an",
+        "stunde": "hour",
+        "mittagspause": "lunch break",
+        "und": "and",
+        "nach": "after",
+        "gehen": "go",
+        "ein": "a (ein paar: a few)",
+        "paar": "few (ein paar: a few)",
+        "kollegen": "colleagues",
+        "noch": "still, afterwards (noch etwas trinken: go for a drink)",
+        "etwas": "something",
+        "trinken": "drink",
+        "kommst": "are coming (kommst du mit: are you coming along)",
+        "du": "you (informal)",
+        "mit": "along (mitkommen: to come along)",
+        "bis": "until (bis gleich: see you soon)",
+        "gleich": "soon, in a moment"
+      },
+      "questions": [
+        {
+          "prompt": "Where are Ben and the others sitting?",
+          "kind": "short",
+          "answers": ["by the window", "at the window", "at the big table by the window", "am Fenster"]
+        },
+        {
+          "prompt": "What time does the rehearsal start?",
+          "kind": "short",
+          "answers": ["14:00", "14.00", "2 pm", "2pm", "two o'clock", "14 Uhr"]
+        },
+        {
+          "prompt": "How long is the lunch break?",
+          "kind": "short",
+          "answers": ["an hour", "one hour", "1 hour", "eine Stunde"]
+        },
+        {
+          "prompt": "What are some colleagues doing after the rehearsal?",
+          "kind": "open",
+          "answers": ["Going for a drink.", "A few of them are going for a drink, and Ben asks if I want to come."]
+        }
+      ]
     }
   ],
   "scores": [
@@ -9457,6 +10409,20 @@
       "file": "audio/technik/maske.mp3",
       "source": "tts",
       "transcript": "Guten Morgen, hier ist Jonas aus der Maske. Heute ist die Generalprobe, und Sie sind um 17.30 Uhr bei uns in der Maske. Bitte kommen Sie ungeschminkt und mit sauberen Haaren. Die Perücke dauert ungefähr vierzig Minuten. Nach der Probe können Sie sich bei uns abschminken. Bis später!"
+    },
+    {
+      "id": "audio.story.kantine.speiseplan",
+      "file": "audio/kantine/speiseplan.mp3",
+      "source": "tts",
+      "characterId": "mira",
+      "transcript": "Schau mal, da hängt der Speiseplan. Das Tagesgericht ist heute Gulasch mit Nudeln oder Reis, für 5,20 Euro. Vegetarisch gibt es eine Gemüsesuppe mit Brot, die kostet 3,80 Euro. Zum Nachtisch gibt es Apfelkuchen für 2,10 Euro, und ein Kaffee kostet 1,50 Euro. Oh, und da steht: heute leider keine Kartenzahlung, nur bar. Hast du Bargeld dabei?"
+    },
+    {
+      "id": "audio.story.kantine.nachricht",
+      "file": "audio/kantine/nachricht.mp3",
+      "source": "tts",
+      "characterId": "ben",
+      "transcript": "Hallo, hier ist Ben. Wir sind schon in der Kantine, am großen Tisch am Fenster. Komm doch dazu, wir halten dir einen Platz frei. Die Probe fängt heute erst um 14 Uhr an, wir haben also eine Stunde Mittagspause. Und nach der Probe gehen ein paar Kollegen noch etwas trinken. Kommst du mit? Bis gleich!"
     }
   ]
 }
