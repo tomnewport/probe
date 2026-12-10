@@ -236,7 +236,8 @@ describe('content schema', () => {
     expect(errorsFor((b) => (b.tracks[0].cast = ['Karl']))).toEqual([expect.stringMatching(/^tracks\.0\.cast\.0:/)])
   })
 
-  it('marks audio as tts or recorded', () => {
+  it('distinguishes synthesised music from speech and recordings', () => {
+    expect(errorsFor((b) => Object.assign(b.audio[0], { source: 'synthesized' }))).toEqual([])
     expect(errorsFor((b) => Object.assign(b.audio[0], { source: 'synth' }))).toEqual([
       expect.stringMatching(/^audio\.0\.source:/),
     ])

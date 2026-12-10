@@ -29,7 +29,7 @@ export const AudioClip = z.strictObject({
   id: Id,
   /** Path relative to the content root, e.g. `audio/ankommen/pfoertner-01.mp3`. */
   file: Text,
-  source: z.enum(['tts', 'recorded']),
+  source: z.enum(['tts', 'recorded', 'synthesized']),
   /** What is said, in German. For `tts` clips, the text the generator speaks. */
   transcript: Text.optional(),
   /**

@@ -1,4 +1,4 @@
-import type { ContentBundle, Scene } from './schema'
+import type { AudioClip, ContentBundle, Scene } from './schema'
 import { mapSceneLines } from './scenes'
 
 /**
@@ -10,8 +10,8 @@ export interface PackFile {
   /** URL relative to the app base, e.g. `content/audio/vocab/pfoertner.mp3`. */
   url: string
   bytes: number
-  /** Generated speech (`tts`) or a native-speaker recording (`recorded`). */
-  source: 'tts' | 'recorded'
+  /** Generated speech, a recording, or synthesised score playback. */
+  source: AudioClip['source']
 }
 
 export interface AudioPack {

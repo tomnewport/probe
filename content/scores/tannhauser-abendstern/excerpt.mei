@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://music-encoding.org/schema/5.0/mei-CMN.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
+  <meiHead>
+    <fileDesc>
+      <titleStmt>
+        <title>O du mein holder Abendstern (vocal line)</title>
+        <composer>Richard Wagner</composer>
+      </titleStmt>
+      <pubStmt>
+        <availability>
+          <useRestrict>Public-domain composition and edition. Vocal excerpt transcribed for Probe.</useRestrict>
+        </availability>
+      </pubStmt>
+      <sourceDesc>
+        <source xml:id="peters-10352">
+          <title>Tannhäuser, Dresden version, Act III, Scene II</title>
+          <bibl>C. F. Peters, plate 10352, ed. Felix Mottl. IMSLP #515489, printed pp. 364–365 (PDF pp. 360–361).</bibl>
+        </source>
+      </sourceDesc>
+    </fileDesc>
+  </meiHead>
+  <music>
+    <body>
+      <mdiv>
+        <score>
+          <scoreDef meter.count="6" meter.unit="8" key.sig="1s" midi.bpm="69">
+            <staffGrp>
+              <staffDef n="1" lines="5" clef.shape="F" clef.line="4">
+                <label>Wolfram</label>
+              </staffDef>
+            </staffGrp>
+          </scoreDef>
+          <section>
+            <measure n="5" xml:id="m5">
+              <staff n="1"><layer n="1">
+                <note xml:id="n5-1" pname="g" oct="3" dur="4" dots="1"><verse n="1"><syl>O!</syl></verse></note>
+                <note xml:id="n5-2" pname="d" oct="4" dur="4"><verse n="1"><syl>du</syl></verse></note>
+                <note xml:id="n5-3" pname="c" oct="4" dur="8" accid="s"><verse n="1"><syl>mein</syl></verse></note>
+              </layer></staff>
+              <dynam xml:id="dynamic-p" staff="1" startid="#n5-1" place="above">p</dynam>
+              <slur xml:id="slur-5" startid="#n5-1" endid="#n5-3"/>
+            </measure>
+            <measure n="6" xml:id="m6">
+              <staff n="1"><layer n="1">
+                <note xml:id="n6-1" pname="c" oct="4" dur="4" dots="1" accid="n"><verse n="1"><syl wordpos="i" con="d">hol</syl></verse></note>
+                <note xml:id="n6-2" pname="c" oct="4" dur="4"/>
+                <note xml:id="n6-3" pname="b" oct="3" dur="8"><verse n="1"><syl wordpos="t">der</syl></verse></note>
+              </layer></staff>
+              <hairpin xml:id="dim-6" staff="1" startid="#n6-1" endid="#n6-2" form="dim" place="above"/>
+              <tie xml:id="tie-6" startid="#n6-1" endid="#n6-2"/>
+            </measure>
+            <measure n="7" xml:id="m7">
+              <staff n="1"><layer n="1">
+                <note xml:id="n7-1" pname="b" oct="3" dur="4" dots="1" accid="f"><verse n="1"><syl wordpos="i" con="d">A</syl></verse></note>
+                <note xml:id="n7-2" pname="b" oct="3" dur="4" accid.ges="f"/>
+                <note xml:id="n7-3" pname="a" oct="3" dur="8"><verse n="1"><syl wordpos="m" con="d">bend</syl></verse></note>
+              </layer></staff>
+              <dynam xml:id="dynamic-pp" staff="1" startid="#n7-1" place="above">pp</dynam>
+              <tie xml:id="tie-7" startid="#n7-1" endid="#n7-2"/>
+            </measure>
+            <measure n="8" xml:id="m8">
+              <staff n="1"><layer n="1">
+                <note xml:id="n8-1" pname="g" oct="3" dur="2" dots="1"><verse n="1"><syl wordpos="t">stern,</syl></verse></note>
+              </layer></staff>
+            </measure>
+            <measure n="9" xml:id="m9">
+              <staff n="1"><layer n="1">
+                <note xml:id="n9-1" pname="g" oct="3" dur="4" dots="1"><verse n="1"><syl>wohl</syl></verse></note>
+                <note xml:id="n9-2" pname="f" oct="3" dur="4" accid.ges="s"><verse n="1"><syl>grüßt</syl></verse></note>
+                <note xml:id="n9-3" pname="g" oct="3" dur="8"><verse n="1"><syl>ich</syl></verse></note>
+              </layer></staff>
+            </measure>
+            <measure n="10" xml:id="m10">
+              <staff n="1"><layer n="1">
+                <note xml:id="n10-1" pname="b" oct="3" dur="4" dots="1" accid="n"><verse n="1"><syl wordpos="i" con="d">im</syl></verse></note>
+                <note xml:id="n10-2" pname="b" oct="3" dur="4"/>
+                <note xml:id="n10-3" pname="g" oct="3" dur="8"><verse n="1"><syl wordpos="t">mer</syl></verse></note>
+              </layer></staff>
+              <tie xml:id="tie-10" startid="#n10-1" endid="#n10-2"/>
+            </measure>
+            <measure n="11" xml:id="m11">
+              <staff n="1"><layer n="1">
+                <note xml:id="n11-1" pname="d" oct="3" dur="4" dots="1"><verse n="1"><syl>dich</syl></verse></note>
+                <note xml:id="n11-2" pname="d" oct="3" dur="4"/>
+                <note xml:id="n11-3" pname="c" oct="3" dur="8"><verse n="1"><syl>so</syl></verse></note>
+              </layer></staff>
+              <tie xml:id="tie-11" startid="#n11-1" endid="#n11-2"/>
+            </measure>
+            <measure n="12" xml:id="m12">
+              <staff n="1"><layer n="1">
+                <note xml:id="n12-1" pname="b" oct="2" dur="2" dots="1"><verse n="1"><syl>gern,</syl></verse></note>
+              </layer></staff>
+            </measure>
+          </section>
+        </score>
+      </mdiv>
+    </body>
+  </music>
+</mei>

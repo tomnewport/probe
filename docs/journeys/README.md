@@ -31,3 +31,4 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | [J18](j18-lesson-video.md) | A character video in a lesson: watch, answer two untimed questions, see the right answers, and come back offline to a replay without the questions | Spec and test |
 | [J19](j19-compound-practice.md) | Exploring the parts of a compound after a vocabulary answer is scored | Spec and test |
 | [J20](j20-word-information.md) | Learning a theatre term with an explanation and reopening it in offline reviews | Spec and test |
+| [J21](j21-evening-star.md) | Playing the Evening Star score offline and reading its dynamics | Spec and test |

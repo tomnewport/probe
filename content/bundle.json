@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "tracks": [
     {
       "id": "ankommen",
@@ -121,6 +121,7 @@
       "lessonIds": [
         "wagner.zeichen.vocab",
         "wagner.zeichen.phrasen",
+        "wagner.zeichen.abendstern",
         "wagner.text.vocab",
         "wagner.text.phrasen",
         "wagner.musik.vocab",
@@ -636,6 +637,18 @@
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
+      }
+    },
+    {
+      "id": "wagner.zeichen.abendstern",
+      "title": "Evening Star: Read the dynamics",
+      "type": "score",
+      "itemIds": [
+        "score.tannhauser.abendstern"
+      ],
+      "nativeCheck": {
+        "status": "pending",
+        "notes": "Original German lyrics and score markings are transcribed from the Peters edition. The rehearsal phrases are new teaching examples."
       }
     },
     {
@@ -6387,6 +6400,50 @@
         "de": ["Wohin lege ich das nach der Szene"]
       },
       "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab.wagner.abendstern.leise",
+      "de": "leise",
+      "en": [
+        "softly",
+        "quietly"
+      ],
+      "partOfSpeech": "adverb",
+      "notes": "p (piano): sing softly, with the text still clear."
+    },
+    {
+      "id": "vocab.wagner.abendstern.sehr-leise",
+      "de": "sehr leise",
+      "en": [
+        "very softly",
+        "very quietly"
+      ],
+      "partOfSpeech": "adverb",
+      "notes": "pp (pianissimo): softer than p."
+    },
+    {
+      "id": "phrase.wagner.abendstern.leise",
+      "de": "Hier bitte leise singen",
+      "en": [
+        "Please sing softly here"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.abendstern.leiser",
+      "de": "Hier bitte leiser werden",
+      "en": [
+        "Please get softer here"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "phrase.wagner.abendstern.sehr-leise",
+      "de": "Hier bitte sehr leise singen",
+      "en": [
+        "Please sing very softly here"
+      ],
+      "partOfSpeech": "phrase"
     }
   ],
   "grammar": [
@@ -9176,6 +9233,34 @@
         { "markingId": "dir-zurueckhaltend", "vocabId": "vocab.zurueckhaltend", "usageId": "phrase.zurueckhalten" },
         { "markingId": "fermata-end", "vocabId": "vocab.fermate", "usageId": "phrase.nach-der-fermate" }
       ]
+    },
+    {
+      "id": "score.tannhauser.abendstern",
+      "title": "O du mein holder Abendstern (Wolfram’s vocal line)",
+      "composer": "Richard Wagner",
+      "work": "Tannhäuser, WWV 70",
+      "source": "Dresden version, Act III, Scene II. C. F. Peters, plate 10352, ed. Felix Mottl, printed pp. 364–365 (IMSLP #515489, PDF pp. 360–361). Bars 5–12 count locally from the change to 6/8. Vocal line transcribed for Probe.",
+      "rights": "Public-domain composition and Peters edition. New digital engraving and synthesised practice audio by Probe.",
+      "svg": "scores/tannhauser-abendstern/excerpt.svg",
+      "map": "scores/tannhauser-abendstern/map.json",
+      "audioId": "audio.wagner.abendstern",
+      "markings": [
+        {
+          "markingId": "dynamic-p",
+          "vocabId": "vocab.wagner.abendstern.leise",
+          "usageId": "phrase.wagner.abendstern.leise"
+        },
+        {
+          "markingId": "dim-6",
+          "vocabId": "vocab.leiser",
+          "usageId": "phrase.wagner.abendstern.leiser"
+        },
+        {
+          "markingId": "dynamic-pp",
+          "vocabId": "vocab.wagner.abendstern.sehr-leise",
+          "usageId": "phrase.wagner.abendstern.sehr-leise"
+        }
+      ]
     }
   ],
   "lines": [
@@ -9508,6 +9593,11 @@
       "file": "audio/technik/maske.mp3",
       "source": "tts",
       "transcript": "Guten Morgen, hier ist Jonas aus der Maske. Heute ist die Generalprobe, und Sie sind um 17.30 Uhr bei uns in der Maske. Bitte kommen Sie ungeschminkt und mit sauberen Haaren. Die Perücke dauert ungefähr vierzig Minuten. Nach der Probe können Sie sich bei uns abschminken. Bis später!"
+    },
+    {
+      "id": "audio.wagner.abendstern",
+      "file": "audio/wagner/abendstern.mp3",
+      "source": "synthesized"
     }
   ]
 }
