@@ -412,7 +412,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       lang: current.answerLang,
       matcher: opts.matcher,
       now: opts.now,
-      onResult: (result) => onResult(current, result, current.answerLang),
+      onResult: (result) => onResult(current, result, current.answerLang, current.direction === 'de-en' ? prompt : field.feedback),
     })
     // So a screen reader announces the word being asked when focus lands on the field.
     field.input.setAttribute('aria-describedby', prompt.id)
@@ -490,7 +490,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
   }
 
   /** Scoring is recorded immediately. A reveal gives the learner time to read before advancing. */
-  function onResult(current: SessionCard, result: TypedAnswerResult, answerLang: string) {
+  function onResult(current: SessionCard, result: TypedAnswerResult, answerLang: string, wordDisplay?: HTMLElement) {
     opts.onAnswer?.({ card: current, result })
     const correct = result.outcome === 'correct'
     const reference = current.kind === 'intro' || current.kind === 'typed' ? current.reference : undefined
@@ -518,14 +518,20 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     })
 
     let focus: HTMLElement | undefined
-    if (reference?.parts) {
+    if (reference?.parts && wordDisplay) {
       reveal = new AbortController()
-      const breakdown = document.createElement('p')
-      breakdown.className = 'flashcards-breakdown'
-      breakdown.tabIndex = -1
-      breakdown.append('Word parts: ', renderGermanWord(document, reference, undefined, reveal.signal))
-      card.append(breakdown)
-      focus = breakdown
+      const word = renderGermanWord(document, reference, undefined, reveal.signal)
+      if (answerLang === 'en') {
+        wordDisplay.replaceChildren(word)
+      } else {
+        const answer = wordDisplay.querySelector('strong') ?? document.createElement('strong')
+        answer.lang = 'de'
+        if (result.answer === germanForm(reference)) answer.replaceChildren(word)
+        else answer.replaceChildren(result.answer, ' · ', word)
+        if (correct) wordDisplay.append(' ', answer)
+      }
+      wordDisplay.tabIndex = -1
+      focus = wordDisplay
     }
     if (reference && info) {
       const disclosure = renderWordInfoDisclosure(document, germanForm(reference), info)
@@ -586,7 +592,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       label: 'Choose the English',
       lang: 'en',
       now: opts.now,
-      onResult: (result) => onResult(current, result, 'en'),
+      onResult: (result) => onResult(current, result, 'en', prompt),
     })
     choice.root.setAttribute('aria-describedby', prompt.id)
     choice.buttons[0]?.focus()

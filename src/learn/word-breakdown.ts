@@ -4,7 +4,7 @@ import { germanForm } from './german-form'
 /**
  * A vocab item's German in the Phrasebook, a score marking's card or after scoring: nouns
  * with their article, and a compound word (one with `parts`) split into its parts. Each part has
- * its own thick underline and is a button; tapping it shows a small tooltip with that part's
+ * its own underline and is a button; tapping it shows a small tooltip with that part's
  * English, and tapping it again, another part, anywhere else or pressing Escape hides it.
  *
  * Keep the parts hidden before scoring. The tooltip only exists while it is shown.
