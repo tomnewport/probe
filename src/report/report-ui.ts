@@ -7,7 +7,8 @@
  * 3. chooses what kind of feedback it is;
  * 4. writes it (it can't be empty);
  * 5. sees exactly what will be posted publicly, then opens GitHub's new-issue page with it
- *    filled in (see `buildReport`). Offline, it says so and keeps what they wrote.
+ *    filled in when possible. They can copy either field if GitHub opens without it.
+ *    Offline, the learner can still copy the draft.
  *
  * The first time the app is opened, a notice (`mountReportIntro`) says why feedback matters and
  * that sending it needs a free GitHub account.
@@ -37,7 +38,7 @@ export interface ReportOptions {
   open(url: string): void
 }
 
-type Step = 'about' | 'confirm' | 'kind' | 'text' | 'preview' | 'sent'
+type Step = 'about' | 'confirm' | 'kind' | 'text' | 'preview' | 'handoff'
 
 export const GITHUB_ACCOUNT_NOTE =
   'Sending feedback needs a GitHub account. GitHub is where most software projects coordinate their development, and an account is free.'
@@ -108,6 +109,39 @@ export function mountReport(opts: ReportOptions): ReportFlow {
   const clearPicked = () => {
     picked?.classList.remove('report-picked')
     picked = undefined
+  }
+
+  const showDraft = (draft: BuiltReport, status: HTMLElement) => {
+    const manualLabel = el('label', { htmlFor: 'report-copy-text' })
+    const manualText = el('textarea', { id: 'report-copy-text', rows: 4, readOnly: true })
+    const manual = el('div', { hidden: true }, manualLabel, manualText)
+    const copy = async (field: string, value: string) => {
+      const clipboard = doc.defaultView?.navigator.clipboard
+      if (clipboard) {
+        try {
+          await clipboard.writeText(value)
+          manual.hidden = true
+          status.textContent = `${field} copied. Paste it into GitHub.`
+          return
+        } catch {
+          // Clipboard permission may be unavailable in the browser hosting the app.
+        }
+      }
+      manualLabel.textContent = field
+      manualText.value = value
+      manual.hidden = false
+      status.textContent = 'Select and copy the text, then paste it into GitHub.'
+      manualText.focus()
+      manualText.select()
+    }
+    dialog.append(
+      el('pre', { className: 'report-preview', tabIndex: 0, textContent: `${draft.title}\n\n${draft.body}` }),
+      el('div', { className: 'report-actions' },
+        btn('Copy title', () => void copy('Title', draft.title)),
+        btn('Copy description', () => void copy('Description', draft.body)),
+      ),
+      manual,
+    )
   }
 
   const render = () => {
@@ -192,12 +226,12 @@ export function mountReport(opts: ReportOptions): ReportFlow {
       })
       title.textContent = 'Check your feedback'
       const status = el('p', { className: 'report-error', role: 'status' })
-      dialog.append(
-        el('p', { textContent: 'This will be posted publicly on GitHub, exactly as shown:' }),
-        el('pre', { className: 'report-preview', tabIndex: 0, textContent: `${report.title}\n\n${report.body}` }),
-        el('p', { className: 'report-note', textContent: GITHUB_ACCOUNT_NOTE }),
-        status,
-      )
+      dialog.append(el('p', { textContent: 'This will be posted publicly on GitHub, exactly as shown:' }))
+      if (!report.prefilled) {
+        dialog.append(el('p', { textContent: 'This draft is too long to fill in automatically. Copy the title and description into GitHub.' }))
+      }
+      showDraft(report, status)
+      dialog.append(el('p', { className: 'report-note', textContent: GITHUB_ACCOUNT_NOTE }), status)
       actions.append(
         btn('Open GitHub to send', () => {
           if (!opts.isOnline()) {
@@ -205,14 +239,19 @@ export function mountReport(opts: ReportOptions): ReportFlow {
             return
           }
           opts.open(report!.url)
-          go('sent')
+          go('handoff')
         }, 'report-primary'),
         btn('Back', () => go('text')),
         cancel,
       )
     } else {
-      title.textContent = 'Thank you'
-      dialog.append(el('p', { textContent: 'GitHub has opened in a new tab with your feedback filled in. Press “Submit new issue” there to send it.' }))
+      title.textContent = 'Finish on GitHub'
+      const status = el('p', { className: 'report-error', role: 'status' })
+      dialog.append(el('p', { textContent: report!.prefilled
+        ? 'If GitHub opened with a blank title or description, copy it below and paste it there. Submit the issue in GitHub to send your feedback.'
+        : 'Copy the title and description below, paste them into GitHub, then submit the issue.' }))
+      showDraft(report!, status)
+      dialog.append(status)
       actions.append(btn('Close', () => {
         reset()
         closeDialog()
@@ -281,16 +320,16 @@ export function mountReport(opts: ReportOptions): ReportFlow {
     }, 0)
   }
 
-  // Escape closes the dialog (the browser does this); start over next time.
+  // Escape closes the dialog and retains a draft the learner already previewed.
   dialog.addEventListener('cancel', () => {
-    reset()
+    if (step !== 'preview' && step !== 'handoff') reset()
     button.focus()
   })
 
   const start = () => {
     if (selecting) return
-    // A report that couldn't be sent (offline) is kept: reopen it where it was.
-    if (step !== 'preview') reset()
+    // Keep the draft available when the learner returns from GitHub.
+    if (step !== 'preview' && step !== 'handoff') reset()
     go(step)
   }
   button.addEventListener('click', start)

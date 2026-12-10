@@ -17,12 +17,19 @@ const main = () => page.getByRole('main')
 const nav = (name: string) => page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name })
 const dialog = () => page.getByRole('dialog')
 const opened = () => page.evaluate(() => (window as unknown as { __opened: string[] }).__opened)
+const clipboardText = () => page.evaluate(() => (window as unknown as { __copied: string }).__copied)
 
 test.beforeAll(async ({ browser }, testInfo) => {
   context = await browser.newContext(testInfo.project.use)
   await context.addInitScript(() => {
-    const w = window as unknown as { __opened: string[] }
+    const w = window as unknown as { __opened: string[]; __copied: string; __denyClipboard: boolean }
     w.__opened = []
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      async writeText(text: string) {
+        if (w.__denyClipboard) throw new Error('Clipboard unavailable')
+        w.__copied = text
+      },
+    } })
     window.open = (url?: string | URL) => {
       w.__opened.push(String(url))
       return null
@@ -106,7 +113,17 @@ test('3. #85 The preview shows what will be posted publicly, then GitHub opens w
   expect(link.searchParams.get('body')).toContain('“Ruhig” should be explained as calm, not quiet.')
   expect(`${link.searchParams.get('title')}\n\n${link.searchParams.get('body')}`).toBe(shown)
 
-  await expect(dialog().getByRole('heading', { name: 'Thank you' })).toBeVisible()
+  await expect(dialog().getByRole('heading', { name: 'Finish on GitHub' })).toBeVisible()
+  await expect(dialog()).toContainText('If GitHub opened with a blank title or description')
+  await dialog().getByRole('button', { name: 'Copy title' }).click()
+  expect(await clipboardText()).toBe(link.searchParams.get('title'))
+  await dialog().getByRole('button', { name: 'Copy description' }).click()
+  expect(await clipboardText()).toBe(link.searchParams.get('body'))
+
+  // Returning after dismissing the dialog still brings back the same draft.
+  await page.keyboard.press('Escape')
+  await page.getByRole('banner').getByRole('button', { name: 'Feedback' }).click()
+  expect(await preview.textContent()).toBe(shown)
   await dialog().getByRole('button', { name: 'Close' }).click()
   await expect(dialog()).toBeHidden()
 })
@@ -143,4 +160,27 @@ test('5. #85 Offline, it says so and keeps the feedback; back online it sends', 
   expect(urls).toHaveLength(2)
   expect(new URL(urls[1]).searchParams.get('template')).toBe('feedback-confusing.md')
   expect(new URL(urls[1]).searchParams.get('body')).toContain('Not sure whether this means slower or quieter.')
+})
+
+
+test('6. An oversized draft opens a short link and can be copied even if clipboard access fails', async () => {
+  await dialog().getByRole('button', { name: 'Close' }).click()
+  await page.getByRole('banner').getByRole('button', { name: 'Feedback' }).click()
+  await dialog().getByRole('button', { name: 'General feedback' }).click()
+  await chooseType('A bug in the app')
+  const text = '界'.repeat(1000)
+  await write(text)
+  await expect(dialog()).toContainText('This draft is too long to fill in automatically')
+  await dialog().getByRole('button', { name: 'Open GitHub to send' }).click()
+  const [,, url] = await opened()
+  const link = new URL(url)
+  expect([...link.searchParams]).toEqual([['template', 'feedback-bug.md']])
+
+  await page.evaluate(() => { (window as unknown as { __denyClipboard: boolean }).__denyClipboard = true })
+  await dialog().getByRole('button', { name: 'Copy description' }).click()
+  const description = dialog().getByRole('textbox', { name: 'Description' })
+  await expect(description).toBeFocused()
+  const draft = await description.inputValue()
+  expect(draft).toContain(text)
+  expect(await description.evaluate((el: HTMLTextAreaElement) => [el.selectionStart, el.selectionEnd])).toEqual([0, draft.length])
 })
