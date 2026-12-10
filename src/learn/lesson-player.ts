@@ -23,6 +23,9 @@ import { renderScene, type SceneCast, type ScenePlayer } from './scene'
 import { createGlossary, renderStoryLesson, type StoryAnswer } from './story'
 import { markingCards, renderScoreMarkings } from './score-markings'
 import { loadExcerpt, type LoadedExcerpt } from '../speed/find-the-place'
+import { loadVideoFeed, type VideoFeed } from '../video-feed/model'
+import type { PlayerHooks } from '../video-feed/play'
+import { answeredInLesson, renderVideoStep, type VideoStep } from './video-step'
 
 /** The content a lesson needs: the syllabus plus the records its exercises are made of (and reward lines, if any). */
 export type LessonContent = Pick<ContentBundle, 'tracks' | 'lessons' | 'vocab' | 'grammar' | 'conversations' | 'stories' | 'audio'> &
@@ -236,6 +239,11 @@ export interface LessonServices {
   now?: () => number
   /** Loads a score lesson's excerpt; defaults to fetching it from the content folder (with `base`). */
   loadExcerpt?: (score: ScoreExcerpt) => Promise<LoadedExcerpt>
+  /**
+   * Character videos (#136): `loadFeed` loads the published video posts, defaulting to
+   * `content/video-feed.json` (with `base`). With neither, a lesson's videos are left out.
+   */
+  videos?: { loadFeed?: () => Promise<VideoFeed>; playerOptions?: PlayerHooks }
 }
 
 export interface LessonPlayerOptions extends LessonServices {
@@ -329,6 +337,63 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
     return pictures.some((picture) => picture.image !== undefined)
   }
 
+  /**
+   * Character videos (#136), placed before or after the exercises. The feed is loaded when the
+   * lesson starts. Each answer is a listening-comprehension attempt (not a review) and counts
+   * towards the checkpoint. On an unfinished lesson, a video whose questions were already answered
+   * replays without them.
+   */
+  const lessonVideos = flow.kind === 'unavailable' ? [] : lesson.videos ?? []
+  const loadFeed = opts.videos?.loadFeed ?? (opts.base !== undefined ? () => loadVideoFeed(opts.base!) : undefined)
+  const videoFeed = lessonVideos.length > 0 && loadFeed ? loadFeed().catch(() => undefined) : undefined
+  let videoStep: VideoStep | undefined
+  stops.push(() => videoStep?.stop())
+  const runVideos = async (placement: 'before' | 'after', autofocus: boolean): Promise<void> => {
+    const refs = lessonVideos.filter((v) => v.placement === placement)
+    if (!refs.length || !videoFeed) return
+    const [feed, attempts, progress] = await Promise.all([
+      videoFeed,
+      repo.listAttempts().catch(() => []),
+      repo.getProgress(lesson.id).catch(() => undefined),
+    ])
+    const resuming = progress?.status !== 'completed'
+    for (const ref of refs) {
+      if (disposed) return new Promise(() => {})
+      const post = feed?.posts.find((p) => p.id === ref.postId)
+      await new Promise<void>((resolve) => {
+        videoStep = renderVideoStep({
+          root,
+          post,
+          base: opts.base ?? '',
+          answered: resuming && post !== undefined && answeredInLesson(post, attempts),
+          autofocus,
+          now,
+          playerOptions: opts.videos?.playerOptions,
+          onAnswer: (attempt) => {
+            answers.push(attempt)
+            cards.push({ cardId: attempt.itemId, correct: attempt.correct })
+            const saved = writes.then(() => repo.addAttempt(attempt))
+            writes = saved.catch((error: unknown) => console.warn('Could not save a lesson answer', error))
+            return saved.then(() => undefined)
+          },
+          onDone: resolve,
+        })
+        resolveShown()
+      })
+      autofocus = true
+    }
+    // Disposed mid-video: never go on.
+    if (disposed) return new Promise(() => {})
+  }
+  /** The exercises are done: any videos placed after them, then the checkpoint. */
+  const exercisesDone = async () => {
+    if (lessonVideos.some((v) => v.placement === 'after')) {
+      root.replaceChildren()
+      await runVideos('after', true).catch((error: unknown) => console.warn('Could not show a lesson video', error))
+    }
+    if (!disposed) await complete()
+  }
+
   // Scenes: the lesson's own, then (for a grammar lesson) the pattern's, before the exercises;
   // a conversation prompt's scene is shown by the conversation before that prompt.
   let resolveShown: () => void = () => {}
@@ -416,6 +481,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
         await playScene(scene, root, !first)
         first = false
       }
+      await runVideos('before', !first)
     }
     switch (flow.kind) {
       case 'vocab': {
@@ -432,7 +498,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           reactionSlot: reactions?.slot,
           onCard: (card) => reactions?.handle({ type: card.kind === 'intro' ? 'first-exposure' : 'item' }),
           onAnswer: (answer) => save(flashcardAttempt(answer, now())),
-          onComplete: () => void complete(),
+          onComplete: () => void exercisesDone(),
         })
         return
       }
@@ -442,7 +508,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           reactionSlot: reactions?.slot,
           onCard: () => reactions?.handle({ type: 'item' }),
           onAnswer: (answer) => save(variationAttempt(answer, now())),
-          onComplete: () => void complete(),
+          onComplete: () => void exercisesDone(),
         })
         return
       case 'conversation': {
@@ -460,7 +526,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           recorder: opts.recorder,
           playScene: (scene, card) => playScene(scene, card, true),
           onAnswer: (answer) => save(conversationAttempt(answer, now())),
-          onComplete: () => void complete(),
+          onComplete: () => void exercisesDone(),
         })
         return
       }
@@ -480,7 +546,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
               .then(() => repo.addAttempt(attempt))
               .catch((error: unknown) => console.warn('Could not save a lesson answer', error))
           },
-          onComplete: () => void complete(),
+          onComplete: () => void exercisesDone(),
         })
         return
       }
@@ -500,7 +566,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           repo,
           playAudio,
           now,
-          onDone: () => void complete(),
+          onDone: () => void exercisesDone(),
         })
         return
       }

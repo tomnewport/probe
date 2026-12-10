@@ -201,6 +201,17 @@ describe('content schema', () => {
     expect(check({ status: 'done' })).toEqual([expect.stringMatching(/^lessons\.1\.nativeCheck\.status:/)])
   })
 
+  it('places character videos on a lesson by post id, before or after its exercises, each post once (#136)', () => {
+    const videos = (v: unknown) => errorsFor((b) => Object.assign(b.lessons[1], { videos: v }))
+    expect(videos([{ postId: 'feed-pilot-01', placement: 'before' }, { postId: 'feed-post-04', placement: 'after' }])).toEqual([])
+    expect(videos([{ postId: 'feed-pilot-01', placement: 'during' }])).toEqual([expect.stringMatching(/^lessons\.1\.videos\.0\.placement:/)])
+    expect(videos([{ postId: 'feed-pilot-01', placement: 'after' }, { postId: 'feed-pilot-01', placement: 'before' }])).toEqual([
+      'lessons.1.videos: a post is in the lesson twice',
+    ])
+    expect(videos([{ postId: 'Feed Post', placement: 'after' }])).toEqual([expect.stringMatching(/^lessons\.1\.videos\.0\.postId:/)])
+    expect(videos([])).toEqual([expect.stringMatching(/^lessons\.1\.videos:/)])
+  })
+
   it('reads a bundle written before spoken lines existed as having none', () => {
     const { lines, ...older } = validBundle()
     expect(lines).toHaveLength(1)

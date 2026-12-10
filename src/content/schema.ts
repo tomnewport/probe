@@ -310,6 +310,17 @@ export const NativeCheck = z
     message: 'a checked lesson needs "by" and "date"',
   })
 
+/**
+ * A character video in a lesson (#136): a post from the video feed (`docs/feed/posts-*.json`), by
+ * its stable id, with its two comprehension questions. `before` plays it after the lesson's scene
+ * and before its exercises; `after` plays it once the exercises are done, before the checkpoint.
+ * The build fails if the post is unknown or has no published video.
+ */
+export const LessonVideo = z.strictObject({
+  postId: Id,
+  placement: z.enum(['before', 'after']),
+})
+
 /** A lesson: an ordered list of records of the kind its type names. */
 export const Lesson = z.strictObject({
   id: Id,
@@ -319,6 +330,12 @@ export const Lesson = z.strictObject({
   nativeCheck: NativeCheck.optional(),
   /** Shown before the lesson's exercises. */
   scene: Scene.optional(),
+  /** Character videos, in order within each placement. */
+  videos: z
+    .array(LessonVideo)
+    .min(1)
+    .refine((videos) => new Set(videos.map((v) => v.postId)).size === videos.length, { message: 'a post is in the lesson twice' })
+    .optional(),
 })
 
 /** A track (scenario or grammar strand): an ordered list of lessons. */
@@ -364,5 +381,6 @@ export type SpokenLine = z.infer<typeof SpokenLine>
 export type LessonType = z.infer<typeof LessonType>
 export type NativeCheck = z.infer<typeof NativeCheck>
 export type Lesson = z.infer<typeof Lesson>
+export type LessonVideo = z.infer<typeof LessonVideo>
 export type Track = z.infer<typeof Track>
 export type ContentBundle = z.infer<typeof ContentBundle>

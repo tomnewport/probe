@@ -170,7 +170,7 @@ export function renderVideoPost({
     } catch {
       if (stopped) return
       quizRoot.replaceChildren()
-      mediaStatus.textContent = 'Your progress couldn’t be saved. Reopen the feed to try again.'
+      mediaStatus.textContent = `Your progress couldn’t be saved. Reopen the ${mode.kind === 'lesson' ? 'lesson' : 'feed'} to try again.`
       onError?.()
     }
   }
