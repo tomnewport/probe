@@ -64,9 +64,10 @@ describe('cast mapping in the build', () => {
   it('maps the existing speakers to the cast and warns about the speakers who keep the fallback voice', () => {
     const { cast, warnings } = loadContentWithCast(fileURLToPath(new URL('../../content/bundle.json', import.meta.url)))
     expect(cast).toHaveLength(10)
-    // Speakers with no character sheet: the KBB (Ankommen) and the costume and make-up staff (Technik).
+    // Speakers with no character sheet: the KBB (Ankommen) and the costume and make-up staff (Technik)
+    // and the counter staff (Kantine).
     expect(warnings).toEqual(
-      ['KBB', 'Gewandmeisterin', 'Maskenbildner'].map((speaker) =>
+      ['KBB', 'Gewandmeisterin', 'Maskenbildner', 'Kantine'].map((speaker) =>
         expect.stringMatching(new RegExp(`^speaker "${speaker}" matches no cast alias and keeps the fallback voice`)),
       ),
     )

@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 
 /**
- * J19: catching my call on the tannoy (Speed drill). Spec: docs/journeys/j19-inspizient-calls.md.
+ * J21: catching my call on the tannoy (Speed drill). Spec: docs/journeys/j21-inspizient-calls.md.
  *
  * One test per journey step, run in order on one page. Speech synthesis is stubbed to record
  * each call and end it after half a second, so the test knows which call is playing; whether

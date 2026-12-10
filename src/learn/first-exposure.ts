@@ -23,6 +23,7 @@ export type AudioPlayer = ((word: { audioId?: string; text: string }) => Promise
 /** The parts of `speechSynthesis` used here, injectable for tests. */
 export interface SpeechLike {
   cancel(): void
+  getVoices?(): SpeechSynthesisVoice[]
   speak(utterance: SpeechSynthesisUtterance): void
 }
 
@@ -31,10 +32,15 @@ export interface SpeechLike {
  * Resolves when the speech ends (or fails); does nothing and resolves straight away where
  * speech synthesis is unavailable.
  */
-export function speakGerman(text: string, synth: SpeechLike | undefined = globalThis.speechSynthesis): Promise<void> {
+export function speakGerman(
+  text: string,
+  synth: SpeechLike | undefined = globalThis.speechSynthesis,
+  voice?: SpeechSynthesisVoice,
+): Promise<void> {
   if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return Promise.resolve()
   const utterance = new SpeechSynthesisUtterance(text)
-  utterance.lang = 'de-DE'
+  utterance.lang = voice?.lang ?? 'de-DE'
+  if (voice) utterance.voice = voice
   const ended = new Promise<void>((resolve) => {
     utterance.onend = () => resolve()
     utterance.onerror = () => resolve()
@@ -42,6 +48,29 @@ export function speakGerman(text: string, synth: SpeechLike | undefined = global
   synth.cancel()
   synth.speak(utterance)
   return ended
+}
+
+/** Cycles through the available German voices, keeping the same voice on a replay. */
+export function createPracticeSpeech(synth: SpeechLike | undefined = globalThis.speechSynthesis): (text: string) => Promise<void> {
+  let lastText: string | undefined
+  let lastVoice: SpeechSynthesisVoice | undefined
+
+  return (text) => {
+    // Voice lists can arrive after the first utterance or change while the app is open.
+    const online = globalThis.navigator?.onLine ?? true
+    const available = (synth?.getVoices?.() ?? []).filter(
+      (voice) => /^de(?:[-_]|$)/i.test(voice.lang) && (online || voice.localService),
+    )
+    const voices = [...new Map(available.map((voice) => [voice.voiceURI, voice])).values()]
+    const previous = voices.findIndex((voice) => voice.voiceURI === lastVoice?.voiceURI)
+    if (text !== lastText || (lastVoice && previous === -1)) {
+      lastVoice = voices[previous + 1] ?? voices[0]
+    } else if (previous !== -1) {
+      lastVoice = voices[previous]
+    }
+    lastText = text
+    return speakGerman(text, synth, lastVoice)
+  }
 }
 
 export interface AudioPlayerOptions {

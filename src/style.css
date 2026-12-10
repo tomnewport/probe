@@ -379,7 +379,8 @@ progress::-moz-progress-bar { background: var(--wine); border-radius: 999px; }
 .backup-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
 button:disabled,
 button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
-.visually-hidden {
+.visually-hidden,
+[data-screen='syllabus']:has(.syllabus-lesson-header) > h1 {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -424,6 +425,21 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   flex-shrink: 0;
 }
 .syllabus-up { display: inline-flex; align-items: center; min-height: 48px; }
+.app-header:has(~ main [data-screen='syllabus']:not([hidden]) .syllabus-lesson-header) {
+  border-bottom: 1px solid var(--line);
+}
+.syllabus-lesson-header {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  padding-bottom: 0.875rem;
+  margin-bottom: 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+.syllabus-lesson-header .syllabus-up { gap: 0.375rem; font-size: 0.9375rem; font-weight: 600; }
+.syllabus-lesson-header .syllabus-up span { font-size: 1.25em; }
+.syllabus-lesson-header h2 { margin: 0; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.2; }
+.syllabus-lesson-header p { margin: 0; color: var(--muted); font-size: 0.875rem; }
 
 /* Typed answer */
 .typed-answer { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
@@ -432,12 +448,13 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   font: inherit;
   font-weight: 700;
   min-height: 48px;
+  min-width: 0;
   flex: 1 1 12rem;
   padding: 0 0.75rem;
 }
 .typed-answer-german-keys, .german-key-hint { display: none; }
 @media (any-pointer: coarse) {
-  .typed-answer-german-keys {
+  .typed-answer-german-keys:not([hidden]) {
     display: flex;
     flex: 0 0 100%;
     flex-wrap: wrap;
@@ -459,17 +476,65 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 }
 .typed-answer-feedback { flex-basis: 100%; margin: 0; min-height: 1.5em; }
 /* Feedback colours; the words ("Correct", "Not quite. Answer: …") say it too. */
-.typed-answer[data-outcome='correct'] input { border-color: var(--green); }
+.typed-answer[data-outcome] label { color: var(--muted); font-size: 0.875rem; }
+.typed-answer[data-outcome] input { border-color: var(--line); color: var(--muted); font-weight: 400; }
+.typed-answer-feedback strong { display: block; color: var(--ink); font-size: 1.125rem; }
 .typed-answer[data-outcome='correct'] .typed-answer-feedback { color: var(--green); font-weight: 600; }
-.typed-answer[data-outcome='almost'] input { border-color: var(--gold-text); }
 .typed-answer[data-outcome='almost'] .typed-answer-feedback { color: var(--gold-text); }
-.typed-answer:is([data-outcome='wrong'], [data-outcome='revealed']) input { border-color: var(--red); }
 .typed-answer:is([data-outcome='wrong'], [data-outcome='revealed']) .typed-answer-feedback { color: var(--red); }
-.flashcards { display: flex; flex-direction: column; gap: 0.75rem; }
-.flashcards-progress, .flashcards-direction { margin: 0; color: var(--muted); }
+.flashcards { display: flex; flex-direction: column; gap: 0.5rem; }
+.flashcards-progress, .flashcards-direction { margin: 0; color: var(--muted); font-size: 0.875rem; }
 .flashcards-prompt { margin: 0; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; hyphens: auto; overflow-wrap: break-word; }
 .flashcards-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.flashcards-card .word-breakdown { hyphens: manual; }
+.word-info {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--wine);
+  border-radius: 0.75rem;
+  background: var(--soft);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.word-info h3 { margin: 0; font-size: 1.375rem; }
+.word-info p { margin: 0.5rem 0 0; }
+.word-info .word-info-fact { padding-top: 0.625rem; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+.word-info-disclosure > .word-info { margin-block: 0.25rem 0.5rem; }
+.word-info-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.word-info-button span {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+.word-info-button[aria-expanded='true'] span { background: var(--wine); color: var(--on-wine); }
 .flashcards-continue { align-self: flex-start; min-height: 48px; }
+@media (width < 48rem) {
+  .flashcards-continue {
+    /* Clear the fixed tab bar, including its link padding and top border. */
+    scroll-margin-bottom: calc(var(--tab-bar-height) + 0.5rem + 1px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 40rem) {
+  .flashcards-continue { align-self: stretch; width: 100%; }
+}
 .flashcards-listen { align-self: flex-start; min-height: 48px; }
 .pattern-title { margin: 0; font-size: 1.25rem; }
 .pattern-examples ul { margin: 0 0 0.75rem; padding-left: 1.25rem; }
@@ -796,7 +861,7 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .phrasebook-actions button { min-height: 48px; padding: 0.25rem 0.75rem; }
 /* One width for "Add to review" and "In review", so the column doesn't jump when it changes. */
 .phrasebook-add { width: 8.5rem; }
-/* Word breakdown (#138): each part of a compound has its own thick underline, stopping short of
+/* Word breakdown (#138): each part of a compound has its own underline, stopping short of
    the next part so the parts read as separate; tapping a part shows its English in a tooltip. */
 /* A compound stays on one line, so it never breaks between parts with no hyphen and reads as two
    words, with a tooltip covering the next part. Its text column is at least as wide as the word,
@@ -805,6 +870,9 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
    scroll sideways. Scoped to the Phrasebook: elsewhere (e.g. the score marking card) a long
    compound may still wrap between parts rather than overflow its card. */
 .phrasebook-entries li { container-type: inline-size; }
+@container (max-width: 28rem) {
+  .phrasebook-text:has(.word-info-button[aria-expanded='true']) { flex-basis: 100%; }
+}
 .phrasebook-entries .word-breakdown { white-space: nowrap; }
 .phrasebook-text:has(.word-breakdown) { min-width: min-content; }
 @container (max-width: 14em) {
@@ -814,17 +882,18 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 /* inline-block, so the tooltip opens below the part's underline rather than over it. */
 .word-part-wrap { position: relative; display: inline-block; }
 .word-part {
-  min-height: 0; padding: 0 0 0.25rem; border: 0; border-radius: 0; background: none;
+  min-height: 0; padding: 0 0 0.3em; border: 0; border-radius: 0; background: none;
   color: inherit; font: inherit; font-weight: inherit; cursor: pointer;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat; background-position: left bottom; background-size: calc(100% - 3px) 3px;
+  background-image: linear-gradient(var(--muted), var(--muted));
+  background-repeat: no-repeat; background-position: left bottom; background-size: calc(100% - 4px) 1px;
 }
-.word-part-wrap:last-child .word-part { background-size: 100% 3px; }
-.word-part[aria-expanded="true"] { color: var(--wine); }
+.word-part-wrap:last-child .word-part { background-size: 100% 1px; }
+.word-part[aria-expanded="true"] { background-image: linear-gradient(var(--wine), var(--wine)); }
 .word-part-tip {
-  position: absolute; left: 0; top: calc(100% + 0.25rem); z-index: 5;
-  width: max-content; max-width: 14rem; padding: 0.25rem 0.5rem; border-radius: 0.375rem;
-  background: var(--wine); color: var(--on-wine);
+  position: absolute; inset-inline-start: 0; top: calc(100% + 0.375rem); z-index: 5;
+  width: max-content; max-width: 14rem; padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line); border-radius: 0.375rem;
+  background: var(--soft); color: var(--ink);
   font-family: var(--font-sans); font-size: 0.875rem; font-weight: 400; line-height: 1.3;
   white-space: normal;
 }

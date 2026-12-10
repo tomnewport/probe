@@ -54,6 +54,7 @@ export interface TypedAnswer {
   root: HTMLElement
   input: HTMLInputElement
   dontKnow: HTMLButtonElement
+  feedback: HTMLElement
 }
 
 const GERMAN_KEYS = ['ä', 'ö', 'ü', 'ß']
@@ -152,8 +153,14 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   const finish = (outcome: TypedAnswerResult['outcome'], answer: string) => {
     done = true
     input.readOnly = true
-    dontKnow.setAttribute('aria-disabled', 'true')
-    for (const { key } of keys) key.disabled = true
+    if (document.activeElement === dontKnow) {
+      feedback.tabIndex = -1
+      feedback.focus()
+    }
+    dontKnow.hidden = true
+    shortcuts.hidden = true
+    label.textContent = 'Your answer'
+    if (!input.value.trim()) input.hidden = label.hidden = true
     root.dataset.outcome = outcome
     opts.onResult({ outcome, input: input.value, answer, responseMs: now() - started })
   }
@@ -206,5 +213,5 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     finish('revealed', answer)
   })
 
-  return { root, input, dontKnow }
+  return { root, input, dontKnow, feedback }
 }

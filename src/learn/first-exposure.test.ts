@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it, vi } from 'vitest'
 import type { AudioClip } from '../content/schema'
-import { createAudioPlayer, isClipAvailable, renderMultipleChoice, speakGerman, type SpeechLike } from './first-exposure'
+import { createAudioPlayer, createPracticeSpeech, isClipAvailable, renderMultipleChoice, speakGerman, type SpeechLike } from './first-exposure'
 
 const clip: AudioClip = { id: 'audio.vocab.pfoertner', file: 'audio/vocab/pfoertner.mp3', source: 'tts' }
 
@@ -379,6 +379,60 @@ describe('speakGerman', () => {
 
   it('does nothing without speech synthesis', () => {
     expect(() => speakGerman('der Pförtner', undefined)).not.toThrow()
+  })
+})
+
+describe('createPracticeSpeech', () => {
+  it('cycles through distinct German voices, keeps replays stable, and skips online voices offline', async () => {
+    const voice = (name: string, lang: string, localService: boolean): SpeechSynthesisVoice => ({
+      name, lang, localService, default: false, voiceURI: name,
+    })
+    const german = voice('German', 'de-DE', true)
+    const austrian = voice('Austrian German', 'de-AT', false)
+    const english = voice('English', 'en-DE', true)
+    const voices = [english, german, german, austrian]
+    const said: [string, string | undefined][] = []
+    const synth: SpeechLike = {
+      cancel() {},
+      getVoices: () => voices,
+      speak(utterance) {
+        said.push([utterance.lang, utterance.voice?.name])
+        const finish = utterance.onend as () => void
+        finish()
+      },
+    }
+    vi.stubGlobal('SpeechSynthesisUtterance', class {})
+    const connection = { onLine: true }
+    vi.stubGlobal('navigator', connection)
+    try {
+      const speak = createPracticeSpeech(synth)
+      await speak('Guten Morgen.')
+      await speak('Guten Morgen.')
+      await speak('Die Probe beginnt.')
+      await speak('Bis später.')
+      await speak('Danke.')
+      connection.onLine = false
+      await speak('Danke.')
+      voices.length = 0
+      await speak('Auf Wiedersehen.')
+      voices.push(german, austrian)
+      connection.onLine = true
+      await speak('Auf Wiedersehen.')
+      await speak('Bis morgen.')
+      expect(said).toEqual([
+        ['de-DE', german.name],
+        ['de-DE', german.name],
+        ['de-AT', austrian.name],
+        ['de-DE', german.name],
+        ['de-AT', austrian.name],
+        ['de-DE', german.name],
+        ['de-DE', undefined],
+        ['de-DE', undefined],
+        ['de-DE', german.name],
+      ])
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
 

@@ -4,7 +4,7 @@
  * mounted at `#/speed/<drill id>`, the same route shape as the minigames.
  */
 import type { ContentBundle, VocabItem } from '../content/schema'
-import { createAudioPlayer, type PlayAudio } from '../learn/first-exposure'
+import { createAudioPlayer, createPracticeSpeech, type PlayAudio } from '../learn/first-exposure'
 import type { LearnerRepository } from '../learner/repository'
 import { keepInAudioCache } from '../offline/audio-packs'
 import { LISTENING_DRILL_ANSWERS } from '../today/goals'
@@ -93,7 +93,12 @@ export const listeningDrill: SpeedDrill = {
     const items = shuffle(pool, ctx.random).slice(0, LISTENING_DRILL_PHRASES)
     const player = ctx.playAudio
       ? null
-      : createAudioPlayer({ clips: ctx.content.audio, base: ctx.base, onPlayed: (url) => void keepInAudioCache(url) })
+      : createAudioPlayer({
+          clips: ctx.content.audio,
+          base: ctx.base,
+          speak: createPracticeSpeech(),
+          onPlayed: (url) => void keepInAudioCache(url),
+        })
     const drill = renderListeningDrill(ctx.root, {
       items,
       distractors: pool,
