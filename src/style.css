@@ -522,6 +522,12 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 }
 .word-info-button[aria-expanded='true'] span { background: var(--wine); color: var(--on-wine); }
 .flashcards-continue { align-self: flex-start; min-height: 48px; }
+@media (width < 48rem) {
+  .flashcards-continue {
+    /* Clear the fixed tab bar, including its link padding and top border. */
+    scroll-margin-bottom: calc(var(--tab-bar-height) + 0.5rem + 1px + env(safe-area-inset-bottom));
+  }
+}
 @media (max-width: 40rem) {
   .flashcards-continue { align-self: stretch; width: 100%; }
 }

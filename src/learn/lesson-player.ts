@@ -17,7 +17,7 @@ import { lessonMood, pickRewardLine, renderReward, sceneCharacters, type RewardS
 import { loadModulePictures, renderModulePictures } from '../progress/module-pictures'
 import { createGrammarChecker } from './grammar-check'
 import { createPromptPlayer, renderConversation, type ConversationAnswer, type PlayPrompt, type Recorder } from './conversation'
-import { createAudioPlayer, speakGerman, type AudioPlayer, type PlayAudio } from './first-exposure'
+import { createAudioPlayer, createPracticeSpeech, speakGerman, type AudioPlayer, type PlayAudio } from './first-exposure'
 import { renderFlashcardLesson, seenItemIds, type FlashcardAnswer } from './flashcards'
 import { renderPatternLesson, type VariationAnswer } from './pattern-variation'
 import { renderScene, type SceneCast, type ScenePlayer } from './scene'
@@ -534,7 +534,9 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
         return
       }
       case 'story': {
-        const playStory = opts.playPrompt ?? (opts.base !== undefined ? createPromptPlayer({ clips: content.audio, base: opts.base }) : undefined)
+        const playStory = opts.playPrompt ?? (opts.base !== undefined
+          ? createPromptPlayer({ clips: content.audio, base: opts.base, speak: createPracticeSpeech() })
+          : undefined)
         stops.push(() => playStory?.stop?.())
         renderStoryLesson(root, {
           stories: flow.stories,
