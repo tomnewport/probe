@@ -123,11 +123,14 @@ test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, w
   const box = (await reward.boundingBox())!
   expect(box.width / box.height).toBeCloseTo(16 / 9, 1)
   await expect(checkpoint.getByRole('region', { name: 'Today’s goal' })).toBeVisible()
-  await expect(checkpoint.getByRole('link', { name: 'Start: Signing in' })).toBeVisible()
+  // #175: the goal's button opens the next lesson (it is a lessons day), directly under the goal.
+  const goalNext = checkpoint.getByRole('region', { name: 'Today’s goal' }).getByRole('link', { name: 'Start lesson: Signing in' })
+  await expect(goalNext).toBeVisible()
+  await expect(checkpoint.getByRole('link', { name: /Signing in$/ })).toHaveCount(1)
 })
 
 test('5. #133 The next lesson starts, and Today and the Syllabus count the finished one', async () => {
-  await main().getByRole('link', { name: 'Start: Signing in' }).click()
+  await main().getByRole('link', { name: 'Start lesson: Signing in' }).click()
   await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.gespraech$/)
   await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
 

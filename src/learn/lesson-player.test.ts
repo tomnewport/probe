@@ -237,7 +237,8 @@ describe('playLesson', () => {
     expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('5 of 6')
     expect(root.querySelector('.checkpoint-goal-summary')?.textContent).toMatch(/done|Goal reached/)
     expect(root.querySelector('.checkpoint-next-lesson')?.textContent).toBe('Next')
-    expect(root.querySelector<HTMLAnchorElement>('.checkpoint-action')?.getAttribute('href')).toBe('#/syllabus/t.next')
+    // One way into the next lesson: the goal's button (#175) when it opens it, else the Next lesson link.
+    expect(root.querySelectorAll('.checkpoint a[href="#/syllabus/t.next"]')).toHaveLength(1)
     expect(rewards.chord).toHaveBeenCalledOnce()
   })
 
@@ -589,7 +590,7 @@ describe('playLesson', () => {
       expect(media.resolve).toHaveBeenCalledWith(TRIUMPHANT)
       expect(media.played).toHaveBeenCalledWith(TRIUMPHANT)
       // The rest of the checkpoint is there regardless.
-      expect(root.querySelector('.checkpoint-action')).not.toBeNull()
+      expect(root.querySelector('.checkpoint a[href="#/syllabus/t.next"]')).not.toBeNull()
       expect(document.activeElement).toBe(root.querySelector('.checkpoint h2'))
       // A line by one of the scene's characters (Karl or Maestra Vera): Karl's.
       expect(rewards.line).toHaveBeenCalledWith({ audioId: undefined, text: 'Na bitte!' })

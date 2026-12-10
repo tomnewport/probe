@@ -48,6 +48,11 @@ export interface GoalInputs {
 export interface TodayPlan {
   /** Null when every lesson in the course is completed. */
   nextLesson: NextLesson | null
+  /**
+   * The lesson that counts towards today's main goal: for a module goal, the next
+   * playable lesson in that track; otherwise `nextLesson`. Null when there is none.
+   */
+  goalLesson: NextLesson | null
   /** Reviews due now. */
   reviewsDue: number
   goal: TodayGoal
@@ -80,16 +85,16 @@ export function planToday(
   { dailyMinutes = DEFAULT_DAILY_MINUTES, listeningAnswersToday = 0 }: GoalInputs = {},
 ): TodayPlan {
   const summary = summariseSyllabus(content, progress)
-  let nextLesson: NextLesson | null = null
-  search: for (const t of summary.tracks) {
-    for (const { lesson, status, playable } of t.lessons) {
-      // A lesson with no player could never be completed, so it would block the course: skip it.
-      if (status !== 'completed' && playable) {
-        nextLesson = { track: t.track, lesson, status }
-        break search
+  const firstOpen = (tracks: readonly TrackSummary[]): NextLesson | null => {
+    for (const t of tracks) {
+      for (const { lesson, status, playable } of t.lessons) {
+        // A lesson with no player could never be completed, so it would block the course: skip it.
+        if (status !== 'completed' && playable) return { track: t.track, lesson, status }
       }
     }
+    return null
   }
+  const nextLesson = firstOpen(summary.tracks)
 
   const from = startOfDay(now)
   const to = endOfDay(now)
@@ -97,8 +102,11 @@ export function planToday(
   const mainDone = goalDone(main, content, completedBetween(progress, from, to), listeningAnswersToday)
   const tomorrow = goalForDay(content, completedBefore(progress, to), dailyMinutes, to)
   const reviewsCleared = reviewsDue === 0
+  const goalLesson =
+    main.kind === 'module' ? firstOpen(summary.tracks.filter((t) => t.track.id === main.track?.id)) : nextLesson
   return {
     nextLesson,
+    goalLesson,
     reviewsDue,
     goal: {
       main,

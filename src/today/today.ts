@@ -13,6 +13,7 @@ import { goalLabel, listeningAnswers, readDailyMinutes } from './goals'
 import { RETRO_DAYS, addDays, dayLabel, planDays, planText, retroText, type DayEntry } from './days'
 import { endOfDay, planToday, startOfDay, type TodayPlan } from './plan'
 import { cardFront, handle, type CardKind } from './fronts'
+import { goalAction, goalActionView } from './next-action'
 import { fillPostCard, postMedia, type PostCastMember, type PostFigure } from './post'
 import { createVideoCard, type VideoCardOptions } from './video-card'
 
@@ -56,7 +57,8 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 /**
  * The Today screen (#160): a compact strip with progress on today's rotating goal (sized to the
- * daily minutes setting, with tomorrow's goal underneath), then a feed of post-style cards (the
+ * daily minutes setting), a button for the next unfinished part of it (#175, see
+ * `./next-action.ts`) and tomorrow's goal underneath, then a feed of post-style cards (the
  * WAI-ARIA feed pattern): the next Learn lesson, today's video (#161, see `./video-card.ts`), the reviews due, a Speed drill, a bonus game once
  * the goal is reached, and last the 5-day plan (see `./days.ts`). Each card is fronted by a cast
  * character (see `./fronts.ts`): a header with their avatar, handle and the card's context, a
@@ -162,7 +164,8 @@ export function mountToday({
     return list
   }
 
-  const goalView = ({ goal }: TodayPlan) => {
+  const goalView = (plan: TodayPlan) => {
+    const { goal } = plan
     const progress = el('progress')
     // The figures are in the text; the bar is decoration.
     progress.max = goal.total
@@ -185,7 +188,11 @@ export function mountToday({
     const h2 = el('h2', 'Today’s goal')
     h2.id = 'today-goal-title'
     strip.setAttribute('aria-labelledby', h2.id)
-    strip.append(h2, summary, progress, list, tomorrow)
+    strip.append(h2, summary, progress, list)
+    // #175: what to do next for the goal, directly under it, so the learner needn't hunt the feed.
+    const action = goalAction(plan)
+    if (action) strip.append(goalActionView(doc, action, 'today-goal-next'))
+    strip.append(tomorrow)
     return strip
   }
 

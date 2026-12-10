@@ -134,6 +134,7 @@ button,
 /* Primary button: solid wine, white bold text. */
 .today-action,
 .checkpoint-action,
+.goal-next-action,
 .minigame-play,
 .flashcards-continue,
 .pattern-start,
@@ -146,7 +147,7 @@ button,
   color: var(--on-wine);
   font-weight: 700;
 }
-:is(.today-action, .checkpoint-action, .minigame-play, .flashcards-continue, .pattern-start,
+:is(.today-action, .checkpoint-action, .goal-next-action, .minigame-play, .flashcards-continue, .pattern-start,
   .listening-drill-continue, .place-drill-continue, .conversation-send, .scene-next):hover {
   background: var(--wine2);
   border-color: var(--wine2);
@@ -556,6 +557,18 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .today-goal-parts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.125rem 0; }
 .today-part-status { font-size: 0.875rem; }
 .today-done .today-part-status { font-weight: 700; color: var(--green); }
+/* #175: the next part of the goal, a full-width primary button directly under the goal. */
+.goal-next { margin-top: 0.5rem; }
+.goal-next .goal-next-note { margin: 0 0 0.375rem; font-size: 0.9375rem; font-weight: 600; }
+.goal-next-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 0.625rem;
+  text-decoration: none;
+}
 
 .today-feed { display: grid; gap: 1.5rem; }
 .today-post { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; scroll-margin-top: 1rem; }
@@ -812,6 +825,8 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .checkpoint-goal progress { display: block; width: 100%; height: 0.5rem; }
 .checkpoint-goal-summary, .checkpoint-next-lesson { font-weight: 600; }
 .checkpoint-next-detail { font-size: 0.875rem; color: var(--muted); }
+.checkpoint-action.checkpoint-action-secondary { background: var(--card); color: var(--wine); font-weight: 600; }
+.checkpoint-action.checkpoint-action-secondary:hover { background: var(--soft); border-color: var(--wine); }
 .checkpoint-action {
   display: flex;
   align-items: center;

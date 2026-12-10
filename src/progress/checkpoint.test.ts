@@ -200,10 +200,33 @@ describe('renderCheckpoint', () => {
     expect([bar.value, bar.max]).toEqual([1, 4])
     expect(root.querySelector('.checkpoint-next-lesson')?.textContent).toBe('Meeting the director')
     expect(root.querySelector('.checkpoint-next-detail')?.textContent).toBe('Ankommen · Conversation')
-    const action = root.querySelector<HTMLAnchorElement>('.checkpoint-action')!
+    // #175: the goal's button, directly under the goal, opens the next lesson; the Next lesson
+    // section doesn't repeat the link.
+    const goalNext = root.querySelector('.checkpoint-goal .goal-next')!
+    expect(goalNext.querySelector('.goal-next-note')?.textContent).toBe('2 lessons left, then 2 reviews.')
+    const action = goalNext.querySelector<HTMLAnchorElement>('.goal-next-action')!
     expect(action.getAttribute('href')).toBe('#/syllabus/a.2')
-    expect(action.textContent).toBe('Start')
-    expect(action.getAttribute('aria-label')).toBe('Start: Meeting the director')
+    expect(action.textContent).toBe('Start lesson')
+    expect(action.getAttribute('aria-label')).toBe('Start lesson: Meeting the director')
+    expect(root.querySelector('.checkpoint-action')).toBeNull()
+  })
+
+  it('offers the reviews under the goal when the lessons are done but reviews are due (#175)', () => {
+    // The reported case: the lesson target met, the goal still short of done because of the reviews.
+    const data = buildCheckpoint(content, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 5, attempts, NOON, { dailyMinutes: 5 })
+    const { root } = render(data)
+    expect(root.querySelector('.checkpoint-goal-summary')?.textContent).toBe('1 of 2 done')
+    expect(root.querySelector('.checkpoint-goal .goal-next-note')?.textContent).toBe('Reviews are the last step: 5 reviews due.')
+    const action = root.querySelector<HTMLAnchorElement>('.checkpoint-goal .goal-next-action')!
+    expect([action.textContent, action.getAttribute('href'), action.getAttribute('aria-label')]).toEqual([
+      'Start reviews',
+      '#/reviews',
+      'Start reviews: 5 reviews due',
+    ])
+    // The next lesson keeps its own link, secondary to the goal's button.
+    const next = root.querySelector<HTMLAnchorElement>('.checkpoint-next .checkpoint-action')!
+    expect(next.getAttribute('href')).toBe('#/syllabus/a.2')
+    expect(next.classList.contains('checkpoint-action-secondary')).toBe(true)
   })
 
   it('says when the goal is reached and the course is done', () => {
@@ -212,6 +235,7 @@ describe('renderCheckpoint', () => {
     expect(root.querySelector('.checkpoint-goal-summary')?.textContent).toBe('Goal reached')
     expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('–')
     expect(root.querySelector('.checkpoint-action')).toBeNull()
+    expect(root.querySelector('.goal-next')).toBeNull()
     expect(root.querySelector('.checkpoint-next')?.textContent).toContain('You’ve done every lesson in the course.')
   })
 

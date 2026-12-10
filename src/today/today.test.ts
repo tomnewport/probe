@@ -85,7 +85,7 @@ const root = () => document.getElementById('today')!
 const text = (el: Element) => el.textContent?.replace(/\s+/g, ' ').trim()
 // A card's text, one part per block (heading, paragraph, list item, action), space separated.
 const blocks = (el: Element): string[] =>
-  el.tagName === 'UL' ? [...el.children].flatMap(blocks) : [text(el) ?? ''].filter((t) => t !== '')
+  el.tagName === 'UL' || el.classList.contains('goal-next') ? [...el.children].flatMap(blocks) : [text(el) ?? ''].filter((t) => t !== '')
 // The goal strip's text, or a post card's: its title, caption and actions (not its header's handle or badge).
 const post = (id: string) => document.getElementById(`today-${id}-title`)!.closest('article')!
 const cardText = (id: string) =>
@@ -146,7 +146,7 @@ describe('Today screen', () => {
     await settle()
     expect(titles()).toEqual(['Today’s goal', 'Learn', 'Reviews', 'Speed drill', '5-day plan'])
     expect(cardText('goal')).toBe(
-      'Today’s goal 1 of 8 done Learn 7 lessons 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
+      'Today’s goal 1 of 8 done Learn 7 lessons 0 of 7 Clear due reviews Done 7 lessons left. Start lesson Tomorrow: Do 10 listening drills',
     )
     expect(cardText('learn')).toBe('Learn At the stage door Ankommen · Vocabulary Start')
     // With random 0.75, the second of the two drills.
@@ -234,6 +234,64 @@ describe('Today screen', () => {
       'Today’s goal Goal reached Learn 1 lesson Done Clear due reviews Done Tomorrow: Do 1 listening drill',
     )
     expect(cardText('learn')).toBe('Learn Signing in Ankommen · Conversation Start')
+  })
+
+  describe('the button under the goal (#175)', () => {
+    const goalNext = () => document.querySelector<HTMLAnchorElement>('#today .today-goal .goal-next-action')
+    const show = async () => {
+      click(tab('Progress'))
+      await settle()
+      click(tab('Today'))
+      await settle()
+    }
+
+    it('starts the reviews in one tap when the lessons are done but reviews are due, with the count', async () => {
+      // The reported case: the lesson target is met, so only the reviews remain.
+      const { repo } = mount(new MemoryRepo([DONE_TODAY], [NOW - 3, NOW - 2, NOW - 1]).minutes(5))
+      await settle()
+      expect(cardText('goal')).toBe(
+        'Today’s goal 1 of 2 done Learn 1 lesson Done Clear due reviews Not yet Reviews are the last step: 3 reviews due. Start reviews Tomorrow: Do 1 listening drill',
+      )
+      const link = goalNext()!
+      expect(link.getAttribute('href')).toBe('#/reviews')
+      expect(link.getAttribute('aria-label')).toBe('Start reviews: 3 reviews due')
+      // Directly under the goal, before tomorrow's line and above the feed.
+      expect(link.closest('.goal-next')!.nextElementSibling?.className).toBe('today-goal-tomorrow')
+
+      // A batch leaves some due: the button stays, with the new count.
+      repo.reviews = repo.reviews.slice(0, 1)
+      await show()
+      expect(goalNext()!.getAttribute('aria-label')).toBe('Start reviews: 1 review due')
+      // All cleared: the goal is reached and the button is gone.
+      repo.reviews = []
+      await show()
+      expect(cardText('goal')).toContain('Goal reached')
+      expect(goalNext()).toBeNull()
+    })
+
+    it('opens the next unfinished part first, and moves on as each is done', async () => {
+      const { repo } = mount(new MemoryRepo([], [NOW - 1]).minutes(5))
+      await settle()
+      expect(cardText('goal')).toContain('1 lesson left, then 1 review. Start lesson')
+      expect(goalNext()!.getAttribute('href')).toBe('#/syllabus/ankommen.pfoertner.vocab')
+      expect(goalNext()!.getAttribute('aria-label')).toBe('Start lesson: At the stage door')
+      // A lesson part-way through is continued.
+      await repo.putProgress({ id: 'ankommen.pfoertner.vocab', status: 'started' })
+      await show()
+      expect(goalNext()!.textContent).toBe('Continue lesson')
+      // The lesson done: the reviews are next.
+      await repo.putProgress({ ...DONE_TODAY })
+      await show()
+      expect(goalNext()!.textContent).toBe('Start reviews')
+    })
+
+    it('starts the listening drill on a listening day', async () => {
+      mount(new MemoryRepo().minutes(5), { now: () => NOW + DAY })
+      await settle()
+      expect(cardText('goal')).toContain('1 listening drill left. Start listening drill')
+      expect(goalNext()!.getAttribute('href')).toBe('#/speed/listening')
+      expect(goalNext()!.hasAttribute('aria-label')).toBe(false)
+    })
   })
 
   it('offers a random bonus game once the goal is reached, and keeps it for the day', async () => {
@@ -369,7 +427,7 @@ describe('Today screen', () => {
     mount(new MemoryRepo([{ id: 'ankommen.pfoertner.vocab', status: 'completed', completedAt: NOW - DAY }]))
     await settle()
     expect(cardText('goal')).toBe(
-      'Today’s goal 1 of 8 done Finish Ankommen 0 of 7 Clear due reviews Done Tomorrow: Do 10 listening drills',
+      'Today’s goal 1 of 8 done Finish Ankommen 0 of 7 Clear due reviews Done 7 lessons left. Start lesson Tomorrow: Do 10 listening drills',
     )
   })
 
@@ -388,7 +446,7 @@ describe('Today screen', () => {
     await settle()
     // 25 answers today make 2 whole drills; yesterday's don't count.
     expect(cardText('goal')).toBe(
-      'Today’s goal 3 of 11 done Do 10 listening drills 2 of 10 Clear due reviews Done Tomorrow: Learn 7 lessons',
+      'Today’s goal 3 of 11 done Do 10 listening drills 2 of 10 Clear due reviews Done 8 listening drills left. Start listening drill Tomorrow: Learn 7 lessons',
     )
   })
 
@@ -452,7 +510,7 @@ describe('Today screen', () => {
     setVisibility('visible')
     await settle()
     expect(cardText('goal')).toBe(
-      'Today’s goal 0 of 2 done Do 1 listening drill Not yet Clear due reviews Not yet Tomorrow: Learn 1 lesson',
+      'Today’s goal 0 of 2 done Do 1 listening drill Not yet Clear due reviews Not yet 1 listening drill left, then 1 review. Start listening drill Tomorrow: Learn 1 lesson',
     )
     expect(cardText('reviews')).toBe('Reviews 1 review due Start')
   })
