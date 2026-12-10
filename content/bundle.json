@@ -2461,13 +2461,10 @@
     {
       "id": "phrase.welche-seite",
       "de": "Auf welcher Seite",
-      "en": ["Which page", "On which page"],
+      "en": ["On which page"],
       "alternatives": {
         "en": [
-          "What page"
-        ],
-        "de": [
-          "Welche Seite ist es"
+          "On what page"
         ]
       },
       "partOfSpeech": "phrase"
