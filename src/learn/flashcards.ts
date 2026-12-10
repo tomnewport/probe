@@ -12,6 +12,8 @@ import { germanForm } from './german-form'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from './first-exposure'
 import type { VariationCard } from './pattern-variation'
 import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
+import { normaliseAnswer } from './grading'
+import { sharesVocabAnswer, uniqueAnswers, vocabAnswers } from './vocab-answers'
 
 export type Direction = 'de-en' | 'en-de'
 
@@ -51,7 +53,7 @@ export function buildCards(items: readonly VocabItem[]): Flashcard[] {
       itemId: item.id,
       direction: 'de-en',
       prompt: germanForm(item),
-      accepted: item.en,
+      accepted: vocabAnswers(item, 'en'),
       promptLang: 'de',
       answerLang: 'en',
     }),
@@ -63,7 +65,7 @@ export function buildCards(items: readonly VocabItem[]): Flashcard[] {
       itemId: item.id,
       direction: 'en-de',
       prompt: item.en[0],
-      accepted: [germanForm(item)],
+      accepted: vocabAnswers(item, 'de'),
       promptLang: 'en',
       answerLang: 'de',
     }),
@@ -135,17 +137,21 @@ export interface IntroOptions {
 
 /**
  * One first-exposure card per item. Wrong options are other items' first English meanings,
- * taken from the lesson first and then from `distractors`, never one of the item's own
- * meanings; up to `INTRO_OPTIONS` options in all, in random order.
+ * taken from the lesson first and then from `distractors`, excluding items that share an
+ * accepted answer in either language; up to `INTRO_OPTIONS` options in all, in random order.
  */
 export function buildIntroCards(items: readonly VocabItem[], opts: IntroOptions = {}): IntroCard[] {
   const random = opts.random ?? Math.random
-  const lesson = [...new Set((opts.lessonItems ?? items).map((i) => i.en[0]))]
-  const pool = [...new Set((opts.distractors ?? []).map((i) => i.en[0]))]
+  const lesson = opts.lessonItems ?? items
+  const pool = opts.distractors ?? []
   return items.map((item) => {
-    const own = new Set(item.en)
-    const lessonWrong = shuffle(lesson.filter((m) => !own.has(m)), random)
-    const poolWrong = shuffle(pool.filter((m) => !own.has(m) && !lessonWrong.includes(m)), random)
+    const eligible = (other: VocabItem) => other.id !== item.id && !sharesVocabAnswer(item, other)
+    const lessonWrong = shuffle(uniqueAnswers(lesson.filter(eligible).map((other) => other.en[0])), random)
+    const used = new Set(lessonWrong.map(normaliseAnswer))
+    const poolWrong = shuffle(
+      uniqueAnswers(pool.filter(eligible).map((other) => other.en[0])).filter((meaning) => !used.has(normaliseAnswer(meaning))),
+      random,
+    )
     const wrong = [...lessonWrong, ...poolWrong].slice(0, INTRO_OPTIONS - 1)
     return {
       kind: 'intro',

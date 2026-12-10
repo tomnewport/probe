@@ -8,6 +8,7 @@ import type { ContentBundle } from '../content/schema'
 import { openLearnerRepository } from '../learner/idb'
 import type { LearnerRepository } from '../learner/repository'
 import { DAY_MS } from '../learner/scheduler'
+import { buildCards } from '../learn/flashcards'
 import { pickReviewCards, REVIEW_SESSION_CAP, reviewCard, startReviewSession } from './session'
 
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
@@ -54,6 +55,19 @@ describe('reviewCard', () => {
     expect(reviewCard('vocab.missing:de-en', bundle)).toBeUndefined()
     expect(reviewCard(`${pattern.id}:missing`, bundle)).toBeUndefined()
     expect(reviewCard('vocab.pfoertner:intro', bundle)).toBeUndefined()
+  })
+
+  it('uses the same accepted phrase alternatives and canonical prompts as lesson cards', () => {
+    const phrase: ContentBundle['vocab'][number] = {
+      id: 'phrase.wait',
+      de: 'Warten Sie bitte',
+      en: ['Please wait', 'Wait here'],
+      partOfSpeech: 'phrase',
+      alternatives: { en: ['Hold on please'], de: ['Bitte warten Sie'] },
+    }
+    const content = { ...bundle, vocab: [phrase] }
+    for (const card of buildCards([phrase])) expect(reviewCard(card.id, content)).toEqual(card)
+    expect(reviewCard(`${phrase.id}:en-de`, content)).toMatchObject({ prompt: 'Please wait', accepted: ['Warten Sie bitte', 'Bitte warten Sie'] })
   })
 })
 
@@ -178,6 +192,29 @@ describe('startReviewSession', () => {
       [`${pattern.id}:${variation.id}`, 'pattern-variation', true, variation.answers[0].replace(/[.!?]$/, '')],
       [node.id, 'conversation', false, 'Ich habe Probe.'],
       [node.id, 'conversation', true, 'Ich habe Probe.'],
+    ])
+    expect(await repo.listDueReviews(NOW)).toEqual([])
+  })
+
+  it('accepts both languages of phrase alternatives in scheduled reviews', async () => {
+    const phrase: ContentBundle['vocab'][number] = {
+      id: 'phrase.wait',
+      de: 'Warten Sie bitte',
+      en: ['Please wait'],
+      partOfSpeech: 'phrase',
+      alternatives: { en: ['Hold on please'], de: ['Bitte warten Sie'] },
+    }
+    await schedule(`${phrase.id}:de-en`, 2 * DAY_MS)
+    await schedule(`${phrase.id}:en-de`, DAY_MS)
+    const session = await startReviewSession({ root, content: { ...bundle, vocab: [phrase] }, repo, now: () => NOW })
+    expect(prompt()).toBe('Warten Sie bitte')
+    type('Hold on please')
+    expect(prompt()).toBe('Please wait')
+    type('Bitte warten Sie')
+    await expect(session.finished).resolves.toEqual({ reviewed: 2 })
+    expect((await repo.listAttempts()).map((attempt) => [attempt.answer, attempt.correct])).toEqual([
+      ['Hold on please', true],
+      ['Bitte warten Sie', true],
     ])
     expect(await repo.listDueReviews(NOW)).toEqual([])
   })
