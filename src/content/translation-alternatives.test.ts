@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { buildCards } from '../learn/flashcards'
 import { gradeTypedAnswer } from '../learn/grading'
 import { loadContentFile } from './validate'
@@ -35,4 +35,28 @@ it.each([
 
 it('flags the unspecified stage viewpoint in the phrase note', () => {
   expect(items.get('phrase.links-hinten')?.notes).toMatch(/singer's left or the audience's varies/)
+})
+
+describe('phrase.welche-seite (#174)', () => {
+  const item = items.get('phrase.welche-seite')!
+  const cards = buildCards([item])
+  const card = (direction: 'de-en' | 'en-de') => cards.find((card) => card.direction === direction)!
+
+  it('cues the preposition in the English prompt and keeps both directions aligned', () => {
+    expect(item.de).toBe('Auf welcher Seite')
+    expect(item.en[0]).toBe('On which page')
+    expect(card('en-de').prompt).toBe('On which page')
+    expect(card('de-en').prompt).toBe('Auf welcher Seite')
+    for (const meaning of card('de-en').accepted) expect(meaning).toMatch(/^On (which|what) page$/)
+  })
+
+  it('accepts the dative feminine German answer', () => {
+    expect(gradeTypedAnswer('Auf welcher Seite', card('en-de').accepted)).toBe('correct')
+    expect(gradeTypedAnswer('On which page?', card('de-en').accepted)).toBe('correct')
+  })
+
+  it.each(['Welches Seite', 'Welche Seite', 'Welche Seite ist es'])('rejects %s', (answer) => {
+    expect(item.alternatives?.de ?? []).not.toContain(answer)
+    expect(gradeTypedAnswer(answer, card('en-de').accepted)).not.toBe('correct')
+  })
 })
