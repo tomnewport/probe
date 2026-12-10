@@ -5,7 +5,15 @@ import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AudioClip } from '../content/schema'
 import { createPromptPlayer, type PlayPrompt, type Recorder } from './conversation'
-import { renderSpeakingPrompt, type SpeakingAnswer, type SpeakingItem, type SpeakingPromptOptions } from './speaking-prompt'
+import {
+  loadSpeechNotice,
+  renderSpeakingPrompt,
+  SPEECH_NOTICE_SETTING,
+  type SpeakingAnswer,
+  type SpeakingItem,
+  type SpeakingPromptOptions,
+} from './speaking-prompt'
+import { TranscriptionError, type Transcriber } from './speech-recognition'
 
 const item: SpeakingItem = {
   id: 'vocab.pfoertner',
@@ -289,5 +297,271 @@ describe('speaking prompt in airplane mode', () => {
     container.querySelector<HTMLElement>('.speaking-play-model')!.click()
     await flush()
     expect(speak).toHaveBeenCalledWith('der Pförtner')
+  })
+})
+
+/** A transcriber that hears `heard`, or fails with `fail` (at start or on stop). */
+function fakeTranscriber(heard: string, fail?: { at: 'start' | 'stop'; code: string }) {
+  const start = vi.fn(() =>
+    fail?.at === 'start' ? Promise.reject(new TranscriptionError(fail.code)) : Promise.resolve(),
+  )
+  const stop = vi.fn(() =>
+    fail?.at === 'stop' ? Promise.reject(new TranscriptionError(fail.code)) : Promise.resolve(heard),
+  )
+  const abort = vi.fn()
+  return { transcriber: { start, stop, abort } satisfies Transcriber, start, stop, abort }
+}
+
+describe('speaking prompt with online transcription', () => {
+  const sentence: SpeakingItem = {
+    id: 'node.vorstellen',
+    prompt: 'Introduce yourself as the new soprano.',
+    model: { text: 'Ich bin die neue Sopranistin.', audioId: 'audio.vorstellen' },
+    alternatives: ['Ich bin die neue Sängerin.'],
+  }
+  let container: HTMLElement
+  let answers: SpeakingAnswer[]
+  let player: ReturnType<typeof fakePlayer>
+  const seen = { seen: true, dismiss: () => {} }
+
+  beforeEach(() => {
+    document.body.replaceChildren()
+    container = document.createElement('div')
+    document.body.append(container)
+    answers = []
+    player = fakePlayer()
+  })
+
+  const render = (extra: Partial<SpeakingPromptOptions> = {}) =>
+    renderSpeakingPrompt(container, {
+      item: sentence,
+      playModel: player.play,
+      onAnswer: (a) => answers.push(a),
+      objectUrl: () => 'blob:mine',
+      revokeObjectUrl: () => {},
+      isOnline: () => true,
+      speechNotice: seen,
+      ...extra,
+    })
+  const q = <T extends Element = HTMLElement>(selector: string) => container.querySelector<T>(selector)
+  const recordAndStop = async () => {
+    q('.speaking-record')!.click()
+    await flush()
+    q('.speaking-record')!.click()
+    await flush()
+  }
+  /** The text as shown, without what is only there for screen readers. */
+  const shown = (el: Element) => {
+    const copy = el.cloneNode(true) as Element
+    copy.querySelectorAll('.visually-hidden').forEach((h) => h.remove())
+    return copy.textContent
+  }
+  const marked = (selector: string) => [...container.querySelectorAll(`${selector} mark.speaking-diff`)].map(shown)
+
+  it('transcribes while recording, and shows the transcript against the closest model answer', async () => {
+    const rec = fakeRecorder()
+    const tr = fakeTranscriber('ich bin der neue Sänger')
+    render({ recorder: rec.recorder, transcriber: tr.transcriber })
+    q('.speaking-record')!.click()
+    await flush()
+    expect(rec.start).toHaveBeenCalledOnce()
+    expect(tr.start).toHaveBeenCalledOnce()
+    expect(q('.speaking-status')!.textContent).toBe('Recording…')
+    q('.speaking-record')!.click()
+    await flush()
+
+    expect(q('.speaking-your-audio')).not.toBeNull()
+    expect(shown(q('.speaking-transcript-text')!)).toBe('ich bin der neue Sänger')
+    expect(q('.speaking-transcript-text')!.lang).toBe('de')
+    // "Sängerin" is closer than "Sopranistin", so that is the answer compared with.
+    expect(q('.speaking-model')!.textContent).toContain('Closest model answer:')
+    expect(shown(q('.speaking-model-text')!)).toBe('Ich bin die neue Sängerin.')
+    expect(marked('.speaking-transcript-text')).toEqual(['der', 'Sänger'])
+    expect(marked('.speaking-model-text')).toEqual(['die', 'Sängerin.'])
+    // Screen readers are told which words differ, since most don't announce <mark>.
+    expect(q('.speaking-transcript-text')!.textContent).toBe('ich bin der (different) neue Sänger (different)')
+    expect(q('.speaking-model-text')!.textContent).toBe('Ich bin die (different) neue Sängerin. (different)')
+    expect(q('.speaking-transcript-text mark .visually-hidden')!.textContent).toBe(' (different)')
+    // English text inside the German paragraph, so it is read with English pronunciation.
+    expect(q('.speaking-transcript-text mark .visually-hidden')!.lang).toBe('en')
+  })
+
+  it('shows the score and proposes Good enough from 0.8; one tap accepts it', async () => {
+    render({ recorder: fakeRecorder().recorder, transcriber: fakeTranscriber('Ich bin die neue Sängerin').transcriber })
+    await recordAndStop()
+    expect(q('.speaking-score')!.textContent).toBe('Match: 100%. Proposed grade: Good enough.')
+    expect(q('[data-grade="good-enough"]')!.dataset.proposed).toBe('true')
+    expect(q('[data-grade="good-enough"]')!.getAttribute('aria-label')).toBe('Good enough (proposed)')
+    expect(q('[data-grade="wrong"]')!.dataset.proposed).toBeUndefined()
+    q('[data-grade="good-enough"]')!.click()
+    expect(answers).toHaveLength(1)
+    expect(answers[0]).toMatchObject({
+      grade: 'good-enough',
+      score: { transcript: 'Ich bin die neue Sängerin', closest: 'Ich bin die neue Sängerin.', similarity: 1, proposed: 'good-enough' },
+    })
+  })
+
+  it('proposes Wrong below 0.8, and one tap overrides it', async () => {
+    render({ recorder: fakeRecorder().recorder, transcriber: fakeTranscriber('Ich bin der neue Sopran').transcriber })
+    await recordAndStop()
+    expect(shown(q('.speaking-model-text')!)).toBe('Ich bin die neue Sopranistin.')
+    expect(q('.speaking-model')!.textContent).toContain('Model answer:')
+    expect(q('[data-grade="wrong"]')!.dataset.proposed).toBe('true')
+    expect(q('.speaking-score')!.textContent).toBe('Match: 75%. Proposed grade: Wrong.')
+    q('[data-grade="good-enough"]')!.click()
+    q('[data-grade="wrong"]')!.click()
+    expect(answers.map((a) => [a.grade, a.score?.proposed])).toEqual([['good-enough', 'wrong']])
+  })
+
+  it('plays the closest answer: its clip for the model answer, speech for an alternative', async () => {
+    render({ recorder: fakeRecorder().recorder, transcriber: fakeTranscriber('ich bin die neue Sängerin').transcriber })
+    await recordAndStop()
+    q('.speaking-play-model')!.click()
+    expect(player.played).toEqual([{ audioId: undefined, text: 'Ich bin die neue Sängerin.' }])
+
+    container.replaceChildren()
+    render({ recorder: fakeRecorder().recorder, transcriber: fakeTranscriber('ich bin die neue Sopranistin').transcriber })
+    await recordAndStop()
+    q('.speaking-play-model')!.click()
+    expect(player.played[1]).toEqual({ audioId: 'audio.vorstellen', text: 'Ich bin die neue Sopranistin.' })
+  })
+
+  it('transcribes without a recorder where the browser can recognise speech but not record', async () => {
+    const tr = fakeTranscriber('Ich bin die neue Sopranistin')
+    render({ transcriber: tr.transcriber })
+    q('.speaking-record')!.click()
+    await flush()
+    expect(q('.speaking-status')!.textContent).toBe('Listening…')
+    q('.speaking-record')!.click()
+    await flush()
+    expect(q('.speaking-your-audio')).toBeNull()
+    expect(shown(q('.speaking-transcript-text')!)).toBe('Ich bin die neue Sopranistin')
+    q('[data-grade="good-enough"]')!.click()
+    expect(answers[0]).not.toHaveProperty('recording')
+  })
+
+  it('falls back to the offline flow with no connection: no transcription, self-grade', async () => {
+    const tr = fakeTranscriber('Ich bin die neue Sopranistin')
+    render({ recorder: fakeRecorder().recorder, transcriber: tr.transcriber, isOnline: () => false, speechNotice: undefined })
+    // No privacy note either: nothing will be sent.
+    expect(q('.speaking-notice')).toBeNull()
+    await recordAndStop()
+    expect(tr.start).not.toHaveBeenCalled()
+    expect(q('.speaking-transcript')).toBeNull()
+    expect(q('.speaking-score')).toBeNull()
+    expect(q('[data-proposed]')).toBeNull()
+    expect(q('.speaking-grades legend')!.textContent).toBe('How did you do?')
+    q('[data-grade="wrong"]')!.click()
+    expect(answers[0]).not.toHaveProperty('score')
+  })
+
+  it('offline with no recorder, it is the compare-without flow', () => {
+    render({ transcriber: fakeTranscriber('x').transcriber, isOnline: () => false })
+    expect(q('.speaking-record')).toBeNull()
+    expect(q('.speaking-compare')).not.toBeNull()
+  })
+
+  it('falls back to self-grading if the connection drops during recognition', async () => {
+    render({ recorder: fakeRecorder().recorder, transcriber: fakeTranscriber('', { at: 'stop', code: 'network' }).transcriber })
+    await recordAndStop()
+    expect(q('.speaking-transcript-problem')!.textContent).toContain('No connection')
+    expect(q('.speaking-your-audio')).not.toBeNull()
+    expect(q('.speaking-score')).toBeNull()
+    q('[data-grade="good-enough"]')!.click()
+    expect(answers[0]).not.toHaveProperty('score')
+  })
+
+  it("falls back to self-grading when nothing was recognised", async () => {
+    render({ recorder: fakeRecorder().recorder, transcriber: fakeTranscriber('').transcriber })
+    await recordAndStop()
+    expect(q('.speaking-transcript-problem')!.textContent).toContain("Couldn't make out any words")
+    expect(q('.speaking-score')).toBeNull()
+  })
+
+  it("records without transcription if recognition can't start", async () => {
+    const tr = fakeTranscriber('', { at: 'start', code: 'not-allowed' })
+    render({ recorder: fakeRecorder().recorder, transcriber: tr.transcriber })
+    await recordAndStop()
+    expect(tr.stop).not.toHaveBeenCalled()
+    expect(q('.speaking-transcript-problem')).toBeNull()
+    expect(q('.speaking-your-audio')).not.toBeNull()
+    expect(q('.speaking-grades legend')!.textContent).toBe('How did you do?')
+  })
+
+  it("stops listening if the microphone can't be used", async () => {
+    const tr = fakeTranscriber('x')
+    render({ recorder: fakeRecorder(undefined, true).recorder, transcriber: tr.transcriber })
+    q('.speaking-record')!.click()
+    await flush()
+    expect(tr.abort).toHaveBeenCalledOnce()
+    expect(q('.speaking-status')!.textContent).toContain("Can't use the microphone")
+  })
+
+  it('dispose releases the microphone and stops listening', async () => {
+    const rec = fakeRecorder()
+    const tr = fakeTranscriber('x')
+    const prompt = render({ recorder: rec.recorder, transcriber: tr.transcriber })
+    q('.speaking-record')!.click()
+    await flush()
+    prompt.dispose()
+    expect(rec.stop).toHaveBeenCalledOnce()
+    expect(tr.abort).toHaveBeenCalledOnce()
+  })
+
+  it('shows a one-time privacy note before first use; Got it dismisses it and shows Record', async () => {
+    const dismiss = vi.fn()
+    render({ recorder: fakeRecorder().recorder, transcriber: fakeTranscriber('x').transcriber, speechNotice: { seen: false, dismiss } })
+    expect(q('.speaking-notice')!.textContent).toContain('Google (in Chrome) or Apple (in Safari)')
+    expect(q('.speaking-record')).toBeNull()
+    q('.speaking-notice-dismiss')!.click()
+    expect(dismiss).toHaveBeenCalledOnce()
+    expect(q('.speaking-notice')).toBeNull()
+    expect(document.activeElement).toBe(q('.speaking-record'))
+
+    container.replaceChildren()
+    render({ recorder: fakeRecorder().recorder, transcriber: fakeTranscriber('x').transcriber, speechNotice: seen })
+    expect(q('.speaking-notice')).toBeNull()
+    expect(q('.speaking-record')).not.toBeNull()
+  })
+
+  it('does not transcribe without the note if the connection comes back after an offline render', async () => {
+    let online = false
+    const rec = fakeRecorder()
+    const tr = fakeTranscriber('Ich bin die neue Sopranistin')
+    render({ recorder: rec.recorder, transcriber: tr.transcriber, isOnline: () => online, speechNotice: { seen: false, dismiss: () => {} } })
+    expect(q('.speaking-notice')).toBeNull()
+    online = true
+    await recordAndStop()
+    expect(rec.start).toHaveBeenCalledOnce()
+    expect(tr.start).not.toHaveBeenCalled()
+    expect(q('.speaking-transcript')).toBeNull()
+    expect(q('.speaking-score')).toBeNull()
+  })
+
+  it('transcribes once the note has been acknowledged', async () => {
+    const tr = fakeTranscriber('Ich bin die neue Sopranistin')
+    render({ recorder: fakeRecorder().recorder, transcriber: tr.transcriber, speechNotice: { seen: false, dismiss: () => {} } })
+    q('.speaking-notice-dismiss')!.click()
+    await recordAndStop()
+    expect(tr.start).toHaveBeenCalledOnce()
+    expect(q('.speaking-score')).not.toBeNull()
+  })
+
+  it('remembers the dismissed note in learner settings', async () => {
+    const settings = new Map<string, unknown>()
+    const repo = {
+      getSetting: vi.fn(async (key: string) => settings.get(key) as never),
+      setSetting: vi.fn(async (key: string, value: unknown) => {
+        settings.set(key, value)
+        return { id: key, updatedAt: 0, value } as never
+      }),
+    }
+    const first = await loadSpeechNotice(repo)
+    expect(first.seen).toBe(false)
+    first.dismiss()
+    expect(first.seen).toBe(true)
+    await flush()
+    expect(settings.get(SPEECH_NOTICE_SETTING)).toBe(true)
+    expect((await loadSpeechNotice(repo)).seen).toBe(true)
   })
 })
