@@ -56,14 +56,7 @@ export interface TypedAnswer {
   dontKnow: HTMLButtonElement
 }
 
-const PUNCTUATION_KEYS = [
-  [',', 'comma'],
-  ['.', 'period'],
-  ['?', 'question mark'],
-  ['!', 'exclamation mark'],
-  ["'", 'apostrophe'],
-  ['-', 'hyphen'],
-] as const
+const UMLAUTS = ['ä', 'ö', 'ü']
 
 let nextId = 0
 
@@ -104,15 +97,15 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   input.enterKeyHint = 'done'
   if (opts.lang) input.lang = opts.lang
 
-  const punctuation = document.createElement('div')
-  punctuation.className = 'typed-answer-punctuation'
-  punctuation.setAttribute('role', 'group')
-  punctuation.setAttribute('aria-label', 'Punctuation')
-  const keys = PUNCTUATION_KEYS.map(([character, name]) => {
+  const umlauts = document.createElement('div')
+  umlauts.className = 'typed-answer-umlauts'
+  umlauts.setAttribute('role', 'group')
+  umlauts.setAttribute('aria-label', 'Umlauts')
+  const keys = (opts.lang === 'de' ? UMLAUTS : []).map((character) => {
     const key = document.createElement('button')
     key.type = 'button'
     key.textContent = character
-    key.setAttribute('aria-label', `Insert ${name}`)
+    key.setAttribute('aria-label', `Insert ${character}`)
     // Keep the keyboard open and retain the selection when a key is tapped.
     key.addEventListener('pointerdown', (e) => {
       if (document.activeElement === input) e.preventDefault()
@@ -125,7 +118,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     })
     return key
   })
-  punctuation.append(...keys)
+  umlauts.append(...keys)
 
   const dontKnow = document.createElement('button')
   dontKnow.type = 'button'
@@ -136,7 +129,9 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   feedback.className = 'typed-answer-feedback'
   feedback.setAttribute('role', 'status')
 
-  root.append(label, punctuation, input, dontKnow, feedback)
+  root.append(label)
+  if (keys.length) root.append(umlauts)
+  root.append(input, dontKnow, feedback)
   container.append(root)
 
   let done = false

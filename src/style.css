@@ -418,15 +418,15 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
   flex: 1 1 12rem;
   padding: 0 0.75rem;
 }
-.typed-answer-punctuation { display: none; }
+.typed-answer-umlauts { display: none; }
 @media (any-pointer: coarse) {
-  .typed-answer-punctuation {
+  .typed-answer-umlauts {
     display: flex;
     flex: 0 0 100%;
     flex-wrap: wrap;
     gap: 0.25rem;
   }
-  .typed-answer-punctuation button {
+  .typed-answer-umlauts button {
     min-width: 44px;
     min-height: 44px;
     padding: 0;

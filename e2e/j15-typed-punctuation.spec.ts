@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('J15 #172: accepts punctuation variants and offers touch keys in typed reviews', async ({ page }, testInfo) => {
+test('J15 #172: accepts punctuation variants and offers umlaut keys in typed reviews', async ({ page }, testInfo) => {
   await page.goto('./')
   await page.getByRole('button', { name: 'Got it', exact: true }).click()
 
@@ -8,7 +8,7 @@ test('J15 #172: accepts punctuation variants and offers touch keys in typed revi
     'phrase.wo-probebuehne:en-de',
     'phrase.zurueckhalten:de-en',
     'phrase.ab-wo:en-de',
-    'phrase.einsatz-geben:de-en',
+    'vocab.pfoertner:en-de',
   ]
   await page.evaluate(async (ids) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -35,28 +35,26 @@ test('J15 #172: accepts punctuation variants and offers touch keys in typed revi
   await expect(prompt).toHaveText('Where can I find the rehearsal stage')
   await answer.fill('Wo finde ich die Probebühne?')
   await expect(prompt).toHaveText('Hier bitte etwas zurückhalten')
+  const keys = main.getByRole('group', { name: 'Umlauts' })
+  await expect(keys).toHaveCount(0)
   await page.keyboard.type('!')
   await expect(answer).toHaveValue('')
   await answer.fill('Hold back a little here please')
   await expect(prompt).toHaveText('From where, please')
   await answer.fill('Ab wo bitte')
-  await expect(prompt).toHaveText('Ich gebe Ihnen den Einsatz')
-
-  const keys = main.getByRole('group', { name: 'Punctuation' })
+  await expect(prompt).toHaveText('stage door keeper')
   if (testInfo.project.name === 'phone') {
     await page.setViewportSize({ width: 320, height: 570 })
-    await expect(keys).toBeVisible()
-    await answer.fill('Ixll')
-    await answer.evaluate((el: HTMLInputElement) => el.setSelectionRange(1, 2))
-    await keys.getByRole('button', { name: 'Insert apostrophe' }).tap()
-    await expect(answer).toHaveValue("I'll")
+    await expect(keys.getByRole('button')).toHaveText(['ä', 'ö', 'ü'])
+    await answer.fill('der Pfx')
+    await answer.evaluate((el: HTMLInputElement) => el.setSelectionRange(6, 7))
+    await keys.getByRole('button', { name: 'Insert ö' }).tap()
+    await expect(answer).toHaveValue('der Pfö')
     await expect(answer).toBeFocused()
-    // Real keystrokes continue from the caret after the inserted character.
-    await page.keyboard.press('End')
-    await page.keyboard.type(' give you the cue')
+    await page.keyboard.type('rtner')
   } else {
     await expect(keys).toBeHidden()
-    await answer.fill("I'll give you the cue")
+    await answer.fill('der Pfoertner')
   }
   await expect(main.getByText('You reviewed 4 cards.', { exact: true })).toBeVisible()
 })
