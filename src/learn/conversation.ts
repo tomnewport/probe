@@ -7,6 +7,7 @@
 import { speakerLabel, type Cast } from '../content/cast'
 import { MODEL_ANSWERS, type AudioClip, type ConversationNode, type Scene } from '../content/schema'
 import { contentUrl } from '../content/packs'
+import { createGrammarChecker, type GrammarChecker } from './grammar-check'
 
 /** The learner's self-grade for one reply. */
 export type SelfGrade = 'missed' | 'understood' | 'natural'
@@ -176,6 +177,12 @@ export interface ConversationOptions {
    * when the scene ends. Without it, scenes are not shown.
    */
   playScene?: (scene: Scene, card: HTMLElement) => Promise<unknown>
+  /**
+   * Checks a typed reply's grammar, offline; defaults to the built-in checker
+   * (`createGrammarChecker()`). `null` turns the check off. If it throws, the reply is
+   * reviewed without it.
+   */
+  checkGrammar?: GrammarChecker | null
   /** Called once per prompt, when the learner grades their reply. */
   onAnswer?: (answer: ConversationAnswer) => void
   /** Called once, after the last prompt (one without authored replies) is graded. */
@@ -230,6 +237,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
   for (const node of opts.nodes) assertNode(node, byId)
 
   const now = opts.now ?? (() => performance.now())
+  const checkGrammar = opts.checkGrammar === undefined ? createGrammarChecker() : opts.checkGrammar
   const playPrompt: PlayPrompt =
     opts.playPrompt ??
     Object.assign(({ text }: { text: string }) => speakGermanToEnd(text), {
@@ -406,6 +414,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     }
 
     const children: HTMLElement[] = [yours]
+    if (reply.kind === 'typed' && checkGrammar) children.push(grammarFeedback(reply.text, checkGrammar))
     if (node.translation) {
       const translation = document.createElement('p')
       translation.className = 'conversation-translation'
@@ -482,4 +491,65 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     card.append(choices)
     buttons[0].focus()
   }
+}
+
+/**
+ * The grammar check of a typed reply: each problem with its correction and why, and the
+ * corrected reply; or that none was found. It checks grammar only, not whether the reply
+ * fits, which the learner still judges.
+ */
+function grammarFeedback(text: string, check: GrammarChecker): HTMLElement {
+  const section = document.createElement('section')
+  section.className = 'conversation-grammar'
+  const heading = document.createElement('p')
+  heading.className = 'conversation-grammar-heading'
+  heading.textContent = 'Grammar check'
+  section.append(heading)
+  const note = (message: string) => {
+    const p = document.createElement('p')
+    p.className = 'conversation-grammar-note'
+    p.textContent = message
+    return p
+  }
+  let feedback: ReturnType<GrammarChecker>
+  try {
+    feedback = check(text)
+  } catch {
+    section.dataset.status = 'unavailable'
+    section.append(note("The grammar check isn't available. Compare your reply with the model answers."))
+    return section
+  }
+  if (feedback.issues.length === 0) {
+    section.dataset.status = 'ok'
+    section.append(note('No problems found with articles, cases or verb forms. This checks grammar only, not whether your reply fits.'))
+    return section
+  }
+  section.dataset.status = 'issues'
+  const issues = document.createElement('ul')
+  issues.className = 'conversation-grammar-issues'
+  for (const issue of feedback.issues) {
+    const li = document.createElement('li')
+    const change = document.createElement('p')
+    change.className = 'conversation-grammar-change'
+    const original = document.createElement('del')
+    original.lang = 'de'
+    original.textContent = issue.original
+    const correction = document.createElement('ins')
+    correction.lang = 'de'
+    correction.textContent = issue.correction
+    change.append(original, ' → ', correction)
+    const why = document.createElement('p')
+    why.className = 'conversation-grammar-why'
+    why.textContent = issue.explanation
+    li.append(change, why)
+    issues.append(li)
+  }
+  const suggested = document.createElement('p')
+  suggested.className = 'conversation-grammar-suggested'
+  const suggestedText = document.createElement('span')
+  suggestedText.lang = 'de'
+  suggestedText.textContent = feedback.corrected
+  suggested.append('Suggested: ', suggestedText)
+  section.append(issues, suggested, note('This checks grammar only, not whether your reply fits.'))
+  return section
 }

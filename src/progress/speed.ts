@@ -70,6 +70,7 @@ const KNOWN_TYPES: Record<string, string> = {
   'flashcard-en-de': 'Flashcards, English to German',
   listening: 'Listening',
   'video-feed-listening': 'Video feed listening',
+  'video-lesson-listening': 'Lesson video listening',
   'find-the-place:bar': 'Find the place, bar number',
   'find-the-place:rehearsal': 'Find the place, rehearsal mark',
   'find-the-place:auftakt': 'Find the place, Auftakt',

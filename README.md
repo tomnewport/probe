@@ -27,6 +27,15 @@ All course content lives in `content/bundle.json`, shaped by the schema in `src/
 - A lesson's optional `nativeCheck` notes whether a native speaker has checked its German: `pending`, or `checked` with `by` and `date` (`YYYY-MM-DD`).
 - **Cast:** the named characters are defined only by their sheets in `docs/characters/<characterId>.md`. The build reads each sheet's name (`# ` heading), role (the opening line, before ` · ` and without its bracketed gloss), pose images (`<characterId>-<pose>.png`) and the JSON `voice assignment` block (`characterId`, `speakerAliases`, `voice`), and emits the validated list as `content/cast.json`. It fails on a malformed block, a duplicate `characterId` or an alias claimed by two characters (compared ignoring case). Dialogue names its speaker with `speaker` (matched against cast ids and aliases) and may add an explicit `characterId`; an unknown `characterId` fails the build, and a `speaker` with no match (e.g. `KBB`) is a build warning, is shown as authored and keeps a fallback voice. `resolveSpeaker()` in `src/content/cast.ts` is the one mapping, used by the UI (`speakerLabel()`, e.g. "Karl · Pförtner") and the TTS generator.
 
+## Character videos in lessons
+
+A lesson can place videos from the cast's square video feed among its steps (#136): `videos` lists `{ "postId", "placement" }`, where `postId` is a post's stable id from `docs/feed/posts-001-020.json` and `placement` is `before` (after the lesson's scene, before its exercises) or `after` (once the exercises are done, before the checkpoint). The build fails if a post id is unknown or its video isn't published in `docs/feed/media-manifest.json` (`checkLessonVideos()` in `src/video-feed/output-plugin.ts`); the post's dialogue, caption and questions are never copied into the bundle.
+
+- The step (`renderVideoStep()` in `src/learn/video-step.ts`) uses the feed's player under the lesson policy: no answer clock, controls kept for replays, the two questions one at a time, then feedback that shows the right answer to any missed question, and Continue.
+- Each answer is an attempt with `exerciseType: 'video-lesson-listening'` on `<post id>#q<n>`. It is recognition, not recall: it is never scheduled for review, and it never likes or defers the post in the feed. It counts towards the checkpoint with the lesson's other answers.
+- Coming back to an unfinished lesson, a video whose questions were already answered replays without them. Repeating a completed lesson asks them again.
+- The video downloads for offline use when first played, like the feed's. Offline and not downloaded, the step says so and offers Retry video and Skip video.
+
 ## Score excerpts
 
 Score drills use pre-engraved excerpts: an SVG plus a JSON map of where each bar, beat, rehearsal mark and marking is, so phones only display an image and hit-test taps. Nothing is engraved on the device.

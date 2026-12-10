@@ -61,6 +61,18 @@
 .video-choices { display: grid; gap: 0.5rem; }
 .video-choices button { text-align: left; padding-block: 0.75rem; }
 .video-post-body > button:not(.video-watch) { margin: 0.5rem 1rem 1rem; }
+/* A character video as a lesson step (#136): the feed's square post card, then feedback and Continue. */
+.lesson-video { display: grid; gap: 0.75rem; max-width: 30rem; margin-block: 1rem; }
+.lesson-video-heading { margin: 0; font-size: 1.1rem; }
+.lesson-video-feedback:empty, .lesson-video-actions:empty { display: none; }
+.lesson-video-summary { font-weight: 700; margin: 0; }
+.lesson-video-results { margin: 0.5rem 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+.lesson-video-results p { margin: 0; }
+.lesson-video-prompt { font-weight: 600; }
+.lesson-video-results li[data-correct='true'] .lesson-video-prompt::after { content: ' ✓'; color: var(--green); }
+.lesson-video-answer { font-weight: 600; }
+.lesson-video-note { margin: 0; color: var(--muted); }
+.lesson-video-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 /* Liked videos (#/videos, #161): the same posts, in a centred column like Today's feed. */
 #videos .video-feed-status, #videos .video-feed-list { max-width: 30rem; margin-inline: auto; }
 /* Dark mode: the same hues on a deep warm background, lightened to meet AA. */
@@ -486,6 +498,15 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .conversation-yours { align-self: flex-end; max-width: 85%; padding: 0.5rem 0.875rem; border-radius: 0.875rem 0.875rem 0.25rem 0.875rem; background: var(--blue-tint-2); color: var(--ink); }
 /* The rule is decoration; the "Model answers:" label says what these are. */
 .conversation-models li { padding: 0.125rem 0 0.125rem 0.75rem; border-left: 3px solid var(--gold); }
+/* Grammar check: a bordered panel of its own, apart from the model answers and the self-grade. */
+.conversation-grammar { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--card); }
+.conversation-grammar p { margin: 0; }
+.conversation-grammar-heading { font-weight: 700; }
+.conversation-grammar-note { color: var(--muted); }
+.conversation-grammar-issues { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.375rem; }
+.conversation-grammar-change del { color: var(--red); text-decoration-thickness: 2px; }
+.conversation-grammar-change ins { color: var(--green); font-weight: 700; text-decoration: none; }
+.conversation-grammar-suggested span { font-weight: 600; }
 .speaking-instruction, .speaking-yours p, .speaking-model p { margin: 0; }
 .speaking-record, .speaking-compare { min-height: 48px; align-self: flex-start; }
 .speaking-record[aria-pressed="true"] { font-weight: 700; }
