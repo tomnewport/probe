@@ -81,6 +81,9 @@ describe('Reviews screen', () => {
     const goal = root().querySelector('section[aria-labelledby="reviews-goal-title"]')!
     expect(text(goal.querySelector('h3'))).toBe('Today’s goal')
     expect([...goal.querySelectorAll('li')].map(text)).toContain('Clear due reviews Done')
+    // #175: the reviews are done but the day's listening isn't, so the goal offers that next.
+    const next = goal.querySelector<HTMLAnchorElement>('.goal-next-action')!
+    expect([next.textContent, next.getAttribute('href')]).toEqual(['Start listening drill', '#/speed/listening'])
     expect(root().querySelector('.reviews-more')).toBeNull()
     const back = [...root().querySelectorAll('a')].find((a) => a.textContent === 'Back to Today')!
     expect(back.getAttribute('href')).toBe('#/')

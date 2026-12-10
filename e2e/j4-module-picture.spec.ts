@@ -54,7 +54,8 @@ test('J4 #59: finishes Ankommen, unlocks its picture, and keeps it in Progress o
   await expect(unlock.getByRole('heading', { name: 'Ankommen', exact: true })).toBeVisible()
   const image = unlock.getByRole('img', { name: 'Karl, reward pose' })
   await expect.poll(() => image.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-  await expect(main.getByRole('link', { name: `Start: ${nextTitle}`, exact: true })).toBeVisible()
+  // The next lesson's link: the goal's button (#175) on a lessons day, else the Next lesson section's.
+  await expect(main.getByRole('link', { name: new RegExp(`^Start( lesson)?: ${nextTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) })).toBeVisible()
   await unlock.scrollIntoViewIfNeeded()
   await page.screenshot({ path: testInfo.outputPath('module-unlocked.png') })
 

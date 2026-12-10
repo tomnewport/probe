@@ -11,6 +11,7 @@ import { createPromptPlayer, type PlayPrompt, type Recorder } from '../learn/con
 import { setLessonActive } from '../shell/lesson'
 import type { ScreenId } from '../shell/routes'
 import { goalLabel, listeningAnswers, readDailyMinutes } from '../today/goals'
+import { goalAction, goalActionView } from '../today/next-action'
 import { endOfDay, planToday, startOfDay } from '../today/plan'
 import { startReviewSession, type ReviewRepository, type ReviewSession } from './session'
 
@@ -88,7 +89,8 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
       readDailyMinutes(learner),
     ])
     if (mine !== token) return
-    const { goal } = planToday(bundle, progress, due, at, { dailyMinutes, listeningAnswersToday: listeningAnswers(attempts) })
+    const plan = planToday(bundle, progress, due, at, { dailyMinutes, listeningAnswersToday: listeningAnswers(attempts) })
+    const { goal } = plan
 
     const h2 = el('h2', 'Reviews complete')
     h2.tabIndex = -1
@@ -111,6 +113,9 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
       el('p', goal.done === goal.total ? 'Goal reached' : `${goal.done} of ${goal.total} done`, 'checkpoint-goal-summary'),
       parts,
     )
+    // #175: the goal's next part, when it isn't more reviews ("Review more" below covers those).
+    const action = goalAction(plan)
+    if (action && action.kind !== 'reviews') goalSection.append(goalActionView(doc, action, 'checkpoint-goal-next'))
 
     const next = el('nav', undefined, 'speed-drill-next')
     next.setAttribute('aria-label', 'After the reviews')

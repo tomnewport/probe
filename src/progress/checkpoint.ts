@@ -11,6 +11,7 @@ import type { Attempt, LearnerRepository, Progress } from '../learner/repository
 import { dueCount } from '../learner/scheduler'
 import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
 import { readDailyMinutes } from '../today/goals'
+import { goalAction, goalActionView, type GoalAction } from '../today/next-action'
 import { planToday, type GoalInputs, type NextLesson, type TodayGoal } from '../today/plan'
 
 export interface LessonResult {
@@ -25,6 +26,8 @@ export interface LessonResult {
 export interface CheckpointData {
   result: LessonResult
   goal: TodayGoal
+  /** The next unfinished part of today's goal (#175); null once the goal is reached. */
+  goalAction: GoalAction | null
   /** Null when every lesson in the course is completed. */
   nextLesson: NextLesson | null
 }
@@ -51,7 +54,7 @@ export function buildCheckpoint(
   goalInputs: GoalInputs = {},
 ): CheckpointData {
   const plan = planToday(content, progress, reviewsDue, now, goalInputs)
-  return { result: summariseAttempts(attempts), goal: plan.goal, nextLesson: plan.nextLesson }
+  return { result: summariseAttempts(attempts), goal: plan.goal, goalAction: goalAction(plan), nextLesson: plan.nextLesson }
 }
 
 export type CheckpointRepository = Pick<LearnerRepository, 'listProgress' | 'listDueReviews' | 'getSetting'>
@@ -125,7 +128,8 @@ export interface CheckpointOptions {
 
 /**
  * Renders the checkpoint into `root`: a heading, the lesson's result, today's
- * goal and a one-tap link to the next lesson, then plays the chord and pulse.
+ * goal with a button for its next unfinished part, and the next lesson (with a
+ * one-tap link, unless the goal's button already opens it), then plays the chord and pulse.
  * The entrance animation is CSS (`.checkpoint`), off under reduced motion.
  * Returns the heading, for the caller to focus.
  */
@@ -142,7 +146,7 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
   const h2 = el('h2', 'Lesson complete')
   h2.tabIndex = -1
 
-  const { result, goal, nextLesson } = data
+  const { result, goal, goalAction: action, nextLesson } = data
   const stats = el('dl', undefined, 'checkpoint-stats')
   const stat = (label: string, value: string, name: string) => {
     const div = el('div')
@@ -168,6 +172,8 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
     el('p', goal.done === goal.total ? 'Goal reached' : `${goal.done} of ${goal.total} done`, 'checkpoint-goal-summary'),
     bar,
   )
+  // #175: the next part of the goal, directly under it.
+  if (action) goalSection.append(goalActionView(doc, action, 'checkpoint-goal-next'))
 
   const next = el('section', undefined, 'checkpoint-next')
   const nextTitle = el('h3', 'Next lesson')
@@ -175,15 +181,19 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
   next.setAttribute('aria-labelledby', nextTitle.id)
   if (nextLesson) {
     const { track, lesson, status } = nextLesson
-    const action = el('a', actionLabel[status], 'checkpoint-action')
-    action.href = routeHash(lesson.id)
-    action.setAttribute('aria-label', `${actionLabel[status]}: ${lesson.title}`)
     next.append(
       nextTitle,
       el('p', lesson.title, 'checkpoint-next-lesson'),
       el('p', `${track.title} · ${typeLabel[lesson.type]}`, 'checkpoint-next-detail'),
-      action,
     )
+    // The goal's button already opens this lesson: one way in, not two.
+    if (action?.href !== routeHash(lesson.id)) {
+      // Secondary beside the goal's button, so the goal's next step stands out.
+      const link = el('a', actionLabel[status], action ? 'checkpoint-action checkpoint-action-secondary' : 'checkpoint-action')
+      link.href = routeHash(lesson.id)
+      link.setAttribute('aria-label', `${actionLabel[status]}: ${lesson.title}`)
+      next.append(link)
+    }
   } else {
     next.append(nextTitle, el('p', 'You’ve done every lesson in the course.'))
   }
