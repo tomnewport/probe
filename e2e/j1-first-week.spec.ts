@@ -155,6 +155,11 @@ test('6. #120 The Speed drill card plays a drill in one tap, which ends with a r
     await main().getByRole('button', { name: 'Play again' }).click()
   }
   expect(scored, 'no correct answer in 5 rounds').toBe(true)
+  // #173 Every phrase asked, right or wrong, is listed for review with the result.
+  const answered = Number(/of (\d+) correct/.exec((await main().getByText(/^Drill complete/).textContent()) ?? '')![1])
+  const review = main().getByRole('region', { name: 'Review the phrases' })
+  await expect(review.getByRole('listitem')).toHaveCount(answered)
+  await expect(review.getByRole('listitem').filter({ hasText: /Correct: you chose/ }).first()).toBeVisible()
   await expect(main().getByRole('link', { name: 'Back to Speed' })).toBeVisible()
   await expect(main().getByRole('link', { name: /Today/ })).toBeVisible()
 

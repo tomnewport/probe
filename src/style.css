@@ -527,6 +527,18 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .listening-drill-timer { margin: 0; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--blue); }
 .listening-drill-said { margin: 0; font-weight: 600; }
 .listening-drill-listen, .listening-drill-continue { align-self: flex-start; min-height: 48px; }
+.listening-drill-done { margin: 0; font-weight: 600; }
+.listening-drill-done:focus { outline: none; }
+.listening-drill-review { display: flex; flex-direction: column; gap: 0.5rem; }
+.listening-drill-review-title { margin: 0.5rem 0 0; font-size: 1.1rem; }
+.listening-drill-review-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.listening-drill-review-item { padding: 0.625rem 0.75rem; border: 1px solid var(--line); border-left-width: 4px; border-radius: 0.625rem; background: var(--card); }
+.listening-drill-review-item.is-correct { border-left-color: var(--green); }
+.listening-drill-review-item.is-wrong { border-left-color: var(--red); }
+.listening-drill-review-item p { margin: 0; overflow-wrap: anywhere; }
+.listening-drill-review-german { font-weight: 600; }
+.listening-drill-review-answer { color: var(--muted); font-size: 0.95rem; }
+.listening-drill-review-outcome { font-weight: 700; color: var(--ink); }
 
 /* Today (#160): a compact goal strip, then a feed of post cards like the listening feed's
    (.video-post): full-bleed on phones, a centred column of at most 480px on wider screens. No

@@ -344,6 +344,86 @@ describe('renderListeningDrill', () => {
     expect(q('.listening-drill-done').textContent).toBe('Drill complete: 4 of 4 correct, average 1.0 s.')
   })
 
+  describe('review at the end (#173)', () => {
+    const items = phrases.slice(0, 4)
+    const reviewItems = () => [...container.querySelectorAll<HTMLElement>('.listening-drill-review-item')]
+    const text = (li: HTMLElement, sel: string) => li.querySelector<HTMLElement>(sel)!.textContent
+
+    /** Answers every phrase: right unless its index is in `wrong`, 1 s each. */
+    const playAll = async (wrong: number[] = []) => {
+      for (const [i, item] of items.entries()) {
+        audioEnds[i]()
+        await flush()
+        t += 1000
+        if (wrong.includes(i)) {
+          choose(wrongOption(item.en[0]))
+          q('.listening-drill-continue').click()
+        } else {
+          choose(item.en[0])
+        }
+      }
+    }
+
+    it('shows no review and no phrase text before the drill ends', async () => {
+      render()
+      audioEnds[0]()
+      await flush()
+      choose('Once more, louder please')
+      expect(container.querySelector('.listening-drill-review')).toBeNull()
+      expect(container.textContent).not.toContain('Noch einmal, bitte lauter')
+      expect(container.textContent).not.toContain('Ab Takt zwanzig')
+    })
+
+    it('lists every phrase of a mixed session in order, with its meaning and the answer chosen', async () => {
+      render()
+      await playAll([1, 3])
+      const review = q('.listening-drill-review')
+      expect(review.getAttribute('aria-labelledby')).toBe(review.querySelector('h3')!.id)
+      const lis = reviewItems()
+      expect(lis.map((li) => text(li, '.listening-drill-review-german'))).toEqual(items.map((p) => p.de))
+      expect(lis.map((li) => text(li, '.listening-drill-review-meaning'))).toEqual(items.map((p) => p.en[0]))
+      expect(lis.map((li) => text(li, '.listening-drill-review-outcome'))).toEqual(['Correct', 'Wrong', 'Correct', 'Wrong'])
+      expect(lis.map((li) => text(li, '.listening-drill-review-answer'))).toEqual(
+        answers.map((a) => `${a.correct ? 'Correct' : 'Wrong'}: you chose ${a.choice}`),
+      )
+      expect(answers[1].choice).not.toBe(items[1].en[0])
+      expect(lis[0].querySelector('.listening-drill-review-german')!.getAttribute('lang')).toBe('de')
+      expect(lis[0].querySelector('.listening-drill-review-meaning')!.getAttribute('lang')).toBe('en')
+    })
+
+    it('lists every phrase of an all-correct session', async () => {
+      render()
+      await playAll()
+      const lis = reviewItems()
+      expect(lis.map((li) => text(li, '.listening-drill-review-german'))).toEqual(items.map((p) => p.de))
+      expect(lis.map((li) => text(li, '.listening-drill-review-meaning'))).toEqual(items.map((p) => p.en[0]))
+      expect(lis.every((li) => li.classList.contains('is-correct'))).toBe(true)
+    })
+
+    it('stores no extra attempts and changes no results while the review is read', async () => {
+      const onComplete = vi.fn()
+      const drill = render(items, { onComplete })
+      await playAll([2])
+      await flush()
+      const stats = drill.stats()
+      const stored = [...attempts]
+      expect(stored).toHaveLength(4)
+      const done = q('.listening-drill-done').textContent
+      // Untimed: time passes and the learner clicks around the review.
+      t += 60_000
+      vi.advanceTimersByTime(60_000)
+      for (const li of reviewItems()) li.click()
+      q('.listening-drill-review').click()
+      await flush()
+      expect(attempts).toEqual(stored)
+      expect(answers).toHaveLength(4)
+      expect(drill.stats()).toEqual(stats)
+      expect(q('.listening-drill-done').textContent).toBe(done)
+      expect(onComplete).toHaveBeenCalledTimes(1)
+      expect(played).toHaveLength(4)
+    })
+  })
+
   it('starts the timer straight away when the player returns nothing', async () => {
     render(phrases.slice(0, 4), { playAudio: () => {} })
     await flush()
