@@ -4588,7 +4588,8 @@
         {
           "prompt": "Which floor is the KBB on?",
           "kind": "short",
-          "answers": ["the second floor", "second floor", "2nd floor"]
+          "answers": ["the second floor", "second floor", "2nd floor"],
+          "ordinal": { "value": 2, "noun": "floor" }
         },
         {
           "prompt": "Where do you collect your pass, and who gives you the key?",

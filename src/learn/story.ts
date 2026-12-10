@@ -7,6 +7,7 @@
  */
 import { MODEL_ANSWERS, type Story, type StoryQuestion, type VocabItem } from '../content/schema'
 import { SELF_GRADES, type PlayPrompt, type SelfGrade } from './conversation'
+import { ordinalMatcher } from './ordinal'
 import { renderTypedAnswer, type TypedAnswerResult } from './typed-answer'
 
 /** One answer to a story question. `index` is the question's position in the story, from 0. */
@@ -242,6 +243,7 @@ export function renderStoryLesson(container: HTMLElement, opts: StoryLessonOptio
       renderTypedAnswer(questions, {
         accepted: question.answers,
         label: question.prompt,
+        ...(question.ordinal && { matcher: ordinalMatcher(question.ordinal) }),
         onResult: (result) => {
           opts.onAnswer?.({ kind: 'short', story, index, question, result })
           const cont = button('flashcards-continue', 'Continue')
