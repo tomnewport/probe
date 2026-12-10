@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { VocabItem } from '../content/schema'
+import { gradeTypedAnswer } from './grading'
 import {
   buildCards,
   buildIntroCards,
@@ -45,7 +46,32 @@ describe('buildCards', () => {
 
   it('accepts any English meaning for DE→EN and shows the noun with its article', () => {
     const [card] = buildCards([pfoertner])
-    expect(card).toMatchObject({ prompt: 'der Pförtner', accepted: ['stage door keeper', 'porter'], promptLang: 'de', answerLang: 'en' })
+    expect(card).toMatchObject({ prompt: 'der Pförtner', accepted: ['the stage door keeper', 'the porter'], promptLang: 'de', answerLang: 'en' })
+    expect(buildCards([proben])[0].accepted).toEqual(['to rehearse'])
+  })
+
+  it('requires the matching article in DE→EN answers for nouns (#168)', () => {
+    const schluessel: VocabItem = { id: 'vocab.schluessel', de: 'Schlüssel', en: ['key'], partOfSpeech: 'noun', article: 'der', plural: 'Schlüssel' }
+    const [card] = buildCards([schluessel])
+    expect(card.prompt).toBe('der Schlüssel')
+    expect(card.accepted[0]).toBe('the key')
+    expect(gradeTypedAnswer('the key', card.accepted)).toBe('correct')
+    expect(gradeTypedAnswer('  The KEY ', card.accepted)).toBe('correct')
+    expect(gradeTypedAnswer('key', card.accepted)).toBe('wrong')
+    expect(gradeTypedAnswer('a key', card.accepted)).toBe('wrong')
+    // die and das nouns, and an English meaning that already has its article.
+    for (const article of ['die', 'das'] as const) {
+      const noun: VocabItem = { ...schluessel, id: `vocab.${article}`, article }
+      expect(gradeTypedAnswer('the key', buildCards([noun])[0].accepted)).toBe('correct')
+      expect(gradeTypedAnswer('key', buildCards([noun])[0].accepted)).toBe('wrong')
+    }
+    const front: VocabItem = { ...schluessel, id: 'vocab.rampe', de: 'Rampe', article: 'die', en: ['The front edge', 'downstage edge'] }
+    expect(buildCards([front])[0].accepted).toEqual(['The front edge', 'the downstage edge'])
+    // EN→DE still requires the German article.
+    const enDe = buildCards([schluessel])[1]
+    expect(gradeTypedAnswer('der schluessel', enDe.accepted)).toBe('correct')
+    expect(gradeTypedAnswer('Schlüssel', enDe.accepted)).toBe('wrong')
+    expect(gradeTypedAnswer('die Schlüssel', enDe.accepted)).toBe('wrong')
   })
 
   it('requires the article for nouns in EN→DE', () => {
@@ -167,7 +193,7 @@ describe('renderFlashcardLesson', () => {
     expect(prompt()).toBe('der Pförtner')
     expect(input().lang).toBe('en')
     expect(container.querySelector('.flashcards-progress')?.textContent).toBe('0 of 2 cards')
-    type('porter')
+    type('the porter')
     expect(prompt()).toBe('stage door keeper')
     expect(input().lang).toBe('de')
     expect(container.querySelector('.flashcards-progress')?.textContent).toBe('1 of 2 cards')
@@ -201,15 +227,15 @@ describe('renderFlashcardLesson', () => {
     const promptEl = container.querySelector('.flashcards-prompt') as HTMLElement
     expect(promptEl.id).not.toBe('')
     expect(input().getAttribute('aria-describedby')).toBe(promptEl.id)
-    type('porter')
+    type('the porter')
     const next = container.querySelector('.flashcards-prompt') as HTMLElement
     expect(input().getAttribute('aria-describedby')).toBe(next.id)
   })
 
   it('announces each correct answer with different text', () => {
     render([pfoertner])
-    type('porter')
-    expect(status()?.textContent).toBe('Correct: porter')
+    type('the porter')
+    expect(status()?.textContent).toBe('Correct: the porter')
     expect(status()?.querySelector('span')?.lang).toBe('en')
     type('der Pförtner')
     expect(status()?.textContent).toBe('Correct: der Pförtner')
@@ -218,7 +244,7 @@ describe('renderFlashcardLesson', () => {
 
   it('does not accept a noun without its article in EN→DE', () => {
     render([pfoertner])
-    type('porter')
+    type('the porter')
     type('Pförtner')
     expect(answers).toHaveLength(1)
     enter()
@@ -231,7 +257,7 @@ describe('renderFlashcardLesson', () => {
     type('doorman')
     enter()
     expect(answers[0].result.outcome).toBe('wrong')
-    expect(container.querySelector('.typed-answer-feedback')?.textContent).toBe('Not quite. Answer: stage door keeper')
+    expect(container.querySelector('.typed-answer-feedback')?.textContent).toBe('Not quite. Answer: the stage door keeper')
     expect(prompt()).toBe('der Pförtner')
     continueButton()!.click()
     expect(prompt()).toBe('proben')
@@ -315,7 +341,7 @@ describe('renderFlashcardLesson', () => {
 
   it('grades with the shared rules by default: almost is requeued like a miss', () => {
     render([pfoertner])
-    type('stage door keeper')
+    type('the stage door keeper')
     type('der Pfortner')
     enter()
     expect(answers[1].result.outcome).toBe('almost')

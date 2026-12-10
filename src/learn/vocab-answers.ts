@@ -27,3 +27,14 @@ export function sharesVocabAnswer(item: VocabItem, other: VocabItem): boolean {
     return vocabAnswers(other, language).some((answer) => own.has(normaliseAnswer(answer)))
   })
 }
+
+/**
+ * English answers for a DE→EN typed card. A noun's prompt shows its article
+ * (`der Schlüssel`), so each answer must carry the matching English article: der, die and
+ * das are all definite, so `the key` is correct and `key` or `a key` is not (#168).
+ */
+export function deEnAnswers(item: VocabItem): string[] {
+  const answers = vocabAnswers(item, 'en')
+  if (item.partOfSpeech !== 'noun' || !item.article) return answers
+  return uniqueAnswers(answers.map((answer) => (/^the\s/i.test(answer.trim()) ? answer : `the ${answer}`)))
+}

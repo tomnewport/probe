@@ -9,6 +9,7 @@ import { openLearnerRepository } from '../learner/idb'
 import type { LearnerRepository } from '../learner/repository'
 import { DAY_MS } from '../learner/scheduler'
 import { buildCards } from '../learn/flashcards'
+import { deEnAnswers } from '../learn/vocab-answers'
 import { pickReviewCards, REVIEW_SESSION_CAP, reviewCard, startReviewSession } from './session'
 
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
@@ -31,7 +32,7 @@ describe('reviewCard', () => {
       kind: 'typed',
       direction: 'de-en',
       prompt: german('vocab.pfoertner'),
-      accepted: item('vocab.pfoertner').en,
+      accepted: item('vocab.pfoertner').en.map((meaning) => `the ${meaning}`),
     })
     expect(reviewCard('vocab.pfoertner:en-de', bundle)).toMatchObject({
       kind: 'typed',
@@ -142,7 +143,7 @@ describe('startReviewSession', () => {
     buttonNamed("I don't know").click()
     buttonNamed('Continue').click()
     expect(prompt()).toBe(german('vocab.probe'))
-    type(item('vocab.probe').en[0])
+    type(deEnAnswers(item('vocab.probe'))[0])
     // The missed card comes back in the same session.
     expect(prompt()).toBe(item('vocab.pfoertner').en[0])
     type(german('vocab.pfoertner'))
@@ -225,7 +226,7 @@ describe('startReviewSession', () => {
     expect(session.cards.map((c) => c.id)).toEqual(
       bundle.vocab.slice(1, 4).reverse().map((v) => `${v.id}:de-en`),
     )
-    while (input()) type(bundle.vocab.find((v) => german(v.id) === prompt())!.en[0])
+    while (input()) type(deEnAnswers(bundle.vocab.find((v) => german(v.id) === prompt())!)[0])
     await session.finished
     expect((await repo.listDueReviews(NOW)).map((r) => r.id)).toEqual([`${bundle.vocab[0].id}:de-en`])
   })
@@ -235,7 +236,7 @@ describe('startReviewSession', () => {
     await schedule('vocab.probe:de-en', DAY_MS)
     const onComplete = vi.fn()
     const session = await startReviewSession({ root, content: bundle, repo, now: () => NOW, onComplete })
-    type(item('vocab.pfoertner').en[0])
+    type(deEnAnswers(item('vocab.pfoertner'))[0])
     session.dispose()
     root.replaceChildren()
     await settle()
