@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('J20: learns about a new theatre term, then reopens its card in reviews offline', async ({ page, context }) => {
+test('J20: learns about a new theatre term, then reopens its card in reviews offline', async ({ page, context }, testInfo) => {
   await page.goto('./')
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
@@ -32,6 +32,11 @@ test('J20: learns about a new theatre term, then reopens its card in reviews off
   await infoButton.press('Enter')
   await expect(infoButton).toHaveAttribute('aria-expanded', 'true')
   await expect(info).toContainText('Tagesdispo')
+  if (testInfo.project.name === 'phone') {
+    const row = await item.boundingBox()
+    const card = await info.boundingBox()
+    expect(card!.width).toBeGreaterThanOrEqual(row!.width - 1)
+  }
   await item.getByRole('button', { name: 'Add to review: die Dispo', exact: true }).click()
   await expect(item.getByRole('button', { name: 'In review: die Dispo', exact: true })).toBeVisible()
 

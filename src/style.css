@@ -815,6 +815,9 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
    scroll sideways. Scoped to the Phrasebook: elsewhere (e.g. the score marking card) a long
    compound may still wrap between parts rather than overflow its card. */
 .phrasebook-entries li { container-type: inline-size; }
+@container (max-width: 28rem) {
+  .phrasebook-text:has(.word-info-button[aria-expanded='true']) { flex-basis: 100%; }
+}
 .phrasebook-entries .word-breakdown { white-space: nowrap; }
 .phrasebook-text:has(.word-breakdown) { min-width: min-content; }
 @container (max-width: 14em) {
