@@ -1,10 +1,10 @@
-# J17: A character video in a lesson
+# J18: A character video in a lesson
 
 **Learner:** a singer working through the Probe track, on a phone or laptop. Default settings, a fresh device.
 
 **Promise being tested:** a lesson can place one of the cast's square videos among its steps (#136). The video plays with its assigned voices and caption, its two questions are asked one at a time with no clock, the learner sees which answers were right, and the lesson goes on. Answers are kept: coming back to the unfinished lesson, offline, replays the downloaded video without asking again.
 
-**Test:** [`e2e/j17-lesson-video.spec.ts`](../../e2e/j17-lesson-video.spec.ts). Runs at 390×844 and 1280×800.
+**Test:** [`e2e/j18-lesson-video.spec.ts`](../../e2e/j18-lesson-video.spec.ts). Runs at 390×844 and 1280×800.
 
 ## Steps
 

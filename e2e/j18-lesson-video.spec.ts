@@ -2,7 +2,7 @@ import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
 /**
- * J17: a character video in a lesson. Spec: docs/journeys/j17-lesson-video.md.
+ * J18: a character video in a lesson. Spec: docs/journeys/j18-lesson-video.md.
  *
  * One test per journey step, run in order on one page, at phone and desktop sizes. The post and
  * its answers come from the authored definitions, so the test follows the published content.

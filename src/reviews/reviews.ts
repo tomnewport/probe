@@ -14,6 +14,7 @@ import { goalLabel, listeningAnswers, readDailyMinutes } from '../today/goals'
 import { goalAction, goalActionView } from '../today/next-action'
 import { endOfDay, planToday, startOfDay } from '../today/plan'
 import { startReviewSession, type ReviewRepository, type ReviewSession } from './session'
+import { createGrammarChecker } from '../learn/grammar-check'
 
 export type ReviewsScreenRepository = ReviewRepository &
   Pick<LearnerRepository, 'listProgress' | 'listAttempts' | 'getSetting'>
@@ -150,7 +151,7 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
         root: board,
         content: bundle,
         repo: learner,
-        conversation: { cast: speakers, playPrompt: prompts, recorder },
+        conversation: { cast: speakers, playPrompt: prompts, recorder, checkGrammar: createGrammarChecker({ vocab: bundle.vocab }) },
         cap,
         now,
         onComplete: ({ reviewed }) => {
