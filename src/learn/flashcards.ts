@@ -520,7 +520,9 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       breakdown.tabIndex = -1
       breakdown.append('Word parts: ', renderGermanWord(document, compound, undefined, reveal.signal))
       card.append(breakdown, cont)
-      breakdown.focus()
+      breakdown.focus({ preventScroll: true })
+      // Scrolling only to the word parts can leave Continue below the visible area.
+      cont.scrollIntoView({ block: 'nearest' })
     } else {
       card.append(cont)
       if (current.kind === 'intro') cont.focus()

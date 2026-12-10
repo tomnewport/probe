@@ -467,6 +467,12 @@ button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .flashcards-card { display: flex; flex-direction: column; gap: 0.5rem; }
 .flashcards-breakdown { margin: 0.25rem 0; }
 .flashcards-continue { align-self: flex-start; min-height: 48px; }
+@media (width < 48rem) {
+  .flashcards-continue {
+    /* Clear the fixed tab bar, including its link padding and top border. */
+    scroll-margin-bottom: calc(var(--tab-bar-height) + 0.5rem + 1px + env(safe-area-inset-bottom));
+  }
+}
 .flashcards-listen { align-self: flex-start; min-height: 48px; }
 .pattern-title { margin: 0; font-size: 1.25rem; }
 .pattern-examples ul { margin: 0 0 0.75rem; padding-left: 1.25rem; }
