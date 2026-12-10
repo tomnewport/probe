@@ -61,6 +61,18 @@
 .video-choices { display: grid; gap: 0.5rem; }
 .video-choices button { text-align: left; padding-block: 0.75rem; }
 .video-post-body > button:not(.video-watch) { margin: 0.5rem 1rem 1rem; }
+/* A character video as a lesson step (#136): the feed's square post card, then feedback and Continue. */
+.lesson-video { display: grid; gap: 0.75rem; max-width: 30rem; margin-block: 1rem; }
+.lesson-video-heading { margin: 0; font-size: 1.1rem; }
+.lesson-video-feedback:empty, .lesson-video-actions:empty { display: none; }
+.lesson-video-summary { font-weight: 700; margin: 0; }
+.lesson-video-results { margin: 0.5rem 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+.lesson-video-results p { margin: 0; }
+.lesson-video-prompt { font-weight: 600; }
+.lesson-video-results li[data-correct='true'] .lesson-video-prompt::after { content: ' ✓'; color: var(--green); }
+.lesson-video-answer { font-weight: 600; }
+.lesson-video-note { margin: 0; color: var(--muted); }
+.lesson-video-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 /* Liked videos (#/videos, #161): the same posts, in a centred column like Today's feed. */
 #videos .video-feed-status, #videos .video-feed-list { max-width: 30rem; margin-inline: auto; }
 /* Dark mode: the same hues on a deep warm background, lightened to meet AA. */

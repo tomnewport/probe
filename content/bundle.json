@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "tracks": [
     {
       "id": "ankommen",
@@ -149,6 +149,7 @@
         "vocab.eingeteilt",
         "vocab.frei-haben"
       ],
+      "videos": [{ "postId": "feed-post-02", "placement": "after" }],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
@@ -317,6 +318,7 @@
         "phrase.markieren",
         "phrase.im-tempo"
       ],
+      "videos": [{ "postId": "feed-post-20", "placement": "after" }],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
@@ -338,6 +340,7 @@
         "vocab.requisit",
         "vocab.zuschauer"
       ],
+      "videos": [{ "postId": "feed-post-12", "placement": "before" }],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."
@@ -359,6 +362,7 @@
         "phrase.ihre-position",
         "phrase.kurze-pause"
       ],
+      "videos": [{ "postId": "feed-pilot-01", "placement": "after" }],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6. Check whether links and rechts are usually given from the stage or the audience."
@@ -433,6 +437,7 @@
         "phrase.welche-seite",
         "phrase.bei-mir-takt"
       ],
+      "videos": [{ "postId": "feed-post-04", "placement": "after" }],
       "nativeCheck": {
         "status": "pending",
         "notes": "No native-speaker reviewer yet; ask the singers interviewed for #6."

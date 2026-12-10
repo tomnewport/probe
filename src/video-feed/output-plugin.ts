@@ -3,10 +3,14 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { isAbsolute, relative, resolve } from 'node:path'
 import { VideoFeedSchema } from './model'
+import type { Lesson } from '../content/schema'
+
+const DEFINITIONS = 'docs/feed/posts-001-020.json'
+const BUNDLE = 'content/bundle.json'
 
 /** Join the single authoring source to published video entries; queued audio is never playable. */
 export function collectVideoFeed(root: string) {
-  const definitions = JSON.parse(readFileSync(resolve(root, 'docs/feed/posts-001-020.json'), 'utf8'))
+  const definitions = JSON.parse(readFileSync(resolve(root, DEFINITIONS), 'utf8'))
   const media = JSON.parse(readFileSync(resolve(root, 'docs/feed/media-manifest.json'), 'utf8'))
   if (media.schemaVersion !== 1 || media.ratio !== '1:1') throw new Error('Unsupported feed media manifest')
   const byId = new Map<string, { id: string; username: string; caption: string; questions: unknown }>()
@@ -34,7 +38,30 @@ export function collectVideoFeed(root: string) {
     sources.push(path)
     return { ...definition, src, poster, width: entry.width, height: entry.height, durationSeconds: entry.durationSeconds, bytes: source.length }
   })
-  return { manifest: VideoFeedSchema.parse({ schemaVersion: 1, posts }), videos, sources }
+  return { manifest: VideoFeedSchema.parse({ schemaVersion: 1, posts }), videos, sources, definedIds: new Set(byId.keys()) }
+}
+
+/**
+ * Lesson videos (#136) that don't resolve: a post id with no definition, or a defined post whose
+ * video isn't published yet (lessons only reference playable posts).
+ */
+export function lessonVideoErrors(
+  lessons: readonly Pick<Lesson, 'id' | 'videos'>[],
+  definedIds: ReadonlySet<string>,
+  publishedIds: ReadonlySet<string>,
+): string[] {
+  return lessons.flatMap((lesson) => (lesson.videos ?? []).flatMap(({ postId }) => {
+    if (!definedIds.has(postId)) return [`${lesson.id}: video post "${postId}" does not match any feed post`]
+    if (!publishedIds.has(postId)) return [`${lesson.id}: video post "${postId}" has no published video yet`]
+    return []
+  }))
+}
+
+/** Fails with every lesson video reference in the content bundle that doesn't resolve. */
+export function checkLessonVideos(root: string, feed = collectVideoFeed(root)): void {
+  const bundle = JSON.parse(readFileSync(resolve(root, BUNDLE), 'utf8')) as { lessons: Pick<Lesson, 'id' | 'videos'>[] }
+  const errors = lessonVideoErrors(bundle.lessons, feed.definedIds, new Set(feed.manifest.posts.map((p) => p.id)))
+  if (errors.length) throw new Error(`Invalid lesson videos in ${BUNDLE}:\n${errors.map((e) => `  - ${e}`).join('\n')}`)
 }
 
 /** Small metadata is precached; the unchanged assigned-voice MP4s are fetched on demand. */
@@ -44,8 +71,10 @@ export function videoFeedOutput(root: string): Plugin {
     name: 'probe:video-feed',
     configResolved(config) { base = config.base },
     buildStart() {
-      const { sources } = collectVideoFeed(root)
-      for (const file of ['docs/feed/posts-001-020.json', 'docs/feed/media-manifest.json', ...sources]) {
+      const feed = collectVideoFeed(root)
+      // Lessons reference feed posts by id; a reference that doesn't resolve fails the build.
+      checkLessonVideos(root, feed)
+      for (const file of [DEFINITIONS, 'docs/feed/media-manifest.json', ...feed.sources]) {
         this.addWatchFile(resolve(root, file))
       }
     },
