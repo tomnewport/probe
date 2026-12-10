@@ -157,7 +157,7 @@ describe('playLesson', () => {
   const type = (text: string) => {
     const field = input()
     for (const ch of text) {
-      if (!field.isConnected) return
+      if (!field.isConnected || field.readOnly) return
       field.value += ch
       field.dispatchEvent(new Event('input', { bubbles: true }))
     }
@@ -183,6 +183,7 @@ describe('playLesson', () => {
     const v = bundle.vocab.find((i) => prompt() === german(i.id) || prompt() === i.en[0])!
     if (root.querySelector('.multiple-choice-option')) {
       buttonNamed(v.en[0]).click()
+      buttonNamed('Continue')?.click()
       return
     }
     if (!right) {
@@ -191,7 +192,25 @@ describe('playLesson', () => {
       return
     }
     type(prompt() === german(v.id) ? deEnAnswers(v)[0] : german(v.id))
+    buttonNamed('Continue')?.click()
   }
+
+  it('reveals compound parts only after scoring the first exposure in a vocab lesson', async () => {
+    const content = vocabContent()
+    content.lessons[0].itemIds = ['vocab.probebuehne']
+    const session = playLesson({ root, lesson: content.lessons[0], content, repo, now: () => NOW, playAudio: () => {} })
+    await session.ready
+
+    expect(prompt()).toBe('die Probebühne')
+    expect(root.querySelector('.word-part')).toBeNull()
+    buttonNamed('rehearsal stage').click()
+    expect(root.querySelector('.multiple-choice-feedback')?.textContent).toBe('Correct')
+    expect([...root.querySelectorAll('.word-part')].map((part) => part.textContent)).toEqual(['Probe', 'bühne'])
+    buttonNamed('Continue').click()
+    expect(input()).not.toBeNull()
+    expect(root.querySelector('.word-part')).toBeNull()
+    session.dispose()
+  })
 
   it('runs a vocab lesson: first exposure for unseen items, then typed cards both ways; saves and schedules every answer', async () => {
     await repo.addAttempt({ itemId: 'vocab.pfoertner', exerciseType: 'listening', correct: true, responseMs: 1, at: NOW - DAY_MS })

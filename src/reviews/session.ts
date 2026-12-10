@@ -112,7 +112,7 @@ export async function startReviewSession(opts: ReviewSessionOptions): Promise<Re
   let resolveFinished: (result: ReviewResult) => void = () => {}
   const finished = new Promise<ReviewResult>((resolve) => (resolveFinished = resolve))
 
-  renderFlashcardLesson(opts.root, {
+  const lesson = renderFlashcardLesson(opts.root, {
     cards,
     doneText: 'Every card answered correctly.',
     conversation: opts.conversation,
@@ -136,6 +136,7 @@ export async function startReviewSession(opts: ReviewSessionOptions): Promise<Re
     finished,
     dispose() {
       disposed = true
+      lesson.dispose()
     },
   }
 }

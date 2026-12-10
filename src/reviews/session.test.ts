@@ -226,7 +226,13 @@ describe('startReviewSession', () => {
     expect(session.cards.map((c) => c.id)).toEqual(
       bundle.vocab.slice(1, 4).reverse().map((v) => `${v.id}:de-en`),
     )
-    while (input()) type(deEnAnswers(bundle.vocab.find((v) => german(v.id) === prompt())!)[0])
+    for (const card of session.cards) {
+      expect(card.kind).toBe('typed')
+      const vocab = bundle.vocab.find((v) => v.id === card.itemId)!
+      expect(prompt()).toBe(german(vocab.id))
+      type(deEnAnswers(vocab)[0])
+      buttonNamed('Continue')?.click()
+    }
     await session.finished
     expect((await repo.listDueReviews(NOW)).map((r) => r.id)).toEqual([`${bundle.vocab[0].id}:de-en`])
   })
