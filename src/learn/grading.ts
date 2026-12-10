@@ -42,6 +42,19 @@ export function normaliseAnswer(text: string): string {
     .replace(/ß/g, 'ss')
 }
 
+/**
+ * Accepted answers that would finish typing before a longer answer can be entered.
+ * Final `.`, `!`, `?` or spaces are safe: the typed-answer field clears those when they
+ * spill into the next card. Other suffixes would become an unintended next answer.
+ */
+export function prefixPairs(answers: readonly string[]): string[] {
+  const norm = answers.map(normaliseAnswer)
+  const onlyAddsFinalPunctuation = (a: string, b: string) => /^[\s.!?]+$/.test(b.slice(a.length))
+  return norm.flatMap((a) =>
+    norm.filter((b) => b !== a && b.startsWith(a) && !onlyAddsFinalPunctuation(a, b)).map((b) => `${a} < ${b}`),
+  )
+}
+
 /** Levenshtein edit distance (insertions, deletions and substitutions each cost 1). */
 export function levenshtein(a: string, b: string): number {
   const x = [...a]

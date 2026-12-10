@@ -80,6 +80,27 @@ describe('buildListeningQuestions', () => {
     expect(new Set(q.options).size).toBe(LISTENING_OPTIONS)
   })
 
+  it('excludes overlapping alternatives in either language while keeping the primary audio and answer', () => {
+    const item: VocabItem = {
+      ...phrase('p.wait', 'Warten Sie bitte', 'Please wait'),
+      audioId: 'audio.wait',
+      alternatives: { en: ['Hold on please'], de: ['Bitte warten Sie'] },
+    }
+    const english: VocabItem = { ...phrase('p.moment', 'Einen Moment bitte', 'One moment'), alternatives: { en: ['hold  ON please'] } }
+    const german = phrase('p.stop', 'Bitte warten Sie', 'Stop a moment')
+    const [question] = buildListeningQuestions([item], { distractors: [english, german, ...phrases.slice(1, 4)] })
+    expect(question).toMatchObject({ text: 'Warten Sie bitte', audioId: 'audio.wait', answer: 'Please wait' })
+    expect([...question.options].sort()).toEqual(['Please wait', ...phrases.slice(1, 4).map((p) => p.en[0])].sort())
+  })
+
+  it('compares English overlaps and duplicate choices with grading normalization', () => {
+    const item = phrase('p.again', 'Noch mal', 'Again', 'Grüßen Sie ihn')
+    const overlap = phrase('p.hello', 'Sagen Sie hallo', 'Say hello', 'GRUESSEN  Sie ihn')
+    const twin = { ...phrases[1], id: 'p.twin', de: 'Takt zwanzig', en: [' FROM  bar twenty '] }
+    const [question] = buildListeningQuestions([item], { distractors: [overlap, phrases[1], twin, phrases[2], phrases[3]], random: first })
+    expect([...question.options].sort()).toEqual(['Again', ...phrases.slice(1, 4).map((p) => p.en[0])].sort())
+  })
+
   it('uses the article for nouns', () => {
     const [q] = buildListeningQuestions([nouns[0]], { distractors: [...nouns.slice(1), phrases[0]] })
     expect(q.text).toBe('der Pförtner')

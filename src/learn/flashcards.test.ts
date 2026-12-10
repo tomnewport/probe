@@ -24,6 +24,13 @@ const proben: VocabItem = { id: 'vocab.proben', de: 'proben', en: ['to rehearse'
 const laut: VocabItem = { id: 'vocab.laut', de: 'laut', en: ['loud'], partOfSpeech: 'adjective' }
 const leise: VocabItem = { id: 'vocab.leise', de: 'leise', en: ['quiet', 'soft'], partOfSpeech: 'adjective' }
 const singen: VocabItem = { id: 'vocab.singen', de: 'singen', en: ['to sing'], partOfSpeech: 'verb' }
+const wait: VocabItem = {
+  id: 'phrase.wait',
+  de: 'Warten Sie bitte',
+  en: ['Please wait', 'Wait here'],
+  partOfSpeech: 'phrase',
+  alternatives: { en: ['Hold on please'], de: ['Bitte warten Sie'] },
+}
 
 describe('buildCards', () => {
   it('makes a DE→EN and an EN→DE card for every item, recognition first', () => {
@@ -50,6 +57,13 @@ describe('buildCards', () => {
   it('germanForm adds the article only to nouns', () => {
     expect(germanForm(pfoertner)).toBe('der Pförtner')
     expect(germanForm(laut)).toBe('laut')
+  })
+
+  it('adds phrase alternatives to the same two cards while retaining primary prompts and answers', () => {
+    expect(buildCards([wait])).toMatchObject([
+      { id: 'phrase.wait:de-en', prompt: 'Warten Sie bitte', accepted: ['Please wait', 'Wait here', 'Hold on please'] },
+      { id: 'phrase.wait:en-de', prompt: 'Please wait', accepted: ['Warten Sie bitte', 'Bitte warten Sie'] },
+    ])
   })
 })
 
@@ -158,6 +172,28 @@ describe('renderFlashcardLesson', () => {
     expect(input().lang).toBe('de')
     expect(container.querySelector('.flashcards-progress')?.textContent).toBe('1 of 2 cards')
     expect(document.activeElement).toBe(input())
+  })
+
+  it('accepts reviewed phrase alternatives while typing in both directions', () => {
+    render([wait])
+    expect(prompt()).toBe(wait.de)
+    type('Hold on please')
+    expect(prompt()).toBe(wait.en[0])
+    type('Bitte warten Sie')
+    expect(completed).toBe(1)
+    expect(answers.map((answer) => answer.result)).toMatchObject([
+      { outcome: 'correct', input: 'Hold on please' },
+      { outcome: 'correct', input: 'Bitte warten Sie' },
+    ])
+  })
+
+  it('reveals each primary translation after a missed phrase with alternatives', () => {
+    render([wait])
+    ;(container.querySelector('.typed-answer button') as HTMLButtonElement).click()
+    expect(container.querySelector('.typed-answer-feedback')?.textContent).toBe('Answer: Please wait')
+    continueButton()!.click()
+    ;(container.querySelector('.typed-answer button') as HTMLButtonElement).click()
+    expect(container.querySelector('.typed-answer-feedback')?.textContent).toBe('Answer: Warten Sie bitte')
   })
 
   it('describes the input with the prompt being asked', () => {
@@ -338,6 +374,23 @@ describe('first exposure cards', () => {
     expect(card.options).toContain('loud')
   })
 
+  it('excludes items sharing any accepted answer, including alternatives in either language', () => {
+    const english: VocabItem = { id: 'phrase.stay', de: 'Bleiben Sie hier', en: ['Stay there', 'Wait here'], partOfSpeech: 'phrase' }
+    const alias: VocabItem = { id: 'phrase.moment', de: 'Einen Moment bitte', en: ['One moment'], partOfSpeech: 'phrase', alternatives: { en: ['hold  ON please'] } }
+    const german: VocabItem = { id: 'phrase.stop', de: 'Bitte warten Sie', en: ['Stop a moment'], partOfSpeech: 'phrase' }
+    const [card] = buildIntroCards([wait], {
+      lessonItems: [wait, english, laut],
+      distractors: [alias, german, proben, singen],
+    })
+    expect([...card.options].sort()).toEqual(['Please wait', 'loud', 'to rehearse', 'to sing'])
+  })
+
+  it('deduplicates wrong meanings using grading normalization across both sources', () => {
+    const duplicate = { ...laut, id: 'vocab.loud', de: 'lauter', en: [' LOUD '] }
+    const [card] = buildIntroCards([wait], { lessonItems: [laut], distractors: [duplicate, proben, singen] })
+    expect([...card.options].sort()).toEqual(['Please wait', 'loud', 'to rehearse', 'to sing'])
+  })
+
   it('orders the options with the random source', () => {
     const a = buildIntroCards([pfoertner, proben, laut], { random: () => 0 })[0].options
     const b = buildIntroCards([pfoertner, proben, laut], { random: () => 0.99 })[0].options
@@ -422,6 +475,13 @@ describe('renderFlashcardLesson first exposure', () => {
     expect(played).toEqual([{ audioId: 'audio.vocab.pfoertner', text: 'der Pförtner' }])
     ;(container.querySelector('.flashcards-listen') as HTMLButtonElement).click()
     expect(played).toHaveLength(2)
+  })
+
+  it('introduces only the primary phrase meaning and plays only its primary German', () => {
+    render([{ ...wait, audioId: 'audio.wait' }])
+    expect(prompt()).toBe(wait.de)
+    expect(options().map((button) => button.textContent)).toEqual([wait.en[0]])
+    expect(played).toEqual([{ audioId: 'audio.wait', text: wait.de }])
   })
 
   it('moves on after the right choice and then asks the item typed only', () => {
