@@ -45,7 +45,7 @@ describe('renderTypedAnswer', () => {
     const { root, input } = render()
     expect(root.querySelector('label')?.htmlFor).toBe(input.id)
     expect(root.querySelector('label')?.textContent).toBe('rehearsal')
-    const buttons = [...root.querySelectorAll('button')].map((b) => b.textContent)
+    const buttons = [...root.querySelectorAll(':scope > button')].map((b) => b.textContent)
     expect(buttons).toEqual(["I don't know"])
     expect(root.querySelector('form')).toBeNull()
   })

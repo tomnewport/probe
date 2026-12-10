@@ -20,6 +20,7 @@ import { AUDIO_CACHE } from './offline/audio-packs'
 import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
 import { mountBackup } from './settings/backup'
+import { mountLetterHintsSetting } from './settings/letter-hints'
 import { createLessonMediaService } from './media/media'
 import { mountVideos } from './video-feed/videos'
 import { speedReactionHost } from './media/character-reaction'
@@ -42,6 +43,7 @@ const content = fetch(`${base}content/bundle.json`).then((response) => {
   return response.json() as Promise<ContentBundle>
 })
 const repo = openLearnerRepository()
+void mountLetterHintsSetting($<HTMLInputElement>('setting-letter-hints'), $('letter-hints-status'), repo)
 
 // Haptics and sound: one helper for every reward, following the Settings toggles.
 // Screens that play rewards are given `feedback`: the checkpoint after a lesson gets

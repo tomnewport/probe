@@ -37,6 +37,30 @@ describe('gradeTypedAnswer', () => {
     expect(grade('to rehearse', 'To rehearse')).toBe('correct')
   })
 
+  it.each([
+    ['Wo finde ich die Probebühne?', 'Wo finde ich die Probebühne'],
+    ['Hold back a little here please', 'Hold back a little here, please'],
+    ['Ab wo bitte', 'Ab wo, bitte'],
+    ['Kommen Sie bitte!', 'Kommen Sie bitte'],
+    ['He is rehearsing.', 'He is rehearsing'],
+    ['I’ll give you the cue', "I'll give you the cue"],
+  ])('accepts %j and %j as punctuation variants', (input, model) => {
+    expect(grade(input, model)).toBe('correct')
+    expect(grade(model, input)).toBe('correct')
+  })
+
+  it('handles optional punctuation before evaluating spelling and article errors', () => {
+    expect(grade('Wo finde ich di Probebühne?', 'Wo finde ich die Probebühne')).toBe('wrong')
+    expect(grade('Ab wo, bite?', 'Ab wo, bitte')).toBe('almost')
+    expect(grade('Hold back a litle here please.', 'Hold back a little here, please')).toBe('almost')
+  })
+
+  it('preserves meaningful punctuation inside answers', () => {
+    expect(grade('Ill give you the cue', "I'll give you the cue")).toBe('almost')
+    expect(grade('Ab dem 48 Takt', 'Ab dem 48. Takt')).toBe('almost')
+    expect(grade('Takt 10141040', 'Takt 1014-1040')).not.toBe('correct')
+  })
+
   it('accepts ae/oe/ue for ä/ö/ü and ss for ß as correct', () => {
     expect(grade('der Pfoertner', 'der Pförtner')).toBe('correct')
     expect(grade('das Maedchen', 'das Mädchen')).toBe('correct')

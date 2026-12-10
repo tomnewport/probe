@@ -56,6 +56,8 @@ export interface TypedAnswer {
   dontKnow: HTMLButtonElement
 }
 
+const GERMAN_KEYS = ['ä', 'ö', 'ü', 'ß']
+
 let nextId = 0
 
 /**
@@ -95,6 +97,43 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   input.enterKeyHint = 'done'
   if (opts.lang) input.lang = opts.lang
 
+  const shortcuts = document.createElement('div')
+  shortcuts.className = 'typed-answer-german-keys'
+  shortcuts.setAttribute('role', 'group')
+  shortcuts.setAttribute('aria-label', 'German letters')
+  const model = opts.accepted[0].normalize('NFC').toLowerCase()
+  const keys = (opts.lang === 'de' ? GERMAN_KEYS : []).map((character) => {
+    const key = document.createElement('button')
+    key.type = 'button'
+    const label = document.createElement('span')
+    label.className = 'visually-hidden'
+    label.textContent = 'Insert '
+    const hint = document.createElement('span')
+    hint.className = 'visually-hidden german-key-hint'
+    hint.textContent = ' (needed in the model answer)'
+    key.append(label, character, hint)
+    // Keep the keyboard open and retain the selection when a key is tapped.
+    key.addEventListener('pointerdown', (e) => {
+      if (document.activeElement === input) e.preventDefault()
+    })
+    key.addEventListener('click', () => {
+      if (input.readOnly) return
+      input.focus()
+      input.setRangeText(character, input.selectionStart ?? input.value.length, input.selectionEnd ?? input.value.length, 'end')
+      input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: character }))
+    })
+    return { key, character, needed: model.split(character).length - 1 }
+  })
+  shortcuts.append(...keys.map(({ key }) => key))
+
+  const updateHints = () => {
+    const typed = input.value.normalize('NFC').toLowerCase()
+    for (const { key, character, needed } of keys) {
+      key.toggleAttribute('data-needed', typed.split(character).length - 1 < needed)
+    }
+  }
+  updateHints()
+
   const dontKnow = document.createElement('button')
   dontKnow.type = 'button'
   dontKnow.textContent = "I don't know"
@@ -104,7 +143,9 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   feedback.className = 'typed-answer-feedback'
   feedback.setAttribute('role', 'status')
 
-  root.append(label, input, dontKnow, feedback)
+  root.append(label)
+  if (keys.length) root.append(shortcuts)
+  root.append(input, dontKnow, feedback)
   container.append(root)
 
   let done = false
@@ -112,6 +153,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     done = true
     input.readOnly = true
     dontKnow.setAttribute('aria-disabled', 'true')
+    for (const { key } of keys) key.disabled = true
     root.dataset.outcome = outcome
     opts.onResult({ outcome, input: input.value, answer, responseMs: now() - started })
   }
@@ -136,6 +178,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     // or `?`, so clear a field that holds nothing else. Text being edited is never rewritten,
     // so the caret and any IME composition are left alone.
     if (!(e as InputEvent).isComposing && /^[\s.!?]+$/.test(input.value)) input.value = ''
+    updateHints()
     if (matcher(input.value, opts.accepted) !== 'correct') return
     feedback.textContent = 'Correct'
     finish('correct', answerFor('correct'))

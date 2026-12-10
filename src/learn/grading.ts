@@ -4,7 +4,7 @@
  * default matcher.
  *
  * - Correct: matches an accepted answer ignoring case and surrounding whitespace, with
- *   `ae/oe/ue` accepted for `ä/ö/ü` and `ss` for `ß`.
+ *   optional sentence punctuation ignored and `ae/oe/ue/ss` accepted for `ä/ö/ü/ß`.
  * - Almost: one edit (Levenshtein distance 1, after that normalisation) away from an
  *   accepted answer of `ALMOST_MIN_LETTERS` or more letters. The caller shows the spelling
  *   and requeues the card, as for a wrong answer.
@@ -28,30 +28,33 @@ const ARTICLES = new Set([
 
 /**
  * Normalises an answer for comparison: Unicode NFC, lower case, trimmed, inner whitespace
- * collapsed, and `ä/ö/ü/ß` spelled `ae/oe/ue/ss`, so either spelling matches the other.
+ * collapsed, and `ä/ö/ü/ß` spelled `ae/oe/ue/ss`. Sentence-ending marks and the comma
+ * before a final please/bitte are optional (#172). Curly apostrophes match straight ones.
  */
 export function normaliseAnswer(text: string): string {
   return text
     .normalize('NFC')
     .toLowerCase()
     .trim()
+    .replace(/[.!?]+$/, '')
+    .trimEnd()
+    .replace(/(\S)\s*,\s*(please|bitte)$/, '$1 $2')
     .replace(/\s+/g, ' ')
     .replace(/ä/g, 'ae')
     .replace(/ö/g, 'oe')
     .replace(/ü/g, 'ue')
     .replace(/ß/g, 'ss')
+    .replace(/’/g, "'")
 }
 
 /**
  * Accepted answers that would finish typing before a longer answer can be entered.
- * Final `.`, `!`, `?` or spaces are safe: the typed-answer field clears those when they
- * spill into the next card. Other suffixes would become an unintended next answer.
+ * Answers that differ only in optional punctuation have the same normalized form.
  */
 export function prefixPairs(answers: readonly string[]): string[] {
   const norm = answers.map(normaliseAnswer)
-  const onlyAddsFinalPunctuation = (a: string, b: string) => /^[\s.!?]+$/.test(b.slice(a.length))
   return norm.flatMap((a) =>
-    norm.filter((b) => b !== a && b.startsWith(a) && !onlyAddsFinalPunctuation(a, b)).map((b) => `${a} < ${b}`),
+    norm.filter((b) => b !== a && b.startsWith(a)).map((b) => `${a} < ${b}`),
   )
 }
 
@@ -107,10 +110,14 @@ export function gradeAgainst(input: string, accepted: string): Verdict {
   const expected = normaliseAnswer(accepted)
   if (given === '') return 'wrong'
   if (given === expected) return 'correct'
-  if (levenshtein(given, expected) !== 1) return 'wrong'
+  // A typo in the final please/bitte must not make its comma count as a second edit.
+  const nearGiven = / (?:please|bitte)$/.test(expected)
+    ? given.replace(/(\S)\s*,\s*([^\s,]+)$/, '$1 $2')
+    : given
+  if (levenshtein(nearGiven, expected) !== 1) return 'wrong'
 
   // An article error is always wrong, wherever the article is in the answer.
-  if (editTouchesArticle(given, expected)) return 'wrong'
+  if (editTouchesArticle(nearGiven, expected)) return 'wrong'
 
   // Only answers of 5+ letters (as written, not counting the article) tolerate a typo.
   const article = leadingArticle(expected)

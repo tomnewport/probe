@@ -26,3 +26,4 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | [J12](j12-todays-video.md) | Today's video: one cast video a day in Today's feed, two timed questions, a like for both right, liked videos replayed offline, a new one the next day | Spec and test |
 | [J13](j13-feedback.md) | Sending feedback from a lesson: the first-run notice, general and on-screen feedback, the public preview, and the pre-filled GitHub issue, offline too | Spec and test |
 | [J14](j14-translation-alternatives.md) | Reviewing phrases offline with accepted translations in both directions | Spec and test |
+| [J15](j15-typed-punctuation.md) | Typing optional punctuation and using umlaut keys on a phone in reviews | Spec and test |

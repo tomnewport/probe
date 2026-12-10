@@ -77,8 +77,10 @@ describe('renderPatternLesson', () => {
   const prompt = () => container.querySelector('.flashcards-prompt')?.textContent
   const type = (text: string) => {
     for (const ch of text) {
-      input().value += ch
-      input().dispatchEvent(new Event('input', { bubbles: true }))
+      const field = input()
+      if (!field) break // A final punctuation mark can follow the last accepted answer.
+      field.value += ch
+      field.dispatchEvent(new Event('input', { bubbles: true }))
     }
   }
   const enter = (repeat = false) =>
@@ -138,7 +140,7 @@ describe('renderPatternLesson', () => {
       asked.push(prompt()!)
       if (prompt() === 'Ask someone to wait.' && asked.filter((p) => p === prompt()).length === 1) {
         // Miss it a second time with "I don't know".
-        container.querySelector<HTMLButtonElement>('.typed-answer button')!.click()
+        container.querySelector<HTMLButtonElement>('.typed-answer > button')!.click()
         continueButton()!.click()
         continue
       }
