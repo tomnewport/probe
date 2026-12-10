@@ -15,6 +15,7 @@ import { FIRST_EXPOSURE_EXERCISE, recordReview } from '../learner/scheduler'
 import { loadCheckpoint, renderCheckpoint, type Rewards } from '../progress/checkpoint'
 import { lessonMood, pickRewardLine, renderReward, sceneCharacters, type RewardStill } from '../progress/reward'
 import { loadModulePictures, renderModulePictures } from '../progress/module-pictures'
+import { createGrammarChecker } from './grammar-check'
 import { createPromptPlayer, renderConversation, type ConversationAnswer, type PlayPrompt, type Recorder } from './conversation'
 import { createAudioPlayer, speakGerman, type AudioPlayer, type PlayAudio } from './first-exposure'
 import { renderFlashcardLesson, seenItemIds, type FlashcardAnswer } from './flashcards'
@@ -458,6 +459,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           cast,
           playPrompt,
           recorder: opts.recorder,
+          checkGrammar: createGrammarChecker({ vocab: content.vocab }),
           playScene: (scene, card) => playScene(scene, card, true),
           onAnswer: (answer) => save(conversationAttempt(answer, now())),
           onComplete: () => void complete(),

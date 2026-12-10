@@ -218,6 +218,51 @@ describe('renderConversation', () => {
     expect(q('.conversation-prompt').textContent).toBe(anmelden.prompt)
   })
 
+  it('shows grammar feedback on a typed reply, apart from the self-grade (#169)', () => {
+    render()
+    typeReply('Ja, um meinen Handy')
+    const grammar = q('.conversation-grammar')
+    expect(grammar.dataset.status).toBe('issues')
+    expect(q('.conversation-grammar-change del').textContent).toBe('um meinen Handy')
+    expect(q('.conversation-grammar-change ins').textContent).toBe('um mein Handy')
+    expect(q('.conversation-grammar-why').textContent).toContain('neuter (das Handy)')
+    expect(q('.conversation-grammar-suggested').textContent).toBe('Suggested: Ja, um mein Handy')
+    expect(grammar.textContent).toContain('grammar only, not whether your reply fits')
+    // Its own panel, before the model answers; the self-grade is unchanged.
+    expect(grammar.closest('.conversation-grades')).toBeNull()
+    expect(grammar.compareDocumentPosition(q('.conversation-models')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    grade('Understood')
+    expect(answers[0]).toMatchObject({ reply: { kind: 'typed', text: 'Ja, um meinen Handy' }, grade: 'understood' })
+  })
+
+  it('accepts a grammatical reply that differs from the model answers', () => {
+    render()
+    typeReply('Ich gehe heute zur Probe im zweiten Stock.')
+    expect(q('.conversation-grammar').dataset.status).toBe('ok')
+    expect(qa('.conversation-grammar-issues li')).toEqual([])
+  })
+
+  it('reviews and grades as before when the grammar check is unavailable', () => {
+    render({
+      checkGrammar: () => {
+        throw new Error('unavailable')
+      },
+    })
+    typeReply('Ja, um meinen Handy')
+    expect(q('.conversation-grammar').dataset.status).toBe('unavailable')
+    expect(qa('.conversation-models li')).toHaveLength(2)
+    grade('Natural')
+    qa('.conversation-branch')[1].click()
+    expect(q('.conversation-prompt').textContent).toBe('Das KBB ist im zweiten Stock.')
+  })
+
+  it('leaves the grammar check out when it is turned off', () => {
+    render({ checkGrammar: null })
+    typeReply('Ja, um meinen Handy')
+    expect(qa('.conversation-grammar')).toEqual([])
+    expect(qa('.conversation-grade')).toHaveLength(3)
+  })
+
   it('reports the self-grade once with the reply', () => {
     render()
     typeReply('Ich möchte zum KBB.')
@@ -281,6 +326,8 @@ describe('renderConversation', () => {
     expect(recorder.stop).toHaveBeenCalledOnce()
     expect(q<HTMLAudioElement>('.conversation-your-audio').getAttribute('src')).toBe('blob:recording')
     expect(qa('.conversation-models li')).toHaveLength(2)
+    // A recording has no transcript to check.
+    expect(qa('.conversation-grammar')).toEqual([])
     grade('Natural')
     expect(answers[0]).toMatchObject({ reply: { kind: 'spoken', audio: recording }, grade: 'natural', responseMs: 3000 })
   })
