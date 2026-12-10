@@ -71,7 +71,7 @@ export interface ReviewSessionOptions {
   content: ReviewContent
   repo: ReviewRepository
   /** Speaker names, prompt audio and recording for conversation prompts. */
-  conversation?: Pick<ConversationOptions, 'cast' | 'playPrompt' | 'recorder'>
+  conversation?: Pick<ConversationOptions, 'cast' | 'playPrompt' | 'recorder' | 'checkGrammar'>
   cap?: number
   /** Epoch ms clock: which cards are due, and when each answer was given. */
   now?: () => number
