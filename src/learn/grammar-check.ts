@@ -133,8 +133,11 @@ function buildLexicon(opts: GrammarCheckerOptions): Map<string, NounEntry> {
   }
   for (const item of opts.vocab ?? []) {
     if (item.partOfSpeech !== 'noun' || !item.article) continue
-    // "die musikalische Probe": the noun is the last word.
-    const noun = item.de.trim().split(/\s+/).pop()
+    // "die musikalische Probe": the noun is the last word, after lower-case adjectives. In a
+    // name such as "der NV Bühne" (der Normalvertrag) the last word isn't the head noun, so skip it.
+    const words = item.de.trim().split(/\s+/)
+    const noun = words.pop()
+    if (words.some((w) => /^[A-ZÄÖÜ]/.test(w))) continue
     if (noun && /^[A-ZÄÖÜ]/.test(noun)) genders.set(noun, ARTICLE_GENDER[item.article])
   }
   const lexicon = new Map<string, NounEntry>()
