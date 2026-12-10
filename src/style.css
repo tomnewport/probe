@@ -152,6 +152,9 @@ button,
 .pattern-start,
 .listening-drill-continue,
 .place-drill-continue,
+.inspizient-start,
+.inspizient-me,
+.inspizient-continue,
 .conversation-send,
 .scene-next {
   border: 2px solid var(--wine);
@@ -160,7 +163,8 @@ button,
   font-weight: 700;
 }
 :is(.today-action, .checkpoint-action, .goal-next-action, .minigame-play, .flashcards-continue, .pattern-start,
-  .listening-drill-continue, .place-drill-continue, .conversation-send, .scene-next):hover {
+  .listening-drill-continue, .place-drill-continue, .inspizient-start, .inspizient-me, .inspizient-continue,
+  .conversation-send, .scene-next):hover {
   background: var(--wine2);
   border-color: var(--wine2);
 }
@@ -561,6 +565,31 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .listening-drill-review-german { font-weight: 600; }
 .listening-drill-review-answer { color: var(--muted); font-size: 0.95rem; }
 .listening-drill-review-outcome { font-weight: 700; color: var(--ink); }
+/* Inspizient call drill (#37): who you are, the noise level, and one big tap target. */
+.inspizient-drill { display: flex; flex-direction: column; gap: 0.75rem; }
+.inspizient-role { padding: 0.75rem; border: 1px solid var(--line); border-radius: 0.625rem; background: var(--card); }
+.inspizient-role p { margin: 0 0 0.5rem; }
+.inspizient-you { font-weight: 700; }
+.inspizient-listen-for { margin: 0; padding-left: 1.25rem; font-weight: 600; }
+.inspizient-noise { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 0.625rem; }
+.inspizient-noise-legend { padding: 0 0.25rem; font-weight: 600; }
+.inspizient-noise-level { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 44px; }
+.inspizient-progress, .inspizient-status { margin: 0; color: var(--muted); }
+.inspizient-start, .inspizient-continue { align-self: flex-start; min-height: 48px; }
+.inspizient-me { min-height: 96px; font-size: 1.4rem; }
+.inspizient-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.inspizient-card p { margin: 0; overflow-wrap: anywhere; }
+.inspizient-verdict, .inspizient-done { font-weight: 600; }
+.inspizient-done:focus { outline: none; }
+.inspizient-said { font-weight: 600; }
+.inspizient-review { display: flex; flex-direction: column; gap: 0.5rem; }
+.inspizient-review-title { margin: 0.5rem 0 0; font-size: 1.1rem; }
+.inspizient-review-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.inspizient-review-item { padding: 0.625rem 0.75rem; border: 1px solid var(--line); border-left-width: 4px; border-radius: 0.625rem; background: var(--card); }
+.inspizient-review-item.is-correct { border-left-color: var(--green); }
+.inspizient-review-item.is-wrong { border-left-color: var(--red); }
+.inspizient-review-german { font-weight: 600; }
+.inspizient-review-whose, .inspizient-review-answer { color: var(--muted); font-size: 0.95rem; }
 
 /* Today (#160): a compact goal strip, then a feed of post cards like the listening feed's
    (.video-post): full-bleed on phones, a centred column of at most 480px on wider screens. No

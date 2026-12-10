@@ -149,9 +149,9 @@ describe('Today screen', () => {
       'Today’s goal 1 of 8 done Learn 7 lessons 0 of 7 Clear due reviews Done 7 lessons left. Start lesson Tomorrow: Do 10 listening drills',
     )
     expect(cardText('learn')).toBe('Learn At the stage door Ankommen · Vocabulary Start')
-    // With random 0.75, the second of the two drills.
+    // With random 0.75, the third of the three drills.
     expect(cardText('speed')).toBe(
-      'Speed drill Find the place Hear where the conductor wants to start and tap that bar. Play All drills',
+      'Speed drill Inspizient calls Catch your call on the backstage tannoy, through the noise. Play All drills',
     )
     expect(document.getElementById('today-bonus-title')).toBeNull()
     expect(cardText('reviews')).toBe('Reviews No reviews due.')
@@ -362,12 +362,16 @@ describe('Today screen', () => {
       return [play.getAttribute('href'), play.getAttribute('aria-label')].join(' ')
     }
     const first = await pick(NOW)
-    expect(['#/speed/listening Play: Listening drill', '#/speed/find-the-place Play: Find the place']).toContain(first)
+    expect([
+      '#/speed/listening Play: Listening drill',
+      '#/speed/find-the-place Play: Find the place',
+      '#/speed/inspizient Play: Inspizient calls',
+    ]).toContain(first)
     expect(await pick(NOW + 3 * 3600 * 1000)).toBe(first)
     // Over a few weeks, the pick varies from day to day.
     const picks = new Set<string>()
     for (let d = 1; d <= 21; d++) picks.add(await pick(NOW + d * DAY))
-    expect(picks.size).toBe(2)
+    expect(picks.size).toBe(3)
   })
 
   it('opens the day’s Speed drill from Today', async () => {

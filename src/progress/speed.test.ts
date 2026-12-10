@@ -84,6 +84,17 @@ describe('speedWeek', () => {
     expect(week.series).toEqual([])
   })
 
+  it('leaves out Inspizient calls for someone else, whose time is only the wait', () => {
+    const week = speedWeek(
+      [
+        attempt({ exerciseType: 'inspizient-call', responseMs: 800 }),
+        attempt({ exerciseType: 'inspizient-call:other', responseMs: 3000 }),
+      ],
+      NOW,
+    )
+    expect(week.series.map((s) => s.exerciseType)).toEqual(['inspizient-call'])
+  })
+
   it('ignores response times that are not valid durations', () => {
     const week = speedWeek([attempt({ at: at(1), responseMs: Number.NaN }), attempt({ at: at(1), responseMs: -5 })], NOW)
     expect(week.series).toEqual([])
