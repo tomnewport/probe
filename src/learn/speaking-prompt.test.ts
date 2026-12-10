@@ -350,7 +350,13 @@ describe('speaking prompt with online transcription', () => {
     q('.speaking-record')!.click()
     await flush()
   }
-  const marked = (selector: string) => [...container.querySelectorAll(`${selector} mark.speaking-diff`)].map((m) => m.textContent)
+  /** The text as shown, without what is only there for screen readers. */
+  const shown = (el: Element) => {
+    const copy = el.cloneNode(true) as Element
+    copy.querySelectorAll('.visually-hidden').forEach((h) => h.remove())
+    return copy.textContent
+  }
+  const marked = (selector: string) => [...container.querySelectorAll(`${selector} mark.speaking-diff`)].map(shown)
 
   it('transcribes while recording, and shows the transcript against the closest model answer', async () => {
     const rec = fakeRecorder()
@@ -365,13 +371,17 @@ describe('speaking prompt with online transcription', () => {
     await flush()
 
     expect(q('.speaking-your-audio')).not.toBeNull()
-    expect(q('.speaking-transcript-text')!.textContent).toBe('ich bin der neue Sänger')
+    expect(shown(q('.speaking-transcript-text')!)).toBe('ich bin der neue Sänger')
     expect(q('.speaking-transcript-text')!.lang).toBe('de')
     // "Sängerin" is closer than "Sopranistin", so that is the answer compared with.
     expect(q('.speaking-model')!.textContent).toContain('Closest model answer:')
-    expect(q('.speaking-model-text')!.textContent).toBe('Ich bin die neue Sängerin.')
+    expect(shown(q('.speaking-model-text')!)).toBe('Ich bin die neue Sängerin.')
     expect(marked('.speaking-transcript-text')).toEqual(['der', 'Sänger'])
     expect(marked('.speaking-model-text')).toEqual(['die', 'Sängerin.'])
+    // Screen readers are told which words differ, since most don't announce <mark>.
+    expect(q('.speaking-transcript-text')!.textContent).toBe('ich bin der (different) neue Sänger (different)')
+    expect(q('.speaking-model-text')!.textContent).toBe('Ich bin die (different) neue Sängerin. (different)')
+    expect(q('.speaking-transcript-text mark .visually-hidden')!.textContent).toBe(' (different)')
   })
 
   it('shows the score and proposes Good enough from 0.8; one tap accepts it', async () => {
@@ -392,7 +402,7 @@ describe('speaking prompt with online transcription', () => {
   it('proposes Wrong below 0.8, and one tap overrides it', async () => {
     render({ recorder: fakeRecorder().recorder, transcriber: fakeTranscriber('Ich bin der neue Sopran').transcriber })
     await recordAndStop()
-    expect(q('.speaking-model-text')!.textContent).toBe('Ich bin die neue Sopranistin.')
+    expect(shown(q('.speaking-model-text')!)).toBe('Ich bin die neue Sopranistin.')
     expect(q('.speaking-model')!.textContent).toContain('Model answer:')
     expect(q('[data-grade="wrong"]')!.dataset.proposed).toBe('true')
     expect(q('.speaking-score')!.textContent).toBe('Match: 75%. Proposed grade: Wrong.')
@@ -423,7 +433,7 @@ describe('speaking prompt with online transcription', () => {
     q('.speaking-record')!.click()
     await flush()
     expect(q('.speaking-your-audio')).toBeNull()
-    expect(q('.speaking-transcript-text')!.textContent).toBe('Ich bin die neue Sopranistin')
+    expect(shown(q('.speaking-transcript-text')!)).toBe('Ich bin die neue Sopranistin')
     q('[data-grade="good-enough"]')!.click()
     expect(answers[0]).not.toHaveProperty('recording')
   })
@@ -510,6 +520,29 @@ describe('speaking prompt with online transcription', () => {
     render({ recorder: fakeRecorder().recorder, transcriber: fakeTranscriber('x').transcriber, speechNotice: seen })
     expect(q('.speaking-notice')).toBeNull()
     expect(q('.speaking-record')).not.toBeNull()
+  })
+
+  it('does not transcribe without the note if the connection comes back after an offline render', async () => {
+    let online = false
+    const rec = fakeRecorder()
+    const tr = fakeTranscriber('Ich bin die neue Sopranistin')
+    render({ recorder: rec.recorder, transcriber: tr.transcriber, isOnline: () => online, speechNotice: { seen: false, dismiss: () => {} } })
+    expect(q('.speaking-notice')).toBeNull()
+    online = true
+    await recordAndStop()
+    expect(rec.start).toHaveBeenCalledOnce()
+    expect(tr.start).not.toHaveBeenCalled()
+    expect(q('.speaking-transcript')).toBeNull()
+    expect(q('.speaking-score')).toBeNull()
+  })
+
+  it('transcribes once the note has been acknowledged', async () => {
+    const tr = fakeTranscriber('Ich bin die neue Sopranistin')
+    render({ recorder: fakeRecorder().recorder, transcriber: tr.transcriber, speechNotice: { seen: false, dismiss: () => {} } })
+    q('.speaking-notice-dismiss')!.click()
+    await recordAndStop()
+    expect(tr.start).toHaveBeenCalledOnce()
+    expect(q('.speaking-score')).not.toBeNull()
   })
 
   it('remembers the dismissed note in learner settings', async () => {

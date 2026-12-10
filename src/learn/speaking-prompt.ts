@@ -139,6 +139,11 @@ const diffText = (className: string, words: DiffWord[]): HTMLParagraphElement =>
       const mark = document.createElement('mark')
       mark.className = 'speaking-diff'
       mark.textContent = word
+      // Screen readers mostly don't announce <mark>, so say it too.
+      const hidden = document.createElement('span')
+      hidden.className = 'visually-hidden'
+      hidden.textContent = ' (different)'
+      mark.append(hidden)
       p.append(mark)
     }
   })
@@ -171,6 +176,9 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
   const revokeObjectUrl = opts.revokeObjectUrl ?? ((url: string) => URL.revokeObjectURL(url))
   const isOnline = opts.isOnline ?? (() => globalThis.navigator?.onLine !== false)
   const notice = opts.speechNotice ?? { seen: false, dismiss: () => {} }
+  // Audio is only sent for transcription once the privacy note has been acknowledged, even if
+  // the prompt was shown offline (without the note) and the connection came back since.
+  let noticeAcknowledged = notice.seen
   let recordingUrl: string | undefined
   // Set once the learner compares (with or without a recording); later clicks are ignored.
   let compared = false
@@ -229,7 +237,7 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
       if (compared || starting || stopping) return
       if (!recording) {
         starting = true
-        listening = canTranscribe()
+        listening = canTranscribe() && noticeAcknowledged
         let recorderStarted: boolean
         try {
           const [rec, tr] = await Promise.allSettled([
@@ -303,6 +311,7 @@ export function renderSpeakingPrompt(container: HTMLElement, opts: SpeakingPromp
     const ok = button('speaking-notice-dismiss', 'Got it')
     ok.addEventListener('click', () => {
       notice.dismiss()
+      noticeAcknowledged = true
       const next = controls()
       note.replaceWith(...next)
       next[0].focus()
