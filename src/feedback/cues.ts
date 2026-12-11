@@ -54,8 +54,23 @@ export function setCuePlayer(next: ((cue: Cue) => void) | null): void {
   player = next
 }
 
+const listeners = new Set<(cue: Cue) => void>()
+
+/** Tells `listener` about every cue played (sound or not), e.g. so the header can mark a right answer. */
+export function onCue(listener: (cue: Cue) => void): () => void {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
 /** Plays a cue, if a player is connected. Never throws. */
 export function playCue(cue: Cue): void {
+  for (const listener of listeners) {
+    try {
+      listener(cue)
+    } catch {
+      // A listener's failure never stops the cue.
+    }
+  }
   try {
     player?.(cue)
   } catch {

@@ -241,38 +241,30 @@ progress::-moz-progress-bar { background: var(--wine); border-radius: 999px; }
 .session-progress-now { background: var(--gold); }
 .session-progress:not(.session-progress-segments) { border-radius: 999px; background: var(--track); overflow: hidden; }
 .session-progress-fill { display: block; height: 100%; background: var(--wine); }
-/* The segment just finished pops a small tick, which floats up and fades. */
-.session-progress-just { position: relative; animation: segment-done 500ms ease-out; }
-.session-progress-tick {
+/* A segment finished with a right answer swells: it pulses, and a rounded bulge runs along it. */
+.session-progress-just { position: relative; animation: segment-pulse 700ms ease-in-out; }
+.session-progress-just::after {
+  content: '';
   position: absolute;
-  left: 50%;
   top: 50%;
-  display: grid;
-  place-items: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: -0.625rem 0 0 -0.625rem;
+  left: 0;
+  width: 35%;
+  height: 0.875rem;
+  margin-top: -0.4375rem;
   border-radius: 999px;
-  background: var(--green);
-  color: var(--on-wine);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1;
+  background: var(--wine);
   opacity: 0;
   pointer-events: none;
-  animation: segment-tick 1100ms ease-out;
+  animation: segment-swell 700ms ease-in-out;
 }
-@keyframes segment-done {
-  0% { transform: scaleY(1); }
-  40% { transform: scaleY(2); }
-  100% { transform: scaleY(1); }
+@keyframes segment-pulse {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.25); }
 }
-@keyframes segment-tick {
-  0% { opacity: 0; transform: scale(0.3); }
-  20% { opacity: 1; transform: scale(1.15); }
-  35% { transform: scale(1); }
-  75% { opacity: 1; transform: translateY(0.25rem); }
-  100% { opacity: 0; transform: translateY(0.75rem); }
+@keyframes segment-swell {
+  0% { left: -10%; opacity: 1; transform: scale(0.4, 0.5); }
+  50% { opacity: 1; transform: scale(1, 1); }
+  100% { left: 70%; opacity: 0; transform: scale(0.4, 0.5); }
 }
 /* The header's count replaces each player's own ("Phrase 3 of 10") while in a session. */
 body.in-session .activity-progress { display: none; }
@@ -1196,9 +1188,8 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 @media (prefers-reduced-motion: reduce) {
   .checkpoint { animation: none; }
   .celebration { display: none; }
-  .session-progress-just, .typed-answer[data-outcome='correct'] input, .typed-answer-tick { animation: none; }
+  .session-progress-just, .session-progress-just::after, .typed-answer[data-outcome='correct'] input, .typed-answer-tick { animation: none; }
   .osk-wave span { animation: none !important; transform: scaleY(0.6); }
-  .session-progress-tick { display: none; }
 }
 /* Character reward (#109): a full-width 16:9 card, never cropped. A tap skips it. */
 .checkpoint-reward {
