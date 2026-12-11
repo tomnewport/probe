@@ -80,7 +80,9 @@ describe('renderScoreMarkings', () => {
     expect(marks.map((b) => b.getAttribute('aria-label'))).toEqual(['Marking: Ruhig', 'Marking: zurückhaltend', 'Marking: die Fermate'])
     const [vx, , vw] = excerpt.map.viewBox
     const ruhig = excerpt.map.markings.find((m) => m.id === 'tempo-ruhig')!
-    expect(marks[0].style.left).toBe(`${((ruhig.box[0] - vx) / vw) * 100}%`)
+    // The outline is padded out from the marking so it never covers it.
+    expect(marks[0].style.left).toBe(`calc(${((ruhig.box[0] - vx) / vw) * 100}% - 0.375rem)`)
+    expect(marks[0].style.width).toBe(`calc(${(ruhig.box[2] / vw) * 100}% + 2 * 0.375rem)`)
     expect(root.querySelector('.score-marking-card')?.hasAttribute('hidden')).toBe(true)
     // Done is held back until every marking has been opened.
     expect(button('Done').hidden).toBe(true)
