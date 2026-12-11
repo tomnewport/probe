@@ -143,28 +143,35 @@ jobs:
         run: |
           set -euo pipefail
           git add -A content/tts
-          if [ "$PENDING" = 1 ] && git diff --cached --quiet origin/tts -- content/tts; then
-            echo "The tts branch already has this audio; nothing to update."
-            exit 0
-          fi
-          if [ "$MERGING" = 1 ] || ! git diff --cached --quiet; then
-            git commit -q -m "Update generated TTS audio" -m "From ${GITHUB_SHA} (${RUN_URL})."
-          fi
           pr=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&head=${GITHUB_REPOSITORY_OWNER}:tts" --jq '.[0].number // empty')
-          if [ -z "$pr" ] && git diff --quiet origin/main HEAD -- content/tts; then
-            echo "No audio changes against main; no PR needed."
-            exit 0
+          if [ "$PENDING" = 1 ] && git diff --cached --quiet origin/tts -- content/tts; then
+            echo "The tts branch already has this audio."
+            if [ -n "$pr" ] || git diff --quiet origin/main origin/tts -- content/tts; then
+              exit 0
+            fi
+            echo "Opening the missing audio PR from the existing tts branch."
+          else
+            if [ "$MERGING" = 1 ] || ! git diff --cached --quiet; then
+              git commit -q -m "Update generated TTS audio" -m "From ${GITHUB_SHA} (${RUN_URL})."
+            fi
+            if [ -z "$pr" ] && git diff --quiet origin/main HEAD -- content/tts; then
+              echo "No audio changes against main; no PR needed."
+              exit 0
+            fi
+            # GITHUB_TOKEN can't push a ref update that changes .github/workflows (no `workflows`
+            # permission), so stop with the fix rather than have GitHub refuse the push.
+            if [ "$PENDING" = 1 ] && [ -z "${TTS_PR_TOKEN_SET:-}" ] && ! git diff --quiet origin/tts HEAD -- .github/workflows; then
+              echo "::error::.github/workflows changed on main since the tts branch was last pushed, and GITHUB_TOKEN may not push workflow changes. Merge the open audio PR (or close it) and delete the tts branch, then rerun; or set TTS_PR_TOKEN with Workflows: read and write."
+              exit 1
+            fi
+            git push origin HEAD:refs/heads/tts
           fi
-          # GITHUB_TOKEN can't push a ref update that changes .github/workflows (no `workflows`
-          # permission), so stop with the fix rather than have GitHub refuse the push.
-          if [ "$PENDING" = 1 ] && [ -z "${TTS_PR_TOKEN_SET:-}" ] && ! git diff --quiet origin/tts HEAD -- .github/workflows; then
-            echo "::error::.github/workflows changed on main since the tts branch was last pushed, and GITHUB_TOKEN may not push workflow changes. Merge the open audio PR (or close it) and delete the tts branch, then rerun; or set TTS_PR_TOKEN with Workflows: read and write."
-            exit 1
-          fi
-          git push origin HEAD:refs/heads/tts
           body="Generated German audio for content without recordings (#73). Clips, voices and texts are listed in \`content/tts/manifest.json\`. This PR is updated by every content merge to \`main\` until it is merged. Last updated by ${RUN_URL}."
           if [ -z "$pr" ]; then
-            gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title='Generated TTS audio' -f head=tts -f base=main -f body="$body" --jq '"Opened PR #\(.number)"'
+            if ! gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title='Generated TTS audio' -f head=tts -f base=main -f body="$body" --jq '"Opened PR #\(.number)"'; then
+              echo "::error::Could not open the audio PR. The clips are on tts. Open the PR at ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...tts or fix the GitHub error above and rerun."
+              exit 1
+            fi
           else
             gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${pr}" -f body="$body" --jq '"Updated PR #\(.number)"'
           fi
