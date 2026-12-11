@@ -59,7 +59,7 @@ describe('markingCards', () => {
 })
 
 describe('renderScoreMarkings', () => {
-  const render = (overrides: { onDone?: () => void; cards?: MarkingCard[] } = {}) => {
+  const render = (overrides: { onDone?: () => void; cards?: MarkingCard[]} = {}) => {
     const playAudio = vi.fn()
     renderScoreMarkings(root, {
       score,
@@ -82,6 +82,9 @@ describe('renderScoreMarkings', () => {
     const ruhig = excerpt.map.markings.find((m) => m.id === 'tempo-ruhig')!
     expect(marks[0].style.left).toBe(`${((ruhig.box[0] - vx) / vw) * 100}%`)
     expect(root.querySelector('.score-marking-card')?.hasAttribute('hidden')).toBe(true)
+    // Done is held back until every marking has been opened.
+    expect(button('Done').hidden).toBe(true)
+    expect(root.querySelector('.score-markings-intro')?.textContent).toBe('Tap each outlined marking to see and hear it. Seen 0 of 3.')
   })
 
   it('splits a compound word on its card into parts that show their English when tapped (#138)', () => {
@@ -99,7 +102,7 @@ describe('renderScoreMarkings', () => {
     expect(heading.querySelector('[role="tooltip"]')?.textContent).toBe('breath')
   })
 
-  it('opens a tapped marking’s card: meaning, rehearsal usage and audio for both', () => {
+  it('opens a tapped marking’s card: meaning, rehearsal usage and audio for both', async () => {
     const { playAudio } = render()
     button('Marking: zurückhaltend').click()
     const card = root.querySelector<HTMLElement>('.score-marking-card')!
@@ -114,12 +117,77 @@ describe('renderScoreMarkings', () => {
     expect(card.querySelector('.score-marking-usage-en')?.textContent).toBe('Hold back a little here, please')
     expect(button('Marking: zurückhaltend').getAttribute('aria-pressed')).toBe('true')
 
-    button('Play word: zurückhaltend').click()
-    button('Play phrase: Hier bitte etwas zurückhalten').click()
+    // The word, then the rehearsal phrase, play as the card opens.
+    expect(playAudio.mock.calls).toEqual([[{ audioId: undefined, text: 'zurückhaltend' }]])
+    await settle()
     expect(playAudio.mock.calls).toEqual([
       [{ audioId: undefined, text: 'zurückhaltend' }],
       [{ audioId: undefined, text: 'Hier bitte etwas zurückhalten' }],
     ])
+
+    // Each speaker button plays just its own text.
+    playAudio.mockClear()
+    button('Play word: zurückhaltend').click()
+    button('Play phrase: Hier bitte etwas zurückhalten').click()
+    await settle()
+    expect(playAudio.mock.calls).toEqual([
+      [{ audioId: undefined, text: 'zurückhaltend' }],
+      [{ audioId: undefined, text: 'Hier bitte etwas zurückhalten' }],
+    ])
+  })
+
+  it('pulses the speaker button that is playing, and only that one', async () => {
+    let finish: () => void = () => {}
+    const playAudio = vi.fn(() => new Promise<void>((resolve) => (finish = resolve)))
+    renderScoreMarkings(root, { score, excerpt, cards: markingCards(score, excerpt.map.markings, bundle.vocab), repo, playAudio, now: () => NOW })
+    button('Marking: zurückhaltend').click()
+    const word = button('Play word: zurückhaltend')
+    const phrase = button('Play phrase: Hier bitte etwas zurückhalten')
+    expect([word, phrase].map((b) => b.classList.contains('is-playing'))).toEqual([true, false])
+    finish()
+    await settle()
+    expect([word, phrase].map((b) => b.classList.contains('is-playing'))).toEqual([false, true])
+    finish()
+    await settle()
+    expect([word, phrase].map((b) => b.classList.contains('is-playing'))).toEqual([false, false])
+  })
+
+  it('stops the first card’s audio when another marking is tapped', async () => {
+    const { playAudio } = render()
+    button('Marking: Ruhig').click()
+    button('Marking: zurückhaltend').click()
+    await settle()
+    const texts = playAudio.mock.calls.map(([w]) => w.text)
+    // The Ruhig phrase never plays: its run was cancelled by the second tap.
+    expect(texts).toEqual(['ruhig', 'zurückhaltend', 'Hier bitte etwas zurückhalten'])
+  })
+
+  it('floats the card over the score beside the marking, and closes it from × or Escape', () => {
+    render()
+    const card = root.querySelector<HTMLElement>('.score-marking-card')!
+    expect(root.querySelector('.score-markings-score')?.contains(card)).toBe(true)
+    button('Marking: zurückhaltend').click()
+    expect(card.hidden).toBe(false)
+    button('Close: zurückhaltend').click()
+    expect(card.hidden).toBe(true)
+    expect(button('Marking: zurückhaltend').getAttribute('aria-pressed')).toBe('false')
+    button('Marking: zurückhaltend').click()
+    card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    expect(card.hidden).toBe(true)
+  })
+
+  it('shows Done only after every marking has been opened, ticking each one off', () => {
+    render()
+    const done = button('Done')
+    for (const name of ['Marking: Ruhig', 'Marking: zurückhaltend']) {
+      button(name).click()
+      expect(button(name).classList.contains('is-seen')).toBe(true)
+      expect(done.hidden).toBe(true)
+    }
+    expect(root.querySelector('.score-markings-intro')?.textContent).toBe('Tap each outlined marking to see and hear it. Seen 2 of 3.')
+    button('Marking: die Fermate').click()
+    expect(done.hidden).toBe(false)
+    expect(root.querySelector('.score-markings-intro')?.textContent).toBe('You’ve seen every marking. Tap Done to finish.')
   })
 
   it('shows the printed form when it differs from the dictionary form', () => {
@@ -158,6 +226,7 @@ describe('renderScoreMarkings', () => {
   it('calls onDone from Done', () => {
     const onDone = vi.fn()
     render({ onDone })
+    for (const name of ['Marking: Ruhig', 'Marking: zurückhaltend', 'Marking: die Fermate']) button(name).click()
     button('Done').click()
     expect(onDone).toHaveBeenCalledOnce()
   })
@@ -186,6 +255,8 @@ describe('score lessons', () => {
     button(`${ADD_TO_REVIEW}: ruhig`).click()
     await settle()
     expect(await repo.getReview('vocab.ruhig:en-de')).toBeDefined()
+    button('Marking: zurückhaltend').click()
+    button('Marking: die Fermate').click()
     button('Done').click()
     await session.finished
     expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')

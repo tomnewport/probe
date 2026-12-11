@@ -31,6 +31,10 @@ test('J22: plays and explains the Evening Star score from the downloaded Wagner 
     await marking.getByRole('button', { name: 'Add to review: sehr leise', exact: true }).click()
     await expect(marking.getByRole('button', { name: 'In review: sehr leise', exact: true })).toBeVisible()
 
+    await expect(main.getByRole('button', { name: 'Done', exact: true })).toBeHidden()
+    await main.getByRole('button', { name: 'Marking: p', exact: true }).click()
+    await main.getByRole('button', { name: 'Marking: leiser', exact: true }).click()
+
     const player = await audio.elementHandle()
     await main.getByRole('button', { name: 'Done', exact: true }).click()
     await expect(main.getByRole('heading', { name: 'Lesson complete', exact: true })).toBeVisible()

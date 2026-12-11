@@ -48,6 +48,8 @@ test('1. #44 #158 The score lesson in the Probe track can be started and shows t
   await expect(main().getByRole('button', { name: /^Marking: / })).toHaveCount(3)
   // No empty marking card shows before a marking is tapped.
   await expect(main().locator('.score-marking-card')).toBeHidden()
+  // Done is held back until every marking has been opened.
+  await expect(main().getByRole('button', { name: 'Done' })).toBeHidden()
 })
 
 test('2. #44 Tapping a marking shows what it means, how a conductor says it, and audio', async () => {
@@ -59,11 +61,20 @@ test('2. #44 Tapping a marking shows what it means, how a conductor says it, and
   await expect(card.getByText('Hier bitte etwas zurückhalten')).toBeVisible()
   await expect(card.getByRole('button', { name: 'Play word: zurückhaltend' })).toBeVisible()
   await expect(card.getByRole('button', { name: 'Play phrase: Hier bitte etwas zurückhalten' })).toBeVisible()
+  // The card sits against the score, beside its marking, not down the page.
+  const score = await main().locator('.score-markings-score').boundingBox()
+  const box = await card.boundingBox()
+  expect(box!.y).toBeGreaterThanOrEqual(score!.y)
+  expect(box!.y).toBeLessThan(score!.y + score!.height + 40)
 })
 
 test('3. #44 Add to review puts it in the review deck, so Today warms up with the reviews due', async () => {
   await main().getByRole('button', { name: 'Add to review: zurückhaltend' }).click()
   await expect(main().getByRole('button', { name: 'In review: zurückhaltend' })).toBeVisible()
+  await expect(main().getByRole('button', { name: 'Done' })).toBeHidden()
+  await main().getByRole('button', { name: 'Marking: Ruhig' }).click()
+  await expect(main().getByRole('button', { name: 'Done' })).toBeHidden()
+  await main().getByRole('button', { name: 'Marking: die Fermate' }).click()
   await main().getByRole('button', { name: 'Done' }).click()
   await expect(main().getByRole('heading', { name: 'Lesson complete' })).toBeVisible()
 
