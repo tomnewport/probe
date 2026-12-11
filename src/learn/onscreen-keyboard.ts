@@ -1,6 +1,6 @@
 /**
- * Probe's own on-screen keyboard for typed answers on phones. It replaces the phone's keyboard
- * (the field gets `inputmode="none"`), so it never pushes the question around. Its layout follows
+ * Probe's optional on-screen keyboard for typed answers on phones. When selected, it replaces
+ * the device keyboard (the field gets `inputmode="none"`). Its layout follows
  * the answer's language: English QWERTY, or German QWERTZ with ä, ö, ü and ß in their usual
  * places. There is no Enter key (an answer is accepted as it is typed, and a stray Enter would
  * commit a half-typed one) and no layout switch (the app knows the language). On devices with a mouse or trackpad as the main
@@ -32,9 +32,18 @@ export interface OnScreenKeyboard {
   markNeeded(needed: ReadonlySet<string>): void
 }
 
-/** Whether the main pointer is touch, where the on-screen keyboard replaces the phone's. */
-export const usesOnScreenKeyboard = (win: Window = window): boolean =>
-  win.matchMedia?.('(pointer: coarse)').matches ?? false
+function syncInputMode(input: HTMLInputElement): void {
+  const doc = input.ownerDocument
+  const useProbeKeyboard = doc.documentElement.dataset.practiceKeyboard === 'probe'
+    && doc.defaultView?.matchMedia?.('(pointer: coarse)').matches
+  if (useProbeKeyboard) input.inputMode = 'none'
+  else input.removeAttribute('inputmode')
+}
+
+/** Update existing fields when the keyboard preference or main pointer changes. */
+export function syncPracticeKeyboard(doc: Document): void {
+  doc.querySelectorAll<HTMLInputElement>('[data-probe-keyboard-input]').forEach(syncInputMode)
+}
 
 /** A push-to-talk key: held down, it records; let go, it stops (and the caller sends it). */
 export interface TalkKey {
@@ -56,6 +65,8 @@ export function createOnScreenKeyboard(
   opts: { talk?: TalkKey } = {},
 ): OnScreenKeyboard {
   const doc = input.ownerDocument
+  input.dataset.probeKeyboardInput = ''
+  syncInputMode(input)
   let layout = initial
   let shift = false
   let needed: ReadonlySet<string> = new Set()

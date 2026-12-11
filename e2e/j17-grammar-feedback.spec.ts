@@ -14,6 +14,9 @@ test('J17 #169: a conversation reply gets grammar feedback offline, apart from t
     else await page.waitForTimeout(200)
   }
   await expect(reply).toBeVisible()
+  await expect(reply).not.toHaveAttribute('inputmode', 'none')
+  await expect(main.getByRole('group', { name: 'Keyboard' })).toBeHidden()
+  await expect(main.getByRole('button', { name: 'Record', exact: true })).toBeVisible()
 
   // The check runs on the device: no connection needed.
   await context.setOffline(true)
