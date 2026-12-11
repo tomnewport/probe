@@ -106,7 +106,7 @@ export async function loadTodayPlan(
   content: Pick<ContentBundle, 'tracks' | 'lessons'> & Partial<DrillContent>,
   repo: SessionRepository,
   now: number,
-): Promise<TodayPlan & { attempts: Attempt[]; dailyMinutes: number; progress: Progress[] }> {
+): Promise<TodayPlan & { attempts: Attempt[]; dailyMinutes: number; progress: Progress[]; log: SessionLog; lessonsToday: number }> {
   const [progress, due, attempts, dailyMinutes, log] = await Promise.all([
     repo.listProgress(),
     dueCount(repo, now),
@@ -120,5 +120,6 @@ export async function loadTodayPlan(
     log,
     ...sessionActivities(content),
   })
-  return { ...plan, attempts, dailyMinutes, progress }
+  const lessonsToday = completedBetween(progress, startOfDay(now), endOfDay(now)).size
+  return { ...plan, attempts, dailyMinutes, progress, log, lessonsToday }
 }

@@ -174,8 +174,12 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
     const arrow = el('span', '‹')
     arrow.setAttribute('aria-hidden', 'true')
     back.prepend(arrow)
+    // Shown in place of the track link while the lesson is part of a session (see session-bar.ts).
+    const kind = el('span', 'Lesson ·', 'syllabus-lesson-kind')
+    kind.setAttribute('aria-hidden', 'true')
     header.append(
       back,
+      kind,
       h2,
       el('p', `Lesson ${position} of ${t.lessons.length} · ${typeLabel[lesson.type]} · ${items} ${items === 1 ? 'item' : 'items'}`),
     )

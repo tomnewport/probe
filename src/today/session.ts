@@ -208,3 +208,36 @@ export function planSession(inputs: SessionInputs): SessionPlan {
     steps,
   }
 }
+
+/** The four parts of a day's session, as the bar at the top of a session screen shows them. */
+export type SegmentKind = 'warm-up' | 'lesson' | 'speed' | 'bonus'
+export interface Segment {
+  kind: SegmentKind
+  label: string
+  state: 'done' | 'now' | 'todo'
+}
+
+const SEGMENT_LABELS: Record<SegmentKind, string> = { 'warm-up': 'Warm-up', lesson: 'Lesson', speed: 'Speed', bonus: 'Bonus' }
+
+/**
+ * Where the learner is in today's session: the warm-up is done once a review session ends (or
+ * when nothing was due), the lesson once a lesson is completed today, Speed once a drill is
+ * finished and the bonus once a game is played or the video watched. `current` is the part on
+ * screen now.
+ */
+export function sessionSegments(
+  { log, lessonsToday, reviewsDue }: { log: SessionLog; lessonsToday: number; reviewsDue: number },
+  current: SegmentKind | null,
+): Segment[] {
+  const done: Record<SegmentKind, boolean> = {
+    'warm-up': log.reviews > 0 || reviewsDue === 0,
+    lesson: lessonsToday > 0,
+    speed: log.speed > 0,
+    bonus: log.bonus > 0 || log.video > 0,
+  }
+  return (Object.keys(SEGMENT_LABELS) as SegmentKind[]).map((kind) => ({
+    kind,
+    label: SEGMENT_LABELS[kind],
+    state: kind === current ? 'now' : done[kind] ? 'done' : 'todo',
+  }))
+}

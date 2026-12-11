@@ -226,6 +226,11 @@ export class FlashcardQueue<C extends { kind: string } = SessionCard> {
     return this.total - this.queue.length
   }
 
+  /** The cards still to answer, the current one first. */
+  get remaining(): readonly C[] {
+    return this.queue
+  }
+
   get complete(): boolean {
     return this.queue.length === 0
   }
@@ -314,6 +319,17 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       }),
   )
   const playAudio: PlayAudio = opts.playAudio ?? (({ text }) => speakGerman(text))
+  // Progress is counted in words (or, when the cards aren't all vocabulary, items): a word is
+  // done once none of its cards are left. Counting cards (two or three a word) read as a much
+  // longer lesson than it is.
+  const allItems = new Set(queue.remaining.map((c) => c.itemId))
+  const allVocab = queue.remaining.every((c) => c.kind === 'typed' || c.kind === 'intro')
+  const progressText = () => {
+    const done = allItems.size - new Set(queue.remaining.map((c) => c.itemId)).size
+    const total = allItems.size
+    const unit = allVocab ? (total === 1 ? 'word' : 'words') : total === 1 ? 'item' : 'items'
+    return `${done} of ${total} ${unit}`
+  }
 
   const root = document.createElement('div')
   root.className = 'flashcards'
@@ -369,7 +385,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
 
   function show() {
     const current = queue.current
-    progress.textContent = `${queue.done} of ${queue.total} cards`
+    progress.textContent = progressText()
     if (!current) {
       root.dataset.complete = 'true'
       const done = document.createElement('p')

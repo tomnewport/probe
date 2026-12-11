@@ -7,6 +7,7 @@ import {
   parseLog,
   planSession,
   readSessionLog,
+  sessionSegments,
   sessionSplit,
   SESSION_LOG_SETTING,
   type SessionInputs,
@@ -126,5 +127,29 @@ describe('planSession', () => {
   it('sizes a day to pairs of lessons and drills', () => {
     expect([15, 30, 45, 60].map((m) => sessionSplit(m).lessons)).toEqual([2, 4, 6, 8])
     expect(sessionSplit(5)).toEqual({ lessons: 1, drills: 1 })
+  })
+})
+
+describe('sessionSegments', () => {
+  const state = (segments: ReturnType<typeof sessionSegments>) => segments.map((s) => `${s.label}:${s.state}`)
+
+  it('shows the four parts, marking what is done today and the part on screen', () => {
+    const log = { ...emptyLog(NOON), reviews: 1 }
+    expect(state(sessionSegments({ log, lessonsToday: 0, reviewsDue: 3 }, 'lesson'))).toEqual([
+      'Warm-up:done',
+      'Lesson:now',
+      'Speed:todo',
+      'Bonus:todo',
+    ])
+    expect(state(sessionSegments({ log: { ...emptyLog(NOON), speed: 1, video: 1 }, lessonsToday: 2, reviewsDue: 4 }, 'warm-up'))).toEqual([
+      'Warm-up:now',
+      'Lesson:done',
+      'Speed:done',
+      'Bonus:done',
+    ])
+  })
+
+  it('counts the warm-up as done when nothing is due', () => {
+    expect(state(sessionSegments({ log: emptyLog(NOON), lessonsToday: 0, reviewsDue: 0 }, null))[0]).toBe('Warm-up:done')
   })
 })

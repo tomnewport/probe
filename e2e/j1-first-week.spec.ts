@@ -82,17 +82,21 @@ test('2. #133 #110 Continue opens the lesson: a short scene, then its exercises'
   const next = scene.getByRole('button', { name: 'Next' })
   await expect(next).toBeInViewport()
   expect(await uncovered(next), 'Next is not covered').toBe(true)
-  // On a small phone, focusing Show English scrolls it clear of the sticky scene controls.
+  // On a small phone, focusing the line's EN switch scrolls it clear of the sticky Next.
   const viewport = page.viewportSize()
   await page.setViewportSize({ width: 375, height: 667 })
   await page.evaluate(() => window.scrollTo(0, 0))
-  const reveal = scene.getByRole('button', { name: 'Show English' })
+  const reveal = scene.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'EN' })
   await reveal.focus()
   await expect(reveal).toBeInViewport()
-  expect(await uncovered(reveal), 'focused Show English is not covered').toBe(true)
+  expect(await uncovered(reveal), 'focused EN switch is not covered').toBe(true)
   if (viewport) await page.setViewportSize(viewport)
-  await scene.getByRole('button', { name: 'Show English' }).click()
+  // The bubble has a speaker icon to hear the line again, and a small Skip sits above it.
+  await expect(scene.getByRole('button', { name: 'Replay line' })).toBeVisible()
+  await expect(scene.getByRole('button', { name: 'Skip scene' })).toHaveText('Skip')
+  await reveal.click()
   await expect(scene.getByText(/^Good morning!/)).toBeVisible()
+  await expect(reveal).toHaveAttribute('aria-pressed', 'true')
   for (let line = 0; line < 4 && (await scene.getByRole('button', { name: 'Next' }).isVisible()); line++) {
     await scene.getByRole('button', { name: 'Next' }).click()
   }
@@ -191,7 +195,16 @@ test('6. #133 The next lesson starts from Continue, and Today and the Course cou
   await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.gespraech$/)
   await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
 
-  await nav('Today').click()
+  // In a session: the tab bar gives way to ✕, the day's minutes and four segments, with the
+  // lesson as the current one. The ⋯ menu stays.
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden()
+  await expect(page.getByText(/^Session · \d+ of 30 min$/)).toBeVisible()
+  const segments = page.getByRole('list', { name: 'Today’s session' }).getByRole('listitem')
+  await expect(segments).toHaveText(['Warm-up: done', 'Lesson: now', 'Speed: done', 'Bonus: to do'])
+  await expect(page.getByRole('banner').getByLabel('More')).toBeVisible()
+  await page.getByRole('link', { name: 'Leave session' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
+  await expect(nav('Today')).toBeVisible()
   await expect(go()).toHaveAccessibleName(/^Continue: Signing in/)
   // The clock is fixed, so answers take no time and the minutes stay at 0 here; activeMinutes'
   // unit tests cover the count.

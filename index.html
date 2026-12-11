@@ -8,8 +8,10 @@
   </head>
   <body>
     <header class="app-header">
+      <a id="session-exit" class="session-exit" href="#/" data-screen="today" aria-label="Leave session" title="Leave session" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg></a>
       <span class="brand">Probe</span>
       <p id="status" aria-live="polite" hidden></p>
+      <div id="session-bar" class="session-bar" hidden></div>
       <button id="install" hidden>Install app</button>
       <details class="app-menu">
         <summary aria-label="More" title="More"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></svg></summary>

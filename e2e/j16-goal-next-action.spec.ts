@@ -78,7 +78,7 @@ test('J16 #175: reviews are due; the session warms up with them, then moves on',
 
   // The reviews cleared (as a finished warm-up would): back on Today, Continue moves on to a drill.
   await seed(page, { clearReviews: true, log: { reviews: 1 } })
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
+  await page.getByRole('link', { name: 'Leave session' }).click()
   const next = session(page).locator('.session-continue')
   await expect(next).toHaveAttribute('href', /^#\/speed\//)
   await expect(session(page).locator('.session-step-reviews')).toHaveCount(0)

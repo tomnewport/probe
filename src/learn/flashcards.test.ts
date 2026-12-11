@@ -192,12 +192,15 @@ describe('renderFlashcardLesson', () => {
     render([pfoertner])
     expect(prompt()).toBe('der Pförtner')
     expect(input().lang).toBe('en')
-    expect(container.querySelector('.flashcards-progress')?.textContent).toBe('0 of 2 cards')
+    // Counted in words: the word is done only once both its cards are.
+    expect(container.querySelector('.flashcards-progress')?.textContent).toBe('0 of 1 word')
     type('the porter')
     expect(prompt()).toBe('stage door keeper')
     expect(input().lang).toBe('de')
-    expect(container.querySelector('.flashcards-progress')?.textContent).toBe('1 of 2 cards')
+    expect(container.querySelector('.flashcards-progress')?.textContent).toBe('0 of 1 word')
     expect(document.activeElement).toBe(input())
+    type('der Pförtner')
+    expect(container.querySelector('.flashcards-progress')?.textContent).toBe('1 of 1 word')
   })
 
   it('accepts reviewed phrase alternatives while typing in both directions', () => {
@@ -496,7 +499,7 @@ describe('renderFlashcardLesson first exposure', () => {
     expect(options().map((b) => b.textContent).sort()).toEqual(['stage door keeper', 'to rehearse'])
     expect(container.querySelector('.multiple-choice legend')?.textContent).toBe('Choose the English')
     expect(document.activeElement).toBe(options()[0])
-    expect(container.querySelector('.flashcards-progress')?.textContent).toBe('0 of 6 cards')
+    expect(container.querySelector('.flashcards-progress')?.textContent).toBe('0 of 2 words')
     // Played on show, and again on Listen.
     expect(played).toEqual([{ audioId: 'audio.vocab.pfoertner', text: 'der Pförtner' }])
     ;(container.querySelector('.flashcards-listen') as HTMLButtonElement).click()

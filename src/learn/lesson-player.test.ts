@@ -162,7 +162,8 @@ describe('playLesson', () => {
       field.dispatchEvent(new Event('input', { bubbles: true }))
     }
   }
-  const buttonNamed = (name: string) => [...root.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent === name)!
+  const buttonNamed = (name: string) =>
+    [...root.querySelectorAll<HTMLButtonElement>('button')].find((b) => (b.getAttribute('aria-label') ?? b.textContent) === name)!
 
   // A small vocab lesson: one item the learner has seen, one they haven't.
   const vocabContent = (): LessonContent => ({
