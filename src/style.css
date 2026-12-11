@@ -350,6 +350,22 @@ body.in-session { padding-bottom: env(safe-area-inset-bottom); }
 .report-dialog::backdrop { background: color-mix(in srgb, var(--paper) 75%, transparent); }
 .report-dialog h2 { margin-top: 0; }
 .report-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.report-chooser { box-sizing: border-box; width: min(24rem, calc(100% - 2rem)); }
+.report-chooser-heading { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.report-chooser-heading h2 { margin: 0; }
+.report-chooser-close {
+  flex: 0 0 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.report-chooser .report-actions { display: grid; margin-top: 0.75rem; }
+.report-chooser .report-actions button { padding: 0.5rem 0.875rem; text-align: left; }
+.report-chooser button:hover { background: var(--soft); }
 .report-primary { background: var(--wine); color: var(--on-wine); font-weight: 700; }
 .report-primary:hover { background: var(--wine2); border-color: var(--wine2); }
 .report-kinds { border: 0; padding: 0; margin: 0; }
