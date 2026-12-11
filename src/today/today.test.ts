@@ -90,7 +90,7 @@ describe('Today (one button)', () => {
     expect([...root.querySelectorAll('h2')].map(text)).toEqual(['Today’s practice'])
     // 30 minutes a day is four lessons and four drills; counts have no noun.
     expect(text(root.querySelector('.session-minutes'))).toBe('0 of 8 today')
-    expect(text(root.querySelector('.session-ring'))).toBe('0of 8')
+    expect(text(root.querySelector('.session-ring'))).toBe('0 of 8')
     expect(root.querySelector('.session-ring')!.getAttribute('aria-hidden')).toBe('true')
     expect(text(root.querySelector('.session-status'))).toBe('8 to go')
     // One button, and nothing else to start from Today.

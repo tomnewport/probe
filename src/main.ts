@@ -31,6 +31,7 @@ import { loadTodayPlan } from './today/plan'
 import { logSessionStep } from './today/session'
 import { mountCourse } from './today/course'
 import { mountSessionBar } from './shell/session-bar'
+import { trackKeyboardInset } from './shell/keyboard-inset'
 import { isLessonActive } from './shell/lesson'
 import { nestedPath, parseHash } from './shell/routes'
 
@@ -146,6 +147,8 @@ const speed = mountSpeed({
 // In a session: while a lesson, review session or drill is under way, a ✕ and the activity's
 // progress ("4 of 12", a segment per question) replace the brand and the tab bar.
 mountSessionBar({ doc: document })
+// The ä ö ü ß keys sit just above the phone keyboard.
+trackKeyboardInset(window)
 
 // Course: the syllabus's top level also shows the 5-day plan and links to Progress and to the drills and games.
 const course = mountCourse({ root: $('course-extras'), content, repo })

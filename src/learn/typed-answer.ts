@@ -138,6 +138,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   const dontKnow = document.createElement('button')
   dontKnow.type = 'button'
   dontKnow.textContent = "I don't know"
+  dontKnow.className = 'typed-answer-dont-know'
 
   // Announces the outcome; the revealed answer is also shown here.
   const feedback = document.createElement('p')

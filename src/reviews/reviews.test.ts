@@ -72,8 +72,8 @@ describe('Reviews screen', () => {
     expect(screen().hidden).toBe(false)
     expect(text(root().querySelector('.reviews-intro'))).toBe('1 card to review.')
     expect(isLessonActive()).toBe(true)
-    // Arriving from Today puts focus on the screen's heading, then the field is a Tab away.
-    expect(document.activeElement).toBe(screen().querySelector('h1'))
+    // The card asks for typing, so its field keeps focus (the keyboard is up straight away).
+    expect(document.activeElement).toBe(root().querySelector('input'))
 
     type(deEnAnswers(item('vocab.pfoertner'))[0])
     await settle()

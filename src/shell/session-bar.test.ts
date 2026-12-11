@@ -11,6 +11,8 @@ const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).rep
 function fakeLesson() {
   let active = false
   let progress: LessonProgress | null = null
+  let heading: { title: string; subtitle?: string } | null = null
+  const onHeading: (() => void)[] = []
   const onActive: ((a: boolean) => void)[] = []
   const onProgress: ((p: LessonProgress | null) => void)[] = []
   return {
@@ -18,6 +20,12 @@ function fakeLesson() {
     onLessonActiveChange: (l: (a: boolean) => void) => void onActive.push(l),
     lessonProgress: () => progress,
     onLessonProgressChange: (l: (p: LessonProgress | null) => void) => void onProgress.push(l),
+    sessionHeading: () => heading,
+    onSessionHeadingChange: (l: () => void) => void onHeading.push(l),
+    setHeading(value: { title: string; subtitle?: string } | null) {
+      heading = value
+      for (const l of onHeading) l()
+    },
     setActive(value: boolean) {
       active = value
       for (const l of onActive) l(value)
@@ -71,6 +79,22 @@ describe('mountSessionBar', () => {
     expect(document.body.classList.contains('in-session')).toBe(false)
     expect(exit().hidden).toBe(true)
     expect(bar().hidden).toBe(true)
+  })
+
+  it('names the activity between ✕ and the count, with the line under it', () => {
+    const lesson = fakeLesson()
+    mountSessionBar({ doc: document, lesson })
+    lesson.setActive(true)
+    lesson.setHeading({ title: 'Reviews', subtitle: 'German → English' })
+    // Named before any count (e.g. during a scene).
+    expect(bar().hidden).toBe(false)
+    expect(bar().querySelector('.session-title')!.textContent).toBe('Reviews')
+    expect(bar().querySelector('.session-subtitle')!.textContent).toBe('German → English')
+    lesson.setProgress({ done: 0, total: 11 })
+    const order = [...bar().children].map((c) => c.className.split(' ')[0])
+    expect(order).toEqual(['session-heading', 'session-progress-count', 'session-progress'])
+    lesson.setHeading({ title: 'Reviews' })
+    expect(bar().querySelector('.session-subtitle')).toBeNull()
   })
 
   it('shows one continuous track for long activities', () => {
