@@ -1,8 +1,9 @@
 /**
  * Character scenes: a short exchange between one or two cast characters, shown before the
- * exercise it introduces. Each line appears in a speech bubble next to its speaker and plays
- * its clip (or browser speech); the learner taps to advance, can replay a line, reveal its
- * English, or skip the scene.
+ * exercise it introduces. Each line appears in a full-width speech bubble whose tail points at
+ * its speaker, and plays its clip (or browser speech). The bubble holds a speaker icon to hear
+ * the line again and a small DE/EN switch to read it in English; the learner taps Next (or the
+ * stage) to advance, or the small Skip at the top to skip the scene.
  */
 import { speakerLabel, type Character } from '../content/cast'
 import type { CharacterImages } from '../content/characters'
@@ -71,33 +72,38 @@ export function renderScene(container: HTMLElement, opts: SceneOptions): ScenePl
   root.setAttribute('aria-label', 'Scene')
   if (!(opts.reducedMotion ?? prefersReducedMotion())) root.classList.add('scene-animate')
 
-  // One column per character: the speech bubble sits above the speaker's pose.
+  // One column per character, with their pose. The line's bubble spans the stage above them,
+  // its tail pointing at the speaker's column.
   const stage = el('div', 'scene-stage')
-  const slots = new Map<string, HTMLElement>()
+  const columns = new Map<string, HTMLElement>()
   for (const { characterId, pose } of scene.characters) {
     const column = el('div', 'scene-character')
     column.dataset.characterId = characterId
-    const slot = el('div', 'scene-bubble-slot')
-    column.append(slot)
     const image = cast.find((c) => c.characterId === characterId)?.images?.poses[pose]
     if (image && opts.base !== undefined) column.append(characterImg(image, opts.base, doc))
-    slots.set(characterId, slot)
+    columns.set(characterId, column)
     stage.append(column)
   }
+  const slot = el('div', 'scene-bubble-slot')
 
-  // Lines are announced through a live region, since the bubble moves between speakers.
+  // Lines are announced through a live region, since the bubble changes speaker.
   const announcer = el('p', 'visually-hidden scene-announcer')
   announcer.setAttribute('aria-live', 'polite')
   const progress = el('p', 'scene-progress')
-  const replay = button('scene-replay', 'Replay line')
+  const skip = button('scene-skip', 'Skip')
+  skip.setAttribute('aria-label', 'Skip scene')
+  const top = el('div', 'scene-top')
+  top.append(progress, skip)
+  const replay = button('scene-replay', '')
+  replay.setAttribute('aria-label', 'Replay line')
+  replay.title = 'Replay line'
+  replay.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>'
   const next = button('scene-next', 'Next')
-  const skip = button('scene-skip', 'Skip scene')
-  const controls = el('div', 'scene-controls')
-  controls.append(replay, next, skip)
-  // The progress line and controls stay on screen (CSS keeps them above the phone tab bar).
+  // Next stays on screen (CSS keeps it above the phone tab bar).
   const footer = el('div', 'scene-footer')
-  footer.append(progress, controls)
-  root.append(stage, footer, announcer)
+  footer.append(next)
+  root.append(top, slot, stage, footer, announcer)
   container.append(root)
 
   let index = -1
@@ -122,27 +128,39 @@ export function renderScene(container: HTMLElement, opts: SceneOptions): ScenePl
     index = i
     const line = scene.lines[i]
     const label = speakerLabel(cast, { characterId: line.characterId }) || line.characterId
-    for (const [characterId, slot] of slots) {
-      slot.replaceChildren()
-      slot.parentElement!.dataset.speaking = String(characterId === line.characterId)
-    }
+    for (const [characterId, column] of columns) column.dataset.speaking = String(characterId === line.characterId)
+    const order = scene.characters.findIndex((c) => c.characterId === line.characterId)
     const bubble = el('div', 'scene-bubble')
+    bubble.dataset.speaker = line.characterId
+    bubble.style.setProperty('--tail', `${((Math.max(order, 0) + 0.5) / scene.characters.length) * 100}%`)
     const name = el('p', 'scene-speaker', label)
     const german = el('p', 'scene-line', line.de)
     german.lang = 'de'
     const english = el('p', 'scene-english', line.en)
-    english.id = `${id}-en-${i}`
+    english.lang = 'en'
     english.hidden = true
-    const reveal = button('scene-reveal', 'Show English')
-    reveal.setAttribute('aria-expanded', 'false')
-    reveal.setAttribute('aria-controls', english.id)
-    reveal.addEventListener('click', () => {
-      english.hidden = !english.hidden
-      reveal.setAttribute('aria-expanded', String(!english.hidden))
-      reveal.textContent = english.hidden ? 'Show English' : 'Hide English'
-    })
-    bubble.append(name, german, reveal, english)
-    slots.get(line.characterId)?.append(bubble)
+    // DE/EN: which language the bubble shows. Each line starts in German.
+    const languages = el('div', 'scene-lang')
+    languages.setAttribute('role', 'group')
+    languages.setAttribute('aria-label', 'Language')
+    const de = button('scene-lang-option', 'DE')
+    de.title = 'German'
+    const en = button('scene-lang-option', 'EN')
+    en.title = 'English'
+    const choose = (english_: boolean) => {
+      german.hidden = english_
+      english.hidden = !english_
+      de.setAttribute('aria-pressed', String(!english_))
+      en.setAttribute('aria-pressed', String(english_))
+    }
+    de.addEventListener('click', () => choose(false))
+    en.addEventListener('click', () => choose(true))
+    choose(false)
+    languages.append(de, en)
+    const head = el('div', 'scene-bubble-head')
+    head.append(name, languages, replay)
+    bubble.append(head, german, english)
+    slot.replaceChildren(bubble)
     progress.textContent = `Line ${i + 1} of ${scene.lines.length}`
     next.textContent = i === scene.lines.length - 1 ? 'Continue' : 'Next'
     const announcement = `${label}: ${line.de}`

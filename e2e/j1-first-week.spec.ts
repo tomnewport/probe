@@ -82,17 +82,21 @@ test('2. #133 #110 Continue opens the lesson: a short scene, then its exercises'
   const next = scene.getByRole('button', { name: 'Next' })
   await expect(next).toBeInViewport()
   expect(await uncovered(next), 'Next is not covered').toBe(true)
-  // On a small phone, focusing Show English scrolls it clear of the sticky scene controls.
+  // On a small phone, focusing the line's EN switch scrolls it clear of the sticky Next.
   const viewport = page.viewportSize()
   await page.setViewportSize({ width: 375, height: 667 })
   await page.evaluate(() => window.scrollTo(0, 0))
-  const reveal = scene.getByRole('button', { name: 'Show English' })
+  const reveal = scene.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'EN' })
   await reveal.focus()
   await expect(reveal).toBeInViewport()
-  expect(await uncovered(reveal), 'focused Show English is not covered').toBe(true)
+  expect(await uncovered(reveal), 'focused EN switch is not covered').toBe(true)
   if (viewport) await page.setViewportSize(viewport)
-  await scene.getByRole('button', { name: 'Show English' }).click()
+  // The bubble has a speaker icon to hear the line again, and a small Skip sits above it.
+  await expect(scene.getByRole('button', { name: 'Replay line' })).toBeVisible()
+  await expect(scene.getByRole('button', { name: 'Skip scene' })).toHaveText('Skip')
+  await reveal.click()
   await expect(scene.getByText(/^Good morning!/)).toBeVisible()
+  await expect(reveal).toHaveAttribute('aria-pressed', 'true')
   for (let line = 0; line < 4 && (await scene.getByRole('button', { name: 'Next' }).isVisible()); line++) {
     await scene.getByRole('button', { name: 'Next' }).click()
   }

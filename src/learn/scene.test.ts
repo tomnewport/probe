@@ -34,8 +34,9 @@ describe('renderScene', () => {
     container = document.getElementById('c')!
   })
   const q = <T extends Element = HTMLElement>(s: string) => container.querySelector<T & Element>(s) as T
-  const buttonNamed = (name: string) => [...container.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent === name)!
-  const speaking = () => q('.scene-bubble')?.closest<HTMLElement>('.scene-character')?.dataset.characterId
+  const buttonNamed = (name: string) =>
+    [...container.querySelectorAll<HTMLButtonElement>('button')].find((b) => (b.getAttribute('aria-label') ?? b.textContent) === name)!
+  const speaking = () => q<HTMLElement>('.scene-bubble')?.dataset.speaker
 
   it('shows each character’s pose image with alt text, and the current line in a bubble next to its speaker', () => {
     renderScene(container, { scene, cast, base: '/probe/', playLine: vi.fn<PlayAudio>(), reducedMotion: true })
@@ -51,10 +52,20 @@ describe('renderScene', () => {
     expect(q('.scene-line').textContent).toBe('Guten Morgen!')
     expect(q('.scene-line').lang).toBe('de')
     expect(q('.scene-progress').textContent).toBe('Line 1 of 3')
-    // The line count and controls share the footer that CSS keeps above the phone tab bar.
-    const footer = q('.scene-footer')
-    expect(footer.contains(q('.scene-progress'))).toBe(true)
-    for (const name of ['Replay line', 'Next', 'Skip scene']) expect(footer.contains(buttonNamed(name))).toBe(true)
+    // The speaking character is marked, and the bubble's tail points at them (the first of two).
+    expect(q<HTMLElement>('.scene-character[data-character-id="karl"]').dataset.speaking).toBe('true')
+    expect(q<HTMLElement>('.scene-character[data-character-id="mira"]').dataset.speaking).toBe('false')
+    expect(q<HTMLElement>('.scene-bubble').style.getPropertyValue('--tail')).toBe('25%')
+    // The bubble holds the replay icon and the DE/EN switch; Next is the one button in the
+    // footer CSS keeps above the phone tab bar; a small Skip sits on top with the line count.
+    const bubble = q('.scene-bubble')
+    expect(bubble.contains(buttonNamed('Replay line'))).toBe(true)
+    expect(bubble.querySelector('[role="group"]')!.getAttribute('aria-label')).toBe('Language')
+    expect(q('.scene-footer').contains(buttonNamed('Next'))).toBe(true)
+    expect(q('.scene-top').contains(buttonNamed('Skip scene'))).toBe(true)
+    expect(buttonNamed('Skip scene').textContent).toBe('Skip')
+    buttonNamed('Next').click()
+    expect(q<HTMLElement>('.scene-bubble').style.getPropertyValue('--tail')).toBe('75%')
   })
 
   it('announces each line with its speaker', async () => {
@@ -83,21 +94,28 @@ describe('renderScene', () => {
     expect(live2.textContent).toBe('')
   })
 
-  it('hides the English until asked', () => {
+  it('shows the German, with a DE/EN switch to read the line in English', () => {
     renderScene(container, { scene, cast, playLine: vi.fn<PlayAudio>(), reducedMotion: true })
     const english = q('.scene-english')
-    const reveal = buttonNamed('Show English')
     expect(english.hidden).toBe(true)
-    expect(reveal.getAttribute('aria-expanded')).toBe('false')
-    expect(reveal.getAttribute('aria-controls')).toBe(english.id)
-    reveal.click()
+    expect(q('.scene-line').hidden).toBe(false)
+    expect(buttonNamed('DE').getAttribute('aria-pressed')).toBe('true')
+    expect(buttonNamed('EN').getAttribute('aria-pressed')).toBe('false')
+    buttonNamed('EN').click()
     expect(english.hidden).toBe(false)
     expect(english.textContent).toBe('Good morning!')
-    expect(reveal.getAttribute('aria-expanded')).toBe('true')
-    // Revealing doesn't advance; the next line's English is hidden again.
+    expect(english.lang).toBe('en')
+    expect(q('.scene-line').hidden).toBe(true)
+    expect(buttonNamed('EN').getAttribute('aria-pressed')).toBe('true')
+    buttonNamed('DE').click()
+    expect(q('.scene-line').hidden).toBe(false)
+    expect(english.hidden).toBe(true)
+    // Switching doesn't advance; the next line starts in German again.
+    buttonNamed('EN').click()
     expect(q('.scene-progress').textContent).toBe('Line 1 of 3')
     buttonNamed('Next').click()
     expect(q('.scene-english').hidden).toBe(true)
+    expect(buttonNamed('DE').getAttribute('aria-pressed')).toBe('true')
   })
 
   it('advances on Next or a tap on the stage, and ends after the last line', async () => {
