@@ -7,6 +7,7 @@
 import type { ContentBundle, ConversationNode, GrammarPattern, Lesson, Scene, ScoreExcerpt, Story, VocabItem } from '../content/schema'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
 import { characterImageUrl } from '../characters/image'
+import { contentUrl } from '../content/packs'
 import type { CastEntry } from '../content/characters'
 import { sceneFor, type LessonMedia, type LessonMediaService } from '../media/media'
 import { createReactionHost, type ReactionHost } from '../media/character-reaction'
@@ -564,15 +565,22 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
         if (!cards.length) throw new Error(`Score ${flow.score.id} has no tappable markings`)
         const playAudio = opts.playAudio ?? createAudioPlayer({ clips: content.audio, base: opts.base ?? '' })
         stops.push(() => (playAudio as Partial<AudioPlayer>).stop?.())
-        renderScoreMarkings(root, {
+        const clip = content.audio.find((audio) => audio.id === flow.score.audioId)
+        const playback = clip && opts.base !== undefined
+          ? { url: `${opts.base.replace(/\/?$/, '/')}${contentUrl(clip.file)}`, source: clip.source }
+          : undefined
+        const scorePlayer = renderScoreMarkings(root, {
           score: flow.score,
           excerpt,
           cards,
           repo,
           playAudio,
+          playback,
+          stopSpokenAudio: () => (playAudio as Partial<AudioPlayer>).stop?.(),
           now,
           onDone: () => void exercisesDone(),
         })
+        stops.push(scorePlayer.dispose)
         return
       }
       case 'unavailable': {

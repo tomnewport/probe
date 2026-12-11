@@ -12,17 +12,26 @@ const lessons = track.lessonIds.map((id) => bundle.lessons.find((l) => l.id === 
 const vocab = new Map(bundle.vocab.map((v) => [v.id, v]))
 const itemsOf = (id: string): VocabItem[] => lessons.find((l) => l.id === id)!.itemIds.map((i) => vocab.get(i)!)
 const germanOf = (id: string) => itemsOf(id).map((v) => v.de)
-const items = [...new Map(lessons.flatMap((l) => l.itemIds).map((id) => [id, vocab.get(id)!])).values()]
+const items = [...new Map(lessons.filter((l) => l.type === 'vocab').flatMap((l) => l.itemIds).map((id) => [id, vocab.get(id)!])).values()]
 // Items written for this pack; the rest are reused from earlier tracks (e.g. breiter, markieren, zurückhaltend).
 const own = items.filter((v) => /^(vocab|phrase)\.wagner\./.test(v.id))
 
 describe('Wagner track', () => {
-  it('is a track of vocab lessons, one or more for each of the six areas in the plan', () => {
+  it('has vocab lessons for the rehearsal areas in the plan', () => {
     expect(track.title).toBe('Wagner')
-    for (const l of lessons) expect(l.type, l.id).toBe('vocab')
     for (const area of ['zeichen', 'text', 'musik', 'fach', 'requisiten', 'buehne', 'logistik']) {
       expect(track.lessonIds.some((id) => id.startsWith(`wagner.${area}.`)), area).toBe(true)
     }
+  })
+
+  it('includes the Evening Star score lesson and its synthesised audio in Wagner', () => {
+    const lesson = lessons.find((l) => l.id === 'wagner.zeichen.abendstern')
+    expect(lesson).toMatchObject({ type: 'score', itemIds: ['score.tannhauser.abendstern'] })
+    const excerpt = bundle.scores.find((score) => score.id === lesson?.itemIds[0])
+    expect(excerpt?.markings?.map((marking) => marking.markingId)).toEqual(['dynamic-p', 'dim-6', 'dynamic-pp'])
+    expect(bundle.audio.find((audio) => audio.id === excerpt?.audioId)).toMatchObject({
+      source: 'synthesized', file: 'audio/wagner/abendstern.mp3',
+    })
   })
 
   it('covers the markings named in the plan, with the Tristan and Meistersinger prelude markings', () => {

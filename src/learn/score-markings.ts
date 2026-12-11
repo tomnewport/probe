@@ -3,7 +3,7 @@
  * vocab card: what it means, how a conductor says it in rehearsal, audio for both, and
  * "Add to review", which puts the marking's flashcards into the learner's review deck.
  */
-import type { ScoreExcerpt, ScoreMarkingCard, VocabItem } from '../content/schema'
+import type { AudioClip, ScoreExcerpt, ScoreMarkingCard, VocabItem } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
 import { addToReview, reviewCardIds } from '../phrasebook/deck'
 import type { Marking } from '../score/map'
@@ -47,6 +47,9 @@ export interface ScoreMarkingsOptions {
   repo: Pick<LearnerRepository, 'getReview' | 'putReview'>
   /** Plays the marking or its usage phrase (a clip, or speech synthesis). */
   playAudio: PlayAudio
+  stopSpokenAudio?: () => void
+  /** Optional musical excerpt, with an ordinary media player for replay and seeking. */
+  playback?: { url: string; source: AudioClip['source'] }
   /** Epoch ms clock: added cards are due now. */
   now?: () => number
   /** Called when the learner taps Done. */
@@ -60,7 +63,7 @@ const percent = (n: number, of: number) => `${(n / of) * 100}%`
  * tapped below it. Each marking button is focusable and named after the marking, so the screen
  * works with the keyboard and a screen reader.
  */
-export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsOptions): void {
+export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsOptions): { dispose(): void } {
   const { score, excerpt, cards, repo, playAudio } = opts
   const now = opts.now ?? Date.now
   const { map, svg } = excerpt
@@ -80,6 +83,26 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
 
   const root = el('div', 'score-markings')
   const intro = el('p', 'score-markings-intro', 'Tap a marking in the score to see what it means and how a conductor says it.')
+
+  const playback = opts.playback && el('div', 'score-excerpt-playback')
+  const music = playback && el('audio')
+  if (playback && music && opts.playback) {
+    const label = el('p', undefined, opts.playback.source === 'synthesized' ? 'Synthesised score playback' : 'Score playback')
+    const error = el('p')
+    error.setAttribute('role', 'status')
+    error.hidden = true
+    music.setAttribute('aria-label', label.textContent!)
+    music.controls = true
+    music.preload = 'none'
+    music.src = opts.playback.url
+    music.addEventListener('play', () => opts.stopSpokenAudio?.())
+    music.addEventListener('error', () => {
+      error.textContent = 'The score audio could not be played. Try again online or download the track’s audio pack in Settings.'
+      error.hidden = false
+    })
+    playback.append(label, music, error)
+  }
+  const pause = () => music?.pause()
 
   const figure = el('div', 'score-markings-score')
   const holder = doc.createElement('template')
@@ -114,8 +137,12 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
 
   const done = el('button', 'score-markings-done', 'Done')
   done.type = 'button'
-  done.addEventListener('click', () => opts.onDone?.())
+  done.addEventListener('click', () => {
+    pause()
+    opts.onDone?.()
+  })
 
+  if (playback) root.append(playback)
   root.append(intro, figure, panel, done, status)
   container.append(root)
 
@@ -157,7 +184,10 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
       const button = el('button', 'score-marking-play', name)
       button.type = 'button'
       button.setAttribute('aria-label', `${name}: ${text}`)
-      button.addEventListener('click', () => void playAudio({ audioId, text }))
+      button.addEventListener('click', () => {
+        pause()
+        void playAudio({ audioId, text })
+      })
       return button
     }
 
@@ -199,4 +229,6 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
       })
       .catch(() => {})
   }
+
+  return { dispose: pause }
 }
