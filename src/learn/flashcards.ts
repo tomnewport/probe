@@ -265,7 +265,7 @@ export interface FlashcardLessonOptions {
   /** Shown once every card has been answered correctly. */
   doneText?: string
   /** Speaker names, prompt audio and recording for conversation cards. */
-  conversation?: Pick<ConversationOptions, 'cast' | 'playPrompt' | 'recorder' | 'checkGrammar'>
+  conversation?: Pick<ConversationOptions, 'cast' | 'playPrompt' | 'recorder' | 'transcriber' | 'speechNotice' | 'checkGrammar'>
   /**
    * Whether the learner has seen an item before (e.g. `seenItemIds(attempts).has`). Unseen
    * items get a first-exposure card. Defaults to every item being unseen.

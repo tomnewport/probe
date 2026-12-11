@@ -803,6 +803,10 @@ body.in-session .flashcards-direction {
 .conversation-yours { align-self: flex-end; max-width: 85%; padding: 0.5rem 0.875rem; border-radius: 0.875rem 0.875rem 0.25rem 0.875rem; background: var(--blue-tint-2); color: var(--ink); }
 /* The rule is decoration; the "Model answers:" label says what these are. */
 .conversation-models li { padding: 0.125rem 0 0.125rem 0.75rem; border-left: 3px solid var(--gold); }
+/* Each model answer with its speaker icon at the end of the line. */
+.conversation-models li:has(.conversation-model-listen) { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-block: 0; }
+.conversation-model-listen { flex: none; }
+.conversation-yours .conversation-your-audio { display: block; margin-top: 0.375rem; max-width: 100%; }
 /* Grammar check: a bordered panel of its own, apart from the model answers and the self-grade. */
 .conversation-grammar { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--card); }
 .conversation-grammar p { margin: 0; }
@@ -826,6 +830,9 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .speaking-notice { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem 0.75rem; border-left: 3px solid var(--gold); background: var(--soft); }
 .speaking-notice p { margin: 0; }
 .speaking-notice-dismiss { min-height: 48px; align-self: flex-start; }
+.conversation-notice { flex-direction: row; align-items: center; font-size: 0.875rem; }
+.conversation-notice p { flex: 1; }
+.conversation-notice .speaking-notice-dismiss { min-height: 40px; align-self: center; flex: none; }
 /* The grade the score proposes is outlined until the learner accepts it or picks the other. */
 .speaking-grades .speaking-grade[data-proposed="true"]:not([aria-disabled="true"]) { border-width: 3px; border-color: var(--wine); }
 /* A self-grade has no right answer, so the chosen grade is marked like a revealed answer, never struck through like a wrong pick. */

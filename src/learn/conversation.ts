@@ -10,6 +10,8 @@ import { contentUrl } from '../content/packs'
 import { setLessonProgress } from '../shell/lesson'
 import { createGrammarChecker, type GrammarChecker } from './grammar-check'
 import { createOnScreenKeyboard, usesOnScreenKeyboard, type TalkKey } from './onscreen-keyboard'
+import type { SpeechNotice } from './speaking-prompt'
+import type { Transcriber } from './speech-recognition'
 
 /** The learner's self-grade for one reply. */
 export type SelfGrade = 'missed' | 'understood' | 'natural'
@@ -20,8 +22,11 @@ export const SELF_GRADES: readonly { grade: SelfGrade; label: string }[] = [
   { grade: 'natural', label: 'Natural' },
 ]
 
-/** What the learner replied: typed text, or a recording. */
-export type ConversationReply = { kind: 'typed'; text: string } | { kind: 'spoken'; audio: Blob }
+/**
+ * What the learner replied: text (typed, or spoken and filled in by transcription, then
+ * checked; `audio` is then the recording), or a recording alone.
+ */
+export type ConversationReply = { kind: 'typed'; text: string; audio?: Blob } | { kind: 'spoken'; audio: Blob }
 
 export interface ConversationAnswer {
   node: ConversationNode
@@ -202,6 +207,15 @@ export interface ConversationOptions {
   /** Records spoken replies; `undefined` (the default) offers typed replies only. */
   recorder?: Recorder
   /**
+   * Turns a spoken reply into text in the reply field, to check and send, when online, e.g.
+   * `createSpeechTranscriber()`. Without one, or offline, a spoken reply is sent as a recording.
+   */
+  transcriber?: Transcriber
+  /** Whether there is a connection; defaults to `navigator.onLine`. */
+  isOnline?: () => boolean
+  /** The one-time privacy note before transcription; without it, the note is shown every time. */
+  speechNotice?: SpeechNotice
+  /**
    * Plays a prompt's scene (if it has one) into the card before the prompt is asked, resolving
    * when the scene ends. Without it, scenes are not shown.
    */
@@ -250,6 +264,17 @@ const button = (className: string, text: string): HTMLButtonElement => {
 
 let nextFieldId = 0
 
+/** The one-time privacy note before a spoken reply is first turned into text. */
+export const CONVERSATION_SPEECH_NOTICE =
+  'Online, what you say is sent to Google (in Chrome) or Apple (in Safari) to write it down.'
+
+/** How long speech recognition may take to start before a reply is recorded without it. */
+export const TRANSCRIBER_START_MS = 3000
+
+/** `started`, or a rejection if it hasn't settled within `ms`. */
+const startWithin = (started: Promise<void>, ms: number) =>
+  Promise.race([started, new Promise<void>((_, reject) => setTimeout(() => reject(new Error('timed out')), ms))])
+
 const REPLAY_ICON =
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>'
 
@@ -262,8 +287,8 @@ const speakerName = (label: string) => label.split(' · ')[0].trim()
  * shows its translation) and the audio plays; one line in English sets the learner's situation and what to say (the node's `task`; without
  * one, "Reply to Alex in German"), and the header counts replies ("1 of 4", the most still to come on any branch); the reply is timed from the end of
  * the audio (or from the start of the prompt if the learner replies before it ends). The
- * learner types a reply (Enter or Send) or records one (Record, then Stop; on phones, hold the keyboard's microphone key). Their reply is
- * then shown with the translation and the model answers, and they grade it Missed,
+ * learner types a reply (Enter or Send) or says it (Record, then Stop; on phones, hold the keyboard's talk bar), which online
+ * fills in the field to check before Send. Their reply is then shown with the translation and the model answers (each with a speaker icon), and they grade it Missed,
  * Understood or Natural. If the prompt has authored replies, they choose which reply to
  * continue with and the tree follows it; otherwise the conversation ends.
  */
@@ -285,6 +310,9 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
   const revokeObjectUrl = opts.revokeObjectUrl ?? ((url: string) => URL.revokeObjectURL(url))
   // The URL of the last recording played back, revoked when the next prompt is shown.
   let recordingUrl: string | undefined
+  const transcriber = opts.transcriber
+  const isOnline = opts.isOnline ?? (() => globalThis.navigator?.onLine !== false)
+  const notice = opts.speechNotice ?? { seen: false, dismiss: () => {} }
 
   const root = document.createElement('div')
   root.className = 'flashcards conversation'
@@ -409,10 +437,14 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     send.className = 'conversation-send'
     send.textContent = 'Send'
     form.append(label, input, send)
+    // The last recording, kept until the reply is sent: with the text it was turned into (and
+    // the learner checked), or on its own when it couldn't be.
+    let heard: Blob | undefined
     form.addEventListener('submit', (e) => {
       e.preventDefault()
       const text = input.value.trim()
-      if (text) submit({ kind: 'typed', text })
+      if (text) submit({ kind: 'typed', text, ...(heard ? { audio: heard } : {}) })
+      else if (heard) submit({ kind: 'spoken', audio: heard })
     })
     card.append(form)
 
@@ -429,45 +461,81 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
       let starting = false
       // The talk key was let go while the microphone was still starting.
       let stopWhenStarted = false
+      // Whether this recording is also being turned into text.
+      let listening = false
+      const canTranscribe = () => transcriber !== undefined && isOnline() && notice.seen
       const startRecording = async () => {
         if (answered || starting || recording) return
         // Keep the prompt out of the learner's recording.
         stopPrompt()
         starting = true
         stopWhenStarted = false
-        try {
-          await recorder.start()
-        } catch {
+        listening = false
+        const transcribe = canTranscribe()
+        const [rec, heardStart] = await Promise.allSettled([
+          recorder.start(),
+          transcribe ? startWithin(transcriber!.start(), TRANSCRIBER_START_MS) : Promise.reject(new Error('not transcribing')),
+        ])
+        starting = false
+        listening = transcribe && heardStart.status === 'fulfilled'
+        // Recognition that never started: record without it.
+        if (transcribe && !listening) transcriber!.abort()
+        if (rec.status === 'rejected') {
+          if (listening) transcriber!.abort()
+          listening = false
           status.textContent = "Can't use the microphone. Type your reply instead."
           return
-        } finally {
-          starting = false
         }
         // A typed reply was sent while the microphone was starting: release it at once.
         if (answered) {
           void recorder.stop()
+          if (listening) transcriber!.abort()
           return
         }
         recording = true
-        stopRecording = () => void recorder.stop()
+        stopRecording = () => {
+          void recorder.stop()
+          if (listening) transcriber!.abort()
+        }
         record.textContent = 'Stop'
         record.setAttribute('aria-pressed', 'true')
         status.textContent = 'Recording…'
         if (stopWhenStarted) await finishRecording()
       }
+      // Letting go fills in the field (to check, then Send); it never sends the reply.
       const finishRecording = async () => {
         if (starting) {
           stopWhenStarted = true
           return
         }
         if (!recording) return
-        const respondedAt = elapsed()
         recording = false
         stopRecording = undefined
-        const audio = await recorder.stop()
+        record.textContent = 'Record'
+        record.setAttribute('aria-pressed', 'false')
+        if (listening) status.textContent = 'Writing it down…'
+        const [audio, words] = await Promise.allSettled([
+          recorder.stop(),
+          listening ? transcriber!.stop() : Promise.resolve(''),
+        ])
         if (answered) return
-        answered = true
-        review(node, { kind: 'spoken', audio }, respondedAt)
+        if (audio.status === 'fulfilled') heard = audio.value
+        const text = words.status === 'fulfilled' ? words.value.trim() : ''
+        if (text) {
+          // Added to whatever is typed already, so a reply can be said in parts.
+          const typed = input.value.trimEnd()
+          input.value = typed ? `${typed} ${text}` : text
+          input.setSelectionRange(input.value.length, input.value.length)
+          status.textContent = 'Check it, then Send.'
+        } else if (heard) {
+          status.textContent = listening
+            ? "Couldn't make out the words. Send the recording, or type your reply."
+            : 'Recorded. Send it, or type your reply.'
+        } else {
+          status.textContent = "Couldn't record that. Try again, or type your reply."
+        }
+        listening = false
+        input.focus()
       }
       record.addEventListener('click', () => void (recording ? finishRecording() : startRecording()))
       talk = {
@@ -476,6 +544,24 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
         ...(recorder.level ? { level: () => (recording ? recorder.level!() : 0) } : {}),
       }
       card.append(record, status)
+
+      // Before anything is sent to be turned into text, the one-time privacy note.
+      if (transcriber && isOnline() && !notice.seen) {
+        const note = document.createElement('div')
+        note.className = 'speaking-notice conversation-notice'
+        note.setAttribute('role', 'note')
+        const text = document.createElement('p')
+        text.textContent = CONVERSATION_SPEECH_NOTICE
+        const ok = button('speaking-notice-dismiss', 'Got it')
+        ok.addEventListener('click', () => {
+          notice.dismiss()
+          note.remove()
+          input.focus()
+        })
+        note.append(text, ok)
+        // Above the reply, where the keyboard doesn't cover it.
+        form.before(note)
+      }
     }
 
     // Probe's keyboard, German layout, on phones (it has no Enter: Send sends), with a
@@ -501,7 +587,8 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
       text.lang = 'de'
       text.textContent = reply.text
       yours.append(text)
-    } else {
+    }
+    if (reply.audio) {
       const audio = document.createElement('audio')
       audio.className = 'conversation-your-audio'
       audio.controls = true
@@ -524,8 +611,19 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     models.className = 'conversation-models'
     for (const answer of node.modelAnswers) {
       const li = document.createElement('li')
-      li.lang = 'de'
-      li.textContent = answer
+      const text = document.createElement('span')
+      text.lang = 'de'
+      text.textContent = answer
+      // A speaker icon plays the answer (its clip, if it has one, or speech).
+      const hear = button('flashcards-listen scene-replay conversation-model-listen', '')
+      hear.setAttribute('aria-label', `Hear “${answer}”`)
+      hear.title = 'Hear it'
+      hear.innerHTML = REPLAY_ICON
+      hear.addEventListener('click', () => {
+        stopPrompt()
+        void playPrompt({ text: answer }).catch(() => undefined)
+      })
+      li.append(text, hear)
       models.append(li)
     }
     children.push(modelsLabel, models)

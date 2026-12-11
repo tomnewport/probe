@@ -8,6 +8,8 @@ import type { Cast } from '../content/cast'
 import type { ContentBundle } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
 import { createPromptPlayer, type PlayPrompt, type Recorder } from '../learn/conversation'
+import type { SpeechNotice } from '../learn/speaking-prompt'
+import type { Transcriber } from '../learn/speech-recognition'
 import { setLessonActive, setSessionHeading, typingIn } from '../shell/lesson'
 import type { ScreenId } from '../shell/routes'
 import { loadTodayPlan } from '../today/plan'
@@ -31,6 +33,10 @@ export interface ReviewsOptions {
   playPrompt?: PlayPrompt
   /** Records spoken conversation replies, where the browser can. */
   recorder?: Recorder
+  /** Turns spoken conversation replies into text to check, when online (`createSpeechTranscriber()`). */
+  transcriber?: Transcriber
+  /** The one-time privacy note before transcription (`loadSpeechNotice()`). */
+  speechNotice?: SpeechNotice
   /** Speaker names for conversation prompts. */
   cast?: Promise<Cast | undefined>
   /** Most cards in one session (default `REVIEW_SESSION_CAP`). */
@@ -55,7 +61,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  * (at most the cap, most overdue first). Leaving the screen ends the session; every answer
  * given is already saved.
  */
-export function mountReviews({ root, content, repo, base, playPrompt, recorder, cast, cap, now = Date.now }: ReviewsOptions): Reviews {
+export function mountReviews({ root, content, repo, base, playPrompt, recorder, transcriber, speechNotice, cast, cap, now = Date.now }: ReviewsOptions): Reviews {
   const doc = root.ownerDocument
   let token = 0
   let session: ReviewSession | null = null
@@ -78,6 +84,7 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
     prompts?.stop?.()
     // A conversation reply may be recording: release the microphone, as the lesson player does.
     void recorder?.stop().catch(() => undefined)
+    transcriber?.abort()
     setLessonActive(false)
   }
 
@@ -129,7 +136,7 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
         root: board,
         content: bundle,
         repo: learner,
-        conversation: { cast: speakers, playPrompt: prompts, recorder, checkGrammar: createGrammarChecker({ vocab: bundle.vocab }) },
+        conversation: { cast: speakers, playPrompt: prompts, recorder, transcriber, speechNotice, checkGrammar: createGrammarChecker({ vocab: bundle.vocab }) },
         cap,
         now,
         onComplete: ({ reviewed }) => {

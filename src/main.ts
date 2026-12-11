@@ -9,6 +9,8 @@ import { bindFeedbackToggles, browserFeedbackEnvironment, createFeedback, create
 import { openLearnerRepository } from './learner/idb'
 import type { CastEntry } from './content/characters'
 import { createMediaRecorder, createPromptPlayer, type PlayPrompt } from './learn/conversation'
+import { loadSpeechNotice, type SpeechNotice } from './learn/speaking-prompt'
+import { createSpeechTranscriber } from './learn/speech-recognition'
 import { createRewards } from './progress/checkpoint'
 import { mountSpeed } from './minigames/speed'
 import { mountPhrasebook } from './phrasebook/phrasebook'
@@ -68,6 +70,18 @@ const cast = fetch(`${base}content/cast.json`)
 
 // Spoken conversation replies, in lessons and reviews.
 const recorder = createMediaRecorder()
+// Spoken replies turned into text in the reply field, to check before sending (online, in
+// browsers with speech recognition), after a one-time privacy note.
+const transcriber = createSpeechTranscriber()
+const speechNotice: SpeechNotice = {
+  seen: false,
+  dismiss() {
+    speechNotice.seen = true
+    void notice.then((n) => n.dismiss()).catch(() => undefined)
+  },
+}
+const notice = repo.then(loadSpeechNotice)
+void notice.then((n) => (speechNotice.seen ||= n.seen)).catch(() => undefined)
 
 // Spoken reward lines at the checkpoint (#109): the character's generated clip, or speech,
 // only while sound is on.
@@ -95,6 +109,8 @@ const syllabus = mountSyllabus({
   lessons: {
     base,
     recorder,
+    transcriber,
+    speechNotice,
     cast,
     rewards,
     media: lessonMedia,
@@ -125,7 +141,7 @@ const todayVideo = createVideoCard(
 const videos = mountVideos({ root: $('videos'), repo, base, today: todayVideo, onShow: () => void session.log('video').catch(() => undefined) })
 
 // Reviews: a session of the cards due, started from Today's Reviews card.
-const reviews = mountReviews({ root: $('reviews'), content, repo, base, recorder, cast })
+const reviews = mountReviews({ root: $('reviews'), content, repo, base, recorder, transcriber, speechNotice, cast })
 
 // Phrasebook: every vocab item, searchable by German or English, with audio and "Add to review".
 const phrasebook = mountPhrasebook({ root: $('phrasebook'), content, repo, base })
