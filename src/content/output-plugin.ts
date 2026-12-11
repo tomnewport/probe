@@ -5,7 +5,7 @@ import { dirname, relative, resolve, isAbsolute } from 'node:path'
 import { defaultCastDir, loadContentFile } from './validate'
 import { buildPackManifest, contentUrl, withAvailableAudio } from './packs'
 import { appCast, loadCast } from '../tts/cast'
-import { applyGeneratedAudio, FALLBACK_VOICES, planClips } from '../tts/plan'
+import { applyGeneratedAudio, planClips, RESERVED_VOICES } from '../tts/plan'
 import { ScoreMap } from '../score/map'
 
 /** Resolves a content-relative path, refusing paths that escape the content root. */
@@ -41,7 +41,7 @@ export function publicFileVersion(publicDir: string, path: string): string | und
  */
 export function collectContentOutput(file: string, castDir = defaultCastDir(file), publicDir?: string) {
   const root = dirname(file)
-  const cast = loadCast(castDir, FALLBACK_VOICES.map((v) => v.name))
+  const cast = loadCast(castDir, RESERVED_VOICES)
   const authored = loadContentFile(file)
   const bundle = applyGeneratedAudio(authored, planClips(authored, cast), (f) => isFile(resolveContentFile(root, f)))
   const audioPaths = new Map<string, string>()

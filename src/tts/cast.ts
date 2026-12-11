@@ -74,7 +74,7 @@ export function validateCast(cast: Cast, reservedVoices: readonly string[] = [])
     const owner = voices.get(c.voice.name)
     if (owner) errors.push(`${c.characterId}: voice ${c.voice.name} is already assigned to ${owner}`)
     voices.set(c.voice.name, c.characterId)
-    if (reservedVoices.includes(c.voice.name)) errors.push(`${c.characterId}: voice ${c.voice.name} is reserved for narration`)
+    if (reservedVoices.includes(c.voice.name)) errors.push(`${c.characterId}: voice ${c.voice.name} is reserved (narration, the learner or an uncast role)`)
   }
   for (const c of cast) {
     for (const label of new Set([c.characterId, ...c.speakerAliases].map(normaliseSpeaker))) {

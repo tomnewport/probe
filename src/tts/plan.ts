@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { AudioClip, ContentBundle, Scene } from '../content/schema'
 import { germanForm } from '../learn/german-form'
-import { bundleScenes, mapSceneLines, sceneLineAudioId } from '../content/scenes'
+import { bundleScenes, mapSceneLines, modelAnswerAudioId, sceneLineAudioId } from '../content/scenes'
 import { normaliseSpeaker, resolveSpeaker, type Cast, type Voice } from './cast'
 
 /** Folder (relative to the content root) for generated clips and their manifest. Owned by the `tts` workflow. */
@@ -18,6 +18,30 @@ export const FALLBACK_VOICES: readonly Voice[] = [
 ]
 
 /**
+ * The learner's voice (Frau Neumann, a soprano), for conversation model answers. Distinct from
+ * every cast voice, so the two sides of a conversation never sound alike.
+ */
+export const LEARNER_VOICE: Voice = { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Despina' }
+
+/**
+ * Voices for recurring conversation speakers who have no character sheet, keyed by speaker
+ * label (compared like cast aliases), chosen to fit the role: the KBB office and the
+ * Gewandmeisterin are women, the Maskenbildner and the Kantine man are men. Without this they
+ * would get a fallback voice picked by hash, whatever the role's gender.
+ */
+export const ROLE_VOICES: Readonly<Record<string, Voice>> = {
+  KBB: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Callirrhoe' },
+  Gewandmeisterin: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Vindemiatrix' },
+  Maskenbildner: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Charon' },
+  Kantine: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Schedar' },
+}
+
+/** Voices no cast member may take: narration, the learner and the uncast roles. */
+export const RESERVED_VOICES: readonly string[] = [...FALLBACK_VOICES, LEARNER_VOICE, ...Object.values(ROLE_VOICES)].map((v) => v.name)
+
+const roleVoices = new Map(Object.entries(ROLE_VOICES).map(([label, voice]) => [normaliseSpeaker(label), voice]))
+
+/**
  * Synthesis and encoding settings. Part of every clip's cache key, so changing any of them
  * regenerates every clip. Plain-text input at the voice's native pace and pitch; Google
  * returns LINEAR16, which ffmpeg loudness-normalises and encodes as mono MP3.
@@ -30,7 +54,8 @@ export const SYNTHESIS = {
 
 /**
  * One clip the content needs. `target` names what it's for: `audio:<id>`, `conversation:<id>`,
- * `line:<id>`, `story:<id>`, `vocab:<id>` or `scene:<owner id>:<line index>` (a scene line, counted from 0).
+ * `line:<id>`, `story:<id>`, `vocab:<id>`, `scene:<owner id>:<line index>` (a scene line, counted from 0)
+ * or `answer:<conversation id>:<answer index>` (a model answer, counted from 0).
  */
 export interface ClipRequest {
   target: string
@@ -68,7 +93,7 @@ const fallback = (seed: string) => FALLBACK_VOICES[parseInt(sha256(seed).slice(0
 /**
  * Picks the voice for the character `resolveSpeaker` finds. An explicit character id must be
  * in the cast; otherwise a speaker label that matches a cast id or alias gets that character's voice. Unmatched speakers keep a
- * fallback voice chosen from their label; narration (no speaker) picks one from `seed`.
+ * role voice (`ROLE_VOICES`) or a fallback voice chosen from their label; narration (no speaker) picks one from `seed`.
  */
 export function resolveVoice(
   cast: Cast,
@@ -78,7 +103,10 @@ export function resolveVoice(
   const c = resolveSpeaker(cast, who)
   if (c) return { voice: c.voice, characterId: c.characterId }
   if (who.characterId !== undefined) throw new Error(`characterId "${who.characterId}" is not in the cast (docs/characters)`)
-  if (who.speaker !== undefined) return { voice: fallback(`speaker:${normaliseSpeaker(who.speaker)}`) }
+  if (who.speaker !== undefined) {
+    const label = normaliseSpeaker(who.speaker)
+    return { voice: roleVoices.get(label) ?? fallback(`speaker:${label}`) }
+  }
   return { voice: fallback(`item:${seed}`) }
 }
 
@@ -90,7 +118,8 @@ const storyText = (paragraphs: string[]) => paragraphs.join('\n\n')
  *   the conversation node, spoken line, story or vocab item that uses it);
  * - each conversation node's prompt, each spoken line, each scene line (in its character's
  *   voice), each story and each vocab item (spoken as `germanForm`, the text the listening
- *   drill shows) that has no audio yet.
+ *   drill shows) that has no audio yet;
+ * - each conversation model answer, in the learner's voice (`LEARNER_VOICE`).
  * Records using `recorded` audio get nothing: native recordings always take precedence.
  */
 export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
@@ -99,10 +128,10 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
   const ids = new Set<string>()
   for (const kind of Object.values(bundle)) if (Array.isArray(kind)) for (const r of kind) ids.add(r.id)
 
-  const add = (target: string, audioId: string, text: string, who: { characterId?: string; speaker?: string }, seed: string) => {
-    let resolved
+  const add = (target: string, audioId: string, text: string, who: { characterId?: string; speaker?: string } | Voice, seed: string) => {
+    let resolved: { voice: Voice; characterId?: string }
     try {
-      resolved = resolveVoice(cast, who, seed)
+      resolved = 'name' in who ? { voice: who } : resolveVoice(cast, who, seed)
     } catch (e) {
       throw new Error(`${target}: ${(e as Error).message}`)
     }
@@ -144,6 +173,13 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
   for (const c of bundle.conversations) {
     if (c.audioId !== undefined) continue
     add(`conversation:${c.id}`, derivedId(c.id), c.prompt, { characterId: c.characterId, speaker: c.speaker }, c.id)
+  }
+  for (const c of bundle.conversations) {
+    c.modelAnswers.forEach((answer, index) => {
+      const audioId = modelAnswerAudioId(c.id, index)
+      if (ids.has(audioId)) throw new Error(`"${audioId}" is reserved for the generated clip of model answer ${index + 1} of "${c.id}"`)
+      add(`answer:${c.id}:${index}`, audioId, answer, LEARNER_VOICE, `${c.id}:${index}`)
+    })
   }
   for (const l of bundle.lines) {
     if (l.audioId !== undefined) continue
@@ -195,6 +231,11 @@ export function applyGeneratedAudio(
       const line = sceneOwners.get(id.slice(0, at))?.scene?.lines[Number(id.slice(at + 1))]
       if (!line || line.audioId !== undefined) continue
       line.audioId = clip.audioId
+      audio.push({ id: clip.audioId, file: clip.file, source: 'tts', transcript: clip.text })
+      continue
+    }
+    if (kind === 'answer') {
+      // Model answers have no audioId field: the app looks the clip up by `modelAnswerAudioId`.
       audio.push({ id: clip.audioId, file: clip.file, source: 'tts', transcript: clip.text })
       continue
     }

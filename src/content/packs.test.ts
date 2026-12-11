@@ -177,3 +177,14 @@ describe('scene audio', () => {
     expect(out.lessons[0].scene?.lines[0].audioId).toBe('a.hallo')
   })
 })
+
+describe('model answer audio', () => {
+  it('belongs to the conversation’s track once its clip has been generated', () => {
+    const withAnswer: ContentBundle = {
+      ...bundle,
+      audio: [...bundle.audio, { id: 'tts.c.a.answer.1', file: 'tts/answer.mp3', source: 'tts', transcript: 'Hallo!' }],
+    }
+    expect(trackAudioIds(withAnswer, 'ankommen')).toContain('tts.c.a.answer.1')
+    expect(trackAudioIds(bundle, 'ankommen')).not.toContain('tts.c.a.answer.1')
+  })
+})

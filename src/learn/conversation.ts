@@ -7,6 +7,7 @@
 import { speakerLabel, type Cast } from '../content/cast'
 import { MODEL_ANSWERS, type AudioClip, type ConversationNode, type Scene } from '../content/schema'
 import { contentUrl } from '../content/packs'
+import { modelAnswerAudioId } from '../content/scenes'
 import { setLessonProgress } from '../shell/lesson'
 import { createGrammarChecker, type GrammarChecker } from './grammar-check'
 import { createOnScreenKeyboard, usesOnScreenKeyboard, type TalkKey } from './onscreen-keyboard'
@@ -609,23 +610,23 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     modelsLabel.textContent = 'Model answers:'
     const models = document.createElement('ul')
     models.className = 'conversation-models'
-    for (const answer of node.modelAnswers) {
+    node.modelAnswers.forEach((answer, index) => {
       const li = document.createElement('li')
       const text = document.createElement('span')
       text.lang = 'de'
       text.textContent = answer
-      // A speaker icon plays the answer (its clip, if it has one, or speech).
+      // A speaker icon plays the answer: its generated clip in the learner's voice, or speech.
       const hear = button('flashcards-listen scene-replay conversation-model-listen', '')
       hear.setAttribute('aria-label', `Hear “${answer}”`)
       hear.title = 'Hear it'
       hear.innerHTML = REPLAY_ICON
       hear.addEventListener('click', () => {
         stopPrompt()
-        void playPrompt({ text: answer }).catch(() => undefined)
+        void playPrompt({ audioId: modelAnswerAudioId(node.id, index), text: answer }).catch(() => undefined)
       })
       li.append(text, hear)
       models.append(li)
-    }
+    })
     children.push(modelsLabel, models)
 
     const grades = document.createElement('fieldset')

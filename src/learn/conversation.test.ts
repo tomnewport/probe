@@ -478,7 +478,8 @@ describe('renderConversation', () => {
     const { modelAnswers } = nodes.find((n) => n.id === 'conv.anmelden')!
     expect(icons[0].getAttribute('aria-label')).toBe(`Hear “${modelAnswers[0]}”`)
     icons[1].click()
-    expect(player.played.at(-1)).toEqual({ text: modelAnswers[1] })
+    // In the learner's voice: its generated clip, if there is one, else speech.
+    expect(player.played.at(-1)).toEqual({ audioId: 'tts.conv.anmelden.answer.2', text: modelAnswers[1] })
   })
 
   it('has no talk key without a recorder', () => {

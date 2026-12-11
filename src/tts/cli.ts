@@ -6,13 +6,14 @@ import { loadContentFile } from '../content/validate'
 import { loadCast, type Voice } from './cast'
 import { generate, missingClips } from './generate'
 import { authHeaders, synthesize, type FetchLike } from './google'
-import { FALLBACK_VOICES, planClips, SYNTHESIS, type ClipRequest } from './plan'
+import { LEARNER_VOICE, planClips, RESERVED_VOICES, ROLE_VOICES, SYNTHESIS, type ClipRequest } from './plan'
 
 /**
  * `npm run tts` (CI only: needs `GCP_TTS_KEY` and ffmpeg when anything must be synthesised).
  *   npm run tts                     generate missing clips into content/tts/
  *   npm run tts -- --plan           report what would be synthesised; no credential, no API calls
- *   npm run tts -- --audition DIR   synthesise every cast member's audition line into DIR
+ *   npm run tts -- --audition DIR   synthesise every cast member's audition line, and a line for the
+ *                                   learner and each uncast role (ROLE_VOICES), into DIR
  */
 
 const ffmpeg = (cmd: string, args: string[], input?: Uint8Array) => {
@@ -73,7 +74,7 @@ function googleSynthesizer(fetch: FetchLike) {
 
 export async function main(args: string[], root = process.cwd()): Promise<void> {
   const contentDir = resolve(root, 'content')
-  const cast = loadCast(resolve(root, 'docs/characters'), FALLBACK_VOICES.map((v) => v.name))
+  const cast = loadCast(resolve(root, 'docs/characters'), RESERVED_VOICES)
   const speak = googleSynthesizer(fetch as unknown as FetchLike)
 
   if (args[0] === '--audition') {
@@ -81,19 +82,24 @@ export async function main(args: string[], root = process.cwd()): Promise<void> 
     mkdirSync(dir, { recursive: true })
     const failures: string[] = []
     summary('| Character | Voice | Loudness (LUFS) | Line |\n| --- | --- | --- | --- |')
-    for (const c of cast) {
+    const voices = [
+      ...cast.map((c) => ({ id: c.characterId, name: c.name, voice: c.voice, line: c.auditionLine })),
+      { id: 'learner', name: 'Learner (model answers)', voice: LEARNER_VOICE, line: 'Guten Morgen, ich bin die neue Sopranistin und habe um zehn Probe.' },
+      ...Object.entries(ROLE_VOICES).map(([role, voice]) => ({ id: `role-${role.toLowerCase()}`, name: role, voice, line: 'Guten Tag! Kann ich Ihnen helfen?' })),
+    ]
+    for (const c of voices) {
       try {
-        const mp3 = await speak(c.auditionLine, c.voice, c.characterId)
-        writeFileSync(join(dir, `${c.characterId}.mp3`), mp3)
+        const mp3 = await speak(c.line, c.voice, c.id)
+        writeFileSync(join(dir, `${c.id}.mp3`), mp3)
         const lufs = loudness(mp3)
-        console.log(`${c.characterId}: ${c.voice.name} OK, ${lufs} LUFS`)
-        summary(`| ${c.name} | ${c.voice.name} | ${lufs} | ${cell(c.auditionLine)} |`)
+        console.log(`${c.id}: ${c.voice.name} OK, ${lufs} LUFS`)
+        summary(`| ${c.name} | ${c.voice.name} | ${lufs} | ${cell(c.line)} |`)
       } catch (e) {
-        failures.push(`${c.characterId}: ${(e as Error).message}`)
+        failures.push(`${c.id}: ${(e as Error).message}`)
         summary(`| ${c.name} | ${c.voice.name} | **failed** | ${cell((e as Error).message)} |`)
       }
     }
-    if (failures.length) throw new Error(`Voice preflight failed for ${failures.length} of ${cast.length} voices:\n${failures.join('\n')}`)
+    if (failures.length) throw new Error(`Voice preflight failed for ${failures.length} of ${voices.length} voices:\n${failures.join('\n')}`)
     return
   }
 
