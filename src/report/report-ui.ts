@@ -110,6 +110,12 @@ export function mountReport(opts: ReportOptions): ReportFlow {
     picked = undefined
   }
 
+  const dismiss = () => {
+    reset()
+    closeDialog()
+    button.focus()
+  }
+
   const showDraft = (draft: BuiltReport, status: HTMLElement) => {
     const manualLabel = el('label', { htmlFor: 'report-copy-text' })
     const manualText = el('textarea', { id: 'report-copy-text', rows: 4, readOnly: true })
@@ -145,26 +151,23 @@ export function mountReport(opts: ReportOptions): ReportFlow {
 
   const render = () => {
     dialog.replaceChildren()
+    dialog.classList.toggle('report-chooser', step === 'about')
     const title = el('h2', { id: 'report-title', tabIndex: -1 })
     const actions = el('div', { className: 'report-actions' })
-    const cancel = btn('Cancel', () => {
-      reset()
-      closeDialog()
-      button.focus()
-    })
-    dialog.append(title)
+    const cancel = btn('Cancel', dismiss)
 
     if (step === 'about') {
       title.textContent = 'Send feedback'
-      dialog.append(el('p', { textContent: 'Is your feedback general, or about something on the screen?' }))
+      const close = btn('×', dismiss, 'report-chooser-close')
+      close.setAttribute('aria-label', 'Close feedback')
+      dialog.append(el('div', { className: 'report-chooser-heading' }, title, close))
       actions.append(
         btn('General feedback', () => {
           element = undefined
           clearPicked()
           go('kind')
-        }, 'report-primary'),
+        }),
         btn('About something on screen', startSelecting),
-        cancel,
       )
     } else if (step === 'confirm') {
       title.textContent = 'Is this the right part?'
@@ -251,12 +254,9 @@ export function mountReport(opts: ReportOptions): ReportFlow {
         : 'Copy the title and description below, paste them into GitHub, then submit the issue.' }))
       showDraft(report!, status)
       dialog.append(status)
-      actions.append(btn('Close', () => {
-        reset()
-        closeDialog()
-        button.focus()
-      }, 'report-primary'))
+      actions.append(btn('Close', dismiss, 'report-primary'))
     }
+    if (step !== 'about') dialog.prepend(title)
     dialog.append(actions)
     title.focus()
   }
