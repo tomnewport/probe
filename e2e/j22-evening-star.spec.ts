@@ -5,7 +5,7 @@ test('J22: plays and explains the Evening Star score from the downloaded Wagner 
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
-  await page.getByRole('button', { name: 'Got it', exact: true }).click()
+  await page.getByRole('banner').getByLabel('More').click()
   await page.getByRole('link', { name: 'Settings', exact: true }).click()
   await page.getByRole('button', { name: /^Download .+, Wagner audio$/ }).click()
   await expect(page.getByRole('button', { name: /^Downloaded .+, Wagner audio$/ })).toBeVisible()

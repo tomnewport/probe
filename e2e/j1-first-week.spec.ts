@@ -191,7 +191,16 @@ test('6. #133 The next lesson starts from Continue, and Today and the Course cou
   await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.gespraech$/)
   await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
 
-  await nav('Today').click()
+  // In a session: the tab bar gives way to ✕, the day's minutes and four segments, with the
+  // lesson as the current one. The ⋯ menu stays.
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden()
+  await expect(page.getByText(/^Session · \d+ of 30 min$/)).toBeVisible()
+  const segments = page.getByRole('list', { name: 'Today’s session' }).getByRole('listitem')
+  await expect(segments).toHaveText(['Warm-up: done', 'Lesson: now', 'Speed: done', 'Bonus: to do'])
+  await expect(page.getByRole('banner').getByLabel('More')).toBeVisible()
+  await page.getByRole('link', { name: 'Leave session' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
+  await expect(nav('Today')).toBeVisible()
   await expect(go()).toHaveAccessibleName(/^Continue: Signing in/)
   // The clock is fixed, so answers take no time and the minutes stay at 0 here; activeMinutes'
   // unit tests cover the count.

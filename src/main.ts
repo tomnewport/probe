@@ -30,6 +30,8 @@ import { createVideoCard } from './today/video-card'
 import { loadTodayPlan } from './today/plan'
 import { logSessionStep } from './today/session'
 import { mountCourse } from './today/course'
+import { mountSessionBar } from './shell/session-bar'
+import { SPEED_DRILLS } from './speed/drills'
 import { isLessonActive } from './shell/lesson'
 import { nestedPath, parseHash } from './shell/routes'
 
@@ -140,6 +142,15 @@ const speed = mountSpeed({
   cast,
   reactions: () => speedReactionHost(document, lessonMedia, { enabled: () => feedbackSettings.get().reactions }),
   session,
+})
+
+// In a session: while a lesson, review session or drill is under way, a ✕, the day's minutes and
+// four segments replace the brand and the tab bar.
+mountSessionBar({
+  doc: document,
+  win: window,
+  plan: async () => loadTodayPlan(await content, await repo, Date.now()),
+  drillIds: new Set(SPEED_DRILLS.map((d) => d.id)),
 })
 
 // Course: the syllabus's top level also shows the 5-day plan and links to Progress and to the drills and games.

@@ -23,6 +23,8 @@ test('J20: learns about a new theatre term, then reopens its card in reviews off
   await choices.getByRole('button', { name: 'daily schedule', exact: true }).click()
   await expect(main.locator('.flashcards-prompt')).toHaveText('der Probenplan')
 
+  // Mid-lesson the tab bar is hidden: leave the session first.
+  await page.getByRole('link', { name: 'Leave session' }).click()
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Phrasebook' }).click()
   await main.getByLabel('Search German or English').fill('Dispo')
   const item = main.getByRole('listitem').filter({
