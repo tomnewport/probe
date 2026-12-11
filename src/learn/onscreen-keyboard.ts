@@ -8,7 +8,7 @@
  *
  * Keys keep focus (and the caret) in the field: they insert at the caret with `setRangeText` and
  * fire the same `input` event typing does, so grading works as with any keyboard. ⇧ capitalises
- * the next letter.
+ * the next letter. With `talk`, a microphone key records while held (push to talk).
  */
 
 export type KeyboardLayout = 'en' | 'de'
@@ -36,7 +36,20 @@ export interface OnScreenKeyboard {
 export const usesOnScreenKeyboard = (win: Window = window): boolean =>
   win.matchMedia?.('(pointer: coarse)').matches ?? false
 
-export function createOnScreenKeyboard(input: HTMLInputElement, initial: KeyboardLayout): OnScreenKeyboard {
+/** A push-to-talk key: held down, it records; let go, it stops (and the caller sends it). */
+export interface TalkKey {
+  press(): void
+  release(): void
+}
+
+const MIC_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>'
+
+export function createOnScreenKeyboard(
+  input: HTMLInputElement,
+  initial: KeyboardLayout,
+  opts: { talk?: TalkKey } = {},
+): OnScreenKeyboard {
   const doc = input.ownerDocument
   let layout = initial
   let shift = false
@@ -95,6 +108,42 @@ export function createOnScreenKeyboard(input: HTMLInputElement, initial: Keyboar
     input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContentBackward' }))
   }
 
+  // Built once, so a hold survives the layout re-rendering (e.g. Shift).
+  let talk: HTMLButtonElement | undefined
+  const talkKey = (keys: TalkKey) => {
+    if (talk) return talk
+    const key = button('osk-key osk-wide osk-talk', '', 'Hold to talk')
+    key.innerHTML = MIC_ICON
+    key.setAttribute('aria-pressed', 'false')
+    let held = false
+    const down = () => {
+      if (held || input.readOnly) return
+      held = true
+      key.setAttribute('aria-pressed', 'true')
+      keys.press()
+    }
+    const up = () => {
+      if (!held) return
+      held = false
+      key.setAttribute('aria-pressed', 'false')
+      keys.release()
+    }
+    key.addEventListener('pointerdown', (e) => {
+      key.setPointerCapture?.(e.pointerId)
+      down()
+    })
+    key.addEventListener('pointerup', up)
+    key.addEventListener('pointercancel', up)
+    // From a keyboard or switch (a click with no pointer), a press starts and the next stops.
+    key.addEventListener('click', (e) => {
+      if (e.detail !== 0) return
+      if (held) up()
+      else down()
+    })
+    talk = key
+    return key
+  }
+
   const render = () => {
     root.dataset.layout = layout
     root.replaceChildren()
@@ -147,6 +196,7 @@ export function createOnScreenKeyboard(input: HTMLInputElement, initial: Keyboar
     space.addEventListener('click', () => insert(' '))
     const stop = button('osk-key', '.')
     stop.addEventListener('click', () => insert('.'))
+    if (opts.talk) bottom.append(talkKey(opts.talk))
     bottom.append(comma, space, stop)
     root.append(...rows, bottom)
   }

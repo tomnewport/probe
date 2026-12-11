@@ -570,7 +570,8 @@ body.in-session .flashcards-direction {
    never pops in and out or pushes the question around. After a miss it gives way to the
    correction and Continue; after a right answer it stays for the next card. */
 @media (pointer: coarse) {
-  .typed-answer:is(:not([data-outcome]), [data-outcome='correct']):has(input:not([hidden])) .osk {
+  .typed-answer:is(:not([data-outcome]), [data-outcome='correct']):has(input:not([hidden])) .osk,
+  .conversation-reply .osk {
     position: fixed;
     left: 0;
     right: 0;
@@ -587,7 +588,7 @@ body.in-session .flashcards-direction {
     user-select: none;
     -webkit-user-select: none;
   }
-  body:has(.typed-answer:is(:not([data-outcome]), [data-outcome='correct']) input:not([hidden])) { padding-bottom: calc(13rem + 10vh); }
+  body:has(.typed-answer:is(:not([data-outcome]), [data-outcome='correct']) input:not([hidden]), .conversation-reply) { padding-bottom: calc(13rem + 10vh); }
   .osk-row { display: flex; justify-content: center; gap: 0.125rem; }
   .osk-key {
     flex: 1 1 0;
@@ -606,6 +607,10 @@ body.in-session .flashcards-direction {
   .osk-key.osk-pressed { background: var(--wine); color: var(--on-wine); border-color: var(--wine); transform: scale(1.08); }
   .osk-wide { flex-grow: 1.5; max-width: 5rem; font-size: 1.125rem; }
   .osk-space { flex-grow: 6; max-width: none; color: var(--muted); font-size: 0.875rem; }
+  /* Push to talk: the microphone key, red while held; the separate Record gives way to it. */
+  .osk-talk svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; vertical-align: middle; }
+  .osk-key.osk-talk[aria-pressed='true'] { background: var(--red); color: var(--on-wine); border-color: var(--red); }
+  .conversation-reply-talk ~ .conversation-record { display: none; }
   .osk-shift[aria-pressed='true'] { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
   [data-letter-hints='on'] .osk-key[data-needed] { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
   [data-letter-hints='on'] .osk-key[data-needed] .osk-hint { display: inline; }
@@ -730,20 +735,28 @@ body.in-session .flashcards-direction {
 .multiple-choice-feedback { margin: 0; min-height: 1.5em; }
 .multiple-choice[data-outcome='correct'] .multiple-choice-feedback { color: var(--green); font-weight: 600; }
 .multiple-choice[data-outcome='wrong'] .multiple-choice-feedback { color: var(--red); }
-.conversation-speaker { margin: 0; color: var(--muted); }
-.conversation-reply { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-.conversation-reply label { flex-basis: 100%; }
-.conversation-reply input { flex: 1 1 12rem; min-height: 48px; padding: 0 0.75rem; font: inherit; font-weight: 700; }
-.conversation-send, .conversation-record { min-height: 48px; }
-.conversation-record { align-self: flex-start; }
-.conversation-record[aria-pressed="true"] { font-weight: 700; }
+.conversation-speaker { margin: 1rem 0 0; color: var(--muted); }
+/* The line: a full-width speech bubble with the replay icon in its corner, as in scenes. */
+.conversation-bubble { position: relative; display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.875rem 1rem; border-radius: 1rem 1rem 1rem 0.25rem; background: var(--soft); }
+.conversation-bubble .conversation-prompt { flex: 1; max-width: none; margin: 0; padding: 0; background: none; font-size: clamp(1.375rem, 6vw, 1.75rem); }
+.conversation-bubble .conversation-replay { flex: none; }
+.conversation-english { align-self: flex-start; min-height: 44px; padding: 0 0.25rem; margin-left: -0.25rem; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.conversation-english[aria-pressed='true'] { color: var(--wine); }
+.conversation-line-english { margin: 0; color: var(--muted); font-style: italic; }
+.conversation-reply { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; }
+.conversation-reply .conversation-task { flex-basis: 100%; font-weight: 700; font-size: 1.0625rem; }
+.conversation-reply input { flex: 1 1 12rem; min-width: 0; min-height: 48px; padding: 0 0.75rem; font: inherit; font-weight: 700; }
+.conversation-send { min-height: 48px; }
+/* Speaking instead is a quiet text button under the field, like "I don't know". */
+.conversation-record { align-self: flex-start; min-height: 44px; padding: 0 0.25rem; margin-left: -0.25rem; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.conversation-record[aria-pressed="true"] { color: var(--red); font-weight: 700; }
 .conversation-record-status { margin: 0; min-height: 1.5em; }
 .conversation-yours p, .conversation-translation { margin: 0; }
 .conversation-your-text { font-weight: 600; }
 .conversation-translation { color: var(--muted); }
 .conversation-models { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
 /* Conversation bubbles: their line on soft at the left, your reply on the blue tint at the right, model answers with a gold left rule. */
-.conversation-prompt { align-self: flex-start; max-width: 85%; padding: 0.5rem 0.875rem; border-radius: 0.875rem 0.875rem 0.875rem 0.25rem; background: var(--soft); color: var(--ink); }
+.conversation-prompt { color: var(--ink); }
 .conversation-yours { align-self: flex-end; max-width: 85%; padding: 0.5rem 0.875rem; border-radius: 0.875rem 0.875rem 0.25rem 0.875rem; background: var(--blue-tint-2); color: var(--ink); }
 /* The rule is decoration; the "Model answers:" label says what these are. */
 .conversation-models li { padding: 0.125rem 0 0.125rem 0.75rem; border-left: 3px solid var(--gold); }

@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AudioClip, ConversationNode } from '../content/schema'
+import { lessonProgress, setLessonActive } from '../shell/lesson'
 import {
   createPromptPlayer,
   renderConversation,
@@ -115,6 +116,34 @@ describe('renderConversation', () => {
     }
   })
 
+  it('says what to do in one line, keeps the English hidden until asked, and replays from an icon', () => {
+    render()
+    expect(q('.conversation-task').textContent).toBe('Reply to Pförtner in German')
+    expect(q('.conversation-task').getAttribute('for')).toBe(q('.conversation-reply input').id)
+    expect(q('.conversation-bubble .conversation-replay').getAttribute('aria-label')).toBe('Replay line')
+    const english = q('.conversation-english')
+    expect(q('.conversation-line-english').hidden).toBe(true)
+    english.click()
+    expect(english.getAttribute('aria-pressed')).toBe('true')
+    expect(q('.conversation-line-english').textContent).toBe(anmelden.translation)
+    expect(q('.conversation-line-english').hidden).toBe(false)
+    expect(q('.conversation-reply .osk').getAttribute('aria-label')).toBe('Keyboard')
+  })
+
+  it('counts replies in the header, out of the most still to come', () => {
+    setLessonActive(true)
+    render()
+    expect(lessonProgress()).toEqual({ done: 0, total: 2 })
+    typeReply('Ich habe Probe.')
+    grade('Understood')
+    qa('.conversation-branch')[0].click()
+    expect(lessonProgress()).toEqual({ done: 1, total: 2 })
+    typeReply('Nein.')
+    grade('Natural')
+    expect(lessonProgress()).toEqual({ done: 2, total: 2 })
+    setLessonActive(false)
+  })
+
   it('shows the prompt as text and plays its audio', () => {
     render()
     expect(q('.conversation-speaker').textContent).toBe('Pförtner')
@@ -149,7 +178,7 @@ describe('renderConversation', () => {
     expect(player.stop).toHaveBeenCalledTimes(2)
   })
 
-  it('keeps Play again available while comparing with the model answers', () => {
+  it('keeps the replay icon available while comparing with the model answers', () => {
     render()
     typeReply('Hallo')
     q('.flashcards-listen').click()
@@ -304,6 +333,43 @@ describe('renderConversation', () => {
     expect(qa('.conversation-branch')).toEqual([])
     expect(completed).toBe(1)
     expect(container.firstElementChild!.getAttribute('data-complete')).toBe('true')
+  })
+
+  it('records while the keyboard\'s talk key is held, and sends it when let go', async () => {
+    const recording = new Blob(['audio'])
+    const recorder: Recorder = { start: vi.fn(async () => {}), stop: vi.fn(async () => recording) }
+    render({ recorder })
+    const talk = q('.osk-talk')
+    expect(talk.getAttribute('aria-label')).toBe('Hold to talk')
+    expect(q('.conversation-reply').classList.contains('conversation-reply-talk')).toBe(true)
+    talk.dispatchEvent(new Event('pointerdown', { cancelable: true }))
+    expect(talk.getAttribute('aria-pressed')).toBe('true')
+    await flush()
+    expect(recorder.start).toHaveBeenCalledOnce()
+    expect(q('.conversation-record-status').textContent).toBe('Recording…')
+    talk.dispatchEvent(new Event('pointerup'))
+    await flush()
+    expect(recorder.stop).toHaveBeenCalledOnce()
+    expect(q('.conversation-your-audio')).not.toBeNull()
+  })
+
+  it('stops a push-to-talk recording let go before the microphone was ready', async () => {
+    let ready = () => {}
+    const recorder: Recorder = { start: vi.fn(() => new Promise<void>((r) => (ready = r))), stop: vi.fn(async () => new Blob(['a'])) }
+    render({ recorder })
+    const talk = q('.osk-talk')
+    talk.dispatchEvent(new Event('pointerdown', { cancelable: true }))
+    talk.dispatchEvent(new Event('pointerup'))
+    ready()
+    await flush()
+    await flush()
+    expect(recorder.stop).toHaveBeenCalledOnce()
+    expect(q('.conversation-your-audio')).not.toBeNull()
+  })
+
+  it('has no talk key without a recorder', () => {
+    render()
+    expect(container.querySelector('.osk-talk')).toBeNull()
   })
 
   it('records a spoken reply and plays it back next to the model answers', async () => {

@@ -7,7 +7,9 @@
 import { speakerLabel, type Cast } from '../content/cast'
 import { MODEL_ANSWERS, type AudioClip, type ConversationNode, type Scene } from '../content/schema'
 import { contentUrl } from '../content/packs'
+import { setLessonProgress } from '../shell/lesson'
 import { createGrammarChecker, type GrammarChecker } from './grammar-check'
+import { createOnScreenKeyboard, usesOnScreenKeyboard, type TalkKey } from './onscreen-keyboard'
 
 /** The learner's self-grade for one reply. */
 export type SelfGrade = 'missed' | 'understood' | 'natural'
@@ -221,11 +223,19 @@ const button = (className: string, text: string): HTMLButtonElement => {
 
 let nextFieldId = 0
 
+const REPLAY_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>'
+
+/** "Alex" from "Alex · Stage technician". */
+const speakerName = (label: string) => label.split(' · ')[0].trim()
+
 /**
  * Renders a conversation into `container`, starting at `startId`. For each prompt: the
- * speaker and German text are shown and the audio plays; the reply is timed from the end of
+ * speaker and German text are shown in a speech bubble (a speaker icon replays it, and English
+ * shows its translation) and the audio plays; one line says what to do ("Reply to Alex in
+ * German"), and the header counts replies ("1 of 4", the most still to come on any branch); the reply is timed from the end of
  * the audio (or from the start of the prompt if the learner replies before it ends). The
- * learner types a reply (Enter or Send) or records one (Record, then Stop). Their reply is
+ * learner types a reply (Enter or Send) or records one (Record, then Stop; on phones, hold the keyboard's microphone key). Their reply is
  * then shown with the translation and the model answers, and they grade it Missed,
  * Understood or Natural. If the prompt has authored replies, they choose which reply to
  * continue with and the tree follows it; otherwise the conversation ends.
@@ -257,6 +267,16 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
   root.append(card)
 
   const conversation: Conversation = { root, path: [] }
+  // Replies graded so far, for the header's "1 of 4".
+  let graded_ = 0
+  /** Prompts left on the longest way on from `node`, itself included. */
+  const depth = (node: ConversationNode, seen: ReadonlySet<string> = new Set()): number => {
+    if (seen.has(node.id)) return 0
+    const next = new Set(seen).add(node.id)
+    return 1 + Math.max(0, ...(node.replies ?? []).map((r) => depth(byId.get(r.next)!, next)))
+  }
+  /** The header's count: replies so far out of those so far plus the most still to come. */
+  const reportProgress = (node: ConversationNode) => setLessonProgress({ done: graded_, total: graded_ + depth(node) })
   ask(start)
   return conversation
 
@@ -280,13 +300,36 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     const speaker = document.createElement('p')
     speaker.className = 'conversation-speaker'
     speaker.textContent = speakerLabel(opts.cast ?? [], node)
+    // The line in a speech bubble, with a speaker icon to hear it again (as in scenes).
+    const bubble = document.createElement('div')
+    bubble.className = 'conversation-bubble'
     const prompt = document.createElement('p')
     prompt.className = 'flashcards-prompt conversation-prompt'
     prompt.lang = 'de'
     prompt.textContent = node.prompt
     prompt.id = `conversation-prompt-${++nextFieldId}`
-    const listen = button('flashcards-listen', 'Play again')
-    card.replaceChildren(speaker, prompt, listen)
+    const listen = button('flashcards-listen scene-replay conversation-replay', '')
+    listen.setAttribute('aria-label', 'Replay line')
+    listen.title = 'Replay line'
+    listen.innerHTML = REPLAY_ICON
+    bubble.append(prompt, listen)
+    const parts: HTMLElement[] = [speaker, bubble]
+    if (node.translation) {
+      // The English stays hidden until asked for, so the learner tries the German first.
+      const english = button('conversation-english', 'English')
+      english.setAttribute('aria-pressed', 'false')
+      const translation = document.createElement('p')
+      translation.className = 'conversation-line-english'
+      translation.textContent = node.translation
+      translation.hidden = true
+      english.addEventListener('click', () => {
+        translation.hidden = !translation.hidden
+        english.setAttribute('aria-pressed', String(!translation.hidden))
+      })
+      parts.push(english, translation)
+    }
+    card.replaceChildren(...parts)
+    reportProgress(node)
 
     // The reply is timed from the end of the prompt's first playing.
     const shownAt = now()
@@ -305,6 +348,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
 
     // Set while recording, so a typed reply sent mid-recording also stops the microphone.
     let stopRecording: (() => void) | undefined
+    let talk: TalkKey | undefined
     const submit = (reply: ConversationReply) => {
       if (answered) return
       answered = true
@@ -317,7 +361,9 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     const label = document.createElement('label')
     const fieldId = `conversation-reply-${nextFieldId}`
     label.htmlFor = fieldId
-    label.textContent = 'Your reply, in German'
+    // The task, in one line: who to answer, and how.
+    label.className = 'conversation-task'
+    label.textContent = `Reply to ${speakerName(speaker.textContent ?? node.speaker)} in German`
     const input = document.createElement('input')
     input.id = fieldId
     input.type = 'text'
@@ -327,6 +373,8 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     input.setAttribute('autocapitalize', 'off')
     input.spellcheck = false
     input.setAttribute('aria-describedby', prompt.id)
+    input.enterKeyHint = 'send'
+    if (usesOnScreenKeyboard()) input.inputMode = 'none'
     const send = document.createElement('button')
     send.type = 'submit'
     send.className = 'conversation-send'
@@ -341,6 +389,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
 
     if (opts.recorder) {
       const recorder = opts.recorder
+      // With a mouse, a quiet Record under the field; on phones, the keyboard's push-to-talk key.
       const record = button('conversation-record', 'Record')
       record.setAttribute('aria-pressed', 'false')
       const status = document.createElement('p')
@@ -349,32 +398,40 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
       let recording = false
       // Set while `recorder.start()` is pending (e.g. the permission prompt is open).
       let starting = false
-      record.addEventListener('click', async () => {
-        if (answered || starting) return
-        if (!recording) {
-          // Keep the prompt out of the learner's recording.
-          stopPrompt()
-          starting = true
-          try {
-            await recorder.start()
-          } catch {
-            status.textContent = "Can't use the microphone. Type your reply instead."
-            return
-          } finally {
-            starting = false
-          }
-          // A typed reply was sent while the microphone was starting: release it at once.
-          if (answered) {
-            void recorder.stop()
-            return
-          }
-          recording = true
-          stopRecording = () => void recorder.stop()
-          record.textContent = 'Stop'
-          record.setAttribute('aria-pressed', 'true')
-          status.textContent = 'Recording…'
+      // The talk key was let go while the microphone was still starting.
+      let stopWhenStarted = false
+      const startRecording = async () => {
+        if (answered || starting || recording) return
+        // Keep the prompt out of the learner's recording.
+        stopPrompt()
+        starting = true
+        stopWhenStarted = false
+        try {
+          await recorder.start()
+        } catch {
+          status.textContent = "Can't use the microphone. Type your reply instead."
+          return
+        } finally {
+          starting = false
+        }
+        // A typed reply was sent while the microphone was starting: release it at once.
+        if (answered) {
+          void recorder.stop()
           return
         }
+        recording = true
+        stopRecording = () => void recorder.stop()
+        record.textContent = 'Stop'
+        record.setAttribute('aria-pressed', 'true')
+        status.textContent = 'Recording…'
+        if (stopWhenStarted) await finishRecording()
+      }
+      const finishRecording = async () => {
+        if (starting) {
+          stopWhenStarted = true
+          return
+        }
+        if (!recording) return
         const respondedAt = elapsed()
         recording = false
         stopRecording = undefined
@@ -382,10 +439,17 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
         if (answered) return
         answered = true
         review(node, { kind: 'spoken', audio }, respondedAt)
-      })
+      }
+      record.addEventListener('click', () => void (recording ? finishRecording() : startRecording()))
+      talk = { press: () => void startRecording(), release: () => void finishRecording() }
       card.append(record, status)
     }
 
+    // Probe's keyboard, German layout, on phones (it has no Enter: Send sends), with a
+    // push-to-talk key when replies can be recorded.
+    const keyboard = createOnScreenKeyboard(input, 'de', { talk })
+    form.append(keyboard.root)
+    form.classList.toggle('conversation-reply-talk', talk !== undefined)
     input.focus()
   }
 
@@ -448,6 +512,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
         for (const other of gradeButtons) other.setAttribute('aria-disabled', 'true')
         b.dataset.chosen = 'true'
         opts.onAnswer?.({ node, reply, grade, responseMs })
+        graded_ += 1
         next(node)
       })
       return b
@@ -455,8 +520,8 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     grades.append(...gradeButtons)
     children.push(grades)
 
-    // Keep the prompt, and replaying it, on screen above the comparison.
-    const kept = ['.conversation-speaker', '.conversation-prompt', '.flashcards-listen'].map((s) => card.querySelector<HTMLElement>(s))
+    // Keep the line, and replaying it, on screen above the comparison.
+    const kept = ['.conversation-speaker', '.conversation-bubble'].map((s) => card.querySelector<HTMLElement>(s))
     card.replaceChildren(...(kept.filter(Boolean) as HTMLElement[]), ...children)
     yours.focus()
   }
@@ -470,6 +535,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
       done.className = 'flashcards-done'
       done.tabIndex = -1
       done.textContent = 'Conversation complete.'
+      setLessonProgress({ done: graded_, total: graded_ })
       card.append(done)
       done.focus()
       opts.onComplete?.()
