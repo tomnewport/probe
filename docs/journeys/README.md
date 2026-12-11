@@ -29,7 +29,7 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | [J15](j15-typed-punctuation.md) | Typing optional punctuation and using Probe's keyboard on a phone in reviews | Spec and test |
 | [J17](j17-grammar-feedback.md) | Grammar feedback on a typed conversation reply, offline, apart from the self-grade | Spec and test |
 | [J18](j18-lesson-video.md) | A character video in a lesson: watch, answer two untimed questions, see the right answers, and come back offline to a replay without the questions | Spec and test |
-| [J19](j19-compound-practice.md) | Exploring the parts of a compound after a vocabulary answer is scored | Spec and test |
+| [J19](j19-compound-practice.md) | Exploring the parts of a compound after a missed vocabulary answer | Spec and test |
 | [J20](j20-word-information.md) | Learning a theatre term with an explanation and reopening it in offline reviews | Spec and test |
 | [J21](j21-inspizient-calls.md) | Catching my call: Ines's tannoy calls over backstage noise at a chosen level, tapping only for my own name or group, with mistakes explained | Spec and test |
 | [J22](j22-evening-star.md) | Playing the Evening Star score offline and reading its dynamics | Spec and test |

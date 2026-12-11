@@ -41,7 +41,15 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
     // Probe's keyboard replaces the phone's, in the answer's language: English here.
     await expect(answer).toHaveAttribute('inputmode', 'none')
     await expect(keys).toBeVisible()
-    await expect(keys.getByRole('button', { name: 'English layout, switch to German' })).toBeVisible()
+    await expect(keys.getByRole('button', { name: 'w', exact: true })).toBeVisible()
+    await expect(keys.getByRole('button', { name: 'Enter' })).toHaveCount(0)
+    // It stays up when the field loses focus, and a key still types into the field.
+    await answer.blur()
+    await expect(keys).toBeVisible()
+    await keys.getByRole('button', { name: 'h', exact: true }).tap()
+    await expect(answer).toHaveValue('h')
+    await expect(answer).toBeFocused()
+    await answer.fill('')
     await expect(keys.getByRole('button', { name: /^ö/ })).toHaveCount(0)
   } else {
     await expect(keys).toBeHidden()
@@ -55,7 +63,7 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
   if (phone) {
     await page.setViewportSize({ width: 320, height: 570 })
     const needed = /needed in the model answer/
-    await expect(keys.getByRole('button', { name: 'German layout, switch to English' })).toBeVisible()
+    await expect(keys.getByRole('button', { name: 'ä', exact: true })).toBeVisible()
     await expect(keys.getByRole('button', { name: needed })).toHaveAccessibleName('ö (needed in the model answer)')
     await answer.fill('der Pfx')
     await answer.evaluate((el: HTMLInputElement) => el.setSelectionRange(6, 7))

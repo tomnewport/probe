@@ -30,7 +30,7 @@ export interface SessionBarOptions {
  * session or drill is under way, the tab bar and the brand give way to a ✕ that leaves for
  * Today, the activity's title and a line under it (its track or kind, or what the question asks:
  * "German → English"), and its progress: "4 of 12" and a segment per question (finished ones
- * filled, the current one marked). Counts have no noun, whatever the questions are (words,
+ * filled, the current one marked; the one just finished pops a tick). Counts have no noun, whatever the questions are (words,
  * phrases, calls). The header's ⋯ menu stays, so Feedback and Settings are a tap away. The
  * bar's elements are in index.html (`#session-exit`, `#session-bar`), so the ✕ is wired by the
  * shell like any other screen link.
@@ -49,6 +49,9 @@ export function mountSessionBar({
     return node
   }
 
+  // The progress last shown, so the segment just finished can play its tick.
+  let shown: LessonProgress | null = null
+
   function refresh(): void {
     const active = lesson.isLessonActive()
     doc.body.classList.toggle('in-session', active)
@@ -56,6 +59,8 @@ export function mountSessionBar({
     if (!bar) return
     const named = active ? (lesson.sessionHeading?.() ?? null) : null
     const progress = active ? lesson.lessonProgress() : null
+    const justDone = progress && shown && progress.total === shown.total && progress.done === shown.done + 1 ? shown.done : -1
+    shown = progress
     if (!named && !progress) {
       bar.hidden = true
       bar.replaceChildren()
@@ -83,7 +88,13 @@ export function mountSessionBar({
         meter.classList.add('session-progress-segments')
         for (let i = 0; i < total; i++) {
           const state = i < done ? 'done' : i === done ? 'now' : 'todo'
-          meter.append(el('span', undefined, `session-progress-segment session-progress-${state}`))
+          const segment = el('span', undefined, `session-progress-segment session-progress-${state}`)
+          if (i === justDone) {
+            // A tick pops up from the segment just finished, then fades (CSS; still under reduced motion).
+            segment.classList.add('session-progress-just')
+            segment.append(el('span', '✓', 'session-progress-tick'))
+          }
+          meter.append(segment)
         }
       } else {
         const fill = el('span', undefined, 'session-progress-fill')

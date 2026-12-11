@@ -5,6 +5,7 @@
  * and an optional spoken line) that respects the learner's sound and haptics
  * settings. The character reward scene is in `reward.ts`.
  */
+import { celebrate } from '../feedback/celebration'
 import type { Feedback } from '../feedback/feedback'
 import type { PlayPrompt } from '../learn/conversation'
 import type { Attempt, Progress } from '../learner/repository'
@@ -156,6 +157,7 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
 
   wrap.append(h2, stats, sessionView(doc, session, { level: 3, id: 'checkpoint-session' }))
   root.replaceChildren(wrap)
+  celebrate(wrap)
   opts.rewards?.chord()
   opts.rewards?.pulse()
   return h2

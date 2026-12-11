@@ -5,7 +5,7 @@
  */
 import { PATTERN_EXAMPLES, PATTERN_VARIATIONS, type GrammarPattern } from '../content/schema'
 import { FlashcardQueue, REQUEUE_GAP } from './flashcards'
-import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
+import { afterCorrect, renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
 import { setLessonProgress } from '../shell/lesson'
 
 /** One typed variation prompt. */
@@ -214,7 +214,7 @@ export function renderPatternLesson(container: HTMLElement, opts: PatternLessonO
         answer.lang = 'de'
         answer.textContent = result.answer
         status.replaceChildren('Correct: ', answer)
-        next(true)
+        afterCorrect(card, () => next(true))
         return
       }
       status.textContent = ''

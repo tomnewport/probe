@@ -4,6 +4,7 @@ import { mountShell } from './shell/shell'
 import { createUpdatePrompt } from './shell/update-prompt'
 import type { PackManifest } from './content/packs'
 import type { ContentBundle } from './content/schema'
+import { cuePlayer, setCuePlayer } from './feedback/cues'
 import { bindFeedbackToggles, browserFeedbackEnvironment, createFeedback, createFeedbackSettings } from './feedback/feedback'
 import { openLearnerRepository } from './learner/idb'
 import type { CastEntry } from './content/characters'
@@ -56,6 +57,8 @@ void mountLetterHintsSetting($<HTMLInputElement>('setting-letter-hints'), $('let
 // `createRewards(feedback)`.
 const feedbackSettings = createFeedbackSettings(repo)
 const feedback = createFeedback(browserFeedbackEnvironment(window), feedbackSettings.get)
+// Right/wrong chimes and the end-of-session fanfare (src/feedback/cues.ts).
+setCuePlayer(cuePlayer(feedback))
 
 // The cast (precached with the content), for speaker names in conversations and scenes, scene
 // pose images, and the minigames' character pictures (their content-hashed URLs).

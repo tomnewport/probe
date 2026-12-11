@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('J19: compound word parts appear only after scoring vocabulary reviews', async ({ page }) => {
+test('J19: compound word parts appear after a missed answer in vocabulary reviews', async ({ page }) => {
   await page.goto('./')
   const cardIds = ['vocab.probebuehne:de-en', 'vocab.probebuehne:en-de']
   await page.evaluate(async (ids) => {
@@ -27,19 +27,12 @@ test('J19: compound word parts appear only after scoring vocabulary reviews', as
   const wordParts = main.locator('.word-part')
   const feedback = main.locator('.typed-answer-feedback')
   const answer = main.getByRole('textbox')
-  const dontKnow = main.getByRole('button', { name: "I don't know" })
   const next = main.getByRole('button', { name: 'Continue', exact: true })
 
   await expect(prompt).toHaveText('die Probebühne')
   await expect(wordParts).toHaveCount(0)
+  // A correct compound moves straight on, like any other correct answer.
   await answer.fill('the rehearsal stage')
-  await expect(feedback).toHaveText('Correct')
-  await expect(dontKnow).toBeHidden()
-  await expect(prompt.locator('.word-part')).toHaveText(['Probe', 'bühne'])
-  await wordParts.first().press('Enter')
-  await expect(main.getByRole('tooltip')).toHaveText('rehearsal')
-  await next.press('Enter')
-
   await expect(prompt).toHaveText('rehearsal stage')
   await expect(wordParts).toHaveCount(0)
   await expect(main.getByRole('tooltip')).toHaveCount(0)
@@ -55,8 +48,5 @@ test('J19: compound word parts appear only after scoring vocabulary reviews', as
   await expect(answer).toBeEditable()
   await expect(wordParts).toHaveCount(0)
   await answer.fill('die Probebühne')
-  await expect(feedback).toHaveText('Correct die Probebühne')
-  await expect(feedback.locator('.word-part')).toHaveText(['Probe', 'bühne'])
-  await next.click()
   await expect(main.getByText('You reviewed 2 cards.', { exact: true })).toBeVisible()
 })

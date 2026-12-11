@@ -2,6 +2,7 @@
  * Typed-answer input for Learn mode: the learner types the whole answer with no
  * suggestions, and it is accepted on the keystroke that makes it correct.
  */
+import { playCue } from '../feedback/cues'
 import { gradeTypedAnswer } from './grading'
 import { createOnScreenKeyboard, GERMAN_LETTERS, usesOnScreenKeyboard, type OnScreenKeyboard } from './onscreen-keyboard'
 
@@ -58,6 +59,26 @@ export interface TypedAnswer {
   feedback: HTMLElement
   /** Probe's on-screen keyboard; shown only on touch devices while the field has focus. */
   keyboard: OnScreenKeyboard
+}
+
+/**
+ * How long a correct answer stays on screen, with its tick, before the next card. Tests set it
+ * to 0 (src/test-setup.ts) so cards advance at once.
+ */
+export const answerTiming = { correctPauseMs: 450 }
+
+/**
+ * Runs `next` once a correct answer has had its moment: after `answerTiming.correctPauseMs`,
+ * and only if `card` is still on screen (the learner may have left).
+ */
+export function afterCorrect(card: Element, next: () => void): void {
+  if (answerTiming.correctPauseMs <= 0) {
+    next()
+    return
+  }
+  setTimeout(() => {
+    if (card.isConnected) next()
+  }, answerTiming.correctPauseMs)
 }
 
 let nextId = 0
@@ -121,7 +142,16 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   feedback.className = 'typed-answer-feedback'
   feedback.setAttribute('role', 'status')
 
-  root.append(label, input, dontKnow, feedback, keyboard.root)
+  // The field and its tick, which pops in on a correct answer.
+  const field = document.createElement('div')
+  field.className = 'typed-answer-field'
+  const tick = document.createElement('span')
+  tick.className = 'typed-answer-tick'
+  tick.setAttribute('aria-hidden', 'true')
+  tick.textContent = '✓'
+  field.append(input, tick)
+
+  root.append(label, field, dontKnow, feedback, keyboard.root)
   container.append(root)
 
   let done = false
@@ -136,6 +166,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     label.textContent = 'Your answer'
     if (!input.value.trim()) input.hidden = label.hidden = true
     root.dataset.outcome = outcome
+    if (outcome !== 'revealed') playCue(outcome === 'correct' ? 'correct' : 'wrong')
     opts.onResult({ outcome, input: input.value, answer, responseMs: now() - started })
   }
 

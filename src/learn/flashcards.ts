@@ -13,7 +13,7 @@ import { renderGermanWord } from './word-breakdown'
 import { renderWordInfo, renderWordInfoDisclosure } from './word-info'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from './first-exposure'
 import type { VariationCard } from './pattern-variation'
-import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
+import { afterCorrect, renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
 import { normaliseAnswer } from './grading'
 import { deEnAnswers, sharesVocabAnswer, uniqueAnswers, vocabAnswers } from './vocab-answers'
 import { setLessonProgress, setQuestionLine } from '../shell/lesson'
@@ -522,13 +522,14 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     const hasParts = !!reference?.parts
     // First exposure already offers the information by the prompt.
     const info = current.kind === 'typed' ? reference?.wordInfo : undefined
-    if (correct && !hasParts && !info) {
+    // Correct answers move on at once, compounds included: the parts are shown after a miss.
+    if (correct && !info) {
       // Consecutive correct cards announce distinct text after the field is replaced.
       const answer = document.createElement('span')
       answer.lang = answerLang
       answer.textContent = result.answer
       status.replaceChildren('Correct: ', answer)
-      next(true)
+      afterCorrect(card, () => next(true))
       return
     }
 

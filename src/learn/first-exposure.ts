@@ -2,6 +2,7 @@
  * First exposure to a new word: the learner hears it and picks its meaning from a few
  * options, once, before it is asked as a typed flashcard. Used by the flashcard lesson.
  */
+import { playCue } from '../feedback/cues'
 import type { AudioClip } from '../content/schema'
 import { contentUrl } from '../content/packs'
 import { AUDIO_CACHE } from '../offline/audio-packs'
@@ -251,6 +252,7 @@ export function renderMultipleChoice(container: HTMLElement, opts: MultipleChoic
       button.dataset.chosen = 'true'
       buttons[opts.options.indexOf(opts.answer)].dataset.answer = 'true'
       root.dataset.outcome = correct ? 'correct' : 'wrong'
+      playCue(correct ? 'correct' : 'wrong')
       if (correct) {
         feedback.textContent = 'Correct'
       } else {

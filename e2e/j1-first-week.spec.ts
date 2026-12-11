@@ -27,6 +27,8 @@ const nav = (name: string) => page.getByRole('navigation', { name: 'Main' }).get
 test.beforeAll(async ({ browser }, testInfo) => {
   context = await browser.newContext(testInfo.project.use)
   page = await context.newPage()
+  // The host character turns up only sometimes (APPEAR_CHANCE); here it always does when due.
+  await page.addInitScript(() => Object.assign(window, { __probeReactionRoll: 0 }))
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => {
     if (m.type() === 'error') errors.push(m.text())
@@ -301,8 +303,8 @@ test('10. #32 A story lesson: tap a word for its English, answer the questions, 
  * appears.
  */
 /**
- * The card's prompt keeps clear of the host character: the 96 px character rises from the right
- * end of the reaction slot, and the prompt's text ends before it, so any prompt wraps before the
+ * The card's prompt keeps clear of the host character while it is on: the 96 px character rises
+ * from the right end of the reaction slot, and the prompt's text ends before it, so any prompt wraps before the
  * character instead of running under it. The text itself is measured (not the prompt's box, which
  * doesn't grow when a word overflows it). On a 360 px phone it also checks the longest German
  * words in the content, which can't wrap at a space, in a copy of the prompt.
@@ -312,7 +314,12 @@ async function expectPromptClearOfCharacter() {
     main()
       .locator('.flashcards-card')
       .evaluate((card, words: string[]) => {
-        const zone = card.querySelector(':scope > .reaction-slot')!.getBoundingClientRect().right - 96
+        const slot = card.querySelector(':scope > .reaction-slot')!
+        // The room is made only while the character is on (it comes once a lesson at most), so
+        // stand one in if it has already left.
+        const stand = slot.querySelector('.character-reaction') ? null : slot.appendChild(document.createElement('div'))
+        stand?.classList.add('character-reaction')
+        const zone = slot.getBoundingClientRect().right - 96
         const prompt = card.querySelector('.flashcards-prompt')!
         const textRight = (el: Element) => {
           const range = document.createRange()
@@ -329,6 +336,7 @@ async function expectPromptClearOfCharacter() {
           rights[word] = textRight(probe)
           probe.remove()
         }
+        stand?.remove()
         return { zone, rights }
       }, longWords)
   const { zone, rights } = await measure()
@@ -353,9 +361,11 @@ async function toFirstTypedCard(root: Locator) {
   const cont = root.getByRole('button', { name: 'Continue' })
   for (let step = 0; step < 50; step++) {
     if (await field.first().isVisible()) return
+    // An answered card waits a moment (its tick) before the next one: options are then disabled.
+    const open = choice.locator('button:not([aria-disabled="true"])').first()
     if (await cont.isVisible()) await cont.click()
-    else if (await choice.isVisible()) await choice.getByRole('button').first().click()
-    else await expect(field.or(cont).or(choice).first()).toBeVisible()
+    else if (await open.isVisible()) await open.click()
+    else await page.waitForTimeout(100)
   }
   await expect(field.first()).toBeVisible()
 }
@@ -373,7 +383,9 @@ async function playLesson(root: Locator, done: RegExp = /^Lesson complete$/) {
     }
     const choice = root.getByRole('group', { name: 'Choose the English' })
     if (await choice.isVisible()) {
-      await choice.getByRole('button').first().click()
+      const open = choice.locator('button:not([aria-disabled="true"])').first()
+      if (await open.isVisible()) await open.click()
+      else await page.waitForTimeout(100)
       continue
     }
     const field = root.getByRole('textbox').last()

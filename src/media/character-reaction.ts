@@ -151,7 +151,15 @@ export interface ReactionHostOptions {
   reducedMotion?: boolean
   /** Called when the signature plays, with its day, so it can be stored. */
   onSignature?: (day: number) => void
+  /** Random numbers in [0, 1), for whether the character turns up this time; injectable for tests. */
+  random?: () => number
 }
+
+/**
+ * The chance that the character turns up when a reaction is due. It appears at most once per
+ * lesson (or Speed round), so a lesson may pass without it.
+ */
+export const APPEAR_CHANCE = 0.35
 
 export interface ReactionHost {
   hostId: string
@@ -173,7 +181,10 @@ export interface ReactionHost {
   dispose(): void
 }
 
-/** Intents that loop until stopped (the rest play once). */
+/** How long the character takes to leave, in ms (the `reaction-exit` animation). */
+export const EXIT_MS = 300
+
+/** Intents that were looping clips; they now play once too, but the next item still cuts them short. */
 const isLooping = (intent: ReactionIntent) => intent === 'time_ticking' || intent === 'teaching'
 
 /** The host's reaction for an intent, if the manifest has one. */
@@ -182,8 +193,9 @@ export const reactionFor = (manifest: MediaManifest, hostId: string, intent: Rea
 
 /**
  * A lesson's host character: feeds events to `decideReaction` and plays what it decides in
- * `slot`, one reaction at a time (a new one replaces the one playing). A reaction that plays
- * once is removed when it ends; `time_ticking` and `teaching` loop until replaced or stopped.
+ * `slot`. It turns up at most once per lesson, and then only with `APPEAR_CHANCE` each time a
+ * reaction is due, so some lessons have none. It comes on, plays its clip once (never looping),
+ * and leaves. The next item still cuts a `time_ticking` or `teaching` clip short.
  */
 export function createReactionHost(doc: Document, opts: ReactionHostOptions): ReactionHost {
   const manifest = opts.manifest ?? mediaManifest
@@ -199,11 +211,28 @@ export function createReactionHost(doc: Document, opts: ReactionHostOptions): Re
   let token = 0
   let pending: ReactionIntent | undefined
   let current: { intent: ReactionIntent; reaction: CharacterReaction } | undefined
+  // The character comes on at most once in this host's lesson or round.
+  let appeared = false
+  // End-to-end tests can fix the roll (`window.__probeReactionRoll = 0` makes it always appear).
+  const random = opts.random ?? (() => (globalThis as { __probeReactionRoll?: number }).__probeReactionRoll ?? Math.random())
 
   const clear = () => {
     current?.reaction.stop()
     current?.reaction.element.remove()
     current = undefined
+  }
+
+  /** Lets the character walk off (CSS), then removes it; at once under reduced motion. */
+  const exit = (element: HTMLElement) => {
+    const reduced = opts.reducedMotion ?? prefersReducedMotion(doc)
+    if (reduced) {
+      element.remove()
+      return
+    }
+    element.dataset.leaving = 'true'
+    const gone = () => element.remove()
+    element.addEventListener('animationend', (e) => e.target === element && gone(), { once: true })
+    setTimeout(gone, EXIT_MS + 100)
   }
 
   const play = (intent: ReactionIntent) => {
@@ -222,16 +251,20 @@ export function createReactionHost(doc: Document, opts: ReactionHostOptions): Re
         // Offline and not cached: nothing is shown and the exercise carries on as before.
         if (!media || media.entry.family !== 'reaction') return
         clear()
+        // Every clip plays once, never looping: on, one play, off.
         const reaction = renderCharacterReaction(doc, {
           entry: media.entry,
           src: media.src,
           poster: media.poster,
           reducedMotion: opts.reducedMotion,
+          loop: false,
         })
         const mineNow = { intent, reaction }
         current = mineNow
         reaction.element.addEventListener(REACTION_END, () => {
-          if (current === mineNow) clear()
+          if (current !== mineNow) return
+          current = undefined
+          exit(reaction.element)
         })
         slot.replaceChildren(reaction.element)
       })
@@ -256,6 +289,11 @@ export function createReactionHost(doc: Document, opts: ReactionHostOptions): Re
       if (current && isLooping(current.intent)) clear()
     }
     if (decision.play) {
+      // The daily signature at the checkpoint is a reward, not a lesson appearance: it always plays.
+      if (decision.play !== 'signature') {
+        if (appeared || random() >= APPEAR_CHANCE) return
+        appeared = true
+      }
       play(decision.play)
       if (decision.play === 'signature' && event.type === 'goal-complete') opts.onSignature?.(event.day)
     }

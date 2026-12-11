@@ -38,6 +38,10 @@
   /* --gold is about 2.6:1 on white, so text uses this darker gold. */
   --gold-text: #8a6a1f;
   --focus: var(--wine);
+  /* Per-piece confetti flight, set inline by celebrate() (src/feedback/celebration.ts). */
+  --confetti-x: 0px;
+  --confetti-y: 0px;
+  --confetti-r: 0deg;
 }
 /* Listening feed: metadata remains outside each uncropped square video. */
 .video-feed-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; position: sticky; top: 0; z-index: 1; background: var(--paper); padding-block: 0.75rem; }
@@ -120,13 +124,14 @@ main,
   padding-right: max(1rem, env(safe-area-inset-right));
 }
 main { padding-bottom: 1rem; }
+/* Headings and other text that are focused only so a screen reader reads them out are not
+   controls, so they get no focus ring. */
 h1:focus,
 h2:focus,
+[tabindex='-1']:focus,
 .conversation-yours:focus,
 .speaking-yours:focus,
 .speaking-model:focus { outline: none; }
-h1:focus-visible,
-h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -178,6 +183,8 @@ select {
   color: var(--ink);
   caret-color: var(--wine);
 }
+/* A text field already has a wine border and a caret, so focus adds no second ring. */
+input:is([type='text'], [type='search']):focus-visible { outline: none; }
 /* Progress bars: thin and rounded, a light track with a wine fill. */
 progress {
   appearance: none;
@@ -234,6 +241,39 @@ progress::-moz-progress-bar { background: var(--wine); border-radius: 999px; }
 .session-progress-now { background: var(--gold); }
 .session-progress:not(.session-progress-segments) { border-radius: 999px; background: var(--track); overflow: hidden; }
 .session-progress-fill { display: block; height: 100%; background: var(--wine); }
+/* The segment just finished pops a small tick, which floats up and fades. */
+.session-progress-just { position: relative; animation: segment-done 500ms ease-out; }
+.session-progress-tick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: -0.625rem 0 0 -0.625rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--on-wine);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  animation: segment-tick 1100ms ease-out;
+}
+@keyframes segment-done {
+  0% { transform: scaleY(1); }
+  40% { transform: scaleY(2); }
+  100% { transform: scaleY(1); }
+}
+@keyframes segment-tick {
+  0% { opacity: 0; transform: scale(0.3); }
+  20% { opacity: 1; transform: scale(1.15); }
+  35% { transform: scale(1); }
+  75% { opacity: 1; transform: translateY(0.25rem); }
+  100% { opacity: 0; transform: translateY(0.75rem); }
+}
 /* The header's count replaces each player's own ("Phrase 3 of 10") while in a session. */
 body.in-session .activity-progress { display: none; }
 /* One title and one count: the Reviews screen's own count gives way to the header's. */
@@ -525,10 +565,12 @@ body.in-session .flashcards-direction {
 }
 .typed-answer-dont-know:hover { color: var(--wine); }
 .osk, .osk-hint { display: none; }
-/* On phones Probe's keyboard replaces the phone's (the field has inputmode="none"). It sits at the
-   bottom while the answer has focus (keys keep it), so it never pushes the question around. */
+/* On phones Probe's keyboard replaces the phone's (the field has inputmode="none"). It stays at the
+   bottom while an answer field is on screen, focused or not (a key types into its field), so it
+   never pops in and out or pushes the question around. After a miss it gives way to the
+   correction and Continue; after a right answer it stays for the next card. */
 @media (pointer: coarse) {
-  .typed-answer:focus-within .osk {
+  .typed-answer:is(:not([data-outcome]), [data-outcome='correct']):has(input:not([hidden])) .osk {
     position: fixed;
     left: 0;
     right: 0;
@@ -536,34 +578,71 @@ body.in-session .flashcards-direction {
     z-index: 3;
     display: flex;
     flex-direction: column;
-    gap: 0.375rem;
-    padding: 0.5rem max(0.25rem, env(safe-area-inset-left)) max(0.5rem, env(safe-area-inset-bottom));
+    gap: 0.25rem;
+    /* The keys sit about a tenth of the screen up, clear of the phone's own gesture area. */
+    padding: 0.375rem max(0.1875rem, env(safe-area-inset-left)) max(10vh, env(safe-area-inset-bottom));
     background: var(--soft);
     border-top: 1px solid var(--line);
     touch-action: manipulation;
     user-select: none;
+    -webkit-user-select: none;
   }
-  body:has(.typed-answer:focus-within) { padding-bottom: 15rem; }
-  .osk-row { display: flex; justify-content: center; gap: 0.25rem; }
+  body:has(.typed-answer:is(:not([data-outcome]), [data-outcome='correct']) input:not([hidden])) { padding-bottom: calc(13rem + 10vh); }
+  .osk-row { display: flex; justify-content: center; gap: 0.125rem; }
   .osk-key {
     flex: 1 1 0;
     min-width: 0;
-    max-width: 3rem;
-    min-height: 44px;
+    max-width: 3.5rem;
+    min-height: 48px;
     padding: 0;
     border: 1px solid var(--line);
     border-radius: 0.375rem;
     background: var(--card);
     color: var(--ink);
     font: inherit;
-    font-size: 1.125rem;
+    font-size: 1.25rem;
+    transition: transform 60ms ease-out;
   }
-  .osk-key:active { background: var(--soft); }
-  .osk-wide { flex-grow: 1.5; max-width: 4.5rem; font-size: 1rem; }
-  .osk-space { flex-grow: 5; max-width: none; color: var(--muted); font-size: 0.875rem; }
-  .osk-shift[aria-pressed='true'], .osk-enter { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
+  .osk-key.osk-pressed { background: var(--wine); color: var(--on-wine); border-color: var(--wine); transform: scale(1.08); }
+  .osk-wide { flex-grow: 1.5; max-width: 5rem; font-size: 1.125rem; }
+  .osk-space { flex-grow: 6; max-width: none; color: var(--muted); font-size: 0.875rem; }
+  .osk-shift[aria-pressed='true'] { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
   [data-letter-hints='on'] .osk-key[data-needed] { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
   [data-letter-hints='on'] .osk-key[data-needed] .osk-hint { display: inline; }
+}
+/* The field and its tick: on a correct answer the field turns green with a little pop and a
+   tick appears at its end, for the moment before the next card. */
+.typed-answer-field { position: relative; display: flex; flex: 1 1 100%; min-width: 0; }
+.typed-answer-tick {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  display: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.875rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--on-wine);
+  font-weight: 700;
+}
+.typed-answer[data-outcome='correct'] .typed-answer-tick { display: grid; animation: tick-in 350ms cubic-bezier(0.3, 1.6, 0.6, 1); }
+.typed-answer[data-outcome='correct'] .typed-answer-field input {
+  border-color: var(--green);
+  background: var(--green-tint);
+  color: var(--ink);
+  font-weight: 700;
+  animation: answer-pop 300ms ease-out;
+}
+@keyframes tick-in {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+@keyframes answer-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.02); }
+  100% { transform: scale(1); }
 }
 .typed-answer-feedback { flex-basis: 100%; margin: 0; min-height: 1.5em; }
 /* Feedback colours; the words ("Correct", "Not quite. Answer: …") say it too. */
@@ -575,7 +654,10 @@ body.in-session .flashcards-direction {
 .typed-answer:is([data-outcome='wrong'], [data-outcome='revealed']) .typed-answer-feedback { color: var(--red); }
 .flashcards { display: flex; flex-direction: column; gap: 0.5rem; }
 .flashcards-progress, .flashcards-direction { margin: 0; color: var(--muted); font-size: 0.875rem; }
-.flashcards-prompt { margin: 0; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; hyphens: auto; overflow-wrap: break-word; }
+/* The word being asked is the biggest thing on the card, with room round it. */
+.flashcards-prompt { margin: 1.5rem 0 1.25rem; font-family: var(--font-serif); font-size: clamp(1.75rem, 8vw, 2.5rem); font-weight: 700; line-height: 1.15; hyphens: manual; overflow-wrap: break-word; }
+/* Only a German prompt may hyphenate, so a long compound can break rather than overflow. */
+.flashcards-prompt:lang(de) { hyphens: auto; }
 .flashcards-card { display: flex; flex-direction: column; gap: 0.5rem; }
 .flashcards-card .word-breakdown { hyphens: manual; }
 .word-info {
@@ -594,6 +676,13 @@ body.in-session .flashcards-direction {
 .word-info p { margin: 0.5rem 0 0; }
 .word-info .word-info-fact { padding-top: 0.625rem; border-top: 1px solid var(--line); font-size: 0.9375rem; }
 .word-info-disclosure > .word-info { margin-block: 0.25rem 0.5rem; }
+/* A new term's introduction before its first question: it has the screen to itself, so the word
+   is as big as a prompt and the text has room to breathe. */
+.flashcards-card > .word-info { max-width: none; margin-top: 1.5rem; padding: 1.75rem 1.5rem; font-size: 1.0625rem; line-height: 1.6; }
+.flashcards-card > .word-info h3 { font-size: clamp(2rem, 9vw, 2.75rem); line-height: 1.15; }
+.flashcards-card > .word-info p { margin-top: 1.25rem; }
+.flashcards-card > .word-info .word-info-fact { margin-top: 1.5rem; padding-top: 1.25rem; font-size: 1rem; }
+.flashcards-card > .word-info + .flashcards-continue { margin-top: 2rem; }
 .word-info-button {
   display: inline-grid;
   place-items: center;
@@ -1020,8 +1109,31 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
   from { opacity: 0; transform: translateY(0.75rem) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
+/* Confetti (celebrate()): a fan of small pieces bursting from the top centre, then falling. */
+.celebration { position: absolute; left: 50%; top: 2rem; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.celebration span {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  background: var(--wine);
+  opacity: 0;
+  animation: confetti 1600ms cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+.celebration span:nth-child(4n + 1) { background: var(--gold); }
+.celebration span:nth-child(4n + 2) { background: var(--green); width: 0.4rem; height: 0.4rem; border-radius: 999px; }
+.celebration span:nth-child(4n + 3) { background: var(--blue); }
+@keyframes confetti {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.4); }
+  45% { opacity: 1; transform: translate(var(--confetti-x), var(--confetti-y)) rotate(var(--confetti-r)); }
+  100% { opacity: 0; transform: translate(var(--confetti-x), calc(var(--confetti-y) + 12rem)) rotate(calc(var(--confetti-r) * 2)); }
+}
+.checkpoint, .reviews-done { position: relative; }
 @media (prefers-reduced-motion: reduce) {
   .checkpoint { animation: none; }
+  .celebration { display: none; }
+  .session-progress-just, .typed-answer[data-outcome='correct'] input, .typed-answer-tick { animation: none; }
+  .session-progress-tick { display: none; }
 }
 /* Character reward (#109): a full-width 16:9 card, never cropped. A tap skips it. */
 .checkpoint-reward {
@@ -1089,8 +1201,9 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .flashcards-card > .reaction-slot { margin-bottom: -0.5rem; }
 /* While the slot is there, the prompt and direction keep clear of the 96 px character, so a long
    prompt wraps before it instead of running under it (a single long German word hyphenates or breaks, see
-   .flashcards-prompt). The slot stays for the whole lesson, so this never shifts. */
-.flashcards-card:has(> .reaction-slot) :is(.flashcards-prompt, .flashcards-direction) { padding-right: calc(96px + 0.25rem); }
+   .flashcards-prompt). The character is rare (at most once a lesson), so the room is only made
+   while it is on. */
+.flashcards-card:has(> .reaction-slot .character-reaction) :is(.flashcards-prompt, .flashcards-direction) { padding-right: calc(96px + 0.25rem); }
 .character-reaction {
   position: absolute;
   right: 0;
@@ -1098,6 +1211,17 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
   overflow: hidden;
   pointer-events: none;
   z-index: 1;
+  /* It comes on from the right, plays once, and goes off again. */
+  animation: reaction-enter 300ms ease-out;
+}
+.character-reaction[data-leaving] { animation: reaction-exit 300ms ease-in forwards; }
+@keyframes reaction-enter {
+  from { opacity: 0; transform: translateX(2rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reaction-exit {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateX(2rem); }
 }
 .character-reaction-rows { width: 100%; }
 .character-reaction-rows,
@@ -1107,7 +1231,7 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 @keyframes character-reaction-rows { to { transform: translateY(-100%); } }
 @keyframes character-reaction-columns { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) {
-  .character-reaction-rows, .character-reaction-sheet { animation: none !important; }
+  .character-reaction, .character-reaction-rows, .character-reaction-sheet { animation: none !important; }
 }
 
 /* Character scenes (before an exercise). The entrance is skipped under reduced motion. The

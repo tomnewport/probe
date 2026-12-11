@@ -1,16 +1,20 @@
 /**
  * Probe's own on-screen keyboard for typed answers on phones. It replaces the phone's keyboard
- * (the field gets `inputmode="none"`), so it never pushes the question around, and it can flip
- * between an English QWERTY layout and a German QWERTZ layout with ä, ö, ü and ß in their usual
- * places. It opens in the answer's language. On devices with a mouse or trackpad as the main
+ * (the field gets `inputmode="none"`), so it never pushes the question around. Its layout follows
+ * the answer's language: English QWERTY, or German QWERTZ with ä, ö, ü and ß in their usual
+ * places. There is no Enter key (an answer is accepted as it is typed, and a stray Enter would
+ * commit a half-typed one) and no layout switch (the app knows the language). On devices with a mouse or trackpad as the main
  * pointer it isn't shown, and the physical keyboard is used.
  *
  * Keys keep focus (and the caret) in the field: they insert at the caret with `setRangeText` and
- * fire the same `input` event typing does, so grading works as with any keyboard. Enter fires a
- * keydown for Enter on the field. ⇧ capitalises the next letter.
+ * fire the same `input` event typing does, so grading works as with any keyboard. ⇧ capitalises
+ * the next letter.
  */
 
 export type KeyboardLayout = 'en' | 'de'
+
+/** The shortest time a pressed key stays lit, in ms. */
+const PRESS_MS = 120
 
 const LETTERS: Record<KeyboardLayout, readonly string[]> = {
   en: ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'],
@@ -37,6 +41,7 @@ export function createOnScreenKeyboard(input: HTMLInputElement, initial: Keyboar
   let layout = initial
   let shift = false
   let needed: ReadonlySet<string> = new Set()
+  let pressedAt = 0
 
   const root = doc.createElement('div')
   root.className = 'osk'
@@ -50,7 +55,21 @@ export function createOnScreenKeyboard(input: HTMLInputElement, initial: Keyboar
     b.textContent = text
     if (label) b.setAttribute('aria-label', label)
     // Keep focus, the caret and the selection in the field when a key is pressed.
-    b.addEventListener('pointerdown', (e) => e.preventDefault())
+    // A pressed key lights up; done by hand because preventing the default also stops :active
+    // on some phones. It stays lit for at least PRESS_MS so a quick tap is still seen.
+    b.addEventListener('pointerdown', (e) => {
+      e.preventDefault()
+      b.classList.add('osk-pressed')
+      pressedAt = Date.now()
+    })
+    const release = () => {
+      const left = PRESS_MS - (Date.now() - pressedAt)
+      if (left > 0) setTimeout(() => b.classList.remove('osk-pressed'), left)
+      else b.classList.remove('osk-pressed')
+    }
+    b.addEventListener('pointerup', release)
+    b.addEventListener('pointercancel', release)
+    b.addEventListener('pointerleave', release)
     b.addEventListener('mousedown', (e) => e.preventDefault())
     return b
   }
@@ -66,6 +85,7 @@ export function createOnScreenKeyboard(input: HTMLInputElement, initial: Keyboar
 
   const backspace = () => {
     if (input.readOnly) return
+    if (doc.activeElement !== input) input.focus({ preventScroll: true })
     const start = input.selectionStart ?? input.value.length
     const end = input.selectionEnd ?? input.value.length
     if (start === end && start === 0) return
@@ -121,22 +141,13 @@ export function createOnScreenKeyboard(input: HTMLInputElement, initial: Keyboar
     })
     const bottom = doc.createElement('div')
     bottom.className = 'osk-row'
-    const flip = button('osk-key osk-wide osk-layout', layout === 'de' ? 'DE' : 'EN', layout === 'de' ? 'German layout, switch to English' : 'English layout, switch to German')
-    flip.addEventListener('click', () => {
-      layout = layout === 'de' ? 'en' : 'de'
-      render()
-    })
     const comma = button('osk-key', ',')
     comma.addEventListener('click', () => insert(','))
     const space = button('osk-key osk-space', 'space', 'Space')
     space.addEventListener('click', () => insert(' '))
     const stop = button('osk-key', '.')
     stop.addEventListener('click', () => insert('.'))
-    const enter = button('osk-key osk-wide osk-enter', '↵', 'Enter')
-    enter.addEventListener('click', () => {
-      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
-    })
-    bottom.append(flip, comma, space, stop, enter)
+    bottom.append(comma, space, stop)
     root.append(...rows, bottom)
   }
   render()
