@@ -522,7 +522,8 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     const hasParts = !!reference?.parts
     // First exposure already offers the information by the prompt.
     const info = current.kind === 'typed' ? reference?.wordInfo : undefined
-    if (correct && !hasParts && !info) {
+    // Correct answers move on at once, compounds included: the parts are shown after a miss.
+    if (correct && !info) {
       // Consecutive correct cards announce distinct text after the field is replaced.
       const answer = document.createElement('span')
       answer.lang = answerLang

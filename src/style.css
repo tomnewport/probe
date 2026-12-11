@@ -120,13 +120,14 @@ main,
   padding-right: max(1rem, env(safe-area-inset-right));
 }
 main { padding-bottom: 1rem; }
+/* Headings and other text that are focused only so a screen reader reads them out are not
+   controls, so they get no focus ring. */
 h1:focus,
 h2:focus,
+[tabindex='-1']:focus,
 .conversation-yours:focus,
 .speaking-yours:focus,
 .speaking-model:focus { outline: none; }
-h1:focus-visible,
-h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
