@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { lessonProgress, onLessonProgressChange, sessionHeading, setLessonActive, setLessonProgress, setQuestionLine, setSessionHeading } from './lesson'
+import { isLessonActive, isSessionShown, lessonProgress, onLessonActiveChange, onLessonProgressChange, sessionHeading, setLessonActive, setLessonEnded, setLessonProgress, setQuestionLine, setSessionHeading } from './lesson'
 
 describe('lesson progress', () => {
   it('keeps the count reported, clamped, and clears it when the lesson ends', () => {
@@ -32,5 +32,35 @@ describe('session heading', () => {
     // A new activity starts without the last question's line.
     setSessionHeading({ title: 'Reviews' })
     expect(sessionHeading()).toEqual({ title: 'Reviews', subtitle: undefined })
+  })
+})
+
+describe('end screen', () => {
+  it('keeps the session screen, with the bar full, until the learner leaves', () => {
+    setLessonActive(true)
+    setSessionHeading({ title: 'Listening drill' })
+    setLessonProgress({ done: 9, total: 10 })
+    setQuestionLine('German → English')
+    const changes = vi.fn()
+    onLessonActiveChange(changes)
+    setLessonEnded()
+    expect(isLessonActive()).toBe(false)
+    expect(isSessionShown()).toBe(true)
+    expect(lessonProgress()).toEqual({ done: 10, total: 10 })
+    expect(sessionHeading()).toEqual({ title: 'Listening drill', subtitle: undefined })
+    expect(changes).toHaveBeenCalled()
+    // Leaving the end screen ends the session screen.
+    setLessonActive(false)
+    expect(isSessionShown()).toBe(false)
+    expect(lessonProgress()).toBeNull()
+  })
+
+  it('ends with Play again: a new run is active again', () => {
+    setLessonActive(true)
+    setLessonEnded()
+    setLessonActive(true)
+    expect(isLessonActive()).toBe(true)
+    setLessonActive(false)
+    expect(isSessionShown()).toBe(false)
   })
 })

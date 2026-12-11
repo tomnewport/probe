@@ -10,6 +10,7 @@ import { contentUrl } from '../content/packs'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
 import { ScoreMap, type Bar } from '../score/map'
 import { setLessonProgress } from '../shell/lesson'
+import { drillResultText } from './drill-review'
 
 /** Prefix of the `exerciseType` of the attempts the drill stores. */
 export const FIND_THE_PLACE_EXERCISE = 'find-the-place'
@@ -367,9 +368,10 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
       root.dataset.complete = 'true'
       const correct = answers.filter((a) => a.correct).length
       const average = answers.reduce((sum, a) => sum + a.responseMs, 0) / answers.length
-      const done = el('p', 'place-drill-done', `Drill complete: ${correct} of ${answers.length} correct, average ${formatSeconds(average)}.`)
+      const title = el('h3', 'session-end-title', 'Drill complete')
+      const done = el('p', 'place-drill-done session-end-result', drillResultText(correct, answers.length, average))
       done.tabIndex = -1
-      card.replaceChildren(done)
+      card.replaceChildren(title, done)
       done.focus()
       opts.onComplete?.(answers)
       return

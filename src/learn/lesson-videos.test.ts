@@ -116,7 +116,7 @@ describe('character videos in lessons', () => {
     expect(attempts.some((a) => a.exerciseType === VIDEO_EXERCISE)).toBe(false)
     // The checkpoint counts the video's answers with the lesson's.
     expect(await repo.getProgress('t.story')).toMatchObject({ status: 'completed', completedAt: NOW })
-    expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('2 of 3')
+    expect(root.querySelector('.checkpoint-result')?.textContent).toMatch(/^2 of 3 right/)
   })
 
   it('plays a video placed after the exercises before the checkpoint; the lesson completes on Continue', async () => {
@@ -134,7 +134,7 @@ describe('character videos in lessons', () => {
     await s.finished
     expect(await repo.getProgress('t.story')).toMatchObject({ status: 'completed' })
     expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
-    expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('3 of 3')
+    expect(root.querySelector('.checkpoint-result')?.textContent).toMatch(/^3 of 3 right/)
   })
 
   it('keeps earned answers when the learner leaves mid-lesson, and replays without questions on return', async () => {

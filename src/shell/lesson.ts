@@ -4,12 +4,22 @@
  */
 const changes = new EventTarget()
 let active = false
+// The activity is over and its end screen is up: still the session screen, nothing to interrupt.
+let ended = false
 
 export const isLessonActive = (): boolean => active
 
-/** Call with true when a lesson starts and false when it ends or the learner leaves it. */
+/**
+ * Whether the session screen is showing: while a lesson, review session or drill is under way,
+ * and on its end screen until the learner leaves it.
+ */
+export const isSessionShown = (): boolean => active || ended
+
+/** Call with true when a lesson starts and false when the learner leaves it (or its end screen). */
 export function setLessonActive(value: boolean): void {
-  if (value === active) return
+  const leavingEnd = !value && ended
+  ended = false
+  if (value === active && !leavingEnd) return
   active = value
   // An ended lesson keeps no count. (A starting one may already have reported its count, as
   // screens mark the lesson active once its first question is on screen.)
@@ -17,6 +27,24 @@ export function setLessonActive(value: boolean): void {
     progress = null
     progressChanges.dispatchEvent(new Event('change'))
   }
+  changes.dispatchEvent(new Event('change'))
+}
+
+/**
+ * Call when the activity ends and shows its result: the session screen stays (its title, and
+ * the progress bar full) until the learner leaves, but the lesson is no longer active, so a
+ * reload prompt may show.
+ */
+export function setLessonEnded(): void {
+  if (ended && !active) return
+  active = false
+  ended = true
+  if (progress) {
+    progress = { done: progress.total, total: progress.total }
+    progressChanges.dispatchEvent(new Event('change'))
+  }
+  questionLine = null
+  headingChanges.dispatchEvent(new Event('change'))
   changes.dispatchEvent(new Event('change'))
 }
 

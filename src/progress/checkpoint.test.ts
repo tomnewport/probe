@@ -185,35 +185,33 @@ describe('renderCheckpoint', () => {
     return { root, rewards, heading }
   }
 
-  it('shows the correct count, average response time, and today’s session with Continue', () => {
+  it('shows one result line and one Continue to the session’s next step', () => {
     const { root, heading } = render()
     expect(heading.textContent).toBe('Lesson complete')
     expect(heading.tabIndex).toBe(-1)
-    expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('2 of 3')
-    expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('3.0 s')
-    const session = root.querySelector('.session')!
-    expect(session.querySelector('h3')?.textContent).toBe('Today’s practice')
-    expect(session.querySelector('.session-minutes')?.textContent).toMatch(/^\d+ of \d+ today$/)
+    expect(root.querySelector('.checkpoint-result')?.textContent).toBe('2 of 3 right · 3.0 s average')
+    // The day's count is in the header and on Today, not repeated here.
+    expect(root.querySelector('.session-minutes')).toBeNull()
     // Reviews are due, so they come next; Continue opens them.
-    const go = session.querySelector<HTMLAnchorElement>('.session-continue')!
+    const go = root.querySelector<HTMLAnchorElement>('.session-continue')!
     expect([go.textContent, go.getAttribute('href'), go.getAttribute('aria-label')]).toEqual(['Continue', '#/reviews', 'Continue: Reviews, warm-up · 2 cards'])
-    expect([...session.querySelectorAll('.session-step-title')].map((e) => e.textContent)).toEqual(['Reviews'])
+    expect(root.querySelector('.session-end-next')?.textContent).toBe('Next: Reviews')
     // One way on: no other links.
     expect(root.querySelectorAll('a')).toHaveLength(1)
   })
 
-  it('says when there is nothing left to play', () => {
+  it('offers Today when there is nothing left to play', () => {
     const progress = ['a.1', 'a.2', 'b.1'].map((id) => ({ id, status: 'completed' as const, completedAt: NOON }))
     const { root } = render(buildCheckpoint(content, progress, 0, [], NOON))
-    expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('–')
-    expect(root.querySelector('.session-continue')).toBeNull()
-    expect(root.querySelector('.session-empty')?.textContent).toBe('Nothing to practise right now.')
+    expect(root.querySelector('.checkpoint-result')).toBeNull()
+    const go = root.querySelector<HTMLAnchorElement>('.session-continue')!
+    expect([go.textContent, go.getAttribute('href')]).toEqual(['Back to Today', '#/'])
   })
 
-  it('shows a dash, not "0 of 0", when the lesson had nothing to answer', () => {
+  it('shows no result, not "0 of 0", when the lesson had nothing to answer', () => {
     const { root } = render(buildCheckpoint(content, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 2, [], NOON))
-    expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('–')
-    expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('–')
+    expect(root.querySelector('.checkpoint-result')).toBeNull()
+    expect(root.textContent).not.toContain('0 of 0')
   })
 
   it('plays the chord and the pulse once, and animates through the .checkpoint class', () => {

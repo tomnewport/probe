@@ -105,7 +105,9 @@ test('3. #51 The rest are sorted by swiping and tapping, faster each time, and t
 
 test('4. #51 The missed noun is in reviews: Today warms up with it, "In review" in the Phrasebook', async () => {
   const nav = page.getByRole('navigation', { name: 'Main' })
-  await nav.getByRole('link', { name: 'Today' }).click()
+  // The result keeps the session screen: ✕ leaves for Today.
+  await page.getByRole('link', { name: 'Leave session' }).click()
+  await expect(nav.getByRole('link', { name: 'Today' })).toBeVisible()
   // Today's session warms up with them.
   await expect(page.locator('#today .session-continue')).toHaveAttribute('href', '#/reviews')
   await expect(page.locator('#today .session-step-reviews')).toContainText('Warm-up · 2 cards')

@@ -100,5 +100,5 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
     await answer.fill('maessig')
   }
   const reviewed = phone ? 1 : 5
-  await expect(main.getByText(`You reviewed ${reviewed} ${reviewed === 1 ? 'card' : 'cards'}.`, { exact: true })).toBeVisible()
+  await expect(main.getByText(`${reviewed} ${reviewed === 1 ? 'card' : 'cards'} reviewed`, { exact: true })).toBeVisible()
 })

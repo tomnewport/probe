@@ -341,12 +341,13 @@ describe('renderListeningDrill', () => {
     }
     expect(drill.root.dataset.complete).toBe('true')
     expect(onComplete).toHaveBeenCalledWith({ answered: 4, correct: 4, streak: 4, averageMs: 1000 })
-    expect(q('.listening-drill-done').textContent).toBe('Drill complete: 4 of 4 correct, average 1.0 s.')
+    expect(q('.session-end-title').textContent).toBe('Drill complete')
+    expect(q('.listening-drill-done').textContent).toBe('4 of 4 right · 1.0 s average')
   })
 
   describe('review at the end (#173)', () => {
     const items = phrases.slice(0, 4)
-    const reviewItems = () => [...container.querySelectorAll<HTMLElement>('.listening-drill-review-item')]
+    const reviewItems = (sel = '.drill-review-all .drill-review-item') => [...container.querySelectorAll<HTMLElement>(sel)]
     const text = (li: HTMLElement, sel: string) => li.querySelector<HTMLElement>(sel)!.textContent
 
     /** Answers every phrase: right unless its index is in `wrong`, 1 s each. */
@@ -369,34 +370,40 @@ describe('renderListeningDrill', () => {
       audioEnds[0]()
       await flush()
       choose('Once more, louder please')
-      expect(container.querySelector('.listening-drill-review')).toBeNull()
+      expect(container.querySelector('.drill-review')).toBeNull()
       expect(container.textContent).not.toContain('Noch einmal, bitte lauter')
       expect(container.textContent).not.toContain('Ab Takt zwanzig')
     })
 
-    it('lists every phrase of a mixed session in order, with its meaning and the answer chosen', async () => {
+    it('lists the misses with what was chosen and a speaker, then every phrase in order', async () => {
       render()
       await playAll([1, 3])
-      const review = q('.listening-drill-review')
-      expect(review.getAttribute('aria-labelledby')).toBe(review.querySelector('h3')!.id)
-      const lis = reviewItems()
-      expect(lis.map((li) => text(li, '.listening-drill-review-german'))).toEqual(items.map((p) => p.de))
-      expect(lis.map((li) => text(li, '.listening-drill-review-meaning'))).toEqual(items.map((p) => p.en[0]))
-      expect(lis.map((li) => text(li, '.listening-drill-review-outcome'))).toEqual(['Correct', 'Wrong', 'Correct', 'Wrong'])
-      expect(lis.map((li) => text(li, '.listening-drill-review-answer'))).toEqual(
-        answers.map((a) => `${a.correct ? 'Correct' : 'Wrong'}: you chose ${a.choice}`),
-      )
+      const review = q('.drill-review')
+      expect(review.getAttribute('aria-labelledby')).toBe(review.querySelector('h4')!.id)
+      expect(review.querySelector('h4')!.textContent).toBe('To go over')
+      const missed = reviewItems('.drill-review > .drill-review-list .drill-review-item')
+      expect(missed.map((li) => text(li, '.drill-review-german'))).toEqual([items[1].de, items[3].de])
+      expect(missed.map((li) => text(li, '.drill-review-note'))).toEqual([1, 3].map((i) => `You chose: ${answers[i].choice}`))
       expect(answers[1].choice).not.toBe(items[1].en[0])
-      expect(lis[0].querySelector('.listening-drill-review-german')!.getAttribute('lang')).toBe('de')
-      expect(lis[0].querySelector('.listening-drill-review-meaning')!.getAttribute('lang')).toBe('en')
+      played.length = 0
+      missed[0].querySelector<HTMLElement>('.drill-review-listen')!.click()
+      expect(played.at(-1)).toBe(items[1].de)
+      expect(q('.drill-review-all summary').textContent).toBe('Show all 4 phrases')
+      const lis = reviewItems()
+      expect(lis.map((li) => text(li, '.drill-review-german'))).toEqual(items.map((p) => p.de))
+      expect(lis.map((li) => text(li, '.drill-review-meaning'))).toEqual(items.map((p) => p.en[0]))
+      expect(lis.map((li) => li.classList.contains('is-correct'))).toEqual([true, false, true, false])
+      expect(lis[0].querySelector('.drill-review-german')!.getAttribute('lang')).toBe('de')
+      expect(lis[0].querySelector('.drill-review-meaning')!.getAttribute('lang')).toBe('en')
     })
 
     it('lists every phrase of an all-correct session', async () => {
       render()
       await playAll()
+      expect(q('.drill-review h4').textContent).toBe('All phrases right')
       const lis = reviewItems()
-      expect(lis.map((li) => text(li, '.listening-drill-review-german'))).toEqual(items.map((p) => p.de))
-      expect(lis.map((li) => text(li, '.listening-drill-review-meaning'))).toEqual(items.map((p) => p.en[0]))
+      expect(lis.map((li) => text(li, '.drill-review-german'))).toEqual(items.map((p) => p.de))
+      expect(lis.map((li) => text(li, '.drill-review-meaning'))).toEqual(items.map((p) => p.en[0]))
       expect(lis.every((li) => li.classList.contains('is-correct'))).toBe(true)
     })
 
@@ -413,7 +420,7 @@ describe('renderListeningDrill', () => {
       t += 60_000
       vi.advanceTimersByTime(60_000)
       for (const li of reviewItems()) li.click()
-      q('.listening-drill-review').click()
+      q('.drill-review').click()
       await flush()
       expect(attempts).toEqual(stored)
       expect(answers).toHaveLength(4)

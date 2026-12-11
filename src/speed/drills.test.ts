@@ -6,7 +6,7 @@ import type { ContentBundle } from '../content/schema'
 import type { Attempt, NewAttempt } from '../learner/repository'
 import { mountSpeed } from '../minigames/speed'
 import { FakeWindow } from '../shell/fake-window'
-import { isLessonActive, setLessonActive } from '../shell/lesson'
+import { isLessonActive, setLessonActive, isSessionShown } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
 import { LISTENING_DRILL_PHRASES, SPEED_DRILLS, findThePlaceDrill, inspizientDrill, listeningDrill, listeningPool } from './drills'
 import type { BackstageNoise, NoiseLevel } from './backstage-noise'
@@ -106,15 +106,15 @@ describe('Speed drills on the Speed screen', () => {
     expect(played).toHaveLength(LISTENING_DRILL_PHRASES)
     expect(repo.attempts).toHaveLength(LISTENING_DRILL_PHRASES)
     expect(repo.attempts.every((a) => a.exerciseType === 'listening')).toBe(true)
-    expect(text(root().querySelector('.listening-drill-done'))).toMatch(/^Drill complete: \d+ of 10 correct/)
+    expect(text(root().querySelector('.listening-drill-done'))).toMatch(/^\d+ of 10 right/)
     expect(isLessonActive()).toBe(false)
+    // The result stays on the session screen until the learner leaves.
+    expect(isSessionShown()).toBe(true)
 
-    const next = root().querySelector('.speed-drill-next')!
+    // Outside a session: back to Speed, and Play again as the quiet action.
+    const next = root().querySelector('.session-end-actions')!
     const links = [...next.querySelectorAll('a')].map((a) => [text(a), a.getAttribute('href')])
-    expect(links).toEqual([
-      ['Back to Speed', '#/speed'],
-      ['Today', '#/'],
-    ])
+    expect(links).toEqual([['Back to Speed', '#/speed']])
     button('Play again')!.click()
     await settle()
     expect(root().querySelector('.listening-drill-done')).toBeNull()
@@ -140,7 +140,7 @@ describe('Speed drills on the Speed screen', () => {
       expect(a.exerciseType).toMatch(/^find-the-place:(bar|rehearsal|auftakt|word)$/)
       expect(a.itemId).toMatch(/^score\.abendlied#/)
     }
-    expect([...root().querySelectorAll('.speed-drill-next a')].map(text)).toEqual(['Back to Speed', 'Today'])
+    expect([...root().querySelectorAll('.session-end-actions a')].map(text)).toEqual(['Back to Speed'])
     expect(isLessonActive()).toBe(false)
   })
 

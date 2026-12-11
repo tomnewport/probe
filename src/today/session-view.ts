@@ -92,3 +92,50 @@ export function sessionView(doc: Document, plan: SessionPlan, { level = 2, full 
   section.append(listTitle, list)
   return section
 }
+
+export interface SessionNextOptions {
+  /** A quiet second action, e.g. "Play again" or "Review more". */
+  again?: { label: string; onClick: () => void }
+  /** Where Continue goes when the session has nothing next; defaults to Today. */
+  fallback?: { href: string; label: string }
+}
+
+/**
+ * What an activity's end screen offers (the lesson checkpoint, the reviews summary, a
+ * finished drill or game): one Continue to the session's next step, a line naming that step,
+ * and at most one quiet second action. The day's count is in the header and on Today, so it
+ * isn't repeated here.
+ */
+export function sessionNext(doc: Document, plan: Pick<SessionPlan, 'steps'> | null, { again, fallback = { href: '#/', label: 'Back to Today' } }: SessionNextOptions = {}): HTMLElement {
+  const nav = doc.createElement('nav')
+  nav.className = 'session-end-actions'
+  nav.setAttribute('aria-label', 'What next')
+  const next = plan?.steps[0]
+  const go = doc.createElement('a')
+  go.className = 'session-continue'
+  if (next) {
+    go.textContent = 'Continue'
+    go.href = next.href
+    go.dataset.kind = next.kind
+    go.setAttribute('aria-label', continueName(next))
+  } else {
+    go.textContent = fallback.label
+    go.href = fallback.href
+  }
+  nav.append(go)
+  if (next) {
+    const line = doc.createElement('p')
+    line.className = 'session-end-next'
+    line.textContent = `Next: ${next.title}`
+    nav.append(line)
+  }
+  if (again) {
+    const b = doc.createElement('button')
+    b.type = 'button'
+    b.className = 'session-end-again'
+    b.textContent = again.label
+    b.addEventListener('click', again.onClick)
+    nav.append(b)
+  }
+  return nav
+}

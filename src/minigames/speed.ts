@@ -1,7 +1,7 @@
 import type { CastEntry } from '../content/characters'
 import type { ContentBundle } from '../content/schema'
 import { SPEED_DRILLS, type SpeedDrill, type SpeedDrillContext, type SpeedDrillSession } from '../speed/drills'
-import { setLessonActive, setSessionHeading } from '../shell/lesson'
+import { setLessonActive, setLessonEnded, setSessionHeading } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
 import { movedHash, nestedPath, parseHash, type ScreenId } from '../shell/routes'
 import { pageTitle } from '../shell/shell'
@@ -10,7 +10,7 @@ import { MINIGAMES } from './registry'
 import type { ReactionHost } from '../media/character-reaction'
 import { runMinigame, type MinigameRun } from './runner'
 import type { SessionPlan } from '../today/session'
-import { sessionView } from '../today/session-view'
+import { sessionNext, type SessionNextOptions } from '../today/session-view'
 
 export interface SpeedOptions {
   /** The element inside the Speed screen, below its `h1`, that the views render into. */
@@ -115,17 +115,19 @@ export function mountSpeed({
     setLessonActive(false)
   }
 
-  /** After a drill or game: count it towards today's session, then offer Continue (or `fallback`). */
-  const continueAfter = async (kind: 'speed' | 'bonus', area: HTMLElement, mine: number, fallback: () => void) => {
-    if (!session) return fallback()
-    try {
+  /**
+   * After a drill or game: count it towards today's session, then offer Continue to the next
+   * step (or, outside a session, back to Speed) and the quiet `again`.
+   */
+  const continueAfter = async (kind: 'speed' | 'bonus', area: HTMLElement, mine: number, again: SessionNextOptions['again']) => {
+    const fallback = { href: speedHash, label: 'Back to Speed' }
+    let plan: Pick<SessionPlan, 'steps'> | null = null
+    if (session) {
       await session.log(kind).catch(() => undefined)
-      const plan = await session.plan()
-      if (mine !== token) return
-      area.append(sessionView(doc, plan, { level: 3, id: 'speed-session' }))
-    } catch {
-      if (mine === token) fallback()
+      plan = await session.plan().catch(() => null)
     }
+    if (mine !== token) return
+    area.append(sessionNext(doc, plan, { again, fallback }))
   }
 
   const playList = (label: string, entries: readonly { id: string; title: string; description: string }[], className: string) => {
@@ -192,18 +194,9 @@ export function mountSpeed({
           ...drillOptions,
           onComplete: () => {
             drillSession = null
-            setLessonActive(false)
-            // The drill shows its result; then where to go next.
-            const again = el('button', 'Play again', 'minigame-again')
-            again.type = 'button'
-            again.addEventListener('click', () => {
-              void play().then(() => h2.focus())
-            })
-            const next = el('nav', undefined, 'speed-drill-next')
-            next.setAttribute('aria-label', 'After the drill')
-            next.append(again)
-            area.append(next)
-            void continueAfter('speed', area, mine, () => next.append(link(speedHash, 'Back to Speed', 'today-action'), link(todayHash, 'Today', 'today-action')))
+            // The drill shows its result under the session header; then where to go next.
+            setLessonEnded()
+            void continueAfter('speed', area, mine, { label: 'Play again', onClick: () => void play().then(() => h2.focus()) })
           },
           onError: (message) => {
             if (mine === token) fail(message)
@@ -239,18 +232,19 @@ export function mountSpeed({
         reactions: reactions?.(),
         onEnd: ({ score }) => {
           run = null
-          setLessonActive(false)
-          const result = el('p', `Final score: ${score}`, 'minigame-result')
+          setLessonEnded()
+          const title = el('h3', 'Game over', 'session-end-title')
+          const result = el('p', `Final score: ${score}`, 'minigame-result session-end-result')
           result.tabIndex = -1
-          const again = el('button', 'Play again', 'minigame-again')
-          again.type = 'button'
-          again.addEventListener('click', () => {
-            play()
-            h2.focus()
-          })
-          area.replaceChildren(result, again)
+          area.replaceChildren(title, result)
           result.focus()
-          void continueAfter('bonus', area, token, () => area.append(link(speedHash, 'All games', 'today-action')))
+          void continueAfter('bonus', area, token, {
+            label: 'Play again',
+            onClick: () => {
+              play()
+              h2.focus()
+            },
+          })
         },
       })
       if (run.ended) {

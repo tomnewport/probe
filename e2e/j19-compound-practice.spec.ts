@@ -48,5 +48,5 @@ test('J19: compound word parts appear after a missed answer in vocabulary review
   await expect(answer).toBeEditable()
   await expect(wordParts).toHaveCount(0)
   await answer.fill('die Probebühne')
-  await expect(main.getByText('You reviewed 2 cards.', { exact: true })).toBeVisible()
+  await expect(main.getByText('2 cards reviewed', { exact: true })).toBeVisible()
 })

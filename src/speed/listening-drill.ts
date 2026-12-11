@@ -13,6 +13,7 @@ import { renderMultipleChoice, speakGerman, type PlayAudio } from '../learn/firs
 import { normaliseAnswer } from '../learn/grading'
 import { sharesVocabAnswer, vocabAnswers } from '../learn/vocab-answers'
 import { setLessonProgress } from '../shell/lesson'
+import { drillResultText, renderDrillReview } from './drill-review'
 
 /** Options shown for each phrase, including the answer. */
 export const LISTENING_OPTIONS = 4
@@ -171,7 +172,6 @@ export interface ListeningDrill {
 }
 
 /** Keeps review heading ids unique when several drills are on one page. */
-let reviewIds = 0
 
 /** How often the visible timer updates. */
 const TICK_MS = 100
@@ -234,13 +234,11 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
       setLessonProgress({ done: questions.length, total: questions.length })
       const s = drillStats(answers)
       root.dataset.complete = 'true'
-      const done = el(
-        'p',
-        'listening-drill-done',
-        `Drill complete: ${s.correct} of ${s.answered} correct, average ${formatSeconds(s.averageMs ?? 0)}.`,
-      )
+      // One title and one result; the running streak and average give way to it.
+      const title = el('h3', 'session-end-title', 'Drill complete')
+      const done = el('p', 'listening-drill-done session-end-result', drillResultText(s.correct, s.answered, s.averageMs))
       done.tabIndex = -1
-      card.replaceChildren(done, renderReview())
+      card.replaceChildren(title, done, renderReview())
       done.focus()
       opts.onComplete?.(s)
       return
@@ -326,33 +324,22 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
   }
 
   /**
-   * The untimed review shown with the result: every phrase asked, in session order, with its
-   * German, its meaning, the learner's answer and whether it was right. Built only from the
-   * answers already given, so reading it stores nothing and changes no stats.
+   * The untimed review shown with the result (`renderDrillReview`): the phrases missed, then
+   * all of them. Built only from the answers already given, so reading it stores nothing and
+   * changes no stats.
    */
   function renderReview(): HTMLElement {
-    const section = el('section', 'listening-drill-review')
-    const heading = el('h3', 'listening-drill-review-title', 'Review the phrases')
-    heading.id = `listening-drill-review-${reviewIds++}`
-    section.setAttribute('aria-labelledby', heading.id)
-    const list = el('ol', 'listening-drill-review-list')
-    for (const { question, choice, correct } of answers) {
-      const item = el('li', `listening-drill-review-item ${correct ? 'is-correct' : 'is-wrong'}`)
-      const german = el('p', 'listening-drill-review-german', question.text)
-      german.lang = 'de'
-      const meaning = el('p', 'listening-drill-review-meaning', question.answer)
-      meaning.lang = 'en'
-      const yours = el('p', 'listening-drill-review-answer')
-      const outcome = el('span', 'listening-drill-review-outcome', correct ? 'Correct' : 'Wrong')
-      const chosen = doc.createElement('span')
-      chosen.lang = 'en'
-      chosen.textContent = choice
-      yours.append(outcome, ': you chose ', chosen)
-      item.append(german, meaning, yours)
-      list.append(item)
-    }
-    section.append(heading, list)
-    return section
+    return renderDrillReview(
+      doc,
+      answers.map(({ question, choice, correct }) => ({
+        de: question.text,
+        en: question.answer,
+        correct,
+        note: `You chose: ${choice}`,
+        play: () => void Promise.resolve(playAudio({ audioId: question.audioId, text: question.text })).catch(() => undefined),
+      })),
+      'phrases',
+    )
   }
 
   function record(question: ListeningQuestion, choice: string, correct: boolean, responseMs: number) {

@@ -62,7 +62,7 @@ test('J20: learns about a new theatre term, then reopens its card in reviews off
     await answer.fill('die Dispo')
     await expect(infoButton).toBeVisible()
     await next.click()
-    await expect(main.getByText('You reviewed 2 cards.', { exact: true })).toBeVisible()
+    await expect(main.getByText('2 cards reviewed', { exact: true })).toBeVisible()
   } finally {
     await context.setOffline(false)
   }
