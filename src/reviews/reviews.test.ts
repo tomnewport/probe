@@ -11,7 +11,7 @@ import { DAY_MS } from '../learner/scheduler'
 import type { Recorder } from '../learn/conversation'
 import { deEnAnswers } from '../learn/vocab-answers'
 import { FakeWindow } from '../shell/fake-window'
-import { isLessonActive, setLessonActive, isSessionShown } from '../shell/lesson'
+import { isLessonActive, setLessonActive, isSessionShown, lessonProgress } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
 import { mountToday } from '../today/today'
 import { mountReviews } from './reviews'
@@ -150,7 +150,7 @@ describe('Reviews screen', () => {
     expect(isLessonActive()).toBe(false)
   })
 
-  it('keeps answers given before leaving, and starts again from what is still due', async () => {
+  it('resumes progress and the original review total after Back before pressing Continue', async () => {
     await schedule('vocab.pfoertner:de-en', 2 * DAY_MS)
     await schedule('vocab.probe:de-en', DAY_MS)
     const win = mount('/probe/#/reviews')
@@ -162,6 +162,26 @@ describe('Reviews screen', () => {
     expect((await repo.listDueReviews(NOW)).map((r) => r.id)).toEqual(['vocab.probe:de-en'])
     win.followHash('#/reviews')
     await settle()
-    expect(text(root().querySelector('.reviews-intro'))).toBe('1 card to review.')
+    expect(lessonProgress()).toEqual({ done: 1, total: 2 })
+    expect(text(root().querySelector('.reviews-intro'))).toBe('2 cards to review.')
+    expect(root().querySelector('[data-report-card-id]')?.getAttribute('data-report-card-id')).toBe('vocab.probe:de-en')
+    type(deEnAnswers(item('vocab.probe'))[0])
+    root().querySelector<HTMLButtonElement>('.flashcards-continue')!.click()
+    await settle()
+    expect(text(root().querySelector('.reviews-count'))).toBe('2 cards reviewed')
+  })
+
+  it('retains the requeued order of a missed card after leaving', async () => {
+    await schedule('vocab.pfoertner:de-en', 2 * DAY_MS)
+    await schedule('vocab.probe:de-en', DAY_MS)
+    const win = mount('/probe/#/reviews')
+    await settle()
+    root().querySelector<HTMLButtonElement>('.typed-answer-dont-know')!.click()
+    win.history.back()
+    win.followHash('#/reviews')
+    await settle()
+    expect(lessonProgress()).toEqual({ done: 0, total: 2 })
+    expect(root().querySelector('[data-report-card-id]')?.getAttribute('data-report-card-id')).toBe('vocab.probe:de-en')
+    expect((await repo.listAttempts()).map((attempt) => attempt.correct)).toEqual([false])
   })
 })

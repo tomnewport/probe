@@ -180,7 +180,7 @@ describe('startReviewSession', () => {
     expect(root.querySelector('.conversation-prompt')?.textContent).toBe(node.prompt)
     expect(playPrompt).toHaveBeenCalled()
     const reply = () => {
-      input().value = 'Ich habe Probe.'
+      root.querySelector<HTMLTextAreaElement>('.conversation-reply textarea')!.value = 'Ich habe Probe.'
       root.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }))
     }
     reply()

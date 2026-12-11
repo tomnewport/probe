@@ -5,7 +5,7 @@
 import type { ContentBundle } from '../content/schema'
 import type { LearnerRepository, ReviewSchedule } from '../learner/repository'
 import { recordReview } from '../learner/scheduler'
-import { buildCards, renderFlashcardLesson, type ConversationCard, type Direction, type Flashcard, type SessionCard } from '../learn/flashcards'
+import { buildCards, renderFlashcardLesson, type ConversationCard, type Direction, type Flashcard, type FlashcardQueue, type SessionCard } from '../learn/flashcards'
 import { flashcardAttempt } from '../learn/lesson-player'
 import { buildVariationCards, type VariationCard } from '../learn/pattern-variation'
 import type { ConversationOptions } from '../learn/conversation'
@@ -73,6 +73,8 @@ export interface ReviewSessionOptions {
   /** Speaker names, prompt audio and recording for conversation prompts. */
   conversation?: Pick<ConversationOptions, 'cast' | 'playPrompt' | 'recorder' | 'transcriber' | 'speechNotice' | 'checkGrammar'>
   cap?: number
+  /** Resume a session interrupted by in-app navigation. */
+  resume?: ReviewSessionProgress
   /** Epoch ms clock: which cards are due, and when each answer was given. */
   now?: () => number
   /** Called once every card asked has been answered correctly and every answer is saved. */
@@ -91,6 +93,14 @@ export interface ReviewSession {
   finished: Promise<ReviewResult>
   /** Ignores anything still running; answers already given stay saved. */
   dispose(): void
+  /** Keeps the remaining cards in order and carries outstanding writes into the resumed session. */
+  pause(): ReviewSessionProgress | undefined
+}
+
+export interface ReviewSessionProgress {
+  cards: readonly SessionCard[]
+  queue: FlashcardQueue<SessionCard>
+  writes: Promise<unknown>
 }
 
 /**
@@ -102,18 +112,18 @@ export interface ReviewSession {
 export async function startReviewSession(opts: ReviewSessionOptions): Promise<ReviewSession> {
   const now = opts.now ?? Date.now
   const { repo } = opts
-  const due = await repo.listDueReviews(now())
-  const cards = pickReviewCards(due, opts.content, opts.cap)
+  const cards = opts.resume?.cards ?? pickReviewCards(await repo.listDueReviews(now()), opts.content, opts.cap)
   let disposed = false
-  if (cards.length === 0) return { cards, finished: Promise.resolve({ reviewed: 0 }), dispose() {} }
+  if (cards.length === 0) return { cards, finished: Promise.resolve({ reviewed: 0 }), dispose() {}, pause: () => undefined }
 
   // Writes run one after another, so a card's schedule is read after its previous write.
-  let writes: Promise<unknown> = Promise.resolve()
+  let writes: Promise<unknown> = opts.resume?.writes ?? Promise.resolve()
   let resolveFinished: (result: ReviewResult) => void = () => {}
   const finished = new Promise<ReviewResult>((resolve) => (resolveFinished = resolve))
 
   const lesson = renderFlashcardLesson(opts.root, {
     cards,
+    queue: opts.resume?.queue,
     doneText: 'Every card answered correctly.',
     conversation: opts.conversation,
     onAnswer: (answer) => {
@@ -137,6 +147,13 @@ export async function startReviewSession(opts: ReviewSessionOptions): Promise<Re
     dispose() {
       disposed = true
       lesson.dispose()
+    },
+    pause() {
+      disposed = true
+      lesson.pause()
+      lesson.root.querySelectorAll('audio').forEach((audio) => audio.pause())
+      lesson.root.remove()
+      return { cards, queue: lesson.queue, writes }
     },
   }
 }

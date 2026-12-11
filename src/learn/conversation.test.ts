@@ -89,7 +89,7 @@ describe('renderConversation', () => {
   const q = <T extends Element = HTMLElement>(selector: string) => container.querySelector<T>(selector)!
   const qa = (selector: string) => [...container.querySelectorAll<HTMLElement>(selector)]
   const typeReply = (text: string) => {
-    q<HTMLInputElement>('.conversation-reply input').value = text
+    q<HTMLTextAreaElement>('.conversation-reply textarea').value = text
     q<HTMLFormElement>('.conversation-reply').requestSubmit()
   }
   const send = () => q<HTMLFormElement>('.conversation-reply').requestSubmit()
@@ -120,7 +120,7 @@ describe('renderConversation', () => {
   it('says what to do in one line, keeps the English hidden until asked, and replays from an icon', () => {
     render()
     expect(q('.conversation-task').textContent).toBe('Reply to Pförtner in German')
-    expect(q('.conversation-task').getAttribute('for')).toBe(q('.conversation-reply input').id)
+    expect(q('.conversation-task').getAttribute('for')).toBe(q('.conversation-reply textarea').id)
     expect(q('.conversation-bubble .conversation-replay').getAttribute('aria-label')).toBe('Replay line')
     const english = q('.conversation-english')
     expect(q('.conversation-line-english').hidden).toBe(true)
@@ -135,7 +135,7 @@ describe('renderConversation', () => {
     const task = 'You have a different edition. Ask whether that is figure 17.'
     render({ nodes: [{ ...anmelden, task }, ausweis, kbb] })
     expect(q('.conversation-task').textContent).toBe(task)
-    expect(q<HTMLInputElement>('.conversation-reply input').placeholder).toBe('Reply in German')
+    expect(q<HTMLTextAreaElement>('.conversation-reply textarea').placeholder).toBe('Reply in German')
   })
 
   it('counts replies in the header, out of the most still to come', () => {
@@ -201,7 +201,7 @@ describe('renderConversation', () => {
 
   it('takes a typed reply with suggestions off, and ignores an empty one', () => {
     render()
-    const input = q<HTMLInputElement>('.conversation-reply input')
+    const input = q<HTMLTextAreaElement>('.conversation-reply textarea')
     expect(input.getAttribute('autocomplete')).toBe('off')
     expect(input.spellcheck).toBe(false)
     expect(document.activeElement).toBe(input)
@@ -400,7 +400,7 @@ describe('renderConversation', () => {
     talk.dispatchEvent(new Event('pointerup'))
     await flush()
     await flush()
-    const input = q<HTMLInputElement>('.conversation-reply input')
+    const input = q<HTMLTextAreaElement>('.conversation-reply textarea')
     expect(input.value).toBe('Ich bin der neue Pianist')
     expect(document.activeElement).toBe(input)
     expect(q('.conversation-record-status').textContent).toBe('Check it, then Send.')
@@ -418,7 +418,7 @@ describe('renderConversation', () => {
   it('adds what was said to what is already typed', async () => {
     const recorder: Recorder = { start: async () => {}, stop: async () => new Blob(['a']) }
     render({ recorder, transcriber: transcriberOf('Pianist'), isOnline: () => true, speechNotice: seen })
-    const input = q<HTMLInputElement>('.conversation-reply input')
+    const input = q<HTMLTextAreaElement>('.conversation-reply textarea')
     input.value = 'Ich bin der neue '
     q('.conversation-record').click()
     await flush()
@@ -436,7 +436,7 @@ describe('renderConversation', () => {
     q('.conversation-record').click()
     await flush()
     await flush()
-    expect(q<HTMLInputElement>('.conversation-reply input').value).toBe('')
+    expect(q<HTMLTextAreaElement>('.conversation-reply textarea').value).toBe('')
     expect(q('.conversation-record-status').textContent).toContain("Couldn't make out the words")
     send()
     expect(q('.conversation-your-audio')).not.toBeNull()

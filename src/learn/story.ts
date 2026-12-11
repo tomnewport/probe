@@ -223,6 +223,8 @@ export function renderStoryLesson(container: HTMLElement, opts: StoryLessonOptio
       const question = story.questions[index]
       root.dataset.phase = 'question'
       root.dataset.question = String(index + 1)
+      root.dataset.reportCardId = `${story.id}#q${index + 1}`
+      root.dataset.reportPrompt = question.prompt
       const count = el('p', 'flashcards-progress activity-progress', `Question ${index + 1} of ${story.questions.length}`)
       setLessonProgress({ done: index, total: story.questions.length })
       questions.replaceChildren(count)
@@ -322,6 +324,8 @@ export function renderStoryLesson(container: HTMLElement, opts: StoryLessonOptio
   function finish() {
     root.dataset.phase = 'done'
     root.dataset.complete = 'true'
+    delete root.dataset.reportCardId
+    delete root.dataset.reportPrompt
     const done = el('p', 'flashcards-done', 'Story complete.')
     done.tabIndex = -1
     root.append(done)
