@@ -66,10 +66,10 @@ describe('feedback flow', () => {
     const report = flow.current()!
     expect(preview).toBe(`${report.title}\n\n${report.body}`)
     expect(preview).toContain('Abgang should be die Abgänge')
-    expect(preview).toContain('something odd')
-    expect(dialog.textContent).toContain('posted publicly on GitHub')
+    expect(dialog.querySelector('details')!.textContent).toContain('something odd')
+    expect(dialog.textContent).toContain('public when you submit it there')
     expect(dialog.textContent).toContain('needs a GitHub account')
-    press('Open GitHub to send')
+    press('Open GitHub draft')
     expect(open).toHaveBeenCalledWith(report.url)
     expect(new URL(report.url).searchParams.get('template')).toBe('feedback-language.md')
     expect(heading()).toBe('Finish on GitHub')
@@ -89,7 +89,7 @@ describe('feedback flow', () => {
     area.value = 'Crashes'
     area.dispatchEvent(new Event('input'))
     press('Next')
-    press('Open GitHub to send')
+    press('Open GitHub draft')
     expect(open).not.toHaveBeenCalled()
     expect(dialog.querySelector('[role=status]')!.textContent).toMatch(/offline.*kept/)
     expect(heading()).toBe('Check your feedback')
@@ -99,7 +99,7 @@ describe('feedback flow', () => {
     state.online = true
     button.click()
     expect(heading()).toBe('Check your feedback')
-    press('Open GitHub to send')
+    press('Open GitHub draft')
     expect(open).toHaveBeenCalledOnce()
     expect(decodeURIComponent(open.mock.calls[0][0])).toContain('Crashes')
   })
@@ -134,7 +134,8 @@ describe('feedback flow', () => {
     area.value = 'Not sure what Weiter does here'
     area.dispatchEvent(new Event('input'))
     press('Next')
-    expect(flow.current()!.body).toContain('- Text: `Weiter`\n- Selector: `#weiter`')
+    expect(flow.current()!.body).toContain('- Text: `Weiter`')
+    expect(flow.current()!.diagnostics.element).toEqual({ text: 'Weiter', selector: '#weiter' })
 
     // After the flow, taps work normally again.
     press('Cancel')

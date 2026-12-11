@@ -6,8 +6,8 @@
  *    before the app sees it, so picking a button doesn't press it), then confirms it;
  * 3. chooses what kind of feedback it is;
  * 4. writes it (it can't be empty);
- * 5. sees exactly what will be posted publicly, then opens GitHub's new-issue page with it
- *    filled in when possible. They can copy either field if GitHub opens without it.
+ * 5. reviews the text for a public GitHub issue, then opens a draft to submit there.
+ *    They can copy the complete description if the link carries less or opens blank.
  *    Offline, the learner can still copy the draft.
  *
  * The dialog itself says that sending feedback needs a free GitHub account.
@@ -47,6 +47,12 @@ export interface ReportFlow {
   start(): void
   /** The report as it would be sent now, once there is one to preview. */
   current(): BuiltReport | undefined
+}
+
+function prefillNotice(draft: BuiltReport): string | undefined {
+  if (draft.textShortened) return 'The GitHub draft starts with an excerpt. Copy the full description to include the rest.'
+  if (!draft.prefilledBody) return 'Copy the description and paste it into the GitHub draft.'
+  if (draft.prefilledBody !== draft.body) return 'The GitHub draft includes your feedback with fewer diagnostics. Copy the full description to include all diagnostics.'
 }
 
 export function mountReport(opts: ReportOptions): ReportFlow {
@@ -134,10 +140,14 @@ export function mountReport(opts: ReportOptions): ReportFlow {
       manualText.select()
     }
     dialog.append(
-      el('pre', { className: 'report-preview', tabIndex: 0, textContent: `${draft.title}\n\n${draft.body}` }),
+      el('pre', { className: 'report-preview', tabIndex: 0, textContent: `${draft.title}\n\n${draft.prefilledBody ?? draft.body}` }),
+      el('details', {}, el('summary', { textContent: 'Full diagnostics' }),
+        el('pre', { className: 'report-preview', tabIndex: 0, textContent: JSON.stringify(draft.diagnostics, null, 2) }),
+      ),
       el('div', { className: 'report-actions' },
         btn('Copy title', () => void copy('Title', draft.title)),
-        btn('Copy description', () => void copy('Description', draft.body)),
+        btn(draft.prefilledBody && draft.prefilledBody !== draft.body ? 'Copy full description' : 'Copy description',
+          () => void copy('Description', draft.body)),
       ),
       manual,
     )
@@ -225,14 +235,13 @@ export function mountReport(opts: ReportOptions): ReportFlow {
       })
       title.textContent = 'Check your feedback'
       const status = el('p', { className: 'report-error', role: 'status' })
-      dialog.append(el('p', { textContent: 'This will be posted publicly on GitHub, exactly as shown:' }))
-      if (!report.prefilled) {
-        dialog.append(el('p', { textContent: 'This draft is too long to fill in automatically. Copy the title and description into GitHub.' }))
-      }
+      dialog.append(el('p', { textContent: 'Review your draft before opening GitHub. The issue will be public when you submit it there.' }))
+      const notice = prefillNotice(report)
+      if (notice) dialog.append(el('p', { textContent: notice }))
       showDraft(report, status)
       dialog.append(el('p', { className: 'report-note', textContent: GITHUB_ACCOUNT_NOTE }), status)
       actions.append(
-        btn('Open GitHub to send', () => {
+        btn('Open GitHub draft', () => {
           if (!opts.isOnline()) {
             status.textContent = 'You’re offline. Your feedback is kept here: send it when you’re back online.'
             return
@@ -246,9 +255,9 @@ export function mountReport(opts: ReportOptions): ReportFlow {
     } else {
       title.textContent = 'Finish on GitHub'
       const status = el('p', { className: 'report-error', role: 'status' })
-      dialog.append(el('p', { textContent: report!.prefilled
-        ? 'If GitHub opened with a blank title or description, copy it below and paste it there. Submit the issue in GitHub to send your feedback.'
-        : 'Copy the title and description below, paste them into GitHub, then submit the issue.' }))
+      dialog.append(el('p', { textContent: 'Submit the issue on GitHub to send your feedback. If the title or description is blank, copy it here and paste it into the draft.' }))
+      const notice = prefillNotice(report!)
+      if (notice) dialog.append(el('p', { textContent: notice }))
       showDraft(report!, status)
       dialog.append(status)
       actions.append(btn('Close', () => {
