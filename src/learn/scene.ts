@@ -3,7 +3,9 @@
  * exercise it introduces. Each line appears in a full-width speech bubble whose tail points at
  * its speaker, and plays its clip (or browser speech). The bubble holds a speaker icon to hear
  * the line again and a small DE/EN switch to read it in English; the learner taps Next (or the
- * stage) to advance, or the small Skip at the top to skip the scene.
+ * stage) to advance, or the small Skip at the top to skip the scene. Lines already said stay
+ * above, like a chat, so the learner can scroll back through the conversation; when the
+ * current line is scrolled out of view, a round ↓ button brings it back.
  */
 import { speakerLabel, type Character } from '../content/cast'
 import type { CharacterImages } from '../content/characters'
@@ -70,7 +72,8 @@ export function renderScene(container: HTMLElement, opts: SceneOptions): ScenePl
 
   const root = el('section', 'scene')
   root.setAttribute('aria-label', 'Scene')
-  if (!(opts.reducedMotion ?? prefersReducedMotion())) root.classList.add('scene-animate')
+  const reduced = opts.reducedMotion ?? prefersReducedMotion()
+  if (!reduced) root.classList.add('scene-animate')
 
   // One column per character, with their pose. The line's bubble spans the stage above them,
   // its tail pointing at the speaker's column.
@@ -85,6 +88,10 @@ export function renderScene(container: HTMLElement, opts: SceneOptions): ScenePl
     stage.append(column)
   }
   const slot = el('div', 'scene-bubble-slot')
+  // The lines already said, oldest first.
+  const log = el('ol', 'scene-log')
+  log.setAttribute('aria-label', 'Earlier lines')
+  log.hidden = true
 
   // Lines are announced through a live region, since the bubble changes speaker.
   const announcer = el('p', 'visually-hidden scene-announcer')
@@ -103,7 +110,14 @@ export function renderScene(container: HTMLElement, opts: SceneOptions): ScenePl
   // Next stays on screen (CSS keeps it above the phone tab bar).
   const footer = el('div', 'scene-footer')
   footer.append(next)
-  root.append(top, slot, stage, footer, announcer)
+  // Back to the line being said, shown while it's scrolled out of view.
+  const latest = button('scene-latest', '')
+  latest.setAttribute('aria-label', 'Back to the latest line')
+  latest.title = 'Back to the latest line'
+  latest.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M5 12l7 7 7-7" /></svg>'
+  latest.hidden = true
+  footer.prepend(latest)
+  root.append(top, log, slot, stage, footer, announcer)
   container.append(root)
 
   let index = -1
@@ -160,7 +174,20 @@ export function renderScene(container: HTMLElement, opts: SceneOptions): ScenePl
     const head = el('div', 'scene-bubble-head')
     head.append(name, languages, replay)
     bubble.append(head, german, english)
+    // The line before this one joins the log above.
+    if (i > 0) {
+      const before = scene.lines[i - 1]
+      const past = el('li', 'scene-past')
+      past.dataset.side = scene.characters.findIndex((c) => c.characterId === before.characterId) > 0 ? 'right' : 'left'
+      const said = el('p', 'scene-past-line', before.de)
+      said.lang = 'de'
+      past.append(el('p', 'scene-past-speaker', speakerLabel(cast, { characterId: before.characterId }) || before.characterId), said)
+      log.append(past)
+      log.hidden = false
+    }
+    bubble.classList.add('scene-bubble-current')
     slot.replaceChildren(bubble)
+    if (i > 0) slot.scrollIntoView?.({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
     progress.textContent = `Line ${i + 1} of ${scene.lines.length}`
     next.textContent = i === scene.lines.length - 1 ? 'Continue' : 'Next'
     const announcement = `${label}: ${line.de}`
@@ -181,6 +208,7 @@ export function renderScene(container: HTMLElement, opts: SceneOptions): ScenePl
   const end = (how: SceneEnd) => {
     if (ended) return
     ended = true
+    watch?.disconnect()
     stopLine()
     root.remove()
     resolveDone(how)
@@ -196,6 +224,19 @@ export function renderScene(container: HTMLElement, opts: SceneOptions): ScenePl
   skip.addEventListener('click', () => end('skipped'))
   replay.addEventListener('click', () => void play(scene.lines[index]))
   // Tapping the stage (but not a button in it, such as Show English) also advances.
+  latest.addEventListener('click', () => {
+    slot.scrollIntoView?.({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })
+    next.focus({ preventScroll: true })
+  })
+  // The ↓ button shows while the current line is out of view (not where the browser can't tell).
+  const Observer = doc.defaultView?.IntersectionObserver
+  let watch: IntersectionObserver | undefined
+  if (Observer) {
+    watch = new Observer((entries) => {
+      for (const entry of entries) latest.hidden = entry.isIntersecting || ended
+    })
+    watch.observe(slot)
+  }
   stage.addEventListener('click', (e) => {
     if (!(e.target as Element).closest('button')) advance()
   })

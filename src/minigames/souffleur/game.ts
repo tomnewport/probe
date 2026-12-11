@@ -10,6 +10,7 @@ import { poseImagePath } from '../../content/characters'
 import type { Progress } from '../../learner/repository'
 import type { Minigame, MinigameContext, MinigameSession } from '../minigame'
 import { planRound, type GappedLine } from './lines'
+import { setLessonProgress } from '../../shell/lesson'
 
 /** Never change once published: it is the route `#/speed/souffleur`. */
 export const SOUFFLEUR_ID = 'souffleur'
@@ -132,7 +133,7 @@ function startRound(ctx: MinigameContext, options: SouffleurOptions): MinigameSe
   ctx.root.replaceChildren(loading)
 
   const play = (lines: GappedLine[]) => {
-    const count = el('p', 'souffleur-count')
+    const count = el('p', 'souffleur-count activity-progress')
     const lineEl = el('p', 'souffleur-line')
     lineEl.lang = 'de'
     lineEl.id = `souffleur-line-${++lineIds}`
@@ -175,6 +176,7 @@ function startRound(ctx: MinigameContext, options: SouffleurOptions): MinigameSe
       const line = lines[index]
       setPose('neutral')
       count.textContent = `Line ${index + 1} of ${lines.length}`
+      setLessonProgress({ done: index, total: lines.length })
       showLine(line)
       cue.textContent = line.cue
       actions.replaceChildren()

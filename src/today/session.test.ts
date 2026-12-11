@@ -1,13 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
-  ACTIVE_GAP_MS,
-  activeMinutes,
   emptyLog,
   logSessionStep,
   parseLog,
   planSession,
   readSessionLog,
-  sessionSegments,
   sessionSplit,
   SESSION_LOG_SETTING,
   type SessionInputs,
@@ -32,28 +29,13 @@ const inputs = (over: Partial<SessionInputs> = {}): SessionInputs => ({
   lessonsToday: 0,
   reviewsDue: 0,
   log: emptyLog(NOON),
-  minutesDone: 0,
-  minutesTarget: 30,
+  dailyMinutes: 30,
   drills,
   games,
   now: NOON,
   ...over,
 })
 const kinds = (over: Partial<SessionInputs> = {}, count = 3) => planSession(inputs({ ...over, count })).steps.map((s) => `${s.kind}:${s.title}`)
-
-describe('activeMinutes', () => {
-  it('counts the time between answers, but not breaks', () => {
-    expect(activeMinutes([])).toBe(0)
-    // Ten answers 30 s apart: 4.5 minutes between them, plus the first answer's 20 s.
-    const run = Array.from({ length: 10 }, (_, i) => ({ at: NOON + i * 30_000, responseMs: 20_000 }))
-    expect(activeMinutes(run)).toBe(4)
-    // A two-hour break between two runs adds nothing but the next run's first answer.
-    const later = run.map((a) => ({ ...a, at: a.at + 2 * 60 * MIN }))
-    expect(activeMinutes([...later, ...run])).toBe(9)
-    // Gaps and first answers are capped.
-    expect(activeMinutes([{ at: NOON, responseMs: 10 * MIN }, { at: NOON + ACTIVE_GAP_MS, responseMs: 1 }])).toBe(2)
-  })
-})
 
 describe('session log', () => {
   it('reads today’s counts and starts afresh on another day or a bad value', () => {
@@ -98,58 +80,44 @@ describe('planSession', () => {
   it('warms up with the reviews due, and brings them back after every few blocks if due again', () => {
     expect(kinds({ reviewsDue: 25 }, 2)).toEqual(['reviews:Reviews', 'lesson:One'])
     const warm = planSession(inputs({ reviewsDue: 25 })).steps[0]
-    expect(warm).toMatchObject({ detail: 'Warm-up · 20 cards', minutes: 7, href: '#/reviews' })
+    expect(warm).toMatchObject({ detail: 'Warm-up · 20 cards', href: '#/reviews' })
     // Already warmed up: due reviews wait until four more blocks are done.
     const log = { ...emptyLog(NOON), reviews: 1, speed: 1 }
     expect(kinds({ reviewsDue: 5, log, lessonsToday: 1 }, 1)).toEqual(['lesson:One'])
     expect(kinds({ reviewsDue: 5, log: { ...log, speed: 2 }, lessonsToday: 2 }, 1)).toEqual(['reviews:Reviews'])
   })
 
-  it('offers today’s video and a bonus game once the minutes are done, then more practice', () => {
-    expect(kinds({ minutesDone: 30 }, 4)).toEqual(['video:Today’s video', 'bonus:Souffleur', 'lesson:One', 'speed:Listening drill'])
-    const done = { ...emptyLog(NOON), video: 1, bonus: 1 }
-    expect(kinds({ minutesDone: 40, log: done }, 1)).toEqual(['lesson:One'])
-    // The steps ahead count their own minutes: with 26 done, a lesson reaches 30, then the bonuses.
-    expect(kinds({ minutesDone: 26 }, 3)).toEqual(['lesson:One', 'video:Today’s video', 'bonus:Souffleur'])
-    expect(planSession(inputs({ minutesDone: 26 })).reached).toBe(false)
+  it('counts the day in activities: its lessons and drills, and a warm-up if reviews are due', () => {
+    // 30 minutes a day is four lessons and four drills.
+    expect(planSession(inputs())).toMatchObject({ done: 0, target: 8, reached: false })
+    expect(planSession(inputs({ reviewsDue: 3 }))).toMatchObject({ done: 0, target: 9 })
+    const log = { ...emptyLog(NOON), speed: 2, reviews: 1 }
+    expect(planSession(inputs({ lessonsToday: 3, log }))).toMatchObject({ done: 6, target: 9, reached: false })
+    expect(planSession(inputs({ dailyMinutes: 15, lessonsToday: 2, log }))).toMatchObject({ done: 5, target: 5, reached: true })
+  })
+
+  it('offers today’s video and a bonus game once the day’s activities are done, then more practice', () => {
+    const full = { ...emptyLog(NOON), speed: 4 }
+    expect(kinds({ lessonsToday: 4, log: full }, 4)).toEqual(['video:Today’s video', 'bonus:Souffleur', 'lesson:One', 'speed:Listening drill'])
+    expect(kinds({ lessonsToday: 4, log: { ...full, video: 1, bonus: 1 } }, 1)).toEqual(['lesson:One'])
+    // The steps ahead count too: with 7 of 8 done, a drill completes the day, then the bonuses.
+    expect(kinds({ lessonsToday: 4, log: { ...full, speed: 3 } }, 3)).toEqual(['speed:Find the place', 'video:Today’s video', 'bonus:Souffleur'])
+    expect(planSession(inputs({ lessonsToday: 4, log: { ...full, speed: 3 } })).reached).toBe(false)
   })
 
   it('rotates the bonus game by the date', () => {
-    expect(kinds({ minutesDone: 30, now: NOON + DAY, log: { ...emptyLog(NOON + DAY), video: 1 } }, 1)).toEqual(['bonus:Dispo-Uhr'])
+    const log = { ...emptyLog(NOON + DAY), speed: 4, video: 1 }
+    expect(kinds({ lessonsToday: 4, now: NOON + DAY, log }, 1)).toEqual(['bonus:Dispo-Uhr'])
   })
 
   it('plays drills only once the course is done, and lessons only without drills', () => {
     expect(kinds({ lessonQueue: [] }, 3)).toEqual(['speed:Listening drill', 'speed:Find the place', 'speed:Listening drill'])
     expect(kinds({ drills: [] }, 3)).toEqual(['lesson:One', 'lesson:Two', 'lesson:Three'])
-    expect(planSession(inputs({ drills: [], lessonQueue: [], games: [], minutesDone: 0 })).steps).toEqual([])
+    expect(planSession(inputs({ drills: [], lessonQueue: [], games: [] })).steps).toEqual([])
   })
 
   it('sizes a day to pairs of lessons and drills', () => {
     expect([15, 30, 45, 60].map((m) => sessionSplit(m).lessons)).toEqual([2, 4, 6, 8])
     expect(sessionSplit(5)).toEqual({ lessons: 1, drills: 1 })
-  })
-})
-
-describe('sessionSegments', () => {
-  const state = (segments: ReturnType<typeof sessionSegments>) => segments.map((s) => `${s.label}:${s.state}`)
-
-  it('shows the four parts, marking what is done today and the part on screen', () => {
-    const log = { ...emptyLog(NOON), reviews: 1 }
-    expect(state(sessionSegments({ log, lessonsToday: 0, reviewsDue: 3 }, 'lesson'))).toEqual([
-      'Warm-up:done',
-      'Lesson:now',
-      'Speed:todo',
-      'Bonus:todo',
-    ])
-    expect(state(sessionSegments({ log: { ...emptyLog(NOON), speed: 1, video: 1 }, lessonsToday: 2, reviewsDue: 4 }, 'warm-up'))).toEqual([
-      'Warm-up:now',
-      'Lesson:done',
-      'Speed:done',
-      'Bonus:done',
-    ])
-  })
-
-  it('counts the warm-up as done when nothing is due', () => {
-    expect(state(sessionSegments({ log: emptyLog(NOON), lessonsToday: 0, reviewsDue: 0 }, null))[0]).toBe('Warm-up:done')
   })
 })

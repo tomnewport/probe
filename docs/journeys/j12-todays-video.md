@@ -2,7 +2,7 @@
 
 **Learner:** a singer who has just installed Probe (a fresh profile), on a phone. Default settings.
 
-**Promise being tested:** a cast video is part of the day's practice, not a minigame to find. The session offers one square video a day as a bonus step once the day's minutes are done, and the Videos screen (in the header's ⋯ menu) shows it on top, played in its card with two timed listening questions; getting both right likes it, and liked videos can be rewatched any time, offline too. The next day brings a different video.
+**Promise being tested:** a cast video is part of the day's practice, not a minigame to find. The session offers one square video a day as a bonus step once the day's activities are done, and the Videos screen (in the header's ⋯ menu) shows it on top, played in its card with two timed listening questions; getting both right likes it, and liked videos can be rewatched any time, offline too. The next day brings a different video.
 
 **Test:** [`e2e/j12-todays-video.spec.ts`](../../e2e/j12-todays-video.spec.ts). Runs at 390×844 and 1280×800. The clock is fixed on a day whose pick, for a fresh profile, is the pilot post by @nico (found with the app's own date-seeded pick), then moved on a day. Answers come from the authored key in [`docs/feed/posts-001-020.json`](../feed/posts-001-020.json). It replaces the old video feed minigame test.
 

@@ -15,7 +15,6 @@ export interface SessionViewOptions {
   id?: string
 }
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 const kindLabel: Record<SessionStep['kind'], string> = {
   reviews: 'Reviews',
@@ -29,14 +28,13 @@ const kindLabel: Record<SessionStep['kind'], string> = {
 export const continueName = (step: SessionStep) =>
   `Continue: ${step.title}, ${step.detail.charAt(0).toLowerCase()}${step.detail.slice(1)}`
 
-/** The minutes as text, e.g. "12 of 30 min today". */
-export const minutesText = (plan: Pick<SessionPlan, 'minutesDone' | 'minutesTarget'>) =>
-  `${plan.minutesDone} of ${plan.minutesTarget} min today`
+/** The day's count as text, with no noun: "3 of 8 today". */
+export const countText = (plan: Pick<SessionPlan, 'done' | 'target'>) => `${plan.done} of ${plan.target} today`
 
-/** What's left, e.g. "18 minutes to go" or "Today’s minutes are done". */
-export function statusText(plan: Pick<SessionPlan, 'minutesDone' | 'minutesTarget' | 'reached'>): string {
-  if (plan.reached) return 'Today’s minutes are done. Keep going if you like.'
-  return `${plural(plan.minutesTarget - plan.minutesDone, 'minute', 'minutes')} to go`
+/** What's left, e.g. "5 to go" or "Done for today". */
+export function statusText(plan: Pick<SessionPlan, 'done' | 'target' | 'reached'>): string {
+  if (plan.reached) return 'Done for today. Keep going if you like.'
+  return `${plan.target - plan.done} to go`
 }
 
 export function sessionView(doc: Document, plan: SessionPlan, { level = 2, full = false, id = 'session' }: SessionViewOptions = {}): HTMLElement {
@@ -52,17 +50,17 @@ export function sessionView(doc: Document, plan: SessionPlan, { level = 2, full 
   section.setAttribute('aria-labelledby', title.id)
   section.dataset.reached = String(plan.reached)
 
-  const share = plan.minutesTarget > 0 ? Math.min(1, plan.minutesDone / plan.minutesTarget) : 1
+  const share = plan.target > 0 ? Math.min(1, plan.done / plan.target) : 1
   const meter = el('div', undefined, 'session-ring')
   // The figures are in the text beside it; the ring is decoration.
   meter.setAttribute('aria-hidden', 'true')
   const pct = `${Math.round(share * 100)}%`
   meter.style.background = `conic-gradient(var(--wine) 0 ${pct}, var(--track) ${pct} 100%)`
   const figure = el('div', undefined, 'session-ring-inner')
-  figure.append(el('b', String(plan.minutesDone)), el('span', `of ${plan.minutesTarget} min`))
+  figure.append(el('b', String(plan.done)), el('span', `of ${plan.target}`))
   meter.append(figure)
 
-  const minutes = el('p', minutesText(plan), 'session-minutes')
+  const minutes = el('p', countText(plan), 'session-minutes')
   const status = el('p', statusText(plan), 'session-status')
   section.append(title, meter, minutes, status)
 
@@ -87,7 +85,7 @@ export function sessionView(doc: Document, plan: SessionPlan, { level = 2, full 
     li.append(
       el('span', kindLabel[step.kind], 'session-step-kind'),
       el('span', step.title, 'session-step-title'),
-      el('span', `${step.detail} · ${step.minutes} min`, 'session-step-detail'),
+      el('span', step.detail, 'session-step-detail'),
     )
     list.append(li)
   }

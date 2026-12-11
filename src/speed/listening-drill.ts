@@ -12,6 +12,7 @@ import { germanForm } from '../learn/flashcards'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from '../learn/first-exposure'
 import { normaliseAnswer } from '../learn/grading'
 import { sharesVocabAnswer, vocabAnswers } from '../learn/vocab-answers'
+import { setLessonProgress } from '../shell/lesson'
 
 /** Options shown for each phrase, including the answer. */
 export const LISTENING_OPTIONS = 4
@@ -198,7 +199,7 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
   }
 
   const root = el('div', 'listening-drill')
-  const progress = el('p', 'listening-drill-progress')
+  const progress = el('p', 'listening-drill-progress activity-progress')
   const statsLine = el('p', 'listening-drill-stats')
   const streakEl = el('span', 'listening-drill-streak')
   const averageEl = el('span', 'listening-drill-average')
@@ -230,6 +231,7 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
     const question = questions[index]
     if (!question) {
       progress.textContent = `${questions.length} of ${questions.length} phrases`
+      setLessonProgress({ done: questions.length, total: questions.length })
       const s = drillStats(answers)
       root.dataset.complete = 'true'
       const done = el(
@@ -244,6 +246,7 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
       return
     }
     progress.textContent = `Phrase ${index + 1} of ${questions.length}`
+    setLessonProgress({ done: index, total: questions.length })
     card.replaceChildren()
 
     const asked = index

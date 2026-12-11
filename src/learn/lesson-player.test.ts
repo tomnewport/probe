@@ -22,6 +22,8 @@ import {
 } from './lesson-player'
 import type { PlayAudio } from './first-exposure'
 import { deEnAnswers } from './vocab-answers'
+import { dayNumber } from '../today/goals'
+import { SESSION_LOG_SETTING } from '../today/session'
 
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
 const lessonById = (id: string) => bundle.lessons.find((l) => l.id === id)!
@@ -255,7 +257,7 @@ describe('playLesson', () => {
     expect(document.activeElement).toBe(heading)
     expect(onComplete).toHaveBeenCalledWith(heading)
     expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('5 of 6')
-    expect(root.querySelector('.checkpoint .session-minutes')?.textContent).toMatch(/^\d+ of 30 min today$/)
+    expect(root.querySelector('.checkpoint .session-minutes')?.textContent).toBe('1 of 8 today')
     // One way on: the session's Continue button.
     expect([...root.querySelectorAll('.checkpoint a')].map((a) => a.className)).toEqual(['session-continue'])
     expect(rewards.chord).toHaveBeenCalledOnce()
@@ -712,12 +714,10 @@ describe('playLesson', () => {
       ),
     })
     const reaction = () => root.querySelector<HTMLElement>('.character-reaction')
-    /** Daily minutes of 5, and five minutes of answers earlier today. */
-    const reachMinutes = async () => {
+    /** Daily minutes of 5 (one lesson and one drill), and the drill done earlier today. */
+    const reachGoal = async () => {
       await repo.setSetting('dailyMinutes', 5)
-      for (let i = 0; i < 16; i++) {
-        await repo.addAttempt({ itemId: 'x', exerciseType: 'x', correct: true, responseMs: 20_000, at: NOW - 3_600_000 + i * 20_000 })
-      }
+      await repo.setSetting(SESSION_LOG_SETTING, JSON.stringify({ day: dayNumber(NOW), speed: 1, reviews: 0, bonus: 0, video: 0 }))
     }
     const start = async (opts: { reactionsOn?: () => boolean; media?: ReturnType<typeof fakeMedia>; reducedMotion?: boolean; content?: LessonContent } = {}) => {
       const content = opts.content ?? vocabContent()
@@ -809,8 +809,8 @@ describe('playLesson', () => {
       expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
     })
 
-    it('plays the signature at the checkpoint once a day, when the day’s minutes are done', async () => {
-      await reachMinutes()
+    it('plays the signature at the checkpoint once a day, when the day’s activities are done', async () => {
+      await reachGoal()
       const content = oneLessonContent()
       const first = await start({ content })
       while (root.querySelector('input, .multiple-choice-option')) answerVocab(true)
@@ -829,8 +829,8 @@ describe('playLesson', () => {
       expect(root.querySelector('.character-reaction[data-intent="signature"]')).toBeNull()
     })
 
-    it('plays the signature when the day’s minutes are done after a story lesson, with no reactions during the story', async () => {
-      await reachMinutes()
+    it('plays the signature when the day’s activities are done after a story lesson, with no reactions during the story', async () => {
+      await reachGoal()
       const content: LessonContent = {
         ...vocabContent(),
         tracks: [{ id: 't', title: 'Track', lessonIds: ['t.story'] }],

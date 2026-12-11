@@ -8,6 +8,7 @@ import { addToReview, type DeckRepository } from '../../phrasebook/deck'
 import { germanForm } from '../../learn/german-form'
 import type { Minigame, MinigameContext, MinigameRepository, MinigameSession } from '../minigame'
 import { ARTICLES, pickRoundNouns, timeLimit, type Article, type Noun } from './nouns'
+import { setLessonProgress } from '../../shell/lesson'
 
 /** Never change once published: it is the route `#/speed/der-die-das`. */
 export const DER_DIE_DAS_ID = 'der-die-das'
@@ -74,7 +75,7 @@ function startRound(ctx: MinigameContext, options: DerDieDasOptions): MinigameSe
     return node
   }
 
-  const count = el('p', 'garderobe-count')
+  const count = el('p', 'garderobe-count activity-progress')
   const stage = el('div', 'garderobe-stage')
   const card = el('div', 'garderobe-card')
   const word = el('span', 'garderobe-word')
@@ -136,6 +137,7 @@ function startRound(ctx: MinigameContext, options: DerDieDasOptions): MinigameSe
     started = now()
     over = false
     count.textContent = `Noun ${index + 1} of ${nouns.length}`
+    setLessonProgress({ done: index, total: nouns.length })
     word.textContent = current.de
     delete card.dataset.outcome
     for (const b of roomButtons.values()) {

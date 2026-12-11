@@ -16,6 +16,7 @@ import type { VariationCard } from './pattern-variation'
 import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
 import { normaliseAnswer } from './grading'
 import { deEnAnswers, sharesVocabAnswer, uniqueAnswers, vocabAnswers } from './vocab-answers'
+import { setLessonProgress } from '../shell/lesson'
 
 export type Direction = 'de-en' | 'en-de'
 
@@ -330,12 +331,14 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     const unit = allVocab ? (total === 1 ? 'word' : 'words') : total === 1 ? 'item' : 'items'
     return `${done} of ${total} ${unit}`
   }
+  const reportProgress = () =>
+    setLessonProgress({ done: allItems.size - new Set(queue.remaining.map((c) => c.itemId)).size, total: allItems.size })
 
   const root = document.createElement('div')
   root.className = 'flashcards'
 
   const progress = document.createElement('p')
-  progress.className = 'flashcards-progress'
+  progress.className = 'flashcards-progress activity-progress'
 
   const card = document.createElement('div')
   card.className = 'flashcards-card'
@@ -386,6 +389,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
   function show() {
     const current = queue.current
     progress.textContent = progressText()
+    reportProgress()
     if (!current) {
       root.dataset.complete = 'true'
       const done = document.createElement('p')

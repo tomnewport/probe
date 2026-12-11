@@ -36,7 +36,7 @@ describe('renderScene', () => {
   const q = <T extends Element = HTMLElement>(s: string) => container.querySelector<T & Element>(s) as T
   const buttonNamed = (name: string) =>
     [...container.querySelectorAll<HTMLButtonElement>('button')].find((b) => (b.getAttribute('aria-label') ?? b.textContent) === name)!
-  const speaking = () => q<HTMLElement>('.scene-bubble')?.dataset.speaker
+  const speaking = () => q<HTMLElement>('.scene-bubble-current')?.dataset.speaker
 
   it('shows each character’s pose image with alt text, and the current line in a bubble next to its speaker', () => {
     renderScene(container, { scene, cast, base: '/probe/', playLine: vi.fn<PlayAudio>(), reducedMotion: true })
@@ -116,6 +116,58 @@ describe('renderScene', () => {
     buttonNamed('Next').click()
     expect(q('.scene-english').hidden).toBe(true)
     expect(buttonNamed('DE').getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('keeps the lines already said above, like a chat, to scroll back through', () => {
+    renderScene(container, { scene, cast, playLine: vi.fn<PlayAudio>(), reducedMotion: true })
+    const log = q('.scene-log')
+    expect(log.hidden).toBe(true)
+    buttonNamed('Next').click()
+    buttonNamed('Next').click()
+    expect(log.hidden).toBe(false)
+    expect(log.getAttribute('aria-label')).toBe('Earlier lines')
+    const past = [...log.querySelectorAll<HTMLElement>('.scene-past')]
+    expect(past.map((li) => [li.dataset.side, li.querySelector('.scene-past-speaker')!.textContent, li.querySelector('.scene-past-line')!.textContent])).toEqual([
+      ['left', 'Karl · Pförtner', 'Guten Morgen!'],
+      ['right', 'Mira · Soprano', 'Ich bin neu hier.'],
+    ])
+    expect(log.querySelector<HTMLElement>('.scene-past-line')!.lang).toBe('de')
+    // The current line is the only full bubble.
+    expect(container.querySelectorAll('.scene-bubble')).toHaveLength(1)
+    expect(q('.scene-bubble-current .scene-line').textContent).toBe('Willkommen!')
+  })
+
+  it('offers ↓ back to the latest line while it is scrolled out of view', () => {
+    let callback: (entries: { isIntersecting: boolean }[]) => void = () => {}
+    const observe = vi.fn()
+    const disconnect = vi.fn()
+    class FakeObserver {
+      constructor(cb: typeof callback) {
+        callback = cb
+      }
+      observe = observe
+      disconnect = disconnect
+    }
+    vi.stubGlobal('IntersectionObserver', FakeObserver)
+    try {
+      const player = renderScene(container, { scene, cast, playLine: vi.fn<PlayAudio>(), reducedMotion: true })
+      const latest = buttonNamed('Back to the latest line')
+      expect(observe).toHaveBeenCalledWith(q('.scene-bubble-slot'))
+      expect(latest.hidden).toBe(true)
+      callback([{ isIntersecting: false }])
+      expect(latest.hidden).toBe(false)
+      const scroll = vi.fn()
+      q('.scene-bubble-slot').scrollIntoView = scroll
+      latest.click()
+      expect(scroll).toHaveBeenCalled()
+      expect(document.activeElement).toBe(buttonNamed('Next'))
+      callback([{ isIntersecting: true }])
+      expect(latest.hidden).toBe(true)
+      player.dispose()
+      expect(disconnect).toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('advances on Next or a tap on the stage, and ends after the last line', async () => {

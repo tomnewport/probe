@@ -11,7 +11,7 @@
 | # | The learner… | …and sees | Delivered by |
 | --- | --- | --- | --- |
 | 1 | Opens the app for the first time and opens Course | The 5-day plan (folded under "5-day plan"): Today, Tomorrow and the next three days by date, and no further. Lessons days (the first lessons in course order) alternate with listening days | #84, #21 ✅ |
-| 2 | Finishes the first lesson and looks at the plan again | Today's row says what was done so far and plans what's left of the day's minutes, starting at the next lesson | #84 |
+| 2 | Finishes the first lesson and looks at the plan again | Today's row says what was done so far and plans what's left of the day, starting at the next lesson | #84 |
 | 3 | Comes back the next day | Yesterday is shown as a retro of what was done, and the plan still runs from today to five days ahead | #84 |
 | 4 | Skips three days, then comes back | The practised day keeps its retro; the skipped days aren't shown. The plan picks up at the next lesson, with nothing marked missed or behind | #84 |
 | 5 | Loses signal and reopens the app | The plan still loads from the cache | #84 |
