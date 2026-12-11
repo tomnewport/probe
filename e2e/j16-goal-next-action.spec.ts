@@ -74,7 +74,9 @@ test('J16 #175: reviews are due; the session warms up with them, then moves on',
   await go.focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#\/reviews$/)
-  await expect(page.getByRole('main').getByText('3 cards to review.')).toBeVisible()
+  // One title and one count: the header's "1 of 3" stands in for the screen's own count.
+  await expect(page.getByRole('banner').getByRole('progressbar', { name: 'Progress' })).toHaveAttribute('aria-valuetext', '1 of 3')
+  await expect(page.getByRole('main').getByText('3 cards to review.')).toBeHidden()
 
   // The reviews cleared (as a finished warm-up would): back on Today, Continue moves on to a drill.
   await seed(page, { clearReviews: true, log: { reviews: 1 } })

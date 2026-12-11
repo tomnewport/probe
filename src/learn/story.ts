@@ -9,6 +9,7 @@ import { MODEL_ANSWERS, type Story, type StoryQuestion, type VocabItem } from '.
 import { SELF_GRADES, type PlayPrompt, type SelfGrade } from './conversation'
 import { ordinalMatcher } from './ordinal'
 import { renderTypedAnswer, type TypedAnswerResult } from './typed-answer'
+import { setLessonProgress } from '../shell/lesson'
 
 /** One answer to a story question. `index` is the question's position in the story, from 0. */
 export type StoryAnswer =
@@ -222,7 +223,8 @@ export function renderStoryLesson(container: HTMLElement, opts: StoryLessonOptio
       const question = story.questions[index]
       root.dataset.phase = 'question'
       root.dataset.question = String(index + 1)
-      const count = el('p', 'flashcards-progress', `Question ${index + 1} of ${story.questions.length}`)
+      const count = el('p', 'flashcards-progress activity-progress', `Question ${index + 1} of ${story.questions.length}`)
+      setLessonProgress({ done: index, total: story.questions.length })
       questions.replaceChildren(count)
       const next = () => {
         if (index + 1 < story.questions.length) {

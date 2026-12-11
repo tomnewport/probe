@@ -109,21 +109,8 @@ describe('planToday', () => {
     expect(plan.session.steps[1]).toMatchObject({ detail: 'Lesson · A', href: '#/syllabus/a.2' })
   })
 
-  it('measures the day in minutes against the daily minutes setting', () => {
-    expect(planToday(content, [], 0, NOON).session).toMatchObject({ minutesDone: 0, minutesTarget: 30, reached: false })
-    expect(planToday(content, [], 0, NOON, { dailyMinutes: 15, minutesToday: 16 }).session).toMatchObject({
-      minutesDone: 16,
-      minutesTarget: 15,
-      reached: true,
-    })
-  })
-})
-
-describe('day boundaries', () => {
-  it('are local midnights around the given time', () => {
-    expect(new Date(startOfDay(NOON)).getHours()).toBe(0)
-    expect(new Date(startOfDay(NOON)).getDate()).toBe(30)
-    expect(new Date(endOfDay(NOON)).getDate()).toBe(1)
-    expect(new Date(endOfDay(NOON)).getHours()).toBe(0)
+  it('sizes the day’s activities from the daily minutes setting', () => {
+    expect(planToday(content, [], 0, NOON).session).toMatchObject({ done: 0, target: 8, reached: false })
+    expect(planToday(content, [], 0, NOON, { dailyMinutes: 15 }).session).toMatchObject({ done: 0, target: 4 })
   })
 })

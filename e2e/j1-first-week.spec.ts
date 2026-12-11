@@ -42,7 +42,7 @@ test.afterEach(() => {
   expect(errors, 'console errors').toEqual([])
 })
 
-test('1. First open: Today shows the day’s minutes and one Continue button for the first lesson', async () => {
+test('1. First open: Today shows the day’s count and one Continue button for the first lesson', async () => {
   await page.goto('./')
   // Let the service worker take control now, as it would after a first visit, so step 7 can go offline.
   await page.evaluate(() => navigator.serviceWorker.ready)
@@ -50,8 +50,9 @@ test('1. First open: Today shows the day’s minutes and one Continue button for
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
 
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
-  await expect(session().getByText('0 of 30 min today')).toBeAttached()
-  await expect(session().getByText('30 minutes to go')).toBeVisible()
+  // 30 minutes a day: four lessons and four Speed drills, counted with no noun.
+  await expect(session().getByText('0 of 8 today')).toBeAttached()
+  await expect(session().getByText('8 to go')).toBeVisible()
   // One button, on the first screen, and nothing else to choose from.
   await expect(go()).toHaveText('Continue')
   await expect(go()).toHaveAccessibleName(/^Continue: At the stage door, lesson/)
@@ -104,6 +105,16 @@ test('2. #133 #110 Continue opens the lesson: a short scene, then its exercises'
   await expect(scene).toHaveCount(0)
 
   await expect(main().getByRole('group', { name: 'Choose the English' })).toBeVisible()
+  // In a session: no tab bar; the header has ✕, the ⋯ menu, and the lesson's progress, "1 of 10"
+  // with a segment per word (the current one marked).
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden()
+  await expect(page.getByRole('link', { name: 'Leave session' })).toBeVisible()
+  await expect(page.getByRole('banner').getByLabel('More')).toBeVisible()
+  const progress = page.getByRole('banner').getByRole('progressbar', { name: 'Progress' })
+  await expect(progress).toHaveAttribute('aria-valuetext', '1 of 10')
+  await expect(page.getByRole('banner').getByText('1 of 10', { exact: true })).toBeVisible()
+  await expect(progress.locator('.session-progress-segment')).toHaveCount(10)
+  await expect(progress.locator('.session-progress-now')).toHaveCount(1)
 })
 
 test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, with a character reward', async ({}, testInfo) => {
@@ -152,7 +163,7 @@ test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, w
   expect(box.width / box.height).toBeCloseTo(16 / 9, 1)
   // Today's session, with Continue for its next step: a Speed drill after a lesson.
   const practice = checkpoint.getByRole('region', { name: 'Today’s practice' })
-  await expect(practice.getByText(/^\d+ of 30 min today$/)).toBeVisible()
+  await expect(practice.getByText('1 of 8 today', { exact: true })).toBeVisible()
   await expect(practice.getByRole('link', { name: /^Continue: Listening drill/ })).toBeVisible()
   await expect(checkpoint.locator('.checkpoint').getByRole('link')).toHaveCount(1)
 })
@@ -195,20 +206,14 @@ test('6. #133 The next lesson starts from Continue, and Today and the Course cou
   await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.gespraech$/)
   await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
 
-  // In a session: the tab bar gives way to ✕, the day's minutes and four segments, with the
-  // lesson as the current one. The ⋯ menu stays.
+  // In a session the tab bar is hidden; ✕ leaves for Today.
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden()
-  await expect(page.getByText(/^Session · \d+ of 30 min$/)).toBeVisible()
-  const segments = page.getByRole('list', { name: 'Today’s session' }).getByRole('listitem')
-  await expect(segments).toHaveText(['Warm-up: done', 'Lesson: now', 'Speed: done', 'Bonus: to do'])
-  await expect(page.getByRole('banner').getByLabel('More')).toBeVisible()
   await page.getByRole('link', { name: 'Leave session' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
   await expect(nav('Today')).toBeVisible()
   await expect(go()).toHaveAccessibleName(/^Continue: Signing in/)
-  // The clock is fixed, so answers take no time and the minutes stay at 0 here; activeMinutes'
-  // unit tests cover the count.
-  await expect(session().getByText(/^\d+ of 30 min today$/)).toBeAttached()
+  // A lesson and a drill done today.
+  await expect(session().getByText('2 of 8 today', { exact: true })).toBeAttached()
 
   await nav('Course').click()
   await expect(main().getByText('1 of 8 lessons done')).toBeVisible()

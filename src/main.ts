@@ -31,7 +31,6 @@ import { loadTodayPlan } from './today/plan'
 import { logSessionStep } from './today/session'
 import { mountCourse } from './today/course'
 import { mountSessionBar } from './shell/session-bar'
-import { SPEED_DRILLS } from './speed/drills'
 import { isLessonActive } from './shell/lesson'
 import { nestedPath, parseHash } from './shell/routes'
 
@@ -144,14 +143,9 @@ const speed = mountSpeed({
   session,
 })
 
-// In a session: while a lesson, review session or drill is under way, a ✕, the day's minutes and
-// four segments replace the brand and the tab bar.
-mountSessionBar({
-  doc: document,
-  win: window,
-  plan: async () => loadTodayPlan(await content, await repo, Date.now()),
-  drillIds: new Set(SPEED_DRILLS.map((d) => d.id)),
-})
+// In a session: while a lesson, review session or drill is under way, a ✕ and the activity's
+// progress ("4 of 12", a segment per question) replace the brand and the tab bar.
+mountSessionBar({ doc: document })
 
 // Course: the syllabus's top level also shows the 5-day plan and links to Progress and to the drills and games.
 const course = mountCourse({ root: $('course-extras'), content, repo })

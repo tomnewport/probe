@@ -1,7 +1,7 @@
 import type { ContentBundle, LessonType } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
 import { lessonFlow, playLesson, type LessonContent, type LessonRepository, type LessonServices, type LessonSession } from '../learn/lesson-player'
-import { setLessonActive } from '../shell/lesson'
+import { setLessonActive, setLessonProgress } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
 import { pageTitle } from '../shell/shell'
 import { nestedPath, parseHash, type ScreenId } from '../shell/routes'
@@ -184,6 +184,8 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
       el('p', `Lesson ${position} of ${t.lessons.length} · ${typeLabel[lesson.type]} · ${items} ${items === 1 ? 'item' : 'items'}`),
     )
     const exercises = el('div', undefined, 'lesson-exercises')
+    // No count until the lesson's player reports one (not while its scene plays).
+    setLessonProgress(null)
     root.replaceChildren(header, exercises)
     setTitle(lesson.title)
     const current = playLesson({

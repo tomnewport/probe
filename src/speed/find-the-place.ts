@@ -9,6 +9,7 @@ import type { ScoreExcerpt } from '../content/schema'
 import { contentUrl } from '../content/packs'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
 import { ScoreMap, type Bar } from '../score/map'
+import { setLessonProgress } from '../shell/lesson'
 
 /** Prefix of the `exerciseType` of the attempts the drill stores. */
 export const FIND_THE_PLACE_EXERCISE = 'find-the-place'
@@ -288,7 +289,7 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
   }
 
   const root = el('div', 'place-drill')
-  const progress = el('p', 'place-drill-progress')
+  const progress = el('p', 'place-drill-progress activity-progress')
   const card = el('div', 'place-drill-card')
   const status = el('p', 'visually-hidden')
   status.setAttribute('role', 'status')
@@ -362,6 +363,7 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
     const question = questions[index]
     if (!question) {
       progress.textContent = `${questions.length} of ${questions.length} instructions`
+      setLessonProgress({ done: questions.length, total: questions.length })
       root.dataset.complete = 'true'
       const correct = answers.filter((a) => a.correct).length
       const average = answers.reduce((sum, a) => sum + a.responseMs, 0) / answers.length
@@ -373,6 +375,7 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
       return
     }
     progress.textContent = `Instruction ${index + 1} of ${questions.length}`
+    setLessonProgress({ done: index, total: questions.length })
     delete root.dataset.timing
     const asked = index
     let startedAt: number | undefined

@@ -6,6 +6,7 @@
 import { PATTERN_EXAMPLES, PATTERN_VARIATIONS, type GrammarPattern } from '../content/schema'
 import { FlashcardQueue, REQUEUE_GAP } from './flashcards'
 import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
+import { setLessonProgress } from '../shell/lesson'
 
 /** One typed variation prompt. */
 export interface VariationCard {
@@ -142,7 +143,7 @@ export function renderPatternLesson(container: HTMLElement, opts: PatternLessonO
   function showVariations() {
     root.dataset.phase = 'variations'
     const progress = document.createElement('p')
-    progress.className = 'flashcards-progress'
+    progress.className = 'flashcards-progress activity-progress'
     const card = document.createElement('div')
     card.className = 'flashcards-card'
     // Announces the previous prompt's outcome once the field that showed it is replaced.
@@ -174,6 +175,7 @@ export function renderPatternLesson(container: HTMLElement, opts: PatternLessonO
     function show() {
       const current = queue.current
       progress.textContent = `${queue.done} of ${queue.total} variations`
+      setLessonProgress({ done: queue.done, total: queue.total })
       if (!current) {
         root.dataset.complete = 'true'
         const done = document.createElement('p')

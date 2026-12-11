@@ -10,6 +10,7 @@ import { speakGerman, type PlayAudio } from '../learn/first-exposure'
 import { createBackstageNoise, NOISE_LEVELS, type BackstageNoise, type NoiseLevel } from './backstage-noise'
 import type { CallerRole, CallQuestion } from './inspizient-calls'
 import { formatSeconds } from './listening-drill'
+import { setLessonProgress } from '../shell/lesson'
 
 /** `exerciseType` of a call for the learner: a tap is right, letting it pass is a miss. */
 export const INSPIZIENT_EXERCISE = 'inspizient-call'
@@ -143,7 +144,7 @@ export function renderInspizientDrill(container: HTMLElement, opts: InspizientDr
     levels.append(label)
   }
 
-  const progress = el('p', 'inspizient-progress', `${calls.length} calls`)
+  const progress = el('p', 'inspizient-progress activity-progress', `${calls.length} calls`)
   const start = el('button', 'inspizient-start', 'Start')
   start.type = 'button'
   const me = el('button', 'inspizient-me', 'That’s me!')
@@ -180,6 +181,7 @@ export function renderInspizientDrill(container: HTMLElement, opts: InspizientDr
     if (!question) return finish()
     const asked = index
     progress.textContent = `Call ${index + 1} of ${calls.length}`
+    setLessonProgress({ done: index, total: calls.length })
     card.replaceChildren()
     me.hidden = false
     live = true
@@ -248,6 +250,7 @@ export function renderInspizientDrill(container: HTMLElement, opts: InspizientDr
     me.hidden = true
     levels.hidden = true
     progress.textContent = `${calls.length} of ${calls.length} calls`
+    setLessonProgress({ done: calls.length, total: calls.length })
     root.dataset.complete = 'true'
     const s = summarise(answers)
     const done = el('p', 'inspizient-done', `Drill complete: ${s.correct} of ${s.calls} correct.`)

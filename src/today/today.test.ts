@@ -63,13 +63,6 @@ class MemoryRepo implements TodayRepository {
     this.settings.set('dailyMinutes', n)
     return this
   }
-  /** `n` answers 20 s apart, ending at `at`: (n - 1) × 20 s of practice, plus the first answer's 15 s. */
-  answers(n: number, at: number) {
-    for (let i = 0; i < n; i++) {
-      this.attempts.push({ id: `a${this.attempts.length}`, itemId: 'x', exerciseType: 'flashcard-de-en', correct: true, responseMs: 15_000, at: at - (n - 1 - i) * 20_000, updatedAt: 1 })
-    }
-    return this
-  }
 }
 
 const first = bundle.tracks[0]
@@ -92,13 +85,14 @@ beforeEach(() => {
 })
 
 describe('Today (one button)', () => {
-  it('shows the day’s minutes, one Continue button for the first lesson, and the steps ahead', async () => {
+  it('shows the day’s count of activities, one Continue button for the first lesson, and the steps ahead', async () => {
     const { root, steps, go } = await mount(new MemoryRepo())
     expect([...root.querySelectorAll('h2')].map(text)).toEqual(['Today’s practice'])
-    expect(text(root.querySelector('.session-minutes'))).toBe('0 of 30 min today')
-    expect(text(root.querySelector('.session-ring'))).toBe('0of 30 min')
+    // 30 minutes a day is four lessons and four drills; counts have no noun.
+    expect(text(root.querySelector('.session-minutes'))).toBe('0 of 8 today')
+    expect(text(root.querySelector('.session-ring'))).toBe('0of 8')
     expect(root.querySelector('.session-ring')!.getAttribute('aria-hidden')).toBe('true')
-    expect(text(root.querySelector('.session-status'))).toBe('30 minutes to go')
+    expect(text(root.querySelector('.session-status'))).toBe('8 to go')
     // One button, and nothing else to start from Today.
     expect(root.querySelectorAll('a')).toHaveLength(1)
     const lesson = first.lessonIds[0]
@@ -116,26 +110,30 @@ describe('Today (one button)', () => {
     const { steps, go } = await mount(new MemoryRepo([], [NOW - DAY, NOW - DAY, NOW + DAY]))
     expect(go()!.getAttribute('href')).toBe('#/reviews')
     expect(steps()[0]).toEqual(['Reviews', 'Reviews'])
-    expect(text(document.querySelector('.session-step-reviews .session-step-detail'))).toBe('Warm-up · 2 cards · 1 min')
+    expect(text(document.querySelector('.session-step-reviews .session-step-detail'))).toBe('Warm-up · 2 cards')
   })
 
-  it('counts minutes from today’s answers and follows the session log', async () => {
-    const repo = new MemoryRepo([{ id: first.lessonIds[0], status: 'completed', completedAt: NOW - 3600_000 }]).answers(31, NOW - 3600_000)
+  it('counts today’s finished lessons and drills, and follows the session log', async () => {
+    const repo = new MemoryRepo([{ id: first.lessonIds[0], status: 'completed', completedAt: NOW - 3600_000 }])
     // The lesson is done; a drill is next.
     const { root, steps } = await mount(repo)
-    expect(text(root.querySelector('.session-minutes'))).toBe('10 of 30 min today')
+    expect(text(root.querySelector('.session-minutes'))).toBe('1 of 8 today')
     expect(steps()[0]).toEqual(['Speed', 'Listening drill'])
     // A drill was finished: the next lesson is next.
     repo.settings.set(SESSION_LOG_SETTING, JSON.stringify({ day: dayNumber(NOW), speed: 1, reviews: 0, bonus: 0, video: 0 }))
     const again = await mount(repo)
+    expect(text(again.root.querySelector('.session-minutes'))).toBe('2 of 8 today')
     expect(again.steps()[0]).toEqual(['Learn', lessonTitle(first.lessonIds[1])])
   })
 
-  it('offers today’s video and a bonus game once the minutes are done', async () => {
-    const repo = new MemoryRepo().minutes(15).answers(50, NOW - 60_000)
+  it('offers today’s video and a bonus game once the day’s activities are done', async () => {
+    // 15 minutes a day is two lessons and two drills.
+    const done = first.lessonIds.slice(0, 2).map((id) => ({ id, status: 'completed' as const, completedAt: NOW - 3600_000 }))
+    const repo = new MemoryRepo(done).minutes(15)
+    repo.settings.set(SESSION_LOG_SETTING, JSON.stringify({ day: dayNumber(NOW), speed: 2, reviews: 0, bonus: 0, video: 0 }))
     const { root, steps, go } = await mount(repo)
-    expect(text(root.querySelector('.session-minutes'))).toBe('16 of 15 min today')
-    expect(text(root.querySelector('.session-status'))).toBe('Today’s minutes are done. Keep going if you like.')
+    expect(text(root.querySelector('.session-minutes'))).toBe('4 of 4 today')
+    expect(text(root.querySelector('.session-status'))).toBe('Done for today. Keep going if you like.')
     expect(go()!.getAttribute('href')).toBe('#/videos')
     expect(steps().map(([kind]) => kind)).toEqual(['Video', 'Bonus', 'Learn'])
   })
@@ -145,11 +143,11 @@ describe('Today (one button)', () => {
     const { root, today } = await mount(repo)
     repo.minutes(60)
     await today.onScreen('today')
-    expect(text(root.querySelector('.session-minutes'))).toBe('0 of 60 min today')
+    expect(text(root.querySelector('.session-minutes'))).toBe('0 of 16 today')
     repo.minutes(45)
     document.dispatchEvent(new Event('visibilitychange'))
     await new Promise((r) => setTimeout(r, 0))
-    expect(text(root.querySelector('.session-minutes'))).toBe('0 of 45 min today')
+    expect(text(root.querySelector('.session-minutes'))).toBe('0 of 12 today')
   })
 
   it('says so when the plan can’t load', async () => {

@@ -114,7 +114,8 @@ test('5. #52 Right forms score, and the round ends with the final score', async 
     await expect(line()).toHaveText(before + right + after)
     await expect(game().getByRole('status').filter({ hasText: 'Richtig' })).toHaveText(/^Richtig: .* \+\d+$/)
     // The next line, or the end of the round.
-    await expect(game().locator('.souffleur-count').filter({ hasNotText: count }).or(result)).toBeVisible()
+    // The count is in the header while the round is under way (the game's own is hidden then).
+    await expect(game().locator('.souffleur-count').filter({ hasNotText: count }).or(result)).toBeAttached()
   }
   await expect(result).toBeVisible()
   expect(Number((await result.textContent())!.match(/\d+/)![0])).toBeGreaterThan(0)

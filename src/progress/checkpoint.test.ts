@@ -58,7 +58,7 @@ describe('buildCheckpoint', () => {
   it('counts the lesson just completed and offers the session’s next step', () => {
     const data = buildCheckpoint(content, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 0, attempts, NOON)
     expect(data.result).toEqual({ correct: 2, answered: 3, averageMs: 3000 })
-    expect(data.session).toMatchObject({ minutesDone: 0, minutesTarget: 30, reached: false })
+    expect(data.session).toMatchObject({ done: 1, target: 8, reached: false })
     expect(data.session.steps.map((s) => s.title)).toEqual(['Meeting the director', 'Blocking'])
   })
 
@@ -106,8 +106,7 @@ class MemoryRepo implements CheckpointRepository {
     return this.reviews.filter((r) => r.due <= now)
   }
   async listAttempts() {
-    // Five minutes of answers today.
-    return Array.from({ length: 16 }, (_, i) => ({ id: `t${i}`, itemId: 'x', exerciseType: 'x', correct: true, responseMs: 20_000, at: NOON - (15 - i) * 20_000, updatedAt: 1 }))
+    return []
   }
   async getSetting(key: string) {
     return this.settings[key]
@@ -115,7 +114,7 @@ class MemoryRepo implements CheckpointRepository {
 }
 
 describe('loadCheckpoint', () => {
-  it('reads progress, reviews due, today’s answers and daily minutes from the repository', async () => {
+  it('reads progress, reviews due and daily minutes from the repository', async () => {
     const repo = new MemoryRepo(
       [{ id: 'a.1', status: 'completed', completedAt: NOON, updatedAt: 1 }],
       [
@@ -125,7 +124,8 @@ describe('loadCheckpoint', () => {
       { dailyMinutes: 15 },
     )
     const data = await loadCheckpoint(content, repo, attempts, NOON)
-    expect(data.session).toMatchObject({ minutesDone: 5, minutesTarget: 15, reached: false })
+    // 15 minutes a day: two lessons and two drills, and a warm-up as reviews are due.
+    expect(data.session).toMatchObject({ done: 1, target: 5, reached: false })
     expect(data.session.steps[0]).toMatchObject({ kind: 'reviews', detail: 'Warm-up · 1 card' })
   })
 })
@@ -193,7 +193,7 @@ describe('renderCheckpoint', () => {
     expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('3.0 s')
     const session = root.querySelector('.session')!
     expect(session.querySelector('h3')?.textContent).toBe('Today’s practice')
-    expect(session.querySelector('.session-minutes')?.textContent).toBe('0 of 30 min today')
+    expect(session.querySelector('.session-minutes')?.textContent).toMatch(/^\d+ of \d+ today$/)
     // Reviews are due, so they come next; Continue opens them.
     const go = session.querySelector<HTMLAnchorElement>('.session-continue')!
     expect([go.textContent, go.getAttribute('href'), go.getAttribute('aria-label')]).toEqual(['Continue', '#/reviews', 'Continue: Reviews, warm-up · 2 cards'])

@@ -5,7 +5,7 @@ import { MINIGAMES } from '../minigames/registry'
 import { SPEED_DRILLS, type DrillContent } from '../speed/drills'
 import { summariseSyllabus, type LessonSummary, type TrackSummary } from '../syllabus/summary'
 import { DEFAULT_DAILY_MINUTES, completedBetween, readDailyMinutes } from './goals'
-import { activeMinutes, emptyLog, planSession, readSessionLog, type Activity, type SessionLog, type SessionPlan } from './session'
+import { emptyLog, planSession, readSessionLog, type Activity, type SessionLog, type SessionPlan } from './session'
 
 /**
  * The next Learn lesson: the first playable lesson in course order that isn't completed,
@@ -21,8 +21,6 @@ export interface NextLesson {
 export interface GoalInputs {
   /** The learner's daily practice time (default `DEFAULT_DAILY_MINUTES`). */
   dailyMinutes?: number
-  /** Minutes practised today (see `activeMinutes`). */
-  minutesToday?: number
   /** Today's session log (see `SessionLog`). */
   log?: SessionLog
   /** The Speed drills a Speed block rotates through. Default: none (lessons only). */
@@ -63,7 +61,7 @@ export function planToday(
   progress: readonly Pick<Progress, 'id' | 'status' | 'completedAt'>[],
   reviewsDue: number,
   now: number,
-  { dailyMinutes = DEFAULT_DAILY_MINUTES, minutesToday = 0, log = emptyLog(now), drills = [], games = [] }: GoalInputs = {},
+  { dailyMinutes = DEFAULT_DAILY_MINUTES, log = emptyLog(now), drills = [], games = [] }: GoalInputs = {},
 ): TodayPlan {
   const summary = summariseSyllabus(content, progress)
   const queue: { id: string; title: string; track: string }[] = []
@@ -84,8 +82,7 @@ export function planToday(
     lessonsToday,
     reviewsDue,
     log,
-    minutesDone: minutesToday,
-    minutesTarget: dailyMinutes,
+    dailyMinutes,
     drills,
     games,
     now,
@@ -116,7 +113,6 @@ export async function loadTodayPlan(
   ])
   const plan = planToday(content, progress, due, now, {
     dailyMinutes,
-    minutesToday: activeMinutes(attempts),
     log,
     ...sessionActivities(content),
   })

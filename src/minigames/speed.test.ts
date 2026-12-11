@@ -103,10 +103,10 @@ describe('Speed screen', () => {
   it('counts a finished game as today’s bonus and offers Continue for the session’s next step', async () => {
     const log = vi.fn(async () => {})
     const plan = vi.fn(async () => ({
-      minutesDone: 31,
-      minutesTarget: 30,
+      done: 9,
+      target: 8,
       reached: true,
-      steps: [{ kind: 'lesson' as const, title: 'Rehearsal stages', detail: 'Lesson · Probe', minutes: 4, href: '#/syllabus/x' }],
+      steps: [{ kind: 'lesson' as const, title: 'Rehearsal stages', detail: 'Lesson · Probe', href: '#/syllabus/x' }],
     }))
     const { win } = mount('/probe/#/speed', [testGame()], undefined, [], { log, plan })
     await settle()
@@ -117,7 +117,7 @@ describe('Speed screen', () => {
     expect(log).toHaveBeenCalledWith('bonus')
     const go = root().querySelector<HTMLAnchorElement>('.session-continue')!
     expect([go.textContent, go.getAttribute('href')]).toEqual(['Continue', '#/syllabus/x'])
-    expect(text(root().querySelector('.session-minutes'))).toBe('31 of 30 min today')
+    expect(text(root().querySelector('.session-minutes'))).toBe('9 of 8 today')
   })
 
   it('says so when there are no games yet', async () => {
