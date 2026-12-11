@@ -49,6 +49,12 @@ export interface ReportFlow {
   current(): BuiltReport | undefined
 }
 
+function prefillNotice(draft: BuiltReport): string | undefined {
+  if (draft.textShortened) return 'The GitHub draft starts with an excerpt. Copy the full description to include the rest.'
+  if (!draft.prefilledBody) return 'Copy the description and paste it into the GitHub draft.'
+  if (draft.prefilledBody !== draft.body) return 'The GitHub draft includes your feedback with fewer diagnostics. Copy the full description to include all diagnostics.'
+}
+
 export function mountReport(opts: ReportOptions): ReportFlow {
   const { doc, button } = opts
   const dialog = doc.createElement('dialog')
@@ -108,12 +114,6 @@ export function mountReport(opts: ReportOptions): ReportFlow {
   const clearPicked = () => {
     picked?.classList.remove('report-picked')
     picked = undefined
-  }
-
-  const prefillNotice = (draft: BuiltReport) => {
-    if (draft.textShortened) return 'The GitHub draft starts with an excerpt. Copy the full description to include the rest.'
-    if (!draft.prefilledBody) return 'Copy the description and paste it into the GitHub draft.'
-    if (draft.prefilledBody !== draft.body) return 'The GitHub draft includes your feedback with fewer diagnostics. Copy the full description to include all diagnostics.'
   }
 
   const showDraft = (draft: BuiltReport, status: HTMLElement) => {
