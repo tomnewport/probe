@@ -1,7 +1,9 @@
 /**
- * Tap a marking: a score excerpt whose German markings are tappable. Tapping one opens its
- * vocab card: what it means, how a conductor says it in rehearsal, audio for both, and
- * "Add to review", which puts the marking's flashcards into the learner's review deck.
+ * Tap a marking: a score excerpt whose German markings are tappable. Tapping one opens a card
+ * over the score, beside the marking: what it means, how a conductor says it in rehearsal, and
+ * "Add to review", which puts the marking's flashcards into the learner's review deck. The word
+ * and then the rehearsal phrase are played as the card opens; each has a speaker button that
+ * pulses while it plays. Done appears once every marking has been opened.
  */
 import type { AudioClip, ScoreExcerpt, ScoreMarkingCard, VocabItem } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
@@ -82,7 +84,15 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
   }
 
   const root = el('div', 'score-markings')
-  const intro = el('p', 'score-markings-intro', 'Tap a marking in the score to see what it means and how a conductor says it.')
+  const intro = el('p', 'score-markings-intro')
+  const seen = new Set<string>()
+  const progress = () => {
+    intro.textContent =
+      seen.size >= cards.length
+        ? 'You’ve seen every marking. Tap Done to finish.'
+        : `Tap each outlined marking to see and hear it. Seen ${seen.size} of ${cards.length}.`
+  }
+  progress()
 
   const playback = opts.playback && el('div', 'score-excerpt-playback')
   const music = playback && el('audio')
@@ -95,7 +105,7 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
     music.controls = true
     music.preload = 'none'
     music.src = opts.playback.url
-    music.addEventListener('play', () => opts.stopSpokenAudio?.())
+    music.addEventListener('play', () => cancelSpeech())
     music.addEventListener('error', () => {
       error.textContent = 'The score audio could not be played. Try again online or download the track’s audio pack in Settings.'
       error.hidden = false
@@ -103,6 +113,35 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
     playback.append(label, music, error)
   }
   const pause = () => music?.pause()
+
+  // Spoken audio: one run at a time. Starting a run, closing the card or playing the music
+  // cancels the one before; `playing` is the speaker button that pulses.
+  let run = 0
+  let playing: HTMLButtonElement | undefined
+  const markPlaying = (button?: HTMLButtonElement) => {
+    playing?.classList.remove('is-playing')
+    playing = button
+    button?.classList.add('is-playing')
+  }
+  const cancelSpeech = () => {
+    run++
+    markPlaying(undefined)
+    opts.stopSpokenAudio?.()
+  }
+  async function speak(queue: readonly { button: HTMLButtonElement; text: string; audioId?: string }[]) {
+    const mine = ++run
+    pause()
+    for (const { button, text, audioId } of queue) {
+      markPlaying(button)
+      try {
+        await playAudio({ audioId, text })
+      } catch {
+        // A clip that can't play shouldn't stop the card working.
+      }
+      if (mine !== run) return
+    }
+    markPlaying(undefined)
+  }
 
   const figure = el('div', 'score-markings-score')
   const holder = doc.createElement('template')
@@ -130,21 +169,46 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
   })
   figure.append(targets)
 
+  // The card floats over the score, beside the marking it explains.
   const panel = el('section', 'score-marking-card')
   panel.hidden = true
   const status = el('p', 'visually-hidden')
   status.setAttribute('role', 'status')
 
+  figure.append(panel)
+
+  // Done only appears once every marking has been opened.
   const done = el('button', 'score-markings-done', 'Done')
   done.type = 'button'
+  done.hidden = true
   done.addEventListener('click', () => {
+    cancelSpeech()
     pause()
     opts.onDone?.()
   })
 
   if (playback) root.append(playback)
-  root.append(intro, figure, panel, done, status)
+  root.append(intro, figure, done, status)
   container.append(root)
+
+  function close(refocus?: HTMLButtonElement) {
+    cancelSpeech()
+    panel.hidden = true
+    figure.style.marginBottom = ''
+    shown = undefined
+    for (const b of buttons) b.setAttribute('aria-pressed', 'false')
+    refocus?.focus()
+  }
+  root.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || panel.hidden) return
+    const from = buttons.find((b) => b.dataset.markingId === shown?.marking.id)
+    close(from)
+  })
+  // A tap on the score away from a marking or the card dismisses the card.
+  figure.addEventListener('click', (e) => {
+    const target = e.target as Element
+    if (!panel.hidden && !panel.contains(target) && !target.closest('.score-marking')) close()
+  })
 
   let shown: MarkingCard | undefined
 
@@ -161,6 +225,35 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
     else button.removeAttribute('aria-disabled')
   }
 
+  const speakerIcon = () => {
+    const ns = 'http://www.w3.org/2000/svg'
+    const svg = doc.createElementNS(ns, 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('aria-hidden', 'true')
+    svg.setAttribute('focusable', 'false')
+    const cone = doc.createElementNS(ns, 'path')
+    cone.setAttribute('d', 'M4 9v6h4l5 4V5L8 9H4z')
+    cone.setAttribute('fill', 'currentColor')
+    const waves = doc.createElementNS(ns, 'path')
+    waves.setAttribute('d', 'M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12')
+    waves.setAttribute('fill', 'none')
+    waves.setAttribute('stroke', 'currentColor')
+    waves.setAttribute('stroke-width', '2')
+    waves.setAttribute('stroke-linecap', 'round')
+    svg.append(cone, waves)
+    return svg
+  }
+
+  /** A speaker button that plays `text` alone; it pulses while its audio plays. */
+  const speakerButton = (name: string, text: string, audioId: string | undefined) => {
+    const button = el('button', 'score-marking-speak')
+    button.type = 'button'
+    button.setAttribute('aria-label', `${name}: ${text}`)
+    button.append(speakerIcon())
+    button.addEventListener('click', () => void speak([{ button, text, audioId }]))
+    return button
+  }
+
   function open(card: MarkingCard, from: HTMLButtonElement) {
     shown = card
     for (const b of buttons) b.setAttribute('aria-pressed', String(b === from))
@@ -174,31 +267,27 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
     heading.tabIndex = -1
     panel.setAttribute('aria-label', word)
 
+    const closeButton = el('button', 'score-marking-close', '×')
+    closeButton.type = 'button'
+    closeButton.setAttribute('aria-label', `Close: ${word}`)
+    closeButton.addEventListener('click', () => close(from))
+
+    const wordSpeaker = speakerButton('Play word', word, card.item.audioId)
+    const phraseSpeaker = speakerButton('Play phrase', card.usage.de, card.usage.audioId)
+
+    const top = el('div', 'score-marking-head')
+    top.append(heading, wordSpeaker, closeButton)
+
     const printed = card.marking.text && card.marking.text !== word ? el('p', 'score-marking-printed', 'Printed: ') : undefined
     if (printed && card.marking.text) printed.append(german('span', card.marking.text, ''))
 
     const meaning = el('p', 'score-marking-en', card.item.en.join('; '))
     const notes = card.item.notes ? el('p', 'score-marking-notes', card.item.notes) : undefined
 
-    const play = (text: string, audioId: string | undefined, name: string) => {
-      const button = el('button', 'score-marking-play', name)
-      button.type = 'button'
-      button.setAttribute('aria-label', `${name}: ${text}`)
-      button.addEventListener('click', () => {
-        pause()
-        void playAudio({ audioId, text })
-      })
-      return button
-    }
-
     const usage = el('div', 'score-marking-usage')
-    const usageTitle = el('h4', undefined, 'In rehearsal')
-    usage.append(
-      usageTitle,
-      german('p', card.usage.de, 'score-marking-usage-de'),
-      el('p', 'score-marking-usage-en', card.usage.en[0]),
-      play(card.usage.de, card.usage.audioId, 'Play phrase'),
-    )
+    const phrase = el('div', 'score-marking-phrase')
+    phrase.append(german('p', card.usage.de, 'score-marking-usage-de'), phraseSpeaker)
+    usage.append(el('h4', undefined, 'In rehearsal'), phrase, el('p', 'score-marking-usage-en', card.usage.en[0]))
 
     const add = el('button', 'score-marking-add')
     add.type = 'button'
@@ -216,12 +305,65 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
       }
     })
 
-    const actions = el('div', 'score-marking-actions')
-    actions.append(play(word, card.item.audioId, 'Play word'), add)
+    const parts: (HTMLElement | undefined)[] = [top, printed, meaning, notes, usage, add]
+    panel.replaceChildren(...parts.filter((n): n is HTMLElement => !!n))
 
-    panel.replaceChildren(...[heading, printed, meaning, notes, actions, usage].filter((n): n is HTMLElement => !!n))
+    // The card floats over the score, as close to centred on its marking as the score's width
+    // allows (the CSS clamps it). It tries just below the marking, then just above it, and
+    // takes the first spot that covers no other marking; failing both (a short score), it sits
+    // directly under the score. Whatever hangs below the score is made room for, so the card
+    // never covers Done.
+    const [x, y, w, h] = card.marking.box
+    const gap = '1.5rem'
+    const spots = [
+      () => Object.assign(panel.style, { top: `calc(${percent(y - vy + h, vh)} + ${gap})`, bottom: '' }),
+      () => Object.assign(panel.style, { top: '', bottom: `calc(${percent(vh - (y - vy), vh)} + ${gap})` }),
+      () => Object.assign(panel.style, { top: 'calc(100% + 0.5rem)', bottom: '' }),
+    ]
+    // Centred on the marking, kept 0.5rem inside the score's edges (the card is min(22rem, 100% - 1rem) wide).
+    const width = 'min(22rem, 100% - 1rem)'
+    panel.style.left = `clamp(0.5rem, calc(${percent(x - vx + w / 2, vw)} - ${width} / 2), calc(100% - ${width} - 0.5rem))`
+    figure.style.marginBottom = ''
+    spots[0]()
     panel.hidden = false
-    heading.focus()
+    const box = figure.getBoundingClientRect()
+    if (box.height) {
+      // Each other marking's tap target is at least 44px square.
+      const targets = buttons
+        .filter((b) => b !== from)
+        .map((b) => {
+          const r = b.getBoundingClientRect()
+          const hw = Math.max(r.width, 44) / 2
+          const hh = Math.max(r.height, 44) / 2
+          const mx = r.left + r.width / 2
+          const my = r.top + r.height / 2
+          return { left: mx - hw, right: mx + hw, top: my - hh, bottom: my + hh }
+        })
+      const fits = (i: number) => {
+        spots[i]()
+        const c = panel.getBoundingClientRect()
+        const inside = i !== 1 || c.top >= box.top
+        return inside && !targets.some((t) => c.left < t.right && c.right > t.left && c.top < t.bottom && c.bottom > t.top)
+      }
+      if (!fits(0) && !fits(1)) spots[2]()
+      const overhang = panel.getBoundingClientRect().bottom - box.bottom
+      if (overhang > 0) figure.style.marginBottom = `${Math.ceil(overhang) + 8}px`
+    }
+    panel.scrollIntoView?.({ block: 'nearest' })
+    heading.focus({ preventScroll: true })
+
+    from.classList.add('is-seen')
+    seen.add(card.marking.id)
+    progress()
+    if (seen.size >= cards.length && done.hidden) {
+      done.hidden = false
+      status.textContent = 'You’ve seen every marking. Done is now available.'
+    }
+
+    void speak([
+      { button: wordSpeaker, text: word, audioId: card.item.audioId },
+      { button: phraseSpeaker, text: card.usage.de, audioId: card.usage.audioId },
+    ])
 
     void inDeck(card.item.id)
       .then((added) => {
@@ -230,5 +372,10 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
       .catch(() => {})
   }
 
-  return { dispose: pause }
+  return {
+    dispose: () => {
+      cancelSpeech()
+      pause()
+    },
+  }
 }

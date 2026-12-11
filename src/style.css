@@ -1417,24 +1417,59 @@ html:has(.scene-footer) {
 .score-markings-score > svg { display: block; width: 100%; height: auto; fill: currentColor; }
 .score-markings-score > svg svg { color: inherit; }
 .score-markings-targets { position: absolute; inset: 0; }
-/* Each tappable marking is outlined so the learner can see it; the target grows to at least 44px. */
+/* Each tappable marking is boxed and haloed so the learner can't miss it: a solid border, a
+   fill, and a pulsing ring until it has been opened, then a tick. The target grows to at least 44px. */
 .score-marking {
   position: absolute; margin: 0; padding: 0; min-height: 0;
-  border: 2px dashed var(--wine); border-radius: 0.375rem;
-  background: color-mix(in srgb, var(--wine) 8%, transparent);
+  border: 3px solid var(--wine); border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--wine) 24%, transparent);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--wine) 35%, transparent);
+  animation: score-marking-attention 1.6s ease-out infinite;
   cursor: pointer;
 }
 .score-marking::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
-.score-marking[aria-pressed='true'] { border-style: solid; background: color-mix(in srgb, var(--wine) 18%, transparent); }
-.score-marking:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.score-marking-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); }
+.score-marking.is-seen { border-width: 2px; background: color-mix(in srgb, var(--wine) 10%, transparent); animation: none; box-shadow: none; }
+.score-marking.is-seen::before {
+  content: '✓'; position: absolute; top: -0.75rem; right: -0.75rem; z-index: 1;
+  display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%;
+  background: var(--wine); color: var(--on-wine); font-size: 0.8125rem; font-weight: 700; line-height: 1;
+}
+.score-marking[aria-pressed='true'] { background: color-mix(in srgb, var(--wine) 32%, transparent); }
+.score-marking:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@keyframes score-marking-attention { 50% { box-shadow: 0 0 0 0.75rem color-mix(in srgb, var(--wine) 10%, transparent); } }
+
+/* The card floats over the score beside its marking (its position, including `left`, is set inline). */
+.score-marking-card {
+  position: absolute; z-index: 2; box-sizing: border-box; width: min(22rem, calc(100% - 1rem));
+  display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem 1rem 1rem;
+  border: 2px solid var(--wine); border-radius: 0.75rem; background: var(--card); color: var(--ink);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--ink) 35%, transparent);
+}
 .score-marking-card[hidden] { display: none; }
 .score-marking-card h3, .score-marking-card h4, .score-marking-card p { margin: 0; }
-.score-marking-de { font-size: 1.5rem; }
-.score-marking-printed, .score-marking-notes, .score-marking-usage-en { color: var(--muted); }
-.score-marking-usage { display: flex; flex-direction: column; gap: 0.375rem; }
-.score-marking-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.score-marking-play, .score-marking-add, .score-markings-done { align-self: flex-start; min-height: 48px; }
+.score-marking-head, .score-marking-phrase { display: flex; align-items: center; gap: 0.5rem; }
+.score-marking-de { flex: 1; font-size: 1.5rem; }
+.score-marking-usage-de { flex: 1; font-weight: 600; }
+.score-marking-printed, .score-marking-notes, .score-marking-usage-en { color: var(--muted); font-size: 0.9375rem; }
+.score-marking-usage { display: flex; flex-direction: column; gap: 0.25rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.score-marking-usage h4 { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.score-marking-close { flex: none; width: 48px; height: 48px; min-height: 48px; margin: -0.25rem -0.5rem 0 0; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 1.75rem; line-height: 1; }
+/* Speaker buttons: round, outlined, and filled with a pulsing ring while their audio plays. */
+.score-marking-speak {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px; min-height: 48px; padding: 0;
+  border: 2px solid var(--wine); border-radius: 50%; background: transparent; color: var(--wine);
+}
+.score-marking-speak svg { width: 1.5rem; height: 1.5rem; }
+.score-marking-speak.is-playing { background: var(--wine); color: var(--on-wine); animation: score-marking-speaking 1s ease-out infinite; }
+@keyframes score-marking-speaking {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--wine) 60%, transparent); }
+  to { box-shadow: 0 0 0 0.75rem transparent; }
+}
+.score-marking-add, .score-markings-done { align-self: flex-start; min-height: 48px; }
+.score-markings-done[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .score-marking, .score-marking-speak.is-playing { animation: none; }
+}
 
 /* Dispo-Uhr (minigame) */
 .dispo-level { margin: 0; color: var(--muted); }
