@@ -146,7 +146,7 @@ describe('Syllabus screen', () => {
     const h2 = root().querySelector('h2')!
     expect(h2.textContent).toBe('Ankommen')
     expect(document.activeElement).toBe(h2)
-    expect(document.title).toBe('Ankommen · Syllabus · Probe')
+    expect(document.title).toBe('Ankommen · Course · Probe')
     const items = [...root().querySelectorAll('.syllabus-lessons li')]
     expect(items).toHaveLength(ankommen.lessonIds.length)
     expect(items.slice(0, 2).map((li) => text(li.querySelector('span')!))).toEqual([
@@ -217,7 +217,7 @@ describe('Syllabus screen', () => {
     expect(text(root())).toContain(
       `Lesson 1 of ${ankommen.lessonIds.length} · Vocabulary · ${firstLesson.itemIds.length} items`,
     )
-    expect(document.title).toBe('At the stage door · Syllabus · Probe')
+    expect(document.title).toBe('At the stage door · Course · Probe')
     expect(repo.records.get('ankommen.pfoertner.vocab')?.status).toBe('started')
     expect(isLessonActive()).toBe(true)
 
@@ -225,7 +225,7 @@ describe('Syllabus screen', () => {
     win.history.back()
     await settle()
     expect(isLessonActive()).toBe(false)
-    expect(document.title).toBe('Ankommen · Syllabus · Probe')
+    expect(document.title).toBe('Ankommen · Course · Probe')
     expect(text(root().querySelector('.syllabus-lessons li')!)).toContain('In progress')
     expect(text(root().querySelector('.syllabus-action')!)).toBe('Continue: At the stage door')
   })
@@ -239,23 +239,23 @@ describe('Syllabus screen', () => {
 
   it('choosing the Syllabus tab from a lesson returns to the track list; another tab ends the lesson', async () => {
     const { win } = mount('/probe/')
-    click(tab('Syllabus'))
+    click(tab('Course'))
     await settle()
     win.followHash('#/syllabus/ankommen')
     win.followHash('#/syllabus/ankommen.pfoertner.vocab')
     await settle()
     expect(isLessonActive()).toBe(true)
-    click(tab('Syllabus'))
+    click(tab('Course'))
     await settle()
     expect(win.location.hash).toBe('#/syllabus')
     expect(trackLinks()).toHaveLength(bundle.tracks.length)
-    expect(document.title).toBe('Syllabus · Probe')
+    expect(document.title).toBe('Course · Probe')
     expect(isLessonActive()).toBe(false)
 
     win.followHash('#/syllabus/ankommen.pfoertner.vocab')
     await settle()
     expect(isLessonActive()).toBe(true)
-    click(tab('Progress'))
+    click(tab('Phrasebook'))
     await settle()
     expect(isLessonActive()).toBe(false)
     win.history.back()
@@ -279,7 +279,7 @@ describe('Syllabus screen', () => {
     mountShell(document, win, (screen) => void syllabus.onScreen(screen))
     await settle()
     expect(text(root())).toBe('The syllabus is unavailable right now.')
-    expect(document.title).toBe('Syllabus · Probe')
+    expect(document.title).toBe('Course · Probe')
   })
 
   describe('playing a lesson', () => {
@@ -305,7 +305,7 @@ describe('Syllabus screen', () => {
     const option = (name: string) =>
       [...root().querySelectorAll<HTMLButtonElement>('.multiple-choice-option')].find((b) => b.textContent === name)!
 
-    it('runs the lesson’s exercises in place of the placeholder, then the checkpoint, whose button opens the next lesson', async () => {
+    it('runs the lesson’s exercises in place of the placeholder, then the checkpoint, whose Continue opens the session’s next step', async () => {
       const repo = new MemoryRepo()
       const { win } = mount('/probe/#/syllabus/kurz.wort', { content, repo })
       await settle()
@@ -326,9 +326,12 @@ describe('Syllabus screen', () => {
       expect(document.activeElement).toBe(root().querySelector('.checkpoint h2'))
       expect(isLessonActive()).toBe(false)
 
-      const next = root().querySelector<HTMLAnchorElement>('.checkpoint-action')!
-      expect(text(next)).toBe('Start')
-      win.followHash(next.getAttribute('href')!)
+      const next = root().querySelector<HTMLAnchorElement>('.checkpoint .session-continue')!
+      expect(text(next)).toBe('Continue')
+      // A lesson is followed by a Speed drill in today's session.
+      expect(next.getAttribute('href')).toBe('#/speed/listening')
+      expect(text(root().querySelector('.checkpoint .session-step-title')!)).toBe('Listening drill')
+      win.followHash('#/syllabus/kurz.grammatik')
       await settle()
       expect(root().querySelector('h2')?.textContent).toBe('One pattern')
       expect(root().querySelector('.pattern-start')).not.toBeNull()
@@ -339,19 +342,19 @@ describe('Syllabus screen', () => {
     it('leaving mid-lesson keeps what was saved and the lesson started; reopening starts it again', async () => {
       const repo = new MemoryRepo()
       const { win } = mount('/probe/', { content, repo })
-      click(tab('Syllabus'))
+      click(tab('Course'))
       await settle()
       win.followHash('#/syllabus/kurz.wort')
       await settle()
       option(word.en[0]).click()
       await settle()
-      click(tab('Progress'))
+      click(tab('Phrasebook'))
       await settle()
       expect(repo.attempts.map((a) => a.cardId)).toEqual(['vocab.probe:intro'])
       expect(repo.records.get('kurz.wort')).toMatchObject({ status: 'started' })
       expect(isLessonActive()).toBe(false)
 
-      click(tab('Syllabus'))
+      click(tab('Course'))
       await settle()
       win.followHash('#/syllabus/kurz.wort')
       await settle()

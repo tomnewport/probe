@@ -36,7 +36,7 @@ test.afterEach(() => {
 test('1. #44 #158 The score lesson in the Probe track can be started and shows the excerpt with its markings to tap', async () => {
   await page.goto('./')
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
-  await nav('Syllabus').click()
+  await nav('Course').click()
   await main().getByRole('link', { name: /Probe/ }).first().click()
   // A playable lesson (#158): offered to start, not "Coming soon".
   await expect(main().getByRole('heading', { level: 2, name: 'Probe' })).toBeVisible()
@@ -61,12 +61,13 @@ test('2. #44 Tapping a marking shows what it means, how a conductor says it, and
   await expect(card.getByRole('button', { name: 'Play phrase: Hier bitte etwas zurückhalten' })).toBeVisible()
 })
 
-test('3. #44 Add to review puts it in the review deck, so Today shows reviews due', async () => {
+test('3. #44 Add to review puts it in the review deck, so Today warms up with the reviews due', async () => {
   await main().getByRole('button', { name: 'Add to review: zurückhaltend' }).click()
   await expect(main().getByRole('button', { name: 'In review: zurückhaltend' })).toBeVisible()
   await main().getByRole('button', { name: 'Done' }).click()
   await expect(main().getByRole('heading', { name: 'Lesson complete' })).toBeVisible()
 
   await nav('Today').click()
-  await expect(page.getByRole('region', { name: 'Reviews', exact: true }).getByText('2 reviews due')).toBeVisible()
+  await expect(page.locator('#today .session-continue')).toHaveAttribute('href', '#/reviews')
+  await expect(page.locator('#today .session-step-reviews')).toContainText('Warm-up · 2 cards')
 })

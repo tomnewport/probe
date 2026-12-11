@@ -40,6 +40,11 @@ const errors: string[] = []
 const card = () => page.getByRole('region', { name: 'Video', exact: true })
 const videoPost = () => page.locator('article.today-post-video')
 const tabBar = () => page.getByRole('navigation', { name: 'Main' })
+/** Opens Videos from the header's menu. */
+async function openVideos() {
+  await page.getByRole('banner').getByLabel('More').click()
+  await page.getByRole('banner').getByRole('link', { name: 'Videos', exact: true }).click()
+}
 
 test.beforeAll(async ({ browser }, testInfo) => {
   context = await browser.newContext(testInfo.project.use)
@@ -59,16 +64,17 @@ test.afterEach(() => {
   expect(errors, 'console errors').toEqual([])
 })
 
-test('1. #161 Today has a Video card for @nico, straight after the Learn card', async () => {
+test('1. #161 Videos, from the header’s menu, opens with today’s video card for @nico', async () => {
   await page.goto('./')
   // Let the service worker take control now, as it would after a first visit, so step 4 can go offline.
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
 
-  const feed = page.getByRole('main').getByRole('feed')
-  await expect(feed.getByRole('article').nth(0)).toHaveAccessibleName('Learn')
-  await expect(feed.getByRole('article').nth(1)).toHaveAccessibleName('Video')
+  await openVideos()
+  await expect(page).toHaveURL(/#\/videos$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Videos' })).toBeVisible()
+  await expect(page.locator('#videos > article').first()).toHaveAccessibleName('Video')
   await expect(videoPost()).toHaveAttribute('data-post-id', PILOT)
   await expect(card().locator('.today-post-handle')).toHaveText('@nico')
   await expect(card().locator('[lang="de"]')).toBeVisible()
@@ -98,13 +104,13 @@ test('2. #161 Watches it and answers both questions right, one at a time', async
   }
 })
 
-test('3. #161 Sees "Liked!" and opens Liked videos, where the post replays', async () => {
+test('3. #161 Sees "Liked!", and the post joins the liked videos below, where it replays', async () => {
   await expect(card().getByText('Liked!', { exact: true })).toBeVisible()
   await expect(card().locator('video')).toHaveCount(0)
-  await card().getByRole('link', { name: 'Liked videos', exact: true }).click()
-  await expect(page).toHaveURL(/#\/videos$/)
-  await expect(page.getByRole('heading', { level: 1, name: 'Liked videos' })).toBeVisible()
-  await expect(page.getByRole('article')).toHaveCount(1)
+  // The liked list loads when the screen is shown.
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 2, name: 'Liked videos' })).toBeVisible()
+  await expect(page.locator('article.video-post')).toHaveCount(1)
   await page.getByRole('button', { name: 'Watch post by @nico', exact: true }).click()
   // The player saves the video before giving the element its source; play once it has one.
   const video = page.locator('.video-post-video')
@@ -121,7 +127,7 @@ test('4. #161 Offline, after a reload, the liked post still replays; leaving sto
   await context.setOffline(true)
   try {
     await page.reload()
-    await expect(page.getByRole('heading', { level: 1, name: 'Liked videos' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Videos' })).toBeVisible()
     await page.getByRole('button', { name: 'Watch post by @nico', exact: true }).click()
     const saved = page.locator('.video-post-video')
     await expect(saved).toHaveAttribute('src', /feed-videos\/feed-pilot-01-[a-f0-9]+\.mp4$/)
@@ -132,15 +138,18 @@ test('4. #161 Offline, after a reload, the liked post still replays; leaving sto
     await tabBar().getByRole('link', { name: 'Today' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
     await expect(page.locator('video[src]')).toHaveCount(0)
+    await openVideos()
     await expect(card().getByText('Liked!', { exact: true })).toBeVisible()
   } finally {
     await context.setOffline(false)
   }
 })
 
-test('5. #161 The next day, Today offers a different post', async () => {
+test('5. #161 The next day, Videos offers a different post', async () => {
   await page.clock.setFixedTime(START + DAY)
-  await page.goto('./')
+  // Reopening the app on Videos the next day.
+  await page.goto('./#/videos')
+  await page.reload()
   await expect(card().getByRole('button', { name: /^Watch post by @/ })).toBeVisible()
   await expect(videoPost()).toHaveAttribute('data-post-id', /./)
   expect(await videoPost().getAttribute('data-post-id')).not.toBe(PILOT)

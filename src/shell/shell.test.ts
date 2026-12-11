@@ -28,12 +28,12 @@ describe('app shell', () => {
     win = new FakeWindow('/probe/')
   })
 
-  it('has a labelled main navigation with the four tabs as links', () => {
+  it('has a labelled main navigation with the three tabs as links', () => {
     mountShell(document, win)
     expect(nav().getAttribute('aria-label')).toBe('Main')
     const links = [...nav().querySelectorAll('li > a')]
-    expect(links.map((a) => a.textContent?.trim())).toEqual(['Today', 'Syllabus', 'Phrasebook', 'Progress'])
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['#/', '#/syllabus', '#/phrasebook', '#/progress'])
+    expect(links.map((a) => a.textContent?.trim())).toEqual(['Today', 'Course', 'Phrasebook'])
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['#/', '#/syllabus', '#/phrasebook'])
     expect(document.querySelectorAll('main')).toHaveLength(1)
     expect(document.querySelector('header')).not.toBeNull()
     // Icons are decorative.
@@ -65,7 +65,7 @@ describe('app shell', () => {
 
   it('follows the back button', () => {
     mountShell(document, win)
-    click(tab('Progress'))
+    click(tab('Phrasebook'))
     win.history.back()
     expect(visibleScreens()).toEqual(['today'])
     expect(tab('Today').getAttribute('aria-current')).toBe('page')
@@ -76,15 +76,18 @@ describe('app shell', () => {
     win = new FakeWindow('/probe/#/syllabus')
     mountShell(document, win)
     expect(visibleScreens()).toEqual(['syllabus'])
-    expect(document.title).toBe('Syllabus · Probe')
+    expect(document.title).toBe('Course · Probe')
   })
 
-  it('opens Settings from the header, with no tab marked current', () => {
+  it('opens Settings from the header’s menu, with no tab marked current', () => {
     mountShell(document, win)
-    click(document.querySelector<HTMLElement>('header a[data-screen="settings"]')!)
+    const menu = document.querySelector<HTMLDetailsElement>('header details.app-menu')!
+    expect(menu.querySelector('summary')!.getAttribute('aria-label')).toBe('More')
+    expect([...menu.querySelectorAll('a, button')].map((e) => e.textContent?.trim())).toEqual(['Settings', 'Videos', 'Feedback'])
+    click(menu.querySelector<HTMLElement>('a[data-screen="settings"]')!)
     expect(visibleScreens()).toEqual(['settings'])
     expect(nav().querySelectorAll('[aria-current]')).toHaveLength(0)
-    expect(document.querySelector('header a')!.getAttribute('aria-current')).toBe('page')
+    expect(menu.querySelector('a[data-screen="settings"]')!.getAttribute('aria-current')).toBe('page')
   })
 
   it('has a live region for the update prompt that is never hidden', () => {
@@ -124,17 +127,17 @@ describe('app shell', () => {
 
   it('goes back to Today from a tab chosen while Settings is open', () => {
     mountShell(document, win)
-    click(tab('Syllabus'))
+    click(tab('Course'))
     click(document.querySelector<HTMLElement>('header a[data-screen="settings"]')!)
-    click(tab('Progress'))
-    expect(visibleScreens()).toEqual(['progress'])
+    click(tab('Phrasebook'))
+    expect(visibleScreens()).toEqual(['phrasebook'])
     win.history.back()
     expect(visibleScreens()).toEqual(['today'])
   })
 
   it('lets modified clicks through to the browser', () => {
     mountShell(document, win)
-    const event = click(tab('Syllabus'), { ctrlKey: true })
+    const event = click(tab('Course'), { ctrlKey: true })
     expect(event.defaultPrevented).toBe(false)
     expect(visibleScreens()).toEqual(['today'])
   })

@@ -128,11 +128,13 @@ test('4. #37 Tapping only for my own calls, the round ends with the result and e
   await expect(review.getByRole('listitem').filter({ hasText: 'Wrong: you tapped' })).toHaveCount(1)
   const main = page.getByRole('main')
   await expect(main.getByRole('button', { name: 'Play again' })).toBeVisible()
-  await expect(main.getByRole('link', { name: 'Back to Speed' })).toBeVisible()
+  // The drill counts towards today's session, which offers its next step.
+  await expect(main.getByRole('link', { name: /^Continue: / })).toBeVisible()
 })
 
 test('5. #37 Progress shows my reaction times to my calls', async () => {
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Progress' }).click()
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Course' }).click()
+  await page.getByRole('main').getByRole('link', { name: /^Progress/ }).click()
   const speed = page.getByRole('main').getByRole('region', { name: 'Speed' })
   await expect(speed.getByText('Inspizient calls').first()).toBeVisible()
 })

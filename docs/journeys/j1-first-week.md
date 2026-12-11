@@ -10,18 +10,18 @@
 
 | # | The learner… | …and sees | Delivered by |
 | --- | --- | --- | --- |
-| 1 | Opens the app for the first time | Today: a compact strip with today's goal, then a scrolling feed of post-style cards, each fronted by a cast character (avatar, handle, picture, caption and one action): a Learn card offering the first lesson (Ankommen · "At the stage door"), today's video (#161, walked in [J12](j12-todays-video.md)), a Reviews card and a Speed drill card, then the 5-day plan. No errors. | #14, #20, #21 ✅; feed #160 |
-| 2 | Taps Start on the Learn card | A short scene first (Karl greets Mira at the stage door: tap through the lines, English on request, or skip it), then the lesson's exercises, not a placeholder: a "New word" card for each unseen word, then typed cards | #119 ✅ turned on by #133 ✅; scene #110 |
+| 1 | Opens the app for the first time | Today: the day's minutes (0 of 30 min) and one Continue button for the first lesson (Ankommen · "At the stage door"), then the next few steps of the session. Three tabs: Today, Course, Phrasebook. No errors. | #14, #20, #21 ✅; one-button Today (redesign proposal A) |
+| 2 | Taps Continue | A short scene first (Karl greets Mira at the stage door: tap through the lines, English on request, or skip it), then the lesson's exercises, not a placeholder: a "New word" card for each unseen word, then typed cards | #119 ✅ turned on by #133 ✅; scene #110 |
 | 3 | Works through every card, including some wrong answers | Wrong answers show the right one and come back later; the lesson ends when every card is right. The lesson's host character reacts now and then, low on the right above the answer (teaching on a "New word" card), never covering the input | #23, #24, #26 ✅ wired by #119 ✅; reactions #117 |
-| 4 | Finishes the lesson | The checkpoint: "Lesson complete", a character reward scene in a full-width 16:9 card, today's goal moved on, and the next lesson ("Signing in") offered | #57 ✅ wired by #119 ✅; reward #109 |
-| 5 | Taps the next lesson, then goes back to Today | The conversation lesson starts. Today now offers "Signing in" and the goal shows one lesson done; the Syllabus shows 1 of 8 Ankommen lessons done (the story lesson counts now it has a player, #32) | #119 ✅ turned on by #133 ✅ |
-| 6 | Taps the Speed drill card on Today and plays the drill to the end | A drill starts in one tap, ends with a result and links back to Today; the Progress screen's Speed chart now has data | #35, #43 ✅ wired by #120 ✅ |
+| 4 | Finishes the lesson | The checkpoint: "Lesson complete", a character reward scene in a full-width 16:9 card, the day's minutes moved on, and Continue offering the session's next step (a listening drill) | #57 ✅ wired by #119 ✅; reward #109 |
+| 5 | Taps Continue and plays the drill to the end | The drill ends with a result and Continue to the next lesson ("Signing in"); Progress (from Course) has Speed data | #35, #43 ✅ wired by #120 ✅ |
+| 6 | Continues to the next lesson, then goes back to Today | The conversation lesson starts. Today's Continue offers "Signing in"; Course shows 1 of 8 Ankommen lessons done (the story lesson counts now it has a player, #32) | #119 ✅ turned on by #133 ✅ |
 | 7 | Loses signal and reopens the app | Today and the lesson they were on still load and work from the cache | #13, #14 ✅ |
-| 8 | Comes back the next day | The Reviews card shows reviews due, starts them in one tap, and clearing them counts towards the day's goal | #25 ✅ wired by #123 ✅ (the Reviews screen, `#/reviews`) |
+| 8 | Comes back the next day | The session opens with a warm-up of the reviews due; Continue starts them in one tap, and the time spent counts towards the day's minutes | #25 ✅ wired by #123 ✅ (the Reviews screen, `#/reviews`) |
 | 9 | Keeps going through Ankommen | Every lesson can be completed or is skipped over, so Today never gets stuck on a lesson it can't play (kept for any lesson type that has no player; every type has one since score lessons in #158) | #124 ✅ |
 | 10 | Opens Ankommen's listening lesson ("Listening: first day") from the Syllabus | The story reader: the story text, where tapping any word shows its English; short questions answered by typing (graded like flashcards); in-depth questions answered in a full sentence and compared with 2+ model answers, which the learner self-grades (no automatic grammar feedback); then the checkpoint | **#32** |
 
-Step 9 is checked by unit tests in #124 rather than in this test, because reaching the 8th lesson through the UI would make the test long and slow. For the same reason step 10 opens the story lesson directly from its Syllabus address rather than working through the seven lessons before it.
+Step 9 is checked by unit tests in #124 rather than in this test, because reaching the 8th lesson through the UI would make the test long and slow. For the same reason step 10 opens the story lesson directly from its Course address rather than working through the seven lessons before it.
 
 ## Walked against `main` on 2 Dec 2026 (2f9b44d)
 

@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test'
 
 test('J15 #172: accepts punctuation variants and offers German letter keys and saves hint preferences in typed reviews', async ({ page }, testInfo) => {
   await page.goto('./')
-  await page.getByRole('button', { name: 'Got it', exact: true }).click()
 
   const cardIds = [
     'phrase.wo-probebuehne:en-de',
@@ -62,6 +61,7 @@ test('J15 #172: accepts punctuation variants and offers German letter keys and s
 
     await expect(prompt).toHaveText('moderate')
     await expect(keys.getByRole('button', { name: needed })).toHaveCount(2)
+    await page.getByRole('banner').getByLabel('More').click()
     await page.getByRole('banner').getByRole('link', { name: 'Settings' }).click()
     const toggle = page.getByRole('checkbox', { name: 'Highlight needed German letters' })
     await expect(toggle).toBeChecked()

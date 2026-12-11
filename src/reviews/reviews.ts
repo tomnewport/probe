@@ -1,23 +1,22 @@
 /**
- * The Reviews screen (`#/reviews`, started from Today's Reviews card): a review session of the
- * cards due, then how many were reviewed and where today's goal stands, with a link back to
- * Today. Everything comes from the precached content bundle and IndexedDB, so it works offline.
+ * The Reviews screen (`#/reviews`, a step of today's session): a review session of the
+ * cards due, then how many were reviewed and today's session with its Continue button. Everything comes from the precached content bundle and IndexedDB, so it works offline.
  */
 import type { Cast } from '../content/cast'
 import type { ContentBundle } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
-import { dueCount } from '../learner/scheduler'
 import { createPromptPlayer, type PlayPrompt, type Recorder } from '../learn/conversation'
 import { setLessonActive } from '../shell/lesson'
 import type { ScreenId } from '../shell/routes'
-import { goalLabel, listeningAnswers, readDailyMinutes } from '../today/goals'
-import { goalAction, goalActionView } from '../today/next-action'
-import { endOfDay, planToday, startOfDay } from '../today/plan'
+import { loadTodayPlan } from '../today/plan'
+import { logSessionStep } from '../today/session'
+import { sessionView } from '../today/session-view'
 import { startReviewSession, type ReviewRepository, type ReviewSession } from './session'
 import { createGrammarChecker } from '../learn/grammar-check'
 
 export type ReviewsScreenRepository = ReviewRepository &
-  Pick<LearnerRepository, 'listProgress' | 'listAttempts' | 'getSetting'>
+  Pick<LearnerRepository, 'listProgress' | 'listAttempts' | 'getSetting'> &
+  Partial<Pick<LearnerRepository, 'setSetting'>>
 
 export interface ReviewsOptions {
   /** The element inside the Reviews screen, below its `h1`. */
@@ -80,43 +79,18 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
     setLessonActive(false)
   }
 
-  /** How many were reviewed, today's goal with its "Clear due reviews" line, and the way back. */
+  /** How many were reviewed, then today's session with its Continue button. */
   async function summaryView(reviewed: number, bundle: ContentBundle, learner: ReviewsScreenRepository, mine: number) {
     const at = now()
-    const [progress, due, attempts, dailyMinutes] = await Promise.all([
-      learner.listProgress(),
-      dueCount(learner, at),
-      learner.listAttempts({ from: startOfDay(at), to: endOfDay(at) }),
-      readDailyMinutes(learner),
-    ])
+    if (learner.setSetting) await logSessionStep({ getSetting: learner.getSetting.bind(learner), setSetting: learner.setSetting.bind(learner) }, 'reviews', at).catch(() => undefined)
+    const plan = await loadTodayPlan(bundle, learner, at)
     if (mine !== token) return
-    const plan = planToday(bundle, progress, due, at, { dailyMinutes, listeningAnswersToday: listeningAnswers(attempts) })
-    const { goal } = plan
+    const due = plan.reviewsDue
 
     const h2 = el('h2', 'Reviews complete')
     h2.tabIndex = -1
     const count = el('p', `You reviewed ${plural(reviewed, 'card', 'cards')}.`, 'reviews-count')
-
-    const goalSection = el('section', undefined, 'checkpoint-goal')
-    const goalTitle = el('h3', 'Today’s goal')
-    goalTitle.id = 'reviews-goal-title'
-    goalSection.setAttribute('aria-labelledby', goalTitle.id)
-    const parts = el('ul', undefined, 'today-goal-parts')
-    const part = (label: string, done: boolean) => {
-      const li = el('li', undefined, done ? 'today-done' : undefined)
-      li.append(el('span', label), ' ', el('span', done ? 'Done' : 'Not yet', 'today-part-status'))
-      parts.append(li)
-    }
-    part(goalLabel(goal.main), goal.mainDone >= goal.main.target)
-    part('Clear due reviews', goal.reviewsCleared)
-    goalSection.append(
-      goalTitle,
-      el('p', goal.done === goal.total ? 'Goal reached' : `${goal.done} of ${goal.total} done`, 'checkpoint-goal-summary'),
-      parts,
-    )
-    // #175: the goal's next part, when it isn't more reviews ("Review more" below covers those).
-    const action = goalAction(plan)
-    if (action && action.kind !== 'reviews') goalSection.append(goalActionView(doc, action, 'checkpoint-goal-next'))
+    const goalSection = sessionView(doc, plan.session, { level: 3, id: 'reviews-session' })
 
     const next = el('nav', undefined, 'speed-drill-next')
     next.setAttribute('aria-label', 'After the reviews')
@@ -128,8 +102,7 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
       more.addEventListener('click', () => void render(true))
       next.append(more)
     }
-    next.append(todayLink())
-    children.push(next)
+    if (next.childElementCount) children.push(next)
     root.replaceChildren(...children)
     h2.focus()
   }

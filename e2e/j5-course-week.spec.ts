@@ -11,14 +11,23 @@ import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 test.describe.configure({ mode: 'serial' })
 
 const DAY = 24 * 60 * 60 * 1000
-// Tuesday 1 Dec 2026, 9am local: a lessons day (the goals alternate with listening days).
+// Tuesday 1 Dec 2026, 9am local.
 const START = new Date(2026, 11, 1, 9, 0, 0).getTime()
 
 let context: BrowserContext
 let page: Page
 const errors: string[] = []
 
-const plan = () => page.getByRole('region', { name: '5-day plan', exact: true })
+// The 5-day plan is on the Course tab, folded under "5-day plan".
+const plan = () => page.locator('.course-week')
+/** Opens the Course tab (loading the app afresh) and unfolds the plan. */
+async function openPlan() {
+  // Via Today, so Course is shown afresh even when it was the last screen.
+  await page.goto('./#/')
+  await page.goto('./#/syllabus')
+  const week = page.getByRole('main').locator('.course-week')
+  if (!(await week.evaluate((el) => (el as HTMLDetailsElement).open))) await week.locator('summary').click()
+}
 const rows = () => plan().getByRole('listitem')
 const row = (day: string) => rows().filter({ has: page.getByRole('heading', { level: 3, name: day, exact: true }) })
 
@@ -72,12 +81,13 @@ async function practise(lessonId: string, answers: number, at: number) {
   )
 }
 
-test('1. #84 First open: Today shows a plan for today and the next four days, and no further', async () => {
+test('1. #84 First open: the Course tab shows a plan for today and the next four days, and no further', async () => {
   await page.goto('./')
   // Let the service worker take control, as it would after a first visit, so step 5 can go offline.
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  await openPlan()
 
   await expect(plan()).toBeVisible()
   await expect(rows()).toHaveCount(5)
@@ -88,33 +98,33 @@ test('1. #84 First open: Today shows a plan for today and the next four days, an
     'Friday 4 Dec',
     'Saturday 5 Dec',
   ])
-  // Lessons days alternate with listening days, and the first lessons are the course's first.
-  await expect(row('Today')).toContainText(/\d+ lessons: At the stage door, Signing in/)
-  await expect(row('Tomorrow')).toContainText(/\d+ listening drills/)
+  // Each day is lessons and Speed drills, and the first lessons are the course's first.
+  await expect(row('Today')).toContainText(/\d+ lessons and \d+ Speed drills: At the stage door, Signing in/)
+  await expect(row('Tomorrow')).toContainText(/\d+ lessons and \d+ Speed drills/)
   await expect(row('Thursday 3 Dec')).toContainText(/lessons/)
 })
 
 test('2. #84 After a lesson, today shows what was done and what is left', async () => {
   await practise('ankommen.pfoertner.vocab', 12, START + 30 * 60 * 1000)
   await page.clock.setFixedTime(START + 60 * 60 * 1000)
-  await page.reload()
+  await openPlan()
   const today = row('Today')
   await expect(today).toContainText('So far: Completed At the stage door · 12 answers')
-  await expect(today).toContainText(/\d+ more lessons: Signing in/)
+  await expect(today).toContainText(/\d+ more lessons and \d+ Speed drills: Signing in/)
 })
 
 test('3. #84 Next day: yesterday is a retro, and the plan still looks five days ahead', async () => {
   await page.clock.setFixedTime(START + DAY)
-  await page.reload()
+  await openPlan()
   await expect(rows()).toHaveCount(6)
   await expect(row('Yesterday')).toContainText('Completed At the stage door · 12 answers')
   await expect(plan().getByRole('heading', { level: 3 }).last()).toHaveText('Sunday 6 Dec')
 })
 
 test('4. #84 Skips three days: the plan picks up where they are, with no penalty', async () => {
-  // Saturday 5 Dec, a lessons day; nothing was done on Wednesday, Thursday or Friday.
+  // Saturday 5 Dec; nothing was done on Wednesday, Thursday or Friday.
   await page.clock.setFixedTime(START + 4 * DAY)
-  await page.reload()
+  await openPlan()
   await expect(plan().getByRole('heading', { level: 3 })).toHaveText([
     'Tuesday 1 Dec',
     'Today',
@@ -127,21 +137,13 @@ test('4. #84 Skips three days: the plan picks up where they are, with no penalty
   await expect(row('Tuesday 1 Dec')).toContainText('Completed At the stage door')
   await expect(row('Today')).toContainText(/Signing in/)
   await expect(plan()).not.toContainText(/missed|behind|overdue|late/i)
-  // A new day brings a new post on the Video card (#161). Let its poster and avatar load, and so be
-  // cached, as they would for a learner who opened Today online, before step 5 goes offline.
-  const video = page.getByRole('region', { name: 'Video', exact: true })
-  await expect(video.locator('.video-watch')).toBeVisible()
-  await video.scrollIntoViewIfNeeded()
-  await expect
-    .poll(() => video.locator('img').evaluateAll((imgs) => imgs.length > 0 && imgs.every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0)))
-    .toBe(true)
 })
 
 test('5. #84 Offline: the plan still loads from the cache', async () => {
   await context.setOffline(true)
   try {
-    await page.goto('./')
-    await expect(page.locator('#status')).toHaveText(/Offline/)
+    await openPlan()
+    await expect(page.locator('#status')).toHaveText('Offline')
     await expect(rows()).toHaveCount(6)
     await expect(row('Today')).toContainText(/Signing in/)
   } finally {

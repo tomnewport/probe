@@ -9,12 +9,17 @@
   <body>
     <header class="app-header">
       <span class="brand">Probe</span>
-      <p id="status" aria-live="polite"></p>
+      <p id="status" aria-live="polite" hidden></p>
       <button id="install" hidden>Install app</button>
-      <button id="report-open" class="report-open" type="button" aria-haspopup="dialog" title="Feedback"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4zM12 8v3M12 13.5v.5" /></svg><span class="visually-hidden">Feedback</span></button>
-      <a class="settings-link" href="#/settings" data-screen="settings">Settings</a>
+      <details class="app-menu">
+        <summary aria-label="More" title="More"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></svg></summary>
+        <div class="app-menu-items">
+          <a href="#/settings" data-screen="settings">Settings</a>
+          <a href="#/videos" data-screen="videos">Videos</a>
+          <button id="report-open" class="report-open" type="button" aria-haspopup="dialog">Feedback</button>
+        </div>
+      </details>
     </header>
-    <aside id="report-intro" class="report-intro" aria-label="About feedback" hidden></aside>
     <div id="update" hidden>
       <span>New version available.</span>
       <button id="reload">Reload</button>
@@ -26,7 +31,8 @@
         <div id="today"><p>Loading…</p></div>
       </section>
       <section data-screen="syllabus" aria-labelledby="screen-syllabus-title" hidden>
-        <h1 id="screen-syllabus-title" tabindex="-1">Syllabus</h1>
+        <h1 id="screen-syllabus-title" tabindex="-1">Course</h1>
+        <div id="course-extras" class="course-extras"></div>
         <div id="syllabus"><p>Loading…</p></div>
       </section>
       <section data-screen="phrasebook" aria-labelledby="screen-phrasebook-title" hidden>
@@ -46,14 +52,14 @@
         <div id="reviews"><p>Loading…</p></div>
       </section>
       <section data-screen="videos" aria-labelledby="screen-videos-title" hidden>
-        <h1 id="screen-videos-title" tabindex="-1">Liked videos</h1>
+        <h1 id="screen-videos-title" tabindex="-1">Videos</h1>
         <div id="videos"><p>Loading…</p></div>
       </section>
       <section id="screen-settings" data-screen="settings" aria-labelledby="screen-settings-title" hidden>
         <h1 id="screen-settings-title" tabindex="-1">Settings</h1>
         <h2>Daily practice</h2>
         <p><label for="daily-minutes">Minutes a day</label><select id="daily-minutes" aria-describedby="daily-minutes-hint" disabled></select></p>
-        <p id="daily-minutes-hint">Today’s goal is sized to this.</p>
+        <p id="daily-minutes-hint">Today’s practice is sized to this.</p>
         <p class="toggles"><label><input type="checkbox" id="setting-letter-hints" disabled /> Highlight needed German letters</label></p>
         <p id="letter-hints-status" class="visually-hidden" role="status"></p>
         <h2>Sound and haptics</h2>
@@ -84,19 +90,13 @@
         <li>
           <a href="#/syllabus" data-screen="syllabus">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H20v14H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20M8 8h8M8 12h6" /></svg>
-            <span>Syllabus</span>
+            <span>Course</span>
           </a>
         </li>
         <li>
           <a href="#/phrasebook" data-screen="phrasebook">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5" /></svg>
             <span>Phrasebook</span>
-          </a>
-        </li>
-        <li>
-          <a href="#/progress" data-screen="progress">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 16v-4M12 16V8M17 16V5" /></svg>
-            <span>Progress</span>
           </a>
         </li>
       </ul>

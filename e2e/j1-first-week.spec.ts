@@ -20,7 +20,9 @@ let page: Page
 const errors: string[] = []
 
 const main = () => page.getByRole('main')
-const card = (name: string) => page.getByRole('region', { name, exact: true })
+const session = () => page.locator('#today').getByRole('region', { name: 'Today’s practice', exact: true })
+const go = () => session().getByRole('link', { name: /^Continue: / })
+const nav = (name: string) => page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true })
 
 test.beforeAll(async ({ browser }, testInfo) => {
   context = await browser.newContext(testInfo.project.use)
@@ -40,7 +42,7 @@ test.afterEach(() => {
   expect(errors, 'console errors').toEqual([])
 })
 
-test('1. #160 First open: Today offers a goal, then a feed with the first lesson, reviews and a Speed drill', async () => {
+test('1. First open: Today shows the day’s minutes and one Continue button for the first lesson', async () => {
   await page.goto('./')
   // Let the service worker take control now, as it would after a first visit, so step 7 can go offline.
   await page.evaluate(() => navigator.serviceWorker.ready)
@@ -48,19 +50,21 @@ test('1. #160 First open: Today offers a goal, then a feed with the first lesson
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
 
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
-  await expect(card('Today’s goal')).toBeVisible()
-  await expect(card('Learn').getByRole('link', { name: 'Start: At the stage door' })).toBeVisible()
-  await expect(card('Speed drill')).toBeVisible()
-  await expect(card('Reviews')).toBeVisible()
-  // #160: the cards are posts in a feed.
-  const feed = main().getByRole('feed')
-  for (const name of ['Learn', 'Reviews', 'Speed drill']) {
-    await expect(feed.getByRole('article', { name, exact: true })).toBeVisible()
-  }
+  await expect(session().getByText('0 of 30 min today')).toBeAttached()
+  await expect(session().getByText('30 minutes to go')).toBeVisible()
+  // One button, on the first screen, and nothing else to choose from.
+  await expect(go()).toHaveText('Continue')
+  await expect(go()).toHaveAccessibleName(/^Continue: At the stage door, lesson/)
+  await expect(go()).toBeInViewport()
+  await expect(main().locator('#today').getByRole('link')).toHaveCount(1)
+  // The steps ahead: a lesson, then a Speed drill.
+  await expect(session().getByRole('listitem').first()).toContainText('At the stage door')
+  await expect(session().getByRole('listitem').nth(1)).toContainText('Listening drill')
+  await expect(main().getByRole('feed')).toHaveCount(0)
 })
 
-test('2. #133 #110 Start on the Learn card opens the lesson: a short scene, then its exercises', async () => {
-  await card('Learn').getByRole('link', { name: 'Start: At the stage door' }).click()
+test('2. #133 #110 Continue opens the lesson: a short scene, then its exercises', async () => {
+  await go().click()
   await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.vocab$/)
   await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
 
@@ -142,30 +146,15 @@ test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, w
   await expect(reward.locator('video, img')).toBeVisible()
   const box = (await reward.boundingBox())!
   expect(box.width / box.height).toBeCloseTo(16 / 9, 1)
-  await expect(checkpoint.getByRole('region', { name: 'Today’s goal' })).toBeVisible()
-  // #175: the goal's button opens the next lesson (it is a lessons day), directly under the goal.
-  const goalNext = checkpoint.getByRole('region', { name: 'Today’s goal' }).getByRole('link', { name: 'Start lesson: Signing in' })
-  await expect(goalNext).toBeVisible()
-  await expect(checkpoint.getByRole('link', { name: /Signing in$/ })).toHaveCount(1)
+  // Today's session, with Continue for its next step: a Speed drill after a lesson.
+  const practice = checkpoint.getByRole('region', { name: 'Today’s practice' })
+  await expect(practice.getByText(/^\d+ of 30 min today$/)).toBeVisible()
+  await expect(practice.getByRole('link', { name: /^Continue: Listening drill/ })).toBeVisible()
+  await expect(checkpoint.locator('.checkpoint').getByRole('link')).toHaveCount(1)
 })
 
-test('5. #133 The next lesson starts, and Today and the Syllabus count the finished one', async () => {
-  await main().getByRole('link', { name: 'Start lesson: Signing in' }).click()
-  await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.gespraech$/)
-  await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
-
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
-  await expect(card('Learn').getByRole('link', { name: /: Signing in$/ })).toBeVisible()
-  await expect(page.getByText(/Learn \d+ lessons?/)).toBeVisible()
-  await expect(page.getByText(/^1 of \d+$/)).toBeVisible()
-
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Syllabus' }).click()
-  await expect(main().getByText('1 of 8 lessons done')).toBeVisible()
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
-})
-
-test('6. #120 The Speed drill card plays a drill in one tap, which ends with a result', async () => {
-  await card('Speed drill').getByRole('link', { name: /^Play/ }).click()
+test('5. #120 Continue plays the Speed drill, which ends with a result and Continue to the next lesson', async () => {
+  await main().getByRole('link', { name: /^Continue: Listening drill/ }).click()
   await expect(page).toHaveURL(/#\/speed\//)
   // Like a learner, plays again until at least one answer is right, so the chart has data.
   let scored = false
@@ -183,43 +172,58 @@ test('6. #120 The Speed drill card plays a drill in one tap, which ends with a r
   const review = main().getByRole('region', { name: 'Review the phrases' })
   await expect(review.getByRole('listitem')).toHaveCount(answered)
   await expect(review.getByRole('listitem').filter({ hasText: /Correct: you chose/ }).first()).toBeVisible()
-  await expect(main().getByRole('link', { name: 'Back to Speed' })).toBeVisible()
-  await expect(main().getByRole('link', { name: /Today/ })).toBeVisible()
+  await expect(main().getByRole('link', { name: /^Continue: Signing in/ })).toBeVisible()
 
   // The drill's correct answers are saved as attempts, so the Progress screen's Speed chart has data.
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Progress' }).click()
+  await nav('Course').click()
+  await main().getByRole('link', { name: /^Progress/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible()
   const speed = main().getByRole('region', { name: 'Speed' })
   await expect(speed.getByText(/No correct answers yet/)).toHaveCount(0)
   await expect(speed.getByRole('img', { name: /median seconds by day/ }).first()).toBeVisible()
 
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
+  await nav('Today').click()
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
+})
+
+test('6. #133 The next lesson starts from Continue, and Today and the Course count the finished one', async () => {
+  await go().click()
+  await expect(page).toHaveURL(/#\/syllabus\/ankommen\.pfoertner\.gespraech$/)
+  await expect(main().getByText(/aren’t available yet/)).toHaveCount(0)
+
+  await nav('Today').click()
+  await expect(go()).toHaveAccessibleName(/^Continue: Signing in/)
+  // The clock is fixed, so answers take no time and the minutes stay at 0 here; activeMinutes'
+  // unit tests cover the count.
+  await expect(session().getByText(/^\d+ of 30 min today$/)).toBeAttached()
+
+  await nav('Course').click()
+  await expect(main().getByText('1 of 8 lessons done')).toBeVisible()
+  await nav('Today').click()
 })
 
 test('7. Offline: Today and the current lesson still load from the cache', async () => {
   await context.setOffline(true)
   try {
     await page.goto('./')
-    await expect(page.locator('#status')).toHaveText(/Offline/)
-    await expect(card('Learn').getByRole('link')).toBeVisible()
-    await card('Learn').getByRole('link').click()
-    await expect(page.getByRole('heading', { level: 1, name: 'Syllabus' })).toBeVisible()
+    await expect(page.locator('#status')).toHaveText('Offline')
+    await expect(go()).toBeVisible()
+    await go().click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Course' })).toBeVisible()
     await expect(main().getByRole('heading', { level: 2 }).first()).toBeVisible()
   } finally {
     await context.setOffline(false)
   }
 })
 
-test('8. #123 Next day: reviews are due and clear from Today in one tap', async () => {
+test('8. #123 Next day: the session warms up with the reviews due, cleared from Today in one tap', async () => {
   await page.clock.setFixedTime(START + DAY)
   await page.goto('./')
-  const reviews = card('Reviews')
-  await expect(reviews.getByText(/No reviews due/)).toHaveCount(0)
-  await reviews.getByRole('link').click()
+  await expect(go()).toHaveAttribute('href', '#/reviews')
+  await go().click()
   await playLesson(main(), /reviewed/i)
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
-  await expect(card('Reviews').getByText(/No reviews due/)).toBeVisible()
+  await nav('Today').click()
+  await expect(go()).not.toHaveAttribute('href', '#/reviews')
 })
 
 test('10. #32 A story lesson: tap a word for its English, answer the questions, compare with model answers', async () => {
@@ -404,7 +408,9 @@ async function playLesson(root: Locator, done: RegExp = /^Lesson complete$/) {
 /** Plays a drill to the end by choosing the first option each time, whatever the drill. */
 async function playDrill(root: Locator) {
   for (let step = 0; step < 200; step++) {
-    if (await root.getByRole('link', { name: /Today/ }).isVisible()) return
+    // The result: Continue to the session's next step (or, outside a session, a link to Today).
+    if (await root.getByRole('link', { name: /^Continue: |Today/ }).first().isVisible()) return
+    if (await root.getByText(/^Drill complete/).isVisible()) return
     const cont = root.getByRole('button', { name: /^(Continue|Next)$/ })
     if (await cont.isVisible()) {
       await cont.click()

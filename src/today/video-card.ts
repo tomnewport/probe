@@ -4,7 +4,6 @@ import { loadVideoFeed, type VideoFeed, type VideoPost } from '../video-feed/mod
 import { characterIdOf, playFeedPost, posterImage, readStates, watchButton, type PlayerHooks } from '../video-feed/play'
 import type { VideoPlayer } from '../video-feed/player'
 import type { FeedRepository, PostState } from '../video-feed/state'
-import { videosHash } from '../video-feed/videos'
 import { CARD_FRONTS, handle } from './fronts'
 import { fillPostCard, postMedia, type PostCastMember } from './post'
 
@@ -37,7 +36,6 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  * by the date, and kept for the day once picked, so it stays after a reload and after it has been
  * answered. Both answers right likes it ("Liked!"); otherwise it is deferred, and the card says so
  * for the rest of the day. With nothing left to offer, the card says the learner is all caught up.
- * Every state links to the liked videos (`#/videos`).
  */
 export function createVideoCard(
   doc: Document,
@@ -55,11 +53,6 @@ export function createVideoCard(
     if (text !== undefined) node.textContent = text
     if (className) node.className = className
     return node
-  }
-  const likedLink = () => {
-    const a = el('a', 'Liked videos', 'today-action today-action-secondary')
-    a.href = videosHash
-    return a
   }
   const notice = (text: string) => {
     const p = el('p', text, 'video-post-notice')
@@ -79,7 +72,7 @@ export function createVideoCard(
       avatar: { characterId, member: member(characterId) },
       media,
       caption: [caption, ...notes],
-      actions: [likedLink()],
+      actions: [],
     })
     article.dataset.postId = post.id
   }
@@ -94,7 +87,7 @@ export function createVideoCard(
       avatar: { characterId, member: member(characterId) },
       media: withFront ? postMedia(doc, [{ ...CARD_FRONTS.video, member: member(characterId) }], base) : null,
       caption,
-      actions: [likedLink()],
+      actions: [],
     })
     delete article.dataset.postId
   }

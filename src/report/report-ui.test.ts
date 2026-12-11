@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createLogBuffer } from './log'
-import { REPORT_INTRO_SETTING, mountReport, mountReportIntro } from './report-ui'
+import { mountReport } from './report-ui'
 
 const context = { route: '#/phrasebook', appVersion: '1', browser: 'b', viewport: '1×1' }
 
@@ -155,32 +155,5 @@ describe('feedback flow', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     expect(heading()).toBe('Send feedback')
     expect(document.querySelector<HTMLElement>('.report-select-bar')!.hidden).toBe(true)
-  })
-})
-
-describe('mountReportIntro', () => {
-  const store = (values: Record<string, unknown> = {}) => ({
-    values,
-    getSetting: async (key: string) => values[key] as never,
-    setSetting: vi.fn(async (key: string, value: unknown) => {
-      values[key] = value
-      return { id: key, value: value as never, updatedAt: 1 }
-    }),
-  })
-
-  it('explains feedback and GitHub until dismissed, then never again', async () => {
-    const root = document.createElement('aside')
-    const repo = store()
-    await mountReportIntro(root, repo)
-    expect(root.hidden).toBe(false)
-    expect(root.textContent).toContain('Feedback is important')
-    expect(root.textContent).toContain('GitHub is where most software projects coordinate their development, and an account is free.')
-    root.querySelector('button')!.click()
-    await vi.waitFor(() => expect(root.hidden).toBe(true))
-    expect(repo.setSetting).toHaveBeenCalledWith(REPORT_INTRO_SETTING, true)
-
-    const again = document.createElement('aside')
-    await mountReportIntro(again, repo)
-    expect(again.hidden).toBe(true)
   })
 })

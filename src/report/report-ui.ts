@@ -10,8 +10,7 @@
  *    filled in when possible. They can copy either field if GitHub opens without it.
  *    Offline, the learner can still copy the draft.
  *
- * The first time the app is opened, a notice (`mountReportIntro`) says why feedback matters and
- * that sending it needs a free GitHub account.
+ * The dialog itself says that sending feedback needs a free GitHub account.
  */
 import type { LearnerRepository } from '../learner/repository'
 import type { LogBuffer } from './log'
@@ -335,35 +334,4 @@ export function mountReport(opts: ReportOptions): ReportFlow {
   button.addEventListener('click', start)
 
   return { start, current: () => report }
-}
-
-export const REPORT_INTRO_SETTING = 'report-intro-seen'
-
-/**
- * The first-run notice: feedback matters, and sending it needs a free GitHub account. Shown until
- * dismissed, then never again.
- */
-export async function mountReportIntro(root: HTMLElement, repo: Pick<LearnerRepository, 'getSetting' | 'setSetting'> | Promise<Pick<LearnerRepository, 'getSetting' | 'setSetting'>>): Promise<void> {
-  root.hidden = true
-  const store = await repo
-  if ((await store.getSetting(REPORT_INTRO_SETTING)) === true) return
-  const doc = root.ownerDocument
-  const dismiss = doc.createElement('button')
-  dismiss.type = 'button'
-  dismiss.textContent = 'Got it'
-  // Hidden once stored (a few ms), so a reload straight after can't bring it back. If storing
-  // fails it is hidden anyway, for this session.
-  dismiss.addEventListener('click', async () => {
-    dismiss.disabled = true
-    await store.setSetting(REPORT_INTRO_SETTING, true).catch(() => {})
-    root.hidden = true
-  })
-  const heading = doc.createElement('h2')
-  heading.textContent = 'Your feedback improves Probe'
-  const p1 = doc.createElement('p')
-  p1.textContent = 'Feedback is important to keep improving the app. Use the Feedback button (the speech bubble with an exclamation mark) at the top of any screen to tell us what works, what’s wrong or what’s missing.'
-  const p2 = doc.createElement('p')
-  p2.textContent = GITHUB_ACCOUNT_NOTE
-  root.replaceChildren(heading, p1, p2, dismiss)
-  root.hidden = false
 }

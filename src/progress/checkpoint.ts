@@ -7,12 +7,12 @@
  */
 import type { Feedback } from '../feedback/feedback'
 import type { PlayPrompt } from '../learn/conversation'
-import type { Attempt, LearnerRepository, Progress } from '../learner/repository'
-import { dueCount } from '../learner/scheduler'
-import { actionLabel, routeHash, typeLabel, type SyllabusContent } from '../syllabus/syllabus'
-import { readDailyMinutes } from '../today/goals'
-import { goalAction, goalActionView, type GoalAction } from '../today/next-action'
-import { planToday, type GoalInputs, type NextLesson, type TodayGoal } from '../today/plan'
+import type { Attempt, Progress } from '../learner/repository'
+import type { DrillContent } from '../speed/drills'
+import type { SyllabusContent } from '../syllabus/syllabus'
+import { loadTodayPlan, planToday, type GoalInputs, type SessionRepository } from '../today/plan'
+import type { SessionPlan } from '../today/session'
+import { sessionView } from '../today/session-view'
 
 export interface LessonResult {
   /** Answers that were correct. */
@@ -25,11 +25,8 @@ export interface LessonResult {
 
 export interface CheckpointData {
   result: LessonResult
-  goal: TodayGoal
-  /** The next unfinished part of today's goal (#175); null once the goal is reached. */
-  goalAction: GoalAction | null
-  /** Null when every lesson in the course is completed. */
-  nextLesson: NextLesson | null
+  /** Today's session, with the lesson just finished counted: Continue plays its next step. */
+  session: SessionPlan
 }
 
 /** Correct count and average response time over a lesson's attempts. */
@@ -41,9 +38,9 @@ export function summariseAttempts(attempts: readonly Pick<Attempt, 'correct' | '
 
 /**
  * Everything the checkpoint shows. `progress` should already include the lesson
- * just finished as completed, so it counts toward today's goal and isn't offered
- * as the next lesson. `now` is epoch ms; nothing here reads the clock.
- * `goalInputs` size and measure the goal as on the Today screen.
+ * just finished as completed, so it counts toward today's session and isn't offered
+ * next. `now` is epoch ms; nothing here reads the clock. `goalInputs` size and measure
+ * the session as on the Today screen.
  */
 export function buildCheckpoint(
   content: SyllabusContent,
@@ -54,20 +51,20 @@ export function buildCheckpoint(
   goalInputs: GoalInputs = {},
 ): CheckpointData {
   const plan = planToday(content, progress, reviewsDue, now, goalInputs)
-  return { result: summariseAttempts(attempts), goal: plan.goal, goalAction: goalAction(plan), nextLesson: plan.nextLesson }
+  return { result: summariseAttempts(attempts), session: plan.session }
 }
 
-export type CheckpointRepository = Pick<LearnerRepository, 'listProgress' | 'listDueReviews' | 'getSetting'>
+export type CheckpointRepository = SessionRepository
 
-/** Reads the progress, reviews due and daily minutes, then builds the checkpoint for a lesson's attempts. */
+/** Reads the learner's day, then builds the checkpoint for a lesson's attempts. */
 export async function loadCheckpoint(
-  content: SyllabusContent,
+  content: SyllabusContent & Partial<DrillContent>,
   repo: CheckpointRepository,
   attempts: readonly Pick<Attempt, 'correct' | 'responseMs'>[],
   now: number,
 ): Promise<CheckpointData> {
-  const [progress, due, dailyMinutes] = await Promise.all([repo.listProgress(), dueCount(repo, now), readDailyMinutes(repo)])
-  return buildCheckpoint(content, progress, due, attempts, now, { dailyMinutes })
+  const plan = await loadTodayPlan(content, repo, now)
+  return { result: summariseAttempts(attempts), session: plan.session }
 }
 
 /** The checkpoint's sound and haptic reward. */
@@ -127,9 +124,8 @@ export interface CheckpointOptions {
 }
 
 /**
- * Renders the checkpoint into `root`: a heading, the lesson's result, today's
- * goal with a button for its next unfinished part, and the next lesson (with a
- * one-tap link, unless the goal's button already opens it), then plays the chord and pulse.
+ * Renders the checkpoint into `root`: a heading, the lesson's result, and today's
+ * session with its Continue button for the next step, then plays the chord and pulse.
  * The entrance animation is CSS (`.checkpoint`), off under reduced motion.
  * Returns the heading, for the caller to focus.
  */
@@ -146,7 +142,7 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
   const h2 = el('h2', 'Lesson complete')
   h2.tabIndex = -1
 
-  const { result, goal, goalAction: action, nextLesson } = data
+  const { result, session } = data
   const stats = el('dl', undefined, 'checkpoint-stats')
   const stat = (label: string, value: string, name: string) => {
     const div = el('div')
@@ -158,47 +154,7 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
   stat('Correct', result.answered === 0 ? '–' : `${result.correct} of ${result.answered}`, 'correct')
   stat('Average time', result.averageMs === null ? '–' : formatSeconds(result.averageMs), 'average')
 
-  const goalSection = el('section', undefined, 'checkpoint-goal')
-  const goalTitle = el('h3', 'Today’s goal')
-  goalTitle.id = 'checkpoint-goal-title'
-  goalSection.setAttribute('aria-labelledby', goalTitle.id)
-  const bar = el('progress')
-  // The figures are in the text; the bar is decoration.
-  bar.max = goal.total
-  bar.value = goal.done
-  bar.setAttribute('aria-hidden', 'true')
-  goalSection.append(
-    goalTitle,
-    el('p', goal.done === goal.total ? 'Goal reached' : `${goal.done} of ${goal.total} done`, 'checkpoint-goal-summary'),
-    bar,
-  )
-  // #175: the next part of the goal, directly under it.
-  if (action) goalSection.append(goalActionView(doc, action, 'checkpoint-goal-next'))
-
-  const next = el('section', undefined, 'checkpoint-next')
-  const nextTitle = el('h3', 'Next lesson')
-  nextTitle.id = 'checkpoint-next-title'
-  next.setAttribute('aria-labelledby', nextTitle.id)
-  if (nextLesson) {
-    const { track, lesson, status } = nextLesson
-    next.append(
-      nextTitle,
-      el('p', lesson.title, 'checkpoint-next-lesson'),
-      el('p', `${track.title} · ${typeLabel[lesson.type]}`, 'checkpoint-next-detail'),
-    )
-    // The goal's button already opens this lesson: one way in, not two.
-    if (action?.href !== routeHash(lesson.id)) {
-      // Secondary beside the goal's button, so the goal's next step stands out.
-      const link = el('a', actionLabel[status], action ? 'checkpoint-action checkpoint-action-secondary' : 'checkpoint-action')
-      link.href = routeHash(lesson.id)
-      link.setAttribute('aria-label', `${actionLabel[status]}: ${lesson.title}`)
-      next.append(link)
-    }
-  } else {
-    next.append(nextTitle, el('p', 'You’ve done every lesson in the course.'))
-  }
-
-  wrap.append(h2, stats, goalSection, next)
+  wrap.append(h2, stats, sessionView(doc, session, { level: 3, id: 'checkpoint-session' }))
   root.replaceChildren(wrap)
   opts.rewards?.chord()
   opts.rewards?.pulse()

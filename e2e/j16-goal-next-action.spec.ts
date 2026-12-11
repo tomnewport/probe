@@ -1,24 +1,28 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import type { ContentBundle } from '../src/content/schema'
+import { dayNumber } from '../src/today/goals'
 
 /**
- * #175: a clear button under the daily goal for what remains. The reported case: the day's
- * lessons are done but reviews are due, so the goal reads "7 of 8 done". The button under the
- * goal names the reviews, shows the count, starts them in one tap, and goes once they're cleared.
+ * #175, now through the one-button session (proposal A): Today shows a single Continue button that
+ * plays the next step of a ready-made session. With reviews due, the session opens with a warm-up of
+ * reviews; once they are cleared, Continue moves on to the next step. With lessons left and nothing
+ * due, Continue names the next lesson and opens it.
  */
 
 const bundle = JSON.parse(readFileSync(new URL('../content/bundle.json', import.meta.url), 'utf8')) as ContentBundle
-// A fixed local morning on a lessons day (as in J1), so the goal is "Learn 7 lessons" at 30 minutes a day.
+// A fixed local morning (as in J1).
 const NOW = new Date(2026, 2, 2, 9, 0, 0).getTime()
 const DAY = 24 * 60 * 60 * 1000
 const LESSONS = bundle.tracks.flatMap((t) => t.lessonIds).slice(0, 7)
 const REVIEWS = bundle.vocab.slice(0, 3).map((v) => `${v.id}:de-en`)
 
-/** Writes progress and review records straight to the learner database. */
-async function seed(page: Page, { lessons = [] as string[], reviews = [] as string[], clearReviews = false }) {
+type Log = Partial<Record<'speed' | 'reviews' | 'bonus' | 'video', number>>
+
+/** Writes progress, review and session-log records straight to the learner database. */
+async function seed(page: Page, { lessons = [] as string[], reviews = [] as string[], clearReviews = false, log = undefined as Log | undefined }) {
   await page.evaluate(
-    async ({ lessons, reviews, clearReviews, now, day }) => {
+    async ({ lessons, reviews, clearReviews, log, today, now, day }) => {
       const db = await new Promise<IDBDatabase>((resolve, reject) => {
         const request = indexedDB.open('probe-learner')
         request.onsuccess = () => resolve(request.result)
@@ -31,17 +35,23 @@ async function seed(page: Page, { lessons = [] as string[], reviews = [] as stri
         tx.objectStore('reviews').put({ id, due: now - day, lastReviewedAt: now - 2 * day, reps: 1, lapses: 0, params: { ease: 2.5, intervalDays: 1 }, updatedAt: now })
       }
       tx.objectStore('settings').put({ id: 'sound', value: false, updatedAt: now })
+      if (log) {
+        const value = JSON.stringify({ day: today, speed: 0, reviews: 0, bonus: 0, video: 0, ...log })
+        tx.objectStore('settings').put({ id: 'sessionLog', value, updatedAt: now })
+      }
       await new Promise<void>((resolve, reject) => {
         tx.oncomplete = () => resolve()
         tx.onerror = () => reject(tx.error)
       })
       db.close()
     },
-    { lessons, reviews, clearReviews, now: NOW, day: DAY },
+    { lessons, reviews, clearReviews, log, today: dayNumber(NOW), now: NOW, day: DAY },
   )
 }
 
-test('J16 #175: the lessons are done but reviews are due; the button under the goal starts them', async ({ page }, testInfo) => {
+const session = (page: Page) => page.locator('#today').getByRole('region', { name: 'Today’s practice', exact: true })
+
+test('J16 #175: reviews are due; the session warms up with them, then moves on', async ({ page }, testInfo) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.clock.setFixedTime(NOW)
@@ -50,45 +60,42 @@ test('J16 #175: the lessons are done but reviews are due; the button under the g
   await seed(page, { lessons: LESSONS, reviews: REVIEWS })
   await page.reload()
 
-  const goal = page.getByRole('region', { name: 'Today’s goal', exact: true })
-  await expect(goal.getByText('7 of 8 done', { exact: true })).toBeVisible()
-  await expect(goal.getByText('Reviews are the last step: 3 reviews due.')).toBeVisible()
-  const start = goal.getByRole('link', { name: 'Start reviews: 3 reviews due', exact: true })
-  await expect(start).toBeVisible()
-  await expect(start).toHaveText('Start reviews')
-  // Visible with the goal on first view: no scrolling down the feed to find it.
-  const box = (await start.boundingBox())!
+  const go = session(page).getByRole('link', { name: 'Continue: Reviews, warm-up · 3 cards', exact: true })
+  await expect(go).toBeVisible()
+  await expect(go).toHaveText('Continue')
+  await expect(go).toHaveAttribute('href', '#/reviews')
+  // Visible on first view, and a comfortable tap target.
+  const box = (await go.boundingBox())!
   expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height)
   expect(box.height).toBeGreaterThanOrEqual(44)
-  await page.screenshot({ path: testInfo.outputPath('today-reviews-remaining.png') })
+  await page.screenshot({ path: testInfo.outputPath('today-reviews-warm-up.png') })
 
   // One step by keyboard: focus the button and press Enter.
-  await start.focus()
+  await go.focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#\/reviews$/)
   await expect(page.getByRole('main').getByText('3 cards to review.')).toBeVisible()
 
-  // The reviews cleared (as a finished session would): back on Today the goal is reached, with no button.
-  await seed(page, { clearReviews: true })
+  // The reviews cleared (as a finished warm-up would): back on Today, Continue moves on to a drill.
+  await seed(page, { clearReviews: true, log: { reviews: 1 } })
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click()
-  await expect(goal.getByText('Goal reached', { exact: true })).toBeVisible()
-  await expect(goal.getByRole('link')).toHaveCount(0)
-  await page.screenshot({ path: testInfo.outputPath('today-goal-reached.png') })
+  const next = session(page).locator('.session-continue')
+  await expect(next).toHaveAttribute('href', /^#\/speed\//)
+  await expect(session(page).locator('.session-step-reviews')).toHaveCount(0)
+  await page.screenshot({ path: testInfo.outputPath('today-after-reviews.png') })
   expect(errors).toEqual([])
 })
 
-test('J16 #175: with lessons left, the button under the goal continues them', async ({ page }, testInfo) => {
+test('J16 #175: with lessons left and nothing due, Continue names the next lesson and opens it', async ({ page }, testInfo) => {
   await page.clock.setFixedTime(NOW)
   await page.goto('./')
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
-  await seed(page, { lessons: LESSONS.slice(0, 2), reviews: REVIEWS })
+  await seed(page, { lessons: LESSONS.slice(0, 2), log: { speed: 2 } })
   await page.reload()
-  const goal = page.getByRole('region', { name: 'Today’s goal', exact: true })
-  await expect(goal.getByText('5 lessons left, then 3 reviews.')).toBeVisible()
   const next = bundle.lessons.find((l) => l.id === LESSONS[2])!
-  const start = goal.getByRole('link', { name: `Start lesson: ${next.title}`, exact: true })
-  await expect(start).toBeVisible()
-  await page.screenshot({ path: testInfo.outputPath('today-lessons-remaining.png') })
-  await start.click()
+  const go = session(page).getByRole('link', { name: `Continue: ${next.title}, lesson`, exact: false })
+  await expect(go).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('today-lesson-next.png') })
+  await go.click()
   await expect(page).toHaveURL(new RegExp(`#/syllabus/${LESSONS[2].replace(/\./g, '\\.')}$`))
 })

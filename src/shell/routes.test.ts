@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { hashFor, isTab, movedHash, nestedPath, parseHash, TABS } from './routes'
 
 describe('routes', () => {
-  it('has the four tabs in order', () => {
-    expect(TABS).toEqual(['today', 'syllabus', 'phrasebook', 'progress'])
+  it('has the three tabs in order', () => {
+    expect(TABS).toEqual(['today', 'syllabus', 'phrasebook'])
   })
 
   it.each([
@@ -48,7 +48,7 @@ describe('routes', () => {
   })
 
   it('knows which screens are tabs', () => {
-    expect(isTab('progress')).toBe(true)
+    expect(isTab('progress')).toBe(false)
     expect(isTab('settings')).toBe(false)
   })
 

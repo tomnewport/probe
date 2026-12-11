@@ -12,19 +12,19 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 
 | Id | Journey | Status |
 | --- | --- | --- |
-| [J1](j1-first-week.md) | **MVP.** A new singer's first session and next day: a lesson from Today, the checkpoint, a Speed drill, offline, and the next day's reviews | Spec and test. Step 9 is checked by unit tests (#124) |
+| [J1](j1-first-week.md) | **MVP.** A new singer's first session and next day: Today's one Continue button through a lesson, the checkpoint and a Speed drill, offline, and the next day's reviews | Spec and test. Step 9 is checked by unit tests (#124) |
 | J2 | Moving phones: export progress, import it on a new device, carry on where they left off | Stub |
 | J3 | Before a rehearsal: download a track's audio pack on Wi-Fi, then practise it in airplane mode with audio | Stub |
 | [J4](j4-module-picture.md) | Finishing Ankommen: the last lesson, an unlocked module picture, the next track offered, and the picture collection offline | Spec and test |
-| [J5](j5-course-week.md) | A course week with days skipped: the 5-day plan of daily goals alternating lessons and listening drills, retros of days practised, and re-planning with no penalty | Spec and test. Reviews building up over the week not yet covered |
+| [J5](j5-course-week.md) | A course week with days skipped: the 5-day plan in Course alternating lessons and listening drills, retros of days practised, and re-planning with no penalty | Spec and test. Reviews building up over the week not yet covered |
 | [J6](j6-phrasebook-lookup.md) | Looking a word up mid-rehearsal: Phrasebook search and a compound's word breakdown; then hear it, add it to reviews, see it come due | Spec and test for search and word breakdowns. Hearing, adding to reviews and coming due not yet covered |
 | J7 | Score drill: Find the place on an excerpt, at phone size, with keyboard only | Stub |
 | J8 | An app update arrives mid-lesson: the reload prompt waits until the lesson ends | Stub |
 | [J9](j9-score-markings.md) | Reading the markings in a score: tap a marking, see what it means and how a conductor says it, add it to reviews | Spec and test |
 | [J10](j10-noun-genders.md) | Bonus round: sorting nouns into der/die/das rooms against the clock, with mistakes going to reviews | Spec and test |
 | [J11](j11-souffleur.md) | Bonus round: Souffleur prompts lines from the grammar already learned, after the first Grammatik lesson | Spec and test |
-| [J12](j12-todays-video.md) | Today's video: one cast video a day in Today's feed, two timed questions, a like for both right, liked videos replayed offline, a new one the next day | Spec and test |
-| [J13](j13-feedback.md) | Sending feedback from a lesson: the first-run notice, general and on-screen feedback, the public preview, and the pre-filled GitHub issue, offline too | Spec and test |
+| [J12](j12-todays-video.md) | Today's video: one cast video a day on the Videos screen and as a session bonus, two timed questions, a like for both right, liked videos replayed offline, a new one the next day | Spec and test |
+| [J13](j13-feedback.md) | Sending feedback from a lesson: general and on-screen feedback, the public preview, and the pre-filled GitHub issue, offline too | Spec and test |
 | [J14](j14-translation-alternatives.md) | Reviewing phrases offline with accepted translations in both directions | Spec and test |
 | [J15](j15-typed-punctuation.md) | Typing optional punctuation and using umlaut keys on a phone in reviews | Spec and test |
 | [J17](j17-grammar-feedback.md) | Grammar feedback on a typed conversation reply, offline, apart from the self-grade | Spec and test |

@@ -13,7 +13,6 @@ import {
   type DayEntry,
   type PlannedDay,
 } from './days'
-import { planToday } from './plan'
 
 // Track A has six lessons, track B four (one a story, one of a type with no player).
 const content: Pick<ContentBundle, 'tracks' | 'lessons'> = {
@@ -30,11 +29,11 @@ const content: Pick<ContentBundle, 'tracks' | 'lessons'> = {
   ],
 }
 
-// Noon on Tue 1 Dec 2026, a lessons day; 2 Dec is a listening day, and so on alternately.
+// Noon on Tue 1 Dec 2026.
 const NOON = new Date(2026, 11, 1, 12).getTime()
 const HOUR = 3600 * 1000
-// 8 minutes a day: two lessons, or two listening drills.
-const MINUTES = 8
+// 14 minutes a day: two lessons and two Speed drills.
+const MINUTES = 14
 
 type P = Pick<Progress, 'id' | 'status' | 'completedAt'>
 type A = Pick<Attempt, 'exerciseType' | 'at'>
@@ -42,9 +41,8 @@ const done = (id: string, at: number): P => ({ id, status: 'completed', complete
 const answers = (n: number, at: number, exerciseType = 'flashcard-de-en'): A[] =>
   Array.from({ length: n }, () => ({ exerciseType, at }))
 
-function days(progress: P[], attempts: A[], now: number): DayEntry[] {
-  const { goal } = planToday(content, progress, 0, now, { dailyMinutes: MINUTES })
-  return planDays(content, progress, attempts, goal, MINUTES, now)
+function days(progress: P[], attempts: A[], now: number, speedToday = 0): DayEntry[] {
+  return planDays(content, progress, attempts, MINUTES, now, speedToday)
 }
 const plans = (entries: DayEntry[]) => entries.filter((e): e is PlannedDay => e.kind === 'plan')
 const summary = (entries: DayEntry[]) =>
@@ -59,14 +57,13 @@ describe('planDays', () => {
     expect(new Date(entries[4].day).getDate()).toBe(5)
   })
 
-  it('plans lessons in course order, as if each day goes to plan, alternating with listening days', () => {
+  it('plans lessons in course order with Speed drills, as if each day goes to plan', () => {
     expect(summary(days([], [], NOON))).toEqual([
-      'Today: 2 lessons: A1, A2',
-      'Tomorrow: 2 listening drills',
-      'Thursday 3 Dec: 2 lessons: A3, A4',
-      'Friday 4 Dec: 2 listening drills',
-      // Track A is close to done by then, so the goal is to finish it.
-      'Saturday 5 Dec: Finish A: A5, A6',
+      'Today: 2 lessons and 2 Speed drills: A1, A2',
+      'Tomorrow: 2 lessons and 2 Speed drills: A3, A4',
+      'Thursday 3 Dec: 2 lessons and 2 Speed drills: A5, A6',
+      'Friday 4 Dec: 2 lessons and 2 Speed drills: B1, B story',
+      'Saturday 5 Dec: 1 lesson and 2 Speed drills: B2',
     ])
   })
 
@@ -74,34 +71,29 @@ describe('planDays', () => {
     // Nothing done on 1 Dec or 2 Dec: on 3 Dec the plan starts where the learner is.
     const entries = days([], [], NOON + 2 * 24 * HOUR)
     expect(entries.every((e) => e.kind === 'plan')).toBe(true)
-    expect(summary(entries)).toEqual([
-      'Today: 2 lessons: A1, A2',
-      'Tomorrow: 2 listening drills',
-      'Saturday 5 Dec: 2 lessons: A3, A4',
-      'Sunday 6 Dec: 2 listening drills',
-      'Monday 7 Dec: Finish A: A5, A6',
+    expect(summary(entries).slice(0, 3)).toEqual([
+      'Today: 2 lessons and 2 Speed drills: A1, A2',
+      'Tomorrow: 2 lessons and 2 Speed drills: A3, A4',
+      'Saturday 5 Dec: 2 lessons and 2 Speed drills: A5, A6',
     ])
   })
 
   it('re-plans when the learner falls behind: what is left moves on to the next days', () => {
     // Only one of the two lessons planned for 1 Dec was done.
     const progress = [done('a.1', NOON)]
-    const sameDay = days(progress, answers(12, NOON), NOON + HOUR)
+    const sameDay = days(progress, answers(12, NOON), NOON + HOUR, 1)
     expect(summary(sameDay).slice(0, 3)).toEqual([
-      'Today: 1 more lesson: A2',
-      'Tomorrow: 2 listening drills',
-      'Thursday 3 Dec: 2 lessons: A3, A4',
+      'Today: 1 more lesson and 1 Speed drill: A2',
+      'Tomorrow: 2 lessons and 2 Speed drills: A3, A4',
+      'Thursday 3 Dec: 2 lessons and 2 Speed drills: A5, A6',
     ])
     expect(plans(sameDay)[0].done).toEqual({ lessons: [{ id: 'a.1', title: 'A1' }], listeningDrills: 0, answers: 12 })
 
-    // Two days later (a lessons day), the unfinished lesson is first on the plan.
-    expect(summary(days(progress, answers(12, NOON), NOON + 2 * 24 * HOUR))).toEqual([
+    // Two days later, the unfinished lesson is first on the plan.
+    expect(summary(days(progress, answers(12, NOON), NOON + 2 * 24 * HOUR)).slice(0, 3)).toEqual([
       'Tuesday 1 Dec: Completed A1 · 12 answers',
-      'Today: 2 lessons: A2, A3',
-      'Tomorrow: 2 listening drills',
-      'Saturday 5 Dec: 2 lessons: A4, A5',
-      'Sunday 6 Dec: 2 listening drills',
-      'Monday 7 Dec: Finish A: A6',
+      'Today: 2 lessons and 2 Speed drills: A2, A3',
+      'Tomorrow: 2 lessons and 2 Speed drills: A4, A5',
     ])
   })
 
@@ -121,19 +113,20 @@ describe('planDays', () => {
     expect(entries.map((e) => e.offset)).toEqual([-3, -1, 0, 1, 2, 3, 4])
   })
 
-  it('counts a lesson completed today in today’s retro and its goal, not in a plan', () => {
+  it('counts a lesson completed today in today’s retro and its session, not in a plan', () => {
     const progress = [done('a.1', NOON - HOUR), done('a.2', NOON)]
-    const [today, ...later] = plans(days(progress, [], NOON))
+    const [today, ...later] = plans(days(progress, [], NOON, 2))
     expect(planText(today)).toBe('Nothing left on the plan')
     expect(retroText(today.done!)).toBe('Completed A1, A2')
     expect(later.flatMap((d) => d.lessons.map((l) => l.id))).not.toContain('a.1')
-    expect(later[1].lessons.map((l) => l.id)).toEqual(['a.3', 'a.4'])
+    expect(later[0].lessons.map((l) => l.id)).toEqual(['a.3', 'a.4'])
   })
 
   it('stops planning lessons when the course is done', () => {
     const progress = content.lessons.map((l) => done(l.id, NOON - 3 * 24 * HOUR))
     const entries = plans(days(progress, [], NOON))
-    expect(entries.every((d) => d.goal.kind === 'listening' && d.lessons.length === 0)).toBe(true)
+    expect(entries.every((d) => d.drills === 2 && d.lessons.length === 0)).toBe(true)
+    expect(planText(entries[1])).toBe('2 Speed drills')
   })
 
   it('leaves lessons with no player out of the plan but lists one completed in a retro', () => {
@@ -172,15 +165,16 @@ describe('text', () => {
       kind: 'plan',
       day: NOON,
       offset: 2,
-      goal: { kind: 'lessons', target: 1 },
-      toDo: 1,
-      lessons: [],
+      lessons: [{ id: 'a.1', title: 'A1' }],
+      drills: 0,
       ...p,
     })
-    expect(planText(plan({}))).toBe('1 lesson')
-    expect(planText(plan({ goal: { kind: 'listening', target: 3 }, toDo: 3 }))).toBe('3 listening drills')
-    expect(planText(plan({ offset: 0, goal: { kind: 'listening', target: 3 }, toDo: 1 }))).toBe('1 more listening drill')
-    expect(planText(plan({ goal: { kind: 'module', target: 1, track: { id: 'a', title: 'A' } } }))).toBe('Finish A')
+    expect(planText(plan({}))).toBe('1 lesson: A1')
+    expect(planText(plan({ lessons: [], drills: 3 }))).toBe('3 Speed drills')
+    const so = { lessons: [], listeningDrills: 0, answers: 4 }
+    expect(planText(plan({ offset: 0, lessons: [], drills: 1, done: so }))).toBe('1 more Speed drill')
+    expect(planText(plan({ offset: 0, drills: 2, done: so }))).toBe('1 more lesson and 2 Speed drills: A1')
+    expect(planText(plan({ lessons: [], drills: 0 }))).toBe('Nothing left on the plan')
     expect(retroText({ lessons: [], listeningDrills: 1, answers: 1 })).toBe('1 listening drill · 1 answer')
   })
 })

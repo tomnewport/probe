@@ -57,32 +57,35 @@ async function chooseType(name: string) {
   await dialog().getByRole('button', { name: 'Next' }).click()
 }
 
+/** Opens Feedback from the header's menu. */
+async function openFeedback() {
+  await page.getByRole('banner').getByLabel('More').click()
+  await page.getByRole('banner').getByRole('button', { name: 'Feedback' }).click()
+}
+
 async function write(text: string) {
   await dialog().getByRole('textbox', { name: 'Your feedback' }).fill(text)
   await dialog().getByRole('button', { name: 'Next' }).click()
   await expect(dialog().getByRole('heading', { name: 'Check your feedback' })).toBeVisible()
 }
 
-test('1. #85 The first visit explains feedback and the free GitHub account, until dismissed', async () => {
+test('1. #85 Feedback sits in the header’s menu, with no notice in the way on first open', async () => {
   await page.goto('./')
-  const intro = page.getByRole('complementary', { name: 'About feedback' })
-  await expect(intro).toBeVisible()
-  await expect(intro).toContainText('Feedback is important to keep improving the app')
-  await expect(intro).toContainText('needs a GitHub account. GitHub is where most software projects coordinate their development, and an account is free.')
-  await intro.getByRole('button', { name: 'Got it' }).click()
-  await expect(intro).toBeHidden()
-  await page.reload()
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
-  await expect(intro).toBeHidden()
+  await expect(page.getByRole('complementary', { name: 'About feedback' })).toHaveCount(0)
+  await expect(page.getByRole('banner').getByRole('button', { name: 'Feedback' })).toBeHidden()
+  await page.getByRole('banner').getByLabel('More').click()
+  await expect(page.getByRole('banner').getByRole('button', { name: 'Feedback' })).toBeVisible()
+  await page.getByRole('banner').getByLabel('More').click()
 })
 
 test('2. #85 In a lesson, Feedback asks general or on screen, then the type, then text that can’t be empty', async () => {
-  await nav('Syllabus').click()
+  await nav('Course').click()
   await main().getByRole('link', { name: /Probe/ }).first().click()
   await main().getByRole('link', { name: /^Start\s*: Markings in the score$/ }).click()
   await expect(main().getByRole('button', { name: 'Marking: zurückhaltend' })).toBeVisible()
 
-  await page.getByRole('banner').getByRole('button', { name: 'Feedback' }).click()
+  await openFeedback()
   await expect(dialog().getByRole('heading', { name: 'Send feedback' })).toBeVisible()
   await dialog().getByRole('button', { name: 'General feedback' }).click()
   await expect(dialog().getByRole('radio')).toHaveCount(6)
@@ -122,14 +125,14 @@ test('3. #85 The preview shows what will be posted publicly, then GitHub opens w
 
   // Returning after dismissing the dialog still brings back the same draft.
   await page.keyboard.press('Escape')
-  await page.getByRole('banner').getByRole('button', { name: 'Feedback' }).click()
+  await openFeedback()
   expect(await preview.textContent()).toBe(shown)
   await dialog().getByRole('button', { name: 'Close' }).click()
   await expect(dialog()).toBeHidden()
 })
 
 test('4. #85 Feedback about something on screen: tapping a marking selects it without opening it', async () => {
-  await page.getByRole('banner').getByRole('button', { name: 'Feedback' }).click()
+  await openFeedback()
   await dialog().getByRole('button', { name: 'About something on screen' }).click()
   const bar = page.getByRole('region', { name: 'Choose what your feedback is about' })
   await expect(bar).toContainText('Tap the part of the screen your feedback is about.')
@@ -165,7 +168,7 @@ test('5. #85 Offline, it says so and keeps the feedback; back online it sends', 
 
 test('6. An oversized draft opens a short link and can be copied even if clipboard access fails', async () => {
   await dialog().getByRole('button', { name: 'Close' }).click()
-  await page.getByRole('banner').getByRole('button', { name: 'Feedback' }).click()
+  await openFeedback()
   await dialog().getByRole('button', { name: 'General feedback' }).click()
   await chooseType('A bug in the app')
   const text = '界'.repeat(1000)
