@@ -60,6 +60,9 @@ export interface ScoreMarkingsOptions {
 
 const percent = (n: number, of: number) => `${(n / of) * 100}%`
 
+/** Clear space between a marking and the outline drawn around it. */
+const MARKING_PAD = '0.375rem'
+
 /**
  * Renders the excerpt with a button over each tappable marking, and the card for the last one
  * tapped below it. Each marking button is focusable and named after the marking, so the screen
@@ -162,7 +165,13 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
     button.setAttribute('aria-label', `Marking: ${label}`)
     button.setAttribute('aria-pressed', 'false')
     const [x, y, w, h] = card.marking.box
-    Object.assign(button.style, { left: percent(x - vx, vw), top: percent(y - vy, vh), width: percent(w, vw), height: percent(h, vh) })
+    // The outline is padded out from the marking so the marking itself stays clear inside it.
+    Object.assign(button.style, {
+      left: `calc(${percent(x - vx, vw)} - ${MARKING_PAD})`,
+      top: `calc(${percent(y - vy, vh)} - ${MARKING_PAD})`,
+      width: `calc(${percent(w, vw)} + 2 * ${MARKING_PAD})`,
+      height: `calc(${percent(h, vh)} + 2 * ${MARKING_PAD})`,
+    })
     button.addEventListener('click', () => open(card, button))
     targets.append(button)
     return button

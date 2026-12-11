@@ -1480,26 +1480,28 @@ html:has(.scene-footer) {
 .score-markings-score > svg { display: block; width: 100%; height: auto; fill: currentColor; }
 .score-markings-score > svg svg { color: inherit; }
 .score-markings-targets { position: absolute; inset: 0; }
-/* Each tappable marking is boxed and haloed so the learner can't miss it: a solid border, a
-   fill, and a pulsing ring until it has been opened, then a tick. The target grows to at least 44px. */
+/* Each tappable marking is outlined, never covered: the outline is padded out from the marking
+   (see MARKING_PAD), with no fill over the ink, and a halo pulses outside it until it has been
+   opened. Once seen, a tick sits beside the outline's top-right corner, off the marking.
+   The target grows to at least 44px. */
 .score-marking {
   position: absolute; margin: 0; padding: 0; min-height: 0;
-  border: 3px solid var(--wine); border-radius: 0.375rem;
-  background: color-mix(in srgb, var(--wine) 24%, transparent);
-  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--wine) 35%, transparent);
+  border: 2px solid var(--wine); border-radius: 0.5rem;
+  background: transparent;
+  box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--wine) 25%, transparent);
   animation: score-marking-attention 1.6s ease-out infinite;
   cursor: pointer;
 }
 .score-marking::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
-.score-marking.is-seen { border-width: 2px; background: color-mix(in srgb, var(--wine) 10%, transparent); animation: none; box-shadow: none; }
+.score-marking.is-seen { border-width: 1.5px; border-color: color-mix(in srgb, var(--wine) 70%, transparent); animation: none; box-shadow: none; }
 .score-marking.is-seen::before {
-  content: '✓'; position: absolute; top: -0.75rem; right: -0.75rem; z-index: 1;
-  display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%;
-  background: var(--wine); color: var(--on-wine); font-size: 0.8125rem; font-weight: 700; line-height: 1;
+  content: '✓'; position: absolute; bottom: calc(100% - 0.375rem); left: calc(100% - 0.375rem); z-index: 1;
+  display: grid; place-items: center; width: 1.125rem; height: 1.125rem; border-radius: 50%;
+  background: var(--wine); color: var(--on-wine); font-size: 0.75rem; font-weight: 700; line-height: 1;
 }
-.score-marking[aria-pressed='true'] { background: color-mix(in srgb, var(--wine) 32%, transparent); }
+.score-marking[aria-pressed='true'] { border-width: 3px; border-color: var(--wine); background: color-mix(in srgb, var(--wine) 6%, transparent); }
 .score-marking:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-@keyframes score-marking-attention { 50% { box-shadow: 0 0 0 0.75rem color-mix(in srgb, var(--wine) 10%, transparent); } }
+@keyframes score-marking-attention { 50% { box-shadow: 0 0 0 0.625rem color-mix(in srgb, var(--wine) 0%, transparent); } }
 
 /* The card floats over the score beside its marking (its position, including `left`, is set inline). */
 .score-marking-card {
