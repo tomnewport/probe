@@ -26,7 +26,7 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | [J12](j12-todays-video.md) | Today's video: one cast video a day on the Videos screen and as a session bonus, two timed questions, a like for both right, liked videos replayed offline, a new one the next day | Spec and test |
 | [J13](j13-feedback.md) | Sending feedback from a lesson: general and on-screen feedback, the public preview, and the pre-filled GitHub issue, offline too | Spec and test |
 | [J14](j14-translation-alternatives.md) | Reviewing phrases offline with accepted translations in both directions | Spec and test |
-| [J15](j15-typed-punctuation.md) | Typing optional punctuation and using umlaut keys on a phone in reviews | Spec and test |
+| [J15](j15-typed-punctuation.md) | Typing optional punctuation and using Probe's keyboard on a phone in reviews | Spec and test |
 | [J17](j17-grammar-feedback.md) | Grammar feedback on a typed conversation reply, offline, apart from the self-grade | Spec and test |
 | [J18](j18-lesson-video.md) | A character video in a lesson: watch, answer two untimed questions, see the right answers, and come back offline to a replay without the questions | Spec and test |
 | [J19](j19-compound-practice.md) | Exploring the parts of a compound after a vocabulary answer is scored | Spec and test |

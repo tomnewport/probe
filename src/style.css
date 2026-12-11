@@ -524,38 +524,46 @@ body.in-session .flashcards-direction {
   text-underline-offset: 0.2em;
 }
 .typed-answer-dont-know:hover { color: var(--wine); }
-.typed-answer-german-keys, .german-key-hint { display: none; }
-/* On phones the keys are a bar on top of the keyboard, shown only while the field has focus
-   (tapping a key keeps it), so they never push the question around. */
-@media (any-pointer: coarse) {
-  .typed-answer:focus-within .typed-answer-german-keys:not([hidden]) {
+.osk, .osk-hint { display: none; }
+/* On phones Probe's keyboard replaces the phone's (the field has inputmode="none"). It sits at the
+   bottom while the answer has focus (keys keep it), so it never pushes the question around. */
+@media (pointer: coarse) {
+  .typed-answer:focus-within .osk {
     position: fixed;
     left: 0;
     right: 0;
     bottom: var(--keyboard-inset);
     z-index: 3;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     gap: 0.375rem;
-    padding: 0.375rem max(0.5rem, env(safe-area-inset-left));
-    background: var(--card);
+    padding: 0.5rem max(0.25rem, env(safe-area-inset-left)) max(0.5rem, env(safe-area-inset-bottom));
+    background: var(--soft);
     border-top: 1px solid var(--line);
+    touch-action: manipulation;
+    user-select: none;
   }
-  .typed-answer-german-keys button {
+  body:has(.typed-answer:focus-within) { padding-bottom: 15rem; }
+  .osk-row { display: flex; justify-content: center; gap: 0.25rem; }
+  .osk-key {
     flex: 1 1 0;
-    max-width: 4.5rem;
-    min-width: 44px;
+    min-width: 0;
+    max-width: 3rem;
     min-height: 44px;
     padding: 0;
-    touch-action: manipulation;
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.125rem;
   }
-  [data-letter-hints='on'] .typed-answer-german-keys button[data-needed]:enabled {
-    background: var(--wine);
-    color: var(--on-wine);
-  }
-  [data-letter-hints='on'] .typed-answer-german-keys button[data-needed]:enabled .german-key-hint {
-    display: inline;
-  }
+  .osk-key:active { background: var(--soft); }
+  .osk-wide { flex-grow: 1.5; max-width: 4.5rem; font-size: 1rem; }
+  .osk-space { flex-grow: 5; max-width: none; color: var(--muted); font-size: 0.875rem; }
+  .osk-shift[aria-pressed='true'], .osk-enter { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
+  [data-letter-hints='on'] .osk-key[data-needed] { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
+  [data-letter-hints='on'] .osk-key[data-needed] .osk-hint { display: inline; }
 }
 .typed-answer-feedback { flex-basis: 100%; margin: 0; min-height: 1.5em; }
 /* Feedback colours; the words ("Correct", "Not quite. Answer: …") say it too. */
