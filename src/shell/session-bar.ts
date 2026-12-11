@@ -8,6 +8,7 @@ import {
   type LessonProgress,
   type SessionHeading,
 } from './lesson'
+import { onCue as onAnswerCue, type Cue } from '../feedback/cues'
 
 /** Above this many questions the bar is one continuous track instead of segments. */
 export const MAX_SEGMENTS = 24
@@ -23,6 +24,8 @@ export interface SessionBarOptions {
     sessionHeading?(): SessionHeading | null
     onSessionHeadingChange?(listener: () => void): void
   }
+  /** Answer cues (right, wrong), so only a right answer's segment swells; defaults to `onCue`. */
+  onCue?: (listener: (cue: Cue) => void) => void
 }
 
 /**
@@ -30,7 +33,7 @@ export interface SessionBarOptions {
  * session or drill is under way, the tab bar and the brand give way to a ✕ that leaves for
  * Today, the activity's title and a line under it (its track or kind, or what the question asks:
  * "German → English"), and its progress: "4 of 12" and a segment per question (finished ones
- * filled, the current one marked; the one just finished pops a tick). Counts have no noun, whatever the questions are (words,
+ * filled, the current one marked; one just finished with a right answer swells). Counts have no noun, whatever the questions are (words,
  * phrases, calls). The header's ⋯ menu stays, so Feedback and Settings are a tap away. The
  * bar's elements are in index.html (`#session-exit`, `#session-bar`), so the ✕ is wired by the
  * shell like any other screen link.
@@ -38,6 +41,7 @@ export interface SessionBarOptions {
 export function mountSessionBar({
   doc,
   lesson = { isLessonActive, onLessonActiveChange, lessonProgress, onLessonProgressChange, sessionHeading, onSessionHeadingChange },
+  onCue = onAnswerCue,
 }: SessionBarOptions): { refresh(): void } {
   const exit = doc.getElementById('session-exit')
   const bar = doc.getElementById('session-bar')
@@ -49,8 +53,16 @@ export function mountSessionBar({
     return node
   }
 
-  // The progress last shown, so the segment just finished can play its tick.
+  // The progress last shown, so the segment just finished can swell.
   let shown: LessonProgress | null = null
+  // Whether the last answer was right: only then does the finished segment swell.
+  let right = false
+  // The segment swelling now, or -1.
+  let swelling = -1
+  onCue((cue) => {
+    if (cue === 'correct') right = true
+    else if (cue === 'wrong') right = false
+  })
 
   function refresh(): void {
     const active = lesson.isLessonActive()
@@ -59,7 +71,14 @@ export function mountSessionBar({
     if (!bar) return
     const named = active ? (lesson.sessionHeading?.() ?? null) : null
     const progress = active ? lesson.lessonProgress() : null
-    const justDone = progress && shown && progress.total === shown.total && progress.done === shown.done + 1 ? shown.done : -1
+    const same = progress && shown && progress.total === shown.total && progress.done === shown.done
+    const advanced = progress && shown && progress.total === shown.total && progress.done === shown.done + 1
+    // A re-render with the same progress (e.g. the question line changing) keeps the swell.
+    if (advanced) {
+      swelling = right ? shown!.done : -1
+      right = false
+    } else if (!same) swelling = -1
+    const justDone = swelling
     shown = progress
     if (!named && !progress) {
       bar.hidden = true
@@ -89,11 +108,8 @@ export function mountSessionBar({
         for (let i = 0; i < total; i++) {
           const state = i < done ? 'done' : i === done ? 'now' : 'todo'
           const segment = el('span', undefined, `session-progress-segment session-progress-${state}`)
-          if (i === justDone) {
-            // A tick pops up from the segment just finished, then fades (CSS; still under reduced motion).
-            segment.classList.add('session-progress-just')
-            segment.append(el('span', '✓', 'session-progress-tick'))
-          }
+          // A segment finished with a right answer swells: a soft bulge runs along it (CSS).
+          if (i === justDone) segment.classList.add('session-progress-just')
           meter.append(segment)
         }
       } else {
