@@ -83,7 +83,9 @@ describe('app shell', () => {
     mountShell(document, win)
     const menu = document.querySelector<HTMLDetailsElement>('header details.app-menu')!
     expect(menu.querySelector('summary')!.getAttribute('aria-label')).toBe('More')
-    expect([...menu.querySelectorAll('a, button')].map((e) => e.textContent?.trim())).toEqual(['Settings', 'Videos', 'Feedback'])
+    expect([...menu.querySelectorAll('a, button')].map((e) => e.textContent?.trim())).toEqual(['Settings', 'Videos'])
+    // Feedback is a control of its own, just before the menu.
+    expect(menu.previousElementSibling?.getAttribute('aria-label')).toBe('Feedback')
     click(menu.querySelector<HTMLElement>('a[data-screen="settings"]')!)
     expect(visibleScreens()).toEqual(['settings'])
     expect(nav().querySelectorAll('[aria-current]')).toHaveLength(0)

@@ -156,7 +156,7 @@ trackKeyboardInset(window)
 // Course: the syllabus's top level also shows the 5-day plan and links to Progress and to the drills and games.
 const course = mountCourse({ root: $('course-extras'), content, repo })
 
-// App shell: tab bar (Today, Course, Phrasebook), the header's menu (Settings, Videos, Feedback),
+// App shell: tab bar (Today, Course, Phrasebook), Feedback and the header's menu (Settings, Videos),
 // the screens a session step opens (Reviews, Speed, Videos), Progress, and hash routes.
 mountShell(document, window, (screen) => {
   closeMenu()
@@ -279,7 +279,7 @@ void bindFeedbackToggles(
 // Settings: export progress to a file and import it (e.g. on a new phone), until sync exists.
 mountBackup({ root: $('backup'), repo })
 
-// Feedback (#85): Feedback in the header's menu opens a report that is sent as a pre-filled
+// Feedback (#85): the header's Feedback button (beside the ⋯ menu) opens a report that is sent as a pre-filled
 // GitHub issue. The report explains that a free GitHub account is needed.
 mountReport({
   doc: document,

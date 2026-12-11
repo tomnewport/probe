@@ -57,9 +57,8 @@ async function chooseType(name: string) {
   await dialog().getByRole('button', { name: 'Next' }).click()
 }
 
-/** Opens Feedback from the header's menu. */
+/** Opens Feedback from the header. */
 async function openFeedback() {
-  await page.getByRole('banner').getByLabel('More').click()
   await page.getByRole('banner').getByRole('button', { name: 'Feedback' }).click()
 }
 
@@ -69,14 +68,15 @@ async function write(text: string) {
   await expect(dialog().getByRole('heading', { name: 'Check your feedback' })).toBeVisible()
 }
 
-test('1. #85 Feedback sits in the header’s menu, with no notice in the way on first open', async () => {
+test('1. #85 Feedback is a header control beside the ⋯ menu, with no notice in the way on first open', async () => {
   await page.goto('./')
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
   await expect(page.getByRole('complementary', { name: 'About feedback' })).toHaveCount(0)
-  await expect(page.getByRole('banner').getByRole('button', { name: 'Feedback' })).toBeHidden()
-  await page.getByRole('banner').getByLabel('More').click()
-  await expect(page.getByRole('banner').getByRole('button', { name: 'Feedback' })).toBeVisible()
-  await page.getByRole('banner').getByLabel('More').click()
+  const feedback = page.getByRole('banner').getByRole('button', { name: 'Feedback' })
+  await expect(feedback).toBeVisible()
+  // Just before the ⋯ menu.
+  const [f, more] = await Promise.all([feedback.boundingBox(), page.getByRole('banner').getByLabel('More').boundingBox()])
+  expect(f!.x + f!.width).toBeLessThanOrEqual(more!.x + 1)
 })
 
 test('2. #85 In a lesson, Feedback asks general or on screen, then the type, then text that can’t be empty', async () => {

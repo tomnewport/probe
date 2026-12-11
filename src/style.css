@@ -283,7 +283,24 @@ body.in-session [data-screen='speed'] .minigame-up { display: none; }
 body.in-session .brand { display: none; }
 body.in-session .tabs { display: none; }
 body.in-session { padding-bottom: env(safe-area-inset-bottom); }
-.app-menu { margin-left: auto; margin-right: -0.5rem; position: relative; }
+/* Feedback is a top-level control just before the ⋯ menu, so it's always one tap away. */
+.report-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.625rem;
+  background: none;
+  color: var(--wine);
+}
+.report-open:hover { background: var(--soft); }
+.report-open svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.app-menu { margin-right: -0.5rem; position: relative; }
 .app-menu summary {
   list-style: none;
   display: inline-flex;
