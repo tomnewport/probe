@@ -8,6 +8,7 @@
  */
 import type { VocabItem } from '../content/schema'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
+import { authoredChoiceOptions, shuffle } from '../learn/choice-options'
 import { germanForm } from '../learn/flashcards'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from '../learn/first-exposure'
 import { normaliseAnswer } from '../learn/grading'
@@ -41,20 +42,10 @@ export interface ListeningQuestionOptions {
   random?: () => number
 }
 
-/** Fisher–Yates shuffle with an injectable random source. */
-function shuffle<T>(values: readonly T[], random: () => number): T[] {
-  const out = [...values]
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[out[i], out[j]] = [out[j], out[i]]
-  }
-  return out
-}
-
 /**
  * One question per item, in the order given. Each has `LISTENING_OPTIONS` options: the
- * item's first English meaning and three wrong ones taken from the other drill items and
- * `distractors`. To keep them plausible, wrong options come from items of the same part of
+ * item's first English meaning and three wrong ones drawn from its authored bank when
+ * available. Otherwise, draw from the other drill items and `distractors`, with the same part of
  * speech first (a phrase is offered other phrases' meanings), then from any item. A wrong
  * option is never one of the item's own meanings, nor the meaning of an item that shares
  * an accepted answer in either language (a synonym, which would also be right). Throws if
@@ -66,7 +57,7 @@ export function buildListeningQuestions(
 ): ListeningQuestion[] {
   const random = opts.random ?? Math.random
   const pool = [...items, ...(opts.distractors ?? [])]
-  return items.map((item) => {
+  const fallbackOptions = (item: VocabItem) => {
     const own = new Set(vocabAnswers(item, 'en').map(normaliseAnswer))
     const candidates = pool.filter((other) => other.id !== item.id && !sharesVocabAnswer(item, other))
     const same = shuffle(
@@ -89,14 +80,15 @@ export function buildListeningQuestions(
     if (wrong.length < LISTENING_OPTIONS - 1) {
       throw new Error(`Not enough other meanings for ${LISTENING_OPTIONS} options for ${item.id}`)
     }
-    return {
-      itemId: item.id,
-      text: germanForm(item),
-      audioId: item.audioId,
-      options: shuffle([item.en[0], ...wrong], random),
-      answer: item.en[0],
-    }
-  })
+    return shuffle([item.en[0], ...wrong], random)
+  }
+  return items.map((item) => ({
+    itemId: item.id,
+    text: germanForm(item),
+    audioId: item.audioId,
+    options: authoredChoiceOptions(item, LISTENING_OPTIONS, random) ?? fallbackOptions(item),
+    answer: item.en[0],
+  }))
 }
 
 /** The streak and average shown during the drill. */

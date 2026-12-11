@@ -2795,6 +2795,16 @@
       "id": "phrase.noch-einmal-ab-d",
       "de": "Noch einmal ab Buchstabe D",
       "en": ["Once more from letter D", "Again from letter D"],
+      "decoys": [
+        "Once more from letter C",
+        "Once more from letter E",
+        "Once more from letter B",
+        "Once more up to letter D",
+        "Once more from two bars before D",
+        "Once more from two bars after D",
+        "Once more from two beats after D",
+        "Once more from the middle of the section at D"
+      ],
       "alternatives": {
         "en": [
           "Once again, starting at letter D",
@@ -2821,6 +2831,16 @@
       "id": "phrase.anfangen-takt-48",
       "de": "Wir fangen bei Takt 48 an",
       "en": ["We'll start at bar 48", "We start at bar 48", "Let's start at bar 48"],
+      "decoys": [
+        "We'll start at bar 47",
+        "We'll start at bar 49",
+        "We'll start at bar 84",
+        "We'll start at figure 48",
+        "We'll start at page 48",
+        "We'll stop at bar 48",
+        "We'll start two bars before bar 48",
+        "We'll start two bars after bar 48"
+      ],
       "alternatives": {
         "en": [
           "We'll begin at bar 48",
@@ -2848,6 +2868,16 @@
       "id": "phrase.nicht-schleppen",
       "de": "Nicht schleppen",
       "en": ["Don't drag", "Do not drag"],
+      "decoys": [
+        "Don't rush",
+        "Don't stretch the last rest",
+        "Don't speed up",
+        "Don't sing ahead of the beat",
+        "Don't lengthen the last note",
+        "Don't break the phrase",
+        "Don't stretch the upbeat",
+        "Don't cut the note short"
+      ],
       "alternatives": {
         "en": [
           "Don't let it drag",
@@ -2868,6 +2898,16 @@
       "id": "phrase.nicht-eilen",
       "de": "Nicht eilen",
       "en": ["Don't rush", "Do not rush"],
+      "decoys": [
+        "Don't drag",
+        "Don't slow down",
+        "Don't come in early",
+        "Don't come in late",
+        "Don't shorten the rests",
+        "Don't sing louder at the end",
+        "Don't stretch the last note",
+        "Don't anticipate the cue"
+      ],
       "alternatives": {
         "en": [
           "Don't hurry",
@@ -2886,6 +2926,16 @@
       "id": "phrase.auf-mich-schauen",
       "de": "Bitte auf mich schauen",
       "en": ["Please watch me", "Please look at me", "Watch me, please"],
+      "decoys": [
+        "Please watch the pianist",
+        "Please watch the audience",
+        "Please watch your partner",
+        "Please watch the monitor",
+        "Please listen to me",
+        "Please watch the score",
+        "Please don't look at me",
+        "Please wait for me"
+      ],
       "alternatives": {
         "en": [
           "Please keep your eyes on me",
@@ -2905,6 +2955,16 @@
       "id": "phrase.einsatz-geben",
       "de": "Ich gebe Ihnen den Einsatz",
       "en": ["I'll give you the cue", "I'll give you your entry", "I'll cue you"],
+      "decoys": [
+        "I'll cue the pianist",
+        "I'll give you the tempo",
+        "I'll give you the starting pitch",
+        "I'll follow your cue",
+        "I'll cue the next singer",
+        "I'll give you the cutoff",
+        "You'll give me the cue",
+        "I'll give you the next line"
+      ],
       "alternatives": {
         "en": [
           "I'll give you the signal to come in",
@@ -2932,12 +2992,32 @@
       "id": "phrase.ich-nehme-ab",
       "de": "Ich nehme hier ab",
       "en": ["I'll cut off here", "I'll cut you off here"],
+      "decoys": [
+        "I'll cue you in here",
+        "I'll stop you one bar earlier",
+        "I'll cut off after the next beat",
+        "I'll cut off at the end of the phrase",
+        "I'll slow down here",
+        "I'll cut off two bars later",
+        "You'll give the cutoff here",
+        "I'll bring the orchestra in here"
+      ],
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.keine-luft",
       "de": "Keine Luft hier, binden",
       "en": ["No breath here, legato", "Don't breathe here, keep it legato"],
+      "decoys": [
+        "Take a breath here, then sing legato",
+        "No breath here, sing staccato",
+        "No breath here, detach the notes",
+        "No breath here, accent each note",
+        "Take a breath here, then detach the notes",
+        "Keep it legato, then breathe here",
+        "No breath until here, then breathe",
+        "No breath on the next phrase, breathe here"
+      ],
       "alternatives": {
         "en": [
           "No breathing here; keep it connected",
@@ -2958,6 +3038,16 @@
       "id": "phrase.zurueckhalten",
       "de": "Hier bitte etwas zurückhalten",
       "en": ["Hold back a little here, please", "Please hold back a little here"],
+      "decoys": [
+        "Hold back a little on the next phrase, please",
+        "Let it go a little more here, please",
+        "Keep moving ahead a little here, please",
+        "Hold back much more here, please",
+        "Hold back a little at the end, please",
+        "Make a clean break here, please",
+        "Come in a little earlier here, please",
+        "Make it a little broader at the next entrance, please"
+      ],
       "alternatives": {
         "en": [
           "Please ease back a little here",
@@ -2982,6 +3072,16 @@
       "id": "phrase.markieren",
       "de": "Sie können gerne markieren",
       "en": ["Feel free to mark", "You can mark"],
+      "decoys": [
+        "Please sing out",
+        "Please sing your part full voice",
+        "You can drop out completely",
+        "You can speak the line instead",
+        "Please don't mark",
+        "You can mark the other singer's part",
+        "You can hum it instead",
+        "You can leave out the difficult notes"
+      ],
       "alternatives": {
         "en": [
           "You're welcome to mark it",
@@ -3005,6 +3105,16 @@
       "id": "phrase.im-tempo",
       "de": "Das ist im Tempo",
       "en": ["That's in tempo", "That is in tempo"],
+      "decoys": [
+        "That's ahead of the beat",
+        "That's behind the beat",
+        "That's a little too fast",
+        "That's a little too slow",
+        "That's a new tempo",
+        "That's half tempo",
+        "That's double tempo",
+        "That's getting faster"
+      ],
       "alternatives": {
         "en": [
           "That's at the right tempo",
@@ -3059,6 +3169,16 @@
       "id": "phrase.links-hinten",
       "de": "Sie kommen von links hinten",
       "en": ["You come on from the back left", "You enter at the back on the left"],
+      "decoys": [
+        "You come on from the front left",
+        "You come on from the back right",
+        "You come on from the front right",
+        "You exit at the back left",
+        "You wait at the back left",
+        "You cross to the back left",
+        "You come on from the centre at the back",
+        "You come on from the middle of the left side"
+      ],
       "alternatives": {
         "en": [
           "You come in from the rear left",
@@ -3081,6 +3201,16 @@
       "id": "phrase.von-der-buehne",
       "de": "Von der Bühne aus gesehen",
       "en": ["As seen from the stage", "Seen from the stage"],
+      "decoys": [
+        "As seen from the auditorium",
+        "As seen from the wings",
+        "As seen from the orchestra pit",
+        "As seen from the lighting booth",
+        "As seen from the balcony",
+        "As seen from behind the curtain",
+        "As seen from the rehearsal room",
+        "As seen from the prompt desk"
+      ],
       "alternatives": {
         "en": [
           "From the stage's point of view",
@@ -3100,6 +3230,16 @@
       "id": "phrase.im-licht",
       "de": "Bleiben Sie im Licht",
       "en": ["Stay in the light", "Stay in your light"],
+      "decoys": [
+        "Stay out of the light",
+        "Step into the light",
+        "Step out of the light",
+        "Cross through the light",
+        "Move to the edge of the light",
+        "Wait until the light comes up",
+        "Stay behind the curtain",
+        "Stay in the shadow"
+      ],
       "alternatives": {
         "en": [
           "Remain in the light",
@@ -3117,6 +3257,16 @@
       "id": "phrase.zur-rampe",
       "de": "Gehen Sie bitte zur Rampe",
       "en": ["Please go down to the front of the stage", "Please go downstage"],
+      "decoys": [
+        "Please go to the back of the stage",
+        "Please go to the middle of the stage",
+        "Please go to the side of the stage",
+        "Please go to the front of the auditorium",
+        "Please go to the back of the auditorium",
+        "Please step off the front of the stage",
+        "Please stay at the front of the stage",
+        "Please move away from the front of the stage"
+      ],
       "alternatives": {
         "en": [
           "Please move downstage",
@@ -3139,6 +3289,16 @@
       "id": "phrase.weiter-vorne",
       "de": "Etwas weiter nach vorne",
       "en": ["A little further downstage", "A bit further forward"],
+      "decoys": [
+        "A little further upstage",
+        "A little further to the left",
+        "A little further to the right",
+        "Much further downstage",
+        "A little further towards the wings",
+        "Stay where you are",
+        "One step upstage",
+        "A little further back from the edge"
+      ],
       "alternatives": {
         "en": [
           "A little farther forward",
@@ -3165,6 +3325,16 @@
       "id": "phrase.zum-publikum",
       "de": "Drehen Sie sich zum Publikum",
       "en": ["Turn to the audience", "Turn towards the audience"],
+      "decoys": [
+        "Turn away from the audience",
+        "Turn to the conductor",
+        "Turn to the other singer",
+        "Turn towards the wings",
+        "Turn towards the back of the stage",
+        "Take a step towards the audience",
+        "Speak to the audience",
+        "Bow to the audience"
+      ],
       "alternatives": {
         "en": [
           "Turn yourself toward the audience",
@@ -3181,6 +3351,16 @@
       "id": "phrase.was-will-die-figur",
       "de": "Was will die Figur hier",
       "en": ["What does the character want here", "What does the character want at this point"],
+      "decoys": [
+        "What does the character know here",
+        "What does the character say here",
+        "What does the character see here",
+        "What does the character hear here",
+        "What does the character fear here",
+        "What does the audience want here",
+        "What does the other character want here",
+        "What does the character want at the end"
+      ],
       "alternatives": {
         "en": [
           "What is the character after here",
@@ -3200,6 +3380,16 @@
       "id": "phrase.von-ihrem-auftritt",
       "de": "Noch einmal von Ihrem Auftritt",
       "en": ["Again from your entrance", "Once more from your entrance"],
+      "decoys": [
+        "Again from your exit",
+        "Again from my entrance",
+        "Again up to your entrance",
+        "Again just before your entrance",
+        "Again just after your entrance",
+        "Again from the other singer's entrance",
+        "Again from your next line",
+        "Again from the start of the act"
+      ],
       "alternatives": {
         "en": [
           "Once again, starting with your entrance",
@@ -3226,6 +3416,16 @@
       "id": "phrase.ihre-position",
       "de": "Das ist Ihre Position",
       "en": ["This is your position", "This is your mark"],
+      "decoys": [
+        "This is my position",
+        "This is their position",
+        "This is your entrance",
+        "This is your exit",
+        "This is your starting cue",
+        "This is your next line",
+        "This is where you turn",
+        "This is where you stop singing"
+      ],
       "alternatives": {
         "en": [
           "That is your place",
@@ -3250,6 +3450,16 @@
       "id": "phrase.kurze-pause",
       "de": "Wir machen eine kurze Pause",
       "en": ["We'll take a short break", "Let's take a short break", "We are taking a short break"],
+      "decoys": [
+        "We'll take a long break",
+        "We'll take a short break later",
+        "We've just had a short break",
+        "We'll skip the break",
+        "We'll take a short break after the act",
+        "We'll take a short break tomorrow",
+        "We'll stop for the day",
+        "You'll take a short break while we continue"
+      ],
       "alternatives": {
         "en": [
           "We'll have a brief break",
@@ -3273,6 +3483,16 @@
       "id": "phrase.zwei-vor-12",
       "de": "Zwei Takte vor Ziffer 12",
       "en": ["Two bars before figure 12", "Two bars before rehearsal number 12"],
+      "decoys": [
+        "Three bars before figure 12",
+        "Two bars after figure 12",
+        "Three bars after figure 12",
+        "Four bars before figure 12",
+        "Four bars after figure 12",
+        "Two bars before figure 11",
+        "Two bars before figure 13",
+        "Two beats before figure 12"
+      ],
       "alternatives": {
         "en": [
           "Two measures before rehearsal number 12",
@@ -3291,6 +3511,16 @@
       "id": "phrase.drei-nach-f",
       "de": "Drei nach Buchstabe F",
       "en": ["Three bars after letter F", "Three after letter F"],
+      "decoys": [
+        "Two bars after letter F",
+        "Three bars before letter F",
+        "Two bars before letter F",
+        "Four bars after letter F",
+        "Four bars before letter F",
+        "Three bars after letter E",
+        "Three bars after letter G",
+        "Three beats after letter F"
+      ],
       "alternatives": {
         "en": [
           "Three bars past letter F",
@@ -3312,6 +3542,16 @@
       "id": "phrase.auftakt-zu-12",
       "de": "Ab dem Auftakt zu Ziffer 12",
       "en": ["From the upbeat to figure 12", "From the pickup to figure 12"],
+      "decoys": [
+        "From the upbeat to figure 11",
+        "From the upbeat to figure 13",
+        "From the downbeat at figure 12",
+        "From the downbeat after figure 12",
+        "From the upbeat after figure 12",
+        "From the second beat of figure 12",
+        "From the first full bar after figure 12",
+        "From the upbeat to figure 20"
+      ],
       "alternatives": {
         "en": [
           "Starting at the pickup leading into figure 12",
@@ -3331,6 +3571,16 @@
       "id": "phrase.ab-takt-48",
       "de": "Ab Takt 48",
       "en": ["From bar 48", "From measure 48"],
+      "decoys": [
+        "From bar 47",
+        "From bar 49",
+        "From bar 84",
+        "From bar 38",
+        "From bar 58",
+        "From bar 42",
+        "From figure 48",
+        "Until bar 48"
+      ],
       "alternatives": {
         "en": [
           "Starting at bar 48",
@@ -3351,6 +3601,16 @@
       "id": "phrase.seite-system",
       "de": "Seite 37, zweites System",
       "en": ["Page 37, second system", "Page 37, second line"],
+      "decoys": [
+        "Page 36, second system",
+        "Page 38, second system",
+        "Page 73, second system",
+        "Page 37, third system",
+        "Page 37, first system",
+        "Page 37, fourth system",
+        "Page 27, second system",
+        "Page 37, second bar"
+      ],
       "alternatives": {
         "en": [
           "Page 37, the second staff system",
@@ -3368,6 +3628,16 @@
       "id": "phrase.auf-drei",
       "de": "Auf drei",
       "en": ["On three", "On beat three"],
+      "decoys": [
+        "On two",
+        "On four",
+        "On one",
+        "On six",
+        "After three",
+        "Just before three",
+        "From bar three",
+        "At figure three"
+      ],
       "alternatives": {
         "en": [
           "On count three",
@@ -3384,6 +3654,16 @@
       "id": "phrase.nach-der-fermate",
       "de": "Nach der Fermate",
       "en": ["After the fermata", "After the pause"],
+      "decoys": [
+        "Before the fermata",
+        "During the fermata",
+        "At the start of the fermata",
+        "After the repeat",
+        "After the rest",
+        "After the upbeat",
+        "After the double bar",
+        "After the cut"
+      ],
       "alternatives": {
         "en": [
           "Once the fermata is over",
@@ -3402,6 +3682,16 @@
       "id": "phrase.ohne-wiederholung",
       "de": "Ohne Wiederholung",
       "en": ["Without the repeat", "No repeat"],
+      "decoys": [
+        "With the repeat",
+        "Without the upbeat",
+        "Without the cut",
+        "Without the second ending",
+        "Without a break",
+        "Without the introduction",
+        "Without a fermata",
+        "Without the coda"
+      ],
       "alternatives": {
         "en": [
           "Skipping the repeat",
@@ -3424,6 +3714,16 @@
       "id": "phrase.mit-strich",
       "de": "Mit Strich",
       "en": ["With the cut", "Observing the cut"],
+      "decoys": [
+        "Without the cut",
+        "With the repeat",
+        "With the upbeat",
+        "With the coda",
+        "With the second ending",
+        "With the fermata",
+        "With the ritardando",
+        "With the introduction"
+      ],
       "alternatives": {
         "en": [
           "Taking the cut",
@@ -3441,6 +3741,16 @@
       "id": "phrase.ab-wo",
       "de": "Ab wo, bitte",
       "en": ["From where, please", "Where from, please"],
+      "decoys": [
+        "Up to where, please",
+        "Since when, please",
+        "Which repeat, please",
+        "Which edition, please",
+        "Where should we stop, please",
+        "Where should we pause, please",
+        "Where should we cut, please",
+        "How many bars, please"
+      ],
       "alternatives": {
         "en": [
           "Where should we start, please",
@@ -3465,6 +3775,16 @@
       "id": "phrase.andere-ausgabe",
       "de": "Ich habe eine andere Ausgabe",
       "en": ["I have a different edition", "I've got a different edition"],
+      "decoys": [
+        "I have the same edition",
+        "I need a different edition",
+        "I ordered a different edition",
+        "I left my other edition at home",
+        "I have a different page number",
+        "I have a different rehearsal number",
+        "I have a different cut",
+        "I have a different part"
+      ],
       "alternatives": {
         "en": [
           "I have another edition",
@@ -3484,6 +3804,16 @@
       "id": "phrase.welche-seite",
       "de": "Auf welcher Seite",
       "en": ["On which page"],
+      "decoys": [
+        "On which line",
+        "On which system",
+        "On which beat",
+        "At which figure",
+        "In which bar",
+        "In which edition",
+        "On how many pages",
+        "At which letter"
+      ],
       "alternatives": {
         "en": [
           "On what page"
@@ -3495,6 +3825,16 @@
       "id": "phrase.bei-mir-takt",
       "de": "Bei mir ist das Takt 109",
       "en": ["In my score that's bar 109", "In my copy that is bar 109", "For me that's bar 109"],
+      "decoys": [
+        "In my score that's bar 108",
+        "In my score that's bar 110",
+        "In my score that's bar 119",
+        "In my score that's figure 109",
+        "In my score that's page 109",
+        "In your score that's bar 109",
+        "In my score that's after bar 109",
+        "In my score that's before bar 109"
+      ],
       "alternatives": {
         "en": [
           "In my score, it's bar 109",
@@ -4596,6 +4936,16 @@
     },
     {
       "id": "phrase.wagner.hinter-der-markierung",
+      "decoys": [
+        "Stay in front of the mark",
+        "Stay on the mark",
+        "Stay to the left of the mark",
+        "Stay to the right of the mark",
+        "Cross the mark",
+        "Step back to the mark",
+        "Stay behind the curtain",
+        "Stay behind your partner"
+      ],
       "de": "Bleiben Sie hinter der Markierung",
       "en": [
         "Stay behind the mark"
@@ -4822,6 +5172,16 @@
     },
     {
       "id": "phrase.wagner.ab-takt-1284",
+      "decoys": [
+        "From bar 1283",
+        "From bar 1285",
+        "From bar 1248",
+        "From bar 1824",
+        "From bar 1294",
+        "Up to bar 1284",
+        "From one bar before 1284",
+        "From one bar after 1284"
+      ],
       "de": "Ab Takt 1284",
       "en": [
         "From bar 1284",
@@ -4849,6 +5209,16 @@
     },
     {
       "id": "phrase.wagner.bis-takt-1017",
+      "decoys": [
+        "Up to bar 1016",
+        "Up to bar 1018",
+        "Up to bar 1071",
+        "Up to bar 1007",
+        "Up to bar 1117",
+        "From bar 1017",
+        "Up to two bars after 1017",
+        "Up to two bars before 1017"
+      ],
       "de": "Bis Takt 1017",
       "en": [
         "Up to bar 1017",
@@ -4872,6 +5242,16 @@
     },
     {
       "id": "phrase.wagner.takt-1417-nicht-1470",
+      "decoys": [
+        "Bar 1470, not 1417",
+        "Bar 1416, not 1470",
+        "Bar 1418, not 1470",
+        "Bar 1417, not 1471",
+        "Bar 1417, not 1440",
+        "Bar 1447, not 1470",
+        "Bar 1417 through 1470",
+        "Bar 1417 and bar 1470"
+      ],
       "de": "Takt 1417, nicht 1470",
       "en": [
         "Bar 1417, not 1470",
@@ -4898,6 +5278,16 @@
     },
     {
       "id": "phrase.wagner.noch-einmal-ab-1340",
+      "decoys": [
+        "Once more from bar 1339",
+        "Once more from bar 1341",
+        "Once more from bar 1304",
+        "Once more from bar 1430",
+        "Once more up to bar 1340",
+        "Once more from bar 1350",
+        "Once more from two bars before 1340",
+        "Once more from two bars after 1340"
+      ],
       "de": "Noch einmal ab Takt 1340",
       "en": [
         "Once more from bar 1340",
@@ -4925,6 +5315,16 @@
     },
     {
       "id": "phrase.wagner.takt-1014-bis-1040",
+      "decoys": [
+        "From bar 1014 to 1041",
+        "From bar 1014 to 1039",
+        "From bar 1013 to 1040",
+        "From bar 1015 to 1040",
+        "From bar 1040 to 1104",
+        "From bar 1040 to 1140",
+        "From bar 1014 or 1040",
+        "From page 1014 to 1040"
+      ],
       "de": "Von Takt 1014 bis 1040",
       "en": [
         "From bar 1014 to 1040",
@@ -4947,6 +5347,16 @@
     },
     {
       "id": "phrase.wagner.anfangen-takt-1162",
+      "decoys": [
+        "We'll start at bar 1161",
+        "We'll start at bar 1163",
+        "We'll start at bar 1126",
+        "We'll start at bar 1261",
+        "We'll stop at bar 1162",
+        "We'll start two bars before 1162",
+        "We'll start two bars after 1162",
+        "We'll start at bar 1062"
+      ],
       "de": "Wir fangen bei Takt 1162 an",
       "en": [
         "We'll start at bar 1162",
@@ -5847,6 +6257,16 @@
       "id": "phrase.buehne.ab-ziffer-30-mit-orchester",
       "de": "Ab Ziffer 30 mit Orchester",
       "en": ["From figure 30 with orchestra", "From rehearsal number 30 with orchestra"],
+      "decoys": [
+        "From figure 29 with orchestra",
+        "From figure 31 with orchestra",
+        "From bar 30 with orchestra",
+        "From figure 30 with piano",
+        "From figure 30 without orchestra",
+        "Until figure 30 with orchestra",
+        "From page 30 with orchestra",
+        "From two bars before figure 30 with orchestra"
+      ],
       "alternatives": {
         "en": ["From figure 30 with the orchestra", "From rehearsal figure 30 with orchestra"]
       },
@@ -5856,6 +6276,16 @@
       "id": "phrase.buehne.weiter-zwei-vor-30",
       "de": "Wir machen weiter zwei Takte vor Ziffer 30",
       "en": ["We'll carry on two bars before figure 30", "We continue two bars before figure 30"],
+      "decoys": [
+        "We'll carry on three bars before figure 30",
+        "We'll carry on two bars after figure 30",
+        "We'll carry on three bars after figure 30",
+        "We'll carry on four bars before figure 30",
+        "We'll carry on four bars after figure 30",
+        "We'll carry on two bars before figure 29",
+        "We'll carry on two bars before figure 31",
+        "We'll carry on two beats before figure 30"
+      ],
       "alternatives": {
         "en": ["Let's carry on two bars before figure 30", "We'll continue two bars before figure 30"]
       },
@@ -5865,6 +6295,16 @@
       "id": "phrase.buehne.vorhang-ziffer-3",
       "de": "Der Vorhang geht bei Ziffer 3 auf",
       "en": ["The curtain goes up at figure 3", "The curtain rises at figure 3"],
+      "decoys": [
+        "The curtain goes up at figure 2",
+        "The curtain goes up at figure 4",
+        "The curtain goes down at figure 3",
+        "The curtain goes up at bar 3",
+        "The curtain goes up just before figure 3",
+        "The curtain goes up two bars after figure 3",
+        "The lights go up at figure 3",
+        "The curtain goes down just after figure 3"
+      ],
       "alternatives": {
         "en": ["The curtain opens at figure 3", "Curtain up at figure 3"]
       },
@@ -5874,6 +6314,16 @@
       "id": "phrase.buehne.umbau-ziffer-62",
       "de": "Der Umbau ist bei Ziffer 62",
       "en": ["The scene change is at figure 62"],
+      "decoys": [
+        "The scene change is at figure 61",
+        "The scene change is at figure 63",
+        "The scene change is at bar 62",
+        "The scene change is just before figure 62",
+        "The scene change is just after figure 62",
+        "The lighting change is at figure 62",
+        "The scene change is at figure 26",
+        "The curtain comes down at figure 62"
+      ],
       "alternatives": {
         "en": ["The set change is at figure 62", "The scene change comes at figure 62"]
       },
@@ -5883,6 +6333,16 @@
       "id": "phrase.buehne.auftritt-drei-nach-k",
       "de": "Ihr Auftritt ist drei Takte nach Buchstabe K",
       "en": ["Your entrance is three bars after letter K"],
+      "decoys": [
+        "Your entrance is two bars after letter K",
+        "Your entrance is three bars before letter K",
+        "Your entrance is two bars before letter K",
+        "Your entrance is four bars after letter K",
+        "Your entrance is four bars before letter K",
+        "Your entrance is three bars after letter J",
+        "Your entrance is three bars after letter L",
+        "Your entrance is three beats after letter K"
+      ],
       "alternatives": {
         "en": ["You enter three bars after letter K", "Your entrance comes three bars after letter K"]
       },
@@ -5892,6 +6352,16 @@
       "id": "phrase.buehne.licht-takt-112",
       "de": "Das Licht wechselt auf Takt 112",
       "en": ["The light changes on bar 112", "The lighting changes on bar 112"],
+      "decoys": [
+        "The light changes on bar 111",
+        "The light changes on bar 113",
+        "The light changes on bar 121",
+        "The light changes on figure 112",
+        "The light changes two bars before bar 112",
+        "The light changes two bars after bar 112",
+        "The set changes on bar 112",
+        "The curtain goes up on bar 112"
+      ],
       "alternatives": {
         "en": ["The light changes at bar 112", "The lighting changes at bar 112"]
       },
@@ -6766,6 +7236,16 @@
     },
     {
       "id": "phrase.wagner.abendstern.leise",
+      "decoys": [
+        "Please sing very softly here",
+        "Please get softer here",
+        "Please sing loudly here",
+        "Please sing softly on the next line",
+        "Please sing softly at the end",
+        "Please sing more slowly here",
+        "Please sing softly on the first beat only",
+        "Please sing softly until this point"
+      ],
       "de": "Hier bitte leise singen",
       "en": [
         "Please sing softly here"
@@ -6774,6 +7254,16 @@
     },
     {
       "id": "phrase.wagner.abendstern.leiser",
+      "decoys": [
+        "Please sing softly here",
+        "Please sing very softly here",
+        "Please get louder here",
+        "Please get softer on the next line",
+        "Please get softer at the end",
+        "Please get slower here",
+        "Please get softer on the first beat only",
+        "Please stay at the same volume here"
+      ],
       "de": "Hier bitte leiser werden",
       "en": [
         "Please get softer here"
@@ -6782,6 +7272,16 @@
     },
     {
       "id": "phrase.wagner.abendstern.sehr-leise",
+      "decoys": [
+        "Please sing softly here",
+        "Please get softer here",
+        "Please sing very loudly here",
+        "Please sing very softly on the next line",
+        "Please sing very softly at the end",
+        "Please sing very slowly here",
+        "Please sing very softly on the first beat only",
+        "Please sing very softly until this point"
+      ],
       "de": "Hier bitte sehr leise singen",
       "en": [
         "Please sing very softly here"

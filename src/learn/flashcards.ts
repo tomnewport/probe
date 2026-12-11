@@ -7,6 +7,7 @@
  */
 import type { ConversationNode, VocabItem } from '../content/schema'
 import type { Attempt } from '../learner/repository'
+import { authoredChoiceOptions, shuffle } from './choice-options'
 import { renderConversation, type ConversationAnswer, type ConversationOptions } from './conversation'
 import { germanForm } from './german-form'
 import { renderGermanWord } from './word-breakdown'
@@ -122,16 +123,6 @@ export type SessionCard = LessonCard | VariationCard | ConversationCard
 /** Most options shown on a first-exposure card, including the answer. */
 export const INTRO_OPTIONS = 4
 
-/** Fisher–Yates shuffle with an injectable random source. */
-function shuffle<T>(values: readonly T[], random: () => number): T[] {
-  const out = [...values]
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[out[i], out[j]] = [out[j], out[i]]
-  }
-  return out
-}
-
 export interface IntroOptions {
   /** Every item in the lesson, seen or not; the first source of wrong options. Defaults to `items`. */
   lessonItems?: readonly VocabItem[]
@@ -145,15 +136,15 @@ export interface IntroOptions {
 }
 
 /**
- * One first-exposure card per item. Wrong options are other items' first English meanings,
- * taken from the lesson first and then from `distractors`, excluding items that share an
- * accepted answer in either language; up to `INTRO_OPTIONS` options in all, in random order.
+ * One first-exposure card per item. An authored decoy bank takes priority. Otherwise use
+ * other items' first English meanings from the lesson, then from `distractors`, excluding
+ * items that share an accepted answer in either language.
  */
 export function buildIntroCards(items: readonly VocabItem[], opts: IntroOptions = {}): IntroCard[] {
   const random = opts.random ?? Math.random
   const lesson = opts.lessonItems ?? items
   const pool = opts.distractors ?? []
-  return items.map((item) => {
+  const fallbackOptions = (item: VocabItem) => {
     const eligible = (other: VocabItem) => other.id !== item.id && !sharesVocabAnswer(item, other)
     const lessonWrong = shuffle(uniqueAnswers(lesson.filter(eligible).map((other) => other.en[0])), random)
     const used = new Set(lessonWrong.map(normaliseAnswer))
@@ -162,17 +153,18 @@ export function buildIntroCards(items: readonly VocabItem[], opts: IntroOptions 
       random,
     )
     const wrong = [...lessonWrong, ...poolWrong].slice(0, INTRO_OPTIONS - 1)
-    return {
-      kind: 'intro',
-      id: `${item.id}:intro`,
-      itemId: item.id,
-      prompt: germanForm(item),
-      audioId: item.audioId,
-      options: shuffle([item.en[0], ...wrong], random),
-      answer: item.en[0],
-      ...(item.parts || item.wordInfo ? { reference: item } : {}),
-    }
-  })
+    return shuffle([item.en[0], ...wrong], random)
+  }
+  return items.map((item) => ({
+    kind: 'intro',
+    id: `${item.id}:intro`,
+    itemId: item.id,
+    prompt: germanForm(item),
+    audioId: item.audioId,
+    options: authoredChoiceOptions(item, INTRO_OPTIONS, random) ?? fallbackOptions(item),
+    answer: item.en[0],
+    ...(item.parts || item.wordInfo ? { reference: item } : {}),
+  }))
 }
 
 /**

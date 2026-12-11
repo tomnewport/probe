@@ -18,6 +18,8 @@ export const Id = z
 const Text = z.string().trim().min(1)
 const Texts = z.array(Text).min(1)
 
+export const CHOICE_DECOY_COUNT = 8
+
 const TranslationAlternatives = z
   .strictObject({ en: Texts.optional(), de: Texts.optional() })
   .refine((a) => a.en !== undefined || a.de !== undefined, {
@@ -84,6 +86,8 @@ export const VocabItem = z
     en: Texts,
     /** Reviewed phrase answers, used for grading while `de` and `en[0]` stay primary. */
     alternatives: TranslationAlternatives.optional(),
+    /** Near misses for English multiple choice. The question draws three from this bank. */
+    decoys: z.array(Text).length(CHOICE_DECOY_COUNT).optional(),
     partOfSpeech: z.enum(['noun', 'verb', 'adjective', 'adverb', 'phrase', 'other']),
     /** Required for nouns, so EN→DE answers can require the article. */
     article: z.enum(['der', 'die', 'das']).optional(),
@@ -108,6 +112,19 @@ export const VocabItem = z
     path: ['parts'],
   })
   .superRefine((v, ctx) => {
+    if (v.decoys) {
+      const accepted = new Set([...v.en, ...(v.alternatives?.en ?? [])].map(normaliseAnswer))
+      const seen = new Set<string>()
+      v.decoys.forEach((decoy, i) => {
+        const key = normaliseAnswer(decoy)
+        const issue = !key ? 'choice decoy must have text'
+          : accepted.has(key) ? 'choice decoy matches an accepted answer'
+          : seen.has(key) ? 'duplicate choice decoy after grading normalization'
+          : undefined
+        if (issue) ctx.addIssue({ code: 'custom', message: issue, path: ['decoys', i] })
+        seen.add(key)
+      })
+    }
     if (!v.alternatives) return
     if (v.partOfSpeech !== 'phrase') {
       ctx.addIssue({ code: 'custom', message: 'translation alternatives are only supported for phrases', path: ['alternatives'] })
