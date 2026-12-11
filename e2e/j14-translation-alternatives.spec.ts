@@ -31,10 +31,13 @@ test('J14 #170: accepts alternative translations in both directions in offline r
     await page.reload()
     const main = page.getByRole('main')
     const prompt = main.locator('.flashcards-prompt')
+    const next = main.getByRole('button', { name: 'Continue', exact: true })
     await expect(prompt).toHaveText('Ich gebe Ihnen den Einsatz')
     await main.getByRole('textbox', { name: 'Type the English' }).pressSequentially('I will give you the cue')
+    await next.click()
     await expect(prompt).toHaveText('Please watch me')
     await main.getByRole('textbox', { name: /Type the German/ }).pressSequentially('Auf mich schauen, bitte')
+    await next.click()
     await expect(main.getByText('2 cards reviewed', { exact: true })).toBeVisible()
   } finally {
     await context.setOffline(false)

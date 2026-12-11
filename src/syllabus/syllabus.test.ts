@@ -313,10 +313,14 @@ describe('Syllabus screen', () => {
       expect(root().querySelector('.lesson-exercises .flashcards-direction')?.textContent).toBe('New word')
       expect(isLessonActive()).toBe(true)
 
+      const advance = () => root().querySelector<HTMLButtonElement>('.flashcards-continue')!.click()
       option(word.en[0]).click()
+      advance()
       expect(prompt()).toBe(`${word.article} ${word.de}`)
       type(`the ${word.en[0]}`)
+      advance()
       type(`${word.article} ${word.de}`)
+      advance()
       await settle()
 
       expect(repo.attempts.map((a) => a.cardId)).toEqual(['vocab.probe:intro', 'vocab.probe:de-en', 'vocab.probe:en-de'])

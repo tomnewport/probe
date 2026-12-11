@@ -21,6 +21,7 @@ test('J20: learns about a new theatre term, then reopens its card in reviews off
   await expect(info).toBeHidden()
   await expect(infoButton).toHaveAttribute('aria-expanded', 'false')
   await choices.getByRole('button', { name: 'daily schedule', exact: true }).click()
+  await next.click()
   await expect(main.locator('.flashcards-prompt')).toHaveText('der Probenplan')
 
   // Mid-lesson the tab bar is hidden: leave the session first.

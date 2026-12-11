@@ -47,6 +47,8 @@ export interface TypedAnswerOptions {
   lang?: string
   /** Grading rules; defaults to the shared `gradeTypedAnswer`. */
   matcher?: Matcher
+  /** Show the model spelling when it differs and make room for Continue on touch screens. */
+  reviewCorrect?: boolean
   onResult: (result: TypedAnswerResult) => void
   /** Clock, injectable for tests. */
   now?: () => number
@@ -89,8 +91,8 @@ let nextId = 0
  * Suggestions are switched off with `autocomplete`, `autocorrect`, `autocapitalize` and
  * `spellcheck`. There is no Submit button: every `input` event (keystrokes, paste and IME
  * composition updates) is checked with the matcher, and the first `'correct'` ends the
- * question; the field then becomes read-only rather than disabled, so focus and the on-screen
- * keyboard stay put for the next card. Enter commits whatever is typed and reports the matcher's
+ * question; the field then becomes read-only so the learner can read their answer. Enter
+ * commits whatever is typed and reports the matcher's
  * verdict (`almost` or `wrong`); Enter on an empty field or mid-composition does nothing. A field
  * holding only `.`, `!`, `?` or spaces is cleared (never mid-composition), so punctuation typed
  * after an answer that was already accepted doesn't spill into the next card. Text being edited
@@ -105,6 +107,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
 
   const root = document.createElement('div')
   root.className = 'typed-answer'
+  root.toggleAttribute('data-review-correct', opts.reviewCorrect ?? false)
 
   const label = document.createElement('label')
   label.htmlFor = id
@@ -157,9 +160,13 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   const finish = (outcome: TypedAnswerResult['outcome'], answer: string) => {
     done = true
     input.readOnly = true
-    if (document.activeElement === dontKnow) {
+    const active = document.activeElement
+    // Dismiss the device keyboard so it does not cover the feedback or Continue.
+    const reviewingOnTouch = outcome === 'correct' && opts.reviewCorrect && active === input
+      && document.defaultView?.matchMedia?.('(pointer: coarse)').matches
+    if (active === dontKnow || reviewingOnTouch) {
       feedback.tabIndex = -1
-      feedback.focus()
+      feedback.focus({ preventScroll: reviewingOnTouch })
     }
     dontKnow.hidden = true
     label.textContent = 'Your answer'
@@ -182,6 +189,13 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   const answerFor = (verdict: Verdict) =>
     opts.accepted.find((a) => matcher(input.value, [a]) === verdict) ?? opts.accepted[0]
 
+  const finishCorrect = () => {
+    const answer = answerFor('correct')
+    if (opts.reviewCorrect && input.value.trim() !== answer) showAnswer('Correct: ', answer)
+    else feedback.textContent = 'Correct'
+    finish('correct', answer)
+  }
+
   input.addEventListener('input', (e) => {
     if (done) return
     // An answer is accepted on the keystroke that completes it, so final punctuation typed
@@ -191,8 +205,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     if (!(e as InputEvent).isComposing && /^[\s.!?]+$/.test(input.value)) input.value = ''
     updateHints()
     if (matcher(input.value, opts.accepted) !== 'correct') return
-    feedback.textContent = 'Correct'
-    finish('correct', answerFor('correct'))
+    finishCorrect()
   })
 
   input.addEventListener('keydown', (e) => {
@@ -201,8 +214,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     if (done || input.value.trim() === '') return
     const verdict = matcher(input.value, opts.accepted)
     if (verdict === 'correct') {
-      feedback.textContent = 'Correct'
-      finish('correct', answerFor('correct'))
+      finishCorrect()
       return
     }
     const answer = verdict === 'almost' ? answerFor('almost') : opts.accepted[0]

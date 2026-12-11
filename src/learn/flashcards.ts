@@ -13,7 +13,7 @@ import { renderGermanWord } from './word-breakdown'
 import { renderWordInfo, renderWordInfoDisclosure } from './word-info'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from './first-exposure'
 import type { VariationCard } from './pattern-variation'
-import { afterCorrect, renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
+import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
 import { normaliseAnswer } from './grading'
 import { deEnAnswers, sharesVocabAnswer, uniqueAnswers, vocabAnswers } from './vocab-answers'
 import { setLessonProgress, setQuestionLine } from '../shell/lesson'
@@ -307,9 +307,9 @@ export interface FlashcardLesson {
 }
 
 /**
- * Renders a typed-flashcard lesson into `container`. A miss reveals the correct answer and
- * queues the card again after Continue or Enter. A card with word parts or a reference
- * pauses after scoring so the learner can read it. Other correct answers advance.
+ * Renders a flashcard session into `container`. Typed and multiple-choice vocabulary
+ * answers and typed grammar reviews stay visible after scoring, until Continue or Enter.
+ * A missed typed card returns later in the session.
  */
 export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLessonOptions): FlashcardLesson {
   const queue = new FlashcardQueue<SessionCard>(
@@ -343,7 +343,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
   const card = document.createElement('div')
   card.className = 'flashcards-card'
 
-  // Announces the previous card's outcome once the field that showed it is replaced.
+  // Announces a conversation grade once its self-grading screen is replaced.
   const status = document.createElement('p')
   status.className = 'visually-hidden'
   status.setAttribute('role', 'status')
@@ -398,7 +398,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       done.textContent = opts.doneText ?? 'Lesson complete: every card answered correctly.'
       card.replaceChildren(done)
       // The focused input has just been removed; move focus to the message so it is read out
-      // instead of focus falling back to the page. The last "Correct" stays in `status`.
+      // instead of focus falling back to the page.
       done.focus()
       opts.onComplete?.()
       return
@@ -436,6 +436,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       label: current.direction === 'de-en' ? 'Type the English' : 'Type the German (nouns with der, die or das)',
       lang: current.answerLang,
       matcher: opts.matcher,
+      reviewCorrect: true,
       now: opts.now,
       onResult: (result) => onResult(current, result, current.answerLang, current.direction === 'de-en' ? prompt : field.feedback),
     })
@@ -471,6 +472,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       label: 'Type it in German',
       lang: 'de',
       matcher: opts.matcher,
+      reviewCorrect: true,
       now: opts.now,
       onResult: (result) => onResult(current, result, 'de'),
     })
@@ -519,19 +521,9 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     opts.onAnswer?.({ card: current, result })
     const correct = result.outcome === 'correct'
     const reference = current.kind === 'intro' || current.kind === 'typed' ? current.reference : undefined
-    const hasParts = !!reference?.parts
     // First exposure already offers the information by the prompt.
     const info = current.kind === 'typed' ? reference?.wordInfo : undefined
-    // Correct answers move on at once, compounds included: the parts are shown after a miss.
-    if (correct && !info) {
-      // Consecutive correct cards announce distinct text after the field is replaced.
-      const answer = document.createElement('span')
-      answer.lang = answerLang
-      answer.textContent = result.answer
-      status.replaceChildren('Correct: ', answer)
-      afterCorrect(card, () => next(true))
-      return
-    }
+    const showParts = reference?.parts && (!correct || Boolean(info))
 
     status.textContent = ''
     pendingGrade = correct
@@ -544,7 +536,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     })
 
     let focus: HTMLElement | undefined
-    if (reference?.parts && wordDisplay) {
+    if (showParts && reference && wordDisplay) {
       reveal = new AbortController()
       const word = renderGermanWord(document, reference, undefined, reveal.signal)
       if (answerLang === 'en') {
@@ -554,7 +546,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
         answer.lang = 'de'
         if (result.answer === germanForm(reference)) answer.replaceChildren(word)
         else answer.replaceChildren(result.answer, ' · ', word)
-        if (correct) wordDisplay.append(' ', answer)
+        if (!answer.parentNode) wordDisplay.append(' ', answer)
       }
       wordDisplay.tabIndex = -1
       focus = wordDisplay
@@ -568,9 +560,10 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     }
     card.append(cont)
     if (current.kind === 'intro') focus ??= cont
-    focus?.focus({ preventScroll: hasParts })
-    // Keep the inline word parts focused and clear the bottom tab bar for Continue.
-    if (hasParts) cont.scrollIntoView({ block: 'nearest' })
+    // Keep the feedback readable and clear the bottom tab bar for Continue.
+    const scrollToContinue = correct || Boolean(showParts)
+    focus?.focus({ preventScroll: scrollToContinue })
+    if (scrollToContinue) cont.scrollIntoView({ block: 'nearest' })
   }
 
   /** Introduce a new term before starting its first-exposure choice or its timer. */
