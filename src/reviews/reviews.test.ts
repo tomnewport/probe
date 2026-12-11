@@ -11,7 +11,7 @@ import { DAY_MS } from '../learner/scheduler'
 import type { Recorder } from '../learn/conversation'
 import { deEnAnswers } from '../learn/vocab-answers'
 import { FakeWindow } from '../shell/fake-window'
-import { isLessonActive, setLessonActive } from '../shell/lesson'
+import { isLessonActive, setLessonActive, isSessionShown } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
 import { mountToday } from '../today/today'
 import { mountReviews } from './reviews'
@@ -80,16 +80,16 @@ describe('Reviews screen', () => {
     const heading = root().querySelector('h2')!
     expect(heading.textContent).toBe('Reviews complete')
     expect(document.activeElement).toBe(heading)
-    expect(text(root().querySelector('.reviews-count'))).toBe('You reviewed 1 card.')
-    const session = root().querySelector('section[aria-labelledby="reviews-session-title"]')!
-    expect(text(session.querySelector('h3'))).toBe('Today’s practice')
+    expect(text(root().querySelector('.reviews-count'))).toBe('1 card reviewed')
     // The warm-up is done, so Continue offers the first lesson.
-    const next = session.querySelector<HTMLAnchorElement>('.session-continue')!
+    const next = root().querySelector<HTMLAnchorElement>('.session-end-actions .session-continue')!
     const first = bundle.tracks[0].lessonIds[0]
     expect([next.textContent, next.getAttribute('href')]).toEqual(['Continue', `#/syllabus/${first}`])
-    expect(root().querySelector('.reviews-more')).toBeNull()
+    expect(root().querySelector('.session-end-again')).toBeNull()
     expect([...root().querySelectorAll('a')]).toEqual([next])
     expect(isLessonActive()).toBe(false)
+    // The summary keeps the session screen until the learner leaves it.
+    expect(isSessionShown()).toBe(true)
     expect(JSON.parse(String(await repo.getSetting('sessionLog')))).toMatchObject({ reviews: 1 })
 
     // Back on Today, the session has moved on too.
@@ -106,8 +106,8 @@ describe('Reviews screen', () => {
     expect(text(root().querySelector('.reviews-intro'))).toBe('1 card to review.')
     type(deEnAnswers(item('vocab.pfoertner'))[0])
     await settle()
-    expect(text(root().querySelector('.reviews-more'))).toBe('1 more review due.')
-    expect(root().querySelector('section[aria-labelledby="reviews-session-title"] .session-continue')).not.toBeNull()
+    expect(text(root().querySelector('.reviews-count'))).toBe('1 card reviewed · 1 more due')
+    expect(root().querySelector('.session-end-actions .session-continue')).not.toBeNull()
     ;[...root().querySelectorAll('button')].find((b) => b.textContent === 'Review more')!.click()
     await settle()
     expect(text(root().querySelector('.flashcards-prompt'))).toBe(`${item('vocab.probe').article} ${item('vocab.probe').de}`)

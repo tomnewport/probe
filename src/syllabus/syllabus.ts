@@ -1,7 +1,7 @@
 import type { ContentBundle, LessonType } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
 import { lessonFlow, playLesson, type LessonContent, type LessonRepository, type LessonServices, type LessonSession } from '../learn/lesson-player'
-import { setLessonActive, setLessonProgress, setSessionHeading, typingIn } from '../shell/lesson'
+import { setLessonActive, setLessonProgress, setSessionHeading, typingIn, setLessonEnded } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
 import { pageTitle } from '../shell/shell'
 import { nestedPath, parseHash, type ScreenId } from '../shell/routes'
@@ -192,8 +192,9 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
       content: bundle,
       repo: learner,
       // The lesson is over: nothing to interrupt on the checkpoint.
+      // The checkpoint stays under the session header until the learner leaves it.
       onComplete: () => {
-        if (session === current) setLessonActive(false)
+        if (session === current) setLessonEnded()
       },
     })
     session = current

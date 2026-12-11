@@ -121,11 +121,14 @@ test('4. #37 Tapping only for my own calls, the round ends with the result and e
       await expect(drill().getByRole('status')).toHaveText('Not your call.', { timeout: 6000 })
     }
   }
-  await expect(drill().locator('.inspizient-done')).toHaveText('Drill complete: 11 of 12 correct.')
-  await expect(drill().locator('.inspizient-detail')).toHaveText(/^Your calls: caught (\d+) of \1(, average \d+\.\d s)?\. Tapped for someone else: 1\.$/)
-  const review = drill().getByRole('region', { name: 'Review the calls' })
-  await expect(review.getByRole('listitem')).toHaveCount(12)
-  await expect(review.getByRole('listitem').filter({ hasText: 'Wrong: you tapped' })).toHaveCount(1)
+  await expect(drill().getByRole('heading', { name: 'Drill complete' })).toBeVisible()
+  await expect(drill().locator('.inspizient-done')).toHaveText(/^11 of 12 right( · \d+\.\d s average)?$/)
+  // The one miss to go over, and every call a tap away.
+  const review = drill().getByRole('region', { name: 'To go over' })
+  await expect(review.locator(':scope > ol > li')).toHaveCount(1)
+  await expect(review.locator(':scope > ol > li')).toContainText('Not your call: you tapped')
+  await review.getByText('Show all 12 calls').click()
+  await expect(review.locator('details li')).toHaveCount(12)
   const main = page.getByRole('main')
   await expect(main.getByRole('button', { name: 'Play again' })).toBeVisible()
   // The drill counts towards today's session, which offers its next step.
@@ -133,6 +136,8 @@ test('4. #37 Tapping only for my own calls, the round ends with the result and e
 })
 
 test('5. #37 Progress shows my reaction times to my calls', async () => {
+  // The result keeps the session screen: ✕ leaves it.
+  await page.getByRole('link', { name: 'Leave session' }).click()
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Course' }).click()
   await page.getByRole('main').getByRole('link', { name: /^Progress/ }).click()
   const speed = page.getByRole('main').getByRole('region', { name: 'Speed' })

@@ -13,5 +13,5 @@
 | 1 | Opens Drills and games from Course and taps Play on Inspizient calls | Who they are for this round, the German to listen for, the backstage noise levels (Busy chosen) and Start | #37 |
 | 2 | Picks Loud and taps Start | Call 1 of 12 and a large "That's me!" button; the call is spoken and the backstage noise plays | #37 |
 | 3 | Taps "That's me!" on the first call that isn't theirs (catching their own calls before it) | "Not your call. Ines called:", the German call and its English meaning, and Continue | #37 |
-| 4 | Continues, then taps only for their own calls | Their calls are confirmed with a time, others pass with "Not your call."; the round ends with "Drill complete", their calls caught, the wrong tap, and every call for review, then Play again and Continue to the next step of today's session | #37 |
+| 4 | Continues, then taps only for their own calls | Their calls are confirmed with a time, others pass with "Not your call."; the round ends with "Drill complete" and one result line, the wrong tap to go over (every call under "Show all 12 calls"), then Continue to the next step of today's session and a quiet Play again | #37 |
 | 5 | Opens Progress from Course | The Speed chart has a series for Inspizient calls | #37 |

@@ -1,5 +1,6 @@
 import {
   isLessonActive,
+  isSessionShown,
   lessonProgress,
   onLessonActiveChange,
   onLessonProgressChange,
@@ -15,7 +16,7 @@ export const MAX_SEGMENTS = 24
 
 export interface SessionBarOptions {
   doc: Document
-  /** Whether a lesson, review session or drill is under way, its progress, and their changes. */
+  /** Whether the session screen shows (a lesson, review session or drill under way, or its end screen), its progress, and their changes. */
   lesson?: {
     isLessonActive(): boolean
     onLessonActiveChange(listener: (active: boolean) => void): void
@@ -24,6 +25,8 @@ export interface SessionBarOptions {
     sessionHeading?(): SessionHeading | null
     onSessionHeadingChange?(listener: () => void): void
   }
+  /** Whether the activity is over and its end screen shows (the bar full, no count); defaults to the lesson state. */
+  isEnded?: () => boolean
   /** Answer cues (right, wrong), so only a right answer's segment swells; defaults to `onCue`. */
   onCue?: (listener: (cue: Cue) => void) => void
 }
@@ -40,8 +43,9 @@ export interface SessionBarOptions {
  */
 export function mountSessionBar({
   doc,
-  lesson = { isLessonActive, onLessonActiveChange, lessonProgress, onLessonProgressChange, sessionHeading, onSessionHeadingChange },
+  lesson = { isLessonActive: isSessionShown, onLessonActiveChange, lessonProgress, onLessonProgressChange, sessionHeading, onSessionHeadingChange },
   onCue = onAnswerCue,
+  isEnded = () => isSessionShown() && !isLessonActive(),
 }: SessionBarOptions): { refresh(): void } {
   const exit = doc.getElementById('session-exit')
   const bar = doc.getElementById('session-bar')
@@ -67,6 +71,8 @@ export function mountSessionBar({
   function refresh(): void {
     const active = lesson.isLessonActive()
     doc.body.classList.toggle('in-session', active)
+    // On the end screen the bar is full and the result says how it went: no "10 of 10".
+    doc.body.classList.toggle('session-ended', active && isEnded())
     if (exit) exit.hidden = !active
     if (!bar) return
     const named = active ? (lesson.sessionHeading?.() ?? null) : null

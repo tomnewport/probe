@@ -35,7 +35,7 @@ test('J14 #170: accepts alternative translations in both directions in offline r
     await main.getByRole('textbox', { name: 'Type the English' }).pressSequentially('I will give you the cue')
     await expect(prompt).toHaveText('Please watch me')
     await main.getByRole('textbox', { name: /Type the German/ }).pressSequentially('Auf mich schauen, bitte')
-    await expect(main.getByText('You reviewed 2 cards.', { exact: true })).toBeVisible()
+    await expect(main.getByText('2 cards reviewed', { exact: true })).toBeVisible()
   } finally {
     await context.setOffline(false)
   }

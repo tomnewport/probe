@@ -78,7 +78,9 @@ test('3. #44 Add to review puts it in the review deck, so Today warms up with th
   await main().getByRole('button', { name: 'Done' }).click()
   await expect(main().getByRole('heading', { name: 'Lesson complete' })).toBeVisible()
 
-  await nav('Today').click()
+  // The checkpoint keeps the session screen: ✕ leaves for Today.
+  await page.getByRole('link', { name: 'Leave session' }).click()
+  await expect(nav('Today')).toBeVisible()
   await expect(page.locator('#today .session-continue')).toHaveAttribute('href', '#/reviews')
   await expect(page.locator('#today .session-step-reviews')).toContainText('Warm-up · 2 cards')
 })

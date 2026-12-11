@@ -8,7 +8,7 @@ import type { LessonContent, LessonRepository } from '../learn/lesson-player'
 import { isPlayable } from '../learn/playable'
 import { NO_PLAYER_TYPE } from '../learn/playable.test-support'
 import { FakeWindow } from '../shell/fake-window'
-import { isLessonActive, setLessonActive } from '../shell/lesson'
+import { isLessonActive, setLessonActive, isSessionShown } from '../shell/lesson'
 import { mountShell } from '../shell/shell'
 import { mountSyllabus } from './syllabus'
 
@@ -330,7 +330,9 @@ describe('Syllabus screen', () => {
       expect(text(next)).toBe('Continue')
       // A lesson is followed by a Speed drill in today's session.
       expect(next.getAttribute('href')).toBe('#/speed/listening')
-      expect(text(root().querySelector('.checkpoint .session-step-title')!)).toBe('Listening drill')
+      expect(text(root().querySelector('.checkpoint .session-end-next')!)).toBe('Next: Listening drill')
+      // The checkpoint keeps the session screen until the learner leaves it.
+      expect(isSessionShown()).toBe(true)
       win.followHash('#/syllabus/kurz.grammatik')
       await settle()
       expect(root().querySelector('h2')?.textContent).toBe('One pattern')

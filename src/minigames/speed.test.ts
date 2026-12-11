@@ -117,7 +117,10 @@ describe('Speed screen', () => {
     expect(log).toHaveBeenCalledWith('bonus')
     const go = root().querySelector<HTMLAnchorElement>('.session-continue')!
     expect([go.textContent, go.getAttribute('href')]).toEqual(['Continue', '#/syllabus/x'])
-    expect(text(root().querySelector('.session-minutes'))).toBe('9 of 8 today')
+    // The day's count is on Today and in the header, not repeated here; the next step is named.
+    expect(root().querySelector('.session-minutes')).toBeNull()
+    expect(text(root().querySelector('.session-end-next'))).toBe('Next: Rehearsal stages')
+    expect(text(root().querySelector('.session-end-again'))).toBe('Play again')
   })
 
   it('says so when there are no games yet', async () => {

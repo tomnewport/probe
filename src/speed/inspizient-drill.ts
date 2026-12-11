@@ -10,6 +10,7 @@ import { speakGerman, type PlayAudio } from '../learn/first-exposure'
 import { createBackstageNoise, NOISE_LEVELS, type BackstageNoise, type NoiseLevel } from './backstage-noise'
 import type { CallerRole, CallQuestion } from './inspizient-calls'
 import { formatSeconds } from './listening-drill'
+import { drillResultText, renderDrillReview } from './drill-review'
 import { setLessonProgress } from '../shell/lesson'
 
 /** `exerciseType` of a call for the learner: a tap is right, letting it pass is a miss. */
@@ -253,43 +254,29 @@ export function renderInspizientDrill(container: HTMLElement, opts: InspizientDr
     setLessonProgress({ done: calls.length, total: calls.length })
     root.dataset.complete = 'true'
     const s = summarise(answers)
-    const done = el('p', 'inspizient-done', `Drill complete: ${s.correct} of ${s.calls} correct.`)
+    // One title and one result (your calls' average time, if any); the misses say the rest.
+    const title = el('h3', 'session-end-title', 'Drill complete')
+    const done = el('p', 'inspizient-done session-end-result', drillResultText(s.correct, s.calls, s.averageMs))
     done.tabIndex = -1
-    const detail = el(
-      'p',
-      'inspizient-detail',
-      `Your calls: caught ${s.caught} of ${s.forYou}` +
-        (s.averageMs === null ? '.' : `, average ${formatSeconds(s.averageMs)}.`) +
-        ` Tapped for someone else: ${s.wrongTaps}.`,
-    )
     status.textContent = ''
-    card.replaceChildren(done, detail, review())
+    card.replaceChildren(title, done, review())
     done.focus()
     opts.onComplete?.(s)
   }
 
-  /** Every call made, in order, with its German, its meaning, whose it was and what the learner did. */
+  /** Every call made (`renderDrillReview`): the misses, then all of them, with whose each was. */
   function review(): HTMLElement {
-    const section = el('section', 'inspizient-review')
-    const heading = el('h3', 'inspizient-review-title', 'Review the calls')
-    heading.id = `inspizient-review-${id}`
-    section.setAttribute('aria-labelledby', heading.id)
-    const list = el('ol', 'inspizient-review-list')
-    for (const { question, tapped, correct } of answers) {
-      const item = el('li', `inspizient-review-item ${correct ? 'is-correct' : 'is-wrong'}`)
-      const meaning = el('p', 'inspizient-review-meaning', question.en)
-      meaning.lang = 'en'
-      const whose = el('p', 'inspizient-review-whose', question.forYou ? 'Your call' : 'Not your call')
-      const outcome = el(
-        'p',
-        'inspizient-review-answer',
-        `${correct ? 'Correct' : 'Wrong'}: you ${tapped ? 'tapped' : 'let it pass'}`,
-      )
-      item.append(german('p', 'inspizient-review-german', question.de), meaning, whose, outcome)
-      list.append(item)
-    }
-    section.append(heading, list)
-    return section
+    return renderDrillReview(
+      doc,
+      answers.map(({ question, tapped, correct }) => ({
+        de: question.de,
+        en: question.en,
+        correct,
+        note: question.forYou ? 'Your call: you let it pass' : 'Not your call: you tapped',
+        play: () => void Promise.resolve(playAudio({ audioId: question.audioId, text: question.de })).catch(() => undefined),
+      })),
+      'calls',
+    )
   }
 
   function record({ question, tapped, correct, responseMs }: InspizientAnswer) {

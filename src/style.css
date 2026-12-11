@@ -1781,3 +1781,43 @@ html:has(.scene-footer) {
 @media (prefers-reduced-motion: reduce) {
   .score-fall-block { transition: none; }
 }
+
+/* An activity's end screen (lesson checkpoint, reviews summary, finished drill or game), under
+   the session header: one title, one result, a short review, then one Continue. */
+.session-end-title { margin: 0.5rem 0 0; font-family: var(--font-serif); font-size: 1.75rem; color: var(--ink); }
+.session-end-result { margin: 0.25rem 0 0; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--wine); }
+.session-end-result:focus { outline: none; }
+.session-end-actions { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 1rem; }
+.session-end-actions .session-continue { margin: 0; }
+.session-end-next { margin: 0; text-align: center; color: var(--muted); font-size: 0.9375rem; }
+/* The second action is quiet: a text button, never a second outlined box. */
+.session-end-again {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: var(--wine);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* While a drill's result shows, its running counts give way to it. */
+:is(.listening-drill, .inspizient-drill, .place-drill)[data-complete] :is(.listening-drill-progress, .listening-drill-stats, .inspizient-progress, .place-drill-progress) { display: none; }
+
+/* A drill's review: the misses as plain rows with a speaker, everything else a tap away. */
+.drill-review { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 1rem; }
+.drill-review-title { margin: 0; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.drill-review-list { margin: 0; padding: 0; list-style: none; }
+.drill-review-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.drill-review-item:last-child { border-bottom: 0; }
+.drill-review-text { flex: 1; min-width: 0; }
+.drill-review-text p { margin: 0; overflow-wrap: anywhere; }
+.drill-review-german { font-weight: 600; }
+.drill-review-meaning { color: var(--ink); }
+.drill-review-note { color: var(--muted); font-size: 0.9375rem; }
+.drill-review-listen { flex: none; }
+.drill-review-all summary { min-height: 44px; display: flex; align-items: center; color: var(--wine); font-weight: 600; cursor: pointer; }
+.drill-review-all .drill-review-item.is-wrong .drill-review-german::after { content: ' ✗'; color: var(--red); }
+.drill-review-all .drill-review-item.is-correct .drill-review-german::after { content: ' ✓'; color: var(--green); }
+body.session-ended .session-progress-count { visibility: hidden; }

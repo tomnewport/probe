@@ -10,11 +10,11 @@ import type { LearnerRepository } from '../learner/repository'
 import { createPromptPlayer, type PlayPrompt, type Recorder } from '../learn/conversation'
 import type { SpeechNotice } from '../learn/speaking-prompt'
 import type { Transcriber } from '../learn/speech-recognition'
-import { setLessonActive, setSessionHeading, typingIn } from '../shell/lesson'
+import { setLessonActive, setSessionHeading, typingIn, setLessonEnded } from '../shell/lesson'
 import type { ScreenId } from '../shell/routes'
 import { loadTodayPlan } from '../today/plan'
 import { logSessionStep } from '../today/session'
-import { sessionView } from '../today/session-view'
+import { sessionNext } from '../today/session-view'
 import { startReviewSession, type ReviewRepository, type ReviewSession } from './session'
 import { createGrammarChecker } from '../learn/grammar-check'
 
@@ -96,23 +96,12 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
     if (mine !== token) return
     const due = plan.reviewsDue
 
-    const h2 = el('h2', 'Reviews complete')
+    // One title, one result, and what next (more reviews, if any are due, as the quiet action).
+    const h2 = el('h2', 'Reviews complete', 'session-end-title')
     h2.tabIndex = -1
-    const count = el('p', `You reviewed ${plural(reviewed, 'card', 'cards')}.`, 'reviews-count')
-    const goalSection = sessionView(doc, plan.session, { level: 3, id: 'reviews-session' })
-
-    const next = el('nav', undefined, 'speed-drill-next')
-    next.setAttribute('aria-label', 'After the reviews')
-    const children: Node[] = [h2, count, goalSection]
-    if (due > 0) {
-      children.push(el('p', `${plural(due, 'more review', 'more reviews')} due.`, 'reviews-more'))
-      const more = el('button', 'Review more', 'minigame-again')
-      more.type = 'button'
-      more.addEventListener('click', () => void render(true))
-      next.append(more)
-    }
-    if (next.childElementCount) children.push(next)
-    root.replaceChildren(...children)
+    const count = el('p', `${plural(reviewed, 'card', 'cards')} reviewed${due > 0 ? ` · ${due} more due` : ''}`, 'reviews-count session-end-result')
+    const next = sessionNext(doc, plan.session, due > 0 ? { again: { label: 'Review more', onClick: () => void render(true) } } : {})
+    root.replaceChildren(h2, count, next)
     root.classList.add('reviews-done')
     celebrate(root)
     playCue('complete')
@@ -142,7 +131,8 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
         onComplete: ({ reviewed }) => {
           if (mine !== token) return
           session = null
-          setLessonActive(false)
+          // The summary shows under the session header until the learner leaves.
+          setLessonEnded()
           void summaryView(reviewed, bundle, learner, mine).catch(() => {
             if (mine === token) root.replaceChildren(el('p', `You reviewed ${plural(reviewed, 'card', 'cards')}.`), todayLink())
           })

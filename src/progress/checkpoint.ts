@@ -13,7 +13,8 @@ import type { DrillContent } from '../speed/drills'
 import type { SyllabusContent } from '../syllabus/syllabus'
 import { loadTodayPlan, planToday, type GoalInputs, type SessionRepository } from '../today/plan'
 import type { SessionPlan } from '../today/session'
-import { sessionView } from '../today/session-view'
+import { sessionNext } from '../today/session-view'
+import { drillResultText } from '../speed/drill-review'
 
 export interface LessonResult {
   /** Answers that were correct. */
@@ -140,22 +141,15 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
   }
 
   const wrap = el('div', undefined, 'checkpoint')
-  const h2 = el('h2', 'Lesson complete')
+  const h2 = el('h2', 'Lesson complete', 'session-end-title')
   h2.tabIndex = -1
 
   const { result, session } = data
-  const stats = el('dl', undefined, 'checkpoint-stats')
-  const stat = (label: string, value: string, name: string) => {
-    const div = el('div')
-    div.dataset.stat = name
-    div.append(el('dt', label), el('dd', value))
-    stats.append(div)
-  }
-  // A lesson with nothing to answer (a score lesson) shows a dash, not "0 of 0".
-  stat('Correct', result.answered === 0 ? '–' : `${result.correct} of ${result.answered}`, 'correct')
-  stat('Average time', result.averageMs === null ? '–' : formatSeconds(result.averageMs), 'average')
-
-  wrap.append(h2, stats, sessionView(doc, session, { level: 3, id: 'checkpoint-session' }))
+  // One result line, like a drill's; a lesson with nothing to answer (a score lesson) has none.
+  const children: HTMLElement[] = [h2]
+  if (result.answered > 0) children.push(el('p', drillResultText(result.correct, result.answered, result.averageMs), 'checkpoint-result session-end-result'))
+  children.push(sessionNext(doc, session))
+  wrap.append(...children)
   root.replaceChildren(wrap)
   celebrate(wrap)
   opts.rewards?.chord()

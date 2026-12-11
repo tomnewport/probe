@@ -163,9 +163,9 @@ test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, w
   await expect(reward.locator('video, img')).toBeVisible()
   const box = (await reward.boundingBox())!
   expect(box.width / box.height).toBeCloseTo(16 / 9, 1)
-  // Today's session, with Continue for its next step: a Speed drill after a lesson.
-  const practice = checkpoint.getByRole('region', { name: 'Today’s practice' })
-  await expect(practice.getByText('1 of 8 today', { exact: true })).toBeVisible()
+  // One Continue for the session's next step: a Speed drill after a lesson.
+  const practice = checkpoint.getByRole('navigation', { name: 'What next' })
+  await expect(practice.getByText('Next: Listening drill', { exact: true })).toBeVisible()
   await expect(practice.getByRole('link', { name: /^Continue: Listening drill/ })).toBeVisible()
   await expect(checkpoint.locator('.checkpoint').getByRole('link')).toHaveCount(1)
 })
@@ -177,21 +177,24 @@ test('5. #120 Continue plays the Speed drill, which ends with a result and Conti
   let scored = false
   for (let round = 0; round < 5; round++) {
     await playDrill(main())
-    const result = main().getByText(/^Drill complete: \d+ of \d+ correct/)
+    const result = main().locator('.listening-drill-done')
     await expect(result).toBeVisible()
-    scored = !/^Drill complete: 0 of/.test((await result.textContent()) ?? '')
+    scored = !/^0 of/.test((await result.textContent()) ?? '')
     if (scored || round === 4) break
     await main().getByRole('button', { name: 'Play again' }).click()
   }
   expect(scored, 'no correct answer in 5 rounds').toBe(true)
-  // #173 Every phrase asked, right or wrong, is listed for review with the result.
-  const answered = Number(/of (\d+) correct/.exec((await main().getByText(/^Drill complete/).textContent()) ?? '')![1])
-  const review = main().getByRole('region', { name: 'Review the phrases' })
-  await expect(review.getByRole('listitem')).toHaveCount(answered)
-  await expect(review.getByRole('listitem').filter({ hasText: /Correct: you chose/ }).first()).toBeVisible()
+  // #173 Every phrase asked, right or wrong, is a tap away under the misses.
+  const [right, answered] = /^(\d+) of (\d+) right/.exec((await main().locator('.listening-drill-done').textContent()) ?? '')!.slice(1).map(Number)
+  const review = main().locator('.drill-review')
+  if (right < answered) await expect(review.locator(':scope > ol > li')).toHaveCount(answered - right)
+  await review.getByText(`Show all ${answered} phrases`).click()
+  await expect(review.locator('details li')).toHaveCount(answered)
   await expect(main().getByRole('link', { name: /^Continue: Signing in/ })).toBeVisible()
 
   // The drill's correct answers are saved as attempts, so the Progress screen's Speed chart has data.
+  // The result keeps the session screen: ✕ leaves it.
+  await page.getByRole('link', { name: 'Leave session' }).click()
   await nav('Course').click()
   await main().getByRole('link', { name: /^Progress/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible()
@@ -242,7 +245,8 @@ test('8. #123 Next day: the session warms up with the reviews due, cleared from 
   await expect(go()).toHaveAttribute('href', '#/reviews')
   await go().click()
   await playLesson(main(), /reviewed/i)
-  await nav('Today').click()
+  // The summary keeps the session screen: ✕ leaves for Today.
+  await page.getByRole('link', { name: 'Leave session' }).click()
   await expect(go()).not.toHaveAttribute('href', '#/reviews')
 })
 
@@ -440,7 +444,7 @@ async function playDrill(root: Locator) {
   for (let step = 0; step < 200; step++) {
     // The result: Continue to the session's next step (or, outside a session, a link to Today).
     if (await root.getByRole('link', { name: /^Continue: |Today/ }).first().isVisible()) return
-    if (await root.getByText(/^Drill complete/).isVisible()) return
+    if (await root.getByRole('heading', { name: 'Drill complete' }).isVisible()) return
     const cont = root.getByRole('button', { name: /^(Continue|Next)$/ })
     if (await cont.isVisible()) {
       await cont.click()

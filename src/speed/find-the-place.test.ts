@@ -476,7 +476,7 @@ describe('renderFindThePlaceDrill', () => {
     expect(result).toEqual([])
     container.querySelector<HTMLButtonElement>('.place-drill-continue')!.click()
     expect(result.map((a) => a.correct)).toEqual([true, false])
-    expect(container.querySelector('.place-drill-done')?.textContent).toBe('Drill complete: 1 of 2 correct, average 1.5 s.')
+    expect(container.querySelector('.place-drill-done')?.textContent).toBe('1 of 2 right · 1.5 s average')
   })
 
   it('picks a mixed set of instructions by default', () => {

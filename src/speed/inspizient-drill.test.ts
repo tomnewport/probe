@@ -197,19 +197,14 @@ describe('Inspizient call drill', () => {
     await advance(1000)
     button('That’s me!')!.click()
     button('Continue')!.click()
-    expect(text(container.querySelector('.inspizient-done'))).toBe('Drill complete: 1 of 2 correct.')
+    expect(text(container.querySelector('.session-end-title'))).toBe('Drill complete')
+    expect(text(container.querySelector('.inspizient-done'))).toBe('1 of 2 right · 0.5 s average')
     expect(document.activeElement).toBe(container.querySelector('.inspizient-done'))
-    expect(text(container.querySelector('.inspizient-detail'))).toBe(
-      'Your calls: caught 1 of 1, average 0.5 s. Tapped for someone else: 1.',
-    )
-    const review = container.querySelector('section.inspizient-review')!
-    expect(text(container.querySelector(`#${review.getAttribute('aria-labelledby')}`))).toBe('Review the calls')
-    const items = [...review.querySelectorAll('li')]
-    expect(items.map((li) => text(li.querySelector('.inspizient-review-answer')))).toEqual([
-      'Correct: you tapped',
-      'Wrong: you tapped',
-    ])
-    expect(items.map((li) => text(li.querySelector('.inspizient-review-whose')))).toEqual(['Your call', 'Not your call'])
+    const review = container.querySelector('section.drill-review')!
+    expect(text(container.querySelector(`#${review.getAttribute('aria-labelledby')}`))).toBe('To go over')
+    expect([...review.querySelectorAll(':scope > ol .drill-review-note')].map(text)).toEqual(['Not your call: you tapped'])
+    const items = [...review.querySelectorAll('.drill-review-all li')]
+    expect(items).toHaveLength(2)
     expect(items[1].className).toContain('is-wrong')
     expect(events.at(-1)).toBe('stop')
     expect(container.querySelector('fieldset')!.hidden).toBe(true)
