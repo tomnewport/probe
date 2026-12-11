@@ -21,13 +21,14 @@ const cast: CastMember[] = [
   },
 ]
 
+// Model answers are left empty so each conversation node needs exactly one clip (its prompt).
 const base: ContentBundle = {
   version: 1,
   tracks: [],
   lessons: [],
   vocab: [],
   grammar: [],
-  conversations: [{ id: 'c.a', speaker: 'Pförtner', prompt: 'Guten Morgen!', modelAnswers: ['Hallo.'] }],
+  conversations: [{ id: 'c.a', speaker: 'Pförtner', prompt: 'Guten Morgen!', modelAnswers: [] }],
   stories: [],
   scores: [],
   lines: [],
@@ -67,7 +68,7 @@ describe('generate', () => {
       ...base,
       conversations: [
         base.conversations[0],
-        { id: 'c.b', speaker: 'KBB', prompt: 'Willkommen im KBB.', modelAnswers: ['Danke.'] },
+        { id: 'c.b', speaker: 'KBB', prompt: 'Willkommen im KBB.', modelAnswers: [] },
       ],
       audio: [{ ...base.audio[0], transcript: 'der Pförtner, die Pförtner' }],
     }

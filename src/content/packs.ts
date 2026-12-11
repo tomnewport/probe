@@ -1,5 +1,5 @@
 import type { AudioClip, ContentBundle, Scene } from './schema'
-import { mapSceneLines } from './scenes'
+import { mapSceneLines, modelAnswerAudioId } from './scenes'
 
 /**
  * Audio packs: one per track (module), so learners download only the audio they need.
@@ -43,12 +43,14 @@ export function trackAudioIds(bundle: ContentBundle, trackId: string): string[] 
     examples?: { audioId?: string }[]
     markings?: { vocabId: string; usageId: string }[]
     scene?: Scene
+    modelAnswers?: string[]
   }
   const byId = new Map<string, Item>()
   for (const records of [bundle.vocab, bundle.grammar, bundle.conversations, bundle.stories, bundle.scores]) {
     for (const r of records) byId.set(r.id, r)
   }
   const lessons = new Map(bundle.lessons.map((l) => [l.id, l]))
+  const clipIds = new Set(bundle.audio.map((a) => a.id))
   const ids = new Set<string>()
   const addScene = (scene: Scene | undefined) => {
     for (const line of scene?.lines ?? []) if (line.audioId) ids.add(line.audioId)
@@ -59,6 +61,10 @@ export function trackAudioIds(bundle: ContentBundle, trackId: string): string[] 
     addScene(item.scene)
     if (item.audioId) ids.add(item.audioId)
     for (const e of item.examples ?? []) if (e.audioId) ids.add(e.audioId)
+    // A conversation's model answers have generated clips under derived ids, once generated.
+    item.modelAnswers?.forEach((_, i) => {
+      if (clipIds.has(modelAnswerAudioId(itemId, i))) ids.add(modelAnswerAudioId(itemId, i))
+    })
     // A score's tappable markings open vocab cards that play their own clips.
     for (const m of item.markings ?? []) {
       add(m.vocabId)

@@ -91,7 +91,7 @@ describe('validateCast', () => {
   it('reports shared, reserved and duplicate voices', () => {
     expect(validateCast([member('a', ['A'], 'v1'), member('b', ['B'], 'v1')])).toEqual(['b: voice v1 is already assigned to a'])
     expect(validateCast([member('a', ['A'], 'de-DE-Neural2-G')], ['de-DE-Neural2-G'])).toEqual([
-      'a: voice de-DE-Neural2-G is reserved for narration',
+      'a: voice de-DE-Neural2-G is reserved (narration, the learner or an uncast role)',
     ])
   })
 })

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ContentBundle } from '../content/schema'
 import type { CastMember } from './cast'
-import { applyGeneratedAudio, clipKey, FALLBACK_VOICES, generatedManifest, planClips, resolveVoice } from './plan'
+import { applyGeneratedAudio, clipKey, FALLBACK_VOICES, generatedManifest, LEARNER_VOICE, planClips, resolveVoice, ROLE_VOICES } from './plan'
 
 const cast: CastMember[] = [
   {
@@ -66,10 +66,21 @@ describe('resolveVoice', () => {
   })
 
   it('gives an unmatched speaker one fallback voice, whatever the item', () => {
-    const a = resolveVoice(cast, { speaker: 'KBB' }, 'one')
+    const a = resolveVoice(cast, { speaker: 'Souffleuse' }, 'one')
     expect(a.characterId).toBeUndefined()
     expect(fallbackNames).toContain(a.voice.name)
-    expect(resolveVoice(cast, { speaker: 'kbb' }, 'two')).toEqual(a)
+    expect(resolveVoice(cast, { speaker: 'souffleuse' }, 'two')).toEqual(a)
+  })
+
+  it('gives an uncast role its own role voice', () => {
+    expect(resolveVoice(cast, { speaker: 'KBB' }, 'one')).toEqual({ voice: ROLE_VOICES.KBB })
+    expect(resolveVoice(cast, { speaker: ' kbb ' }, 'two')).toEqual({ voice: ROLE_VOICES.KBB })
+    expect(resolveVoice(cast, { speaker: 'Maskenbildner' }, 'x').voice).toEqual(ROLE_VOICES.Maskenbildner)
+  })
+
+  it('keeps the learner, role and cast voices apart', () => {
+    const names = [LEARNER_VOICE, ...Object.values(ROLE_VOICES), ...FALLBACK_VOICES].map((v) => v.name)
+    expect(new Set(names).size).toBe(names.length)
   })
 
   it('normalises unmatched speaker labels like alias matching, including inner whitespace', () => {
@@ -103,6 +114,9 @@ describe('planClips', () => {
       'audio:a.reward',
       'conversation:c.pf',
       'conversation:c.kbb',
+      'answer:c.pf:0',
+      'answer:c.kbb:0',
+      'answer:c.rec:0',
       'story:s.a',
       'vocab:v.probe',
       'vocab:v.gleich',
@@ -118,14 +132,20 @@ describe('planClips', () => {
   })
 
   it('never generates for recorded audio', () => {
-    expect(plan.clips.some((c) => c.target.includes('rec'))).toBe(false)
+    expect(plan.clips.some((c) => c.target.includes('rec') && !c.target.startsWith('answer:'))).toBe(false)
+  })
+
+  it('speaks every model answer in the learner’s voice', () => {
+    expect(byTarget['answer:c.pf:0']).toMatchObject({ audioId: 'tts.c.pf.answer.1', text: 'Hallo.', voice: LEARNER_VOICE })
+    expect(byTarget['answer:c.pf:0'].characterId).toBeUndefined()
+    expect(byTarget['conversation:c.pf'].voice.name).not.toBe(LEARNER_VOICE.name)
   })
 
   it('gives dialogue and spoken rewards of the same character the same exact voice', () => {
     expect(byTarget['conversation:c.pf'].voice.name).toBe(KARL)
     expect(byTarget['audio:a.reward'].voice.name).toBe(KARL)
     expect(byTarget['audio:a.reward'].characterId).toBe('karl')
-    expect(fallbackNames).toContain(byTarget['conversation:c.kbb'].voice.name)
+    expect(byTarget['conversation:c.kbb'].voice).toEqual(ROLE_VOICES.KBB)
   })
 
   it('names clip files by key', () => {
@@ -153,7 +173,7 @@ describe('planClips', () => {
       audio: [{ id: 'a.x', file: 'audio/x.mp3', source: 'tts' }, { id: 'a.none', file: 'audio/none.mp3', source: 'tts' }],
     }
     const p = planClips(b, cast)
-    expect(p.clips).toMatchObject([{ target: 'audio:a.x', text: 'Takt zwölf.', characterId: 'maestra-vera' }])
+    expect(p.clips).toMatchObject([{ target: 'audio:a.x', text: 'Takt zwölf.', characterId: 'maestra-vera' }, { target: 'answer:c.x:0', text: 'Ja.' }])
     expect(p.skipped).toEqual(['a.none'])
   })
 
@@ -191,6 +211,13 @@ describe('applyGeneratedAudio', () => {
     expect(out.vocab.find((v) => v.id === 'v.gleich')?.audioId).toBeUndefined()
     expect(out.vocab.find((v) => v.id === 'v.pf')?.audioId).toBe('a.pf')
     expect(bundle.vocab[1].audioId).toBeUndefined()
+  })
+
+  it('adds a model answer clip that exists as an audio record under its derived id', () => {
+    const answer = plan.clips.find((c) => c.target === 'answer:c.pf:0')!
+    const out = applyGeneratedAudio(bundle, plan, (f) => f === answer.file)
+    expect(out.audio).toContainEqual({ id: 'tts.c.pf.answer.1', file: answer.file, source: 'tts', transcript: 'Hallo.' })
+    expect(out.audio.some((a) => a.id === 'tts.c.kbb.answer.1')).toBe(false)
   })
 
   it('keeps a recording that replaced a generated clip, even if the old clip is still on disk', () => {

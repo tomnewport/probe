@@ -4,7 +4,7 @@ import { ContentBundle, type LessonType } from './schema'
 import { checkSpeakers } from './cast'
 import { bundleScenes } from './scenes'
 import { loadCast, type Cast } from '../tts/cast'
-import { FALLBACK_VOICES } from '../tts/plan'
+import { RESERVED_VOICES } from '../tts/plan'
 
 export type ValidationResult =
   | { ok: true; bundle: ContentBundle }
@@ -112,7 +112,7 @@ export const defaultCastDir = (file: string) => resolve(dirname(file), '../docs/
  * returns warnings for speakers with no cast match.
  */
 export function loadContentWithCast(file: string, castDir = defaultCastDir(file)): { bundle: ContentBundle; cast: Cast; warnings: string[] } {
-  const cast = loadCast(castDir, FALLBACK_VOICES.map((v) => v.name))
+  const cast = loadCast(castDir, RESERVED_VOICES)
   const bundle = loadContentFile(file)
   const { errors, warnings } = checkSpeakers(bundle, cast)
   if (errors.length) throw new Error(`Invalid content in ${file}:\n${errors.map((e) => `  - ${e}`).join('\n')}`)
