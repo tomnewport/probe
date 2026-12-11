@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probe feedback decoder</title>
+  <style>
+    :root { color-scheme: light dark; font: 1rem/1.5 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; font-weight: 600; }
+    textarea { box-sizing: border-box; display: block; width: 100%; margin: 0.5rem 0 0.75rem; padding: 0.5rem; font: inherit; }
+    button { min-height: 44px; padding: 0.25rem 1rem; font: inherit; }
+    pre { overflow-wrap: anywhere; white-space: pre-wrap; border: 1px solid; padding: 0.75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Probe feedback decoder</h1>
+    <p>Paste a diagnostic code, a GitHub issue description, or a prefilled draft link. Decoding runs in this page.</p>
+    <form>
+      <label for="payload">Feedback diagnostics</label>
+      <textarea id="payload" rows="6" maxlength="200000" required></textarea>
+      <button>Decode</button>
+    </form>
+    <p id="status" role="status"></p>
+    <pre id="result" aria-label="Decoded diagnostics" tabindex="0" hidden></pre>
+  </main>
+  <script type="module">
+    const form = document.querySelector('form')
+    const payload = document.getElementById('payload')
+    const status = document.getElementById('status')
+    const result = document.getElementById('result')
+
+    function findToken(input) {
+      let text = input.trim()
+      if (/^https?:\/\/\S+$/.test(text)) {
+        const url = new URL(text)
+        const destination = url.searchParams.get('return_to')
+        const draft = destination ? new URL(destination, url) : url
+        text = draft.searchParams.get('body') ?? text
+      }
+      return [...text.matchAll(/\bprobe1\.([A-Za-z0-9_-]+)/g)].at(-1)?.[1]
+    }
+
+    async function unpack(token) {
+      const binary = atob(token.replace(/-/g, '+').replace(/_/g, '/'))
+      const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0))
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
+      const reader = stream.getReader()
+      const utf8 = new TextDecoder('utf-8', { fatal: true })
+      let size = 0
+      let json = ''
+      try {
+        for (;;) {
+          const { value, done } = await reader.read()
+          if (done) break
+          size += value.byteLength
+          if (size > 128 * 1024) throw new Error('Diagnostics are too large.')
+          json += utf8.decode(value, { stream: true })
+        }
+        return JSON.parse(json + utf8.decode())
+      } finally {
+        await reader.cancel().catch(() => undefined)
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const submit = form.querySelector('button')
+      submit.disabled = true
+      status.textContent = ''
+      result.hidden = true
+      result.textContent = ''
+      try {
+        const token = findToken(payload.value)
+        if (!token) {
+          status.textContent = 'Paste a code starting with probe1., or feedback containing that code.'
+          return
+        }
+        result.textContent = JSON.stringify(await unpack(token), null, 2)
+        result.hidden = false
+        status.textContent = 'Diagnostics decoded.'
+      } catch {
+        status.textContent = 'This diagnostic code could not be decoded. Check that you copied the whole code.'
+      } finally {
+        submit.disabled = false
+      }
+    })
+  </script>
+</body>
+</html>
