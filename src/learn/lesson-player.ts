@@ -18,6 +18,8 @@ import { lessonMood, pickRewardLine, renderReward, sceneCharacters, type RewardS
 import { loadModulePictures, renderModulePictures } from '../progress/module-pictures'
 import { createGrammarChecker } from './grammar-check'
 import { createPromptPlayer, renderConversation, type ConversationAnswer, type PlayPrompt, type Recorder } from './conversation'
+import type { SpeechNotice } from './speaking-prompt'
+import type { Transcriber } from './speech-recognition'
 import { createAudioPlayer, createPracticeSpeech, speakGerman, type AudioPlayer, type PlayAudio } from './first-exposure'
 import { renderFlashcardLesson, seenItemIds, type FlashcardAnswer } from './flashcards'
 import { renderPatternLesson, type VariationAnswer } from './pattern-variation'
@@ -213,6 +215,10 @@ export interface LessonServices {
   playPrompt?: PlayPrompt
   /** Records spoken conversation replies, where the browser can. */
   recorder?: Recorder
+  /** Turns spoken conversation replies into text to check, when online (`createSpeechTranscriber()`). */
+  transcriber?: Transcriber
+  /** The one-time privacy note before transcription (`loadSpeechNotice()`). */
+  speechNotice?: SpeechNotice
   /** The cast (`content/cast.json`): speaker names for conversations and scenes, and pose images. */
   cast?: Promise<SceneCast | undefined>
   /** Plays a scene line; defaults to the clips (with `base`) or speech synthesis. */
@@ -521,12 +527,15 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
         stops.push(() => playPrompt?.stop?.())
         // A reply still being recorded releases the microphone.
         if (opts.recorder) stops.push(() => void opts.recorder?.stop().catch(() => undefined))
+        stops.push(() => opts.transcriber?.abort())
         renderConversation(root, {
           nodes: flow.nodes,
           startId: flow.startId,
           cast,
           playPrompt,
           recorder: opts.recorder,
+          transcriber: opts.transcriber,
+          speechNotice: opts.speechNotice,
           checkGrammar: createGrammarChecker({ vocab: content.vocab }),
           playScene: (scene, card) => playScene(scene, card, true),
           onAnswer: (answer) => save(conversationAttempt(answer, now())),

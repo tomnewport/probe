@@ -92,6 +92,7 @@ describe('renderConversation', () => {
     q<HTMLInputElement>('.conversation-reply input').value = text
     q<HTMLFormElement>('.conversation-reply').requestSubmit()
   }
+  const send = () => q<HTMLFormElement>('.conversation-reply').requestSubmit()
   const grade = (label: string) => qa('.conversation-grade').find((b) => b.textContent === label)!.click()
 
   it('marks the chosen self-grade in wine, not red and struck through like a wrong multiple-choice pick', () => {
@@ -342,7 +343,7 @@ describe('renderConversation', () => {
     expect(container.firstElementChild!.getAttribute('data-complete')).toBe('true')
   })
 
-  it('records while the keyboard\'s talk key is held, and sends it when let go', async () => {
+  it('records while the keyboard\'s talk key is held, and keeps it to send when let go', async () => {
     const recording = new Blob(['audio'])
     const recorder: Recorder = { start: vi.fn(async () => {}), stop: vi.fn(async () => recording) }
     render({ recorder })
@@ -357,6 +358,10 @@ describe('renderConversation', () => {
     talk.dispatchEvent(new Event('pointerup'))
     await flush()
     expect(recorder.stop).toHaveBeenCalledOnce()
+    // Letting go never sends: Send does.
+    expect(container.firstElementChild!.getAttribute('data-phase')).toBe('reply')
+    expect(q('.conversation-record-status').textContent).toBe('Recorded. Send it, or type your reply.')
+    send()
     expect(q('.conversation-your-audio')).not.toBeNull()
   })
 
@@ -371,7 +376,109 @@ describe('renderConversation', () => {
     await flush()
     await flush()
     expect(recorder.stop).toHaveBeenCalledOnce()
+    send()
     expect(q('.conversation-your-audio')).not.toBeNull()
+  })
+
+  /** A transcriber whose result is `text`. */
+  const transcriberOf = (text: string | Error) => ({
+    start: vi.fn(async () => {}),
+    stop: vi.fn(async () => (text instanceof Error ? Promise.reject(text) : text)),
+    abort: vi.fn(),
+  })
+  const seen = { seen: true, dismiss: () => {} }
+
+  it('fills in the field with what was said when the talk key is let go, to check and send', async () => {
+    const recording = new Blob(['audio'])
+    const recorder: Recorder = { start: vi.fn(async () => {}), stop: vi.fn(async () => recording) }
+    const transcriber = transcriberOf('Ich bin der neue Pianist')
+    render({ recorder, transcriber, isOnline: () => true, speechNotice: seen })
+    const talk = q('.osk-talk')
+    talk.dispatchEvent(new Event('pointerdown', { cancelable: true }))
+    await flush()
+    expect(transcriber.start).toHaveBeenCalledOnce()
+    talk.dispatchEvent(new Event('pointerup'))
+    await flush()
+    await flush()
+    const input = q<HTMLInputElement>('.conversation-reply input')
+    expect(input.value).toBe('Ich bin der neue Pianist')
+    expect(document.activeElement).toBe(input)
+    expect(q('.conversation-record-status').textContent).toBe('Check it, then Send.')
+    expect(container.firstElementChild!.getAttribute('data-phase')).toBe('reply')
+    // Corrected, then sent: the text is the reply, with the recording to play back.
+    input.value = 'Ich bin der neue Pianist.'
+    send()
+    expect(q('.conversation-your-text').textContent).toBe('Ich bin der neue Pianist.')
+    expect(q('.conversation-your-audio')).not.toBeNull()
+    expect(qa('.conversation-grammar')).toHaveLength(1)
+    grade('Natural')
+    expect(answers[0].reply).toEqual({ kind: 'typed', text: 'Ich bin der neue Pianist.', audio: recording })
+  })
+
+  it('adds what was said to what is already typed', async () => {
+    const recorder: Recorder = { start: async () => {}, stop: async () => new Blob(['a']) }
+    render({ recorder, transcriber: transcriberOf('Pianist'), isOnline: () => true, speechNotice: seen })
+    const input = q<HTMLInputElement>('.conversation-reply input')
+    input.value = 'Ich bin der neue '
+    q('.conversation-record').click()
+    await flush()
+    q('.conversation-record').click()
+    await flush()
+    await flush()
+    expect(input.value).toBe('Ich bin der neue Pianist')
+  })
+
+  it('keeps the recording to send when the words could not be made out', async () => {
+    const recorder: Recorder = { start: async () => {}, stop: async () => new Blob(['a']) }
+    render({ recorder, transcriber: transcriberOf(new Error('network')), isOnline: () => true, speechNotice: seen })
+    q('.conversation-record').click()
+    await flush()
+    q('.conversation-record').click()
+    await flush()
+    await flush()
+    expect(q<HTMLInputElement>('.conversation-reply input').value).toBe('')
+    expect(q('.conversation-record-status').textContent).toContain("Couldn't make out the words")
+    send()
+    expect(q('.conversation-your-audio')).not.toBeNull()
+  })
+
+  it('does not transcribe offline, or before the privacy note is acknowledged', async () => {
+    const recorder: Recorder = { start: async () => {}, stop: async () => new Blob(['a']) }
+    const offline = transcriberOf('Hallo')
+    render({ recorder, transcriber: offline, isOnline: () => false, speechNotice: seen })
+    expect(qa('.conversation-notice')).toEqual([])
+    q('.conversation-record').click()
+    await flush()
+    expect(offline.start).not.toHaveBeenCalled()
+
+    container.replaceChildren()
+    const transcriber = transcriberOf('Hallo')
+    const dismiss = vi.fn()
+    const notice = { seen: false, dismiss: () => { notice.seen = true; dismiss() } }
+    render({ recorder, transcriber, isOnline: () => true, speechNotice: notice })
+    expect(q('.conversation-notice').textContent).toContain('Google')
+    q('.conversation-record').click()
+    await flush()
+    expect(transcriber.start).not.toHaveBeenCalled()
+    q('.conversation-record').click()
+    await flush()
+    q('.speaking-notice-dismiss').click()
+    expect(dismiss).toHaveBeenCalledOnce()
+    expect(qa('.conversation-notice')).toEqual([])
+    q('.conversation-record').click()
+    await flush()
+    expect(transcriber.start).toHaveBeenCalledOnce()
+  })
+
+  it('plays a model answer from its speaker icon', async () => {
+    render()
+    typeReply('Hallo')
+    const icons = qa('.conversation-model-listen')
+    expect(icons).toHaveLength(2)
+    const { modelAnswers } = nodes.find((n) => n.id === 'conv.anmelden')!
+    expect(icons[0].getAttribute('aria-label')).toBe(`Hear “${modelAnswers[0]}”`)
+    icons[1].click()
+    expect(player.played.at(-1)).toEqual({ text: modelAnswers[1] })
   })
 
   it('has no talk key without a recorder', () => {
@@ -393,10 +500,13 @@ describe('renderConversation', () => {
     expect(recorder.start).toHaveBeenCalledOnce()
     expect(record.textContent).toBe('Stop')
     expect(record.getAttribute('aria-pressed')).toBe('true')
-    clock = 5000
     record.click()
     await flush()
     expect(recorder.stop).toHaveBeenCalledOnce()
+    expect(record.textContent).toBe('Record')
+    // Timed to Send.
+    clock = 5000
+    send()
     expect(q<HTMLAudioElement>('.conversation-your-audio').getAttribute('src')).toBe('blob:recording')
     expect(qa('.conversation-models li')).toHaveLength(2)
     // A recording has no transcript to check.
@@ -454,6 +564,7 @@ describe('renderConversation', () => {
     await flush()
     q('.conversation-record').click()
     await flush()
+    send()
     grade('Natural')
     expect(revokeObjectUrl).not.toHaveBeenCalled()
     qa('.conversation-branch')[0].click()
