@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createOnScreenKeyboard } from './onscreen-keyboard'
 import { renderTypedAnswer } from './typed-answer'
 
@@ -106,5 +106,30 @@ describe('on-screen keyboard', () => {
     const field = renderTypedAnswer(container, { accepted: ['moderate'], label: 'mäßig', lang: 'en', onResult: () => {} })
     expect(field.keyboard.layout()).toBe('en')
     expect(field.keyboard.root.querySelector('[data-needed]')).toBeNull()
+  })
+
+  it('puts push to talk in a full-width bar under the keys, with a waveform that follows the level', () => {
+    const input = document.createElement('input')
+    document.body.append(input)
+    const talk = { press: vi.fn(), release: vi.fn(), level: vi.fn(() => 0.5) }
+    const frames: FrameRequestCallback[] = []
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => frames.push(cb))
+    const keyboard = createOnScreenKeyboard(input, 'de', { talk })
+    const rows = keyboard.root.querySelectorAll('.osk-row')
+    const last = rows[rows.length - 1]
+    expect(last.classList.contains('osk-talk-row')).toBe(true)
+    const key = last.querySelector<HTMLElement>('.osk-talk')!
+    expect(key.getAttribute('aria-label')).toBe('Hold to talk')
+    expect(key.querySelectorAll('.osk-wave span').length).toBeGreaterThan(4)
+    key.dispatchEvent(new Event('pointerdown', { cancelable: true }))
+    expect(talk.press).toHaveBeenCalledOnce()
+    expect(key.querySelector('.osk-talk-text')!.textContent).toBe('Let go to send')
+    frames.shift()!(0)
+    expect(talk.level).toHaveBeenCalled()
+    expect(key.querySelector<HTMLElement>('.osk-wave span')!.style.transform).toMatch(/^scaleY\(/)
+    key.dispatchEvent(new Event('pointerup'))
+    expect(talk.release).toHaveBeenCalledOnce()
+    expect(key.querySelector('.osk-talk-text')!.textContent).toBe('Hold to talk')
+    vi.restoreAllMocks()
   })
 })

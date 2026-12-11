@@ -589,6 +589,7 @@ body.in-session .flashcards-direction {
     -webkit-user-select: none;
   }
   body:has(.typed-answer:is(:not([data-outcome]), [data-outcome='correct']) input:not([hidden]), .conversation-reply) { padding-bottom: calc(13rem + 10vh); }
+  body:has(.osk-talk-row) { padding-bottom: calc(14rem + 10vh); }
   .osk-row { display: flex; justify-content: center; gap: 0.125rem; }
   .osk-key {
     flex: 1 1 0;
@@ -608,8 +609,41 @@ body.in-session .flashcards-direction {
   .osk-wide { flex-grow: 1.5; max-width: 5rem; font-size: 1.125rem; }
   .osk-space { flex-grow: 6; max-width: none; color: var(--muted); font-size: 0.875rem; }
   /* Push to talk: the microphone key, red while held; the separate Record gives way to it. */
-  .osk-talk svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; vertical-align: middle; }
-  .osk-key.osk-talk[aria-pressed='true'] { background: var(--red); color: var(--on-wine); border-color: var(--red); }
+  /* Push to talk: a full-width bar under the keys, in the space below them. Held, it turns red and
+     shows a waveform (following the voice where the level can be read, otherwise just moving). */
+  .osk:has(.osk-talk-row) { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+  .osk-talk-row { margin-top: 0.25rem; }
+  .osk-talk {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: max(56px, calc(10vh - 0.75rem));
+    padding: 0 1rem;
+    border: 1px solid var(--wine);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--wine);
+    font: inherit;
+    font-weight: 700;
+    touch-action: none;
+  }
+  .osk-talk svg { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .osk-talk[aria-pressed='true'] { background: var(--red); color: var(--on-wine); border-color: var(--red); }
+  .osk-wave { display: none; align-items: center; gap: 4px; height: 2.25rem; }
+  .osk-talk[aria-pressed='true'] .osk-wave { display: flex; }
+  /* The bar says it's recording; the status line under the field stays for screen readers only. */
+  .conversation-reply-talk ~ .conversation-record-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .osk-wave span { width: 5px; height: 100%; border-radius: 999px; background: currentColor; transform: scaleY(0.3); transition: transform 80ms linear; }
+  .osk-talk[aria-pressed='true'] .osk-wave:not(.osk-wave-live) span { animation: osk-wave 900ms ease-in-out infinite alternate; }
+  .osk-wave span:nth-child(2n) { animation-delay: -300ms; }
+  .osk-wave span:nth-child(3n) { animation-delay: -600ms; }
+  .osk-wave span:nth-child(4n + 1) { animation-duration: 700ms; }
+  @keyframes osk-wave {
+    from { transform: scaleY(0.25); }
+    to { transform: scaleY(1); }
+  }
   .conversation-reply-talk ~ .conversation-record { display: none; }
   .osk-shift[aria-pressed='true'] { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
   [data-letter-hints='on'] .osk-key[data-needed] { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
@@ -1146,6 +1180,7 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
   .checkpoint { animation: none; }
   .celebration { display: none; }
   .session-progress-just, .typed-answer[data-outcome='correct'] input, .typed-answer-tick { animation: none; }
+  .osk-wave span { animation: none !important; transform: scaleY(0.6); }
   .session-progress-tick { display: none; }
 }
 /* Character reward (#109): a full-width 16:9 card, never cropped. A tap skips it. */

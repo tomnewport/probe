@@ -44,6 +44,8 @@ export interface Recorder {
   start(): Promise<void>
   /** Stops recording and resolves with the recording. */
   stop(): Promise<Blob>
+  /** The microphone's level now, 0 (silence) to 1, while recording; for the waveform. */
+  level?(): number
 }
 
 export interface PromptPlayerOptions {
@@ -136,6 +138,12 @@ export function createMediaRecorder(): Recorder | undefined {
   if (typeof MediaRecorder === 'undefined' || !navigator.mediaDevices?.getUserMedia) return undefined
   let recorder: MediaRecorder | undefined
   let chunks: Blob[] = []
+  // Reads the level for the waveform, where Web Audio is available.
+  let meter: { ctx: AudioContext; analyser: AnalyserNode; samples: Uint8Array<ArrayBuffer> } | undefined
+  const closeMeter = () => {
+    void meter?.ctx.close().catch(() => undefined)
+    meter = undefined
+  }
   return {
     async start() {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
@@ -143,6 +151,24 @@ export function createMediaRecorder(): Recorder | undefined {
       recorder = new MediaRecorder(stream)
       recorder.addEventListener('dataavailable', (e) => chunks.push(e.data))
       recorder.start()
+      try {
+        const ctx = new AudioContext()
+        const analyser = ctx.createAnalyser()
+        analyser.fftSize = 512
+        ctx.createMediaStreamSource(stream).connect(analyser)
+        meter = { ctx, analyser, samples: new Uint8Array(analyser.fftSize) }
+        void ctx.resume().catch(() => undefined)
+      } catch {
+        meter = undefined
+      }
+    },
+    level() {
+      if (!meter) return 0
+      meter.analyser.getByteTimeDomainData(meter.samples)
+      let sum = 0
+      for (const v of meter.samples) sum += ((v - 128) / 128) ** 2
+      // Speech sits well under full scale, so scale the RMS up.
+      return Math.min(1, Math.sqrt(sum / meter.samples.length) * 6)
     },
     stop() {
       return new Promise((resolve) => {
@@ -158,6 +184,7 @@ export function createMediaRecorder(): Recorder | undefined {
         )
         current.stop()
         recorder = undefined
+        closeMeter()
       })
     },
   }
@@ -443,7 +470,11 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
         review(node, { kind: 'spoken', audio }, respondedAt)
       }
       record.addEventListener('click', () => void (recording ? finishRecording() : startRecording()))
-      talk = { press: () => void startRecording(), release: () => void finishRecording() }
+      talk = {
+        press: () => void startRecording(),
+        release: () => void finishRecording(),
+        ...(recorder.level ? { level: () => (recording ? recorder.level!() : 0) } : {}),
+      }
       card.append(record, status)
     }
 
