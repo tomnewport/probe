@@ -62,7 +62,12 @@
         <h2>Daily practice</h2>
         <p><label for="daily-minutes">Minutes a day</label><select id="daily-minutes" aria-describedby="daily-minutes-hint" disabled></select></p>
         <p id="daily-minutes-hint">Today’s practice is sized to this.</p>
-        <p class="toggles"><label><input type="checkbox" id="setting-letter-hints" disabled /> Highlight needed German letters</label></p>
+        <p><label for="setting-keyboard">Keyboard</label><select id="setting-keyboard" disabled>
+          <option value="device">Device keyboard</option>
+          <option value="probe">Probe keyboard</option>
+        </select></p>
+        <p id="keyboard-status" class="visually-hidden" role="status"></p>
+        <p id="letter-hints-setting" class="toggles"><label><input type="checkbox" id="setting-letter-hints" disabled /> Highlight needed German letters</label></p>
         <p id="letter-hints-status" class="visually-hidden" role="status"></p>
         <h2>Sound and haptics</h2>
         <ul class="toggles">

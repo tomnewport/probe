@@ -4,7 +4,7 @@
  */
 import { playCue } from '../feedback/cues'
 import { gradeTypedAnswer } from './grading'
-import { createOnScreenKeyboard, GERMAN_LETTERS, usesOnScreenKeyboard, type OnScreenKeyboard } from './onscreen-keyboard'
+import { createOnScreenKeyboard, GERMAN_LETTERS, type OnScreenKeyboard } from './onscreen-keyboard'
 
 /** How an input compares with the accepted answers. */
 export type Verdict = 'correct' | 'almost' | 'wrong'
@@ -122,7 +122,6 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
 
   // On phones Probe's own keyboard replaces the phone's, opening in the answer's language.
   const keyboard = createOnScreenKeyboard(input, opts.lang === 'de' ? 'de' : 'en')
-  if (usesOnScreenKeyboard()) input.inputMode = 'none'
   const model = opts.accepted[0].normalize('NFC').toLowerCase()
   const count = (text: string, character: string) => text.split(character).length - 1
   const updateHints = () => {

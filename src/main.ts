@@ -23,6 +23,7 @@ import { AUDIO_CACHE } from './offline/audio-packs'
 import { renderPack } from './offline/pack-ui'
 import { persistenceLabel, requestPersistence } from './offline/storage'
 import { mountBackup } from './settings/backup'
+import { mountKeyboardSetting } from './settings/keyboard'
 import { mountLetterHintsSetting } from './settings/letter-hints'
 import { createLessonMediaService } from './media/media'
 import { mountVideos } from './video-feed/videos'
@@ -52,6 +53,7 @@ const content = fetch(`${base}content/bundle.json`).then((response) => {
   return response.json() as Promise<ContentBundle>
 })
 const repo = openLearnerRepository()
+void mountKeyboardSetting($<HTMLSelectElement>('setting-keyboard'), $('keyboard-status'), repo)
 void mountLetterHintsSetting($<HTMLInputElement>('setting-letter-hints'), $('letter-hints-status'), repo)
 
 // Haptics and sound: one helper for every reward, following the Settings toggles.

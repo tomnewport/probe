@@ -10,7 +10,7 @@ import { contentUrl } from '../content/packs'
 import { modelAnswerAudioId } from '../content/scenes'
 import { setLessonProgress } from '../shell/lesson'
 import { createGrammarChecker, type GrammarChecker } from './grammar-check'
-import { createOnScreenKeyboard, usesOnScreenKeyboard, type TalkKey } from './onscreen-keyboard'
+import { createOnScreenKeyboard, type TalkKey } from './onscreen-keyboard'
 import type { SpeechNotice } from './speaking-prompt'
 import type { Transcriber } from './speech-recognition'
 
@@ -432,7 +432,6 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     input.setAttribute('aria-describedby', prompt.id)
     input.enterKeyHint = 'send'
     input.placeholder = 'Reply in German'
-    if (usesOnScreenKeyboard()) input.inputMode = 'none'
     const send = document.createElement('button')
     send.type = 'submit'
     send.className = 'conversation-send'
@@ -451,7 +450,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
 
     if (opts.recorder) {
       const recorder = opts.recorder
-      // With a mouse, a quiet Record under the field; on phones, the keyboard's push-to-talk key.
+      // The device keyboard path uses Record. Probe's touch keyboard has a push-to-talk key.
       const record = button('conversation-record', 'Record')
       record.setAttribute('aria-pressed', 'false')
       const status = document.createElement('p')

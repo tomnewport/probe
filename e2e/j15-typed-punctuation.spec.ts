@@ -32,12 +32,27 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
   const main = page.getByRole('main')
   const prompt = main.locator('.flashcards-prompt')
   const answer = main.getByRole('textbox')
-  await expect(prompt).toHaveText('Where can I find the rehearsal stage')
-  await answer.fill('Wo finde ich die Probebühne?')
-  await expect(prompt).toHaveText('Hier bitte etwas zurückhalten')
   const keys = main.getByRole('group', { name: 'Keyboard' })
   const phone = testInfo.project.name === 'phone'
+  const keyboardSetting = page.getByRole('combobox', { name: 'Keyboard' })
+  const openSettings = async () => {
+    await page.getByRole('banner').getByLabel('More').click()
+    await page.getByRole('banner').getByRole('link', { name: 'Settings' }).click()
+  }
+
+  await expect(prompt).toHaveText('Where can I find the rehearsal stage')
+  await expect(answer).not.toHaveAttribute('inputmode', 'none')
+  await expect(keys).toBeHidden()
+  await answer.fill('Wo finde ich die Probebühne?')
+  await expect(prompt).toHaveText('Hier bitte etwas zurückhalten')
   if (phone) {
+    await openSettings()
+    await expect(keyboardSetting).toHaveValue('device')
+    await expect(page.getByRole('checkbox', { name: 'Highlight needed German letters' })).toBeHidden()
+    await keyboardSetting.selectOption('probe')
+    await page.goto('./#/reviews')
+    await expect(prompt).toHaveText('Hier bitte etwas zurückhalten')
+
     // Probe's keyboard replaces the phone's, in the answer's language: English here.
     await expect(answer).toHaveAttribute('inputmode', 'none')
     await expect(keys).toBeVisible()
@@ -79,8 +94,7 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
 
     await expect(prompt).toHaveText('moderate')
     await expect(keys.getByRole('button', { name: needed })).toHaveCount(2)
-    await page.getByRole('banner').getByLabel('More').click()
-    await page.getByRole('banner').getByRole('link', { name: 'Settings' }).click()
+    await openSettings()
     const toggle = page.getByRole('checkbox', { name: 'Highlight needed German letters' })
     await expect(toggle).toBeChecked()
     await toggle.uncheck()
@@ -88,6 +102,7 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
     await expect(prompt).toHaveText('moderate')
     await page.reload()
     await expect(prompt).toHaveText('moderate')
+    await expect(answer).toHaveAttribute('inputmode', 'none')
     await expect(page.locator('html')).toHaveAttribute('data-letter-hints', 'off')
     await expect(keys.getByRole('button', { name: needed })).toHaveCount(0)
     await answer.fill('mäxig')
@@ -99,6 +114,13 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
     await expect(prompt).toHaveText('moderate')
     await answer.fill('maessig')
   }
-  const reviewed = phone ? 1 : 5
-  await expect(main.getByText(`${reviewed} ${reviewed === 1 ? 'card' : 'cards'} reviewed`, { exact: true })).toBeVisible()
+  await expect(main.getByText(phone ? '1 card reviewed' : '5 cards reviewed', { exact: true })).toBeVisible()
+  if (phone) {
+    await openSettings()
+    await keyboardSetting.selectOption('device')
+    await expect(page.getByRole('checkbox', { name: 'Highlight needed German letters' })).toBeHidden()
+    await page.reload()
+    await expect(keyboardSetting).toBeEnabled()
+    await expect(keyboardSetting).toHaveValue('device')
+  }
 })
