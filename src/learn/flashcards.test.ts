@@ -185,21 +185,27 @@ describe('renderFlashcardLesson', () => {
   }
   const enter = (repeat = false) =>
     input().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', repeat, bubbles: true, cancelable: true }))
-  const status = () => container.querySelector('.flashcards > [role="status"]')
+  const feedback = () => container.querySelector('.typed-answer-feedback')
   const continueButton = () => container.querySelector<HTMLButtonElement>('.flashcards-continue')
 
-  it('asks DE→EN then EN→DE, advancing on a correct answer', () => {
+  it('asks DE→EN then EN→DE, keeping a correct answer on screen until Continue', () => {
     render([pfoertner])
     expect(prompt()).toBe('der Pförtner')
     expect(input().lang).toBe('en')
     // Counted in words: the word is done only once both its cards are.
     expect(container.querySelector('.flashcards-progress')?.textContent).toBe('0 of 1 word')
     type('the porter')
+    expect(prompt()).toBe('der Pförtner')
+    expect(input().readOnly).toBe(true)
+    expect(input().value).toBe('the porter')
+    expect(document.activeElement).toBe(input())
+    continueButton()!.click()
     expect(prompt()).toBe('stage door keeper')
     expect(input().lang).toBe('de')
     expect(container.querySelector('.flashcards-progress')?.textContent).toBe('0 of 1 word')
     expect(document.activeElement).toBe(input())
     type('der Pförtner')
+    continueButton()!.click()
     expect(container.querySelector('.flashcards-progress')?.textContent).toBe('1 of 1 word')
   })
 
@@ -207,8 +213,10 @@ describe('renderFlashcardLesson', () => {
     render([wait])
     expect(prompt()).toBe(wait.de)
     type('Hold on please')
+    continueButton()!.click()
     expect(prompt()).toBe(wait.en[0])
     type('Bitte warten Sie')
+    continueButton()!.click()
     expect(completed).toBe(1)
     expect(answers.map((answer) => answer.result)).toMatchObject([
       { outcome: 'correct', input: 'Hold on please' },
@@ -231,23 +239,26 @@ describe('renderFlashcardLesson', () => {
     expect(promptEl.id).not.toBe('')
     expect(input().getAttribute('aria-describedby')).toBe(promptEl.id)
     type('the porter')
+    continueButton()!.click()
     const next = container.querySelector('.flashcards-prompt') as HTMLElement
+    expect(next.id).not.toBe(promptEl.id)
     expect(input().getAttribute('aria-describedby')).toBe(next.id)
   })
 
-  it('announces each correct answer with different text', () => {
+  it('announces a correct answer and shows the model spelling when it differs', () => {
     render([pfoertner])
     type('the porter')
-    expect(status()?.textContent).toBe('Correct: the porter')
-    expect(status()?.querySelector('span')?.lang).toBe('en')
-    type('der Pförtner')
-    expect(status()?.textContent).toBe('Correct: der Pförtner')
-    expect(status()?.querySelector('span')?.lang).toBe('de')
+    expect(feedback()?.textContent).toBe('Correct')
+    continueButton()!.click()
+    type('der Pfoertner')
+    expect(feedback()?.textContent).toBe('Correct: der Pförtner')
+    expect(feedback()?.querySelector('strong')?.lang).toBe('de')
   })
 
   it('does not accept a noun without its article in EN→DE', () => {
     render([pfoertner])
     type('the porter')
+    continueButton()!.click()
     type('Pförtner')
     expect(answers).toHaveLength(1)
     enter()
@@ -304,6 +315,7 @@ describe('renderFlashcardLesson', () => {
     continueButton()!.click()
     expect(prompt()).toBe('to rehearse')
     type('proben')
+    continueButton()!.click()
     expect(prompt()).toBe('proben')
     expect(answers.map((a) => [a.card.id, a.result.outcome])).toEqual([
       ['vocab.proben:de-en', 'almost'],
@@ -318,6 +330,7 @@ describe('renderFlashcardLesson', () => {
     continueButton()!.click()
     expect(prompt()).toBe('stage door keeper')
     type('der Pförtner')
+    continueButton()!.click()
     expect(prompt()).toBe('der Pförtner')
   })
 
@@ -328,13 +341,15 @@ describe('renderFlashcardLesson', () => {
     continueButton()!.click()
     type('proben')
     expect(completed).toBe(0)
+    continueButton()!.click()
     type('to rehearse')
+    expect(completed).toBe(0)
+    continueButton()!.click()
     expect(completed).toBe(1)
     expect(lesson.root.dataset.complete).toBe('true')
     expect(container.querySelector('.flashcards-done')?.textContent).toContain('Lesson complete')
     expect(container.querySelector('input')).toBeNull()
     expect(document.activeElement).toBe(container.querySelector('.flashcards-done'))
-    expect(status()?.textContent).toBe('Correct: to rehearse')
     expect(answers.map((a) => [a.card.id, a.result.outcome])).toEqual([
       ['vocab.proben:de-en', 'wrong'],
       ['vocab.proben:en-de', 'correct'],
@@ -345,6 +360,7 @@ describe('renderFlashcardLesson', () => {
   it('grades with the shared rules by default: almost is requeued like a miss', () => {
     render([pfoertner])
     type('the stage door keeper')
+    continueButton()!.click()
     type('der Pfortner')
     enter()
     expect(answers[1].result.outcome).toBe('almost')
@@ -365,6 +381,7 @@ describe('renderFlashcardLesson', () => {
       matcher: (input, accepted) => (accepted.some((a) => a.toLowerCase() === input.trim().toLowerCase()) ? 'correct' : 'wrong'),
     })
     type('TO REHEARSE')
+    continueButton()!.click()
     expect(prompt()).toBe('to rehearse')
   })
 })
@@ -483,6 +500,7 @@ describe('renderFlashcardLesson first exposure', () => {
   const options = () => [...container.querySelectorAll<HTMLButtonElement>('.multiple-choice-option')]
   const option = (text: string) => options().find((b) => b.textContent === text)!
   const input = () => container.querySelector('input')
+  const continueButton = () => container.querySelector<HTMLButtonElement>('.flashcards-continue')!
   const type = (text: string) => {
     const field = input()!
     field.value = text
@@ -513,14 +531,17 @@ describe('renderFlashcardLesson first exposure', () => {
     expect(played).toEqual([{ audioId: 'audio.wait', text: wait.de }])
   })
 
-  it('moves on after the right choice and then asks the item typed only', () => {
+  it('keeps the right choice visible until Continue and then asks the item typed', () => {
     render([proben])
     option('to rehearse').click()
     expect(answers[0]).toMatchObject({
       card: { id: 'vocab.proben:intro' },
       result: { outcome: 'correct', input: 'to rehearse', answer: 'to rehearse' },
     })
-    expect(container.querySelector('.flashcards > [role="status"]')?.textContent).toBe('Correct: to rehearse')
+    expect(container.querySelector('.multiple-choice-feedback')?.textContent).toBe('Correct')
+    expect(option('to rehearse').dataset.answer).toBe('true')
+    expect(input()).toBeNull()
+    continueButton().click()
     expect(prompt()).toBe('proben')
     expect(input()).not.toBeNull()
     expect(options()).toHaveLength(0)
@@ -540,6 +561,7 @@ describe('renderFlashcardLesson first exposure', () => {
     cont.click()
     expect(prompt()).toBe('laut')
     option('loud').click()
+    continueButton().click()
     // Every remaining card is typed, and the lesson finishes without another choice.
     const seen: string[] = []
     while (input()) {
@@ -549,6 +571,7 @@ describe('renderFlashcardLesson first exposure', () => {
       type(current.accepted[0])
       expect(answers).toHaveLength(card + 1)
       expect(options()).toHaveLength(0)
+      continueButton().click()
     }
     expect(seen).toEqual(['proben', 'laut', 'to rehearse', 'loud'])
     expect(answers.filter((a) => a.card.kind === 'intro')).toHaveLength(2)
@@ -598,6 +621,7 @@ describe('renderFlashcardLesson first exposure', () => {
     expect(prompt()).toBe('proben')
     expect(options()).toHaveLength(2)
     option('to rehearse').click()
+    continueButton().click()
     expect(prompt()).toBe('der Pförtner')
     expect(input()).not.toBeNull()
     expect(played.map((w) => w.text)).toEqual(['proben'])

@@ -198,7 +198,7 @@ describe('playLesson', () => {
     buttonNamed('Continue')?.click()
   }
 
-  it('moves straight on from a correct compound on first exposure, without the parts', async () => {
+  it('keeps a correct compound on its first-exposure card until Continue', async () => {
     const content = vocabContent()
     content.lessons[0].itemIds = ['vocab.probebuehne']
     const session = playLesson({ root, lesson: content.lessons[0], content, repo, now: () => NOW, playAudio: () => {} })
@@ -207,6 +207,9 @@ describe('playLesson', () => {
     expect(prompt()).toBe('die Probebühne')
     expect(root.querySelector('.word-part')).toBeNull()
     buttonNamed('rehearsal stage').click()
+    expect(input()).toBeNull()
+    expect(root.querySelector('.word-part')).toBeNull()
+    buttonNamed('Continue').click()
     expect(input()).not.toBeNull()
     expect(root.querySelector('.word-part')).toBeNull()
     session.dispose()

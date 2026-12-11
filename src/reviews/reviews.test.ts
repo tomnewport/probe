@@ -76,6 +76,7 @@ describe('Reviews screen', () => {
     expect(document.activeElement).toBe(root().querySelector('input'))
 
     type(deEnAnswers(item('vocab.pfoertner'))[0])
+    root().querySelector<HTMLButtonElement>('.flashcards-continue')!.click()
     await settle()
     const heading = root().querySelector('h2')!
     expect(heading.textContent).toBe('Reviews complete')
@@ -105,6 +106,7 @@ describe('Reviews screen', () => {
     await settle()
     expect(text(root().querySelector('.reviews-intro'))).toBe('1 card to review.')
     type(deEnAnswers(item('vocab.pfoertner'))[0])
+    root().querySelector<HTMLButtonElement>('.flashcards-continue')!.click()
     await settle()
     expect(text(root().querySelector('.reviews-count'))).toBe('1 card reviewed · 1 more due')
     expect(root().querySelector('.session-end-actions .session-continue')).not.toBeNull()

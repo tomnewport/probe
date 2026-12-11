@@ -144,9 +144,11 @@ describe('startReviewSession', () => {
     buttonNamed('Continue').click()
     expect(prompt()).toBe(german('vocab.probe'))
     type(deEnAnswers(item('vocab.probe'))[0])
+    buttonNamed('Continue').click()
     // The missed card comes back in the same session.
     expect(prompt()).toBe(item('vocab.pfoertner').en[0])
     type(german('vocab.pfoertner'))
+    buttonNamed('Continue').click()
     expect(root.querySelector('.flashcards-done')?.textContent).toBe('Every card answered correctly.')
 
     await expect(session.finished).resolves.toEqual({ reviewed: 2 })
@@ -173,6 +175,7 @@ describe('startReviewSession', () => {
     expect(prompt()).toBe(variation.prompt)
     expect(root.querySelector('label')?.textContent).toBe('Type it in German')
     type(variation.answers[0])
+    buttonNamed('Continue').click()
 
     expect(root.querySelector('.conversation-prompt')?.textContent).toBe(node.prompt)
     expect(playPrompt).toHaveBeenCalled()
@@ -210,8 +213,10 @@ describe('startReviewSession', () => {
     const session = await startReviewSession({ root, content: { ...bundle, vocab: [phrase] }, repo, now: () => NOW })
     expect(prompt()).toBe('Warten Sie bitte')
     type('Hold on please')
+    buttonNamed('Continue').click()
     expect(prompt()).toBe('Please wait')
     type('Bitte warten Sie')
+    buttonNamed('Continue').click()
     await expect(session.finished).resolves.toEqual({ reviewed: 2 })
     expect((await repo.listAttempts()).map((attempt) => [attempt.answer, attempt.correct])).toEqual([
       ['Hold on please', true],

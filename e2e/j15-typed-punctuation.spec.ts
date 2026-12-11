@@ -32,6 +32,7 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
   const main = page.getByRole('main')
   const prompt = main.locator('.flashcards-prompt')
   const answer = main.getByRole('textbox')
+  const next = main.getByRole('button', { name: 'Continue', exact: true })
   const keys = main.getByRole('group', { name: 'Keyboard' })
   const phone = testInfo.project.name === 'phone'
   const keyboardSetting = page.getByRole('combobox', { name: 'Keyboard' })
@@ -44,6 +45,7 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
   await expect(answer).not.toHaveAttribute('inputmode', 'none')
   await expect(keys).toBeHidden()
   await answer.fill('Wo finde ich die Probebühne?')
+  await next.click()
   await expect(prompt).toHaveText('Hier bitte etwas zurückhalten')
   if (phone) {
     await openSettings()
@@ -72,8 +74,10 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
   await page.keyboard.type('!')
   await expect(answer).toHaveValue('')
   await answer.fill('Hold back a little here please')
+  await next.click()
   await expect(prompt).toHaveText('From where, please')
   await answer.fill('Ab wo bitte')
+  await next.click()
   await expect(prompt).toHaveText('stage door keeper')
   if (phone) {
     await page.setViewportSize({ width: 320, height: 570 })
@@ -92,6 +96,9 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
     await keys.getByRole('button', { name: /^ö/ }).tap()
     for (const letter of 'rtner') await keys.getByRole('button', { name: letter, exact: true }).tap()
 
+    await expect(keys).toBeHidden()
+    await expect(answer).toHaveValue('der Pförtner')
+    await next.click()
     await expect(prompt).toHaveText('moderate')
     await expect(keys.getByRole('button', { name: needed })).toHaveCount(2)
     await openSettings()
@@ -111,9 +118,12 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
   } else {
     await expect(keys).toBeHidden()
     await answer.fill('der Pfoertner')
+    await expect(main.locator('.typed-answer-feedback')).toHaveText('Correct: der Pförtner')
+    await next.click()
     await expect(prompt).toHaveText('moderate')
     await answer.fill('maessig')
   }
+  await next.click()
   await expect(main.getByText(phone ? '1 card reviewed' : '5 cards reviewed', { exact: true })).toBeVisible()
   if (phone) {
     await openSettings()

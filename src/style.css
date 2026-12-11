@@ -593,10 +593,10 @@ body.in-session .flashcards-direction {
 .osk, .osk-hint { display: none; }
 /* On phones with Probe's keyboard selected, the field has inputmode="none". The keyboard stays at the
    bottom while an answer field is on screen, focused or not (a key types into its field), so it
-   never pops in and out or pushes the question around. After a miss it gives way to the
-   correction and Continue; after a right answer it stays for the next card. */
+   never pops in and out as focus changes. It gives way to feedback and Continue whenever
+   the exercise waits for the learner to advance. */
 @media (pointer: coarse) {
-  [data-practice-keyboard='probe'] .typed-answer:is(:not([data-outcome]), [data-outcome='correct']):has(input:not([hidden])) .osk,
+  [data-practice-keyboard='probe'] .typed-answer:is(:not([data-outcome]), [data-outcome='correct']:not([data-review-correct])):has(input:not([hidden])) .osk,
   [data-practice-keyboard='probe'] .conversation-reply .osk {
     position: fixed;
     left: 0;
@@ -614,7 +614,7 @@ body.in-session .flashcards-direction {
     user-select: none;
     -webkit-user-select: none;
   }
-  [data-practice-keyboard='probe'] body:has([data-screen]:not([hidden]) :is(.typed-answer:is(:not([data-outcome]), [data-outcome='correct']) input:not([hidden]), .conversation-reply)) { padding-bottom: calc(13rem + 10vh); }
+  [data-practice-keyboard='probe'] body:has([data-screen]:not([hidden]) :is(.typed-answer:is(:not([data-outcome]), [data-outcome='correct']:not([data-review-correct])) input:not([hidden]), .conversation-reply)) { padding-bottom: calc(13rem + 10vh); }
   [data-practice-keyboard='probe'] body:has([data-screen]:not([hidden]) .osk-talk-row) { padding-bottom: calc(14rem + 10vh); }
   .osk-row { display: flex; justify-content: center; gap: 0.125rem; }
   .osk-key {
@@ -698,6 +698,7 @@ body.in-session .flashcards-direction {
   background: var(--green-tint);
   color: var(--ink);
   font-weight: 700;
+  padding-inline-end: 3.25rem;
   animation: answer-pop 300ms ease-out;
 }
 @keyframes tick-in {

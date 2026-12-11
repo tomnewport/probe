@@ -140,6 +140,7 @@ test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, w
     await page.setViewportSize({ ...viewport, height: 480 })
     const answer = main().getByRole('textbox')
     await answer.fill('the stage door keeper')
+    await main().getByRole('button', { name: 'Continue', exact: true }).click()
     const prompt = main().locator('.flashcards-prompt')
     await expect(prompt).toHaveText('der Bühneneingang')
     await answer.fill('t')
@@ -365,7 +366,7 @@ async function toFirstTypedCard(root: Locator) {
   const cont = root.getByRole('button', { name: 'Continue' })
   for (let step = 0; step < 50; step++) {
     if (await field.first().isVisible()) return
-    // An answered card waits a moment (its tick) before the next one: options are then disabled.
+    // An answered card waits for Continue with its options disabled.
     const open = choice.locator('button:not([aria-disabled="true"])').first()
     if (await cont.isVisible()) await cont.click()
     else if (await open.isVisible()) await open.click()
