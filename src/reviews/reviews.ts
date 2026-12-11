@@ -2,6 +2,8 @@
  * The Reviews screen (`#/reviews`, a step of today's session): a review session of the
  * cards due, then how many were reviewed and today's session with its Continue button. Everything comes from the precached content bundle and IndexedDB, so it works offline.
  */
+import { celebrate } from '../feedback/celebration'
+import { playCue } from '../feedback/cues'
 import type { Cast } from '../content/cast'
 import type { ContentBundle } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
@@ -104,6 +106,9 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
     }
     if (next.childElementCount) children.push(next)
     root.replaceChildren(...children)
+    root.classList.add('reviews-done')
+    celebrate(root)
+    playCue('complete')
     h2.focus()
   }
 

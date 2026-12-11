@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from 'vitest'
-import { exactMatch, renderTypedAnswer, type Matcher, type TypedAnswerOptions, type TypedAnswerResult } from './typed-answer'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { setCuePlayer } from '../feedback/cues'
+import { afterCorrect, answerTiming, exactMatch, renderTypedAnswer, type Matcher, type TypedAnswerOptions, type TypedAnswerResult } from './typed-answer'
 
 let container: HTMLElement
 let results: TypedAnswerResult[]
@@ -228,5 +229,46 @@ describe('exactMatch', () => {
     expect(exactMatch('die probe', ['die Probe'])).toBe('wrong')
     expect(exactMatch('Probe', ['die Probe', 'Probe'])).toBe('correct')
     expect(exactMatch('', ['die Probe'])).toBe('wrong')
+  })
+
+  describe('success feedback', () => {
+    afterEach(() => setCuePlayer(null))
+
+    it('chimes right or wrong, shows a hidden tick, and stays quiet on "I don\'t know"', () => {
+      const cues: string[] = []
+      setCuePlayer((cue) => cues.push(cue))
+      const first = render()
+      expect(first.root.querySelector('.typed-answer-tick')?.getAttribute('aria-hidden')).toBe('true')
+      type(first.input, 'die Probe')
+      expect(first.root.dataset.outcome).toBe('correct')
+      const second = render()
+      type(second.input, 'der Hund')
+      second.input.dispatchEvent(enter())
+      const third = render()
+      third.dontKnow.click()
+      expect(cues).toEqual(['correct', 'wrong'])
+    })
+
+    it('waits a moment after a correct answer before moving on, unless the card has gone', () => {
+      vi.useFakeTimers()
+      const pause = answerTiming.correctPauseMs
+      answerTiming.correctPauseMs = 450
+      try {
+        const next = vi.fn()
+        afterCorrect(container, next)
+        vi.advanceTimersByTime(449)
+        expect(next).not.toHaveBeenCalled()
+        vi.advanceTimersByTime(1)
+        expect(next).toHaveBeenCalledTimes(1)
+        const gone = vi.fn()
+        afterCorrect(container, gone)
+        container.remove()
+        vi.runAllTimers()
+        expect(gone).not.toHaveBeenCalled()
+      } finally {
+        answerTiming.correctPauseMs = pause
+        vi.useRealTimers()
+      }
+    })
   })
 })

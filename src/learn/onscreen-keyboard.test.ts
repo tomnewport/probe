@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { createOnScreenKeyboard } from './onscreen-keyboard'
 import { renderTypedAnswer } from './typed-answer'
 
@@ -53,22 +53,12 @@ describe('on-screen keyboard', () => {
     expect(key('Shift').getAttribute('aria-pressed')).toBe('false')
   })
 
-  it('flips between English and German layouts', () => {
-    const { keyboard, key } = setup('en')
-    expect(keyboard.root.textContent).not.toContain('ä')
-    key('English layout, switch to German').click()
-    expect(keyboard.layout()).toBe('de')
-    expect(keyboard.root.textContent).toContain('ä')
-    key('German layout, switch to English').click()
-    expect(keyboard.layout()).toBe('en')
-  })
-
-  it('sends Enter to the field and types nothing into a read-only field', () => {
-    const { input, key } = setup()
-    const enter = vi.fn()
-    input.addEventListener('keydown', (e) => enter(e.key))
-    key('Enter').click()
-    expect(enter).toHaveBeenCalledWith('Enter')
+  it('has no Enter or layout key, and types nothing into a read-only field', () => {
+    const { input, keyboard, key } = setup()
+    const names = [...keyboard.root.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') ?? b.textContent)
+    expect(names).not.toContain('Enter')
+    expect(names.some((n) => /layout/.test(n ?? ''))).toBe(false)
+    expect(keyboard.root.querySelectorAll('.osk-row:last-child button')).toHaveLength(3)
     input.readOnly = true
     key('a').click()
     expect(input.value).toBe('')
@@ -79,6 +69,9 @@ describe('on-screen keyboard', () => {
     const down = new Event('pointerdown', { cancelable: true })
     key('a').dispatchEvent(down)
     expect(down.defaultPrevented).toBe(true)
+    // …and lights the key up while it is held.
+    expect(key('a').classList.contains('osk-pressed')).toBe(true)
+    key('a').dispatchEvent(new Event('pointercancel'))
   })
 
   it('marks German letters the model answer still needs', () => {

@@ -13,7 +13,7 @@ import { renderGermanWord } from './word-breakdown'
 import { renderWordInfo, renderWordInfoDisclosure } from './word-info'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from './first-exposure'
 import type { VariationCard } from './pattern-variation'
-import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
+import { afterCorrect, renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
 import { normaliseAnswer } from './grading'
 import { deEnAnswers, sharesVocabAnswer, uniqueAnswers, vocabAnswers } from './vocab-answers'
 import { setLessonProgress, setQuestionLine } from '../shell/lesson'
@@ -529,7 +529,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       answer.lang = answerLang
       answer.textContent = result.answer
       status.replaceChildren('Correct: ', answer)
-      next(true)
+      afterCorrect(card, () => next(true))
       return
     }
 
