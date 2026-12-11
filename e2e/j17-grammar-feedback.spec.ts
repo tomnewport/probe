@@ -6,7 +6,8 @@ test('J17 #169: a conversation reply gets grammar feedback offline, apart from t
   const main = page.getByRole('main')
 
   // Through the scene that may introduce the first prompt.
-  const reply = main.getByLabel(/^Reply to .+ in German$/)
+  // The field is labelled by the turn's English task.
+  const reply = main.getByPlaceholder('Reply in German')
   for (let step = 0; step < 20 && !(await reply.isVisible()); step++) {
     const next = main.getByRole('button', { name: /^(Next|Continue|Start)/ }).first()
     if (await next.isVisible()) await next.click()

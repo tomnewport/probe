@@ -232,8 +232,8 @@ const speakerName = (label: string) => label.split(' · ')[0].trim()
 /**
  * Renders a conversation into `container`, starting at `startId`. For each prompt: the
  * speaker and German text are shown in a speech bubble (a speaker icon replays it, and English
- * shows its translation) and the audio plays; one line says what to do ("Reply to Alex in
- * German"), and the header counts replies ("1 of 4", the most still to come on any branch); the reply is timed from the end of
+ * shows its translation) and the audio plays; one line in English sets the learner's situation and what to say (the node's `task`; without
+ * one, "Reply to Alex in German"), and the header counts replies ("1 of 4", the most still to come on any branch); the reply is timed from the end of
  * the audio (or from the start of the prompt if the learner replies before it ends). The
  * learner types a reply (Enter or Send) or records one (Record, then Stop; on phones, hold the keyboard's microphone key). Their reply is
  * then shown with the translation and the model answers, and they grade it Missed,
@@ -361,9 +361,10 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     const label = document.createElement('label')
     const fieldId = `conversation-reply-${nextFieldId}`
     label.htmlFor = fieldId
-    // The task, in one line: who to answer, and how.
+    // The task, in English: the learner's situation and what to say ("You have a different
+    // edition…"), or, without one, just who to answer.
     label.className = 'conversation-task'
-    label.textContent = `Reply to ${speakerName(speaker.textContent ?? node.speaker)} in German`
+    label.textContent = node.task ?? `Reply to ${speakerName(speaker.textContent ?? node.speaker)} in German`
     const input = document.createElement('input')
     input.id = fieldId
     input.type = 'text'
@@ -374,6 +375,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     input.spellcheck = false
     input.setAttribute('aria-describedby', prompt.id)
     input.enterKeyHint = 'send'
+    input.placeholder = 'Reply in German'
     if (usesOnScreenKeyboard()) input.inputMode = 'none'
     const send = document.createElement('button')
     send.type = 'submit'

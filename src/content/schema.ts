@@ -187,6 +187,11 @@ export const ConversationNode = z.strictObject({
   characterId: Id.optional(),
   prompt: Text,
   translation: Text.optional(),
+  /**
+   * The learner's situation and what to say, in English, shown under the line: "Your edition
+   * has no letter C. Ask whether that's figure 17." Every node in the bundle has one.
+   */
+  task: Text.optional(),
   audioId: Id.optional(),
   modelAnswers: z.array(Text).min(MODEL_ANSWERS.min),
   /** Shown before this prompt is asked. */
