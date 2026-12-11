@@ -247,17 +247,16 @@ describe('playLesson', () => {
     expect((await repo.getReview('vocab.probe:de-en'))?.due).toBe(NOW + DAY_MS)
     expect(await repo.listDueReviews(NOW)).toEqual([])
 
-    // Completed, and the checkpoint shows the lesson's result, today's goal and the next lesson.
+    // Completed, and the checkpoint shows the lesson's result and today's session with Continue.
     expect(await repo.getProgress('t.words')).toMatchObject({ status: 'completed', completedAt: NOW })
     const heading = root.querySelector('.checkpoint h2') as HTMLElement
     expect(heading.textContent).toBe('Lesson complete')
     expect(document.activeElement).toBe(heading)
     expect(onComplete).toHaveBeenCalledWith(heading)
     expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('5 of 6')
-    expect(root.querySelector('.checkpoint-goal-summary')?.textContent).toMatch(/done|Goal reached/)
-    expect(root.querySelector('.checkpoint-next-lesson')?.textContent).toBe('Next')
-    // One way into the next lesson: the goal's button (#175) when it opens it, else the Next lesson link.
-    expect(root.querySelectorAll('.checkpoint a[href="#/syllabus/t.next"]')).toHaveLength(1)
+    expect(root.querySelector('.checkpoint .session-minutes')?.textContent).toMatch(/^\d+ of 30 min today$/)
+    // One way on: the session's Continue button.
+    expect([...root.querySelectorAll('.checkpoint a')].map((a) => a.className)).toEqual(['session-continue'])
     expect(rewards.chord).toHaveBeenCalledOnce()
   })
 
@@ -609,7 +608,7 @@ describe('playLesson', () => {
       expect(media.resolve).toHaveBeenCalledWith(TRIUMPHANT)
       expect(media.played).toHaveBeenCalledWith(TRIUMPHANT)
       // The rest of the checkpoint is there regardless.
-      expect(root.querySelector('.checkpoint a[href="#/syllabus/t.next"]')).not.toBeNull()
+      expect(root.querySelector('.checkpoint .session-continue')).not.toBeNull()
       expect(document.activeElement).toBe(root.querySelector('.checkpoint h2'))
       // A line by one of the scene's characters (Karl or Maestra Vera): Karl's.
       expect(rewards.line).toHaveBeenCalledWith({ audioId: undefined, text: 'Na bitte!' })
@@ -712,6 +711,13 @@ describe('playLesson', () => {
       ),
     })
     const reaction = () => root.querySelector<HTMLElement>('.character-reaction')
+    /** Daily minutes of 5, and five minutes of answers earlier today. */
+    const reachMinutes = async () => {
+      await repo.setSetting('dailyMinutes', 5)
+      for (let i = 0; i < 16; i++) {
+        await repo.addAttempt({ itemId: 'x', exerciseType: 'x', correct: true, responseMs: 20_000, at: NOW - 3_600_000 + i * 20_000 })
+      }
+    }
     const start = async (opts: { reactionsOn?: () => boolean; media?: ReturnType<typeof fakeMedia>; reducedMotion?: boolean; content?: LessonContent } = {}) => {
       const content = opts.content ?? vocabContent()
       const media = opts.media ?? fakeMedia()
@@ -802,7 +808,8 @@ describe('playLesson', () => {
       expect(root.querySelector('.checkpoint h2')?.textContent).toBe('Lesson complete')
     })
 
-    it('plays the signature at the checkpoint once a day, when the day’s goal is complete', async () => {
+    it('plays the signature at the checkpoint once a day, when the day’s minutes are done', async () => {
+      await reachMinutes()
       const content = oneLessonContent()
       const first = await start({ content })
       while (root.querySelector('input, .multiple-choice-option')) answerVocab(true)
@@ -821,8 +828,8 @@ describe('playLesson', () => {
       expect(root.querySelector('.character-reaction[data-intent="signature"]')).toBeNull()
     })
 
-    it('plays the signature when a story lesson completes the day’s goal, with no reactions during the story', async () => {
-      // One story lesson in the course, so finishing it completes the day's goal.
+    it('plays the signature when the day’s minutes are done after a story lesson, with no reactions during the story', async () => {
+      await reachMinutes()
       const content: LessonContent = {
         ...vocabContent(),
         tracks: [{ id: 't', title: 'Track', lessonIds: ['t.story'] }],

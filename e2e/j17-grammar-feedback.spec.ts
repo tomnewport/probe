@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test'
 
 test('J17 #169: a conversation reply gets grammar feedback offline, apart from the self-grade', async ({ page, context }, testInfo) => {
   await page.goto('./')
-  await page.getByRole('button', { name: 'Got it', exact: true }).click()
   await page.goto('./#/syllabus/ankommen.kbb.gespraech')
   const main = page.getByRole('main')
 

@@ -59,9 +59,16 @@ function testGame(id = 'test-game', title = 'Test game'): Minigame & { ctx?: Min
   return game
 }
 
-function mount(url: string, games: readonly Minigame[], onReward?: (r: MinigameResult) => void, drills: readonly SpeedDrill[] = []) {
+function mount(
+  url: string,
+  games: readonly Minigame[],
+  onReward?: (r: MinigameResult) => void,
+  drills: readonly SpeedDrill[] = [],
+  session?: Parameters<typeof mountSpeed>[0]['session'],
+) {
   const win = new FakeWindow(url)
   const speed = mountSpeed({
+    session,
     root: root(),
     win,
     content: Promise.resolve(bundle),
@@ -91,6 +98,26 @@ describe('Speed screen', () => {
     expect(links.map((a) => a.getAttribute('aria-label'))).toEqual(['Play: Game A', 'Play: Game B'])
     expect(links.map(text)).toEqual(['Play', 'Play'])
     expect(document.title).toBe('Speed · Probe')
+  })
+
+  it('counts a finished game as today’s bonus and offers Continue for the session’s next step', async () => {
+    const log = vi.fn(async () => {})
+    const plan = vi.fn(async () => ({
+      minutesDone: 31,
+      minutesTarget: 30,
+      reached: true,
+      steps: [{ kind: 'lesson' as const, title: 'Rehearsal stages', detail: 'Lesson · Probe', minutes: 4, href: '#/syllabus/x' }],
+    }))
+    const { win } = mount('/probe/#/speed', [testGame()], undefined, [], { log, plan })
+    await settle()
+    win.followHash('#/speed/test-game')
+    await settle()
+    button('End').click()
+    await settle()
+    expect(log).toHaveBeenCalledWith('bonus')
+    const go = root().querySelector<HTMLAnchorElement>('.session-continue')!
+    expect([go.textContent, go.getAttribute('href')]).toEqual(['Continue', '#/syllabus/x'])
+    expect(text(root().querySelector('.session-minutes'))).toBe('31 of 30 min today')
   })
 
   it('says so when there are no games yet', async () => {
@@ -149,7 +176,7 @@ describe('Speed screen', () => {
 
     win.followHash('#/speed/test-game')
     await settle()
-    const tab = [...document.querySelectorAll<HTMLAnchorElement>('nav a')].find((a) => text(a) === 'Progress')!
+    const tab = [...document.querySelectorAll<HTMLAnchorElement>('nav a')].find((a) => text(a) === 'Phrasebook')!
     tab.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }))
     await settle()
     expect(game.stops).toBe(2)

@@ -26,7 +26,6 @@ let page: Page
 const errors: string[] = []
 let missed = ''
 
-const card = (name: string) => page.getByRole('region', { name, exact: true })
 const game = () => page.locator('.minigame')
 const room = (article: string) => game().getByRole('group', { name: 'Rooms' }).getByRole('button', { name: article, exact: true })
 const word = () => game().locator('.garderobe-word')
@@ -64,7 +63,8 @@ test.afterEach(() => {
 
 test('1. #51 Speed offers Der-Die-Das-Garderobe: a noun from the current track and three rooms', async () => {
   await page.goto('./')
-  await card('Speed drill').getByRole('link', { name: 'All drills' }).click()
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Course' }).click()
+  await page.getByRole('main').getByRole('link', { name: /^Drills and games/ }).click()
   await page.getByRole('link', { name: 'Play: Der-Die-Das-Garderobe', exact: true }).click()
   await expect(page).toHaveURL(/#\/speed\/der-die-das$/)
   await expect(word()).not.toBeEmpty()
@@ -103,10 +103,12 @@ test('3. #51 The rest are sorted by swiping and tapping, faster each time, and t
   await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible()
 })
 
-test('4. #51 The missed noun is in reviews: due on Today, "In review" in the Phrasebook', async () => {
+test('4. #51 The missed noun is in reviews: Today warms up with it, "In review" in the Phrasebook', async () => {
   const nav = page.getByRole('navigation', { name: 'Main' })
   await nav.getByRole('link', { name: 'Today' }).click()
-  await expect(card('Reviews').getByText('2 reviews due')).toBeVisible()
+  // Today's session warms up with them.
+  await expect(page.locator('#today .session-continue')).toHaveAttribute('href', '#/reviews')
+  await expect(page.locator('#today .session-step-reviews')).toContainText('Warm-up · 2 cards')
   await nav.getByRole('link', { name: 'Phrasebook' }).click()
   await page.getByLabel('Search German or English').fill(missed)
   const article = articleOf.get(missed)!

@@ -10,7 +10,7 @@
 
 | # | The learner… | …and sees | Delivered by |
 | --- | --- | --- | --- |
-| 1 | Opens Speed from Today (All drills) and taps Play on Der-Die-Das-Garderobe | A noun from their current track (Ankommen) on a card, a countdown, and three rooms: der, die, das | #51 |
+| 1 | Opens Drills and games from Course and taps Play on Der-Die-Das-Garderobe | A noun from their current track (Ankommen) on a card, a countdown, and three rooms: der, die, das | #51 |
 | 2 | Puts the first noun in the wrong room | The noun with its article ("It’s der Pförtner."), "Added to your reviews.", and Continue | #51 |
 | 3 | Sorts the rest, swiping some cards and tapping rooms for others | Each noun gets less time than the one before; the round ends with the final score | #51 |
-| 4 | Goes back to Today, then looks the missed noun up in the Phrasebook | Today's Reviews card shows its two cards due; the Phrasebook entry (with its article) says "In review" | #51, with #123 ✅ and #27 ✅ |
+| 4 | Goes back to Today, then looks the missed noun up in the Phrasebook | Today's session opens with a warm-up of its two cards; the Phrasebook entry (with its article) says "In review" | #51, with #123 ✅ and #27 ✅ |

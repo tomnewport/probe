@@ -51,7 +51,7 @@ describe('Reviews screen', () => {
   function mount(url = '/probe/', cap?: number, recorder?: Recorder) {
     const win = new FakeWindow(url)
     const content = Promise.resolve(bundle)
-    const today = mountToday({ root: document.getElementById('today')!, content, repo: Promise.resolve(repo), now: () => NOW, random: () => 0 })
+    const today = mountToday({ root: document.getElementById('today')!, content, repo: Promise.resolve(repo), now: () => NOW })
     const reviews = mountReviews({ root: root(), content, repo: Promise.resolve(repo), now: () => NOW, cap, recorder, playPrompt: () => Promise.resolve() })
     mountShell(document, win, (s) => {
       void today.onScreen(s)
@@ -60,11 +60,13 @@ describe('Reviews screen', () => {
     return win
   }
 
-  it('runs the due cards, then shows how many were reviewed and the goal’s reviews line done, with a link to Today', async () => {
+  it('runs the due cards, then shows how many were reviewed and today’s session with Continue', async () => {
     await schedule('vocab.pfoertner:de-en', DAY_MS)
     const win = mount()
     await settle()
-    const start = document.getElementById('today-reviews-title')!.closest('section')!.querySelector('a')!
+    // Reviews are the session's warm-up: Today's Continue opens them.
+    const start = document.querySelector<HTMLAnchorElement>('#today .session-continue')!
+    expect(start.getAttribute('href')).toBe('#/reviews')
     win.followHash(start.getAttribute('href')!)
     await settle()
     expect(screen().hidden).toBe(false)
@@ -79,22 +81,21 @@ describe('Reviews screen', () => {
     expect(heading.textContent).toBe('Reviews complete')
     expect(document.activeElement).toBe(heading)
     expect(text(root().querySelector('.reviews-count'))).toBe('You reviewed 1 card.')
-    const goal = root().querySelector('section[aria-labelledby="reviews-goal-title"]')!
-    expect(text(goal.querySelector('h3'))).toBe('Today’s goal')
-    expect([...goal.querySelectorAll('li')].map(text)).toContain('Clear due reviews Done')
-    // #175: the reviews are done but the day's listening isn't, so the goal offers that next.
-    const next = goal.querySelector<HTMLAnchorElement>('.goal-next-action')!
-    expect([next.textContent, next.getAttribute('href')]).toEqual(['Start listening drill', '#/speed/listening'])
+    const session = root().querySelector('section[aria-labelledby="reviews-session-title"]')!
+    expect(text(session.querySelector('h3'))).toBe('Today’s practice')
+    // The warm-up is done, so Continue offers the first lesson.
+    const next = session.querySelector<HTMLAnchorElement>('.session-continue')!
+    const first = bundle.tracks[0].lessonIds[0]
+    expect([next.textContent, next.getAttribute('href')]).toEqual(['Continue', `#/syllabus/${first}`])
     expect(root().querySelector('.reviews-more')).toBeNull()
-    const back = [...root().querySelectorAll('a')].find((a) => a.textContent === 'Back to Today')!
-    expect(back.getAttribute('href')).toBe('#/')
+    expect([...root().querySelectorAll('a')]).toEqual([next])
     expect(isLessonActive()).toBe(false)
+    expect(JSON.parse(String(await repo.getSetting('sessionLog')))).toMatchObject({ reviews: 1 })
 
-    // Today's goal counts the reviews cleared.
+    // Back on Today, the session has moved on too.
     win.history.back()
     await settle()
-    expect(text(document.getElementById('today-reviews-title')!.closest('article')!.querySelector('.today-post-caption p'))).toBe('No reviews due.')
-    expect(text(document.getElementById('today-goal-title')!.closest('section'))).toContain('Clear due reviews Done')
+    expect(document.querySelector('#today .session-continue')!.getAttribute('href')).toBe(`#/syllabus/${first}`)
   })
 
   it('says how many are still due after a capped session, and offers another', async () => {
@@ -106,8 +107,7 @@ describe('Reviews screen', () => {
     type(deEnAnswers(item('vocab.pfoertner'))[0])
     await settle()
     expect(text(root().querySelector('.reviews-more'))).toBe('1 more review due.')
-    const goal = root().querySelector('section[aria-labelledby="reviews-goal-title"]')!
-    expect([...goal.querySelectorAll('li')].map(text)).toContain('Clear due reviews Not yet')
+    expect(root().querySelector('section[aria-labelledby="reviews-session-title"] .session-continue')).not.toBeNull()
     ;[...root().querySelectorAll('button')].find((b) => b.textContent === 'Review more')!.click()
     await settle()
     expect(text(root().querySelector('.flashcards-prompt'))).toBe(`${item('vocab.probe').article} ${item('vocab.probe').de}`)

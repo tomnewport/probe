@@ -29,7 +29,7 @@ const content: SyllabusContent = {
   ],
 }
 
-// Noon on 1 Dec 2026, a lessons day for the rotating daily goal.
+// Noon on 1 Dec 2026.
 const NOON = new Date(2026, 11, 1, 12).getTime()
 const attempts = [
   { correct: true, responseMs: 2000 },
@@ -55,19 +55,21 @@ describe('formatSeconds', () => {
 })
 
 describe('buildCheckpoint', () => {
-  it('counts the lesson just completed toward the goal and offers the next lesson', () => {
-    const data = buildCheckpoint(content, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 2, attempts, NOON)
+  it('counts the lesson just completed and offers the session’s next step', () => {
+    const data = buildCheckpoint(content, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 0, attempts, NOON)
     expect(data.result).toEqual({ correct: 2, answered: 3, averageMs: 3000 })
-    // 30 minutes by default: 7 lessons, capped at the 3 the course has, plus clearing reviews.
-    expect(data.goal).toMatchObject({ main: { kind: 'lessons', target: 3 }, mainDone: 1, reviewsCleared: false, done: 1, total: 4 })
-    expect(data.nextLesson).toMatchObject({ lesson: { id: 'a.2' }, status: 'not-started' })
+    expect(data.session).toMatchObject({ minutesDone: 0, minutesTarget: 30, reached: false })
+    expect(data.session.steps.map((s) => s.title)).toEqual(['Meeting the director', 'Blocking'])
   })
 
-  it('has no next lesson when the course is done', () => {
+  it('puts due reviews first', () => {
+    const data = buildCheckpoint(content, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 2, attempts, NOON)
+    expect(data.session.steps[0]).toMatchObject({ kind: 'reviews', href: '#/reviews' })
+  })
+
+  it('offers nothing when the course is done and there is nothing else to play', () => {
     const progress = ['a.1', 'a.2', 'b.1'].map((id) => ({ id, status: 'completed' as const, completedAt: NOON }))
-    const data = buildCheckpoint(content, progress, 0, attempts, NOON)
-    expect(data.nextLesson).toBeNull()
-    expect(data.goal).toMatchObject({ done: 4, total: 4 })
+    expect(buildCheckpoint(content, progress, 0, attempts, NOON).session.steps).toEqual([])
   })
 })
 
@@ -85,18 +87,9 @@ describe('buildCheckpoint with lessons that have no player', () => {
     ],
   }
 
-  it('offers the next playable lesson, in the next track, and sizes the goal to playable lessons', () => {
+  it('skips to the next playable lesson, in the next track', () => {
     const data = buildCheckpoint(withScore, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 0, attempts, NOON)
-    expect(data.nextLesson).toMatchObject({ track: { id: 'b' }, lesson: { id: 'b.1' } })
-    // Two playable lessons in the course, not three.
-    expect(data.goal.main).toEqual({ kind: 'lessons', target: 2 })
-  })
-
-  it('has no next lesson once every playable lesson is done', () => {
-    const progress = ['a.1', 'b.1'].map((id) => ({ id, status: 'completed' as const, completedAt: NOON }))
-    const data = buildCheckpoint(withScore, progress, 0, attempts, NOON)
-    expect(data.nextLesson).toBeNull()
-    expect(data.goal).toMatchObject({ done: 3, total: 3 })
+    expect(data.session.steps.map((s) => s.href)).toEqual(['#/syllabus/b.1'])
   })
 })
 
@@ -112,25 +105,28 @@ class MemoryRepo implements CheckpointRepository {
   async listDueReviews(now: number) {
     return this.reviews.filter((r) => r.due <= now)
   }
+  async listAttempts() {
+    // Five minutes of answers today.
+    return Array.from({ length: 16 }, (_, i) => ({ id: `t${i}`, itemId: 'x', exerciseType: 'x', correct: true, responseMs: 20_000, at: NOON - (15 - i) * 20_000, updatedAt: 1 }))
+  }
   async getSetting(key: string) {
     return this.settings[key]
   }
 }
 
 describe('loadCheckpoint', () => {
-  it('reads progress, reviews due and daily minutes from the repository', async () => {
+  it('reads progress, reviews due, today’s answers and daily minutes from the repository', async () => {
     const repo = new MemoryRepo(
       [{ id: 'a.1', status: 'completed', completedAt: NOON, updatedAt: 1 }],
       [
         { id: 'c1', due: NOON - 1, reps: 1, lapses: 0, params: {}, updatedAt: 1 },
         { id: 'c2', due: NOON + 1, reps: 1, lapses: 0, params: {}, updatedAt: 1 },
       ],
-      // 5 minutes a day makes the goal a single lesson.
-      { dailyMinutes: 5 },
+      { dailyMinutes: 15 },
     )
     const data = await loadCheckpoint(content, repo, attempts, NOON)
-    expect(data.goal).toMatchObject({ main: { kind: 'lessons', target: 1 }, mainDone: 1, reviewsCleared: false, done: 1, total: 2 })
-    expect(data.nextLesson?.lesson.id).toBe('a.2')
+    expect(data.session).toMatchObject({ minutesDone: 5, minutesTarget: 15, reached: false })
+    expect(data.session.steps[0]).toMatchObject({ kind: 'reviews', detail: 'Warm-up · 1 card' })
   })
 })
 
@@ -189,54 +185,29 @@ describe('renderCheckpoint', () => {
     return { root, rewards, heading }
   }
 
-  it('shows the correct count, average response time, goal progress and next lesson', () => {
+  it('shows the correct count, average response time, and today’s session with Continue', () => {
     const { root, heading } = render()
     expect(heading.textContent).toBe('Lesson complete')
     expect(heading.tabIndex).toBe(-1)
     expect(root.querySelector('[data-stat="correct"] dd')?.textContent).toBe('2 of 3')
     expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('3.0 s')
-    expect(root.querySelector('.checkpoint-goal-summary')?.textContent).toBe('1 of 4 done')
-    const bar = root.querySelector('progress')!
-    expect([bar.value, bar.max]).toEqual([1, 4])
-    expect(root.querySelector('.checkpoint-next-lesson')?.textContent).toBe('Meeting the director')
-    expect(root.querySelector('.checkpoint-next-detail')?.textContent).toBe('Ankommen · Conversation')
-    // #175: the goal's button, directly under the goal, opens the next lesson; the Next lesson
-    // section doesn't repeat the link.
-    const goalNext = root.querySelector('.checkpoint-goal .goal-next')!
-    expect(goalNext.querySelector('.goal-next-note')?.textContent).toBe('2 lessons left, then 2 reviews.')
-    const action = goalNext.querySelector<HTMLAnchorElement>('.goal-next-action')!
-    expect(action.getAttribute('href')).toBe('#/syllabus/a.2')
-    expect(action.textContent).toBe('Start lesson')
-    expect(action.getAttribute('aria-label')).toBe('Start lesson: Meeting the director')
-    expect(root.querySelector('.checkpoint-action')).toBeNull()
+    const session = root.querySelector('.session')!
+    expect(session.querySelector('h3')?.textContent).toBe('Today’s practice')
+    expect(session.querySelector('.session-minutes')?.textContent).toBe('0 of 30 min today')
+    // Reviews are due, so they come next; Continue opens them.
+    const go = session.querySelector<HTMLAnchorElement>('.session-continue')!
+    expect([go.textContent, go.getAttribute('href'), go.getAttribute('aria-label')]).toEqual(['Continue', '#/reviews', 'Continue: Reviews, warm-up · 2 cards'])
+    expect([...session.querySelectorAll('.session-step-title')].map((e) => e.textContent)).toEqual(['Reviews'])
+    // One way on: no other links.
+    expect(root.querySelectorAll('a')).toHaveLength(1)
   })
 
-  it('offers the reviews under the goal when the lessons are done but reviews are due (#175)', () => {
-    // The reported case: the lesson target met, the goal still short of done because of the reviews.
-    const data = buildCheckpoint(content, [{ id: 'a.1', status: 'completed', completedAt: NOON }], 5, attempts, NOON, { dailyMinutes: 5 })
-    const { root } = render(data)
-    expect(root.querySelector('.checkpoint-goal-summary')?.textContent).toBe('1 of 2 done')
-    expect(root.querySelector('.checkpoint-goal .goal-next-note')?.textContent).toBe('Reviews are the last step: 5 reviews due.')
-    const action = root.querySelector<HTMLAnchorElement>('.checkpoint-goal .goal-next-action')!
-    expect([action.textContent, action.getAttribute('href'), action.getAttribute('aria-label')]).toEqual([
-      'Start reviews',
-      '#/reviews',
-      'Start reviews: 5 reviews due',
-    ])
-    // The next lesson keeps its own link, secondary to the goal's button.
-    const next = root.querySelector<HTMLAnchorElement>('.checkpoint-next .checkpoint-action')!
-    expect(next.getAttribute('href')).toBe('#/syllabus/a.2')
-    expect(next.classList.contains('checkpoint-action-secondary')).toBe(true)
-  })
-
-  it('says when the goal is reached and the course is done', () => {
+  it('says when there is nothing left to play', () => {
     const progress = ['a.1', 'a.2', 'b.1'].map((id) => ({ id, status: 'completed' as const, completedAt: NOON }))
     const { root } = render(buildCheckpoint(content, progress, 0, [], NOON))
-    expect(root.querySelector('.checkpoint-goal-summary')?.textContent).toBe('Goal reached')
     expect(root.querySelector('[data-stat="average"] dd')?.textContent).toBe('–')
-    expect(root.querySelector('.checkpoint-action')).toBeNull()
-    expect(root.querySelector('.goal-next')).toBeNull()
-    expect(root.querySelector('.checkpoint-next')?.textContent).toContain('You’ve done every lesson in the course.')
+    expect(root.querySelector('.session-continue')).toBeNull()
+    expect(root.querySelector('.session-empty')?.textContent).toBe('Nothing to practise right now.')
   })
 
   it('shows a dash, not "0 of 0", when the lesson had nothing to answer', () => {

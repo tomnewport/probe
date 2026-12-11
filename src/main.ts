@@ -25,7 +25,11 @@ import { createLessonMediaService } from './media/media'
 import { mountVideos } from './video-feed/videos'
 import { speedReactionHost } from './media/character-reaction'
 import { captureLogs, createLogBuffer } from './report/log'
-import { mountReport, mountReportIntro } from './report/report-ui'
+import { mountReport } from './report/report-ui'
+import { createVideoCard } from './today/video-card'
+import { loadTodayPlan } from './today/plan'
+import { logSessionStep } from './today/session'
+import { mountCourse } from './today/course'
 import { isLessonActive } from './shell/lesson'
 import { nestedPath, parseHash } from './shell/routes'
 
@@ -96,12 +100,24 @@ const syllabus = mountSyllabus({
   },
 })
 
-// Today: the goal, then a feed of cards fronted by the cast: the next Learn lesson, today's video,
-// the reviews due, a Speed drill, a bonus game once the goal is reached, and the 5-day plan.
-const today = mountToday({ root: $('today'), content, repo, cast, base, video: { repo } })
+// Today: the day's minutes and one Continue button that plays the session's next step.
+const today = mountToday({ root: $('today'), content, repo })
 
-// Liked videos: the posts liked from Today's Video card, to rewatch without questions.
-const videos = mountVideos({ root: $('videos'), repo, base })
+// Today's session, for the screens that end a step (drills, games) to offer Continue.
+const session = {
+  log: async (kind: 'speed' | 'bonus' | 'video') => logSessionStep(await repo, kind, Date.now()),
+  plan: async () => (await loadTodayPlan(await content, await repo, Date.now())).session,
+}
+
+// Videos: today's video (a bonus step of the session), then the liked ones, to rewatch without questions.
+let castMembers: readonly CastEntry[] = []
+void cast.then((c) => (castMembers = c ?? []))
+const todayVideo = createVideoCard(
+  document,
+  { base, now: Date.now, member: (id) => castMembers.find((c) => c.characterId === id) },
+  { repo },
+)
+const videos = mountVideos({ root: $('videos'), repo, base, today: todayVideo, onShow: () => void session.log('video').catch(() => undefined) })
 
 // Reviews: a session of the cards due, started from Today's Reviews card.
 const reviews = mountReviews({ root: $('reviews'), content, repo, base, recorder, cast })
@@ -123,11 +139,18 @@ const speed = mountSpeed({
   base,
   cast,
   reactions: () => speedReactionHost(document, lessonMedia, { enabled: () => feedbackSettings.get().reactions }),
+  session,
 })
 
-// App shell: tab bar (Today, Syllabus, Phrasebook, Progress), Settings, Speed, Reviews, Liked videos, and hash routes.
+// Course: the syllabus's top level also shows the 5-day plan and links to Progress and to the drills and games.
+const course = mountCourse({ root: $('course-extras'), content, repo })
+
+// App shell: tab bar (Today, Course, Phrasebook), the header's menu (Settings, Videos, Feedback),
+// the screens a session step opens (Reviews, Speed, Videos), Progress, and hash routes.
 mountShell(document, window, (screen) => {
+  closeMenu()
   void today.onScreen(screen)
+  void course.onScreen(screen)
   void syllabus.onScreen(screen)
   void phrasebook.onScreen(screen)
   void progress.onScreen(screen)
@@ -136,10 +159,19 @@ mountShell(document, window, (screen) => {
   void videos.onScreen(screen)
 })
 
-// Connectivity indicator
+// The header's menu closes once something in it is chosen.
+function closeMenu() {
+  document.querySelector<HTMLDetailsElement>('.app-menu')?.removeAttribute('open')
+}
+document.querySelector('.app-menu-items')?.addEventListener('click', (event) => {
+  if ((event.target as Element).closest('a, button')) closeMenu()
+})
+
+// Connectivity indicator: shown only when offline.
 const status = $('status')
 const renderStatus = () => {
-  status.textContent = navigator.onLine ? 'Online' : 'Offline: running from cache'
+  status.textContent = navigator.onLine ? '' : 'Offline'
+  status.hidden = navigator.onLine
 }
 addEventListener('online', renderStatus)
 addEventListener('offline', renderStatus)
@@ -152,9 +184,7 @@ const updateSW = registerSW({
   onNeedRefresh() {
     updatePrompt.needRefresh()
   },
-  onOfflineReady() {
-    status.textContent = 'Ready to work offline'
-  },
+  onOfflineReady() {},
 })
 $('reload').addEventListener('click', () => updateSW(true))
 
@@ -238,8 +268,8 @@ void bindFeedbackToggles(
 // Settings: export progress to a file and import it (e.g. on a new phone), until sync exists.
 mountBackup({ root: $('backup'), repo })
 
-// Feedback (#85): the header's Feedback button opens a report that is sent as a pre-filled
-// GitHub issue. A first-run notice explains it and that a free GitHub account is needed.
+// Feedback (#85): Feedback in the header's menu opens a report that is sent as a pre-filled
+// GitHub issue. The report explains that a free GitHub account is needed.
 mountReport({
   doc: document,
   button: $<HTMLButtonElement>('report-open'),
@@ -270,4 +300,3 @@ mountReport({
     language: navigator.language,
   }),
 })
-void mountReportIntro($('report-intro'), repo)

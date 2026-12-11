@@ -9,6 +9,8 @@ import type { Minigame, MinigameRepository, RewardHook } from './minigame'
 import { MINIGAMES } from './registry'
 import type { ReactionHost } from '../media/character-reaction'
 import { runMinigame, type MinigameRun } from './runner'
+import type { SessionPlan } from '../today/session'
+import { sessionView } from '../today/session-view'
 
 export interface SpeedOptions {
   /** The element inside the Speed screen, below its `h1`, that the views render into. */
@@ -32,6 +34,14 @@ export interface SpeedOptions {
   onReward?: RewardHook
   /** Makes a host character for each game round (#117); none when absent or it returns undefined. */
   reactions?: () => ReactionHost | undefined
+  /**
+   * Today's session: a finished drill counts as a Speed step and a finished game as the bonus,
+   * and the result offers Continue for the session's next step. Without it, links back to Speed.
+   */
+  session?: {
+    log(kind: 'speed' | 'bonus'): Promise<void>
+    plan(): Promise<SessionPlan>
+  }
 }
 
 export interface Speed {
@@ -69,6 +79,7 @@ export function mountSpeed({
   now = Date.now,
   onReward,
   reactions,
+  session,
 }: SpeedOptions): Speed {
   const doc = root.ownerDocument
   let token = 0
@@ -102,6 +113,19 @@ export function mountSpeed({
     drillSession?.stop()
     drillSession = null
     setLessonActive(false)
+  }
+
+  /** After a drill or game: count it towards today's session, then offer Continue (or `fallback`). */
+  const continueAfter = async (kind: 'speed' | 'bonus', area: HTMLElement, mine: number, fallback: () => void) => {
+    if (!session) return fallback()
+    try {
+      await session.log(kind).catch(() => undefined)
+      const plan = await session.plan()
+      if (mine !== token) return
+      area.append(sessionView(doc, plan, { level: 3, id: 'speed-session' }))
+    } catch {
+      if (mine === token) fallback()
+    }
   }
 
   const playList = (label: string, entries: readonly { id: string; title: string; description: string }[], className: string) => {
@@ -176,8 +200,9 @@ export function mountSpeed({
             })
             const next = el('nav', undefined, 'speed-drill-next')
             next.setAttribute('aria-label', 'After the drill')
-            next.append(again, link(speedHash, 'Back to Speed', 'today-action'), link(todayHash, 'Today', 'today-action'))
+            next.append(again)
             area.append(next)
+            void continueAfter('speed', area, mine, () => next.append(link(speedHash, 'Back to Speed', 'today-action'), link(todayHash, 'Today', 'today-action')))
           },
           onError: (message) => {
             if (mine === token) fail(message)
@@ -223,6 +248,7 @@ export function mountSpeed({
           })
           area.replaceChildren(result, again)
           result.focus()
+          void continueAfter('bonus', area, token, () => area.append(link(speedHash, 'All games', 'today-action')))
         },
       })
       if (run.ended) {

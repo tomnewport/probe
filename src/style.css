@@ -146,7 +146,6 @@ button,
 /* Primary button: solid wine, white bold text. */
 .today-action,
 .checkpoint-action,
-.goal-next-action,
 .minigame-play,
 .flashcards-continue,
 .pattern-start,
@@ -162,7 +161,7 @@ button,
   color: var(--on-wine);
   font-weight: 700;
 }
-:is(.today-action, .checkpoint-action, .goal-next-action, .minigame-play, .flashcards-continue, .pattern-start,
+:is(.today-action, .checkpoint-action, .minigame-play, .flashcards-continue, .pattern-start,
   .listening-drill-continue, .place-drill-continue, .inspizient-start, .inspizient-me, .inspizient-continue,
   .conversation-send, .scene-next):hover {
   background: var(--wine2);
@@ -201,42 +200,56 @@ progress::-moz-progress-bar { background: var(--wine); border-radius: 999px; }
 }
 .brand { font-family: var(--font-serif); color: var(--wine); font-weight: 700; font-size: 1.125rem; }
 #status { margin: 0; flex: 1 1 0; min-width: 5rem; font-size: 0.875rem; }
-/* Keep Settings on the first row at 360px; the install button wraps below when shown. */
+/* The header stays quiet: the brand, "Offline" only when offline, and one menu. */
+#status[hidden] { display: none; }
+#status { flex: 0 1 auto; color: var(--muted); }
 #install { order: 1; }
-.settings-link {
-  margin-right: -0.75rem;
-  padding: 0 0.75rem;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  border-color: transparent;
-  background: transparent;
-}
-.settings-link[aria-current='page'] { background: var(--soft); font-weight: 700; }
-/* Feedback (#85): in the header beside Settings, so it never covers lesson controls. */
-.report-open {
-  /* An icon, so Settings still fits on the first row at 360px. */
+.app-menu { margin-left: auto; margin-right: -0.5rem; position: relative; }
+.app-menu summary {
+  list-style: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 48px;
-  padding: 0;
-  border-color: transparent;
-  background: transparent;
+  min-height: 48px;
+  border-radius: 0.625rem;
+  color: var(--wine);
+  cursor: pointer;
 }
-.report-open svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.report-open:hover { background: var(--soft); }
-.report-intro {
-  max-width: 40rem;
-  margin: 0.5rem auto;
-  padding: 0.75rem 1rem 1rem;
+.app-menu summary::-webkit-details-marker { display: none; }
+.app-menu summary:hover, .app-menu[open] summary { background: var(--soft); }
+.app-menu summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.app-menu summary svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.app-menu-items {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.25rem);
+  z-index: 3;
+  min-width: 12rem;
+  display: grid;
+  padding: 0.375rem;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 0.625rem;
+  border-radius: 0.75rem;
 }
-.report-intro h2 { margin: 0 0 0.25rem; font-size: 1.125rem; }
-.report-intro p { margin: 0 0 0.5rem; }
-.report-intro[hidden] { display: none; }
+.app-menu-items a,
+.app-menu-items button {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+}
+.app-menu-items a:hover,
+.app-menu-items button:hover,
+.app-menu-items a[aria-current='page'] { background: var(--soft); }
 .report-dialog {
   width: min(36rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
@@ -315,7 +328,7 @@ progress::-moz-progress-bar { background: var(--wine); border-radius: 999px; }
 }
 .tabs ul {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -656,47 +669,14 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .inspizient-review-german { font-weight: 600; }
 .inspizient-review-whose, .inspizient-review-answer { color: var(--muted); font-size: 0.95rem; }
 
-/* Today (#160): a compact goal strip, then a feed of post cards like the listening feed's
-   (.video-post): full-bleed on phones, a centred column of at most 480px on wider screens. No
-   transitions or animation, so nothing moves under prefers-reduced-motion either. */
+/* Today: the session card (proposal A). Today's video card (.today-post, on Videos) keeps the post
+   styles below. No transitions or animation, so nothing moves under prefers-reduced-motion either. */
 #today { display: flex; flex-direction: column; gap: 1rem; }
-.today-goal,
-.today-feed { width: 100%; max-width: 30rem; margin-inline: auto; box-sizing: border-box; }
-.today-goal { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; padding: 0.5rem 1rem 0.75rem; }
-.today-goal h2 { font-size: 1rem; margin: 0.25rem 0; }
-.today-goal p { margin: 0.25rem 0; }
-.today-goal progress { display: block; width: 100%; height: 0.5rem; }
-.today-goal-summary { font-weight: 600; }
-.today-goal .today-goal-tomorrow { font-size: 0.875rem; margin-top: 0.25rem; color: var(--muted); }
-.today-goal-parts { list-style: none; padding: 0; margin: 0.25rem 0 0; font-size: 0.9375rem; }
-.today-goal-parts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.125rem 0; }
-.today-part-status { font-size: 0.875rem; }
-.today-done .today-part-status { font-weight: 700; color: var(--green); }
-/* #175: the next part of the goal, a full-width primary button directly under the goal. */
-.goal-next { margin-top: 0.5rem; }
-.goal-next .goal-next-note { margin: 0 0 0.375rem; font-size: 0.9375rem; font-weight: 600; }
-.goal-next-action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 1.25rem;
-  border-radius: 0.625rem;
-  text-decoration: none;
-}
-
-.today-feed { display: grid; gap: 1.5rem; }
 .today-post { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; scroll-margin-top: 1rem; }
 .today-post:focus { outline: none; }
 .today-post:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-/* Phones: the cards run edge to edge. */
+/* Phones: square corners, flush with the screen edges. */
 @media (max-width: 47.99rem) {
-  .today-feed {
-    width: auto;
-    max-width: none;
-    margin-left: calc(-1 * max(1rem, env(safe-area-inset-left)));
-    margin-right: calc(-1 * max(1rem, env(safe-area-inset-right)));
-  }
   .today-post { border-radius: 0; border-inline: 0; }
   .today-post:focus-visible { outline-offset: -2px; }
 }
@@ -1290,3 +1270,89 @@ html:has(.scene-footer) {
 .garderobe-status { margin: 0; min-height: 1.5em; }
 .garderobe-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .garderobe-actions button { min-height: 48px; }
+
+/* Today's session (Proposal A): the day's minutes, one Continue button, the next steps. */
+.session { display: grid; gap: 0.25rem; }
+.session h2, .session h3 { margin: 0.25rem 0; }
+.session-full > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.session-ring {
+  width: 9.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 0.5rem auto 0.25rem;
+  display: grid;
+  place-items: center;
+  background: var(--track);
+}
+.session:not(.session-full) .session-ring { display: none; }
+.session-ring-inner {
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1.1;
+}
+.session-ring-inner b { font-family: var(--font-serif); font-size: 2.25rem; color: var(--wine); }
+.session-ring-inner span { font-size: 0.8125rem; color: var(--muted); }
+.session-minutes { margin: 0; font-weight: 600; }
+.session-full .session-minutes { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.session-status { margin: 0; color: var(--muted); }
+.session-full .session-status { text-align: center; }
+.session-continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin: 0.5rem 0;
+  padding: 0 1.25rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--wine);
+  background: var(--wine);
+  color: var(--on-wine);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+.session-continue:hover { background: var(--wine2); border-color: var(--wine2); }
+.session h3:has(+ .session-steps), .session h4 { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; color: var(--muted); margin: 0.5rem 0 0.25rem; }
+.session-steps { list-style: none; margin: 0; padding: 0.25rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; }
+.session-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'title kind' 'detail kind';
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.session-step:last-child { border-bottom: 0; }
+.session-step-title { grid-area: title; font-weight: 600; }
+.session-step-detail { grid-area: detail; font-size: 0.875rem; color: var(--muted); }
+.session-step-kind { grid-area: kind; font-size: 0.75rem; font-weight: 600; padding: 0.125rem 0.5rem; border-radius: 999px; background: var(--soft); color: var(--wine); }
+.session-step-speed .session-step-kind { background: var(--blue-tint); color: var(--blue); }
+.session-step-reviews .session-step-kind { background: var(--green-tint); color: var(--green); }
+.session-empty { margin: 0.5rem 0; }
+
+/* Course: links to Progress and the drills, and the 5-day plan, above the tracks. */
+.course-extras[hidden] { display: none; }
+.course-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0.5rem 0; }
+.course-link {
+  display: grid;
+  gap: 0.125rem;
+  align-content: start;
+  min-height: 48px;
+  padding: 0.625rem 0.875rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  text-decoration: none;
+}
+.course-link-title { font-weight: 700; }
+.course-link-detail { font-size: 0.8125rem; color: var(--muted); }
+.course-week { margin: 0.5rem 0 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; padding: 0 1rem; }
+.course-week summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; color: var(--wine); cursor: pointer; }
+.course-week[open] { padding-bottom: 0.5rem; }
+.video-feed-liked-title { margin-top: 1.5rem; }

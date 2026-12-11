@@ -5,7 +5,6 @@ test('J14 #170: accepts alternative translations in both directions in offline r
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
-  await page.getByRole('button', { name: 'Got it', exact: true }).click()
 
   const cardIds = ['phrase.einsatz-geben:de-en', 'phrase.auf-mich-schauen:en-de']
   await page.evaluate(async (ids) => {

@@ -1,24 +1,18 @@
 import type { ContentBundle, Lesson } from '../content/schema'
 import type { Attempt, Progress } from '../learner/repository'
 import { summariseSyllabus } from '../syllabus/summary'
-import {
-  LISTENING_DRILL_ANSWERS,
-  completedBefore,
-  completedBetween,
-  goalForDay,
-  listeningAnswers,
-  type DailyGoal,
-} from './goals'
-import { startOfDay, type TodayGoal } from './plan'
+import { LISTENING_DRILL_ANSWERS, completedBefore, completedBetween, listeningAnswers } from './goals'
+import { startOfDay } from './plan'
+import { sessionSplit } from './session'
 
 /**
  * The 5-day plan (#84). Tom's model: each day is "a plan for a day on which learning could
  * happen, or a retro on a day on which learning did happen. Skip a day or fall behind - no
  * issue, it re-plans as it goes. We can look at the next 5 days - no point looking beyond that."
  *
- * - **Plans:** today and the four days after it, and no further. Each day's goal is the
- *   rotating goal (#21) for that date, sized to the daily minutes. Lessons are planned in
- *   course order, assuming the days before are done as planned.
+ * - **Plans:** today and the four days after it, and no further. Each day is a session of
+ *   the daily minutes (see `./session.ts`): lessons and Speed drills in pairs. Lessons are
+ *   planned in course order, assuming the days before are done as planned.
  * - **Re-planning:** nothing is stored. The plan is worked out afresh from what has actually
  *   been done every time it is shown, so a skipped day or an unfinished goal simply moves the
  *   lessons it had on to the next days. Nothing is marked missed or overdue.
@@ -49,11 +43,10 @@ export interface PlannedDay {
   day: number
   /** 0 for today, 1 for tomorrow, and so on. */
   offset: number
-  goal: DailyGoal
-  /** Units of the goal still to do (all of it, for a day after today). */
-  toDo: number
-  /** The lessons planned for what is still to do, in course order (lessons and module goals). */
+  /** Lessons still to do (all of the day's, for a day after today), in course order. */
   lessons: LessonRef[]
+  /** Speed drills still to do. */
+  drills: number
   /** What has been done so far, for today; undefined for later days or when nothing is done yet. */
   done?: DayRetro
 }
@@ -92,16 +85,6 @@ function playableInOrder(content: Content): LessonRef[] {
   return out
 }
 
-/** The lessons a goal plans: the next `count` lessons not in `done`, or the goal's module's. */
-function lessonsFor(goal: DailyGoal, count: number, content: Content, order: LessonRef[], done: ReadonlySet<string>): LessonRef[] {
-  if (goal.kind === 'listening' || count <= 0) return []
-  const todo = order.filter((l) => !done.has(l.id))
-  if (goal.kind === 'lessons') return todo.slice(0, count)
-  const track = content.tracks.find((t) => t.id === goal.track?.id)
-  const inTrack = new Set(track?.lessonIds ?? [])
-  return todo.filter((l) => inTrack.has(l.id))
-}
-
 function retroFor(content: Content, completed: ReadonlySet<string>, attempts: readonly Pick<Attempt, 'exerciseType'>[], order: LessonRef[]): DayRetro {
   const titles = new Map(content.lessons.map((l) => [l.id, l.title]))
   // Course order first, then anything else completed (e.g. a lesson with no player).
@@ -122,17 +105,17 @@ const practised = (r: DayRetro) => r.lessons.length > 0 || r.answers > 0
  * The days around today, oldest first: retros for the last `RETRO_DAYS` days with practice,
  * then plans for today and the next `PLAN_DAYS - 1` days.
  *
- * `today` is today's goal as `planToday` works it out, so the plan's first day agrees with
- * the goal card. `attempts` should cover at least the retro days and today (others are
- * ignored). `now` is epoch ms; nothing here reads the clock.
+ * `attempts` should cover at least the retro days and today (others are ignored).
+ * `speedToday` is the Speed drills finished today (the session log's count). `now` is epoch
+ * ms; nothing here reads the clock.
  */
 export function planDays(
   content: Content,
   progress: readonly ProgressRecord[],
   attempts: readonly Pick<Attempt, 'exerciseType' | 'at'>[],
-  today: Pick<TodayGoal, 'main' | 'mainDone'>,
   dailyMinutes: number,
   now: number,
+  speedToday = 0,
 ): DayEntry[] {
   const order = playableInOrder(content)
   const lessonIds = new Set(content.lessons.map((l) => l.id))
@@ -149,41 +132,30 @@ export function planDays(
     if (practised(done)) entries.push({ kind: 'retro', day, offset, done })
   }
 
-  // Today: the goal as it stands, with what's left of it planned.
+  const split = sessionSplit(dailyMinutes)
+  // What's done by the end of each day if the plan is kept; each later day builds on the one before.
+  const projected = completedBefore(progress, addDays(now, 1))
+  const next = (count: number) => {
+    const lessons = order.filter((l) => !projected.has(l.id)).slice(0, Math.max(0, count))
+    for (const l of lessons) projected.add(l.id)
+    return lessons
+  }
+
+  // Today: what's left of the day's session.
   const todayStart = startOfDay(now)
   const doneToday = dayRetro(todayStart)
-  // What's done by the end of today if today's plan is kept; each later day builds on the one before.
-  const projected = completedBefore(progress, addDays(now, 1))
-  const toDo = Math.max(0, today.main.target - today.mainDone)
-  const todayLessons = lessonsFor(today.main, toDo, content, order, projected)
   entries.push({
     kind: 'plan',
     day: todayStart,
     offset: 0,
-    goal: today.main,
-    toDo,
-    lessons: todayLessons,
+    lessons: next(split.lessons - doneToday.lessons.length),
+    drills: Math.max(0, split.drills - speedToday),
     ...(practised(doneToday) ? { done: doneToday } : {}),
   })
-  keep(today.main, toDo, todayLessons, content, projected)
-
   for (let offset = 1; offset < PLAN_DAYS; offset++) {
-    const day = addDays(now, offset)
-    const goal = goalForDay(content, projected, dailyMinutes, day)
-    const lessons = lessonsFor(goal, goal.target, content, order, projected)
-    entries.push({ kind: 'plan', day, offset, goal, toDo: goal.target, lessons })
-    keep(goal, goal.target, lessons, content, projected)
+    entries.push({ kind: 'plan', day: addDays(now, offset), offset, lessons: next(split.lessons), drills: split.drills })
   }
   return entries
-}
-
-/** Adds what a day's plan completes to `projected`, as if the day goes to plan. */
-function keep(goal: DailyGoal, toDo: number, lessons: LessonRef[], content: Content, projected: Set<string>) {
-  for (const l of lessons) projected.add(l.id)
-  // A module goal finishes the whole track, including lessons with no player yet.
-  if (goal.kind === 'module' && toDo > 0) {
-    for (const id of content.tracks.find((t) => t.id === goal.track?.id)?.lessonIds ?? []) projected.add(id)
-  }
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
@@ -204,20 +176,17 @@ export function dayLabel(entry: Pick<DayEntry, 'day' | 'offset'>): string {
 }
 
 /**
- * A planned day's plan, e.g. "7 lessons: At the stage door, Signing in, … and 4 more",
- * "10 listening drills" or "Finish Ankommen: …". For today it counts what is left.
+ * A planned day's plan, e.g. "4 lessons and 4 Speed drills: At the stage door, Signing in, … and
+ * 1 more". For today it counts what is left ("2 more lessons…").
  */
 export function planText(entry: PlannedDay): string {
-  const { goal, toDo, lessons, offset } = entry
-  if (toDo === 0) return 'Nothing left on the plan'
-  // Today, once some of the goal is done: "2 more lessons".
-  const more = offset === 0 && toDo < goal.target ? 'more ' : ''
-  const head =
-    goal.kind === 'listening'
-      ? plural(toDo, `${more}listening drill`, `${more}listening drills`)
-      : goal.kind === 'module'
-        ? `Finish ${goal.track?.title ?? 'this module'}`
-        : plural(toDo, `${more}lesson`, `${more}lessons`)
+  const { lessons, drills, offset, done } = entry
+  if (lessons.length === 0 && drills === 0) return 'Nothing left on the plan'
+  const more = offset === 0 && done ? 'more ' : ''
+  const parts: string[] = []
+  if (lessons.length > 0) parts.push(plural(lessons.length, `${more}lesson`, `${more}lessons`))
+  if (drills > 0) parts.push(plural(drills, `${parts.length ? '' : more}Speed drill`, `${parts.length ? '' : more}Speed drills`))
+  const head = parts.join(' and ')
   return lessons.length > 0 ? `${head}: ${titleList(lessons)}` : head
 }
 

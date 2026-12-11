@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test'
 
 test('J19: compound word parts appear only after scoring vocabulary reviews', async ({ page }) => {
   await page.goto('./')
-  await page.getByRole('button', { name: 'Got it', exact: true }).click()
   const cardIds = ['vocab.probebuehne:de-en', 'vocab.probebuehne:en-de']
   await page.evaluate(async (ids) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {

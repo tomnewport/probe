@@ -16,6 +16,11 @@ export interface VideosOptions {
   /** Loads `content/video-feed.json` (tests pass a fixture). */
   loadFeed?: (base: string) => Promise<VideoFeed>
   playerOptions?: PlayerHooks
+  /** Today's video (#161), shown above the liked ones: a session's bonus step opens it. */
+  today?: { readonly article: HTMLElement; refresh(at: number): Promise<void>; stop(): void }
+  /** Called each time the screen is shown, e.g. to count the visit towards today's session. */
+  onShow?: () => void
+  now?: () => number
 }
 
 export interface Videos {
@@ -24,11 +29,11 @@ export interface Videos {
 }
 
 /**
- * Liked videos (`#/videos`, #161): the posts the learner has liked from Today's Video card, each
- * replayable without questions, any time (offline too, once watched). One plays at a time; it
+ * Videos (`#/videos`, #161): today's video, when given, then the posts the learner has liked from
+ * it, each replayable without questions, any time (offline too, once watched). One plays at a time; it
  * stops when it is scrolled out of view or the learner leaves the screen.
  */
-export function mountVideos({ root, repo, base, loadFeed = loadVideoFeed, playerOptions }: VideosOptions): Videos {
+export function mountVideos({ root, repo, base, loadFeed = loadVideoFeed, playerOptions, today, onShow, now = Date.now }: VideosOptions): Videos {
   const doc = root.ownerDocument
   let token = 0
   let player: VideoPlayer | undefined
@@ -89,7 +94,11 @@ export function mountVideos({ root, repo, base, loadFeed = loadVideoFeed, player
     const list = el('div', undefined, 'video-feed-list')
     list.setAttribute('role', 'feed')
     list.setAttribute('aria-label', 'Liked videos')
-    root.replaceChildren(status, list)
+    const likedTitle = el('h2', 'Liked videos', 'video-feed-liked-title')
+    if (today) {
+      void today.refresh(now())
+      root.replaceChildren(today.article, likedTitle, status, list)
+    } else root.replaceChildren(status, list)
     try {
       const [learner, feed] = await Promise.all([repo, loadFeed(base)])
       const states = await readStates(learner, feed.posts)
@@ -131,10 +140,14 @@ export function mountVideos({ root, repo, base, loadFeed = loadVideoFeed, player
 
   return {
     onScreen(screen) {
-      if (screen === SCREEN) return render()
+      if (screen === SCREEN) {
+        onShow?.()
+        return render()
+      }
       // Leaving the screen stops the video.
       token++
       stopPlayer()
+      today?.stop()
       observer?.disconnect()
       return Promise.resolve()
     },

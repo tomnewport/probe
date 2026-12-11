@@ -317,7 +317,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
       // The reward card goes under the heading; the rest of the checkpoint is already usable.
       const hasModulePicture = await showModulePicture(heading, existing?.status !== 'completed').catch(() => false)
       if (!disposed && !hasModulePicture) await showReward(heading).catch((error: unknown) => console.warn('Could not show the checkpoint reward', error))
-      if (!disposed) await showSignature(heading, data.goal.done >= data.goal.total).catch(() => undefined)
+      if (!disposed) await showSignature(heading, data.session.reached).catch(() => undefined)
       opts.onComplete?.(heading)
     } finally {
       resolveFinished()

@@ -1,18 +1,19 @@
 /**
- * Screens of the app shell. The four tabs appear in the bottom navigation;
- * Settings is reached from the header, and Speed (the minigames), Reviews and Liked videos
- * (`videos`) from Today.
+ * Screens of the app shell. The three tabs appear in the bottom navigation (the Syllabus
+ * screen is labelled Course); Settings and Videos are reached from the header's menu, Progress
+ * and Speed (the drills and minigames) from Course, and Reviews, Speed and Videos open as steps
+ * of Today's session.
  *
  * Routes live in the URL hash (`#/syllabus`), so every deep link loads the same
  * precached index.html: this works offline and on GitHub Pages, which has no
  * server-side fallback for unknown paths. Today is the start screen and has no hash.
  */
-export const TABS = ['today', 'syllabus', 'phrasebook', 'progress'] as const
+export const TABS = ['today', 'syllabus', 'phrasebook'] as const
 export type TabId = (typeof TABS)[number]
-export type ScreenId = TabId | 'settings' | 'speed' | 'reviews' | 'videos'
+export type ScreenId = TabId | 'progress' | 'settings' | 'speed' | 'reviews' | 'videos'
 
 export const START: ScreenId = 'today'
-const SCREENS: readonly ScreenId[] = [...TABS, 'settings', 'speed', 'reviews', 'videos']
+const SCREENS: readonly ScreenId[] = [...TABS, 'progress', 'settings', 'speed', 'reviews', 'videos']
 
 export const isTab = (screen: ScreenId): screen is TabId => (TABS as readonly string[]).includes(screen)
 

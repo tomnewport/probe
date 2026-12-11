@@ -5,8 +5,6 @@ import type { ContentBundle } from '../src/content/schema'
 const bundle = JSON.parse(readFileSync(new URL('../content/bundle.json', import.meta.url), 'utf8')) as ContentBundle
 const track = bundle.tracks.find((t) => t.id === 'ankommen')!
 const lastLesson = track.lessonIds.at(-1)!
-const nextTrack = bundle.tracks.find((t) => t.id === 'probe')!
-const nextTitle = bundle.lessons.find((l) => l.id === nextTrack.lessonIds[0])!.title
 
 test('J4 #59: finishes Ankommen, unlocks its picture, and keeps it in Progress offline', async ({ page, context }, testInfo) => {
   const errors: string[] = []
@@ -16,7 +14,6 @@ test('J4 #59: finishes Ankommen, unlocks its picture, and keeps it in Progress o
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
-  await page.getByRole('button', { name: 'Got it', exact: true }).click()
   // The learner has finished every earlier lesson; the final listening lesson is played below.
   await page.evaluate(async ({ ids }) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -54,8 +51,8 @@ test('J4 #59: finishes Ankommen, unlocks its picture, and keeps it in Progress o
   await expect(unlock.getByRole('heading', { name: 'Ankommen', exact: true })).toBeVisible()
   const image = unlock.getByRole('img', { name: 'Karl, reward pose' })
   await expect.poll(() => image.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-  // The next lesson's link: the goal's button (#175) on a lessons day, else the Next lesson section's.
-  await expect(main.getByRole('link', { name: new RegExp(`^Start( lesson)?: ${nextTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) })).toBeVisible()
+  // Today's session carries on from the checkpoint with one Continue button.
+  await expect(main.getByRole('region', { name: 'Today’s practice' }).getByRole('link', { name: /^Continue: / })).toBeVisible()
   await unlock.scrollIntoViewIfNeeded()
   await page.screenshot({ path: testInfo.outputPath('module-unlocked.png') })
 
@@ -74,7 +71,7 @@ test('J4 #59: finishes Ankommen, unlocks its picture, and keeps it in Progress o
     const cachedImage = cached.getByRole('img', { name: 'Karl, reward pose' })
     await expect.poll(() => cachedImage.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
     await expect(cached.locator('[data-module="ankommen"]')).toHaveAttribute('data-unlocked', 'true')
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Syllabus', exact: true }).click()
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Course', exact: true }).click()
     await expect(main.getByText('8 of 8 lessons done', { exact: true })).toBeVisible()
   } finally {
     await context.setOffline(false)

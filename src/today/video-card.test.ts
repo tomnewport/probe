@@ -2,17 +2,15 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { ContentBundle } from '../content/schema'
 import { DAILY_VIDEO_KEY } from '../video-feed/daily'
 import { feed, memoryRepo, post } from '../video-feed/fixtures.test-support'
 import type { VideoFeed } from '../video-feed/model'
 import { likePost, readPostState, writePostState } from '../video-feed/state'
-import { mountToday, type Today } from './today'
-import type { VideoCardOptions } from './video-card'
+import { mountVideos, type Videos } from '../video-feed/videos'
+import { createVideoCard, type VideoCardOptions } from './video-card'
 
 const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
 const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).replace(/<script[\s\S]*?<\/script>/g, '')
-const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
 
 const NOW = new Date(2026, 11, 4, 12).getTime()
 const DAY = 24 * 3600 * 1000
@@ -20,35 +18,34 @@ const settle = () => vi.advanceTimersByTimeAsync(25)
 const text = (el: Element) => el.textContent?.replace(/\s+/g, ' ').trim() ?? ''
 
 type Storage = ReturnType<typeof memoryRepo>
-const todays: Today[] = []
+type Screen = Parameters<Videos['onScreen']>[0]
+const todays: Videos[] = []
 
+// Today's video lives at the top of the Videos screen, a bonus step of Today's session.
 async function mount(storage: Storage = memoryRepo(), video: Partial<VideoCardOptions> = {}) {
   document.body.innerHTML = body
-  const root = document.getElementById('today')!
-  const today = mountToday({
-    root,
-    content: Promise.resolve(bundle),
-    repo: Promise.resolve({
-      listProgress: async () => [],
-      listDueReviews: async () => [],
-      listAttempts: async () => [],
-      getSetting: storage.repo.getSetting,
-    }),
-    now: () => Date.now(),
-    games: [],
+  const root = document.getElementById('videos')!
+  const options: VideoCardOptions = {
+    repo: Promise.resolve(storage.repo),
+    loadFeed: async () => feed,
     random: () => 0,
-    video: {
-      repo: Promise.resolve(storage.repo),
-      loadFeed: async () => feed,
-      random: () => 0,
-      answerMs: 1000,
-      cooldownMs: 60_000,
-      playerOptions: { resolveUrl: async (url) => url, cacheVideo: async () => true },
-      ...video,
-    },
+    answerMs: 1000,
+    cooldownMs: 60_000,
+    playerOptions: { resolveUrl: async (url) => url, cacheVideo: async () => true },
+    ...video,
+  }
+  const card0 = createVideoCard(document, { base: '/', now: () => Date.now(), member: () => undefined }, options)
+  const today = mountVideos({
+    root,
+    repo: Promise.resolve(storage.repo),
+    base: '/',
+    loadFeed: async () => feed,
+    playerOptions: options.playerOptions,
+    today: card0,
+    now: () => Date.now(),
   })
   todays.push(today)
-  await today.onScreen('today')
+  await today.onScreen('videos')
   await settle()
   const card = () => document.getElementById('today-video-title')?.closest('article') ?? null
   const button = (label: string) =>
@@ -70,7 +67,7 @@ async function mount(storage: Storage = memoryRepo(), video: Partial<VideoCardOp
     await answer(post.questions[0].answerIndex)
     await answer(post.questions[1].answerIndex)
   }
-  const show = async (screen: Parameters<Today['onScreen']>[0] = 'today') => {
+  const show = async (screen: Screen = 'videos') => {
     await today.onScreen(screen)
     await settle()
   }
@@ -92,21 +89,17 @@ afterEach(async () => {
 })
 
 describe('Today’s Video card (#161)', () => {
-  it('comes straight after Learn, fronted by the post’s character, with the square post and its German caption', async () => {
+  it('comes first on the Videos screen, fronted by the post’s character, with the square post and its German caption', async () => {
     const t = await mount()
-    expect([...t.root.querySelectorAll('h2')].map((h) => h.textContent)).toEqual([
-      'Today’s goal', 'Learn', 'Video', 'Reviews', 'Speed drill', '5-day plan',
-    ])
+    expect([...t.root.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Video', 'Liked videos'])
     const card = t.card()!
     expect(text(card.querySelector('.today-post-handle')!)).toBe('@nico')
     expect(card.querySelector('.today-post-avatar')).not.toBeNull()
     const caption = card.querySelector<HTMLElement>('.today-video-caption')!
     expect([caption.textContent, caption.lang]).toEqual([post.caption, 'de'])
     expect(card.querySelector('.today-video-media .video-watch')!.getAttribute('aria-label')).toBe('Watch post by @nico')
-    expect(card.querySelector('a')!.getAttribute('href')).toBe('#/videos')
-    expect(text(card.querySelector('a')!)).toBe('Liked videos')
-    // The daily goal and the 5-day plan don't count it.
-    expect(text(t.root.querySelector('.today-goal-parts')!)).not.toMatch(/video/i)
+    // It's on the Videos screen already: no link to it.
+    expect(card.querySelector('a')).toBeNull()
   })
 
   it('plays inline with timed questions one at a time, and likes the post when both are right', async () => {
@@ -123,13 +116,12 @@ describe('Today’s Video card (#161)', () => {
     expect(text(note)).toBe('Liked!')
     expect(document.activeElement).toBe(note)
     expect(t.card()!.querySelector('video')).toBeNull()
-    expect(t.card()!.querySelector('a[href="#/videos"]')).not.toBeNull()
     expect((await readPostState(t.repo, post.id)).likedAt).toBeGreaterThan(NOW)
     expect(t.attempts.map(({ itemId, exerciseType, correct, answer }) => ({ itemId, exerciseType, correct, answer }))).toEqual([
       { itemId: 'feed-pilot-01#q1', exerciseType: 'video-feed-listening', correct: true, answer: 'To the door' },
       { itemId: 'feed-pilot-01#q2', exerciseType: 'video-feed-listening', correct: true, answer: 'The chair' },
     ])
-    // Still liked after Today re-renders, and after a reload.
+    // Still liked after the screen re-renders, and after a reload.
     await t.show()
     expect(text(t.card()!.querySelector('.video-post-notice')!)).toBe('Liked!')
     const reloaded = await mount(t)
@@ -178,7 +170,7 @@ describe('Today’s Video card (#161)', () => {
     expect(liked.card()!.querySelector('.video-watch')).not.toBeNull()
   })
 
-  it('stops playback when the learner leaves Today mid-post, keeping the reservation', async () => {
+  it('stops playback when the learner leaves the screen mid-post, keeping the reservation', async () => {
     const t = await mount()
     await t.watch()
     const video = t.card()!.querySelector('video')!
@@ -196,7 +188,7 @@ describe('Today’s Video card (#161)', () => {
     expect(t.card()!.querySelector('.video-watch')).not.toBeNull()
   })
 
-  it('leaves a post being watched alone when Today re-renders', async () => {
+  it('leaves a post being watched alone when the screen re-renders', async () => {
     const t = await mount()
     await t.watch()
     const video = t.card()!.querySelector('video')!
@@ -215,7 +207,6 @@ describe('Today’s Video card (#161)', () => {
     const t = await mount(storage)
     expect(t.card()!.querySelector('.video-watch')).toBeNull()
     expect([...t.card()!.querySelectorAll('.today-post-caption p')].map(text)).toEqual(['You’re all caught up', '2 liked videos'])
-    expect(t.card()!.querySelector('a[href="#/videos"]')).not.toBeNull()
 
     const cooling = memoryRepo()
     await likePost(cooling.repo, post.id, NOW - DAY)
@@ -227,7 +218,7 @@ describe('Today’s Video card (#161)', () => {
     expect([...empty.card()!.querySelectorAll('.today-post-caption p')].map(text)).toEqual(['You’re all caught up', '0 liked videos'])
   })
 
-  it('shows the unavailable state offline when the day’s video isn’t downloaded, with the rest of Today unaffected', async () => {
+  it('shows the unavailable state offline when the day’s video isn’t downloaded, with the rest of the screen unaffected', async () => {
     vi.stubGlobal('navigator', { ...navigator, onLine: false })
     const resolveUrl = vi.fn(async (_url: string): Promise<string | null> => null)
     const t = await mount(memoryRepo(), { playerOptions: { resolveUrl, cacheVideo: async () => true } })
@@ -236,27 +227,21 @@ describe('Today’s Video card (#161)', () => {
     expect(text(t.card()!)).toContain('This video hasn’t been downloaded. Connect to watch it, then it will be available offline.')
     // Not an answered post: it can be retried.
     expect(await readPostState(t.repo, post.id)).toEqual({ availableAt: 0 })
-    expect([...t.root.querySelectorAll('h2')].map((h) => h.textContent)).toContain('Speed drill')
+    expect([...t.root.querySelectorAll('h2')].map((h) => h.textContent)).toContain('Liked videos')
     resolveUrl.mockImplementation(async (url) => url)
     t.button('Retry video')!.click()
     await settle()
     expect(t.card()!.querySelector('video[src]')).not.toBeNull()
   })
 
-  it('says so when the videos can’t load, and the rest of Today still shows', async () => {
+  it('says so when the videos can’t load', async () => {
     const t = await mount(memoryRepo(), { loadFeed: async () => { throw new Error('offline') } })
     expect(text(t.card()!.querySelector('.today-post-caption')!)).toBe('Today’s video is unavailable right now.')
-    expect([...t.root.querySelectorAll('h2')].map((h) => h.textContent)).toEqual([
-      'Today’s goal', 'Learn', 'Video', 'Reviews', 'Speed drill', '5-day plan',
-    ])
   })
 
-  it('doesn’t hold up the rest of Today while the videos are still loading', async () => {
+  it('shows a loading state while the videos are still loading', async () => {
     let arrive: (value: VideoFeed) => void = () => {}
     const t = await mount(memoryRepo(), { loadFeed: () => new Promise<VideoFeed>((resolve) => (arrive = resolve)) })
-    expect([...t.root.querySelectorAll('h2')].map((h) => h.textContent)).toEqual([
-      'Today’s goal', 'Learn', 'Video', 'Reviews', 'Speed drill', '5-day plan',
-    ])
     expect(text(t.card()!.querySelector('.today-post-caption')!)).toBe('Loading today’s video…')
     arrive(feed)
     await settle()

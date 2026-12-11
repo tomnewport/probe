@@ -87,52 +87,34 @@ describe('planToday', () => {
     expect(planToday(content, progress, 0, NOON).nextLesson).toBeNull()
   })
 
-  it('counts a lesson toward a lessons goal only if it was completed today (local time)', () => {
-    // NOON is a listening day; the day after is a lessons day.
-    const at = (completedAt: number) =>
-      planToday(content, [{ id: 'b.1', status: 'completed', completedAt }], 0, NOON + DAY).goal
-    expect(at(startOfDay(NOON + DAY))).toMatchObject({ main: { kind: 'lessons' }, mainDone: 1 })
-    expect(at(NOON + DAY - HOUR)).toMatchObject({ mainDone: 1 })
-    expect(at(endOfDay(NOON + DAY))).toMatchObject({ mainDone: 0 })
-    expect(planToday(content, [{ id: 'a.1', status: 'started' }], 0, NOON + DAY).goal.mainDone).toBe(0)
+  it('counts a lesson toward today’s session only if it was completed today (local time)', () => {
+    const drills = [{ id: 'listening', title: 'Listening drill' }]
+    // With one lesson done today the session is level: lesson, then a drill, so a drill is next.
+    const first = (completedAt: number) =>
+      planToday(content, [{ id: 'b.1', status: 'completed', completedAt }], 0, NOON, { drills }).session.steps[0].kind
+    expect(first(startOfDay(NOON))).toBe('speed')
+    expect(first(NOON - HOUR)).toBe('speed')
+    expect(first(endOfDay(NOON))).toBe('lesson')
+    expect(first(startOfDay(NOON) - 1)).toBe('lesson')
   })
 
-  it('treats due reviews as cleared only when none are due', () => {
-    expect(planToday(content, [], 0, NOON)).toMatchObject({ reviewsDue: 0, goal: { reviewsCleared: true } })
-    expect(planToday(content, [], 3, NOON)).toMatchObject({ reviewsDue: 3, goal: { reviewsCleared: false } })
+  it('warms up with the reviews due, then plays the lessons left in course order', () => {
+    const plan = planToday(content, [{ id: 'a.1', status: 'completed', completedAt: 1 }], 3, NOON)
+    expect(plan.reviewsDue).toBe(3)
+    expect(plan.session.steps.map((s) => [s.kind, s.title])).toEqual([
+      ['reviews', 'Reviews'],
+      ['lesson', 'A two'],
+      ['lesson', 'B one'],
+    ])
+    expect(plan.session.steps[1]).toMatchObject({ detail: 'Lesson · A', href: '#/syllabus/a.2' })
   })
 
-  it('sizes the goal to the daily minutes, plus one for clearing reviews', () => {
-    const lessonsDay = NOON + DAY
-    expect(planToday(content, [], 2, lessonsDay).goal).toMatchObject({
-      main: { kind: 'lessons', target: 3 },
-      mainDone: 0,
-      done: 0,
-      total: 4,
-    })
-    // 60 minutes would be 15 lessons, capped at the 3 in the course.
-    expect(planToday(content, [], 0, lessonsDay, { dailyMinutes: 60 }).goal).toMatchObject({
-      main: { kind: 'lessons', target: 3 },
-      done: 1,
-      total: 4,
-    })
-    expect(planToday(content, [], 0, NOON, { dailyMinutes: 45, listeningAnswersToday: 999 }).goal).toMatchObject({
-      main: { kind: 'listening', target: 15 },
-      mainDone: 15,
-      done: 16,
-      total: 16,
-    })
-  })
-
-  it('shows tomorrow’s alternative goal, counting what is done today', () => {
-    expect(planToday(content, [], 0, NOON).goal.tomorrow).toEqual({ kind: 'lessons', target: 3 })
-    // Today is a lessons day; tomorrow is a listening day.
-    expect(planToday(content, [], 0, NOON + DAY).goal.tomorrow).toEqual({ kind: 'listening', target: 10 })
-    // A lesson done today brings track A close enough to finish on the next lessons day.
-    const doneToday = [{ id: 'a.1', status: 'completed' as const, completedAt: NOON - HOUR }]
-    expect(planToday(content, doneToday, 0, NOON).goal).toMatchObject({
-      main: { kind: 'listening' },
-      tomorrow: { kind: 'module', target: 1, track: { id: 'a', title: 'A' } },
+  it('measures the day in minutes against the daily minutes setting', () => {
+    expect(planToday(content, [], 0, NOON).session).toMatchObject({ minutesDone: 0, minutesTarget: 30, reached: false })
+    expect(planToday(content, [], 0, NOON, { dailyMinutes: 15, minutesToday: 16 }).session).toMatchObject({
+      minutesDone: 16,
+      minutesTarget: 15,
+      reached: true,
     })
   })
 })

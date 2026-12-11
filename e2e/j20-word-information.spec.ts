@@ -5,7 +5,6 @@ test('J20: learns about a new theatre term, then reopens its card in reviews off
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
-  await page.getByRole('button', { name: 'Got it', exact: true }).click()
   await page.goto('./#/syllabus/ankommen.dispo.vocab')
 
   const main = page.getByRole('main')
