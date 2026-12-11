@@ -38,6 +38,8 @@ export interface ReportContext {
   route: string
   /** The lesson being played, if one was. */
   lessonId?: string
+  /** The current authored exercise. Answers typed by the learner are not collected. */
+  question?: { id: string; prompt?: string }
   appVersion: string
   browser: string
   /** Viewport, e.g. `390×844`. */
@@ -109,6 +111,10 @@ function reportBody(input: ReportInput, text: string, packed?: string): string {
     `- Screen: ${code(shorten(context.route, 160))}`,
   ]
   if (context.lessonId) lines.push(`- Lesson: ${code(shorten(context.lessonId, 120))}`)
+  if (context.question) {
+    lines.push(`- Question: ${code(shorten(context.question.id, 120))}`)
+    if (context.question.prompt) lines.push(`- Prompt: ${code(shorten(oneLine(context.question.prompt), 180))}`)
+  }
   if (element) {
     lines.push('', '### Selected element', `- Text: ${element.text ? code(shorten(element.text, 120)) : '(none)'}`)
   }

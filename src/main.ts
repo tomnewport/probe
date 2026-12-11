@@ -309,10 +309,15 @@ mountReport({
   },
   getContext: () => {
     const hash = location.hash || '#/'
-    const lessonId = isLessonActive() && parseHash(hash) === 'syllabus' ? nestedPath(hash)[0] : undefined
+    const active = isLessonActive()
+    const screen = parseHash(hash)
+    const lessonId = active && screen === 'syllabus' ? nestedPath(hash)[0] : undefined
+    const card = active ? document.querySelector<HTMLElement>(`[data-screen="${screen}"]:not([hidden]) [data-report-card-id]`) : null
+    const question = card?.dataset.reportCardId ? { id: card.dataset.reportCardId, prompt: card.dataset.reportPrompt } : undefined
     return {
       route: hash,
       lessonId,
+      question,
       appVersion: __APP_VERSION__,
       browser: navigator.userAgent,
       viewport: `${innerWidth}×${innerHeight}`,

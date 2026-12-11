@@ -227,6 +227,8 @@ export interface ConversationOptions {
    * reviewed without it.
    */
   checkGrammar?: GrammarChecker | null
+  /** False when the enclosing review session owns the progress bar. */
+  reportProgress?: boolean
   /** Called once per prompt, when the learner grades their reply. */
   onAnswer?: (answer: ConversationAnswer) => void
   /** Called once, after the last prompt (one without authored replies) is graded. */
@@ -332,13 +334,17 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     return 1 + Math.max(0, ...(node.replies ?? []).map((r) => depth(byId.get(r.next)!, next)))
   }
   /** The header's count: replies so far out of those so far plus the most still to come. */
-  const reportProgress = (node: ConversationNode) => setLessonProgress({ done: graded_, total: graded_ + depth(node) })
+  const reportProgress = (node: ConversationNode) => {
+    if (opts.reportProgress !== false) setLessonProgress({ done: graded_, total: graded_ + depth(node) })
+  }
   ask(start)
   return conversation
 
   function ask(node: ConversationNode) {
     if (node.scene && opts.playScene) {
       root.dataset.phase = 'scene'
+      delete root.dataset.reportCardId
+      delete root.dataset.reportPrompt
       card.replaceChildren()
       void opts.playScene(node.scene, card).then(() => askNow(node))
       return
@@ -352,6 +358,8 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     conversation.path.push(node.id)
     root.dataset.phase = 'reply'
     root.dataset.nodeId = node.id
+    root.dataset.reportCardId = node.id
+    root.dataset.reportPrompt = node.prompt
 
     const speaker = document.createElement('p')
     speaker.className = 'conversation-speaker'
@@ -421,9 +429,9 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     // edition…"), or, without one, just who to answer.
     label.className = 'conversation-task'
     label.textContent = node.task ?? `Reply to ${speakerName(speaker.textContent ?? node.speaker)} in German`
-    const input = document.createElement('input')
+    const input = document.createElement('textarea')
     input.id = fieldId
-    input.type = 'text'
+    input.rows = 3
     input.lang = 'de'
     input.autocomplete = 'off'
     input.setAttribute('autocorrect', 'off')
@@ -436,6 +444,11 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
     send.type = 'submit'
     send.className = 'conversation-send'
     send.textContent = 'Send'
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return
+      event.preventDefault()
+      if (!event.repeat) form.requestSubmit()
+    })
     form.append(label, input, send)
     // The last recording, kept until the reply is sent: with the text it was turned into (and
     // the learner checked), or on its own when it couldn't be.
@@ -486,9 +499,9 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
           status.textContent = "Can't use the microphone. Type your reply instead."
           return
         }
-        // A typed reply was sent while the microphone was starting: release it at once.
-        if (answered) {
-          void recorder.stop()
+        // A reply was sent or the card was left while the microphone was starting.
+        if (answered || !root.isConnected) {
+          void recorder.stop().catch(() => undefined)
           if (listening) transcriber!.abort()
           return
         }
@@ -666,7 +679,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
       done.className = 'flashcards-done'
       done.tabIndex = -1
       done.textContent = 'Conversation complete.'
-      setLessonProgress({ done: graded_, total: graded_ })
+      if (opts.reportProgress !== false) setLessonProgress({ done: graded_, total: graded_ })
       card.append(done)
       done.focus()
       opts.onComplete?.()

@@ -321,7 +321,7 @@ describe('playLesson', () => {
     const asked: string[] = []
     while (root.querySelector('.conversation-reply')) {
       asked.push(root.querySelector('.conversation-prompt')!.textContent!)
-      root.querySelector<HTMLInputElement>('.conversation-reply input')!.value = 'Ja'
+      root.querySelector<HTMLTextAreaElement>('.conversation-reply textarea')!.value = 'Ja'
       root.querySelector<HTMLFormElement>('.conversation-reply')!.requestSubmit()
       buttonNamed('Understood').click()
       root.querySelector<HTMLButtonElement>('.conversation-branch')?.click()

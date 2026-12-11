@@ -67,15 +67,23 @@ describe('on-screen keyboard', () => {
     expect(key('Shift').getAttribute('aria-pressed')).toBe('false')
   })
 
-  it('has no Enter or layout key, and types nothing into a read-only field', () => {
+  it('has no Enter key, and types nothing into a read-only field', () => {
     const { input, keyboard, key } = setup()
     const names = [...keyboard.root.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') ?? b.textContent)
     expect(names).not.toContain('Enter')
-    expect(names.some((n) => /layout/.test(n ?? ''))).toBe(false)
-    expect(keyboard.root.querySelectorAll('.osk-row:last-child button')).toHaveLength(3)
     input.readOnly = true
     key('a').click()
     expect(input.value).toBe('')
+  })
+
+  it('switches to numbers and punctuation and back to German letters', () => {
+    const { input, key } = setup()
+    key('Numbers and punctuation').click()
+    for (const char of "214-'?") key(char).click()
+    expect(input.value).toBe("214-'?")
+    key('Letters').click()
+    key('ö').click()
+    expect(input.value).toBe("214-'?ö")
   })
 
   it('keeps focus in the field when a key is pressed', () => {

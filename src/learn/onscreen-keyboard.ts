@@ -2,9 +2,9 @@
  * Probe's optional on-screen keyboard for typed answers on phones. When selected, it replaces
  * the device keyboard (the field gets `inputmode="none"`). Its layout follows
  * the answer's language: English QWERTY, or German QWERTZ with ä, ö, ü and ß in their usual
- * places. There is no Enter key (an answer is accepted as it is typed, and a stray Enter would
- * commit a half-typed one) and no layout switch (the app knows the language). On devices with a mouse or trackpad as the main
- * pointer it isn't shown, and the physical keyboard is used.
+ * places. The 123 key switches to digits and punctuation. There is no Enter key, since
+ * a stray Enter would commit a half-typed answer. On devices with a mouse or trackpad as
+ * the main pointer the physical keyboard is used.
  *
  * Keys keep focus (and the caret) in the field: they insert at the caret with `setRangeText` and
  * fire the same `input` event typing does, so grading works as with any keyboard. ⇧ capitalises
@@ -20,6 +20,8 @@ const LETTERS: Record<KeyboardLayout, readonly string[]> = {
   en: ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'],
   de: ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß'],
 }
+const SYMBOLS = ['1234567890', '!?"\'“”„:;', '()/–-+&']
+type KeyboardField = HTMLInputElement | HTMLTextAreaElement
 
 /** The German letters, which can be marked as still needed for the model answer. */
 export const GERMAN_LETTERS = ['ä', 'ö', 'ü', 'ß'] as const
@@ -32,7 +34,7 @@ export interface OnScreenKeyboard {
   markNeeded(needed: ReadonlySet<string>): void
 }
 
-function syncInputMode(input: HTMLInputElement): void {
+function syncInputMode(input: KeyboardField): void {
   const doc = input.ownerDocument
   const useProbeKeyboard = doc.documentElement.dataset.practiceKeyboard === 'probe'
     && doc.defaultView?.matchMedia?.('(pointer: coarse)').matches
@@ -42,7 +44,7 @@ function syncInputMode(input: HTMLInputElement): void {
 
 /** Update existing fields when the keyboard preference or main pointer changes. */
 export function syncPracticeKeyboard(doc: Document): void {
-  doc.querySelectorAll<HTMLInputElement>('[data-probe-keyboard-input]').forEach(syncInputMode)
+  doc.querySelectorAll<KeyboardField>('[data-probe-keyboard-input]').forEach(syncInputMode)
 }
 
 /** A push-to-talk key: held down, it records; let go, it stops (and the caller sends it). */
@@ -60,7 +62,7 @@ const MIC_ICON =
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>'
 
 export function createOnScreenKeyboard(
-  input: HTMLInputElement,
+  input: KeyboardField,
   initial: KeyboardLayout,
   opts: { talk?: TalkKey } = {},
 ): OnScreenKeyboard {
@@ -69,6 +71,7 @@ export function createOnScreenKeyboard(
   syncInputMode(input)
   let layout = initial
   let shift = false
+  let symbols = false
   let needed: ReadonlySet<string> = new Set()
   let pressedAt = 0
 
@@ -197,10 +200,10 @@ export function createOnScreenKeyboard(
   const render = () => {
     root.dataset.layout = layout
     root.replaceChildren()
-    const rows = LETTERS[layout].map((letters, i) => {
+    const rows = (symbols ? SYMBOLS : LETTERS[layout]).map((letters, i) => {
       const row = doc.createElement('div')
       row.className = 'osk-row'
-      if (i === 2) {
+      if (i === 2 && !symbols) {
         const shiftKey = button('osk-key osk-wide osk-shift', '⇧', 'Shift')
         shiftKey.setAttribute('aria-pressed', String(shift))
         shiftKey.addEventListener('click', () => {
@@ -240,13 +243,21 @@ export function createOnScreenKeyboard(
     })
     const bottom = doc.createElement('div')
     bottom.className = 'osk-row'
+    const layer = button('osk-key osk-wide osk-layer', symbols ? 'ABC' : '123', symbols ? 'Letters' : 'Numbers and punctuation')
+    layer.addEventListener('click', () => {
+      const hadFocus = doc.activeElement === layer
+      shift = false
+      symbols = !symbols
+      render()
+      if (hadFocus) root.querySelector<HTMLButtonElement>('.osk-layer')?.focus()
+    })
     const comma = button('osk-key', ',')
     comma.addEventListener('click', () => insert(','))
     const space = button('osk-key osk-space', 'space', 'Space')
     space.addEventListener('click', () => insert(' '))
     const stop = button('osk-key', '.')
     stop.addEventListener('click', () => insert('.'))
-    bottom.append(comma, space, stop)
+    bottom.append(layer, comma, space, stop)
     root.append(...rows, bottom)
     if (opts.talk) {
       const talkRow = doc.createElement('div')

@@ -17,6 +17,9 @@ test('J17 #169: a conversation reply gets grammar feedback offline, apart from t
   await expect(reply).not.toHaveAttribute('inputmode', 'none')
   await expect(main.getByRole('group', { name: 'Keyboard' })).toBeHidden()
   await expect(main.getByRole('button', { name: 'Record', exact: true })).toBeVisible()
+  await reply.fill('Ich habe das Foto auf meinem Handy und kann Ihnen auch eine Kopie schicken. '.repeat(5))
+  const wraps = await reply.evaluate((field) => field.scrollWidth <= field.clientWidth && field.scrollHeight > field.clientHeight)
+  expect(wraps).toBe(true)
 
   // The check runs on the device: no connection needed.
   await context.setOffline(true)

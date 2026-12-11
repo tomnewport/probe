@@ -15,7 +15,7 @@ import type { ScreenId } from '../shell/routes'
 import { loadTodayPlan } from '../today/plan'
 import { logSessionStep } from '../today/session'
 import { sessionNext } from '../today/session-view'
-import { startReviewSession, type ReviewRepository, type ReviewSession } from './session'
+import { startReviewSession, type ReviewRepository, type ReviewSession, type ReviewSessionProgress } from './session'
 import { createGrammarChecker } from '../learn/grammar-check'
 
 export type ReviewsScreenRepository = ReviewRepository &
@@ -57,14 +57,14 @@ const todayHash = '#/'
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 /**
- * Mounts the Reviews screen. Each time it is shown it starts a session of the cards due now
- * (at most the cap, most overdue first). Leaving the screen ends the session; every answer
- * given is already saved.
+ * Mounts the Reviews screen. A fresh session starts from the cards due now. Leaving and
+ * returning in the same page resumes the queue and keeps the original progress total.
  */
 export function mountReviews({ root, content, repo, base, playPrompt, recorder, transcriber, speechNotice, cast, cap, now = Date.now }: ReviewsOptions): Reviews {
   const doc = root.ownerDocument
   let token = 0
   let session: ReviewSession | null = null
+  let paused: ReviewSessionProgress | undefined
   let prompts: PlayPrompt | undefined
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) => {
@@ -78,9 +78,7 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
     a.href = todayHash
     return a
   }
-  const endSession = () => {
-    session?.dispose()
-    session = null
+  const stopMedia = () => {
     prompts?.stop?.()
     // A conversation reply may be recording: release the microphone, as the lesson player does.
     void recorder?.stop().catch(() => undefined)
@@ -110,23 +108,37 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
 
   async function render(focus: boolean): Promise<void> {
     const mine = ++token
-    endSession()
+    session?.dispose()
+    session = null
+    stopMedia()
     try {
       const [bundle, learner] = await Promise.all([content, repo])
       if (mine !== token) return
       prompts = playPrompt ?? (base !== undefined ? createPromptPlayer({ clips: bundle.audio, base }) : undefined)
       const speakers = await cast?.catch(() => undefined)
       if (mine !== token) return
+      if (paused?.queue.complete) {
+        const progress = paused
+        await progress.writes
+        if (mine !== token) return
+        paused = undefined
+        setSessionHeading({ title: 'Reviews' })
+        setLessonEnded()
+        await summaryView(progress.cards.length, bundle, learner, mine)
+        return
+      }
       const intro = el('p', undefined, 'reviews-intro')
       const board = el('div', undefined, 'reviews-session')
       // On screen before the first card renders, so the card's field can take focus.
       root.replaceChildren(intro, board)
+      setSessionHeading({ title: 'Reviews' })
       const started = await startReviewSession({
         root: board,
         content: bundle,
         repo: learner,
         conversation: { cast: speakers, playPrompt: prompts, recorder, transcriber, speechNotice, checkGrammar: createGrammarChecker({ vocab: bundle.vocab }) },
         cap,
+        resume: paused,
         now,
         onComplete: ({ reviewed }) => {
           if (mine !== token) return
@@ -142,12 +154,12 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
         started.dispose()
         return
       }
+      paused = undefined
       if (started.cards.length === 0) {
         root.replaceChildren(el('p', 'No reviews due.'), todayLink())
         return
       }
       session = started
-      setSessionHeading({ title: 'Reviews' })
       setLessonActive(true)
       intro.textContent = `${plural(started.cards.length, 'card', 'cards')} to review.`
       // The first card takes focus as it renders. On arrival the screen's heading comes first,
@@ -166,9 +178,12 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
       const initial = !started
       started = true
       if (screen === SCREEN) return render(!initial)
-      // Leaving the screen ends the session; every answer given is already saved.
       token++
-      if (session) endSession()
+      if (session) {
+        paused = session.pause()
+        session = null
+        stopMedia()
+      }
       return Promise.resolve()
     },
   }

@@ -254,6 +254,8 @@ export interface FlashcardLessonOptions {
   items?: readonly VocabItem[]
   /** Cards to ask instead of building them from `items`, in this order (e.g. the reviews due). */
   cards?: readonly SessionCard[]
+  /** Queue to resume, with `cards` still supplying the original progress total. */
+  queue?: FlashcardQueue<SessionCard>
   /** Shown once every card has been answered correctly. */
   doneText?: string
   /** Speaker names, prompt audio and recording for conversation cards. */
@@ -296,6 +298,8 @@ export interface FlashcardLesson {
   queue: FlashcardQueue<SessionCard>
   /** Closes any open word-part tooltip when leaving the session. */
   dispose(): void
+  /** Applies a grade already shown to the learner before saving the queue for resumption. */
+  pause(): void
 }
 
 /**
@@ -304,19 +308,17 @@ export interface FlashcardLesson {
  * A missed typed card returns later in the session.
  */
 export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLessonOptions): FlashcardLesson {
-  const queue = new FlashcardQueue<SessionCard>(
-    opts.cards ??
-      buildLessonCards(opts.items ?? [], opts.isSeen ?? (() => false), {
-        distractors: opts.distractors,
-        random: opts.random,
-      }),
-  )
+  const cards = opts.cards ?? buildLessonCards(opts.items ?? [], opts.isSeen ?? (() => false), {
+    distractors: opts.distractors,
+    random: opts.random,
+  })
+  const queue = opts.queue ?? new FlashcardQueue<SessionCard>(cards)
   const playAudio: PlayAudio = opts.playAudio ?? (({ text }) => speakGerman(text))
   // Progress is counted in words (or, when the cards aren't all vocabulary, items): a word is
   // done once none of its cards are left. Counting cards (two or three a word) read as a much
   // longer lesson than it is.
-  const allItems = new Set(queue.remaining.map((c) => c.itemId))
-  const allVocab = queue.remaining.every((c) => c.kind === 'typed' || c.kind === 'intro')
+  const allItems = new Set(cards.map((c) => c.itemId))
+  const allVocab = cards.every((c) => c.kind === 'typed' || c.kind === 'intro')
   const progressText = () => {
     const done = allItems.size - new Set(queue.remaining.map((c) => c.itemId)).size
     const total = allItems.size
@@ -383,6 +385,8 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     progress.textContent = progressText()
     reportProgress()
     if (!current) {
+      delete card.dataset.reportCardId
+      delete card.dataset.reportPrompt
       root.dataset.complete = 'true'
       const done = document.createElement('p')
       done.className = 'flashcards-done'
@@ -398,6 +402,8 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
 
     card.replaceChildren()
     card.dataset.kind = current.kind
+    card.dataset.reportCardId = current.id
+    card.dataset.reportPrompt = current.kind === 'conversation' ? current.node.prompt : current.prompt
     opts.onCard?.(current)
     // The card's line ("New word", "German → English") also names the question in the session
     // header, once the card is built.
@@ -485,6 +491,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
       nodes: [{ ...current.node, replies: undefined }],
       startId: current.node.id,
       ...opts.conversation,
+      reportProgress: false,
       now: opts.now,
       onAnswer: (a) => {
         answer = a
@@ -613,5 +620,12 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
   }
 
   show()
-  return { root, queue, dispose: clearReveal }
+  return {
+    root, queue, dispose: clearReveal,
+    pause() {
+      clearReveal()
+      if (pendingGrade !== undefined) queue.answer(pendingGrade)
+      pendingGrade = undefined
+    },
+  }
 }

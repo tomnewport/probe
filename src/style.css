@@ -135,6 +135,7 @@ h2:focus,
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+textarea:focus-visible,
 select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 h1, h2, h3 { font-family: var(--font-serif); color: var(--wine); }
 a { color: var(--wine); }
@@ -806,14 +807,27 @@ body.in-session .flashcards-direction {
 .conversation-line-english { margin: 0; color: var(--muted); font-style: italic; }
 .conversation-reply { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; }
 .conversation-reply .conversation-task { flex-basis: 100%; font-weight: 700; font-size: 1.0625rem; }
-.conversation-reply input { flex: 1 1 12rem; min-width: 0; min-height: 48px; padding: 0 0.75rem; font: inherit; font-weight: 700; }
+.conversation-reply textarea {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--wine);
+  border-radius: 0.625rem;
+  background: var(--card);
+  color: var(--ink);
+  caret-color: var(--wine);
+  font: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
 .conversation-send { min-height: 48px; }
 /* Speaking instead is a quiet text button under the field, like "I don't know". */
 .conversation-record { align-self: flex-start; min-height: 44px; padding: 0 0.25rem; margin-left: -0.25rem; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.2em; }
 .conversation-record[aria-pressed="true"] { color: var(--red); font-weight: 700; }
 .conversation-record-status { margin: 0; min-height: 1.5em; }
 .conversation-yours p, .conversation-translation { margin: 0; }
-.conversation-your-text { font-weight: 600; }
+.conversation-your-text { font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
 .conversation-translation { color: var(--muted); }
 .conversation-models { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
 /* Conversation bubbles: their line on soft at the left, your reply on the blue tint at the right, model answers with a gold left rule. */

@@ -72,6 +72,13 @@ describe('buildReport', () => {
     expect(decode(body).element).toEqual(element)
   })
 
+  it('keeps the question ID and authored prompt readable in a review report', () => {
+    const question = { id: 'vocab.schluessel:en-de', prompt: 'key' }
+    const report = buildReport(input({ context: { ...context, route: '#/reviews', lessonId: undefined, question } }))
+    expect(report.prefilledBody).toContain('- Question: `vocab.schluessel:en-de`\n- Prompt: `key`')
+    expect(decode(report.body).context.question).toEqual(question)
+  })
+
   it('compresses repeated debug details and preserves multiline logs, Unicode and backticks', () => {
     const state = { online: true }
     const entries = [...logs(50, 200), { at: 0, level: 'log' as const, message: '```oops\nä – 界' }]
