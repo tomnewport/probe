@@ -49,3 +49,47 @@ export function setLessonProgress(value: LessonProgress | null): void {
 export function onLessonProgressChange(listener: (progress: LessonProgress | null) => void): void {
   progressChanges.addEventListener('change', () => listener(progress))
 }
+
+/**
+ * Whether a text field inside `root` has focus and takes typing. Screens that would otherwise
+ * move focus to their heading leave it there, so the phone keyboard opens with the question
+ * instead of after a tap, and the page isn't laid out twice.
+ */
+export function typingIn(root: HTMLElement): boolean {
+  const active = root.ownerDocument.activeElement
+  return (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement) && root.contains(active) && !active.readOnly
+}
+
+/** What the session header names: the activity, and a line under it. */
+export interface SessionHeading {
+  /** The activity, e.g. a lesson's title, "Reviews" or a drill's name. */
+  title: string
+  /** Its kind or place, e.g. the lesson's track or "Speed drill". */
+  subtitle?: string
+}
+
+const headingChanges = new EventTarget()
+let heading: SessionHeading | null = null
+let questionLine: string | null = null
+
+/** The header's title and subtitle: the question's own line (e.g. "German → English") if it has one. */
+export const sessionHeading = (): SessionHeading | null =>
+  heading && { title: heading.title, subtitle: questionLine ?? heading.subtitle }
+
+/** Screens name the activity under way as it starts. */
+export function setSessionHeading(value: SessionHeading | null): void {
+  heading = value
+  questionLine = null
+  headingChanges.dispatchEvent(new Event('change'))
+}
+
+/** Players set what the current question asks for ("New word", "German → English"), or null. */
+export function setQuestionLine(value: string | null): void {
+  if (value === questionLine) return
+  questionLine = value
+  headingChanges.dispatchEvent(new Event('change'))
+}
+
+export function onSessionHeadingChange(listener: () => void): void {
+  headingChanges.addEventListener('change', listener)
+}

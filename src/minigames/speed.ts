@@ -1,7 +1,7 @@
 import type { CastEntry } from '../content/characters'
 import type { ContentBundle } from '../content/schema'
 import { SPEED_DRILLS, type SpeedDrill, type SpeedDrillContext, type SpeedDrillSession } from '../speed/drills'
-import { setLessonActive } from '../shell/lesson'
+import { setLessonActive, setSessionHeading } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
 import { movedHash, nestedPath, parseHash, type ScreenId } from '../shell/routes'
 import { pageTitle } from '../shell/shell'
@@ -157,6 +157,7 @@ export function mountSpeed({
 
   const drillView = (drill: SpeedDrill, bundle: ContentBundle) => {
     const h2 = el('h2', drill.title)
+    setSessionHeading({ title: drill.title, subtitle: 'Speed drill' })
     h2.tabIndex = -1
     const area = el('div', undefined, 'minigame speed-drill')
     root.replaceChildren(link(speedHash, 'All drills', 'minigame-up'), h2, area)
@@ -218,6 +219,7 @@ export function mountSpeed({
 
   const gameView = (game: Minigame, bundle: ContentBundle) => {
     const h2 = el('h2', game.title)
+    setSessionHeading({ title: game.title, subtitle: 'Bonus game' })
     h2.tabIndex = -1
     const area = el('div', undefined, 'minigame')
     root.replaceChildren(link(speedHash, 'All games', 'minigame-up'), h2, area)

@@ -1,7 +1,7 @@
 import type { ContentBundle, LessonType } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
 import { lessonFlow, playLesson, type LessonContent, type LessonRepository, type LessonServices, type LessonSession } from '../learn/lesson-player'
-import { setLessonActive, setLessonProgress } from '../shell/lesson'
+import { setLessonActive, setLessonProgress, setSessionHeading, typingIn } from '../shell/lesson'
 import type { NavWindow } from '../shell/navigation'
 import { pageTitle } from '../shell/shell'
 import { nestedPath, parseHash, type ScreenId } from '../shell/routes'
@@ -174,18 +174,15 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
     const arrow = el('span', '‹')
     arrow.setAttribute('aria-hidden', 'true')
     back.prepend(arrow)
-    // Shown in place of the track link while the lesson is part of a session (see session-bar.ts).
-    const kind = el('span', 'Lesson ·', 'syllabus-lesson-kind')
-    kind.setAttribute('aria-hidden', 'true')
     header.append(
       back,
-      kind,
       h2,
       el('p', `Lesson ${position} of ${t.lessons.length} · ${typeLabel[lesson.type]} · ${items} ${items === 1 ? 'item' : 'items'}`),
     )
     const exercises = el('div', undefined, 'lesson-exercises')
     // No count until the lesson's player reports one (not while its scene plays).
     setLessonProgress(null)
+    setSessionHeading({ title: lesson.title, subtitle: t.track.title })
     root.replaceChildren(header, exercises)
     setTitle(lesson.title)
     const current = playLesson({
@@ -243,6 +240,8 @@ export function mountSyllabus({ root, win, content, repo, lessons = {} }: Syllab
     setLessonActive(inLesson)
     if (focusPending) {
       focusPending = false
+      // A card that asks for typing keeps focus on its field (see typingIn).
+      if (typingIn(root)) return
       const h = target ?? root.closest('section')?.querySelector<HTMLElement>('h1')
       if (h) {
         h.tabIndex = -1

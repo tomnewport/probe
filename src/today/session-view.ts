@@ -57,7 +57,7 @@ export function sessionView(doc: Document, plan: SessionPlan, { level = 2, full 
   const pct = `${Math.round(share * 100)}%`
   meter.style.background = `conic-gradient(var(--wine) 0 ${pct}, var(--track) ${pct} 100%)`
   const figure = el('div', undefined, 'session-ring-inner')
-  figure.append(el('b', String(plan.done)), el('span', `of ${plan.target}`))
+  figure.append(el('b', `${plan.done} of ${plan.target}`))
   meter.append(figure)
 
   const minutes = el('p', countText(plan), 'session-minutes')

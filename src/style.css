@@ -3,6 +3,8 @@
   font-family: var(--font-sans);
   line-height: 1.5;
   --tab-bar-height: 4rem;
+  /* How much of the layout the on-screen keyboard covers (set by keyboard-inset.ts). */
+  --keyboard-inset: 0px;
   --rail-width: 6rem;
   --font-serif: Charter, 'Bitstream Charter', 'Iowan Old Style', 'Sitka Text', Cambria, Georgia, serif;
   --font-sans: system-ui, sans-serif;
@@ -220,6 +222,10 @@ progress::-moz-progress-bar { background: var(--wine); border-radius: 999px; }
 .session-exit svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .session-exit:hover { background: var(--soft); }
 .session-bar { display: contents; }
+.session-heading { flex: 1 1 0; min-width: 0; }
+.session-title, .session-subtitle { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.session-title { font-weight: 700; line-height: 1.25; }
+.session-subtitle { color: var(--muted); font-size: 0.8125rem; line-height: 1.25; }
 .session-progress-count { margin: 0; color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .session-progress { order: 2; flex: 1 0 100%; height: 0.375rem; }
 .session-progress-segments { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.1875rem; }
@@ -230,25 +236,10 @@ progress::-moz-progress-bar { background: var(--wine); border-radius: 999px; }
 .session-progress-fill { display: block; height: 100%; background: var(--wine); }
 /* The header's count replaces each player's own ("Phrase 3 of 10") while in a session. */
 body.in-session .activity-progress { display: none; }
-/* One title and one count: the screen's heading shrinks to a quiet line like a lesson's, and
-   the Reviews screen's own count ("14 cards to review.") gives way to the header's. */
-body.in-session [data-screen='reviews'] > h1 {
-  margin: 0.75rem 0 0.25rem;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--muted);
-}
+/* One title and one count: the Reviews screen's own count gives way to the header's. */
 body.in-session .reviews-intro { display: none; }
-/* A drill or game: its name is the one title, as a quiet line; ✕ replaces "All drills". */
+/* ✕ replaces a drill's "All drills" link. */
 body.in-session [data-screen='speed'] .minigame-up { display: none; }
-body.in-session [data-screen='speed'] #speed > h2 {
-  margin: 0.75rem 0 0.25rem;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--muted);
-}
 body.in-session .brand { display: none; }
 body.in-session .tabs { display: none; }
 body.in-session { padding-bottom: env(safe-area-inset-bottom); }
@@ -443,7 +434,11 @@ button:disabled,
 button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 .visually-hidden,
 [data-screen='syllabus']:has(.syllabus-lesson-header) > h1,
-body.in-session [data-screen='speed'] > h1 {
+body.in-session [data-screen='speed'] > h1,
+body.in-session [data-screen='reviews'] > h1,
+body.in-session .syllabus-lesson-header,
+body.in-session [data-screen='speed'] #speed > h2,
+body.in-session .flashcards-direction {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -503,24 +498,6 @@ body.in-session [data-screen='speed'] > h1 {
 .syllabus-lesson-header .syllabus-up span { font-size: 1.25em; }
 .syllabus-lesson-header h2 { margin: 0; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.2; }
 .syllabus-lesson-header p { margin: 0; color: var(--muted); font-size: 0.875rem; }
-.syllabus-lesson-kind { display: none; }
-/* In a session the lesson's header is one quiet line ("Lesson · At the stage door"); the ✕
-   replaces the track link, and the counter below says how many words are done. */
-body.in-session .syllabus-lesson-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem;
-  padding: 0;
-  margin: 0.75rem 0 0.25rem;
-  border: 0;
-}
-/* The segments divide the header from the exercise, so no rule under it. */
-body.in-session .app-header:has(~ main [data-screen='syllabus']:not([hidden]) .syllabus-lesson-header) { border-bottom: 0; }
-body.in-session .syllabus-lesson-header .syllabus-up,
-body.in-session .syllabus-lesson-header p { display: none; }
-body.in-session .syllabus-lesson-kind { display: inline; color: var(--muted); font-size: 0.875rem; }
-body.in-session .syllabus-lesson-header h2 { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; color: var(--muted); }
 
 /* Typed answer */
 .typed-answer { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
@@ -530,30 +507,63 @@ body.in-session .syllabus-lesson-header h2 { font-family: var(--font-sans); font
   font-weight: 700;
   min-height: 48px;
   min-width: 0;
-  flex: 1 1 12rem;
+  flex: 1 1 100%;
   padding: 0 0.75rem;
 }
-.typed-answer-german-keys, .german-key-hint { display: none; }
-@media (any-pointer: coarse) {
-  .typed-answer-german-keys:not([hidden]) {
+/* "I don't know" sits under the field, as a quiet text button, so the field has the width. */
+.typed-answer-dont-know {
+  min-height: 44px;
+  padding: 0 0.25rem;
+  margin-left: -0.25rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.typed-answer-dont-know:hover { color: var(--wine); }
+.osk, .osk-hint { display: none; }
+/* On phones Probe's keyboard replaces the phone's (the field has inputmode="none"). It sits at the
+   bottom while the answer has focus (keys keep it), so it never pushes the question around. */
+@media (pointer: coarse) {
+  .typed-answer:focus-within .osk {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--keyboard-inset);
+    z-index: 3;
     display: flex;
-    flex: 0 0 100%;
-    flex-wrap: wrap;
-    gap: 0.25rem;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0.5rem max(0.25rem, env(safe-area-inset-left)) max(0.5rem, env(safe-area-inset-bottom));
+    background: var(--soft);
+    border-top: 1px solid var(--line);
+    touch-action: manipulation;
+    user-select: none;
   }
-  .typed-answer-german-keys button {
-    min-width: 44px;
+  body:has(.typed-answer:focus-within) { padding-bottom: 15rem; }
+  .osk-row { display: flex; justify-content: center; gap: 0.25rem; }
+  .osk-key {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 3rem;
     min-height: 44px;
     padding: 0;
-    touch-action: manipulation;
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.125rem;
   }
-  [data-letter-hints='on'] .typed-answer-german-keys button[data-needed]:enabled {
-    background: var(--wine);
-    color: var(--on-wine);
-  }
-  [data-letter-hints='on'] .typed-answer-german-keys button[data-needed]:enabled .german-key-hint {
-    display: inline;
-  }
+  .osk-key:active { background: var(--soft); }
+  .osk-wide { flex-grow: 1.5; max-width: 4.5rem; font-size: 1rem; }
+  .osk-space { flex-grow: 5; max-width: none; color: var(--muted); font-size: 0.875rem; }
+  .osk-shift[aria-pressed='true'], .osk-enter { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
+  [data-letter-hints='on'] .osk-key[data-needed] { background: var(--wine); color: var(--on-wine); border-color: var(--wine); }
+  [data-letter-hints='on'] .osk-key[data-needed] .osk-hint { display: inline; }
 }
 .typed-answer-feedback { flex-basis: 100%; margin: 0; min-height: 1.5em; }
 /* Feedback colours; the words ("Correct", "Not quite. Answer: …") say it too. */
@@ -740,6 +750,8 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 /* Today: the session card (proposal A). Today's video card (.today-post, on Videos) keeps the post
    styles below. No transitions or animation, so nothing moves under prefers-reduced-motion either. */
 #today { display: flex; flex-direction: column; gap: 1rem; }
+/* Today is laid out on a centred column, so its heading is centred too. */
+[data-screen='today'] > h1 { text-align: center; }
 .today-post { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; scroll-margin-top: 1rem; }
 .today-post:focus { outline: none; }
 .today-post:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -1443,8 +1455,7 @@ html:has(.scene-footer) {
   text-align: center;
   line-height: 1.1;
 }
-.session-ring-inner b { font-family: var(--font-serif); font-size: 2.25rem; color: var(--wine); }
-.session-ring-inner span { font-size: 0.8125rem; color: var(--muted); }
+.session-ring-inner b { font-family: var(--font-serif); font-size: 2rem; color: var(--wine); white-space: nowrap; }
 .session-minutes { margin: 0; font-weight: 600; }
 .session-full .session-minutes { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .session-status { margin: 0; color: var(--muted); }

@@ -3,6 +3,7 @@
  * suggestions, and it is accepted on the keystroke that makes it correct.
  */
 import { gradeTypedAnswer } from './grading'
+import { createOnScreenKeyboard, GERMAN_LETTERS, usesOnScreenKeyboard, type OnScreenKeyboard } from './onscreen-keyboard'
 
 /** How an input compares with the accepted answers. */
 export type Verdict = 'correct' | 'almost' | 'wrong'
@@ -55,9 +56,9 @@ export interface TypedAnswer {
   input: HTMLInputElement
   dontKnow: HTMLButtonElement
   feedback: HTMLElement
+  /** Probe's on-screen keyboard; shown only on touch devices while the field has focus. */
+  keyboard: OnScreenKeyboard
 }
-
-const GERMAN_KEYS = ['ä', 'ö', 'ü', 'ß']
 
 let nextId = 0
 
@@ -98,55 +99,29 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   input.enterKeyHint = 'done'
   if (opts.lang) input.lang = opts.lang
 
-  const shortcuts = document.createElement('div')
-  shortcuts.className = 'typed-answer-german-keys'
-  shortcuts.setAttribute('role', 'group')
-  shortcuts.setAttribute('aria-label', 'German letters')
+  // On phones Probe's own keyboard replaces the phone's, opening in the answer's language.
+  const keyboard = createOnScreenKeyboard(input, opts.lang === 'de' ? 'de' : 'en')
+  if (usesOnScreenKeyboard()) input.inputMode = 'none'
   const model = opts.accepted[0].normalize('NFC').toLowerCase()
-  const keys = (opts.lang === 'de' ? GERMAN_KEYS : []).map((character) => {
-    const key = document.createElement('button')
-    key.type = 'button'
-    const label = document.createElement('span')
-    label.className = 'visually-hidden'
-    label.textContent = 'Insert '
-    const hint = document.createElement('span')
-    hint.className = 'visually-hidden german-key-hint'
-    hint.textContent = ' (needed in the model answer)'
-    key.append(label, character, hint)
-    // Keep the keyboard open and retain the selection when a key is tapped.
-    key.addEventListener('pointerdown', (e) => {
-      if (document.activeElement === input) e.preventDefault()
-    })
-    key.addEventListener('click', () => {
-      if (input.readOnly) return
-      input.focus()
-      input.setRangeText(character, input.selectionStart ?? input.value.length, input.selectionEnd ?? input.value.length, 'end')
-      input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: character }))
-    })
-    return { key, character, needed: model.split(character).length - 1 }
-  })
-  shortcuts.append(...keys.map(({ key }) => key))
-
+  const count = (text: string, character: string) => text.split(character).length - 1
   const updateHints = () => {
+    if (opts.lang !== 'de') return
     const typed = input.value.normalize('NFC').toLowerCase()
-    for (const { key, character, needed } of keys) {
-      key.toggleAttribute('data-needed', typed.split(character).length - 1 < needed)
-    }
+    keyboard.markNeeded(new Set(GERMAN_LETTERS.filter((c) => count(typed, c) < count(model, c))))
   }
   updateHints()
 
   const dontKnow = document.createElement('button')
   dontKnow.type = 'button'
   dontKnow.textContent = "I don't know"
+  dontKnow.className = 'typed-answer-dont-know'
 
   // Announces the outcome; the revealed answer is also shown here.
   const feedback = document.createElement('p')
   feedback.className = 'typed-answer-feedback'
   feedback.setAttribute('role', 'status')
 
-  root.append(label)
-  if (keys.length) root.append(shortcuts)
-  root.append(input, dontKnow, feedback)
+  root.append(label, input, dontKnow, feedback, keyboard.root)
   container.append(root)
 
   let done = false
@@ -158,7 +133,6 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
       feedback.focus()
     }
     dontKnow.hidden = true
-    shortcuts.hidden = true
     label.textContent = 'Your answer'
     if (!input.value.trim()) input.hidden = label.hidden = true
     root.dataset.outcome = outcome
@@ -213,5 +187,5 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     finish('revealed', answer)
   })
 
-  return { root, input, dontKnow, feedback }
+  return { root, input, dontKnow, feedback, keyboard }
 }

@@ -360,8 +360,8 @@ describe('Syllabus screen', () => {
       await settle()
       // The word has been seen now, so the lesson starts again at its first typed card.
       expect(root().querySelector('.flashcards-direction')?.textContent).toBe('German → English')
-      // Opened by a link, focus is on the lesson heading, once the first exercise is on screen.
-      expect(document.activeElement).toBe(root().querySelector('h2'))
+      // Opened by a link on a typed card, focus stays on its field rather than the heading.
+      expect(document.activeElement).toBe(root().querySelector('.typed-answer input'))
     })
 
     it('plays story lessons in the story reader (#32)', async () => {

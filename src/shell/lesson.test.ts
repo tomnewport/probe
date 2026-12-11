@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { lessonProgress, onLessonProgressChange, setLessonActive, setLessonProgress } from './lesson'
+import { lessonProgress, onLessonProgressChange, sessionHeading, setLessonActive, setLessonProgress, setQuestionLine, setSessionHeading } from './lesson'
 
 describe('lesson progress', () => {
   it('keeps the count reported, clamped, and clears it when the lesson ends', () => {
@@ -17,5 +17,20 @@ describe('lesson progress', () => {
     setLessonActive(false)
     expect(lessonProgress()).toBeNull()
     expect(listener).toHaveBeenLastCalledWith(null)
+  })
+})
+
+describe('session heading', () => {
+  it('names the activity, with the question’s own line in place of the subtitle while it has one', () => {
+    setSessionHeading({ title: 'At the stage door', subtitle: 'Ankommen' })
+    expect(sessionHeading()).toEqual({ title: 'At the stage door', subtitle: 'Ankommen' })
+    setQuestionLine('New word')
+    expect(sessionHeading()).toEqual({ title: 'At the stage door', subtitle: 'New word' })
+    setQuestionLine(null)
+    expect(sessionHeading()!.subtitle).toBe('Ankommen')
+    setQuestionLine('German → English')
+    // A new activity starts without the last question's line.
+    setSessionHeading({ title: 'Reviews' })
+    expect(sessionHeading()).toEqual({ title: 'Reviews', subtitle: undefined })
   })
 })

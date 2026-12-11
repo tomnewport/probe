@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('J15 #172: accepts punctuation variants and offers German letter keys and saves hint preferences in typed reviews', async ({ page }, testInfo) => {
+test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and saves hint preferences in typed reviews', async ({ page }, testInfo) => {
   await page.goto('./')
 
   const cardIds = [
@@ -35,29 +35,39 @@ test('J15 #172: accepts punctuation variants and offers German letter keys and s
   await expect(prompt).toHaveText('Where can I find the rehearsal stage')
   await answer.fill('Wo finde ich die Probebühne?')
   await expect(prompt).toHaveText('Hier bitte etwas zurückhalten')
-  const keys = main.getByRole('group', { name: 'German letters' })
-  await expect(keys).toHaveCount(0)
+  const keys = main.getByRole('group', { name: 'Keyboard' })
+  const phone = testInfo.project.name === 'phone'
+  if (phone) {
+    // Probe's keyboard replaces the phone's, in the answer's language: English here.
+    await expect(answer).toHaveAttribute('inputmode', 'none')
+    await expect(keys).toBeVisible()
+    await expect(keys.getByRole('button', { name: 'English layout, switch to German' })).toBeVisible()
+    await expect(keys.getByRole('button', { name: /^ö/ })).toHaveCount(0)
+  } else {
+    await expect(keys).toBeHidden()
+  }
   await page.keyboard.type('!')
   await expect(answer).toHaveValue('')
   await answer.fill('Hold back a little here please')
   await expect(prompt).toHaveText('From where, please')
   await answer.fill('Ab wo bitte')
   await expect(prompt).toHaveText('stage door keeper')
-  if (testInfo.project.name === 'phone') {
+  if (phone) {
     await page.setViewportSize({ width: 320, height: 570 })
     const needed = /needed in the model answer/
-    await expect(keys.getByRole('button')).toHaveCount(4)
-    await expect(keys.getByRole('button', { name: needed })).toHaveAccessibleName('Insert ö (needed in the model answer)')
+    await expect(keys.getByRole('button', { name: 'German layout, switch to English' })).toBeVisible()
+    await expect(keys.getByRole('button', { name: needed })).toHaveAccessibleName('ö (needed in the model answer)')
     await answer.fill('der Pfx')
     await answer.evaluate((el: HTMLInputElement) => el.setSelectionRange(6, 7))
-    await keys.getByRole('button', { name: /^Insert ö/ }).tap()
+    await keys.getByRole('button', { name: /^ö/ }).tap()
     await expect(answer).toHaveValue('der Pfö')
     await expect(answer).toBeFocused()
     await expect(keys.getByRole('button', { name: needed })).toHaveCount(0)
-    await page.keyboard.press('Backspace')
+    await keys.getByRole('button', { name: 'Delete' }).tap()
+    await expect(answer).toHaveValue('der Pf')
     await expect(keys.getByRole('button', { name: needed })).toHaveCount(1)
-    await keys.getByRole('button', { name: /^Insert ö/ }).tap()
-    await page.keyboard.type('rtner')
+    await keys.getByRole('button', { name: /^ö/ }).tap()
+    for (const letter of 'rtner') await keys.getByRole('button', { name: letter, exact: true }).tap()
 
     await expect(prompt).toHaveText('moderate')
     await expect(keys.getByRole('button', { name: needed })).toHaveCount(2)
@@ -74,13 +84,13 @@ test('J15 #172: accepts punctuation variants and offers German letter keys and s
     await expect(keys.getByRole('button', { name: needed })).toHaveCount(0)
     await answer.fill('mäxig')
     await answer.evaluate((el: HTMLInputElement) => el.setSelectionRange(2, 3))
-    await keys.getByRole('button', { name: 'Insert ß', exact: true }).tap()
+    await keys.getByRole('button', { name: 'ß', exact: true }).tap()
   } else {
     await expect(keys).toBeHidden()
     await answer.fill('der Pfoertner')
     await expect(prompt).toHaveText('moderate')
     await answer.fill('maessig')
   }
-  const reviewed = testInfo.project.name === 'phone' ? 1 : 5
+  const reviewed = phone ? 1 : 5
   await expect(main.getByText(`You reviewed ${reviewed} ${reviewed === 1 ? 'card' : 'cards'}.`, { exact: true })).toBeVisible()
 })

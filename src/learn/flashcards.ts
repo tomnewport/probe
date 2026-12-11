@@ -16,7 +16,7 @@ import type { VariationCard } from './pattern-variation'
 import { renderTypedAnswer, type Matcher, type TypedAnswerResult } from './typed-answer'
 import { normaliseAnswer } from './grading'
 import { deEnAnswers, sharesVocabAnswer, uniqueAnswers, vocabAnswers } from './vocab-answers'
-import { setLessonProgress } from '../shell/lesson'
+import { setLessonProgress, setQuestionLine } from '../shell/lesson'
 
 export type Direction = 'de-en' | 'en-de'
 
@@ -407,6 +407,11 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     card.replaceChildren()
     card.dataset.kind = current.kind
     opts.onCard?.(current)
+    // The card's line ("New word", "German → English") also names the question in the session
+    // header, once the card is built.
+    queueMicrotask(() => {
+      if (queue.current === current) setQuestionLine(card.querySelector('.flashcards-direction')?.textContent ?? null)
+    })
     if (current.kind === 'intro') {
       showIntro(current)
       return

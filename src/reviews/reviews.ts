@@ -6,7 +6,7 @@ import type { Cast } from '../content/cast'
 import type { ContentBundle } from '../content/schema'
 import type { LearnerRepository } from '../learner/repository'
 import { createPromptPlayer, type PlayPrompt, type Recorder } from '../learn/conversation'
-import { setLessonActive } from '../shell/lesson'
+import { setLessonActive, setSessionHeading, typingIn } from '../shell/lesson'
 import type { ScreenId } from '../shell/routes'
 import { loadTodayPlan } from '../today/plan'
 import { logSessionStep } from '../today/session'
@@ -145,10 +145,13 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
         return
       }
       session = started
+      setSessionHeading({ title: 'Reviews' })
       setLessonActive(true)
       intro.textContent = `${plural(started.cards.length, 'card', 'cards')} to review.`
-      // The first card takes focus as it renders; on arrival, the screen's heading comes first.
-      if (focus) root.closest('section')?.querySelector<HTMLElement>('h1')?.focus()
+      // The first card takes focus as it renders. On arrival the screen's heading comes first,
+      // unless the card asks for typing: then the field keeps focus, so the keyboard is up and
+      // the page doesn't jump when it opens (its label names the word being asked).
+      if (focus && !typingIn(root)) root.closest('section')?.querySelector<HTMLElement>('h1')?.focus()
     } catch {
       if (mine !== token) return
       root.replaceChildren(el('p', 'Reviews are unavailable right now.'), todayLink())
