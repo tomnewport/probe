@@ -85,6 +85,7 @@ export function createOnScreenKeyboard(input: HTMLInputElement, initial: Keyboar
 
   const backspace = () => {
     if (input.readOnly) return
+    if (doc.activeElement !== input) input.focus({ preventScroll: true })
     const start = input.selectionStart ?? input.value.length
     const end = input.selectionEnd ?? input.value.length
     if (start === end && start === 0) return

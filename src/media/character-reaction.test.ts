@@ -4,6 +4,7 @@ import {
   REACTION_END,
   REACTION_HEIGHT,
   createReactionHost,
+  APPEAR_CHANCE,
   reactionFor,
   renderCharacterReaction,
   speedReactionHost,
@@ -110,7 +111,7 @@ describe('renderCharacterReaction (#117)', () => {
 describe('createReactionHost (#117)', () => {
   const setup = (overrides: Partial<Parameters<typeof createReactionHost>[1]> = {}) => {
     const resolve = vi.fn(async (id: string) => resolved(id))
-    const host = createReactionHost(document, { hostId: HOST, resolve, reducedMotion: false, ...overrides })
+    const host = createReactionHost(document, { hostId: HOST, resolve, reducedMotion: false, random: () => 0, ...overrides })
     document.body.replaceChildren(host.slot)
     const shown = () => host.slot.querySelector<HTMLElement>('.character-reaction')
     return { host, resolve, shown }
@@ -136,18 +137,38 @@ describe('createReactionHost (#117)', () => {
     expect(shown()).toBeNull()
   })
 
-  it('replaces the reaction playing, and removes one that plays once when it ends', async () => {
-    const { host, shown } = setup()
+  it('comes on once per lesson, plays its clip once, and leaves', async () => {
+    const { host, resolve, shown } = setup()
     host.handle({ type: 'first-exposure' })
     await settle()
+    expect(shown()?.dataset.loop).toBe('false')
     host.handle({ type: 'answer', itemId: 'a', correct: false })
     host.handle({ type: 'answer', itemId: 'a', correct: false })
     await settle()
-    expect(host.slot.querySelectorAll('.character-reaction')).toHaveLength(1)
-    expect(shown()?.dataset.intent).toBe('disapproval')
-    shown()!.dispatchEvent(new Event(REACTION_END))
-    expect(shown()).toBeNull()
+    expect(resolve).toHaveBeenCalledOnce()
+    expect(shown()?.dataset.intent).toBe('teaching')
+    const element = shown()!
+    element.dispatchEvent(new Event(REACTION_END))
     expect(host.playing).toBeUndefined()
+    expect(element.dataset.leaving).toBe('true')
+    element.dispatchEvent(new Event('animationend'))
+    expect(shown()).toBeNull()
+    host.handle({ type: 'hint' })
+    await settle()
+    expect(resolve).toHaveBeenCalledOnce()
+  })
+
+  it('sometimes never comes on: each due reaction has APPEAR_CHANCE', async () => {
+    const rolls = [APPEAR_CHANCE + 0.01, APPEAR_CHANCE + 0.2, APPEAR_CHANCE - 0.01]
+    const { host, resolve, shown } = setup({ random: () => rolls.shift() ?? 1 })
+    host.handle({ type: 'first-exposure' })
+    host.handle({ type: 'hint' })
+    await settle()
+    expect(shown()).toBeNull()
+    host.handle({ type: 'hint' })
+    await settle()
+    expect(resolve).toHaveBeenCalledOnce()
+    expect(shown()?.dataset.intent).toBe('teaching')
   })
 
   it('ticks while a timer is late and stops when the learner answers', async () => {
@@ -199,6 +220,7 @@ describe('createReactionHost (#117)', () => {
     expect(shown()?.dataset.intent).toBe('signature')
     expect(onSignature).toHaveBeenCalledWith(200)
     shown()!.dispatchEvent(new Event(REACTION_END))
+    shown()!.dispatchEvent(new Event('animationend'))
     host.goalComplete(200)
     await settle()
     expect(shown()).toBeNull()
@@ -233,7 +255,7 @@ describe('createReactionHost (#117)', () => {
       prefetch: vi.fn(),
       resolve: vi.fn(async (id: string) => resolved(id)),
     }
-    const host = speedReactionHost(document, media)!
+    const host = speedReactionHost(document, media, { random: () => 0 })!
     expect(host.hostId).toBe(HOST)
     await settle()
     expect(media.prefetch).toHaveBeenCalledWith(

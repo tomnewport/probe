@@ -43,6 +43,20 @@ describe('on-screen keyboard', () => {
     expect(inputs).toEqual(['insertText', 'insertText', 'deleteContentBackward'])
   })
 
+  it('types into its field and focuses it, even when focus was elsewhere', () => {
+    const { input, key } = setup('en')
+    const other = document.createElement('button')
+    document.body.append(other)
+    other.focus()
+    key('h').click()
+    expect(input.value).toBe('h')
+    expect(document.activeElement).toBe(input)
+    other.focus()
+    key('Delete').click()
+    expect(input.value).toBe('')
+    expect(document.activeElement).toBe(input)
+  })
+
   it('capitalises one letter after Shift', () => {
     const { input, key } = setup('en')
     key('Shift').click()

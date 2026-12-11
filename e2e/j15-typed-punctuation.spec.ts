@@ -43,6 +43,13 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
     await expect(keys).toBeVisible()
     await expect(keys.getByRole('button', { name: 'w', exact: true })).toBeVisible()
     await expect(keys.getByRole('button', { name: 'Enter' })).toHaveCount(0)
+    // It stays up when the field loses focus, and a key still types into the field.
+    await answer.blur()
+    await expect(keys).toBeVisible()
+    await keys.getByRole('button', { name: 'h', exact: true }).tap()
+    await expect(answer).toHaveValue('h')
+    await expect(answer).toBeFocused()
+    await answer.fill('')
     await expect(keys.getByRole('button', { name: /^ö/ })).toHaveCount(0)
   } else {
     await expect(keys).toBeHidden()

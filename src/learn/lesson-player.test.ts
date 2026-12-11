@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto'
 import { IDBFactory } from 'fake-indexeddb'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ContentBundle, Lesson } from '../content/schema'
 import { openLearnerRepository } from '../learner/idb'
 import type { LearnerRepository } from '../learner/repository'
@@ -694,6 +694,9 @@ describe('playLesson', () => {
 
   describe('character reactions (#117)', () => {
     const HOST = 'frau-klose'
+    // The character always turns up when due here (it has APPEAR_CHANCE in the app).
+    beforeEach(() => void vi.spyOn(Math, 'random').mockReturnValue(0))
+    afterEach(() => vi.restoreAllMocks())
     const oneLessonContent = (): LessonContent => {
       const c = vocabContent()
       // One lesson in the course, so finishing it completes the day's goal (a lessons day).
@@ -747,10 +750,13 @@ describe('playLesson', () => {
       session.dispose()
     })
 
-    it('stops teaching on the typed cards, which have the slot just above the input, and approves every third right answer', async () => {
-      const { session } = await start()
+    it('has the slot just above the input on typed cards, and approves the third right answer in a row', async () => {
+      // Off for the first-exposure cards, so teaching doesn't use up the lesson's one appearance.
+      let on = false
+      const { session } = await start({ reactionsOn: () => on })
       answerVocab(true)
       answerVocab(true)
+      on = true
       await settle()
       const slot = root.querySelector<HTMLElement>('.flashcards-card > .reaction-slot')!
       expect(slot.nextElementSibling?.matches('.typed-answer')).toBe(true)
@@ -766,14 +772,19 @@ describe('playLesson', () => {
     })
 
     it('disapproves only on the second miss of a card', async () => {
-      const { session } = await start()
+      // On only for the misses, so nothing else uses up the lesson's one appearance.
+      let on = false
+      const { session } = await start({ reactionsOn: () => on })
       answerVocab(true)
       answerVocab(true)
       const missed = prompt()
+      on = true
       answerVocab(false)
       await settle()
       expect(reaction()).toBeNull()
+      on = false
       while (prompt() !== missed) answerVocab(true)
+      on = true
       answerVocab(false)
       await settle()
       expect(reaction()?.dataset.intent).toBe('disapproval')

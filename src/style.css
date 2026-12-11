@@ -565,10 +565,12 @@ body.in-session .flashcards-direction {
 }
 .typed-answer-dont-know:hover { color: var(--wine); }
 .osk, .osk-hint { display: none; }
-/* On phones Probe's keyboard replaces the phone's (the field has inputmode="none"). It sits at the
-   bottom while the answer has focus (keys keep it), so it never pushes the question around. */
+/* On phones Probe's keyboard replaces the phone's (the field has inputmode="none"). It stays at the
+   bottom while an answer field is on screen, focused or not (a key types into its field), so it
+   never pops in and out or pushes the question around. After a miss it gives way to the
+   correction and Continue; after a right answer it stays for the next card. */
 @media (pointer: coarse) {
-  .typed-answer:focus-within .osk {
+  .typed-answer:is(:not([data-outcome]), [data-outcome='correct']):has(input:not([hidden])) .osk {
     position: fixed;
     left: 0;
     right: 0;
@@ -585,7 +587,7 @@ body.in-session .flashcards-direction {
     user-select: none;
     -webkit-user-select: none;
   }
-  body:has(.typed-answer:focus-within) { padding-bottom: calc(13rem + 10vh); }
+  body:has(.typed-answer:is(:not([data-outcome]), [data-outcome='correct']) input:not([hidden])) { padding-bottom: calc(13rem + 10vh); }
   .osk-row { display: flex; justify-content: center; gap: 0.125rem; }
   .osk-key {
     flex: 1 1 0;
@@ -653,7 +655,9 @@ body.in-session .flashcards-direction {
 .flashcards { display: flex; flex-direction: column; gap: 0.5rem; }
 .flashcards-progress, .flashcards-direction { margin: 0; color: var(--muted); font-size: 0.875rem; }
 /* The word being asked is the biggest thing on the card, with room round it. */
-.flashcards-prompt { margin: 1.5rem 0 1.25rem; font-family: var(--font-serif); font-size: clamp(1.75rem, 8vw, 2.5rem); font-weight: 700; line-height: 1.15; hyphens: auto; overflow-wrap: break-word; }
+.flashcards-prompt { margin: 1.5rem 0 1.25rem; font-family: var(--font-serif); font-size: clamp(1.75rem, 8vw, 2.5rem); font-weight: 700; line-height: 1.15; hyphens: manual; overflow-wrap: break-word; }
+/* Only a German prompt may hyphenate, so a long compound can break rather than overflow. */
+.flashcards-prompt:lang(de) { hyphens: auto; }
 .flashcards-card { display: flex; flex-direction: column; gap: 0.5rem; }
 .flashcards-card .word-breakdown { hyphens: manual; }
 .word-info {
@@ -672,6 +676,13 @@ body.in-session .flashcards-direction {
 .word-info p { margin: 0.5rem 0 0; }
 .word-info .word-info-fact { padding-top: 0.625rem; border-top: 1px solid var(--line); font-size: 0.9375rem; }
 .word-info-disclosure > .word-info { margin-block: 0.25rem 0.5rem; }
+/* A new term's introduction before its first question: it has the screen to itself, so the word
+   is as big as a prompt and the text has room to breathe. */
+.flashcards-card > .word-info { max-width: none; margin-top: 1.5rem; padding: 1.75rem 1.5rem; font-size: 1.0625rem; line-height: 1.6; }
+.flashcards-card > .word-info h3 { font-size: clamp(2rem, 9vw, 2.75rem); line-height: 1.15; }
+.flashcards-card > .word-info p { margin-top: 1.25rem; }
+.flashcards-card > .word-info .word-info-fact { margin-top: 1.5rem; padding-top: 1.25rem; font-size: 1rem; }
+.flashcards-card > .word-info + .flashcards-continue { margin-top: 2rem; }
 .word-info-button {
   display: inline-grid;
   place-items: center;
@@ -1190,8 +1201,9 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .flashcards-card > .reaction-slot { margin-bottom: -0.5rem; }
 /* While the slot is there, the prompt and direction keep clear of the 96 px character, so a long
    prompt wraps before it instead of running under it (a single long German word hyphenates or breaks, see
-   .flashcards-prompt). The slot stays for the whole lesson, so this never shifts. */
-.flashcards-card:has(> .reaction-slot) :is(.flashcards-prompt, .flashcards-direction) { padding-right: calc(96px + 0.25rem); }
+   .flashcards-prompt). The character is rare (at most once a lesson), so the room is only made
+   while it is on. */
+.flashcards-card:has(> .reaction-slot .character-reaction) :is(.flashcards-prompt, .flashcards-direction) { padding-right: calc(96px + 0.25rem); }
 .character-reaction {
   position: absolute;
   right: 0;
@@ -1199,6 +1211,17 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
   overflow: hidden;
   pointer-events: none;
   z-index: 1;
+  /* It comes on from the right, plays once, and goes off again. */
+  animation: reaction-enter 300ms ease-out;
+}
+.character-reaction[data-leaving] { animation: reaction-exit 300ms ease-in forwards; }
+@keyframes reaction-enter {
+  from { opacity: 0; transform: translateX(2rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reaction-exit {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateX(2rem); }
 }
 .character-reaction-rows { width: 100%; }
 .character-reaction-rows,
@@ -1208,7 +1231,7 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 @keyframes character-reaction-rows { to { transform: translateY(-100%); } }
 @keyframes character-reaction-columns { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) {
-  .character-reaction-rows, .character-reaction-sheet { animation: none !important; }
+  .character-reaction, .character-reaction-rows, .character-reaction-sheet { animation: none !important; }
 }
 
 /* Character scenes (before an exercise). The entrance is skipped under reduced motion. The
