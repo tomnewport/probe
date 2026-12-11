@@ -9,7 +9,7 @@ const glyphs = {
 
 const SVG = 'http://www.w3.org/2000/svg'
 
-/** One original, partial treble-staff fragment. The board and preview use identical notation. */
+/** One original, partial treble-staff fragment. */
 export function fragmentSvg(doc: Document, fragment: Fragment): SVGSVGElement {
   const width = 46 * fragment.width
   const svg = doc.createElementNS(SVG, 'svg')
@@ -38,10 +38,10 @@ export function fragmentSvg(doc: Document, fragment: Fragment): SVGSVGElement {
     symbolsEnd = 19
   }
   if (fragment.key) {
-    const flats = fragment.key === 'F major' || fragment.key === 'B♭ major'
+    const flats = fragment.key === 'F-Dur' || fragment.key === 'B-Dur'
     glyph(flats ? 'flat' : 'sharp', symbolsEnd, flats ? 18 : 10)
     symbolsEnd += 5
-    if (fragment.key === 'D major' || fragment.key === 'B♭ major') {
+    if (fragment.key === 'D-Dur' || fragment.key === 'B-Dur') {
       glyph(flats ? 'flat' : 'sharp', symbolsEnd, flats ? 12 : 16)
       symbolsEnd += 5
     }

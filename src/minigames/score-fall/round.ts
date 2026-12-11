@@ -2,7 +2,7 @@ export const COLUMNS = 6
 export const ROWS = 16
 
 const TIMES = ['2/4', '3/4', '4/4', '6/8'] as const
-const KEYS = ['G major', 'D major', 'F major', 'B♭ major'] as const
+const KEYS = ['G-Dur', 'D-Dur', 'F-Dur', 'B-Dur'] as const
 const TEMPOS = ['Andante', 'Allegro', 'Moderato'] as const
 const NOTES = ['crotchet', 'minim', 'quavers', 'rest', 'semibreve'] as const
 
@@ -10,15 +10,15 @@ export type Note = typeof NOTES[number]
 export type Feature = Note | 'stave' | 'time' | 'key' | 'tempo'
 
 export const LABELS: Record<Feature, string> = {
-  crotchet: 'Crotchet',
-  minim: 'Minim',
-  quavers: 'Pair of quavers',
-  rest: 'Crotchet rest',
-  semibreve: 'Semibreve',
-  stave: 'Stave',
-  time: 'Time signature',
-  key: 'Key signature',
-  tempo: 'Tempo marking',
+  crotchet: 'Viertelnote',
+  minim: 'Halbe Note',
+  quavers: 'Zwei Achtelnoten',
+  rest: 'Viertelpause',
+  semibreve: 'Ganze Note',
+  stave: 'Notensystem',
+  time: 'Taktart',
+  key: 'Tonartvorzeichen',
+  tempo: 'Tempobezeichnung',
 }
 
 export interface Fragment {
@@ -82,14 +82,14 @@ export class ScoreFallRound {
 
   constructor(private random: () => number) {
     const startingBlocks = [
-      { row: 15, column: 0, width: 2, note: 'crotchet', time: '4/4', key: 'G major' },
+      { row: 15, column: 0, width: 2, note: 'crotchet', time: '4/4', key: 'G-Dur' },
       { row: 15, column: 2, width: 1, note: 'quavers', time: '3/4' },
-      { row: 15, column: 3, width: 3, note: 'minim', time: '4/4', key: 'G major', tempo: 'Andante' },
-      { row: 14, column: 0, width: 3, note: 'rest', time: '6/8', key: 'F major', tempo: 'Allegro' },
-      { row: 14, column: 3, width: 2, note: 'crotchet', time: '3/4', key: 'F major' },
+      { row: 15, column: 3, width: 3, note: 'minim', time: '4/4', key: 'G-Dur', tempo: 'Andante' },
+      { row: 14, column: 0, width: 3, note: 'rest', time: '6/8', key: 'F-Dur', tempo: 'Allegro' },
+      { row: 14, column: 3, width: 2, note: 'crotchet', time: '3/4', key: 'F-Dur' },
       { row: 14, column: 5, width: 1, note: 'semibreve', time: '4/4' },
-      { row: 13, column: 1, width: 2, note: 'crotchet', time: '4/4', key: 'D major' },
-      { row: 13, column: 3, width: 3, note: 'quavers', time: '6/8', key: 'B♭ major', tempo: 'Andante' },
+      { row: 13, column: 1, width: 2, note: 'crotchet', time: '4/4', key: 'D-Dur' },
+      { row: 13, column: 3, width: 3, note: 'quavers', time: '6/8', key: 'B-Dur', tempo: 'Andante' },
     ] satisfies ({ row: number; column: number } & Omit<Fragment, 'pitch'>)[]
     for (const { row, column, ...fragment } of startingBlocks) {
       this.blocks.push({ id: ++this.nextId, row, column, fragment: { ...fragment, pitch: this.pick([-2, 0, 2]) } })
@@ -131,7 +131,11 @@ export class ScoreFallRound {
     const ordered = Object.keys(LABELS) as Feature[]
     const choices = ordered.filter((feature) => feature !== this.feature)
     const candidates = common ? choices.filter((feature) => feature === 'stave' || isMatchable(feature)) : choices
-    const playable = candidates.filter((feature) => this.blocks.some((block) => value(block, feature) !== undefined))
+    const availableOn = (blocks: readonly Block[]) =>
+      candidates.filter((feature) => blocks.some((block) => value(block, feature) !== undefined))
+    // Let players scan the existing stack before asking for a feature unique to the falling piece.
+    const onStack = availableOn(this.blocks.filter((block) => block.id !== this.fallingId))
+    const playable = onStack.length ? onStack : availableOn(this.blocks)
     this.feature = this.pick(playable.length ? playable : candidates)
     this.breaks = 0
     this.matches.clear()

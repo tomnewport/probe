@@ -30,7 +30,7 @@ export function startScoreFall(ctx: MinigameContext): MinigameSession {
   const help = el('div', 'score-fall-help')
   const start = button('minigame-play', 'Start round')
   help.append(
-    el('p', '', 'Choose a fragment to enlarge it. Choose it again to break it if it contains the named feature. A miss skips to a new feature.'),
+    el('p', '', 'Tap a fragment to clear it if it contains the feature named in German. A miss skips to a new feature.'),
     el('p', '', 'Break three fragments before the timer resets. Clear two identical time signatures, key signatures or tempos in one prompt to break their neighbours too.'),
     el('p', '', 'The fragments fall faster as you play. The round ends when one lands in the top row.'),
     start,
@@ -39,6 +39,7 @@ export function startScoreFall(ctx: MinigameContext): MinigameSession {
   const panel = el('div', 'score-fall-panel')
   const header = el('div', 'score-fall-header')
   const prompt = el('p', 'score-fall-prompt')
+  prompt.lang = 'de'
   prompt.setAttribute('aria-live', 'polite')
   const status = el('p', 'score-fall-status')
   status.setAttribute('role', 'status')
@@ -50,8 +51,6 @@ export function startScoreFall(ctx: MinigameContext): MinigameSession {
   voice.setAttribute('aria-pressed', 'false')
   voice.hidden = !win.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined'
 
-  const preview = el('div', 'score-fall-preview')
-  preview.setAttribute('aria-label', 'Enlarged fragment')
   const board = el('div', 'score-fall-grid')
   board.setAttribute('role', 'group')
   board.setAttribute('aria-label', 'Falling score fragments, 6 columns by 16 rows')
@@ -60,14 +59,13 @@ export function startScoreFall(ctx: MinigameContext): MinigameSession {
   topRow.style.height = `${100 / ROWS}%`
   board.append(topRow)
   header.append(prompt, time, voice)
-  panel.append(header, clock, status, preview, board)
+  panel.append(header, clock, status, board)
   panel.hidden = true
   root.append(help, panel)
   ctx.root.append(root)
 
   const buttons = new Map<number, HTMLButtonElement>()
   let round: ScoreFallRound | undefined
-  let selected: number | undefined
   let timer: number | undefined
   let startedAt = 0
   let deadline = 0
@@ -78,7 +76,7 @@ export function startScoreFall(ctx: MinigameContext): MinigameSession {
   const say = () => {
     if (!voiceOn || !round) return
     const utterance = new SpeechSynthesisUtterance(LABELS[round.feature])
-    utterance.lang = 'en-GB'
+    utterance.lang = 'de-DE'
     win.speechSynthesis.cancel()
     win.speechSynthesis.speak(utterance)
   }
@@ -87,28 +85,10 @@ export function startScoreFall(ctx: MinigameContext): MinigameSession {
     if (!round) return
     windowMs = pace(now - startedAt).promptMs
     deadline = now + windowMs
-    prompt.textContent = `Find: ${LABELS[round.feature]}`
+    prompt.textContent = LABELS[round.feature]
     const instruction = isMatchable(round.feature) ? ' · Match two identical markings' : ''
     status.textContent = `0 of 3 breaks${instruction}`
-    setSelected(undefined)
     say()
-  }
-
-  function setSelected(block: Block | undefined) {
-    if (selected !== undefined) buttons.get(selected)?.setAttribute('aria-pressed', 'false')
-    selected = block?.id
-    preview.replaceChildren()
-    if (block) {
-      buttons.get(block.id)?.setAttribute('aria-pressed', 'true')
-      const { fragment } = block
-      const detail = [LABELS[fragment.note], fragment.time && `${fragment.time} time`, fragment.key, fragment.tempo]
-      const notation = fragmentSvg(doc, fragment)
-      const description = el('span', 'visually-hidden', detail.filter(Boolean).join(', '))
-      description.setAttribute('role', 'status')
-      preview.append(notation, description)
-    } else {
-      preview.append(el('span', '', 'Select a fragment to enlarge it.'))
-    }
   }
 
   function showBoard() {
@@ -125,10 +105,12 @@ export function startScoreFall(ctx: MinigameContext): MinigameSession {
     for (const block of round.blocks) {
       let piece = buttons.get(block.id)
       if (!piece) {
+        const { fragment } = block
+        const markings = [LABELS[fragment.note], fragment.time && `Taktart ${fragment.time}`, fragment.key, fragment.tempo]
         piece = button('score-fall-block')
-        piece.setAttribute('aria-label', `Score fragment ${block.id}`)
-        piece.setAttribute('aria-pressed', 'false')
-        piece.append(fragmentSvg(doc, block.fragment))
+        piece.lang = 'de'
+        piece.setAttribute('aria-label', [`Notenausschnitt ${block.id}`, ...markings.filter(Boolean)].join(', '))
+        piece.append(fragmentSvg(doc, fragment))
         piece.style.left = `${100 * block.column / COLUMNS}%`
         piece.style.width = `calc(${100 * block.fragment.width / COLUMNS}% - 1px)`
         piece.style.height = `calc(${100 / ROWS}% - 1px)`
@@ -165,14 +147,9 @@ export function startScoreFall(ctx: MinigameContext): MinigameSession {
     const now = win.performance.now()
     advance(now)
     if (!round?.blocks.includes(block)) return
-    if (block.id !== selected) {
-      setSelected(block)
-      return
-    }
     const result = round.breakBlock(block.id)
     ctx.addScore(result.removed)
     if (result.changed) showFeature(now)
-    else setSelected(undefined)
     const progress = `${round.breaks} of 3 breaks`
     const message = result.removed === 0 ? 'Miss. New feature.'
       : result.matched ? `Match. ${result.removed} cleared. ${result.changed ? 'New feature.' : progress}`

@@ -23,6 +23,27 @@ describe('Score Fall', () => {
     expect(round.feature).not.toBe(afterMiss)
   })
 
+  it('picks a feature from the existing stack when only the new piece has a crotchet', () => {
+    const round = new ScoreFallRound(() => 0)
+    round.blocks = round.blocks.filter(({ id }) => id === 3 || id === 9)
+    round.feature = 'time'
+
+    round.nextFeature()
+
+    expect(round.feature).toBe('minim')
+  })
+
+  it('uses the falling fragment when the stack has been cleared', () => {
+    const round = new ScoreFallRound(() => 0)
+    round.blocks = round.blocks.filter(({ id }) => id === 9)
+    round.feature = 'time'
+
+    round.nextFeature()
+
+    expect(round.feature).toBe('crotchet')
+    expect(round.breakBlock(9).removed).toBe(1)
+  })
+
   it('clears edge neighbours of either fragment in a pair of identical time signatures', () => {
     const round = new ScoreFallRound(() => 0)
     round.feature = 'time'
@@ -40,9 +61,9 @@ describe('Score Fall', () => {
     const round = new ScoreFallRound(() => 0)
     round.feature = 'key'
 
-    expect(round.breakBlock(1).matched).toBe(false) // G major
-    expect(round.breakBlock(4).matched).toBe(false) // F major
-    expect(round.breakBlock(3).matched).toBe(true) // G major
+    expect(round.breakBlock(1).matched).toBe(false) // G-Dur
+    expect(round.breakBlock(4).matched).toBe(false) // F-Dur
+    expect(round.breakBlock(3).matched).toBe(true) // G-Dur
     expect(round.breaks).toBe(0)
   })
 
