@@ -40,7 +40,12 @@ export const usesOnScreenKeyboard = (win: Window = window): boolean =>
 export interface TalkKey {
   press(): void
   release(): void
+  /** The microphone's level, 0 to 1, so the waveform follows the voice; without it, it just moves. */
+  level?(): number
 }
+
+/** Bars in the talk key's waveform, and how tall each may get (a gentle hump). */
+const WAVE_SHAPE = [0.45, 0.7, 0.9, 1, 0.8, 1, 0.9, 0.7, 0.45]
 
 const MIC_ICON =
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>'
@@ -112,24 +117,58 @@ export function createOnScreenKeyboard(
   let talk: HTMLButtonElement | undefined
   const talkKey = (keys: TalkKey) => {
     if (talk) return talk
-    const key = button('osk-key osk-wide osk-talk', '', 'Hold to talk')
+    // A full-width bar under the keys: mic, "Hold to talk", and a waveform while held.
+    const key = button('osk-talk', '', 'Hold to talk')
     key.innerHTML = MIC_ICON
+    const text = doc.createElement('span')
+    text.className = 'osk-talk-text'
+    text.textContent = 'Hold to talk'
+    const wave = doc.createElement('span')
+    wave.className = 'osk-wave'
+    const bars = WAVE_SHAPE.map(() => wave.appendChild(doc.createElement('span')))
+    if (keys.level) wave.classList.add('osk-wave-live')
+    key.append(text, wave)
     key.setAttribute('aria-pressed', 'false')
     let held = false
+    let frame: number | undefined
+    const win = doc.defaultView
+    // With a level, each bar follows the voice; otherwise CSS animates them.
+    // A gentle idle ripple underneath, so the bars still move in silence (or where the level
+    // reads 0, e.g. a suspended audio context), and the voice lifts them.
+    const draw = (t: number) => {
+      const level = keys.level?.() ?? 0
+      bars.forEach((bar, i) => {
+        const idle = 0.25 + 0.15 * Math.sin(t / 180 + i * 0.9)
+        const voice = level * WAVE_SHAPE[i] * (0.75 + Math.random() * 0.5)
+        bar.style.transform = `scaleY(${Math.min(1, Math.max(idle, voice)).toFixed(3)})`
+      })
+      frame = win?.requestAnimationFrame(draw)
+    }
     const down = () => {
       if (held || input.readOnly) return
       held = true
       key.setAttribute('aria-pressed', 'true')
+      text.textContent = 'Let go to send'
       keys.press()
+      if (keys.level && win?.requestAnimationFrame) frame = win.requestAnimationFrame(draw)
     }
     const up = () => {
       if (!held) return
       held = false
       key.setAttribute('aria-pressed', 'false')
+      text.textContent = 'Hold to talk'
+      if (frame !== undefined) win?.cancelAnimationFrame(frame)
+      frame = undefined
+      for (const bar of bars) bar.style.transform = ''
       keys.release()
     }
     key.addEventListener('pointerdown', (e) => {
-      key.setPointerCapture?.(e.pointerId)
+      // Keep the hold even if the finger drifts off the bar.
+      try {
+        key.setPointerCapture?.(e.pointerId)
+      } catch {
+        // No capture (e.g. a synthetic event): the hold still works.
+      }
       down()
     })
     key.addEventListener('pointerup', up)
@@ -196,9 +235,14 @@ export function createOnScreenKeyboard(
     space.addEventListener('click', () => insert(' '))
     const stop = button('osk-key', '.')
     stop.addEventListener('click', () => insert('.'))
-    if (opts.talk) bottom.append(talkKey(opts.talk))
     bottom.append(comma, space, stop)
     root.append(...rows, bottom)
+    if (opts.talk) {
+      const talkRow = doc.createElement('div')
+      talkRow.className = 'osk-row osk-talk-row'
+      talkRow.append(talkKey(opts.talk))
+      root.append(talkRow)
+    }
   }
   render()
 

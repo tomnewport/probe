@@ -130,6 +130,13 @@ describe('renderConversation', () => {
     expect(q('.conversation-reply .osk').getAttribute('aria-label')).toBe('Keyboard')
   })
 
+  it('shows the turn\'s English task, when it has one, as the field\'s label', () => {
+    const task = 'You have a different edition. Ask whether that is figure 17.'
+    render({ nodes: [{ ...anmelden, task }, ausweis, kbb] })
+    expect(q('.conversation-task').textContent).toBe(task)
+    expect(q<HTMLInputElement>('.conversation-reply input').placeholder).toBe('Reply in German')
+  })
+
   it('counts replies in the header, out of the most still to come', () => {
     setLessonActive(true)
     render()

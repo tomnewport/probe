@@ -8602,6 +8602,7 @@
       "speaker": "Pförtner",
       "prompt": "Guten Morgen! Zu wem möchten Sie?",
       "translation": "Good morning! Who are you here to see?",
+      "task": "It's your first morning at the theatre. Tell the stage-door keeper who you are and that you have a rehearsal at ten.",
       "modelAnswers": [
         "Guten Morgen, ich bin die neue Sopranistin und habe um zehn Probe.",
         "Ich möchte zum KBB, bitte."
@@ -8616,6 +8617,7 @@
       "speaker": "Pförtner",
       "prompt": "Haben Sie schon einen Hausausweis?",
       "translation": "Do you have a staff pass yet?",
+      "task": "You don't have a pass yet. Explain that this is your first day here.",
       "modelAnswers": [
         "Nein, noch nicht. Ich bin heute zum ersten Mal hier.",
         "Ja, hier ist er."
@@ -8630,6 +8632,7 @@
       "speaker": "Pförtner",
       "prompt": "Dann tragen Sie sich bitte hier ein. Den Ausweis bekommen Sie im KBB.",
       "translation": "Then please sign in here. You'll get your pass from the KBB.",
+      "task": "You've signed in, but you don't know where the KBB office is. Ask.",
       "modelAnswers": [
         "Danke. Und wo ist das KBB?",
         "Alles klar, vielen Dank."
@@ -8641,6 +8644,7 @@
       "speaker": "Pförtner",
       "prompt": "Danke. Die Probebühne ist den Gang entlang, die zweite Tür rechts.",
       "translation": "Thank you. The rehearsal stage is along the corridor, the second door on the right.",
+      "task": "Repeat the directions back so you don't get lost, and thank him.",
       "modelAnswers": [
         "Die zweite Tür rechts. Vielen Dank!",
         "Danke schön!"
@@ -8651,6 +8655,7 @@
       "speaker": "Pförtner",
       "prompt": "Das KBB ist im zweiten Stock. Nehmen Sie den Aufzug und gehen Sie dann links.",
       "translation": "The KBB is on the second floor. Take the lift and then go left.",
+      "task": "Check you've got the floor and direction right, and thank him.",
       "modelAnswers": [
         "Im zweiten Stock, links. Vielen Dank!",
         "Danke schön!"
@@ -8661,6 +8666,7 @@
       "speaker": "KBB",
       "prompt": "Guten Tag! Sie sind sicher unser neuer Gast. Herzlich willkommen!",
       "translation": "Hello! You must be our new guest artist. Welcome!",
+      "task": "Thank them for the welcome. You still need a staff pass, so mention it.",
       "modelAnswers": [
         "Guten Tag, vielen Dank! Ich bin heute zum ersten Mal hier.",
         "Danke! Ich brauche noch einen Hausausweis."
@@ -8675,6 +8681,7 @@
       "speaker": "KBB",
       "prompt": "Gern. Haben Sie ein Passfoto dabei?",
       "translation": "Of course. Do you have a passport photo with you?",
+      "task": "You forgot your passport photo. Ask whether you can bring it tomorrow.",
       "modelAnswers": [
         "Ja, hier, bitte.",
         "Nein, leider nicht. Kann ich es morgen mitbringen?"
@@ -8685,6 +8692,7 @@
       "speaker": "KBB",
       "prompt": "Die Dispo hängt am Schwarzen Brett neben der Pforte. Wir schicken sie Ihnen auch per E-Mail.",
       "translation": "The schedule is on the notice board next to the stage door. We'll also send it to you by email.",
+      "task": "You'd like to plan ahead. Ask when tomorrow's schedule comes out.",
       "modelAnswers": [
         "Prima, danke! Und wann kommt die Dispo für morgen?",
         "Vielen Dank, das ist sehr praktisch."
@@ -8696,6 +8704,7 @@
       "speaker": "KBB",
       "prompt": "Meistens gegen 14 Uhr. Wenn sich danach noch etwas ändert, rufen wir Sie an.",
       "translation": "Usually around 2 pm. If anything changes after that, we'll ring you.",
+      "task": "Changes come by phone. Make sure they have your mobile number.",
       "modelAnswers": [
         "Alles klar. Haben Sie meine Handynummer?",
         "Gut, vielen Dank!"
@@ -8706,6 +8715,7 @@
       "speaker": "KBB",
       "prompt": "Künstlerisches Betriebsbüro, Weber, guten Morgen.",
       "translation": "Artistic administration, Weber speaking, good morning.",
+      "task": "You woke up ill. Tell the KBB you have to call in sick.",
       "modelAnswers": [
         "Guten Morgen, ich muss mich leider krankmelden.",
         "Guten Morgen, ich rufe wegen der Probe heute Abend an."
@@ -8720,6 +8730,7 @@
       "speaker": "KBB",
       "prompt": "Oh, das tut mir leid. Was haben Sie denn?",
       "translation": "Oh, I'm sorry to hear that. What's wrong?",
+      "task": "Say what's wrong: you have a bad cold and no voice.",
       "modelAnswers": [
         "Ich bin stark erkältet und habe keine Stimme.",
         "Ich habe Fieber und kann heute nicht singen."
@@ -8731,6 +8742,7 @@
       "speaker": "KBB",
       "prompt": "Gute Besserung! Ich sage der Regie Bescheid. Melden Sie sich bitte morgen früh wieder.",
       "translation": "Get well soon! I'll let the director's team know. Please call again tomorrow morning.",
+      "task": "Agree to call back tomorrow. Ask whether they need a doctor's note.",
       "modelAnswers": [
         "Vielen Dank, das mache ich.",
         "Danke. Brauchen Sie ein Attest?"
@@ -8741,6 +8753,7 @@
       "speaker": "KBB",
       "prompt": "Ja, bitte, worum geht es?",
       "translation": "Yes, of course, what is it about?",
+      "task": "You can't find your name on tonight's schedule. Ask whether you're called this evening.",
       "modelAnswers": [
         "Bin ich heute Abend eingeteilt? Ich sehe meinen Namen nicht auf der Dispo.",
         "Fängt die Probe heute um zehn oder um halb elf an?"
@@ -8752,6 +8765,7 @@
       "speaker": "KBB",
       "prompt": "Moment, ich schaue nach … Nein, heute Abend haben Sie frei. Morgen um zehn haben Sie Bühnenprobe.",
       "translation": "One moment, I'll check … No, you're free this evening. Tomorrow at ten you have a stage rehearsal.",
+      "task": "Good news, you're free tonight. Ask which stage tomorrow's rehearsal is on.",
       "modelAnswers": [
         "Wunderbar, vielen Dank!",
         "Alles klar. Auf welcher Bühne ist die Probe?"
@@ -8762,6 +8776,7 @@
       "speaker": "Dirigent",
       "prompt": "Wir fangen bei Takt 112 an, Buchstabe C.",
       "translation": "We'll start at bar 112, letter C.",
+      "task": "Your edition has no letter C or bar 112. Ask whether that's figure 17, or which page it's on.",
       "modelAnswers": [
         "Entschuldigung, ich habe eine andere Ausgabe. Ist das bei Ziffer 17?",
         "Bei mir gibt es keinen Buchstaben C. Auf welcher Seite ist das?"
@@ -8776,6 +8791,7 @@
       "speaker": "Dirigent",
       "prompt": "Ja, genau, Ziffer 17. Bei Ihnen dann ab dem Auftakt zu 17.",
       "translation": "Yes, exactly, figure 17. So for you, from the upbeat to 17.",
+      "task": "Confirm where you'll start: from the upbeat to figure 17.",
       "modelAnswers": ["Alles klar, danke.", "Gut, ab dem Auftakt zu 17. Danke."]
     },
     {
@@ -8783,6 +8799,7 @@
       "speaker": "Dirigent",
       "prompt": "Seite 54, zweites System, der dritte Takt.",
       "translation": "Page 54, second system, the third bar.",
+      "task": "You've found it. In your edition that's bar 109. Say so to check.",
       "modelAnswers": ["Danke, ich hab's.", "Ah ja, bei mir ist das Takt 109."],
       "replies": [{ "label": "Bei mir ist das Takt 109.", "next": "conv.probe.ausgabe-takt" }]
     },
@@ -8791,6 +8808,7 @@
       "speaker": "Dirigent",
       "prompt": "Ja, genau, Takt 109. Bei Ihnen dann ab dem Auftakt zu Takt 109.",
       "translation": "Yes, exactly, bar 109. So for you, from the upbeat to bar 109.",
+      "task": "Confirm the place: from the upbeat to bar 109.",
       "modelAnswers": ["Alles klar, danke.", "Gut, ab dem Auftakt zu Takt 109. Danke."]
     },
     {
@@ -8798,6 +8816,7 @@
       "speaker": "KBB",
       "prompt": "Künstlerisches Betriebsbüro, Schneider, guten Tag.",
       "translation": "Artistic administration, Schneider speaking, hello.",
+      "task": "You're calling about your audition on Friday. Say you'd like to confirm your slot.",
       "modelAnswers": [
         "Guten Tag, ich möchte meinen Vorsingtermin bestätigen.",
         "Guten Tag, ich rufe wegen des Vorsingens am Freitag an."
@@ -8818,6 +8837,7 @@
       "speaker": "KBB",
       "prompt": "Gern. Ich sehe Sie hier: Freitag, 11.20 Uhr, auf der Probebühne 2. Passt das noch?",
       "translation": "Of course. I can see you here: Friday, 11:20, on rehearsal stage 2. Does that still suit you?",
+      "task": "The time suits you. Ask whether there's a pianist or you should bring your own.",
       "modelAnswers": [
         "Ja, das passt. Vielen Dank.",
         "Ja, perfekt. Gibt es einen Pianisten, oder bringe ich jemanden mit?"
@@ -8838,6 +8858,7 @@
       "speaker": "KBB",
       "prompt": "Schön. Dann bis Freitag, und toi, toi, toi!",
       "translation": "Good. See you on Friday then, and break a leg!",
+      "task": "Say goodbye on the phone and that you'll see them on Friday.",
       "modelAnswers": ["Danke, bis Freitag!", "Vielen Dank. Auf Wiederhören!"]
     },
     {
@@ -8845,6 +8866,7 @@
       "speaker": "KBB",
       "prompt": "Ja, unser Korrepetitor begleitet Sie. Bringen Sie bitte Ihre Noten mit.",
       "translation": "Yes, our repetiteur will accompany you. Please bring your music.",
+      "task": "You'd like a word with the repetiteur first. Ask if that's possible.",
       "modelAnswers": ["Natürlich, ich habe meine Noten dabei.", "Gut. Kann ich vorher kurz mit ihm sprechen?"]
     },
     {
@@ -8852,6 +8874,7 @@
       "speaker": "KBB",
       "prompt": "Ja, bitte. Was möchten Sie wissen?",
       "translation": "Yes, go ahead. What would you like to know?",
+      "task": "You need somewhere to warm up before the audition. Ask where.",
       "modelAnswers": ["Wo kann ich mich vor dem Vorsingen einsingen?", "Wie viele Arien soll ich mitbringen?"],
       "replies": [
         {
@@ -8865,6 +8888,7 @@
       "speaker": "KBB",
       "prompt": "Ab elf Uhr können Sie sich in Raum 104 einsingen. Melden Sie sich einfach beim Pförtner.",
       "translation": "From eleven o'clock you can warm up in room 104. Just report to the stage door.",
+      "task": "Repeat the room and time, and say goodbye.",
       "modelAnswers": ["Wunderbar, vielen Dank. Auf Wiederhören!", "Danke schön. Raum 104, ab elf Uhr."]
     },
     {
@@ -8873,6 +8897,7 @@
       "characterId": "maestra-vera",
       "prompt": "Guten Tag, herzlich willkommen! Was möchten Sie uns zuerst singen?",
       "translation": "Hello, and welcome! What would you like to sing for us first?",
+      "task": "Tell the panel you'll start with the Countess's aria from Figaro.",
       "modelAnswers": [
         "Guten Tag! Ich beginne mit der Arie der Gräfin aus „Figaros Hochzeit“.",
         "Ich würde gern mit „Dove sono“ anfangen."
@@ -8894,6 +8919,7 @@
       "characterId": "maestra-vera",
       "prompt": "Natürlich. Sagen Sie ihm ruhig, welches Tempo Sie möchten.",
       "translation": "Of course. Go ahead and tell him the tempo you'd like.",
+      "task": "The pianist's tempo was too slow last time. Ask for it a little more flowing.",
       "modelAnswers": [
         "Etwas fließender, bitte. Ungefähr so.",
         "Nicht zu langsam, bitte. Und nach der Fermate warte ich kurz."
@@ -8911,6 +8937,7 @@
       "characterId": "maestra-vera",
       "prompt": "Danke, das war schön. Was haben Sie noch auf Ihrer Liste?",
       "translation": "Thank you, that was lovely. What else do you have on your list?",
+      "task": "Offer something in German: Agathe from Der Freischütz, or Pamina.",
       "modelAnswers": [
         "Ich habe noch eine Arie der Agathe aus dem „Freischütz“.",
         "Ich könnte auch etwas auf Deutsch singen, zum Beispiel die Pamina."
@@ -8932,6 +8959,7 @@
       "characterId": "maestra-vera",
       "prompt": "Sehr gut, die hören wir gern. Bitte nur bis zum Ende der ersten Seite.",
       "translation": "Very good, we'd like to hear that. Only to the end of the first page, please.",
+      "task": "Confirm you'll sing only to the end of the first page.",
       "modelAnswers": ["Gern. Ich fange am Anfang an.", "Alles klar, bis zum Ende der ersten Seite."],
       "replies": [
         {
@@ -8946,6 +8974,7 @@
       "characterId": "maestra-vera",
       "prompt": "Dann hätten wir gern die Agathe, bitte ab dem Rezitativ.",
       "translation": "Then we'd like the Agathe, please, from the recitative.",
+      "task": "Agree to start from the recitative, and say you'll give the pianist the music.",
       "modelAnswers": ["Sehr gern, ab dem Rezitativ.", "Gern. Einen Moment, ich gebe dem Pianisten die Noten."],
       "replies": [
         {
@@ -8960,6 +8989,7 @@
       "characterId": "maestra-vera",
       "prompt": "Vielen Dank, das reicht uns. Sie hören von uns.",
       "translation": "Thank you very much, that's enough for us. You'll hear from us.",
+      "task": "The audition is over. Thank them for inviting you and say goodbye.",
       "modelAnswers": [
         "Vielen Dank für die Einladung. Auf Wiedersehen!",
         "Danke, dass ich vorsingen durfte. Auf Wiedersehen!"
@@ -8971,6 +9001,7 @@
       "characterId": "maestra-vera",
       "prompt": "Danke, wir unterbrechen hier. Sie waren etwas hinter dem Orchester. Hören Sie den Graben gut?",
       "translation": "Thank you, we'll stop here. You were a little behind the orchestra. Can you hear the pit well?",
+      "task": "From where you stand you can barely hear the orchestra. Tell the conductor.",
       "modelAnswers": ["Nein, ich höre das Orchester kaum.", "Ehrlich gesagt sehe ich den Monitor nicht gut."],
       "replies": [
         { "label": "Ich höre das Orchester kaum.", "next": "conv.buehne.bo-lautsprecher" },
@@ -8983,6 +9014,7 @@
       "characterId": "maestra-vera",
       "prompt": "Das kennen wir. Wir lassen den Lautsprecher in der ersten Gasse lauter machen. Und folgen Sie meinem Schlag, nicht dem Klang.",
       "translation": "We know that one. We'll have the speaker in the first wing turned up. And follow my beat, not the sound.",
+      "task": "That will help. Ask where you're picking up from.",
       "modelAnswers": ["Danke, das hilft. Ab wo machen wir weiter?", "Gut, ich schaue mehr auf Sie."],
       "replies": [{ "label": "Ab wo machen wir weiter?", "next": "conv.buehne.bo-weiter" }]
     },
@@ -8992,6 +9024,7 @@
       "characterId": "maestra-vera",
       "prompt": "Der Monitor hängt vorne am Rang, in der Mitte. Können Sie ihn jetzt sehen?",
       "translation": "The monitor hangs at the front of the circle, in the middle. Can you see it now?",
+      "task": "From your position you still can't see the monitor. Say so.",
       "modelAnswers": ["Ja, jetzt sehe ich Sie gut.", "Von meiner Position aus leider nicht."],
       "replies": [
         { "label": "Ja, jetzt sehe ich Sie.", "next": "conv.buehne.bo-weiter" },
@@ -9004,6 +9037,7 @@
       "characterId": "maestra-vera",
       "prompt": "Dann gehen Sie einen Schritt weiter nach vorne. Ich sage der Regie Bescheid.",
       "translation": "Then go one step further downstage. I'll let the director know.",
+      "task": "You've moved downstage and can see her now. Tell her.",
       "modelAnswers": ["Gut, so sehe ich Sie.", "Danke, von hier geht es."],
       "replies": [{ "label": "So sehe ich Sie.", "next": "conv.buehne.bo-weiter" }]
     },
@@ -9013,6 +9047,7 @@
       "characterId": "maestra-vera",
       "prompt": "Gut. Wir machen weiter zwei Takte vor Ziffer 30, mit Auftakt.",
       "translation": "Good. We'll carry on two bars before figure 30, with the upbeat.",
+      "task": "Repeat the restart back: two bars before figure 30, with the upbeat.",
       "modelAnswers": ["Zwei vor 30, mit Auftakt. Alles klar.", "Danke. Zwei Takte vor Ziffer 30."]
     },
     {
@@ -9021,6 +9056,7 @@
       "characterId": "nico",
       "prompt": "So, Kritik. Im zweiten Akt waren Sie bei Ihrem Auftritt nicht im Licht.",
       "translation": "Right, notes. In the second act you weren't in your light at your entrance.",
+      "task": "You missed your light because the scene change wasn't finished. Explain, or ask exactly where to stand.",
       "modelAnswers": [
         "Entschuldigung, wo genau soll ich stehen?",
         "Der Umbau war noch nicht fertig, deshalb war ich zu spät."
@@ -9036,6 +9072,7 @@
       "characterId": "nico",
       "prompt": "Auf Ihrer Markierung, einen Schritt weiter vorne. Dort kommt der Verfolger.",
       "translation": "On your spike mark, one step further downstage. That's where the followspot picks you up.",
+      "task": "Confirm: on your spike mark, one step further downstage.",
       "modelAnswers": ["Alles klar, einen Schritt weiter vorne.", "Gut, auf der Markierung. Danke."],
       "replies": [{ "label": "Alles klar.", "next": "conv.buehne.kritik-ende" }]
     },
@@ -9045,6 +9082,7 @@
       "characterId": "nico",
       "prompt": "Ah, danke, das klären wir mit der Technik. Warten Sie in der Gasse, bis die Inspizientin Sie schickt.",
       "translation": "Ah, thanks, we'll sort that out with the stage crew. Wait in the wing until the stage manager sends you on.",
+      "task": "You're not sure where to wait. Ask which wing.",
       "modelAnswers": ["Gut, ich warte auf das Zeichen.", "In welcher Gasse soll ich warten?"],
       "replies": [
         { "label": "Ich warte auf das Zeichen.", "next": "conv.buehne.kritik-ende" },
@@ -9057,6 +9095,7 @@
       "characterId": "nico",
       "prompt": "In der zweiten Gasse links, von der Bühne aus gesehen.",
       "translation": "In the second wing on the left, seen from the stage.",
+      "task": "Repeat it back: second wing on the left, seen from the stage.",
       "modelAnswers": ["Zweite Gasse links. Danke!", "Alles klar, von der Bühne aus gesehen."],
       "replies": [{ "label": "Danke!", "next": "conv.buehne.kritik-ende" }]
     },
@@ -9066,6 +9105,7 @@
       "characterId": "nico",
       "prompt": "Sonst war das sehr schön. Morgen ist Orchesterhauptprobe, um 18 Uhr. Gute Nacht!",
       "translation": "Otherwise that was very good. Tomorrow is the orchestra dress rehearsal, at 6 pm. Good night!",
+      "task": "Notes are over. Thank the director and say good night.",
       "modelAnswers": ["Danke, gute Nacht!", "Vielen Dank, bis morgen!"]
     },
     {
@@ -9074,6 +9114,7 @@
       "characterId": "ines",
       "prompt": "Guten Abend! Ich bin Ines, ich mache heute die Inspizienz. Sind Sie schon fertig in der Maske?",
       "translation": "Good evening! I'm Ines, I'm calling the show tonight. Are you done in make-up yet?",
+      "task": "You're still in make-up. Tell the stage manager you need another ten minutes.",
       "modelAnswers": ["Guten Abend! Ja, ich bin fertig.", "Nein, noch nicht. Ich brauche noch zehn Minuten."],
       "replies": [
         {
@@ -9092,6 +9133,7 @@
       "characterId": "ines",
       "prompt": "Kein Problem, wir haben noch zwanzig Minuten. Ich rufe Sie aus, wenn Sie dran sind.",
       "translation": "No problem, we still have twenty minutes. I'll call you over the tannoy when you're on.",
+      "task": "You're not sure where you'll hear the calls. Ask.",
       "modelAnswers": ["Danke. Wo höre ich die Durchsagen?", "Gut, danke. Ich komme dann sofort."],
       "replies": [
         {
@@ -9110,6 +9152,7 @@
       "characterId": "ines",
       "prompt": "Hier in der Garderobe ist ein Lautsprecher. Wenn Sie nichts hören, sagen Sie mir Bescheid.",
       "translation": "There's a speaker here in the dressing room. If you can't hear anything, let me know.",
+      "task": "Say you'll let her know if you can't hear anything.",
       "modelAnswers": ["Alles klar, danke.", "Gut, ich sage Ihnen Bescheid."],
       "replies": [
         {
@@ -9124,6 +9167,7 @@
       "characterId": "ines",
       "prompt": "Prima. Ihr erster Auftritt ist im ersten Akt, nach der Arie der Gräfin. Wissen Sie, von welcher Seite?",
       "translation": "Great. Your first entrance is in act one, after the Countess's aria. Do you know from which side?",
+      "task": "You think you enter from the left, but you aren't sure. Check with her.",
       "modelAnswers": ["Von links, oder?", "Nein, sagen Sie es mir bitte noch einmal."],
       "replies": [
         {
@@ -9142,6 +9186,7 @@
       "characterId": "ines",
       "prompt": "Von rechts, von der Bühne aus gesehen. Kommen Sie bitte fünf Minuten vorher zum Inspizientenpult.",
       "translation": "From the right, as seen from the stage. Please come to the prompt desk five minutes beforehand.",
+      "task": "Repeat it back: from the right, five minutes early. Then ask about after the show.",
       "modelAnswers": ["Von rechts, fünf Minuten vorher. Alles klar.", "Gut. Und nach der Vorstellung?"],
       "replies": [
         {
@@ -9156,6 +9201,7 @@
       "characterId": "ines",
       "prompt": "Zum Schlussapplaus rufe ich alle aus. Die Applausordnung hängt neben dem Pult.",
       "translation": "I'll call everyone for the curtain call. The curtain-call order is up next to the desk.",
+      "task": "Thank her and wish her a good show the theatre way.",
       "modelAnswers": ["Danke, dann bis gleich!", "Vielen Dank. Toi, toi, toi!"]
     },
     {
@@ -9164,6 +9210,7 @@
       "characterId": "mira",
       "prompt": "Toi, toi, toi! Ist das Ihre erste Vorstellung hier?",
       "translation": "Break a leg! Is this your first show here?",
+      "task": "It is your first show here, and you're a bit nervous. Tell her.",
       "modelAnswers": ["Toi, toi, toi! Ja, die erste.", "Ja, und ich bin ein bisschen nervös."],
       "replies": [
         {
@@ -9182,6 +9229,7 @@
       "characterId": "mira",
       "prompt": "Das ist ganz normal. Ines ruft uns rechtzeitig aus, und die Souffleuse ist auch da.",
       "translation": "That's completely normal. Ines will call us in good time, and the prompter is there too.",
+      "task": "Ask what happens if you go blank on stage.",
       "modelAnswers": ["Gut zu wissen, danke.", "Danke, das hilft. Und wenn ich einen Hänger habe?"],
       "replies": [
         {
@@ -9196,6 +9244,7 @@
       "characterId": "mira",
       "prompt": "Kennen Sie schon die Applausordnung? Beim Schlussapplaus kommen wir zusammen raus.",
       "translation": "Do you know the curtain-call order yet? We come out together at the curtain call.",
+      "task": "You haven't seen the curtain-call order. Ask where it's posted.",
       "modelAnswers": ["Nein, wo hängt sie?", "Ja. Aber wann verbeugen wir uns?"],
       "replies": [
         {
@@ -9214,6 +9263,7 @@
       "characterId": "mira",
       "prompt": "Neben dem Inspizientenpult. Erst der Chor, dann die kleinen Partien, dann wir.",
       "translation": "Next to the prompt desk. First the chorus, then the small roles, then us.",
+      "task": "Ask when the two of you take your bow.",
       "modelAnswers": ["Danke. Und wann verbeugen wir uns?", "Alles klar, nach den kleinen Partien."],
       "replies": [
         {
@@ -9228,6 +9278,7 @@
       "characterId": "mira",
       "prompt": "Ganz am Ende. Wir verbeugen uns zusammen, dann holen wir den Dirigenten.",
       "translation": "Right at the end. We bow together, then we bring on the conductor.",
+      "task": "Ask how many curtain calls you usually do.",
       "modelAnswers": ["Alles klar, danke!", "Gut. Wie viele Vorhänge machen wir?"],
       "replies": [
         {
@@ -9242,6 +9293,7 @@
       "characterId": "mira",
       "prompt": "Achtung, es geht los. Bis gleich auf der Bühne!",
       "translation": "Here we go, it's starting. See you on stage!",
+      "task": "The show is starting. Wish her luck and say see you on stage.",
       "modelAnswers": ["Bis gleich! Toi, toi, toi!", "Bis gleich auf der Bühne!"]
     },
     {
@@ -9249,6 +9301,7 @@
       "speaker": "Gewandmeisterin",
       "prompt": "Hallo, kommen Sie rein! Das ist Ihr Kostüm für den ersten Akt. Ziehen Sie es bitte einmal an.",
       "translation": "Hello, come in! This is your costume for the first act. Please try it on.",
+      "task": "You need somewhere to change. Ask where.",
       "modelAnswers": ["Gern. Wo kann ich mich umziehen?", "Danke. Soll ich die Schuhe auch anziehen?"],
       "replies": [
         {
@@ -9266,6 +9319,7 @@
       "speaker": "Gewandmeisterin",
       "prompt": "Gleich hier hinter dem Vorhang. Sagen Sie Bescheid, wenn Sie fertig sind.",
       "translation": "Just here behind the curtain. Let me know when you're ready.",
+      "task": "Say you'll be ready in a moment.",
       "modelAnswers": ["Alles klar, danke.", "Danke, ich bin gleich so weit."],
       "replies": [
         {
@@ -9279,6 +9333,7 @@
       "speaker": "Gewandmeisterin",
       "prompt": "So, wie fühlt sich das an? Passt alles?",
       "translation": "So, how does that feel? Does everything fit?",
+      "task": "The jacket is too tight when you breathe. Tell her.",
       "modelAnswers": [
         "Die Jacke ist etwas zu eng, besonders beim Atmen.",
         "Ja, sehr gut. Nur die Ärmel sind etwas zu lang."
@@ -9299,6 +9354,7 @@
       "speaker": "Gewandmeisterin",
       "prompt": "Kein Problem, das machen wir weiter. Atmen Sie bitte einmal tief ein.",
       "translation": "No problem, we'll let it out. Please take a deep breath.",
+      "task": "After a deep breath it's better, but it's still tight lower down. Say so.",
       "modelAnswers": ["Ja, so ist es schon besser.", "Hier unten ist es noch ein bisschen eng."],
       "replies": [
         {
@@ -9312,6 +9368,7 @@
       "speaker": "Gewandmeisterin",
       "prompt": "Probieren Sie es ruhig aus. Im zweiten Akt liegen Sie ja am Boden.",
       "translation": "Go ahead and try it. In the second act you're lying on the floor, after all.",
+      "task": "You can kneel, but it's very tight at the knees. Tell her.",
       "modelAnswers": ["Ja, das geht gut.", "Das geht, aber an den Knien ist es sehr eng."],
       "replies": [
         {
@@ -9325,6 +9382,7 @@
       "speaker": "Gewandmeisterin",
       "prompt": "Gut. Dann ändern wir das bis Donnerstag. Die zweite Anprobe ist am Donnerstag um 14 Uhr.",
       "translation": "Good. Then we'll alter it by Thursday. The second fitting is on Thursday at 2 pm.",
+      "task": "Confirm the second fitting: Thursday at 2 pm.",
       "modelAnswers": ["Donnerstag um 14 Uhr, das passt. Vielen Dank!", "Gut, bis Donnerstag. Danke schön!"]
     },
     {
@@ -9332,6 +9390,7 @@
       "speaker": "Maskenbildner",
       "prompt": "Guten Abend! Setzen Sie sich bitte. Haben Sie Allergien?",
       "translation": "Good evening! Please have a seat. Do you have any allergies?",
+      "task": "You're allergic to latex. Tell the make-up artist.",
       "modelAnswers": ["Ja, ich bin allergisch gegen Latex.", "Nein, ich habe keine Allergien."],
       "replies": [
         {
@@ -9349,6 +9408,7 @@
       "speaker": "Maskenbildner",
       "prompt": "Gut, dass Sie das sagen. Dann nehme ich einen anderen Kleber.",
       "translation": "Good that you mention it. Then I'll use a different glue.",
+      "task": "Thank him. Mention that you said the same at the costume fitting.",
       "modelAnswers": ["Danke, das ist sehr nett.", "Danke. Bei der Anprobe habe ich es auch gesagt."],
       "replies": [
         {
@@ -9362,6 +9422,7 @@
       "speaker": "Maskenbildner",
       "prompt": "So, jetzt kommt die Perücke. Sitzt sie gut, oder drückt sie irgendwo?",
       "translation": "Right, now the wig. Does it sit well, or is it pressing anywhere?",
+      "task": "The wig is pressing a little at the back on the left. Say so.",
       "modelAnswers": ["Sie sitzt gut, danke.", "Hinten links drückt sie ein bisschen."],
       "replies": [
         {
@@ -9379,6 +9440,7 @@
       "speaker": "Maskenbildner",
       "prompt": "Dann stecke ich sie noch einmal fest. Ist das jetzt besser?",
       "translation": "Then I'll pin it again. Is that better now?",
+      "task": "It sits well now. Tell him it's much better.",
       "modelAnswers": ["Ja, viel besser. Danke!", "Ja, jetzt sitzt sie gut."],
       "replies": [
         {
@@ -9392,6 +9454,7 @@
       "speaker": "Maskenbildner",
       "prompt": "Fertig! Nach der Vorstellung kommen Sie bitte zum Abschminken wieder her.",
       "translation": "Done! After the performance, please come back here to take your make-up off.",
+      "task": "Say you'll come back after the show, and thank him.",
       "modelAnswers": ["Mache ich. Vielen Dank!", "Alles klar, bis nachher!"]
     },
     {
@@ -9400,6 +9463,7 @@
       "characterId": "alex",
       "prompt": "Hallo, ich bin Alex von der Technik. Ihre Requisiten liegen hier auf dem Requisitentisch.",
       "translation": "Hi, I'm Alex from the stage crew. Your props are here on the props table.",
+      "task": "You need the letter for your second scene. Ask Alex where it is.",
       "modelAnswers": [
         "Hallo Alex! Wo ist mein Brief für die zweite Szene?",
         "Danke! Wo lege ich die Requisiten nach der Szene ab?"
@@ -9421,6 +9485,7 @@
       "characterId": "alex",
       "prompt": "Der Brief liegt ganz links, neben dem Fächer. Den Degen bekommen Sie kurz vor dem Auftritt von der Requisiteurin.",
       "translation": "The letter is on the far left, next to the fan. The props master gives you the rapier just before your entrance.",
+      "task": "You'll be handed a rapier. Ask whether it's heavy.",
       "modelAnswers": ["Danke. Ist der Degen schwer?", "Alles klar. Und das Glas im dritten Akt?"],
       "replies": [
         {
@@ -9435,6 +9500,7 @@
       "characterId": "alex",
       "prompt": "Echt genug. Er ist aus Aluminium, aber fuchteln Sie bitte trotzdem nicht damit herum.",
       "translation": "Real enough. It's aluminium, but please don't wave it about all the same.",
+      "task": "Promise him you'll be careful with it.",
       "modelAnswers": ["Versprochen!", "Keine Sorge, ich bin vorsichtig."],
       "replies": [
         {
@@ -9449,6 +9515,7 @@
       "characterId": "alex",
       "prompt": "Nach der Szene legen Sie alles wieder hier auf den Tisch. Das Glas ist zerbrechlich, also bitte nicht in der Gasse abstellen.",
       "translation": "After the scene, put everything back here on the table. The glass is fragile, so please don't leave it in the wings.",
+      "task": "Ask what to do if one of your props is missing.",
       "modelAnswers": ["Alles klar, alles zurück auf den Tisch.", "Verstanden. Und wenn mir etwas fehlt?"],
       "replies": [
         {
@@ -9463,6 +9530,7 @@
       "characterId": "alex",
       "prompt": "Dann sagen Sie es sofort der Requisite oder mir. Wir sind immer hinter der Bühne.",
       "translation": "Then tell the props department or me straight away. We're always backstage.",
+      "task": "Thank Alex for his help.",
       "modelAnswers": ["Super, danke, Alex!", "Gut zu wissen. Danke!"]
     },
     {
@@ -9471,6 +9539,7 @@
       "characterId": "herr-berger",
       "prompt": "Guten Tag! Sie sehen aus, als ob Sie etwas suchen. Kann ich Ihnen helfen?",
       "translation": "Good afternoon! You look as if you are looking for something. Can I help you?",
+      "task": "You're at a tram stop and lost. Ask how to get to the theatre.",
       "modelAnswers": [
         "Ja, gern. Wie komme ich zum Theater?",
         "Danke! Welche Linie fährt zum Theater?"
@@ -9492,6 +9561,7 @@
       "characterId": "herr-berger",
       "prompt": "Zum Theater? Da nehmen Sie die Linie 4 Richtung Altstadt. Die kommt alle zehn Minuten.",
       "translation": "To the theatre? Take the number 4 towards the old town. It comes every ten minutes.",
+      "task": "You'll need to know your stop. Ask where to get off.",
       "modelAnswers": [
         "Danke! Wo muss ich aussteigen?",
         "Und wo bekomme ich eine Fahrkarte?"
@@ -9513,6 +9583,7 @@
       "characterId": "herr-berger",
       "prompt": "Am Automaten dort drüben oder in der App. Haben Sie ein Deutschlandticket? Das gilt auch in der Straßenbahn.",
       "translation": "From the machine over there or in the app. Do you have a Deutschlandticket? It is valid on the tram too.",
+      "task": "You have a Deutschlandticket. Tell him.",
       "modelAnswers": [
         "Ja, ich habe ein Deutschlandticket.",
         "Nein, ich kaufe eine Fahrkarte am Automaten."
@@ -9530,6 +9601,7 @@
       "characterId": "herr-berger",
       "prompt": "Steigen Sie am Theaterplatz aus, das ist die fünfte Haltestelle. Ich bin dreißig Jahre Straßenbahn gefahren, ich kenne jede Haltestelle!",
       "translation": "Get off at Theaterplatz, that is the fifth stop. I drove trams for thirty years, I know every stop!",
+      "task": "Thank him, and ask whether he's going to the theatre too.",
       "modelAnswers": [
         "Wirklich? Vielen Dank für die Hilfe!",
         "Toll! Fahren Sie auch zum Theater?"
@@ -9547,6 +9619,7 @@
       "characterId": "herr-berger",
       "prompt": "Heute nicht, aber am Samstag gehe ich in die Oper. Singen Sie da etwa mit?",
       "translation": "Not today, but on Saturday I am going to the opera. Are you singing in it, by any chance?",
+      "task": "You are singing on Saturday. Tell him, and say you'll see him then.",
       "modelAnswers": [
         "Ja, ich singe am Samstag! Bis dann!",
         "Ja, ich bin Gast in der Produktion. Viel Spaß am Samstag!"
@@ -9558,6 +9631,7 @@
       "characterId": "frau-klose",
       "prompt": "Herzlich willkommen! Ich bin Frau Klose. Hier sind Ihre Schlüssel: der große für die Haustür, der kleine für die Wohnung.",
       "translation": "Welcome! I am Frau Klose. Here are your keys: the big one for the front door, the small one for the flat.",
+      "task": "You've got the keys. Now ask your landlady for the wifi password.",
       "modelAnswers": [
         "Vielen Dank! Wo ist der Briefkasten?",
         "Danke! Wie ist das WLAN-Passwort?"
@@ -9579,6 +9653,7 @@
       "characterId": "frau-klose",
       "prompt": "Unten neben der Haustür. Ich schreibe gleich Ihren Namen auf den Briefkasten und an die Klingel.",
       "translation": "Downstairs next to the front door. I will put your name on the letterbox and by the doorbell right away.",
+      "task": "Thank her, and ask where the rubbish goes.",
       "modelAnswers": [
         "Danke, das ist sehr nett.",
         "Super. Und wohin kommt der Müll?"
@@ -9596,6 +9671,7 @@
       "characterId": "frau-klose",
       "prompt": "Das Passwort steht auf dem Zettel am Kühlschrank. Die Waschmaschine ist im Keller, die können Sie gern benutzen.",
       "translation": "The password is on the note on the fridge. The washing machine is in the cellar; you are welcome to use it.",
+      "task": "You'll need to sort the rubbish. Ask where it goes.",
       "modelAnswers": [
         "Perfekt, danke!",
         "Danke! Und wohin kommt der Müll?"
@@ -9613,6 +9689,7 @@
       "characterId": "frau-klose",
       "prompt": "Die Tonnen stehen im Hof: gelb für Verpackungen, blau für Papier, braun für Bioabfall und schwarz für den Rest.",
       "translation": "The bins are in the courtyard: yellow for packaging, blue for paper, brown for food waste and black for everything else.",
+      "task": "Repeat the bin colours back so you remember them.",
       "modelAnswers": [
         "Alles klar, danke für die Erklärung.",
         "Gelb, blau, braun, schwarz. Das merke ich mir!"
@@ -9630,6 +9707,7 @@
       "characterId": "frau-klose",
       "prompt": "Gern! Und hier ist noch die Wohnungsgeberbestätigung für Ihre Anmeldung beim Bürgeramt.",
       "translation": "You are welcome! And here is the landlord’s confirmation for your registration at the Bürgeramt.",
+      "task": "You need this for your registration appointment. Thank her, and ask where the Bürgeramt is.",
       "modelAnswers": [
         "Danke, die brauche ich für meinen Termin.",
         "Vielen Dank! Wo ist das Bürgeramt?"
@@ -9640,6 +9718,7 @@
       "speaker": "KBB",
       "prompt": "Schön, dass Sie da sind. Für die Abrechnung brauche ich noch ein paar Angaben von Ihnen.",
       "translation": "Good to see you. For the payroll I still need a few details from you.",
+      "task": "Of course. Ask what they need from you.",
       "modelAnswers": [
         "Natürlich. Was brauchen Sie?",
         "Gern. Hier ist mein Reisepass."
@@ -9660,6 +9739,7 @@
       "speaker": "KBB",
       "prompt": "Ihre Steuer-ID, Ihre Bankverbindung und eine Kopie von Ihrem Reisepass.",
       "translation": "Your tax ID, your bank details and a copy of your passport.",
+      "task": "Hand over your passport, and say you'll email your tax ID.",
       "modelAnswers": [
         "Hier ist mein Pass. Die Steuer-ID schicke ich Ihnen per E-Mail.",
         "Ich habe leider keine Steuer-ID."
@@ -9680,6 +9760,7 @@
       "speaker": "KBB",
       "prompt": "Danke, den kopiere ich kurz. Haben Sie auch eine Steuer-ID?",
       "translation": "Thanks, I will just copy it. Do you have a tax ID too?",
+      "task": "You don't live in Germany, so you have no German tax ID. Explain.",
       "modelAnswers": [
         "Ja, die Nummer habe ich hier.",
         "Nein, ich wohne nicht in Deutschland."
@@ -9700,6 +9781,7 @@
       "speaker": "KBB",
       "prompt": "Kein Problem, das ist bei Gästen nicht selten. Das kläre ich mit der Lohnbuchhaltung.",
       "translation": "No problem, that is not unusual with guests. I will sort it out with payroll.",
+      "task": "Ask whether they need anything else.",
       "modelAnswers": [
         "Danke. Brauchen Sie sonst noch etwas?",
         "Gut, vielen Dank."
@@ -9716,6 +9798,7 @@
       "speaker": "KBB",
       "prompt": "Nur noch Ihre Bankverbindung. Schreiben Sie Ihre IBAN bitte hier auf das Formular.",
       "translation": "Just your bank details. Please write your IBAN here on the form.",
+      "task": "You don't know your IBAN by heart. Ask whether you can email it.",
       "modelAnswers": [
         "Gern. Haben Sie einen Kuli?",
         "Ich habe sie nicht im Kopf. Kann ich sie Ihnen per E-Mail schicken?"
@@ -9726,6 +9809,7 @@
       "speaker": "Kantine",
       "prompt": "Hallo! Was darf's sein?",
       "translation": "Hello! What can I get you?",
+      "task": "You're in the canteen at lunch. Ask what there is today.",
       "modelAnswers": ["Hallo! Was gibt es heute?", "Ich hätte gern das Tagesgericht, bitte."],
       "replies": [
         {
@@ -9743,6 +9827,7 @@
       "speaker": "Kantine",
       "prompt": "Das Tagesgericht ist Gulasch, und dann gibt es noch eine Gemüsesuppe.",
       "translation": "The dish of the day is goulash, and there's also a vegetable soup.",
+      "task": "You don't eat meat. Ask whether there's something vegetarian.",
       "modelAnswers": ["Gibt es auch etwas Vegetarisches?", "Dann nehme ich das Gulasch, bitte."],
       "replies": [
         {
@@ -9760,6 +9845,7 @@
       "speaker": "Kantine",
       "prompt": "Ja, die Suppe ist vegetarisch. Möchten Sie Brot dazu?",
       "translation": "Yes, the soup is vegetarian. Would you like bread with it?",
+      "task": "Yes to bread with the soup, please.",
       "modelAnswers": ["Ja, gerne, mit Brot.", "Nein danke, ohne Brot, bitte."],
       "replies": [
         {
@@ -9773,6 +9859,7 @@
       "speaker": "Kantine",
       "prompt": "Gern. Mit Nudeln oder mit Reis?",
       "translation": "Sure. With pasta or with rice?",
+      "task": "Choose rice.",
       "modelAnswers": ["Mit Reis, bitte.", "Mit Nudeln, aber ohne Soße, bitte."],
       "replies": [
         {
@@ -9786,6 +9873,7 @@
       "speaker": "Kantine",
       "prompt": "Bitte schön. Noch etwas zu trinken, oder einen Nachtisch?",
       "translation": "Here you are. Anything to drink, or a dessert?",
+      "task": "You'd like a coffee to take away.",
       "modelAnswers": ["Einen Kaffee zum Mitnehmen, bitte.", "Nein danke, das ist alles."],
       "replies": [
         {
@@ -9803,6 +9891,7 @@
       "speaker": "Kantine",
       "prompt": "Zahlen Sie dann bitte hier an der Kasse. Bar oder mit Karte?",
       "translation": "Then please pay here at the till. Cash or card?",
+      "task": "Ask whether you can pay by card.",
       "modelAnswers": ["Kann ich mit Karte zahlen?", "Ich zahle bar."],
       "replies": [
         {
@@ -9820,6 +9909,7 @@
       "speaker": "Kantine",
       "prompt": "Tut mir leid, die Kartenzahlung geht heute nicht. Leider nur bar.",
       "translation": "Sorry, card payment isn't working today. Cash only, I'm afraid.",
+      "task": "No card today. Say you'll pay cash, or check whether you have any.",
       "modelAnswers": ["Kein Problem, dann zahle ich bar.", "Oh, Moment, ich schaue mal, ob ich Bargeld habe."],
       "replies": [
         {
@@ -9833,6 +9923,7 @@
       "speaker": "Kantine",
       "prompt": "Danke schön, und hier ist Ihr Wechselgeld. Guten Appetit!",
       "translation": "Thank you, and here's your change. Enjoy your meal!",
+      "task": "Thank her and wish her a good day.",
       "modelAnswers": ["Danke schön! Schönen Tag noch!", "Danke, Ihnen auch!"]
     },
     {
@@ -9841,6 +9932,7 @@
       "characterId": "ben",
       "prompt": "Mahlzeit! Sie sind der neue Gast, oder? Setzen Sie sich doch zu uns.",
       "translation": "Enjoy your lunch! You're the new guest, aren't you? Come and sit with us.",
+      "task": "A singer invites you over. Greet him the canteen way and ask whether the seat is free.",
       "modelAnswers": ["Mahlzeit! Danke, ist hier noch frei?", "Danke! Ja, ich bin nur für diese Produktion hier."],
       "replies": [
         {
@@ -9859,6 +9951,7 @@
       "characterId": "ben",
       "prompt": "Ja, klar. Ich bin Ben, ich singe den Bartolo. Wollen wir uns duzen?",
       "translation": "Yes, of course. I'm Ben, I'm singing Bartolo. Shall we say du?",
+      "task": "Ben offers du. Ask whether everyone in the house says du.",
       "modelAnswers": ["Gerne, das freut mich.", "Ja, gerne! Sagt man hier im Haus immer du?"],
       "replies": [
         {
@@ -9877,6 +9970,7 @@
       "characterId": "ben",
       "prompt": "Für den Figaro? Schön! Ich bin Ben, ich singe den Bartolo. Wollen wir uns duzen?",
       "translation": "For the Figaro? Lovely! I'm Ben, I'm singing Bartolo. Shall we say du?",
+      "task": "Ben offers du. Accept, and say you're pleased to meet him.",
       "modelAnswers": ["Gerne, das freut mich.", "Ja, gerne. Freut mich, Ben!"],
       "replies": [
         {
@@ -9891,6 +9985,7 @@
       "characterId": "ben",
       "prompt": "Unter Sängern meistens, ja. Bei der Intendanz und bei der Dirigentin warte ich lieber, bis sie es mir anbieten.",
       "translation": "Among singers mostly, yes. With the management and the conductor I'd rather wait until they offer it.",
+      "task": "That's useful to know. Accept the du.",
       "modelAnswers": ["Gut zu wissen. Dann gerne du!", "Danke, das ist hilfreich."],
       "replies": [
         {
@@ -9905,6 +10000,7 @@
       "characterId": "ben",
       "prompt": "Super. Und, wie war deine erste Probe?",
       "translation": "Great. So, how was your first rehearsal?",
+      "task": "Your first rehearsal went well but was long. Tell him, or ask how long he's been in the ensemble.",
       "modelAnswers": ["Gut, aber ziemlich lang!", "Sehr schön. Wie lange bist du schon im Ensemble?"],
       "replies": [
         {
@@ -9919,6 +10015,7 @@
       "characterId": "ben",
       "prompt": "Seit acht Jahren. Wenn du Fragen hast, frag einfach. Guten Appetit!",
       "translation": "For eight years. If you have any questions, just ask. Enjoy your meal!",
+      "task": "Thank Ben, wish him a good meal, and say see you at rehearsal.",
       "modelAnswers": ["Danke, Ben! Guten Appetit!", "Das ist nett, danke. Bis später auf der Probe!"]
     }
   ],
