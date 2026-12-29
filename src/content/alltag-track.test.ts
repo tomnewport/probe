@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import { loadContentFile } from './validate'
 import type { ConversationNode, Lesson, VocabItem } from './schema'
-import { prefixPairs, reachableNodes } from './track-helpers'
+import { finalPunctuationProblems, prefixPairs, reachableNodes } from './track-helpers'
 
 // The Alltag track (#190, split out of #63): travel, housing, and the registration and tax words
 // a guest meets, with Herr Berger and Frau Klose as the locals.
@@ -74,12 +74,11 @@ describe('Alltag track', () => {
     }
   })
 
-  it('leaves final punctuation off phrases, gives each reviewed alternatives, and marks phrases, and only phrases, with a phrase. id', () => {
+  it('ends only questions with punctuation, gives each reviewed alternatives, and marks phrases, and only phrases, with a phrase. id', () => {
     for (const v of vocabItems) {
       expect(v.partOfSpeech === 'phrase', v.id).toBe(v.id.startsWith('phrase.'))
       if (v.partOfSpeech !== 'phrase') continue
-      expect(v.de, v.id).not.toMatch(/[.!?]$/)
-      for (const en of v.en) expect(en, v.id).not.toMatch(/[.!?]$/)
+      expect(finalPunctuationProblems(v), v.id).toEqual([])
       expect(v.alternatives?.en?.length, v.id).toBeGreaterThan(0)
     }
   })

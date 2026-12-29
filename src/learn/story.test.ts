@@ -147,6 +147,19 @@ describe('renderStoryLesson', () => {
     expect(playStory).toHaveBeenCalledWith({ audioId: 'audio.story.one', text: first.paragraphs.join(' ') })
   })
 
+  it('plays one sentence at a time, only with a player (#241)', () => {
+    render()
+    expect(q('.story-play')).toBeNull()
+    container.replaceChildren()
+    const playStory = Object.assign(vi.fn(() => Promise.resolve()), { stop: vi.fn() })
+    render({ playStory })
+    const plays = [...container.querySelectorAll<HTMLButtonElement>('.story-play')]
+    expect(plays.map((b) => b.getAttribute('aria-label'))).toEqual(['Play sentence 1', 'Play sentence 2'])
+    plays[1].click()
+    expect(playStory.stop).toHaveBeenCalled()
+    expect(playStory).toHaveBeenCalledWith({ audioId: 'tts.story.one.sentence.2', text: 'Bitte pünktlich sein!' })
+  })
+
   it('keeps the story audio playing between questions, stopping it only for the next story and at the end', () => {
     const playStory = Object.assign(vi.fn(() => Promise.resolve()), { stop: vi.fn() })
     const { onComplete } = render({ playStory })

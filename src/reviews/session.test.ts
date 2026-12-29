@@ -37,7 +37,7 @@ describe('reviewCard', () => {
     expect(reviewCard('vocab.pfoertner:en-de', bundle)).toMatchObject({
       kind: 'typed',
       direction: 'en-de',
-      prompt: item('vocab.pfoertner').en[0],
+      prompt: `the ${item('vocab.pfoertner').en[0]}`,
       accepted: [german('vocab.pfoertner')],
     })
   })
@@ -139,14 +139,14 @@ describe('startReviewSession', () => {
 
     // Most overdue first, English → German.
     expect(root.querySelector('.flashcards-direction')?.textContent).toBe('English → German')
-    expect(prompt()).toBe(item('vocab.pfoertner').en[0])
+    expect(prompt()).toBe(`the ${item('vocab.pfoertner').en[0]}`)
     buttonNamed("I don't know").click()
     buttonNamed('Continue').click()
     expect(prompt()).toBe(german('vocab.probe'))
     type(deEnAnswers(item('vocab.probe'))[0])
     buttonNamed('Continue').click()
     // The missed card comes back in the same session.
-    expect(prompt()).toBe(item('vocab.pfoertner').en[0])
+    expect(prompt()).toBe(`the ${item('vocab.pfoertner').en[0]}`)
     type(german('vocab.pfoertner'))
     buttonNamed('Continue').click()
     expect(root.querySelector('.flashcards-done')?.textContent).toBe('Every card answered correctly.')

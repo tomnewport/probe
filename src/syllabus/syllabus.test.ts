@@ -305,7 +305,7 @@ describe('Syllabus screen', () => {
     const option = (name: string) =>
       [...root().querySelectorAll<HTMLButtonElement>('.multiple-choice-option')].find((b) => b.textContent === name)!
 
-    it('runs the lesson’s exercises in place of the placeholder, then the checkpoint, whose Continue opens the session’s next step', async () => {
+    it('runs the lesson’s exercises in place of the placeholder, then the checkpoint, which leads back to Today or on to the next step', async () => {
       const repo = new MemoryRepo()
       const { win } = mount('/probe/#/syllabus/kurz.wort', { content, repo })
       await settle()
@@ -330,11 +330,12 @@ describe('Syllabus screen', () => {
       expect(document.activeElement).toBe(root().querySelector('.checkpoint h2'))
       expect(isLessonActive()).toBe(false)
 
-      const next = root().querySelector<HTMLAnchorElement>('.checkpoint .session-continue')!
-      expect(text(next)).toBe('Continue')
-      // A lesson is followed by a Speed drill in today's session.
-      expect(next.getAttribute('href')).toBe('#/speed/listening')
-      expect(text(root().querySelector('.checkpoint .session-end-next')!)).toBe('Next: Listening drill')
+      const today = root().querySelector<HTMLAnchorElement>('.checkpoint .session-continue')!
+      expect([text(today), today.getAttribute('href')]).toEqual(['Back to Today', '#/'])
+      const next = root().querySelector<HTMLAnchorElement>('.checkpoint .session-end-again')!
+      // A lesson is followed by a Speed drill, or a game on every other day, in today's session.
+      expect(next.getAttribute('href')).toMatch(/^#\/speed\/\w/)
+      expect(text(next)).toMatch(/^Next: \S/)
       // The checkpoint keeps the session screen until the learner leaves it.
       expect(isSessionShown()).toBe(true)
       win.followHash('#/syllabus/kurz.grammatik')
