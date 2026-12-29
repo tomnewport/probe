@@ -97,15 +97,15 @@ describe('Weg zur Bühne', () => {
     expect(wegZurBuehne.id).toBe('weg-zur-buehne')
   })
 
-  it('shows a map with corridors and named rooms, each with a door', () => {
+  it('shows a map with corridors and rooms, each door with a letter that doesn’t give its name away (#292)', () => {
     start()
     expect(map().querySelectorAll('.wzb-corridor')).toHaveLength(HOUSE.corridors.length)
     const labels = [...map().querySelectorAll('.wzb-room-label')].map(text)
-    expect(labels).toEqual(HOUSE.rooms.map((r) => r.de))
-    expect(labels).toEqual(expect.arrayContaining(['Kantine', 'Maske', 'Probebühne', 'Requisite', 'Auftritt']))
+    expect(labels).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'])
+    for (const { de } of HOUSE.rooms) expect(map().outerHTML).not.toContain(de)
     expect([...map().querySelectorAll('.wzb-area-label')].map(text)).toEqual(['Bühne', 'Zuschauerraum'])
     expect(door('maske').getAttribute('role')).toBe('button')
-    expect(door('maske').getAttribute('aria-label')).toBe('Door: Maske')
+    expect(door('maske').getAttribute('aria-label')).toBe('Door B')
     expect(at()).toBe(HOUSE.start)
   })
 
@@ -194,10 +194,10 @@ describe('Weg zur Bühne', () => {
     start()
     // A door has to be reached before it can be tapped.
     door('maske').dispatchEvent(new MouseEvent('click', { bubbles: true }))
-    expect(message()).toBe('Walk to the door first: Maske.')
+    expect(message()).toBe('Walk to door B first.')
     expect(lives()).toBe(`Lives: ${LIVES}`)
     walkTo('gang-2')
-    expect(message()).toBe('Doors here: Maske.')
+    expect(message()).toBe('Door here: B.')
     expect(outcome()).toBeUndefined()
     vi.advanceTimersByTime(5000)
     door('maske').dispatchEvent(new MouseEvent('click', { bubbles: true }))
@@ -215,11 +215,11 @@ describe('Weg zur Bühne', () => {
     start()
     walkTo('gang-1')
     door('kantine').dispatchEvent(new MouseEvent('click', { bubbles: true }))
-    expect(message()).toBe('Wrong door: Kantine (canteen). 2 lives left.')
+    expect(message()).toBe('Wrong door: A is Kantine (canteen). 2 lives left.')
     expect(outcome()).toBe('wrong')
     expect(lives()).toBe('Lives: 2')
     door('kantine').dispatchEvent(new MouseEvent('click', { bubbles: true }))
-    expect(message()).toBe('Wrong door: Kantine (canteen). 1 life left.')
+    expect(message()).toBe('Wrong door: A is Kantine (canteen). 1 life left.')
     expect(ended).toEqual([])
     // Doors respond to the keyboard too.
     key('Enter', door('kantine'))
@@ -233,7 +233,7 @@ describe('Weg zur Bühne', () => {
     key('ArrowRight')
     vi.advanceTimersByTime(SECONDS * 1000)
     expect(lives()).toBe('Lives: 2')
-    expect(message()).toBe('Time’s up. Correct door: Maske. 2 lives left. Level 2: von der Bühne aus gesehen.')
+    expect(message()).toBe('Time’s up. Correct door: B (Maske). 2 lives left. Level 2: von der Bühne aus gesehen.')
     expect(outcome()).toBe('wrong')
     expect(at()).toBe(HOUSE.start)
     expect(time()).toBe(`Time: ${SECONDS} s`)
@@ -293,7 +293,7 @@ describe('Weg zur Bühne', () => {
     for (const room of ['maske', 'kantine', 'probebuehne', 'garderoben', 'requisite']) {
       tap(room)
       expect(at()).toBe(HOUSE.start)
-      expect(message()).toMatch(/^Walk to the door first: /)
+      expect(message()).toMatch(/^Walk to door [A-I] first/)
     }
     expect(lives()).toBe(`Lives: ${LIVES}`)
     expect(score()).toBe(0)
@@ -322,7 +322,7 @@ describe('Weg zur Bühne', () => {
     pointer('click', 10.5, 2.5)
     expect(at()).toBe('gang-2')
     expect(lives()).toBe(`Lives: ${LIVES}`)
-    expect(message()).toBe('Doors here: Maske.')
+    expect(message()).toBe('Door here: B.')
     // A drag that wanders off and comes back to the door it started on doesn't open it either.
     walkTo('gang-1')
     pointer('pointerdown', 7, 2.5)
@@ -337,7 +337,7 @@ describe('Weg zur Bühne', () => {
     pointer('pointermove', 7.2, 2.4)
     pointer('pointerup', 7.2, 2.4)
     pointer('click', 7.2, 2.4)
-    expect(message()).toMatch(/^Wrong door: Kantine/)
+    expect(message()).toMatch(/^Wrong door: A is Kantine/)
     expect(lives()).toBe('Lives: 2')
   })
 
@@ -385,7 +385,7 @@ describe('Weg zur Bühne', () => {
     pointer('pointerup', d.x + 0.2, d.y + 0.1)
     pointer('click', d.x + 0.2, d.y + 0.1)
     expect(at()).toBe(HOUSE.start)
-    expect(message()).toBe('Walk to the door first: Maske.')
+    expect(message()).toBe('Walk to door B first.')
     expect(lives()).toBe(`Lives: ${LIVES}`)
   })
 

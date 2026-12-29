@@ -76,5 +76,5 @@ Each file in [`mockups/`](mockups/) shows one phone screen from the brochure wit
 | 14 | Checkpoint | Built, not yet shown (#119) |
 | 15 | Weg zur Bühne | Built |
 | 16 | Dispo-Uhr | In progress (#50) |
-| 17 | Takt-Schlange | Later (#53) |
+| 17 | Takt-Schlange | Built (#53) |
 | 18 | Requisiten-Jagd | Later (#54) |

@@ -4,7 +4,8 @@
  * default matcher.
  *
  * - Correct: matches an accepted answer ignoring case and surrounding whitespace, with
- *   optional sentence punctuation ignored and `ae/oe/ue/ss` accepted for `ä/ö/ü/ß`.
+ *   optional sentence punctuation ignored, `ae/oe/ue/ss` accepted for `ä/ö/ü/ß` and English
+ *   short forms matching their full forms (`I'll` and `I will`).
  * - Almost: one edit (Levenshtein distance 1, after that normalisation) away from an
  *   accepted answer of `ALMOST_MIN_LETTERS` or more letters. The caller shows the spelling
  *   and requeues the card, as for a wrong answer.
@@ -28,8 +29,9 @@ const ARTICLES = new Set([
 
 /**
  * Normalises an answer for comparison: Unicode NFC, lower case, trimmed, inner whitespace
- * collapsed, and `ä/ö/ü/ß` spelled `ae/oe/ue/ss`. Sentence-ending marks and the comma
- * before a final please/bitte are optional (#172). Curly apostrophes match straight ones.
+ * collapsed, and `ä/ö/ü/ß` spelled `ae/oe/ue/ss`. Sentence-ending marks and commas are
+ * optional (#172, #276). Curly apostrophes match straight ones, and `Countess's` matches
+ * `Countess'` (#250): both are standard for a name ending in s.
  */
 export function normaliseAnswer(text: string): string {
   return text
@@ -38,13 +40,35 @@ export function normaliseAnswer(text: string): string {
     .trim()
     .replace(/[.!?]+$/, '')
     .trimEnd()
-    .replace(/(\S)\s*,\s*(please|bitte)$/, '$1 $2')
+    // A comma between digits is part of the number.
+    .replace(/(?<!\d)\s*,\s*|\s*,\s*(?!\d)/g, ' ')
     .replace(/\s+/g, ' ')
+    .trim()
     .replace(/ä/g, 'ae')
     .replace(/ö/g, 'oe')
     .replace(/ü/g, 'ue')
     .replace(/ß/g, 'ss')
     .replace(/’/g, "'")
+    .replace(/s's(?= |$)/g, "s'")
+}
+
+/** English short forms and the full form each stands for, on normalised text. */
+const CONTRACTIONS: readonly (readonly [RegExp, string])[] = [
+  [/\bwon't\b/g, 'will not'],
+  [/\b(?:can't|cannot)\b/g, 'can not'],
+  [/\b(\w+)n't\b/g, '$1 not'],
+  [/\b(i)'m\b/g, '$1 am'],
+  [/\b(you|we|they)'re\b/g, '$1 are'],
+  [/\b(i|you|he|she|it|we|they|that|there)'ll\b/g, '$1 will'],
+  [/\b(i|you|we|they)'ve\b/g, '$1 have'],
+  // `'d` before another word can be "had"; before "like" it is always "would".
+  [/\b(i|you|he|she|we|they)'d like\b/g, '$1 would like'],
+  [/\b(he|she|it|that|there|here|what|where|when|who|how)'s\b/g, '$1 is'],
+]
+
+/** Normalised text with English short forms written out, so `I will` matches `I'll` (#256). */
+function writtenOut(normalised: string): string {
+  return CONTRACTIONS.reduce((text, [short, full]) => text.replace(short, full), normalised)
 }
 
 /**
@@ -109,15 +133,16 @@ export function gradeAgainst(input: string, accepted: string): Verdict {
   const given = normaliseAnswer(input)
   const expected = normaliseAnswer(accepted)
   if (given === '') return 'wrong'
-  if (given === expected) return 'correct'
-  // A typo in the final please/bitte must not make its comma count as a second edit.
-  const nearGiven = / (?:please|bitte)$/.test(expected)
-    ? given.replace(/(\S)\s*,\s*([^\s,]+)$/, '$1 $2')
-    : given
-  if (levenshtein(nearGiven, expected) !== 1) return 'wrong'
+  if (given === expected || writtenOut(given) === writtenOut(expected)) return 'correct'
+  // A typo is one edit from the answer as authored, or with its short forms written out.
+  const near = [
+    [given, expected],
+    [writtenOut(given), writtenOut(expected)],
+  ].find(([a, b]) => levenshtein(a, b) === 1)
+  if (!near) return 'wrong'
 
   // An article error is always wrong, wherever the article is in the answer.
-  if (editTouchesArticle(nearGiven, expected)) return 'wrong'
+  if (editTouchesArticle(near[0], near[1])) return 'wrong'
 
   // Only answers of 5+ letters (as written, not counting the article) tolerate a typo.
   const article = leadingArticle(expected)

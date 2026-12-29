@@ -4,7 +4,7 @@ import { nestedPath, type ScreenId } from '../shell/routes'
 import { RETRO_DAYS, addDays, dayLabel, planDays, planText, retroText, type DayEntry } from './days'
 import { readDailyMinutes } from './goals'
 import { endOfDay } from './plan'
-import { readSessionLog } from './session'
+import { readSessionLog, speedStepsDone } from './session'
 
 export interface CourseOptions {
   /** The element above the syllabus on the Course screen. */
@@ -78,7 +78,7 @@ export function mountCourse({ root, content, repo, now = Date.now, win = window 
         readSessionLog(learner, at),
       ])
       if (mine !== token) return
-      plan.append(daysList(planDays(bundle, progress, attempts, minutes, at, log.speed)))
+      plan.append(daysList(planDays(bundle, progress, attempts, minutes, at, speedStepsDone(log, at))))
     } catch {
       if (mine === token) plan.append(el('p', 'The plan is unavailable right now.'))
     }

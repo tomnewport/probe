@@ -185,19 +185,19 @@ describe('renderCheckpoint', () => {
     return { root, rewards, heading }
   }
 
-  it('shows one result line and one Continue to the session’s next step', () => {
+  it('shows one result line and a button back to Today, with the next step as a link (#253)', () => {
     const { root, heading } = render()
     expect(heading.textContent).toBe('Lesson complete')
     expect(heading.tabIndex).toBe(-1)
     expect(root.querySelector('.checkpoint-result')?.textContent).toBe('2 of 3 right · 3.0 s average')
     // The day's count is in the header and on Today, not repeated here.
     expect(root.querySelector('.session-minutes')).toBeNull()
-    // Reviews are due, so they come next; Continue opens them.
     const go = root.querySelector<HTMLAnchorElement>('.session-continue')!
-    expect([go.textContent, go.getAttribute('href'), go.getAttribute('aria-label')]).toEqual(['Continue', '#/reviews', 'Continue: Reviews, warm-up · 2 cards'])
-    expect(root.querySelector('.session-end-next')?.textContent).toBe('Next: Reviews')
-    // One way on: no other links.
-    expect(root.querySelectorAll('a')).toHaveLength(1)
+    expect([go.textContent, go.getAttribute('href'), go.getAttribute('aria-label')]).toEqual(['Back to Today', '#/', null])
+    // Reviews are due, so they come next.
+    const next = root.querySelector<HTMLAnchorElement>('.session-end-again')!
+    expect([next.textContent, next.getAttribute('href'), next.getAttribute('aria-label')]).toEqual(['Next: Reviews', '#/reviews', 'Next: Reviews, warm-up · 2 cards'])
+    expect(root.querySelectorAll('a')).toHaveLength(2)
   })
 
   it('offers Today when there is nothing left to play', () => {

@@ -118,10 +118,13 @@ describe('planClips', () => {
       'answer:c.kbb:0',
       'answer:c.rec:0',
       'story:s.a',
+      'sentence:s.a:0',
+      'sentence:s.a:1',
       'vocab:v.probe',
       'vocab:v.gleich',
     ])
     expect(byTarget['story:s.a'].text).toBe('Eins.\n\nZwei.')
+    expect(byTarget['sentence:s.a:1']).toMatchObject({ audioId: 'tts.s.a.sentence.2', text: 'Zwei.', voice: byTarget['story:s.a'].voice })
     expect(byTarget['conversation:c.pf'].audioId).toBe('tts.c.pf')
   })
 

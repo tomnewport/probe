@@ -58,7 +58,7 @@ test('J20: learns about a new theatre term, then reopens its card in reviews off
     await expect(info).toContainText('Tagesdispo')
     await next.click()
 
-    await expect(prompt).toHaveText('daily schedule')
+    await expect(prompt).toHaveText('the daily schedule')
     await expect(infoButton).toHaveCount(0)
     await answer.fill('die Dispo')
     await expect(infoButton).toBeVisible()

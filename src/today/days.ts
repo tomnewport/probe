@@ -106,7 +106,7 @@ const practised = (r: DayRetro) => r.lessons.length > 0 || r.answers > 0
  * then plans for today and the next `PLAN_DAYS - 1` days.
  *
  * `attempts` should cover at least the retro days and today (others are ignored).
- * `speedToday` is the Speed drills finished today (the session log's count). `now` is epoch
+ * `speedToday` is the Speed steps finished today (`speedStepsDone`). `now` is epoch
  * ms; nothing here reads the clock.
  */
 export function planDays(

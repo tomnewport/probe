@@ -21,6 +21,18 @@ export type Matcher = (input: string, accepted: readonly string[]) => Verdict
 export const exactMatch: Matcher = (input, accepted) =>
   accepted.includes(input.trim()) ? 'correct' : 'wrong'
 
+/**
+ * Sent (bubbling) when the learner taps "My answer should be accepted" after an answer that
+ * wasn't accepted (#269). The feedback flow (`src/report/report-ui.ts`) opens its preview with it.
+ */
+export const ANSWER_DISPUTE_EVENT = 'probe:answer-dispute'
+export interface AnswerDispute {
+  /** What the learner typed. */
+  input: string
+  /** The answer the app showed. */
+  answer: string
+}
+
 export interface TypedAnswerResult {
   /**
    * `correct`: the learner typed an accepted answer. `almost` or `wrong`: they pressed Enter
@@ -189,6 +201,19 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
   const answerFor = (verdict: Verdict) =>
     opts.accepted.find((a) => matcher(input.value, [a]) === verdict) ?? opts.accepted[0]
 
+  /** After an answer that wasn't accepted, lets the learner report that it should be. */
+  const offerDispute = (answer: string) => {
+    const dispute = document.createElement('button')
+    dispute.type = 'button'
+    dispute.className = 'typed-answer-dispute'
+    dispute.textContent = 'My answer should be accepted'
+    dispute.addEventListener('click', () => {
+      const detail: AnswerDispute = { input: input.value.trim(), answer }
+      dispute.dispatchEvent(new CustomEvent(ANSWER_DISPUTE_EVENT, { bubbles: true, detail }))
+    })
+    feedback.after(dispute)
+  }
+
   const finishCorrect = () => {
     const answer = answerFor('correct')
     if (opts.reviewCorrect && input.value.trim() !== answer) showAnswer('Correct: ', answer)
@@ -219,6 +244,7 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     }
     const answer = verdict === 'almost' ? answerFor('almost') : opts.accepted[0]
     showAnswer(verdict === 'almost' ? 'Almost. Answer: ' : 'Not quite. Answer: ', answer)
+    offerDispute(answer)
     finish(verdict, answer)
   })
 
@@ -226,6 +252,8 @@ export function renderTypedAnswer(container: HTMLElement, opts: TypedAnswerOptio
     if (done) return
     const answer = opts.accepted[0]
     showAnswer('Answer: ', answer)
+    // Probe's keyboard has no Enter, so this is also how a full answer that isn't accepted ends.
+    if (input.value.trim()) offerDispute(answer)
     finish('revealed', answer)
   })
 

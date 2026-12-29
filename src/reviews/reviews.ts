@@ -17,6 +17,7 @@ import { logSessionStep } from '../today/session'
 import { sessionNext } from '../today/session-view'
 import { startReviewSession, type ReviewRepository, type ReviewSession, type ReviewSessionProgress } from './session'
 import { createGrammarChecker } from '../learn/grammar-check'
+import { germanTexts } from '../learn/spelling'
 
 export type ReviewsScreenRepository = ReviewRepository &
   Pick<LearnerRepository, 'listProgress' | 'listAttempts' | 'getSetting'> &
@@ -136,7 +137,7 @@ export function mountReviews({ root, content, repo, base, playPrompt, recorder, 
         root: board,
         content: bundle,
         repo: learner,
-        conversation: { cast: speakers, playPrompt: prompts, recorder, transcriber, speechNotice, checkGrammar: createGrammarChecker({ vocab: bundle.vocab }) },
+        conversation: { cast: speakers, playPrompt: prompts, recorder, transcriber, speechNotice, checkGrammar: createGrammarChecker({ vocab: bundle.vocab, texts: germanTexts(bundle) }) },
         cap,
         resume: paused,
         now,

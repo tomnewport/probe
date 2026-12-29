@@ -1,5 +1,6 @@
 import type { ContentBundle } from '../content/schema'
 import { createAudioPlayer, type PlayAudio } from '../learn/first-exposure'
+import { spokenForm } from '../learn/german-form'
 import { renderGermanWord } from '../learn/word-breakdown'
 import { renderWordInfoDisclosure } from '../learn/word-info'
 import type { ScreenId } from '../shell/routes'
@@ -150,7 +151,7 @@ export function mountPhrasebook({ root, content, repo, base, playAudio, now = Da
       const listen = el('button', 'Play')
       listen.type = 'button'
       listen.setAttribute('aria-label', `Play: ${german}`)
-      listen.addEventListener('click', () => play({ audioId: item.audioId, text: german }))
+      listen.addEventListener('click', () => play({ audioId: item.audioId, text: spokenForm(item) }))
       actions.append(listen)
     }
     const add = el('button', ADD, 'phrasebook-add')
