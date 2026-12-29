@@ -162,6 +162,7 @@ button,
 .inspizient-start,
 .inspizient-me,
 .inspizient-continue,
+.schlange-continue,
 .conversation-send,
 .scene-next {
   border: 2px solid var(--wine);
@@ -170,7 +171,7 @@ button,
   font-weight: 700;
 }
 :is(.today-action, .checkpoint-action, .minigame-play, .flashcards-continue, .pattern-start,
-  .listening-drill-continue, .place-drill-continue, .inspizient-start, .inspizient-me, .inspizient-continue,
+  .listening-drill-continue, .place-drill-continue, .inspizient-start, .inspizient-me, .inspizient-continue, .schlange-continue,
   .conversation-send, .scene-next):hover {
   background: var(--wine2);
   border-color: var(--wine2);
@@ -1686,6 +1687,55 @@ html:has(.scene-footer) {
 .garderobe-status { margin: 0; min-height: 1.5em; }
 .garderobe-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .garderobe-actions button { min-height: 48px; }
+
+/* Takt-Schlange (minigame) */
+.schlange-intro, .schlange-facts, .schlange-next, .schlange-status { margin: 0; }
+.schlange-packs { display: grid; gap: 0.5rem; max-width: 26rem; margin-top: 0.5rem; }
+.schlange-top { display: flex; align-items: center; gap: 0.5rem; max-width: 26rem; min-height: 48px; }
+.schlange-next { flex: 1; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.schlange-label { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; line-height: 1.2; }
+.schlange-facts { color: var(--muted); font-size: 0.875rem; margin-bottom: 0.25rem; }
+/* Square cells. The numbers may spill over the edge of their cell, but each has a 3 by 3 block to itself. */
+.schlange-board {
+  display: grid;
+  grid-template: repeat(var(--size, 9), 1fr) / repeat(var(--size, 9), 1fr);
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--soft);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.schlange-segment { min-width: 0; min-height: 0; margin: 6%; border-radius: 22%; background: var(--wine); }
+.schlange-segment[data-head] { outline: 2px solid var(--gold); }
+.schlange-food { position: relative; z-index: 1; min-width: 0; min-height: 0; margin: 14%; border-radius: 50%; background: var(--gold); }
+.schlange-number {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: grid;
+  padding: 0 0.125rem;
+  border-radius: 0.25rem;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.schlange-food[data-outcome='target'] { background: var(--green); outline: 3px solid var(--green); outline-offset: 2px; }
+.schlange-food[data-outcome='wrong'] { background: var(--red); }
+.schlange-food[data-outcome='wrong'] .schlange-number { text-decoration: line-through; }
+.schlange-status { min-height: 3em; margin-block: 0.25rem; max-width: 26rem; }
+.schlange-controls { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5rem; max-width: 26rem; }
+.schlange-controls button { min-height: 56px; }
+.schlange-steer { font-size: 1.5rem; touch-action: manipulation; }
 
 /* Today's session (Proposal A): the day's minutes, one Continue button, the next steps. */
 .session { display: grid; gap: 0.25rem; }

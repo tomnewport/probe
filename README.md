@@ -265,6 +265,14 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 
 - The nouns are the vocab nouns of the learner's **current tracks** (`currentTrackIds()` in `nouns.ts`): the tracks with a lesson started or completed that aren't finished; before any is started (or once those are finished) the track of the next lesson; once the course is done, all of them. If those tracks have no nouns (a grammar track), the whole course's nouns are used. Nouns spelled the same are asked once.
 
+### Takt-Schlange
+
+`taktSchlange` (`src/minigames/takt-schlange/`, route `#/speed/takt-schlange`, #53): the prompt gives the next bar in figures (`Next bar: Takt 17`) and the learner steers a snake to it among numbers written out in German, by swiping on the board, with the arrow keys or with the four arrow buttons. Each bar is spoken as it is eaten (German speech synthesis, as numbers have no clips) and grows the snake by one; Listen says the target beforehand. A bar scores `BAR_POINTS` (10) plus up to `QUICK_POINTS` (10), one less per second taken. Eating a decoy or biting itself costs one of `LIVES` (3), shows and says the right number, and waits for Continue. The board's edges join up. The snake waits for a steer to set off, and pauses with Pause or when the app is hidden.
+
+- `bars.ts` plans a round: `PASSAGES` (3) runs of `BARS_PER_PASSAGE` (4) consecutive bars, each through a number that is easy to mishear, with the snake faster in each (`STEP_MS`). `decoysFor()` puts four decoys beside a target: up to two sound-alikes (`soundAlikes()`: 17/70, 24/42, 61/71; for a number with none, the closest-spelt one) and the rest neighbours within ±3.
+- **Packs:** the learner picks bars up to 999, or Wagner, whose bars all have four digits and run through those named in `wagner.takte.phrasen`. Wagner is offered only if the bundle has them, and moves more slowly.
+- `snake.ts` is the board without DOM or clock. Each number gets a 3 by 3 block of cells to itself, broken where it is spoken (`tausend / vierhundert / siebzehn`), so four-digit numbers fit on a phone. Journey: [J23](docs/journeys/j23-takt-schlange.md).
+
 ## Phrasebook
 
 `src/phrasebook/` renders the Phrasebook screen: every vocab item in `content/bundle.json` (words, set phrases, roles, departments), nouns shown with their article, in German alphabetical order.
