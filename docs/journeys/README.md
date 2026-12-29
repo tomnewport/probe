@@ -36,3 +36,4 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | [J23](j23-takt-schlange.md) | Bonus round: Takt-Schlange counts through Wagner-sized bar numbers, past the ones that sound alike | Spec and test |
 | [J24](j24-requisiten-jagd.md) | Bonus round: popping only the prop the Inspizientin calls for, with every called prop joining reviews with its article | Spec and test |
 | [J25](j25-marking-memory.md) | Bonus round: Markierungs-Memory pairs engraved score markings with spoken instructions, at the learner's own pace or against the clock | Spec and test |
+| [J26](j26-score-replies.md) | Acting on the conductor's changes: pencilling cuts, breaths and fermatas into the score, and replying when the edition differs | Spec and test |

@@ -218,7 +218,7 @@ describe('score excerpt output', () => {
   afterAll(() => rmSync(scoreDir, { recursive: true, force: true }))
   const map = {
     viewBox: [0, 0, 100, 50],
-    bars: [{ id: 'm1', n: '1', box: [0, 0, 100, 50], beats: [{ beat: 1, box: [0, 0, 100, 50] }] }],
+    bars: [{ id: 'm1', n: '1', box: [0, 0, 100, 50], staff: [0, 10, 100, 20], beats: [{ beat: 1, box: [0, 0, 100, 50] }] }],
     rehearsalMarks: [],
     markings: [],
     words: [],

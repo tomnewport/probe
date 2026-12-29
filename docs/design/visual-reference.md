@@ -69,9 +69,9 @@ Each file in [`mockups/`](mockups/) shows one phone screen from the brochure wit
 | 07 | Speaking | Partly built (#39, #40) |
 | 08 | Score references | Planned |
 | 09 | Find the place | Built, not yet reachable (#120) |
-| 10 | Mark it in | Later (#45) |
+| 10 | Mark it in | Built (#45) |
 | 11 | Tap a marking | Planned (#44) |
-| 12 | Which edition? | Later (#46) |
+| 12 | Which edition? | Built (#46) |
 | 13 | Comprehension stories | Planned (#32) |
 | 14 | Checkpoint | Built, not yet shown (#119) |
 | 15 | Weg zur Bühne | Built |

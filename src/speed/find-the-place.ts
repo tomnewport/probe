@@ -9,6 +9,7 @@ import type { ScoreExcerpt } from '../content/schema'
 import { contentUrl } from '../content/packs'
 import type { LearnerRepository, NewAttempt } from '../learner/repository'
 import { ScoreMap, type Bar } from '../score/map'
+import { placeOver, scoreImage, scorePoint } from '../score/view'
 import { setLessonProgress } from '../shell/lesson'
 import { drillResultText } from './drill-review'
 
@@ -262,8 +263,6 @@ export interface FindThePlaceDrill {
 /** How often the visible timer updates. */
 const TICK_MS = 100
 
-const percent = (n: number, of: number) => `${(n / of) * 100}%`
-
 /**
  * Renders a find-the-place drill into `container`. For each instruction, the instruction plays
  * first; when it has finished, the excerpt appears and the timer starts. Tapping (or, from the
@@ -279,7 +278,6 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
   const playInstruction = opts.playInstruction ?? ((q: PlaceQuestion) => speakInstruction(q.text))
   const stopInstruction = opts.stopInstruction ?? (() => globalThis.speechSynthesis?.cancel())
   const answers: PlaceAnswer[] = []
-  const [vx, vy, vw, vh] = map.viewBox
 
   const doc = container.ownerDocument
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) => {
@@ -308,13 +306,7 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
   /** The excerpt, scaled to the card's width, with one keyboard-focusable target per bar. */
   function renderScore(onBar: (bar: Bar) => void) {
     const figure = el('div', 'place-drill-score')
-    const holder = doc.createElement('template')
-    holder.innerHTML = svg
-    const image = holder.content.querySelector('svg')
-    if (!image) throw new Error(`Score ${opts.score.id} has no SVG`)
-    image.setAttribute('role', 'img')
-    image.setAttribute('aria-label', `Score: ${opts.score.title}`)
-    image.removeAttribute('overflow')
+    const image = scoreImage(doc, svg, opts.score.title)
     figure.append(image)
 
     const targets = el('div', 'place-drill-bars')
@@ -323,13 +315,7 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
       button.type = 'button'
       button.dataset.barId = bar.id
       button.setAttribute('aria-label', `Bar position ${i + 1} of ${map.bars.length}`)
-      const [x, y, w, h] = bar.box
-      Object.assign(button.style, {
-        left: percent(x - vx, vw),
-        top: percent(y - vy, vh),
-        width: percent(w, vw),
-        height: percent(h, vh),
-      })
+      placeOver(button, bar.box, map.viewBox)
       return button
     })
     targets.append(...buttons)
@@ -344,9 +330,8 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
         if (bar) onBar(bar)
         return
       }
-      const rect = image.getBoundingClientRect()
-      if (!rect.width || !rect.height) return
-      const bar = barAt(map, vx + ((event.clientX - rect.left) / rect.width) * vw, vy + ((event.clientY - rect.top) / rect.height) * vh)
+      const point = scorePoint(image, map.viewBox, event)
+      const bar = point && barAt(map, ...point)
       if (bar) onBar(bar)
     })
     return { figure, buttons }
@@ -354,8 +339,7 @@ export function renderFindThePlaceDrill(container: HTMLElement, opts: FindThePla
 
   function highlight(figure: HTMLElement, bar: Bar, kind: 'answer' | 'tapped') {
     const mark = el('div', `place-drill-highlight place-drill-${kind}`)
-    const [x, y, w, h] = bar.box
-    Object.assign(mark.style, { left: percent(x - vx, vw), top: percent(y - vy, vh), width: percent(w, vw), height: percent(h, vh) })
+    placeOver(mark, bar.box, map.viewBox)
     figure.querySelector('.place-drill-bars')?.before(mark)
   }
 

@@ -26,6 +26,8 @@ export const Bar = z.strictObject({
    * a barline, so a point exactly on one lies in both: hit-testing takes the first match.
    */
   box: Box,
+  /** The staff lines themselves, barline to barline (all staves together), for drawing marks above the bar. */
+  staff: Box,
   /** The bar's beats, left to right, tiling the bar's box. */
   beats: z.array(Beat).min(1),
 })
@@ -57,6 +59,10 @@ export const Word = z.strictObject({
   text: z.string().min(1),
   /** `n` of each bar the word's syllables are sung in, in order (one entry unless it crosses a barline). */
   bars: z.array(z.string().min(1)).min(1),
+  /** The box of the note each syllable starts on, in order, so a mark can be placed on or after the word. */
+  notes: z.array(z.strictObject({ bar: z.string().min(1), box: Box })).min(1),
+  /** Whether punctuation follows the word (`Lied,`): the end of a phrase, where a singer would breathe. */
+  phraseEnd: z.literal(true).optional(),
 })
 
 export const ScoreMap = z.strictObject({

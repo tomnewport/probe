@@ -1509,6 +1509,37 @@ html:has(.scene-footer) {
 .place-drill-answer { background: color-mix(in srgb, var(--green) 15%, transparent); outline: 3px solid var(--green); outline-offset: -3px; }
 .place-drill-tapped { outline: 3px dashed var(--red); outline-offset: -6px; }
 
+/* Mark it in and Which edition? (score drills, sharing Find the place's score and card) */
+.mark-drill .place-drill-score { cursor: crosshair; }
+.mark-drill-marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mark-drill-mark { color: var(--blue); }
+.mark-drill-mark.is-right, .mark-drill-mark.is-missing { color: var(--green); }
+.mark-drill-mark.is-wrong { color: var(--red); }
+.mark-drill-mark path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+/* Dashes as well as colour: a mark that was missing, or shouldn't be there. */
+.mark-drill-mark:is(.is-wrong, .is-missing) path { stroke-dasharray: 9 9; }
+.mark-drill-mark path.mark-drill-breath { fill: currentColor; stroke: none; }
+.mark-drill-mark text { fill: currentColor; font: italic 700 28px var(--font-serif); }
+.mark-drill-mark .mark-drill-dynamic { font-size: 38px; }
+.mark-drill-dot { fill: currentColor; }
+.mark-drill-cut { fill: currentColor; opacity: 0.12; }
+.mark-drill-cut-start { fill: var(--blue); opacity: 0.25; }
+.mark-drill-hint, .mark-drill-prompt, .mark-drill-meaning, .edition-drill-why p, .edition-drill-yours { margin: 0; }
+.mark-drill-hint, .mark-drill-meaning, .edition-drill-meaning, .edition-drill-yours { color: var(--muted); }
+.mark-drill-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.mark-drill-tool { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; min-width: 0; padding: 0.25rem; border: 1px solid var(--blue); border-radius: 0.625rem; background: var(--blue-tint); color: var(--blue); font-weight: 600; line-height: 1.2; }
+.mark-drill-tool[aria-pressed='true'] { background: var(--blue); color: var(--card); }
+.mark-drill-check { align-self: stretch; }
+.mark-drill-verdicts { list-style: none; margin: 0.25rem 0 0; padding: 0; font-weight: 600; }
+.mark-drill-verdicts .is-right { color: var(--green); }
+.mark-drill-verdicts .is-wrong { color: var(--red); }
+.mark-drill-readback { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); }
+.mark-drill-model { margin: 0; padding-left: 0.75rem; border-left: 3px solid var(--gold); font-weight: 600; }
+.edition-drill-why { display: flex; flex-direction: column; gap: 0.25rem; }
+.edition-drill-reason { font-weight: 600; }
+/* The replies run to two lines on a phone. */
+.edition-drill .multiple-choice-option { padding-block: 0.625rem; }
+
 /* Tap a marking (score lesson) */
 .score-markings { display: flex; flex-direction: column; gap: 0.75rem; }
 .score-markings-intro { margin: 0; }
