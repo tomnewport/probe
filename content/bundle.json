@@ -1,5 +1,5 @@
 {
-  "version": 24,
+  "version": 25,
   "tracks": [
     {
       "id": "ankommen",
@@ -1975,7 +1975,7 @@
     {
       "id": "vocab.handynummer",
       "de": "Handynummer",
-      "en": ["mobile number"],
+      "en": ["mobile number", "mobile phone number", "cell phone number"],
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Handynummern",
@@ -2060,94 +2060,93 @@
     },
     {
       "id": "phrase.wo-ist-das-kbb",
-      "de": "Wo ist das KBB",
-      "en": ["Where is the KBB", "Where's the KBB"],
+      "de": "Wo ist das KBB?",
+      "en": ["Where is the KBB?", "Where's the KBB?"],
       "alternatives": {
         "en": [
-          "Where can I find the KBB",
-          "Where can I find KBB",
-          "Whereabouts is the KBB"
+          "Where can I find the KBB?",
+          "Where can I find KBB?",
+          "Whereabouts is the KBB?",
+          "Where is KBB?",
+          "Where is the artistic administration office?"
         ],
-        "de": [
-          "Wo finde ich das KBB",
-          "Wo befindet sich das KBB",
-          "Wo liegt das KBB"
-        ]
+        "de": ["Wo finde ich das KBB?", "Wo befindet sich das KBB?", "Wo liegt das KBB?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wo-probebuehne",
-      "de": "Wo finde ich die Probebühne",
-      "en": ["Where can I find the rehearsal stage", "Where do I find the rehearsal stage"],
+      "de": "Wo finde ich die Probebühne?",
+      "en": ["Where can I find the rehearsal stage?", "Where do I find the rehearsal stage?"],
       "alternatives": {
-        "en": [
-          "Where is the rehearsal stage",
-          "Whereabouts is the rehearsal stage"
-        ],
-        "de": [
-          "Wo befindet sich die Probebühne",
-          "Wo liegt die Probebühne",
-          "Wo ist die Bühne für die Proben"
-        ]
+        "en": ["Where is the rehearsal stage?", "Whereabouts is the rehearsal stage?"],
+        "de": ["Wo befindet sich die Probebühne?", "Wo liegt die Probebühne?", "Wo ist die Bühne für die Proben?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wo-garderobe",
-      "de": "Wo ist meine Garderobe",
-      "en": ["Where is my dressing room", "Where's my dressing room"],
+      "de": "Wo ist meine Garderobe?",
+      "en": ["Where is my dressing room?", "Where's my dressing room?"],
       "alternatives": {
-        "en": [
-          "Where can I find my dressing room",
-          "Whereabouts is my dressing room"
-        ],
-        "de": [
-          "Wo finde ich meine Garderobe",
-          "Wo befindet sich meine Garderobe",
-          "Wo liegt meine Garderobe"
-        ]
+        "en": ["Where can I find my dressing room?", "Whereabouts is my dressing room?"],
+        "de": ["Wo finde ich meine Garderobe?", "Wo befindet sich meine Garderobe?", "Wo liegt meine Garderobe?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.ausweis-abholen",
-      "de": "Kann ich meinen Ausweis abholen",
-      "en": ["Can I collect my pass", "Can I pick up my pass"],
+      "de": "Kann ich meinen Ausweis abholen?",
+      "en": ["Can I collect my pass?", "Can I pick up my pass?"],
       "alternatives": {
         "en": [
-          "May I collect my pass",
-          "May I pick up my pass",
-          "Could I collect my pass",
-          "Could I pick up my pass"
+          "May I collect my pass?",
+          "May I pick up my pass?",
+          "Could I collect my pass?",
+          "Could I pick up my pass?",
+          "Can I collect my ID?",
+          "Can I collect my badge?",
+          "Can I pick up my ID?",
+          "Can I pick up my badge?",
+          "May I collect my ID?",
+          "May I collect my badge?",
+          "May I pick up my ID?",
+          "May I pick up my badge?",
+          "Could I collect my ID?",
+          "Could I collect my badge?",
+          "Could I pick up my ID?",
+          "Could I pick up my badge?"
         ],
-        "de": [
-          "Darf ich meinen Ausweis abholen"
-        ]
+        "de": ["Darf ich meinen Ausweis abholen?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.dispo-raus",
-      "de": "Ist die Dispo für morgen schon raus",
-      "en": ["Is tomorrow's schedule out yet", "Is the schedule for tomorrow out yet"],
+      "de": "Ist die Dispo für morgen schon raus?",
+      "en": ["Is tomorrow's schedule out yet?", "Is the schedule for tomorrow out yet?"],
       "alternatives": {
         "en": [
-          "Has tomorrow's schedule been published yet",
-          "Is the schedule for tomorrow available yet",
-          "Has the call sheet for tomorrow gone out yet",
-          "Has tomorrow's schedule come out yet",
-          "Has the schedule for tomorrow been released yet",
-          "Is tomorrow's plan out yet",
-          "Is tomorrow's rehearsal schedule out yet",
-          "Is the rehearsal schedule for tomorrow out yet",
-          "Has tomorrow's rehearsal schedule been published yet"
+          "Has tomorrow's schedule been published yet?",
+          "Is the schedule for tomorrow available yet?",
+          "Has the call sheet for tomorrow gone out yet?",
+          "Has tomorrow's schedule come out yet?",
+          "Has the schedule for tomorrow been released yet?",
+          "Is tomorrow's plan out yet?",
+          "Is tomorrow's rehearsal schedule out yet?",
+          "Is the rehearsal schedule for tomorrow out yet?",
+          "Has tomorrow's rehearsal schedule been published yet?",
+          "Is the daily schedule for tomorrow already out?",
+          "Is the daily schedule for tomorrow out yet?",
+          "Is tomorrow's daily schedule out yet?",
+          "Is the schedule for tomorrow already out?",
+          "Is tomorrow's schedule already out?"
         ],
         "de": [
-          "Ist die Dispo für morgen schon veröffentlicht",
-          "Ist der Plan für morgen schon raus",
-          "Ist der Tagesplan für morgen schon draußen",
-          "Ist der Plan für morgen schon veröffentlicht"
+          "Ist die Dispo für morgen schon veröffentlicht?",
+          "Ist der Plan für morgen schon raus?",
+          "Ist der Tagesplan für morgen schon draußen?",
+          "Ist der Plan für morgen schon veröffentlicht?"
         ]
       },
       "partOfSpeech": "phrase",
@@ -2155,54 +2154,54 @@
     },
     {
       "id": "phrase.bin-ich-eingeteilt",
-      "de": "Bin ich morgen eingeteilt",
-      "en": ["Am I called tomorrow", "Am I scheduled tomorrow"],
+      "de": "Bin ich morgen eingeteilt?",
+      "en": ["Am I called tomorrow?", "Am I scheduled tomorrow?"],
       "alternatives": {
         "en": [
-          "Am I on the schedule tomorrow",
-          "Have I been scheduled for tomorrow",
-          "Am I rostered tomorrow",
-          "Am I on tomorrow",
-          "Do I have a call tomorrow",
-          "Am I down to work tomorrow",
-          "Have I been assigned for tomorrow",
-          "Am I scheduled to work tomorrow"
+          "Am I on the schedule tomorrow?",
+          "Have I been scheduled for tomorrow?",
+          "Am I rostered tomorrow?",
+          "Am I on tomorrow?",
+          "Do I have a call tomorrow?",
+          "Am I down to work tomorrow?",
+          "Have I been assigned for tomorrow?",
+          "Am I scheduled to work tomorrow?"
         ],
         "de": [
-          "Bin ich für morgen eingeteilt",
-          "Stehe ich morgen auf dem Plan",
-          "Habe ich morgen einen Einsatz",
-          "Bin ich morgen auf dem Plan",
-          "Bin ich morgen eingeplant",
-          "Bin ich morgen zum Dienst eingeteilt"
+          "Bin ich für morgen eingeteilt?",
+          "Stehe ich morgen auf dem Plan?",
+          "Habe ich morgen einen Einsatz?",
+          "Bin ich morgen auf dem Plan?",
+          "Bin ich morgen eingeplant?",
+          "Bin ich morgen zum Dienst eingeteilt?"
         ]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wann-probe-morgen",
-      "de": "Wann fängt die Probe morgen an",
-      "en": ["When does the rehearsal start tomorrow", "When does tomorrow's rehearsal start"],
+      "de": "Wann fängt die Probe morgen an?",
+      "en": ["When does the rehearsal start tomorrow?", "When does tomorrow's rehearsal start?"],
       "alternatives": {
         "en": [
-          "What time does rehearsal start tomorrow",
-          "When is rehearsal starting tomorrow",
-          "At what time does tomorrow's rehearsal begin",
-          "When does rehearsal begin tomorrow",
-          "What time is rehearsal tomorrow",
-          "When does tomorrow's rehearsal get underway",
-          "When will rehearsal start tomorrow",
-          "At what time does rehearsal start tomorrow"
+          "What time does rehearsal start tomorrow?",
+          "When is rehearsal starting tomorrow?",
+          "At what time does tomorrow's rehearsal begin?",
+          "When does rehearsal begin tomorrow?",
+          "What time is rehearsal tomorrow?",
+          "When does tomorrow's rehearsal get underway?",
+          "When will rehearsal start tomorrow?",
+          "At what time does rehearsal start tomorrow?"
         ],
         "de": [
-          "Um wie viel Uhr beginnt die Probe morgen",
-          "Wann beginnt morgen die Probe",
-          "Wann geht die Probe morgen los",
-          "Wann geht morgen die Probe los",
-          "Wann ist morgen Probenbeginn",
-          "Zu welcher Uhrzeit beginnt morgen die Probe",
-          "Wann geht es morgen mit der Probe los",
-          "Um wie viel Uhr startet die Probe morgen"
+          "Um wie viel Uhr beginnt die Probe morgen?",
+          "Wann beginnt morgen die Probe?",
+          "Wann geht die Probe morgen los?",
+          "Wann geht morgen die Probe los?",
+          "Wann ist morgen Probenbeginn?",
+          "Zu welcher Uhrzeit beginnt morgen die Probe?",
+          "Wann geht es morgen mit der Probe los?",
+          "Um wie viel Uhr startet die Probe morgen?"
         ]
       },
       "partOfSpeech": "phrase"
@@ -2266,54 +2265,54 @@
     },
     {
       "id": "phrase.zurueckrufen",
-      "de": "Könnten Sie mich bitte zurückrufen",
-      "en": ["Could you call me back, please", "Could you please call me back", "Could you call me back please"],
+      "de": "Könnten Sie mich bitte zurückrufen?",
+      "en": ["Could you call me back, please?", "Could you please call me back?", "Could you call me back please?"],
       "alternatives": {
         "en": [
-          "Would you please call me back",
-          "Could you return my call, please",
-          "Would you mind calling me back, please",
-          "Would you call me back, please",
-          "Could you give me a call back, please",
-          "Could you please return my call",
-          "Would you be able to call me back, please",
-          "Would you please return my call",
-          "Would you kindly call me back"
+          "Would you please call me back?",
+          "Could you return my call, please?",
+          "Would you mind calling me back, please?",
+          "Would you call me back, please?",
+          "Could you give me a call back, please?",
+          "Could you please return my call?",
+          "Would you be able to call me back, please?",
+          "Would you please return my call?",
+          "Would you kindly call me back?"
         ],
         "de": [
-          "Würden Sie mich bitte zurückrufen",
-          "Wären Sie so freundlich, mich zurückzurufen",
-          "Könnten Sie mich zurückrufen, bitte",
-          "Wären Sie so nett, mich zurückzurufen",
-          "Dürfte ich Sie bitten, mich zurückzurufen"
+          "Würden Sie mich bitte zurückrufen?",
+          "Wären Sie so freundlich, mich zurückzurufen?",
+          "Könnten Sie mich zurückrufen, bitte?",
+          "Wären Sie so nett, mich zurückzurufen?",
+          "Dürfte ich Sie bitten, mich zurückzurufen?"
         ]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.wiederholen",
-      "de": "Könnten Sie das bitte wiederholen",
-      "en": ["Could you repeat that, please", "Could you please repeat that", "Could you repeat that please"],
+      "de": "Könnten Sie das bitte wiederholen?",
+      "en": ["Could you repeat that, please?", "Could you please repeat that?", "Could you repeat that please?"],
       "alternatives": {
         "en": [
-          "Would you repeat that, please",
-          "Could you say that again, please",
-          "Would you mind repeating that, please",
-          "Could you repeat that for me, please",
-          "Would you say that again, please",
-          "Could you repeat it, please",
-          "Would you mind saying that again, please",
-          "Could you please say that once more",
-          "Would you repeat that once more, please"
+          "Would you repeat that, please?",
+          "Could you say that again, please?",
+          "Would you mind repeating that, please?",
+          "Could you repeat that for me, please?",
+          "Would you say that again, please?",
+          "Could you repeat it, please?",
+          "Would you mind saying that again, please?",
+          "Could you please say that once more?",
+          "Would you repeat that once more, please?"
         ],
         "de": [
-          "Würden Sie das bitte wiederholen",
-          "Könnten Sie das bitte noch einmal sagen",
-          "Wären Sie so freundlich, das zu wiederholen",
-          "Würden Sie das bitte noch einmal sagen",
-          "Wären Sie so freundlich, das noch einmal zu sagen",
-          "Könnten Sie das bitte nochmals sagen",
-          "Dürfte ich Sie bitten, das zu wiederholen"
+          "Würden Sie das bitte wiederholen?",
+          "Könnten Sie das bitte noch einmal sagen?",
+          "Wären Sie so freundlich, das zu wiederholen?",
+          "Würden Sie das bitte noch einmal sagen?",
+          "Wären Sie so freundlich, das noch einmal zu sagen?",
+          "Könnten Sie das bitte nochmals sagen?",
+          "Dürfte ich Sie bitten, das zu wiederholen?"
         ]
       },
       "partOfSpeech": "phrase"
@@ -2662,7 +2661,7 @@
     {
       "id": "vocab.ziffer",
       "de": "Ziffer",
-      "en": ["rehearsal figure", "rehearsal number"],
+      "en": ["rehearsal figure", "rehearsal number", "figure"],
       "partOfSpeech": "noun",
       "article": "die",
       "plural": "Ziffern",
@@ -2813,7 +2812,8 @@
           "Let's go again from letter D",
           "Start again from letter D",
           "Let's take it again from letter D",
-          "Again, starting at D"
+          "Again, starting at D",
+          "Once again from letter D"
         ],
         "de": [
           "Nochmals ab Buchstabe D",
@@ -3055,7 +3055,8 @@
           "Please pull back a little here",
           "Please keep it slightly restrained here",
           "Ease off a little here, please",
-          "Please hold it back a little here"
+          "Please hold it back a little here",
+          "Here hold back a little, please"
         ],
         "de": [
           "Hier bitte ein wenig zurücknehmen",
@@ -3063,7 +3064,9 @@
           "Bitte hier etwas zurücknehmen",
           "Hier bitte ein bisschen zurückschrauben",
           "Hier bitte leicht bremsen",
-          "Hier bitte ein wenig zurückhaltender"
+          "Hier bitte ein wenig zurückhaltender",
+          "Hier etwas zurückhalten, bitte",
+          "Etwas zurückhalten hier, bitte"
         ]
       },
       "partOfSpeech": "phrase"
@@ -3183,7 +3186,13 @@
         "en": [
           "You come in from the rear left",
           "Enter from the back left",
-          "You enter from the rear on the left"
+          "You enter from the rear on the left",
+          "You come from upstage left",
+          "You come on from upstage left",
+          "You come in from upstage left",
+          "You enter from upstage left",
+          "You come on from back left",
+          "You come from the back left"
         ],
         "de": [
           "Sie treten von links hinten auf",
@@ -3272,7 +3281,9 @@
           "Please move downstage",
           "Please go to the front of the stage",
           "Please walk to the downstage edge",
-          "Please head to the front of the stage"
+          "Please head to the front of the stage",
+          "Go to the front of the stage, please",
+          "Go downstage, please"
         ],
         "de": [
           "Gehen Sie zur Bühnenrampe, bitte",
@@ -3349,30 +3360,27 @@
     },
     {
       "id": "phrase.was-will-die-figur",
-      "de": "Was will die Figur hier",
-      "en": ["What does the character want here", "What does the character want at this point"],
+      "de": "Was will die Figur hier?",
+      "en": ["What does the character want here?", "What does the character want at this point?"],
       "decoys": [
-        "What does the character know here",
-        "What does the character say here",
-        "What does the character see here",
-        "What does the character hear here",
-        "What does the character fear here",
-        "What does the audience want here",
-        "What does the other character want here",
-        "What does the character want at the end"
+        "What does the character know here?",
+        "What does the character say here?",
+        "What does the character see here?",
+        "What does the character hear here?",
+        "What does the character fear here?",
+        "What does the audience want here?",
+        "What does the other character want here?",
+        "What does the character want at the end?"
       ],
       "alternatives": {
         "en": [
-          "What is the character after here",
-          "What is the character trying to get here",
-          "What does this character want at this moment",
-          "What is the character seeking here",
-          "What is it that the character wants here"
+          "What is the character after here?",
+          "What is the character trying to get here?",
+          "What does this character want at this moment?",
+          "What is the character seeking here?",
+          "What is it that the character wants here?"
         ],
-        "de": [
-          "Was ist das Ziel der Figur hier",
-          "Was will die Figur an dieser Stelle erreichen"
-        ]
+        "de": ["Was ist das Ziel der Figur hier?", "Was will die Figur an dieser Stelle erreichen?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -3739,34 +3747,34 @@
     },
     {
       "id": "phrase.ab-wo",
-      "de": "Ab wo, bitte",
-      "en": ["From where, please", "Where from, please"],
+      "de": "Ab wo, bitte?",
+      "en": ["From where, please?", "Where from, please?"],
       "decoys": [
-        "Up to where, please",
-        "Since when, please",
-        "Which repeat, please",
-        "Which edition, please",
-        "Where should we stop, please",
-        "Where should we pause, please",
-        "Where should we cut, please",
-        "How many bars, please"
+        "Up to where, please?",
+        "Since when, please?",
+        "Which repeat, please?",
+        "Which edition, please?",
+        "Where should we stop, please?",
+        "Where should we pause, please?",
+        "Where should we cut, please?",
+        "How many bars, please?"
       ],
       "alternatives": {
         "en": [
-          "Where should we start, please",
-          "At what point, please",
-          "Which point should we start from, please",
-          "Where do we pick up, please",
-          "From which point, please",
-          "Where should it begin, please"
+          "Where should we start, please?",
+          "At what point, please?",
+          "Which point should we start from, please?",
+          "Where do we pick up, please?",
+          "From which point, please?",
+          "Where should it begin, please?"
         ],
         "de": [
-          "Von welcher Stelle an, bitte",
-          "Ab welcher Stelle, bitte",
-          "Wo sollen wir anfangen, bitte",
-          "Ab welcher Stelle sollen wir beginnen, bitte",
-          "Wo setzen wir ein, bitte",
-          "Von wo aus, bitte"
+          "Von welcher Stelle an, bitte?",
+          "Ab welcher Stelle, bitte?",
+          "Wo sollen wir anfangen, bitte?",
+          "Ab welcher Stelle sollen wir beginnen, bitte?",
+          "Wo setzen wir ein, bitte?",
+          "Von wo aus, bitte?"
         ]
       },
       "partOfSpeech": "phrase"
@@ -3802,23 +3810,19 @@
     },
     {
       "id": "phrase.welche-seite",
-      "de": "Auf welcher Seite",
-      "en": ["On which page"],
+      "de": "Auf welcher Seite?",
+      "en": ["On which page?"],
       "decoys": [
-        "On which line",
-        "On which system",
-        "On which beat",
-        "At which figure",
-        "In which bar",
-        "In which edition",
-        "On how many pages",
-        "At which letter"
+        "On which line?",
+        "On which system?",
+        "On which beat?",
+        "At which figure?",
+        "In which bar?",
+        "In which edition?",
+        "On how many pages?",
+        "At which letter?"
       ],
-      "alternatives": {
-        "en": [
-          "On what page"
-        ]
-      },
+      "alternatives": { "en": ["On what page?"] },
       "partOfSpeech": "phrase"
     },
     {
@@ -4610,23 +4614,15 @@
     },
     {
       "id": "phrase.wagner.welches-fach",
-      "de": "Welches Fach singen Sie",
-      "en": [
-        "Which Fach do you sing",
-        "What Fach do you sing"
-      ],
+      "de": "Welches Fach singen Sie?",
+      "en": ["Which Fach do you sing?", "What Fach do you sing?"],
       "alternatives": {
-        "en": [
-          "Which Fach are you",
-          "What Fach are you",
-          "Which vocal Fach do you sing",
-          "What is your Fach"
-        ],
+        "en": ["Which Fach are you?", "What Fach are you?", "Which vocal Fach do you sing?", "What is your Fach?"],
         "de": [
-          "Welches Stimmfach singen Sie",
-          "In welchem Fach singen Sie",
-          "Welches Stimmfach haben Sie",
-          "Was ist Ihr Stimmfach"
+          "Welches Stimmfach singen Sie?",
+          "In welchem Fach singen Sie?",
+          "Welches Stimmfach haben Sie?",
+          "Was ist Ihr Stimmfach?"
         ]
       },
       "partOfSpeech": "phrase"
@@ -4987,19 +4983,11 @@
     },
     {
       "id": "phrase.wagner.notausgang",
-      "de": "Wo ist der Notausgang",
-      "en": [
-        "Where is the emergency exit",
-        "Where's the emergency exit"
-      ],
+      "de": "Wo ist der Notausgang?",
+      "en": ["Where is the emergency exit?", "Where's the emergency exit?"],
       "alternatives": {
-        "en": [
-          "Where can I find the emergency exit"
-        ],
-        "de": [
-          "Wo befindet sich der Notausgang",
-          "Wo liegt der Notausgang"
-        ]
+        "en": ["Where can I find the emergency exit?"],
+        "de": ["Wo befindet sich der Notausgang?", "Wo liegt der Notausgang?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -5107,23 +5095,17 @@
     },
     {
       "id": "phrase.wagner.wer-springt-ein",
-      "de": "Wer springt heute ein",
-      "en": [
-        "Who's stepping in today",
-        "Who is stepping in today"
-      ],
+      "de": "Wer springt heute ein?",
+      "en": ["Who's stepping in today?", "Who is stepping in today?"],
       "alternatives": {
         "en": [
-          "Who is filling in today",
-          "Who will cover today",
-          "Who is substituting today",
-          "Who is standing in today",
-          "Who is the replacement today"
+          "Who is filling in today?",
+          "Who will cover today?",
+          "Who is substituting today?",
+          "Who is standing in today?",
+          "Who is the replacement today?"
         ],
-        "de": [
-          "Wer übernimmt heute die Vertretung",
-          "Wer springt heute als Ersatz ein"
-        ]
+        "de": ["Wer übernimmt heute die Vertretung?", "Wer springt heute als Ersatz ein?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -5146,26 +5128,23 @@
     },
     {
       "id": "phrase.wagner.zweiter-zyklus",
-      "de": "Wann beginnt der zweite Zyklus",
-      "en": [
-        "When does the second cycle start",
-        "When does the second cycle begin"
-      ],
+      "de": "Wann beginnt der zweite Zyklus?",
+      "en": ["When does the second cycle start?", "When does the second cycle begin?"],
       "alternatives": {
         "en": [
-          "When does the second cycle commence",
-          "When is the second cycle due to start",
-          "When will the second cycle start",
-          "When will the second cycle begin",
-          "When is the second cycle starting",
-          "When does cycle two begin"
+          "When does the second cycle commence?",
+          "When is the second cycle due to start?",
+          "When will the second cycle start?",
+          "When will the second cycle begin?",
+          "When is the second cycle starting?",
+          "When does cycle two begin?"
         ],
         "de": [
-          "Wann startet der zweite Zyklus",
-          "Wann fängt der zweite Zyklus an",
-          "Wann startet Zyklus zwei",
-          "Wann geht der zweite Zyklus los",
-          "Zu welchem Zeitpunkt beginnt der zweite Zyklus"
+          "Wann startet der zweite Zyklus?",
+          "Wann fängt der zweite Zyklus an?",
+          "Wann startet Zyklus zwei?",
+          "Wann geht der zweite Zyklus los?",
+          "Zu welchem Zeitpunkt beginnt der zweite Zyklus?"
         ]
       },
       "partOfSpeech": "phrase"
@@ -5550,7 +5529,7 @@
     {
       "id": "vocab.vorsingen.vom-blatt-singen",
       "de": "vom Blatt singen",
-      "en": ["to sight-sing", "to sight-read"],
+      "en": ["to sight-sing", "to sight-read", "sight-singing"],
       "partOfSpeech": "verb"
     },
     {
@@ -5694,7 +5673,9 @@
         "en": [
           "I'd like to confirm my audition date",
           "I'd like to confirm my audition appointment",
-          "I want to confirm my audition slot"
+          "I want to confirm my audition slot",
+          "I'd like to confirm my audition time",
+          "I want to confirm my audition time"
         ],
         "de": ["Ich würde gern meinen Vorsingtermin bestätigen", "Ich würde meinen Vorsingtermin gern bestätigen"]
       },
@@ -5712,23 +5693,24 @@
     },
     {
       "id": "phrase.vorsingen.wo-einsingen",
-      "de": "Wo kann ich mich einsingen",
-      "en": ["Where can I warm up"],
+      "de": "Wo kann ich mich einsingen?",
+      "en": ["Where can I warm up?"],
       "alternatives": {
-        "en": ["Where am I able to warm up", "Where can I do my warm-up"],
-        "de": ["Wo darf ich mich einsingen"]
+        "en": ["Where am I able to warm up?", "Where can I do my warm-up?"],
+        "de": ["Wo darf ich mich einsingen?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.vorsingen.beginne-mit",
       "de": "Ich beginne mit der Arie der Gräfin",
-      "en": ["I'll start with the Countess's aria", "I will start with the Countess's aria"],
+      "en": ["I'll start with the Countess' aria", "I will start with the Countess' aria"],
       "alternatives": {
         "en": [
-          "I'll begin with the Countess's aria",
+          "I'll begin with the Countess' aria",
           "I'll start with the aria of the Countess",
-          "I'm starting with the Countess's aria"
+          "I'll begin with the aria of the Countess",
+          "I'm starting with the Countess' aria"
         ],
         "de": ["Ich fange mit der Arie der Gräfin an"]
       },
@@ -5748,21 +5730,19 @@
     },
     {
       "id": "phrase.vorsingen.was-noch",
-      "de": "Was haben Sie noch auf Ihrer Liste",
-      "en": ["What else do you have on your list", "What else is on your list"],
-      "alternatives": {
-        "en": ["What else have you got on your list"]
-      },
+      "de": "Was haben Sie noch auf Ihrer Liste?",
+      "en": ["What else do you have on your list?", "What else is on your list?"],
+      "alternatives": { "en": ["What else have you got on your list?"] },
       "partOfSpeech": "phrase",
       "notes": "The panel, asking for your next aria."
     },
     {
       "id": "phrase.vorsingen.auf-deutsch",
-      "de": "Haben Sie auch etwas auf Deutsch",
-      "en": ["Do you have anything in German as well", "Have you got anything in German too"],
+      "de": "Haben Sie auch etwas auf Deutsch?",
+      "en": ["Do you have anything in German as well?", "Have you got anything in German too?"],
       "alternatives": {
-        "en": ["Do you also have something in German", "Do you have something in German too"],
-        "de": ["Haben Sie auch etwas Deutsches"]
+        "en": ["Do you also have something in German?", "Do you have something in German too?"],
+        "de": ["Haben Sie auch etwas Deutsches?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -5801,18 +5781,15 @@
       "en": ["Thank you very much for the invitation", "Many thanks for the invitation"],
       "alternatives": {
         "en": ["Thanks a lot for the invitation", "Thank you for the invitation", "Thank you for inviting me"],
-        "de": ["Danke für die Einladung"]
+        "de": ["Danke für die Einladung", "Danke schön für die Einladung", "Herzlichen Dank für die Einladung"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.vorsingen.wann-bescheid",
-      "de": "Wann bekomme ich Bescheid",
-      "en": ["When will I hear back", "When will I find out"],
-      "alternatives": {
-        "en": ["When will I get an answer", "When do I hear back"],
-        "de": ["Wann erfahre ich es"]
-      },
+      "de": "Wann bekomme ich Bescheid?",
+      "en": ["When will I hear back?", "When will I find out?"],
+      "alternatives": { "en": ["When will I get an answer?", "When do I hear back?"], "de": ["Wann erfahre ich es?"] },
       "partOfSpeech": "phrase"
     },
     {
@@ -6100,7 +6077,7 @@
     {
       "id": "vocab.buehne.verdeckt",
       "de": "verdeckt",
-      "en": ["masked", "blocked from view"],
+      "en": ["masked", "blocked from view", "hidden"],
       "partOfSpeech": "adjective",
       "notes": "Someone or something is between you and the audience."
     },
@@ -6146,15 +6123,11 @@
     },
     {
       "id": "phrase.buehne.lautsprecher-lauter",
-      "de": "Können Sie den Lautsprecher lauter machen",
-      "en": ["Could you turn the speaker up", "Can you turn the speaker up"],
+      "de": "Können Sie den Lautsprecher lauter machen?",
+      "en": ["Could you turn the speaker up?", "Can you turn the speaker up?"],
       "alternatives": {
-        "en": [
-          "Could you turn up the speaker",
-          "Can you turn up the speaker",
-          "Could you make the speaker louder"
-        ],
-        "de": ["Könnten Sie den Lautsprecher lauter machen"]
+        "en": ["Could you turn up the speaker?", "Can you turn up the speaker?", "Could you make the speaker louder?"],
+        "de": ["Könnten Sie den Lautsprecher lauter machen?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -6246,10 +6219,10 @@
     },
     {
       "id": "phrase.buehne.aus-welcher-gasse",
-      "de": "Aus welcher Gasse komme ich",
-      "en": ["Which wing do I enter from", "Which wing do I come on from"],
+      "de": "Aus welcher Gasse komme ich?",
+      "en": ["Which wing do I enter from?", "Which wing do I come on from?"],
       "alternatives": {
-        "en": ["Which wing do I come in from", "From which wing do I enter"]
+        "en": ["Which wing do I come in from?", "From which wing do I enter?", "From which wing do I come on?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -6275,19 +6248,25 @@
     {
       "id": "phrase.buehne.weiter-zwei-vor-30",
       "de": "Wir machen weiter zwei Takte vor Ziffer 30",
-      "en": ["We'll carry on two bars before figure 30", "We continue two bars before figure 30"],
+      "en": ["We'll carry on from two bars before figure 30", "We'll continue from two bars before figure 30"],
       "decoys": [
-        "We'll carry on three bars before figure 30",
-        "We'll carry on two bars after figure 30",
-        "We'll carry on three bars after figure 30",
-        "We'll carry on four bars before figure 30",
-        "We'll carry on four bars after figure 30",
-        "We'll carry on two bars before figure 29",
-        "We'll carry on two bars before figure 31",
-        "We'll carry on two beats before figure 30"
+        "We'll carry on from three bars before figure 30",
+        "We'll carry on from two bars after figure 30",
+        "We'll carry on from three bars after figure 30",
+        "We'll carry on from four bars before figure 30",
+        "We'll carry on from four bars after figure 30",
+        "We'll carry on from two bars before figure 29",
+        "We'll carry on from two bars before figure 31",
+        "We'll carry on from two beats before figure 30"
       ],
       "alternatives": {
-        "en": ["Let's carry on two bars before figure 30", "We'll continue two bars before figure 30"]
+        "en": [
+          "We'll carry on two bars before figure 30",
+          "We continue two bars before figure 30",
+          "Let's carry on two bars before figure 30",
+          "Let's carry on from two bars before figure 30",
+          "We'll continue two bars before figure 30"
+        ]
       },
       "partOfSpeech": "phrase"
     },
@@ -6626,7 +6605,13 @@
         "en": [
           "All act one performers to the stage, please",
           "All performers in act one to the stage please",
-          "Act one beginners to the stage, please"
+          "Act one beginners to the stage, please",
+          "All cast and company for the first act to the stage, please",
+          "All performers in the first act to the stage, please"
+        ],
+        "de": [
+          "Alle Mitwirkenden des ersten Akts zur Bühne, bitte",
+          "Bitte alle Mitwirkenden des ersten Akts zur Bühne"
         ]
       },
       "partOfSpeech": "phrase",
@@ -6636,10 +6621,12 @@
       "id": "phrase.vorstellung.bitte-zur-buehne",
       "de": "Bitte zur Bühne",
       "en": ["To the stage, please", "Please come to the stage"],
-      "alternatives": {
-        "en": ["Please go to the stage", "Stage, please"]
-      },
-      "partOfSpeech": "phrase"
+      "alternatives": { "en": ["Please go to the stage", "Stage, please"], "de": ["Zur Bühne, bitte"] },
+      "partOfSpeech": "phrase",
+      "wordInfo": {
+        "explanation": "Bitte can open the call (Bitte zur Bühne), close it (Zur Bühne, bitte) or sit inside a full sentence (Kommen Sie bitte zur Bühne). All three are polite and mean the same.",
+        "fact": "At the front, bitte puts the request first, as calls often do. At the end it sounds a little more like an afterthought. Tone of voice changes the politeness more than the position does."
+      }
     },
     {
       "id": "phrase.vorstellung.wir-beginnen",
@@ -6691,7 +6678,7 @@
       "de": "Sie sind gleich dran",
       "en": ["You're on in a moment", "You are on in a moment"],
       "alternatives": {
-        "en": ["You're on soon", "You're up in a moment", "You're on next"]
+        "en": ["You're on soon", "You're up in a moment", "You're on next", "You are on shortly", "You're up shortly"]
       },
       "partOfSpeech": "phrase"
     },
@@ -6709,56 +6696,55 @@
       "de": "Ich komme sofort",
       "en": ["I'm coming right away", "I am coming right away"],
       "alternatives": {
-        "en": ["I'll be right there", "Coming right away", "I'm coming now"],
+        "en": [
+          "I'll be right there",
+          "Coming right away",
+          "I'm coming now",
+          "I am coming straight away",
+          "I'm coming immediately"
+        ],
         "de": ["Ich komme gleich"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.vorstellung.schon-ausgerufen",
-      "de": "Wurde ich schon ausgerufen",
-      "en": ["Have I been called yet", "Have I already been called"],
+      "de": "Wurde ich schon ausgerufen?",
+      "en": ["Have I been called yet?", "Have I already been called?"],
       "alternatives": {
-        "en": ["Was I called already", "Have they called me yet", "Was I called yet"],
-        "de": ["Bin ich schon ausgerufen worden"]
+        "en": ["Was I called already?", "Have they called me yet?", "Was I called yet?"],
+        "de": ["Bin ich schon ausgerufen worden?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.vorstellung.naechster-auftritt",
-      "de": "Wann ist mein nächster Auftritt",
-      "en": ["When is my next entrance", "When's my next entrance"],
-      "alternatives": {
-        "en": ["When do I go on next", "When am I on next"]
-      },
+      "de": "Wann ist mein nächster Auftritt?",
+      "en": ["When is my next entrance?", "When's my next entrance?"],
+      "alternatives": { "en": ["When do I go on next?", "When am I on next?"] },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.vorstellung.toi-toi-toi",
       "de": "Toi, toi, toi",
       "en": ["Break a leg", "Good luck"],
-      "alternatives": {
-        "en": ["Best of luck", "Have a good show"]
-      },
+      "alternatives": { "en": ["Best of luck", "Have a good show"] },
       "partOfSpeech": "phrase",
-      "notes": "Said before a show or an audition. Some singers answer with toi, toi, toi or nothing at all rather than danke; how widely is for the native-speaker check (#6)."
+      "notes": "Said before a show or an audition. Some singers answer with toi, toi, toi or nothing at all rather than danke; how widely is for the native-speaker check (#6).",
+      "spoken": "Toitoitoi!"
     },
     {
       "id": "phrase.vorstellung.wie-viele-vorhaenge",
-      "de": "Wie viele Vorhänge machen wir",
-      "en": ["How many curtain calls are we doing", "How many curtain calls do we do"],
-      "alternatives": {
-        "en": ["How many curtain calls are we taking", "How many bows are we taking"]
-      },
+      "de": "Wie viele Vorhänge machen wir?",
+      "en": ["How many curtain calls are we doing?", "How many curtain calls do we do?"],
+      "alternatives": { "en": ["How many curtain calls are we taking?", "How many bows are we taking?"] },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.vorstellung.wann-verbeuge-ich-mich",
-      "de": "Wann verbeuge ich mich",
-      "en": ["When do I take my bow", "When do I bow"],
-      "alternatives": {
-        "en": ["When should I take my bow", "When is my bow"]
-      },
+      "de": "Wann verbeuge ich mich?",
+      "en": ["When do I take my bow?", "When do I bow?"],
+      "alternatives": { "en": ["When should I take my bow?", "When is my bow?"] },
       "partOfSpeech": "phrase"
     },
     {
@@ -6778,7 +6764,11 @@
         "en": [
           "You weren't in your light in act two",
           "In act two you were out of your light",
-          "In the second act you were not in the light"
+          "In the second act you were not in the light",
+          "In the second act you weren't in the light",
+          "In act two you weren't in the light",
+          "You weren't in the light in act two",
+          "You weren't in the light in the second act"
         ]
       },
       "partOfSpeech": "phrase"
@@ -6934,7 +6924,7 @@
     {
       "id": "vocab.technik.schminken",
       "de": "schminken",
-      "en": ["to make up", "to do make-up"],
+      "en": ["to put on make-up", "to do make-up", "to apply make-up"],
       "partOfSpeech": "verb",
       "notes": "Sie werden um sechs geschminkt: you'll be made up at six."
     },
@@ -7094,11 +7084,11 @@
     },
     {
       "id": "phrase.technik.wann-anprobe",
-      "de": "Wann ist meine Anprobe",
-      "en": ["When is my fitting", "When's my fitting"],
+      "de": "Wann ist meine Anprobe?",
+      "en": ["When is my fitting?", "When's my fitting?"],
       "alternatives": {
-        "en": ["When is my costume fitting", "What time is my fitting"],
-        "de": ["Wann habe ich Anprobe"]
+        "en": ["When is my costume fitting?", "What time is my fitting?"],
+        "de": ["Wann habe ich Anprobe?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -7128,7 +7118,13 @@
       "de": "Ich muss mich darin hinknien",
       "en": ["I have to kneel in this", "I need to kneel in this"],
       "alternatives": {
-        "en": ["I've got to kneel in this", "I have to kneel down in this"],
+        "en": [
+          "I've got to kneel in this",
+          "I have to kneel down in this",
+          "I have to kneel in it",
+          "I need to kneel in it",
+          "I have to kneel down in it"
+        ],
         "de": ["Darin muss ich mich hinknien"]
       },
       "partOfSpeech": "phrase",
@@ -7155,11 +7151,21 @@
     },
     {
       "id": "phrase.technik.wann-maske",
-      "de": "Wann muss ich in die Maske",
-      "en": ["When do I need to be in make-up", "When do I have to go to make-up"],
+      "de": "Wann muss ich in die Maske?",
+      "en": ["When do I need to be in make-up?", "When do I have to go to make-up?"],
       "alternatives": {
-        "en": ["When do I have to be in make-up", "When do I need to go to make-up", "When do I go to make-up"],
-        "de": ["Wann soll ich in die Maske kommen"]
+        "en": [
+          "When do I have to be in make-up?",
+          "When do I need to go to make-up?",
+          "When do I go to make-up?",
+          "When should I be in the make-up department?",
+          "When do I need to be in the make-up department?",
+          "When do I have to be in the make-up department?",
+          "When do I have to go to the make-up department?",
+          "When should I be in make-up?",
+          "When should I go to make-up?"
+        ],
+        "de": ["Wann soll ich in die Maske kommen?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -7185,11 +7191,11 @@
     },
     {
       "id": "phrase.technik.wo-requisitentisch",
-      "de": "Wo ist der Requisitentisch",
-      "en": ["Where is the props table", "Where's the props table"],
+      "de": "Wo ist der Requisitentisch?",
+      "en": ["Where is the props table?", "Where's the props table?"],
       "alternatives": {
-        "en": ["Where is the prop table", "Where can I find the props table"],
-        "de": ["Wo steht der Requisitentisch"]
+        "en": ["Where is the prop table?", "Where can I find the props table?"],
+        "de": ["Wo steht der Requisitentisch?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -7206,11 +7212,11 @@
     },
     {
       "id": "phrase.technik.wo-ablegen",
-      "de": "Wo lege ich das nach der Szene ab",
-      "en": ["Where do I put this after the scene", "Where do I leave this after the scene"],
+      "de": "Wo lege ich das nach der Szene ab?",
+      "en": ["Where do I put this after the scene?", "Where do I leave this after the scene?"],
       "alternatives": {
-        "en": ["Where should I put this after the scene", "Where do I put it after the scene"],
-        "de": ["Wohin lege ich das nach der Szene"]
+        "en": ["Where should I put this after the scene?", "Where do I put it after the scene?"],
+        "de": ["Wohin lege ich das nach der Szene?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -8008,19 +8014,14 @@
     },
     {
       "id": "phrase.alltag.welches-gleis",
-      "de": "Von welchem Gleis fährt der Zug nach Köln",
+      "de": "Von welchem Gleis fährt der Zug nach Köln?",
       "en": [
-        "Which platform does the train to Cologne leave from",
-        "Which platform does the Cologne train leave from"
+        "Which platform does the train to Cologne leave from?",
+        "Which platform does the Cologne train leave from?"
       ],
       "alternatives": {
-        "en": [
-          "What platform does the train to Cologne leave from",
-          "Which platform is the train to Cologne"
-        ],
-        "de": [
-          "Auf welchem Gleis fährt der Zug nach Köln"
-        ]
+        "en": ["What platform does the train to Cologne leave from?", "Which platform is the train to Cologne?"],
+        "de": ["Auf welchem Gleis fährt der Zug nach Köln?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -8061,123 +8062,62 @@
     },
     {
       "id": "phrase.alltag.zum-theater",
-      "de": "Wie komme ich zum Theater",
-      "en": [
-        "How do I get to the theatre",
-        "How do I get to the theater"
-      ],
+      "de": "Wie komme ich zum Theater?",
+      "en": ["How do I get to the theatre?", "How do I get to the theater?"],
       "alternatives": {
-        "en": [
-          "How can I get to the theatre",
-          "How can I get to the theater"
-        ],
-        "de": [
-          "Wie kommt man zum Theater"
-        ]
+        "en": ["How can I get to the theatre?", "How can I get to the theater?"],
+        "de": ["Wie kommt man zum Theater?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.alltag.welche-linie",
-      "de": "Welche Linie fährt zum Theater",
-      "en": [
-        "Which line goes to the theatre",
-        "Which line goes to the theater"
-      ],
+      "de": "Welche Linie fährt zum Theater?",
+      "en": ["Which line goes to the theatre?", "Which line goes to the theater?"],
       "alternatives": {
-        "en": [
-          "Which tram goes to the theatre",
-          "Which bus goes to the theatre"
-        ],
-        "de": [
-          "Welche Linie fährt zum Opernhaus"
-        ]
+        "en": ["Which tram goes to the theatre?", "Which bus goes to the theatre?"],
+        "de": ["Welche Linie fährt zum Opernhaus?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.alltag.wo-aussteigen",
-      "de": "Wo muss ich aussteigen",
-      "en": [
-        "Where do I get off",
-        "Where do I have to get off"
-      ],
-      "alternatives": {
-        "en": [
-          "Where should I get off",
-          "Where must I get off"
-        ],
-        "de": [
-          "Wo steige ich aus"
-        ]
-      },
+      "de": "Wo muss ich aussteigen?",
+      "en": ["Where do I get off?", "Where do I have to get off?"],
+      "alternatives": { "en": ["Where should I get off?", "Where must I get off?"], "de": ["Wo steige ich aus?"] },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.alltag.einziehen",
-      "de": "Wann kann ich einziehen",
-      "en": [
-        "When can I move in"
-      ],
-      "alternatives": {
-        "en": [
-          "What time can I move in",
-          "When am I able to move in"
-        ]
-      },
+      "de": "Wann kann ich einziehen?",
+      "en": ["When can I move in?"],
+      "alternatives": { "en": ["What time can I move in?", "When am I able to move in?"] },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.alltag.schluessel-holen",
-      "de": "Wo bekomme ich den Schlüssel",
-      "en": [
-        "Where do I get the key",
-        "Where can I get the key"
-      ],
+      "de": "Wo bekomme ich den Schlüssel?",
+      "en": ["Where do I get the key?", "Where can I get the key?"],
       "alternatives": {
-        "en": [
-          "Where do I pick up the key",
-          "Where can I pick up the key"
-        ],
-        "de": [
-          "Wo kann ich den Schlüssel abholen"
-        ]
+        "en": ["Where do I pick up the key?", "Where can I pick up the key?"],
+        "de": ["Wo kann ich den Schlüssel abholen?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.alltag.warmmiete",
-      "de": "Ist das die Warmmiete",
-      "en": [
-        "Is that the rent including utilities",
-        "Does that include utilities"
-      ],
-      "alternatives": {
-        "en": [
-          "Is that including utilities",
-          "Is that the total rent"
-        ],
-        "de": [
-          "Ist das warm"
-        ]
-      },
+      "de": "Ist das die Warmmiete?",
+      "en": ["Is that the rent including utilities?", "Does that include utilities?"],
+      "alternatives": { "en": ["Is that including utilities?", "Is that the total rent?"], "de": ["Ist das warm?"] },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.alltag.wlan",
-      "de": "Wie ist das WLAN-Passwort",
-      "en": [
-        "What's the Wi-Fi password",
-        "What is the Wi-Fi password"
-      ],
+      "de": "Wie ist das WLAN-Passwort?",
+      "en": ["What's the Wi-Fi password?", "What is the Wi-Fi password?"],
       "alternatives": {
-        "en": [
-          "What's the wifi password",
-          "What is the wifi password"
-        ],
-        "de": [
-          "Wie lautet das WLAN-Passwort"
-        ]
+        "en": ["What's the wifi password?", "What is the wifi password?"],
+        "de": ["Wie lautet das WLAN-Passwort?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -8201,55 +8141,31 @@
     },
     {
       "id": "phrase.alltag.formular-helfen",
-      "de": "Können Sie mir mit dem Formular helfen",
-      "en": [
-        "Can you help me with the form",
-        "Could you help me with the form"
-      ],
+      "de": "Können Sie mir mit dem Formular helfen?",
+      "en": ["Can you help me with the form?", "Could you help me with the form?"],
       "alternatives": {
-        "en": [
-          "Can you help me with this form",
-          "Could you help me with this form"
-        ],
-        "de": [
-          "Können Sie mir beim Formular helfen",
-          "Könnten Sie mir mit dem Formular helfen"
-        ]
+        "en": ["Can you help me with this form?", "Could you help me with this form?"],
+        "de": ["Können Sie mir beim Formular helfen?", "Könnten Sie mir mit dem Formular helfen?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.alltag.was-bedeutet",
-      "de": "Was bedeutet dieses Wort",
-      "en": [
-        "What does this word mean"
-      ],
+      "de": "Was bedeutet dieses Wort?",
+      "en": ["What does this word mean?"],
       "alternatives": {
-        "en": [
-          "What does that word mean",
-          "What is the meaning of this word"
-        ],
-        "de": [
-          "Was heißt dieses Wort"
-        ]
+        "en": ["What does that word mean?", "What is the meaning of this word?"],
+        "de": ["Was heißt dieses Wort?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.alltag.quittung",
-      "de": "Kann ich bitte eine Quittung haben",
-      "en": [
-        "Can I have a receipt, please",
-        "Could I have a receipt, please"
-      ],
+      "de": "Kann ich bitte eine Quittung haben?",
+      "en": ["Can I have a receipt, please?", "Could I have a receipt, please?"],
       "alternatives": {
-        "en": [
-          "Can I get a receipt, please",
-          "May I have a receipt, please"
-        ],
-        "de": [
-          "Könnte ich bitte eine Quittung haben"
-        ]
+        "en": ["Can I get a receipt, please?", "May I have a receipt, please?"],
+        "de": ["Könnte ich bitte eine Quittung haben?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -8474,11 +8390,9 @@
     },
     {
       "id": "phrase.kantine.was-gibt-es-heute",
-      "de": "Was gibt es heute",
-      "en": ["What's on today", "What is there today"],
-      "alternatives": {
-        "en": ["What's on the menu today", "What do you have today"]
-      },
+      "de": "Was gibt es heute?",
+      "en": ["What's on today?", "What is there today?"],
+      "alternatives": { "en": ["What's on the menu today?", "What do you have today?"] },
       "partOfSpeech": "phrase"
     },
     {
@@ -8492,11 +8406,9 @@
     },
     {
       "id": "phrase.kantine.etwas-vegetarisches",
-      "de": "Gibt es auch etwas Vegetarisches",
-      "en": ["Is there anything vegetarian", "Is there something vegetarian too"],
-      "alternatives": {
-        "en": ["Do you have anything vegetarian", "Have you got anything vegetarian"]
-      },
+      "de": "Gibt es auch etwas Vegetarisches?",
+      "en": ["Is there anything vegetarian?", "Is there something vegetarian too?"],
+      "alternatives": { "en": ["Do you have anything vegetarian?", "Have you got anything vegetarian?"] },
       "partOfSpeech": "phrase"
     },
     {
@@ -8528,21 +8440,17 @@
     },
     {
       "id": "phrase.kantine.was-macht-das",
-      "de": "Was macht das",
-      "en": ["How much is that", "How much does that come to"],
-      "alternatives": {
-        "en": ["What does that come to", "How much is it"]
-      },
+      "de": "Was macht das?",
+      "en": ["How much is that?", "How much does that come to?"],
+      "alternatives": { "en": ["What does that come to?", "How much is it?"] },
       "partOfSpeech": "phrase",
       "notes": "Asked at the till. The answer: Das macht 6,40 Euro."
     },
     {
       "id": "phrase.kantine.mit-karte",
-      "de": "Kann ich mit Karte zahlen",
-      "en": ["Can I pay by card", "Can I pay with a card"],
-      "alternatives": {
-        "en": ["Could I pay by card", "Is it OK to pay by card"]
-      },
+      "de": "Kann ich mit Karte zahlen?",
+      "en": ["Can I pay by card?", "Can I pay with a card?"],
+      "alternatives": { "en": ["Could I pay by card?", "Is it OK to pay by card?"] },
       "partOfSpeech": "phrase"
     },
     {
@@ -8565,11 +8473,9 @@
     },
     {
       "id": "phrase.kantine.wo-besteck",
-      "de": "Wo finde ich das Besteck",
-      "en": ["Where can I find the cutlery", "Where is the cutlery"],
-      "alternatives": {
-        "en": ["Where do I find the cutlery", "Where's the cutlery"]
-      },
+      "de": "Wo finde ich das Besteck?",
+      "en": ["Where can I find the cutlery?", "Where is the cutlery?"],
+      "alternatives": { "en": ["Where do I find the cutlery?", "Where's the cutlery?"] },
       "partOfSpeech": "phrase"
     },
     {
@@ -8593,20 +8499,16 @@
     },
     {
       "id": "phrase.kantine.noch-frei",
-      "de": "Ist hier noch frei",
-      "en": ["Is this seat free", "Is this seat taken"],
-      "alternatives": {
-        "en": ["Is anyone sitting here", "Is this place free"]
-      },
+      "de": "Ist hier noch frei?",
+      "en": ["Is this seat free?", "Is this seat taken?"],
+      "alternatives": { "en": ["Is anyone sitting here?", "Is this place free?"] },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.kantine.dazusetzen",
-      "de": "Darf ich mich dazusetzen",
-      "en": ["May I join you", "Can I join you"],
-      "alternatives": {
-        "en": ["Mind if I join you", "Could I join you"]
-      },
+      "de": "Darf ich mich dazusetzen?",
+      "en": ["May I join you?", "Can I join you?"],
+      "alternatives": { "en": ["Mind if I join you?", "Could I join you?"] },
       "partOfSpeech": "phrase"
     },
     {
@@ -8621,11 +8523,9 @@
     },
     {
       "id": "phrase.kantine.wollen-wir-uns-duzen",
-      "de": "Wollen wir uns duzen",
-      "en": ["Shall we say du", "Shall we use du"],
-      "alternatives": {
-        "en": ["Should we say du", "Shall we use first names"]
-      },
+      "de": "Wollen wir uns duzen?",
+      "en": ["Shall we say du?", "Shall we use du?"],
+      "alternatives": { "en": ["Should we say du?", "Shall we use first names?"] },
       "partOfSpeech": "phrase",
       "notes": "One way to offer du. Who offers it to whom is for the native-speaker check (#6)."
     },
@@ -8640,10 +8540,10 @@
     },
     {
       "id": "phrase.kantine.wie-lange-ensemble",
-      "de": "Wie lange bist du schon im Ensemble",
-      "en": ["How long have you been in the ensemble", "How long have you been with the company"],
+      "de": "Wie lange bist du schon im Ensemble?",
+      "en": ["How long have you been in the ensemble?", "How long have you been with the company?"],
       "alternatives": {
-        "en": ["How long have you been in the company", "How long have you been a member of the ensemble"]
+        "en": ["How long have you been in the company?", "How long have you been a member of the ensemble?"]
       },
       "partOfSpeech": "phrase"
     },
@@ -8658,20 +8558,18 @@
     },
     {
       "id": "phrase.kantine.was-singst-du",
-      "de": "Was singst du in dieser Produktion",
-      "en": ["What are you singing in this production", "What are you singing in this show"],
+      "de": "Was singst du in dieser Produktion?",
+      "en": ["What are you singing in this production?", "What are you singing in this show?"],
       "alternatives": {
-        "en": ["Which role are you singing in this production", "What's your role in this production"]
+        "en": ["Which role are you singing in this production?", "What's your role in this production?"]
       },
       "partOfSpeech": "phrase"
     },
     {
       "id": "phrase.kantine.wie-war-probe",
-      "de": "Wie war die Probe",
-      "en": ["How was the rehearsal", "How did the rehearsal go"],
-      "alternatives": {
-        "en": ["How was rehearsal", "How did rehearsal go"]
-      },
+      "de": "Wie war die Probe?",
+      "en": ["How was the rehearsal?", "How did the rehearsal go?"],
+      "alternatives": { "en": ["How was rehearsal?", "How did rehearsal go?"] },
       "partOfSpeech": "phrase"
     },
     {
@@ -9397,7 +9295,7 @@
       "characterId": "maestra-vera",
       "prompt": "Guten Tag, herzlich willkommen! Was möchten Sie uns zuerst singen?",
       "translation": "Hello, and welcome! What would you like to sing for us first?",
-      "task": "Tell the panel you'll start with the Countess's aria from Figaro.",
+      "task": "Tell the panel you'll start with the Countess' aria from Figaro.",
       "modelAnswers": [
         "Guten Tag! Ich beginne mit der Arie der Gräfin aus „Figaros Hochzeit“.",
         "Ich würde gern mit „Dove sono“ anfangen."
@@ -9666,7 +9564,7 @@
       "speaker": "Inspizientin",
       "characterId": "ines",
       "prompt": "Prima. Ihr erster Auftritt ist im ersten Akt, nach der Arie der Gräfin. Wissen Sie, von welcher Seite?",
-      "translation": "Great. Your first entrance is in act one, after the Countess's aria. Do you know from which side?",
+      "translation": "Great. Your first entrance is in act one, after the Countess' aria. Do you know from which side?",
       "task": "You think you enter from the left, but you aren't sure. Check with her.",
       "modelAnswers": ["Von links, oder?", "Nein, sagen Sie es mir bitte noch einmal."],
       "replies": [
@@ -11473,7 +11371,7 @@
         "kbb": "artistic administration office",
         "vielen": "many (Vielen Dank: thank you very much)",
         "dank": "thanks",
-        "für": "for",
+        "f\u00fcr": "for",
         "ihr": "your (formal)",
         "vorsingen": "audition",
         "am": "on (the)",
@@ -11492,41 +11390,52 @@
         "keine": "no",
         "partie": "role (in an opera)",
         "fach": "voice type",
-        "möchten": "would like",
+        "m\u00f6chten": "would like",
         "sie": "you (formal)",
         "aber": "but",
         "gern": "gladly (möchten … gern: would like to)",
         "die": "the",
-        "nächste": "next",
+        "n\u00e4chste": "next",
         "als": "as",
         "gast": "guest artist",
         "vormerken": "note down, keep in mind (for later)",
         "ihre": "your (formal)",
         "reisekosten": "travel expenses",
         "bekommen": "get (zurückbekommen: to get back)",
-        "natürlich": "of course",
-        "zurück": "back",
+        "nat\u00fcrlich": "of course",
+        "zur\u00fcck": "back",
         "schicken": "send",
         "uns": "us",
-        "dafür": "for that",
+        "daf\u00fcr": "for that",
         "bitte": "please",
         "fahrkarten": "tickets (for travel)",
         "alles": "everything (Alles Gute: all the best)",
         "gute": "good",
         "und": "and",
         "auf": "on (Auf Wiederhören: goodbye, on the phone)",
-        "wiederhören": "hearing again (Auf Wiederhören: goodbye, on the phone)"
+        "wiederh\u00f6ren": "hearing again (Auf Wiederhören: goodbye, on the phone)"
       },
       "questions": [
-        {
-          "prompt": "Is there a role for you this season? (yes or no)",
-          "kind": "short",
-          "answers": ["no", "nein"]
-        },
+        { "prompt": "Is there a role for you this season? (yes or no)", "kind": "short", "answers": ["no", "nein"] },
         {
           "prompt": "What should you send the KBB?",
           "kind": "short",
-          "answers": ["your tickets", "the tickets", "tickets", "train tickets", "travel tickets", "Fahrkarten"]
+          "answers": [
+            "your tickets",
+            "the tickets",
+            "tickets",
+            "train tickets",
+            "travel tickets",
+            "Fahrkarten",
+            "your train tickets",
+            "the train tickets",
+            "my tickets",
+            "my train tickets",
+            "your travel tickets",
+            "the travel tickets",
+            "deine Fahrkarten",
+            "Ihre Fahrkarten"
+          ]
         },
         {
           "prompt": "What does the house offer you instead?",
@@ -11641,7 +11550,7 @@
         "ein": "a (ein paar: a few)",
         "paar": "few (ein paar: a few)",
         "notizen": "notes",
-        "für": "for",
+        "f\u00fcr": "for",
         "morgen": "tomorrow",
         "im": "in the",
         "ersten": "first",
@@ -11649,7 +11558,7 @@
         "sind": "(sind … gekommen: came)",
         "viele": "many (people)",
         "zu": "too",
-        "spät": "late",
+        "sp\u00e4t": "late",
         "aus": "out of",
         "der": "the; of the",
         "gasse": "wing (entrance between the wings)",
@@ -11679,7 +11588,7 @@
         "duett": "duet",
         "hinter": "behind",
         "dem": "the",
-        "bühnenbild": "set",
+        "b\u00fchnenbild": "set",
         "verdeckt": "masked, hidden",
         "orchesterhauptprobe": "orchestra dress rehearsal (OHP)",
         "um": "at",
@@ -11704,7 +11613,7 @@
         {
           "prompt": "How far forward is Mira's mark now?",
           "kind": "short",
-          "answers": ["one metre", "a metre", "1 metre", "one meter", "a meter", "1 meter", "einen Meter"]
+          "answers": ["one metre", "a metre", "1 metre", "one meter", "a meter", "1 meter", "einen Meter", "1m"]
         },
         {
           "prompt": "What time is make-up tomorrow?",
@@ -11741,7 +11650,7 @@
         "die": "the",
         "inspizienz": "stage management (the Inspizient's desk)",
         "noch": "still (noch fünf Minuten: five more minutes)",
-        "fünfzehn": "fifteen",
+        "f\u00fcnfzehn": "fifteen",
         "minuten": "minutes",
         "bis": "until",
         "zum": "to the",
@@ -11754,14 +11663,14 @@
         "in": "into",
         "den": "the",
         "graben": "pit (orchestra pit)",
-        "fünf": "five",
+        "f\u00fcnf": "five",
         "alle": "all",
         "mitwirkenden": "performers, cast and company",
         "des": "of the",
         "ersten": "first",
         "akts": "act (des ersten Akts: of act one)",
         "zur": "to the",
-        "bühne": "stage",
+        "b\u00fchne": "stage",
         "frau": "Ms, Mrs",
         "neumann": "Neumann (a surname)",
         "herr": "Mr",
@@ -11781,7 +11690,19 @@
         {
           "prompt": "Where should the orchestra go?",
           "kind": "short",
-          "answers": ["the pit", "into the pit", "orchestra pit", "the orchestra pit", "Graben", "in den Graben"]
+          "answers": [
+            "the pit",
+            "into the pit",
+            "orchestra pit",
+            "the orchestra pit",
+            "Graben",
+            "in den Graben",
+            "in the orchestra pit",
+            "into the orchestra pit",
+            "in the pit",
+            "to the pit",
+            "to the orchestra pit"
+          ]
         },
         {
           "prompt": "What does the Inspizientin ask everyone backstage for, just before the start?",

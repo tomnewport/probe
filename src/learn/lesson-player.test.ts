@@ -183,7 +183,7 @@ describe('playLesson', () => {
   }
   /** Answers the card on screen: right, or with "I don't know" then Continue. */
   const answerVocab = (right: boolean) => {
-    const v = bundle.vocab.find((i) => prompt() === german(i.id) || prompt() === i.en[0])!
+    const v = bundle.vocab.find((i) => prompt() === german(i.id) || prompt() === deEnAnswers(i)[0])!
     if (root.querySelector('.multiple-choice-option')) {
       buttonNamed(v.en[0]).click()
       buttonNamed('Continue')?.click()

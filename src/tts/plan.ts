@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import type { AudioClip, ContentBundle, Scene } from '../content/schema'
-import { germanForm } from '../learn/german-form'
+import { spokenForm } from '../learn/german-form'
 import { bundleScenes, mapSceneLines, modelAnswerAudioId, sceneLineAudioId } from '../content/scenes'
 import { normaliseSpeaker, resolveSpeaker, type Cast, type Voice } from './cast'
 
@@ -117,8 +117,7 @@ const storyText = (paragraphs: string[]) => paragraphs.join('\n\n')
  * - each authored `tts` audio record, speaking its transcript (or, without one, the text of
  *   the conversation node, spoken line, story or vocab item that uses it);
  * - each conversation node's prompt, each spoken line, each scene line (in its character's
- *   voice), each story and each vocab item (spoken as `germanForm`, the text the listening
- *   drill shows) that has no audio yet;
+ *   voice), each story and each vocab item (spoken as `spokenForm`) that has no audio yet;
  * - each conversation model answer, in the learner's voice (`LEARNER_VOICE`).
  * Records using `recorded` audio get nothing: native recordings always take precedence.
  */
@@ -154,7 +153,7 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
     const vocab = bundle.vocab.find((v) => v.audioId === clip.id)
     const sceneLine = sceneLines.find((s) => s.line.audioId === clip.id)?.line
     const text =
-      clip.transcript ?? conversation?.prompt ?? line?.de ?? sceneLine?.de ?? (story && storyText(story.paragraphs)) ?? (vocab && germanForm(vocab))
+      clip.transcript ?? conversation?.prompt ?? line?.de ?? sceneLine?.de ?? (story && storyText(story.paragraphs)) ?? (vocab && spokenForm(vocab))
     if (!text) {
       skipped.push(clip.id)
       continue
@@ -197,7 +196,7 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
   }
   for (const v of bundle.vocab) {
     if (v.audioId !== undefined) continue
-    add(`vocab:${v.id}`, derivedId(v.id), germanForm(v), {}, v.id)
+    add(`vocab:${v.id}`, derivedId(v.id), spokenForm(v), {}, v.id)
   }
   return { clips, skipped }
 }

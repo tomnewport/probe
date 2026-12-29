@@ -76,7 +76,7 @@ describe('buildCards', () => {
 
   it('requires the article for nouns in EN→DE', () => {
     const card = buildCards([pfoertner])[1]
-    expect(card).toMatchObject({ prompt: 'stage door keeper', accepted: ['der Pförtner'], promptLang: 'en', answerLang: 'de' })
+    expect(card).toMatchObject({ prompt: 'the stage door keeper', accepted: ['der Pförtner'], promptLang: 'en', answerLang: 'de' })
     expect(buildCards([proben])[1].accepted).toEqual(['proben'])
   })
 
@@ -200,7 +200,7 @@ describe('renderFlashcardLesson', () => {
     expect(input().value).toBe('the porter')
     expect(document.activeElement).toBe(input())
     continueButton()!.click()
-    expect(prompt()).toBe('stage door keeper')
+    expect(prompt()).toBe('the stage door keeper')
     expect(input().lang).toBe('de')
     expect(container.querySelector('.flashcards-progress')?.textContent).toBe('0 of 1 word')
     expect(document.activeElement).toBe(input())
@@ -328,7 +328,7 @@ describe('renderFlashcardLesson', () => {
     ;(container.querySelector('.typed-answer > button') as HTMLButtonElement).click()
     expect(answers[0].result.outcome).toBe('revealed')
     continueButton()!.click()
-    expect(prompt()).toBe('stage door keeper')
+    expect(prompt()).toBe('the stage door keeper')
     type('der Pförtner')
     continueButton()!.click()
     expect(prompt()).toBe('der Pförtner')
