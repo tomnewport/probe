@@ -265,6 +265,13 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 
 - The nouns are the vocab nouns of the learner's **current tracks** (`currentTrackIds()` in `nouns.ts`): the tracks with a lesson started or completed that aren't finished; before any is started (or once those are finished) the track of the next lesson; once the course is done, all of them. If those tracks have no nouns (a grammar track), the whole course's nouns are used. Nouns spelled the same are asked once.
 
+### Markierungs-Memory
+
+`markierungsMemory` (`src/minigames/markierungs-memory/`, route `#/speed/markierungs-memory`, #55): a memory game that pairs a marking cut from an engraved score with what a conductor says for it. The learner turns over one marking and one instruction card; the backs say which is which. An instruction is spoken, and written only once paired or with **Show the words** on. A miss turns back over `MISS_MS` after the instruction has been heard, or at the next card. A pair scores `PAIR_POINTS` (10), less one for each miss since the last pair, down to `MIN_PAIR_POINTS` (5). **Against the clock** gives `TIME_LIMIT_MS` (90 s) and adds a point per second left. The round ends on a list of every pair with its meaning. Journey: [J25](docs/journeys/j25-marking-memory.md).
+
+- The pairs (`pairs.ts`) are the scores' `markings` in the bundle, the same links as Tap a marking: the marking and its `usageId` phrase, with that phrase's clip. Adding a marking there adds it to the game. A round deals up to `PAIRS_PER_ROUND` (6), and no two share a word, a phrase or a printed text. There are six linked markings today, so every round uses all of them.
+- `cutMarking()` cuts a marking out of its excerpt's precached SVG, so the game works offline.
+
 ## Phrasebook
 
 `src/phrasebook/` renders the Phrasebook screen: every vocab item in `content/bundle.json` (words, set phrases, roles, departments), nouns shown with their article, in German alphabetical order.
