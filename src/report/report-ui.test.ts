@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createLogBuffer } from './log'
+import { ANSWER_DISPUTE_EVENT } from '../learn/typed-answer'
 import { mountReport } from './report-ui'
 
 const context = { route: '#/phrasebook', appVersion: '1', browser: 'b', viewport: '1×1' }
@@ -75,6 +76,23 @@ describe('feedback flow', () => {
     expect(heading()).toBe('Finish on GitHub')
     press('Close')
     expect(dialog.open).toBe(false)
+  })
+
+  it('opens a disputed answer ready to send, then returns to it on Cancel (#269)', () => {
+    const { button, press, heading, dialog, open, flow } = setup()
+    const weiter = document.getElementById('weiter')!
+    weiter.dispatchEvent(new CustomEvent(ANSWER_DISPUTE_EVENT, { bubbles: true, detail: { input: 'the prop room', answer: 'the props department' } }))
+    expect(dialog.open).toBe(true)
+    expect(heading()).toBe('Check your feedback')
+    expect(flow.current()!.body).toContain('My answer should be accepted: “the prop room”\n\nThe app expected: “the props department”')
+    expect(flow.current()!.title).toContain('the prop room')
+    expect(open).not.toHaveBeenCalled()
+    press('Back')
+    expect(dialog.querySelector('textarea')!.value).toContain('the prop room')
+    press('Cancel')
+    expect(document.activeElement).toBe(weiter)
+    button.click()
+    expect(heading()).toBe('Send feedback')
   })
 
   it('offline, says so and keeps the feedback, even after closing and reopening', () => {

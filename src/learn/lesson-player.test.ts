@@ -257,8 +257,8 @@ describe('playLesson', () => {
     expect(document.activeElement).toBe(heading)
     expect(onComplete).toHaveBeenCalledWith(heading)
     expect(root.querySelector('.checkpoint-result')?.textContent).toMatch(/^5 of 6 right · /)
-    // One way on: the session's Continue button.
-    expect([...root.querySelectorAll('.checkpoint a')].map((a) => a.className)).toEqual(['session-continue'])
+    // Back to Today, or straight on to the next step.
+    expect([...root.querySelectorAll('.checkpoint a')].map((a) => a.className)).toEqual(['session-continue', 'session-end-again'])
     expect(rewards.chord).toHaveBeenCalledOnce()
   })
 

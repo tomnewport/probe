@@ -31,7 +31,7 @@ export function startScoreFall(ctx: MinigameContext): MinigameSession {
   const start = button('minigame-play', 'Start round')
   help.append(
     el('p', '', 'Tap a fragment to clear it if it contains the feature named in German. A miss skips to a new feature.'),
-    el('p', '', 'Break three fragments before the timer resets. Clear two identical time signatures, key signatures or tempos in one prompt to break their neighbours too.'),
+    el('p', '', 'Break three fragments before the timer resets. Clear two identical time signatures, key signatures, tempos or dynamics in one prompt to break their neighbours too.'),
     el('p', '', 'The fragments fall faster as you play. The round ends when one lands in the top row.'),
     start,
   )
@@ -106,7 +106,7 @@ export function startScoreFall(ctx: MinigameContext): MinigameSession {
       let piece = buttons.get(block.id)
       if (!piece) {
         const { fragment } = block
-        const markings = [LABELS[fragment.note], fragment.time && `Taktart ${fragment.time}`, fragment.key, fragment.tempo]
+        const markings = [LABELS[fragment.note], fragment.time && `Taktart ${fragment.time}`, fragment.key, fragment.tempo, fragment.dynamic && `Dynamik ${fragment.dynamic}`]
         piece = button('score-fall-block')
         piece.lang = 'de'
         piece.setAttribute('aria-label', [`Notenausschnitt ${block.id}`, ...markings.filter(Boolean)].join(', '))

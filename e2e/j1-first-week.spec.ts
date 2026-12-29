@@ -13,7 +13,7 @@ test.describe.configure({ mode: 'serial' })
 
 const DAY = 24 * 60 * 60 * 1000
 // A fixed local morning, so "today" and "tomorrow" are stable whatever time the test runs.
-const START = new Date(2026, 2, 2, 9, 0, 0).getTime()
+const START = new Date(2026, 2, 3, 9, 0, 0).getTime()
 
 let context: BrowserContext
 let page: Page
@@ -31,7 +31,10 @@ test.beforeAll(async ({ browser }, testInfo) => {
   await page.addInitScript(() => Object.assign(window, { __probeReactionRoll: 0 }))
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(m.text())
+    // Step 7 opens a conversation offline whose clip was never played, so it isn't cached: the browser
+    // logs the failed load and the app speaks the line instead.
+    const uncachedClip = m.text().includes('net::ERR_FAILED') && m.location().url.includes('/content/tts/')
+    if (m.type() === 'error' && !uncachedClip) errors.push(m.text())
   })
   await page.clock.setFixedTime(START)
 })
@@ -164,14 +167,17 @@ test('3–4. #133 #109 #117 Working through every card ends on the checkpoint, w
   await expect(reward.locator('video, img')).toBeVisible()
   const box = (await reward.boundingBox())!
   expect(box.width / box.height).toBeCloseTo(16 / 9, 1)
-  // One Continue for the session's next step: a Speed drill after a lesson.
+  // Back to Today first (#253), or straight on to the session's next step: a Speed drill after a lesson.
   const practice = checkpoint.getByRole('navigation', { name: 'What next' })
-  await expect(practice.getByText('Next: Listening drill', { exact: true })).toBeVisible()
-  await expect(practice.getByRole('link', { name: /^Continue: Listening drill/ })).toBeVisible()
-  await expect(checkpoint.locator('.checkpoint').getByRole('link')).toHaveCount(1)
+  await expect(practice.getByRole('link', { name: 'Back to Today', exact: true })).toBeVisible()
+  await expect(practice.getByRole('link', { name: /^Next: Listening drill/ })).toBeVisible()
+  await expect(checkpoint.locator('.checkpoint').getByRole('link')).toHaveCount(2)
 })
 
-test('5. #120 Continue plays the Speed drill, which ends with a result and Continue to the next lesson', async () => {
+test('5. #120 #253 Back on Today, Continue plays the Speed drill, which ends with a result and Continue to the next lesson', async () => {
+  await main().getByRole('link', { name: 'Back to Today', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
+  await expect(session().getByText('1 of 8 today', { exact: true })).toBeAttached()
   await main().getByRole('link', { name: /^Continue: Listening drill/ }).click()
   await expect(page).toHaveURL(/#\/speed\//)
   // Like a learner, plays again until at least one answer is right, so the chart has data.
@@ -251,14 +257,23 @@ test('8. #123 Next day: the session warms up with the reviews due, cleared from 
   await expect(go()).not.toHaveAttribute('href', '#/reviews')
 })
 
+test('11. #226 Every other day, a minigame fills the first Speed step', async () => {
+  const game = session().locator('.session-step-game')
+  await expect(game).toHaveCount(1)
+  await expect(game).toContainText('Speed game')
+})
+
 test('10. #32 A story lesson: tap a word for its English, answer the questions, compare with model answers', async () => {
   await page.goto('./#/syllabus/ankommen.hoeren')
   await expect(main().getByRole('heading', { level: 2, name: 'Listening: first day' })).toBeVisible()
   await expect(main().getByText(/coming soon|aren’t available yet/)).toHaveCount(0)
 
+  // #241 Each sentence plays on its own.
+  await expect(main().getByRole('button', { name: 'Play sentence 1', exact: true })).toBeVisible()
+
   // Tap-to-translate: any word of the text shows its English.
   const text = main().locator('.story-text')
-  const word = text.getByRole('button').nth(1)
+  const word = text.locator('.story-word').nth(1)
   const tapped = (await word.textContent()) ?? ''
   await word.click()
   const gloss = main().getByRole('status').filter({ hasText: tapped }).first()

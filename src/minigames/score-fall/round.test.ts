@@ -99,4 +99,26 @@ describe('Score Fall', () => {
     expect(pace(120_000)).toEqual({ promptMs: 2000, dropMs: 145 })
     expect(pace(250_000)).toEqual(pace(120_000))
   })
+
+  it('varies the notation from round to round, with a pair of each marking to start (#283)', () => {
+    let seed = 7
+    const random = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648)
+    const seen = { note: new Set<string>(), time: new Set<string>(), key: new Set<string>(), tempo: new Set<string>(), dynamic: new Set<string>() }
+    for (let n = 0; n < 60; n++) {
+      const round = new ScoreFallRound(random)
+      const stack = round.blocks.slice(0, 8)
+      for (const kind of ['time', 'key', 'tempo', 'dynamic'] as const) {
+        const values = stack.map((b) => b.fragment[kind]).filter((v) => v !== undefined)
+        expect(new Set(values).size).toBeLessThan(values.length)
+        for (const v of values) seen[kind].add(v)
+      }
+      for (const b of stack) {
+        seen.note.add(b.fragment.note)
+        expect(b.column).toBeGreaterThanOrEqual(0)
+        expect(b.column + b.fragment.width).toBeLessThanOrEqual(6)
+      }
+      expect(stack.filter((b) => b.fragment.note === round.feature)).toHaveLength(3)
+    }
+    expect(Object.values(seen).map((s) => s.size)).toEqual([12, 8, 8, 13, 7])
+  })
 })
