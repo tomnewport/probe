@@ -1,10 +1,10 @@
-# J23: Marking changes and sorting out editions (Speed drills)
+# J26: Marking changes and sorting out editions (Speed drills)
 
 **Learner:** a singer in rehearsal weeks, on a phone, who understands place names in the score but freezes when the conductor changes something or uses another edition. Default settings.
 
 **Promise being tested:** they can turn a spoken change into the right pencil mark and read it back, and when the conductor names a place their score doesn't have, they know what to say.
 
-**Test:** [`e2e/j23-score-replies.spec.ts`](../../e2e/j23-score-replies.spec.ts). Runs at 390×844 and 1280×800. Speech synthesis is replaced by a stub that records what the conductor says; the test works out each answer from that and the score's map, and marks it with taps on the score.
+**Test:** [`e2e/j26-score-replies.spec.ts`](../../e2e/j26-score-replies.spec.ts). Runs at 390×844 and 1280×800. Speech synthesis is replaced by a stub that records what the conductor says; the test works out each answer from that and the score's map, and marks it with taps on the score.
 
 ## Steps
 

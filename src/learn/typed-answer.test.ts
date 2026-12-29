@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { setCuePlayer } from '../feedback/cues'
-import { afterCorrect, answerTiming, exactMatch, renderTypedAnswer, type Matcher, type TypedAnswerOptions, type TypedAnswerResult } from './typed-answer'
+import { ANSWER_DISPUTE_EVENT, type Verdict, afterCorrect, answerTiming, exactMatch, renderTypedAnswer, type Matcher, type TypedAnswerOptions, type TypedAnswerResult } from './typed-answer'
 
 let container: HTMLElement
 let results: TypedAnswerResult[]
@@ -161,6 +161,29 @@ describe('renderTypedAnswer', () => {
     expect(status?.querySelector('strong')?.lang).toBe('de')
     expect(input.readOnly).toBe(true)
     expect(input.disabled).toBe(false)
+  })
+
+  it('offers to dispute an answer that wasn’t accepted, however it ended (#269)', () => {
+    const heard: unknown[] = []
+    document.addEventListener(ANSWER_DISPUTE_EVENT, (e) => heard.push((e as CustomEvent).detail))
+    for (const [typed, matcher] of [['Ausgang', (): Verdict => 'wrong'], ['Auftrit', (): Verdict => 'almost']] as const) {
+      const host = document.createElement('div')
+      document.body.append(host)
+      const field = renderTypedAnswer(host, { accepted: ['Auftritt'], label: 'entrance', matcher, onResult: () => {} })
+      expect(host.querySelector('.typed-answer-dispute')).toBeNull()
+      field.input.value = typed
+      field.input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }))
+      host.querySelector<HTMLButtonElement>('.typed-answer-dispute')!.click()
+      expect(heard.pop()).toEqual({ input: typed, answer: 'Auftritt' })
+    }
+    const host = document.createElement('div')
+    renderTypedAnswer(host, { accepted: ['Auftritt'], label: 'entrance', onResult: () => {} }).dontKnow.click()
+    expect(host.querySelector('.typed-answer-dispute')).toBeNull()
+    // Probe's keyboard has no Enter, so a typed answer can end with "I don't know" too.
+    const typed = renderTypedAnswer(host, { accepted: ['Auftritt'], label: 'entrance', onResult: () => {} })
+    typed.input.value = 'Eingang'
+    typed.dontKnow.click()
+    expect(host.querySelector('.typed-answer-dispute')).not.toBeNull()
   })
 
   it('reports "almost" with the near-matched answer when Enter commits', () => {

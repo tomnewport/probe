@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { AudioClip, ContentBundle, Scene } from '../content/schema'
-import { germanForm } from '../learn/german-form'
-import { bundleScenes, mapSceneLines, modelAnswerAudioId, sceneLineAudioId } from '../content/scenes'
+import { spokenForm } from '../learn/german-form'
+import { bundleScenes, mapSceneLines, modelAnswerAudioId, sceneLineAudioId, storySentenceAudioId, storySentences } from '../content/scenes'
 import { normaliseSpeaker, resolveSpeaker, type Cast, type Voice } from './cast'
 
 /** Folder (relative to the content root) for generated clips and their manifest. Owned by the `tts` workflow. */
@@ -55,7 +55,8 @@ export const SYNTHESIS = {
 /**
  * One clip the content needs. `target` names what it's for: `audio:<id>`, `conversation:<id>`,
  * `line:<id>`, `story:<id>`, `vocab:<id>`, `scene:<owner id>:<line index>` (a scene line, counted from 0)
- * or `answer:<conversation id>:<answer index>` (a model answer, counted from 0).
+ * `answer:<conversation id>:<answer index>` (a model answer, counted from 0) or
+ * `sentence:<story id>:<sentence index>` (one sentence of a story, counted from 0).
  */
 export interface ClipRequest {
   target: string
@@ -117,9 +118,9 @@ const storyText = (paragraphs: string[]) => paragraphs.join('\n\n')
  * - each authored `tts` audio record, speaking its transcript (or, without one, the text of
  *   the conversation node, spoken line, story or vocab item that uses it);
  * - each conversation node's prompt, each spoken line, each scene line (in its character's
- *   voice), each story and each vocab item (spoken as `germanForm`, the text the listening
- *   drill shows) that has no audio yet;
- * - each conversation model answer, in the learner's voice (`LEARNER_VOICE`).
+ *   voice), each story and each vocab item (spoken as `spokenForm`) that has no audio yet;
+ * - each conversation model answer, in the learner's voice (`LEARNER_VOICE`);
+ * - each sentence of a story, in the story's voice, so it can be played on its own (#241).
  * Records using `recorded` audio get nothing: native recordings always take precedence.
  */
 export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
@@ -154,7 +155,7 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
     const vocab = bundle.vocab.find((v) => v.audioId === clip.id)
     const sceneLine = sceneLines.find((s) => s.line.audioId === clip.id)?.line
     const text =
-      clip.transcript ?? conversation?.prompt ?? line?.de ?? sceneLine?.de ?? (story && storyText(story.paragraphs)) ?? (vocab && germanForm(vocab))
+      clip.transcript ?? conversation?.prompt ?? line?.de ?? sceneLine?.de ?? (story && storyText(story.paragraphs)) ?? (vocab && spokenForm(vocab))
     if (!text) {
       skipped.push(clip.id)
       continue
@@ -195,9 +196,19 @@ export function planClips(bundle: ContentBundle, cast: Cast): ClipPlan {
     if (s.audioId !== undefined) continue
     add(`story:${s.id}`, derivedId(s.id), storyText(s.paragraphs), {}, s.id)
   }
+  for (const s of bundle.stories) {
+    const clip = bundle.audio.find((a) => a.id === s.audioId)
+    const who = clip?.characterId ? { characterId: clip.characterId } : {}
+    storySentences(s).forEach((sentence, index) => {
+      const audioId = storySentenceAudioId(s.id, index)
+      if (ids.has(audioId)) throw new Error(`"${audioId}" is reserved for the generated clip of sentence ${index + 1} of "${s.id}"`)
+      // The same seed as the whole story's clip, so a narrated story keeps one voice.
+      add(`sentence:${s.id}:${index}`, audioId, sentence, who, s.audioId ?? s.id)
+    })
+  }
   for (const v of bundle.vocab) {
     if (v.audioId !== undefined) continue
-    add(`vocab:${v.id}`, derivedId(v.id), germanForm(v), {}, v.id)
+    add(`vocab:${v.id}`, derivedId(v.id), spokenForm(v), {}, v.id)
   }
   return { clips, skipped }
 }
@@ -234,8 +245,8 @@ export function applyGeneratedAudio(
       audio.push({ id: clip.audioId, file: clip.file, source: 'tts', transcript: clip.text })
       continue
     }
-    if (kind === 'answer') {
-      // Model answers have no audioId field: the app looks the clip up by `modelAnswerAudioId`.
+    if (kind === 'answer' || kind === 'sentence') {
+      // These have no audioId field: the app looks them up by `modelAnswerAudioId` and `storySentenceAudioId`.
       audio.push({ id: clip.audioId, file: clip.file, source: 'tts', transcript: clip.text })
       continue
     }

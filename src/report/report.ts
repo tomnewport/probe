@@ -38,7 +38,8 @@ export interface ReportContext {
   route: string
   /** The lesson being played, if one was. */
   lessonId?: string
-  /** The current authored exercise. Answers typed by the learner are not collected. */
+  /** The current authored exercise. Typed answers are not collected here: only
+   * "My answer should be accepted" quotes one, in the report's own text (#269). */
   question?: { id: string; prompt?: string }
   appVersion: string
   browser: string

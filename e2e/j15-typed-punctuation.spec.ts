@@ -41,7 +41,7 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
     await page.getByRole('banner').getByRole('link', { name: 'Settings' }).click()
   }
 
-  await expect(prompt).toHaveText('Where can I find the rehearsal stage')
+  await expect(prompt).toHaveText('Where can I find the rehearsal stage?')
   await expect(answer).not.toHaveAttribute('inputmode', 'none')
   await expect(keys).toBeHidden()
   await answer.fill('Wo finde ich die Probebühne?')
@@ -75,10 +75,10 @@ test('J15 #172: accepts punctuation variants, types on Probe\'s keyboard and sav
   await expect(answer).toHaveValue('')
   await answer.fill('Hold back a little here please')
   await next.click()
-  await expect(prompt).toHaveText('From where, please')
+  await expect(prompt).toHaveText('From where, please?')
   await answer.fill('Ab wo bitte')
   await next.click()
-  await expect(prompt).toHaveText('stage door keeper')
+  await expect(prompt).toHaveText('the stage door keeper')
   if (phone) {
     await page.setViewportSize({ width: 320, height: 570 })
     const needed = /needed in the model answer/

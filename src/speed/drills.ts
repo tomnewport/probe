@@ -3,10 +3,12 @@
  * offers: the listening drill and Find the place. Each is built from the content bundle and
  * mounted at `#/speed/<drill id>`, the same route shape as the minigames.
  */
+import { contentUrl } from '../content/packs'
 import type { ContentBundle, ScoreExcerpt, VocabItem } from '../content/schema'
 import { createAudioPlayer, createPracticeSpeech, type PlayAudio } from '../learn/first-exposure'
 import type { LearnerRepository } from '../learner/repository'
 import { keepInAudioCache } from '../offline/audio-packs'
+import { CALL_PREFIX } from '../minigames/requisiten-jagd/props'
 import { LISTENING_DRILL_ANSWERS } from '../today/goals'
 import { createBackstageNoise, DEFAULT_NOISE_LEVEL, type BackstageNoise, type NoiseLevel } from './backstage-noise'
 import { loadExcerpt, renderFindThePlaceDrill, type LoadedExcerpt } from './find-the-place'
@@ -17,7 +19,7 @@ import { renderMarkItInDrill } from './mark-it-in'
 import { renderWhichEditionDrill } from './which-edition'
 
 /** The parts of the content bundle the drills are built from. */
-export type DrillContent = Pick<ContentBundle, 'vocab' | 'lines' | 'audio' | 'scores'>
+export type DrillContent = Pick<ContentBundle, 'vocab' | 'lines' | 'audio' | 'scores'> & Partial<Pick<ContentBundle, 'conversations'>>
 
 export interface SpeedDrillContext {
   /** The element the drill renders into. */
@@ -71,11 +73,12 @@ function shuffle<T>(values: readonly T[], random: () => number): T[] {
 
 /**
  * The phrases a listening drill can play: the bundle's vocab phrases and its spoken lines
- * (e.g. the Inspizient's calls), each as a phrase with its own audio clip.
+ * (e.g. the Inspizient's calls), each as a phrase with its own audio clip. Requisiten-Jagd's
+ * calls are left out: they are all the same question about a different noun.
  */
 export function listeningPool({ vocab = [], lines = [] }: Partial<DrillContent>): VocabItem[] {
   const phrases = vocab.filter((v) => v.partOfSpeech === 'phrase')
-  const spoken = lines.map(
+  const spoken = lines.filter((line) => !line.id.startsWith(CALL_PREFIX)).map(
     (line): VocabItem => ({ id: line.id, de: line.de, en: [line.en], partOfSpeech: 'phrase', audioId: line.audioId }),
   )
   return [...phrases, ...spoken]
@@ -162,6 +165,15 @@ interface ScoreDrillOptions extends Pick<SpeedDrillContext, 'repo' | 'random' | 
   excerpt: LoadedExcerpt
 }
 
+/** Conversation clips to talk behind the calls: a few at random, none in the Inspizient's own voice. */
+export function backstageVoices(content: Pick<DrillContent, 'conversations' | 'audio'>, base: string, random: () => number, count = 9): string[] {
+  const files = new Map(content.audio.map((a) => [a.id, a.file]))
+  const urls = (content.conversations ?? [])
+    .filter((c) => c.characterId !== 'ines' && !/^Inspizient/i.test(c.speaker ?? ''))
+    .flatMap((c) => (c.audioId && files.has(c.audioId) ? [`${base}${contentUrl(files.get(c.audioId)!)}`] : []))
+  return Array.from({ length: Math.min(count, urls.length) }, () => urls.splice(Math.floor(random() * urls.length), 1)[0])
+}
+
 export const findThePlaceDrill = scoreDrill(
   { id: 'find-the-place', title: 'Find the place', description: 'Hear where the conductor wants to start and tap that bar.' },
   renderFindThePlaceDrill,
@@ -193,7 +205,7 @@ export const inspizientDrill: SpeedDrill = {
     const player = ctx.playAudio
       ? null
       : createAudioPlayer({ clips: ctx.content.audio, base: ctx.base, onPlayed: (url) => void keepInAudioCache(url) })
-    const noise = (ctx.createNoise ?? ((level) => createBackstageNoise({ level })))(inspizientNoiseLevel)
+    const noise = (ctx.createNoise ?? ((level) => createBackstageNoise({ level, voices: backstageVoices(ctx.content, ctx.base, ctx.random) })))(inspizientNoiseLevel)
     const drill = renderInspizientDrill(ctx.root, {
       role,
       calls,

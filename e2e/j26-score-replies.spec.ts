@@ -3,8 +3,8 @@ import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import type { ScoreMap } from '../src/score/map'
 
 /**
- * J23: marking a change into the score, and sorting out a different edition (Speed drills).
- * Spec: docs/journeys/j23-score-replies.md.
+ * J26: marking a change into the score, and sorting out a different edition (Speed drills).
+ * Spec: docs/journeys/j26-score-replies.md.
  *
  * One test per journey step, run in order on one page. Speech synthesis is stubbed to record
  * what the conductor says, so the test works each answer out from that and the score's map, and

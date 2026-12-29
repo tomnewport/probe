@@ -162,6 +162,7 @@ button,
 .inspizient-start,
 .inspizient-me,
 .inspizient-continue,
+.schlange-continue,
 .conversation-send,
 .scene-next {
   border: 2px solid var(--wine);
@@ -170,7 +171,7 @@ button,
   font-weight: 700;
 }
 :is(.today-action, .checkpoint-action, .minigame-play, .flashcards-continue, .pattern-start,
-  .listening-drill-continue, .place-drill-continue, .inspizient-start, .inspizient-me, .inspizient-continue,
+  .listening-drill-continue, .place-drill-continue, .inspizient-start, .inspizient-me, .inspizient-continue, .schlange-continue,
   .conversation-send, .scene-next):hover {
   background: var(--wine2);
   border-color: var(--wine2);
@@ -385,6 +386,7 @@ body.in-session { padding-bottom: env(safe-area-inset-bottom); }
   caret-color: var(--wine);
   padding: 0.5rem;
 }
+.typed-answer-dispute { align-self: flex-start; min-height: 2.75rem; padding: 0.25rem 0; border: 0; background: none; color: var(--muted); font-weight: 400; font-size: 0.9375rem; text-decoration: underline; }
 .report-error { color: var(--wine); font-weight: 600; margin: 0.25rem 0 0; }
 .report-error:empty { display: none; }
 .report-picked-text { font-weight: 600; overflow-wrap: anywhere; }
@@ -877,6 +879,10 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .story-word { min-height: 0; padding: 0.125rem 0.0625rem; border: 0; border-radius: 0.25rem; background: none; color: inherit; font: inherit; font-weight: inherit; }
 .story-word:hover { background: var(--soft); }
 .story-word[aria-current="true"] { background: var(--blue-tint-2); text-decoration: underline; text-decoration-thickness: 2px; }
+/* Drawn small so the text still reads as text; the pseudo-element widens what a finger can hit. */
+.story-play { position: relative; min-width: 0; min-height: 0; width: 1.5rem; height: 1.5rem; padding: 0; border: 1px solid var(--wine); border-radius: 50%; background: none; color: var(--wine); font: 0.625rem/1 var(--font-sans, sans-serif); vertical-align: 0.125rem; }
+.story-play::after { content: ''; position: absolute; inset: -0.375rem -0.25rem; }
+.story-play:hover { background: var(--soft); }
 .story-gloss { margin: 0; min-height: 1.5em; color: var(--muted); }
 .story-gloss strong { color: var(--ink); }
 .story-prompt, .story-open-hint { margin: 0; }
@@ -1718,6 +1724,104 @@ html:has(.scene-footer) {
 .garderobe-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .garderobe-actions button { min-height: 48px; }
 
+/* Takt-Schlange (minigame) */
+.schlange-intro, .schlange-facts, .schlange-next, .schlange-status { margin: 0; }
+.schlange-packs { display: grid; gap: 0.5rem; max-width: 26rem; margin-top: 0.5rem; }
+.schlange-top { display: flex; align-items: center; gap: 0.5rem; max-width: 26rem; min-height: 48px; }
+.schlange-next { flex: 1; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.schlange-label { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; line-height: 1.2; }
+.schlange-facts { color: var(--muted); font-size: 0.875rem; margin-bottom: 0.25rem; }
+/* Square cells. The numbers may spill over the edge of their cell, but each has a 3 by 3 block to itself. */
+.schlange-board {
+  display: grid;
+  grid-template: repeat(var(--size, 9), 1fr) / repeat(var(--size, 9), 1fr);
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--soft);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.schlange-segment { min-width: 0; min-height: 0; margin: 6%; border-radius: 22%; background: var(--wine); }
+.schlange-segment[data-head] { outline: 2px solid var(--gold); }
+.schlange-food { position: relative; z-index: 1; min-width: 0; min-height: 0; margin: 14%; border-radius: 50%; background: var(--gold); }
+.schlange-number {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: grid;
+  padding: 0 0.125rem;
+  border-radius: 0.25rem;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.schlange-food[data-outcome='target'] { background: var(--green); outline: 3px solid var(--green); outline-offset: 2px; }
+.schlange-food[data-outcome='wrong'] { background: var(--red); }
+.schlange-food[data-outcome='wrong'] .schlange-number { text-decoration: line-through; }
+.schlange-status { min-height: 3em; margin-block: 0.25rem; max-width: 26rem; }
+.schlange-controls { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5rem; max-width: 26rem; }
+.schlange-controls button { min-height: 56px; }
+.schlange-steer { font-size: 1.5rem; touch-action: manipulation; }
+
+/* Requisiten-Jagd (minigame) */
+.jagd-intro, .jagd-count, .jagd-call, .jagd-status { margin: 0; }
+.jagd-count { color: var(--muted); }
+.jagd-icon svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.jagd-packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+.jagd-pack { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 1rem 0.5rem; border: 1px solid var(--option-line); color: var(--ink); }
+.jagd-pack-icons { display: flex; gap: 0.25rem; color: var(--wine); }
+.jagd-pack-icons .jagd-icon { width: 2rem; height: 2rem; }
+.jagd-pack-title { font-size: 1.25rem; font-weight: 600; }
+.jagd-pack-en { color: var(--muted); font-weight: 400; }
+.jagd-caller { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.25rem; }
+.jagd-ines { flex: none; width: 56px; height: 56px; border-radius: 50%; }
+.jagd-call { flex: 1; min-width: 0; font-family: var(--font-serif); font-size: 1.375rem; font-weight: 600; overflow-wrap: anywhere; }
+.jagd-again { flex: none; }
+.jagd-stage { margin-top: 0.5rem; padding: 0.5rem; overflow: hidden; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--blue-tint); }
+/* The bubbles drift up as the time runs out, and are all in reach until it has. */
+.jagd-field { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; justify-items: center; padding-bottom: 6rem; animation: jagd-rise var(--limit, 8s) linear both; }
+.jagd-bubble {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem;
+  width: 100%; max-width: 8.5rem; aspect-ratio: 1; min-height: 0; padding: 0.25rem 0;
+  border: 2px solid var(--blue); border-radius: 50%; background: var(--card); color: var(--ink);
+  touch-action: manipulation; animation: jagd-sway 2.4s ease-in-out infinite alternate;
+}
+.jagd-bubble:nth-child(3n + 2) { top: 1rem; animation-delay: -1.2s; }
+.jagd-bubble:nth-child(3n) { top: 0.375rem; animation-delay: -0.6s; }
+.jagd-bubble .jagd-icon { width: 44%; aspect-ratio: 1; }
+.jagd-label { max-width: 100%; font-size: 0.875rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.jagd-stage[data-outcome] .jagd-field, .jagd-stage[data-outcome] .jagd-bubble { animation-play-state: paused; }
+/* The called and wrongly popped props stay at full opacity while the bubbles are disabled. */
+.jagd-stage[data-outcome] .jagd-bubble { opacity: 0.35; }
+.jagd-stage .jagd-bubble[data-outcome='called'] { opacity: 1; border-color: var(--green); background: var(--green-tint); outline: 3px solid var(--green); }
+.jagd-stage .jagd-bubble[data-outcome='wrong'] { opacity: 1; border: 2px dashed var(--red); color: var(--red); }
+.jagd-stage[data-outcome='correct'] .jagd-bubble[data-outcome='called'] { animation: jagd-pop 0.3s ease-out; }
+.jagd-bar { height: 0.375rem; border-radius: 0.25rem; background: var(--timer-track); overflow: hidden; }
+.jagd-bar::after { content: ''; display: block; height: 100%; width: calc(var(--left, 1) * 100%); background: var(--wine); }
+.jagd-timer { margin: 0; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+.jagd-status { min-height: 1.5em; }
+.jagd-actions button { min-height: 48px; }
+/* The longest nouns (Reißverschluss) still fit their bubble on the narrowest phones. */
+@media (max-width: 26rem) { .jagd-label { font-size: 0.75rem; } }
+@media (max-width: 22rem) { .jagd-label { font-size: 0.625rem; } }
+@keyframes jagd-rise { from { transform: translateY(5rem); } to { transform: none; } }
+@keyframes jagd-sway { from { translate: -4px 0; } to { translate: 4px 0; } }
+@keyframes jagd-pop { 40% { scale: 1.2; } }
+@media (prefers-reduced-motion: reduce) {
+  .jagd-field, .jagd-bubble, .jagd-stage[data-outcome='correct'] .jagd-bubble[data-outcome='called'] { animation: none; }
+  .jagd-field { padding-bottom: 1rem; }
+}
+
 /* Today's session (Proposal A): the day's minutes, one Continue button, the next steps. */
 .session { display: grid; gap: 0.25rem; }
 .session h2, .session h3 { margin: 0.25rem 0; }
@@ -1778,7 +1882,8 @@ html:has(.scene-footer) {
 .session-step-title { grid-area: title; font-weight: 600; }
 .session-step-detail { grid-area: detail; font-size: 0.875rem; color: var(--muted); }
 .session-step-kind { grid-area: kind; font-size: 0.75rem; font-weight: 600; padding: 0.125rem 0.5rem; border-radius: 999px; background: var(--soft); color: var(--wine); }
-.session-step-speed .session-step-kind { background: var(--blue-tint); color: var(--blue); }
+.session-step-speed .session-step-kind,
+.session-step-game .session-step-kind { background: var(--blue-tint); color: var(--blue); }
 .session-step-reviews .session-step-kind { background: var(--green-tint); color: var(--green); }
 .session-empty { margin: 0.5rem 0; }
 
@@ -1845,6 +1950,47 @@ html:has(.scene-footer) {
 .score-fall-block svg { display: block; max-width: 100%; height: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .score-fall-block { transition: none; }
+}
+
+/* Markierungs-Memory (minigame) */
+.memory-help p { margin: 0 0 0.75rem; }
+.memory-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.memory-bar { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; }
+.memory-bar p { margin: 0; }
+.memory-timer { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--blue); }
+.memory-timer[hidden] { display: none; }
+.memory-words { margin-left: auto; min-height: 44px; padding: 0 0.75rem; border-width: 1px; font-size: 0.875rem; }
+.memory-words[aria-pressed='true'] { background: var(--wine); color: var(--on-wine); }
+.memory-status { margin: 0 0 0.25rem; min-height: 3em; }
+.memory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.memory-card { height: 6.5rem; min-width: 0; padding: 0.25rem; border: 1px solid var(--option-line); background: var(--soft); color: var(--wine); touch-action: manipulation; }
+.memory-card[data-state='up'] { border-color: var(--wine); background: var(--card); color: var(--ink); animation: memory-turn 180ms ease-out; }
+.memory-card[data-state='paired'] { border-color: var(--green); background: var(--green-tint-2); color: var(--ink); }
+.memory-face { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; height: 100%; }
+.memory-kind { font-size: 0.75rem; }
+.memory-icon { height: 1.75rem; font-family: var(--font-serif); font-size: 1.75rem; font-style: italic; line-height: 1; }
+.memory-icon svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.memory-phrase { font-size: 0.8125rem; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+.memory-card[data-state='paired'] .memory-icon, .memory-card[data-state='paired'] .memory-icon svg { height: 1.125rem; }
+.memory-card[data-kind='marking'] .memory-face > svg { width: 100%; height: 100%; }
+/* The engraving's own weight, not the button's, in the card's ink. */
+.memory-face > svg, .memory-sign > svg { fill: currentColor; font-weight: 400; }
+@keyframes memory-turn { from { transform: rotateY(90deg); } }
+.memory-result { margin: 0; font-weight: 700; }
+.memory-pairs { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.memory-pairs li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.memory-sign { flex: none; width: 6rem; }
+.memory-sign > svg { display: block; width: 100%; height: 3rem; }
+.memory-pair-text { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.memory-pair-phrase { font-weight: 600; }
+.memory-meaning { color: var(--muted); font-size: 0.875rem; }
+.memory-listen { flex: none; }
+@media (min-width: 600px) {
+  .memory-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .memory-status { min-height: 1.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-card[data-state='up'] { animation: none; }
 }
 
 /* An activity's end screen (lesson checkpoint, reviews summary, finished drill or game), under

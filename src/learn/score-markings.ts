@@ -11,7 +11,7 @@ import { addToReview, reviewCardIds } from '../phrasebook/deck'
 import type { Marking } from '../score/map'
 import type { LoadedExcerpt } from '../speed/find-the-place'
 import type { PlayAudio } from './first-exposure'
-import { germanForm } from './german-form'
+import { germanForm, spokenForm } from './german-form'
 import { renderGermanWord } from './word-breakdown'
 
 /** A tappable marking with the records its card shows. */
@@ -370,7 +370,7 @@ export function renderScoreMarkings(container: HTMLElement, opts: ScoreMarkingsO
     }
 
     void speak([
-      { button: wordSpeaker, text: word, audioId: card.item.audioId },
+      { button: wordSpeaker, text: spokenForm(card.item), audioId: card.item.audioId },
       { button: phraseSpeaker, text: card.usage.de, audioId: card.usage.audioId },
     ])
 

@@ -9,7 +9,7 @@ import type { ConversationNode, VocabItem } from '../content/schema'
 import type { Attempt } from '../learner/repository'
 import { authoredChoiceOptions, shuffle } from './choice-options'
 import { renderConversation, type ConversationAnswer, type ConversationOptions } from './conversation'
-import { germanForm } from './german-form'
+import { germanForm, spokenForm } from './german-form'
 import { renderGermanWord } from './word-breakdown'
 import { renderWordInfo, renderWordInfoDisclosure } from './word-info'
 import { renderMultipleChoice, speakGerman, type PlayAudio } from './first-exposure'
@@ -71,7 +71,8 @@ export function buildCards(items: readonly VocabItem[]): Flashcard[] {
       id: cardId(item.id, 'en-de'),
       itemId: item.id,
       direction: 'en-de',
-      prompt: item.en[0],
+      // A noun's prompt carries `the`, so it is clear the German needs its article (#273).
+      prompt: deEnAnswers(item)[0],
       accepted: vocabAnswers(item, 'de'),
       promptLang: 'en',
       answerLang: 'de',
@@ -94,6 +95,8 @@ export interface IntroCard {
   prompt: string
   /** The item's audio clip, if it has one. */
   audioId?: string
+  /** What speech synthesis says without a clip, when it isn't `prompt`. */
+  spoken?: string
   /** English options in the order shown, including `answer`. */
   options: readonly string[]
   /** The item's first English meaning. */
@@ -152,7 +155,11 @@ export function buildIntroCards(items: readonly VocabItem[], opts: IntroOptions 
       uniqueAnswers(pool.filter(eligible).map((other) => other.en[0])).filter((meaning) => !used.has(normaliseAnswer(meaning))),
       random,
     )
-    const wrong = [...lessonWrong, ...poolWrong].slice(0, INTRO_OPTIONS - 1)
+    // Questions go with questions and statements with statements, so the mark isn't a clue.
+    const isQuestion = (text: string) => text.endsWith('?')
+    const alike = (meaning: string) => isQuestion(meaning) === isQuestion(item.en[0])
+    const all = [...lessonWrong, ...poolWrong]
+    const wrong = [...all.filter(alike), ...all.filter((meaning) => !alike(meaning))].slice(0, INTRO_OPTIONS - 1)
     return shuffle([item.en[0], ...wrong], random)
   }
   return items.map((item) => ({
@@ -161,6 +168,7 @@ export function buildIntroCards(items: readonly VocabItem[], opts: IntroOptions 
     itemId: item.id,
     prompt: germanForm(item),
     audioId: item.audioId,
+    ...(item.spoken ? { spoken: spokenForm(item) } : {}),
     options: authoredChoiceOptions(item, INTRO_OPTIONS, random) ?? fallbackOptions(item),
     answer: item.en[0],
     ...(item.parts || item.wordInfo ? { reference: item } : {}),
@@ -594,7 +602,7 @@ export function renderFlashcardLesson(container: HTMLElement, opts: FlashcardLes
     heading.className = 'flashcards-direction'
     heading.textContent = 'New word'
     const prompt = promptElement(current.prompt, 'de')
-    const word = { audioId: current.audioId, text: current.prompt }
+    const word = { audioId: current.audioId, text: current.spoken ?? current.prompt }
     const listen = document.createElement('button')
     listen.type = 'button'
     listen.className = 'flashcards-listen'

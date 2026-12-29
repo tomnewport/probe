@@ -148,7 +148,7 @@ export function renderCheckpoint(root: HTMLElement, data: CheckpointData, opts: 
   // One result line, like a drill's; a lesson with nothing to answer (a score lesson) has none.
   const children: HTMLElement[] = [h2]
   if (result.answered > 0) children.push(el('p', drillResultText(result.correct, result.answered, result.averageMs), 'checkpoint-result session-end-result'))
-  children.push(sessionNext(doc, session))
+  children.push(sessionNext(doc, session, { todayFirst: true }))
   wrap.append(...children)
   root.replaceChildren(wrap)
   celebrate(wrap)

@@ -149,3 +149,31 @@ describe('gradeAgainst', () => {
     expect(gradeAgainst('Strase', 'Straße')).toBe('almost')
   })
 })
+
+const grade = (input: string, ...accepted: string[]) => gradeTypedAnswer(input, accepted)
+
+describe('English short forms and optional commas', () => {
+  it.each([
+    ['I will cut off here', "I'll cut off here"],
+    ["I'll cut off here", 'I will cut off here'],
+    ['You are on shortly', "You're on shortly"],
+    ['I would like to confirm it', "I'd like to confirm it"],
+    ["You were not in your light", "You weren't in your light"],
+    ['Where is my dressing room', "Where's my dressing room"],
+    ["the Countess's aria", "the Countess' aria"],
+    ['Toi toi toi', 'Toi, toi, toi'],
+  ])('accepts %s for %s', (given, accepted) => {
+    expect(grade(given, accepted)).toBe('correct')
+  })
+
+  it('does not drop a word, change the tense or merge numbers', () => {
+    expect(grade('I cut off here', "I'll cut off here")).toBe('wrong')
+    expect(grade('You are in your light', "You aren't in your light")).toBe('wrong')
+    expect(grade('430', '4,30')).not.toBe('correct')
+  })
+
+  it('still calls one typo almost, with or without the short form', () => {
+    expect(grade("I'll cut of here", "I'll cut off here")).toBe('almost')
+    expect(grade('I will cut of here', "I'll cut off here")).toBe('almost')
+  })
+})

@@ -20,6 +20,7 @@ const kindLabel: Record<SessionStep['kind'], string> = {
   reviews: 'Reviews',
   lesson: 'Learn',
   speed: 'Speed',
+  game: 'Game',
   video: 'Video',
   bonus: 'Bonus',
 }
@@ -98,22 +99,28 @@ export interface SessionNextOptions {
   again?: { label: string; onClick: () => void }
   /** Where Continue goes when the session has nothing next; defaults to Today. */
   fallback?: { href: string; label: string }
+  /** Goes back to Today first, to see the day's progress (#253); the next step is a quiet link. */
+  todayFirst?: boolean
 }
 
 /**
  * What an activity's end screen offers (the lesson checkpoint, the reviews summary, a
- * finished drill or game): one Continue to the session's next step, a line naming that step,
+ * finished drill or game): one Continue to the session's next step (or, after a lesson, back to
+ * Today with a link to that step), a line naming that step,
  * and at most one quiet second action. The day's count is in the header and on Today, so it
  * isn't repeated here.
  */
-export function sessionNext(doc: Document, plan: Pick<SessionPlan, 'steps'> | null, { again, fallback = { href: '#/', label: 'Back to Today' } }: SessionNextOptions = {}): HTMLElement {
+export function sessionNext(doc: Document, plan: Pick<SessionPlan, 'steps'> | null, { again, fallback = { href: '#/', label: 'Back to Today' }, todayFirst = false }: SessionNextOptions = {}): HTMLElement {
   const nav = doc.createElement('nav')
   nav.className = 'session-end-actions'
   nav.setAttribute('aria-label', 'What next')
   const next = plan?.steps[0]
   const go = doc.createElement('a')
   go.className = 'session-continue'
-  if (next) {
+  if (next && todayFirst) {
+    go.textContent = 'Back to Today'
+    go.href = '#/'
+  } else if (next) {
     go.textContent = 'Continue'
     go.href = next.href
     go.dataset.kind = next.kind
@@ -123,7 +130,14 @@ export function sessionNext(doc: Document, plan: Pick<SessionPlan, 'steps'> | nu
     go.href = fallback.href
   }
   nav.append(go)
-  if (next) {
+  if (next && todayFirst) {
+    const on = doc.createElement('a')
+    on.className = 'session-end-again'
+    on.textContent = `Next: ${next.title}`
+    on.href = next.href
+    on.setAttribute('aria-label', `Next: ${next.title}, ${next.detail.charAt(0).toLowerCase()}${next.detail.slice(1)}`)
+    nav.append(on)
+  } else if (next) {
     const line = doc.createElement('p')
     line.className = 'session-end-next'
     line.textContent = `Next: ${next.title}`

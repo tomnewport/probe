@@ -212,7 +212,7 @@ export function mountSpeed({
 
   const gameView = (game: Minigame, bundle: ContentBundle) => {
     const h2 = el('h2', game.title)
-    setSessionHeading({ title: game.title, subtitle: 'Bonus game' })
+    setSessionHeading({ title: game.title, subtitle: 'Game' })
     h2.tabIndex = -1
     const area = el('div', undefined, 'minigame')
     root.replaceChildren(link(speedHash, 'All games', 'minigame-up'), h2, area)

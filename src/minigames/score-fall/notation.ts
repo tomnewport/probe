@@ -9,6 +9,20 @@ const glyphs = {
 
 const SVG = 'http://www.w3.org/2000/svg'
 
+/** Where each accidental of a key signature sits, in order: F C G D for sharps, B E A D for flats. */
+const SHARPS = [10, 16, 8, 14]
+const FLATS = [18, 12, 20, 14]
+const SIGNATURES: Record<NonNullable<Fragment['key']>, { glyph: 'sharp' | 'flat'; count: number }> = {
+  'G-Dur': { glyph: 'sharp', count: 1 },
+  'D-Dur': { glyph: 'sharp', count: 2 },
+  'A-Dur': { glyph: 'sharp', count: 3 },
+  'E-Dur': { glyph: 'sharp', count: 4 },
+  'F-Dur': { glyph: 'flat', count: 1 },
+  'B-Dur': { glyph: 'flat', count: 2 },
+  'Es-Dur': { glyph: 'flat', count: 3 },
+  'As-Dur': { glyph: 'flat', count: 4 },
+}
+
 /** One original, partial treble-staff fragment. */
 export function fragmentSvg(doc: Document, fragment: Fragment): SVGSVGElement {
   const width = 46 * fragment.width
@@ -38,23 +52,30 @@ export function fragmentSvg(doc: Document, fragment: Fragment): SVGSVGElement {
     symbolsEnd = 19
   }
   if (fragment.key) {
-    const flats = fragment.key === 'F-Dur' || fragment.key === 'B-Dur'
-    glyph(flats ? 'flat' : 'sharp', symbolsEnd, flats ? 18 : 10)
-    symbolsEnd += 5
-    if (fragment.key === 'D-Dur' || fragment.key === 'B-Dur') {
-      glyph(flats ? 'flat' : 'sharp', symbolsEnd, flats ? 12 : 16)
+    const { glyph: accidental, count } = SIGNATURES[fragment.key]
+    for (const place of (accidental === 'flat' ? FLATS : SHARPS).slice(0, count)) {
+      glyph(accidental, symbolsEnd, place)
       symbolsEnd += 5
     }
   }
   if (fragment.time) {
     const [top, bottom] = fragment.time.split('/')
-    const font = { 'font-family': 'Georgia, serif', 'font-size': 10, 'font-weight': 700, fill: 'currentColor' }
-    add('text', { ...font, x: symbolsEnd + 2, y: 17.4 }, top)
-    add('text', { ...font, x: symbolsEnd + 2, y: 25.6 }, bottom)
-    symbolsEnd += 10
+    const font = { 'font-family': 'Georgia, serif', 'font-size': 10, 'font-weight': 700, fill: 'currentColor', 'text-anchor': 'middle' }
+    const wide = 6 * top.length
+    add('text', { ...font, x: symbolsEnd + 2 + wide / 2, y: 17.4 }, top)
+    add('text', { ...font, x: symbolsEnd + 2 + wide / 2, y: 25.6 }, bottom)
+    symbolsEnd += 4 + wide
   }
   if (fragment.tempo) {
-    add('text', { x: 7, y: 7, 'font-family': 'Georgia, serif', 'font-size': 7, 'font-weight': 700, fill: 'currentColor' }, fragment.tempo)
+    // Clear of the accidentals, which can stand above the staff.
+    const x = fragment.key ? 21 + 5 * SIGNATURES[fragment.key].count : 7
+    add('text', { x, y: 7, 'font-family': 'Georgia, serif', 'font-size': 7, 'font-weight': 700, fill: 'currentColor' }, fragment.tempo)
+  }
+  if (fragment.dynamic) {
+    // Above the staff, as in a vocal score, where the words go below.
+    add('text', {
+      x: width - 5, y: 7, 'text-anchor': 'end', 'font-family': 'Georgia, serif', 'font-size': 8, 'font-weight': 700, 'font-style': 'italic', fill: 'currentColor',
+    }, fragment.dynamic)
   }
   const x = Math.max(symbolsEnd + 7, Math.floor(width * 0.58))
   const y = 18 - 2 * fragment.pitch
@@ -68,7 +89,13 @@ export function fragmentSvg(doc: Document, fragment: Fragment): SVGSVGElement {
       d: 'M 0 0 L 4 5 L 1 9 C 0 10 5 10 4 13 C 1 12 0 14 2 17 C -3 13 -2 11 0 11 L -2 8 L 2 4 Z',
       transform: `translate(${x} 9)`, fill: 'currentColor',
     })
-  } else if (fragment.note === 'quavers') {
+  } else if (fragment.note === 'quaverRest') {
+    add('circle', { cx: x, cy: 15.5, r: 1.3, fill: 'currentColor' })
+    add('path', { d: `M ${x} 16 Q ${x + 3} 17.5 ${x + 5} 14 L ${x + 2} 22.5`, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.05 })
+  } else if (fragment.note === 'minimRest' || fragment.note === 'semibreveRest') {
+    // The half rest sits on the middle line; the whole rest hangs from the line above it.
+    add('rect', { x, y: fragment.note === 'minimRest' ? 15.8 : 14, width: 7, height: 2.2, fill: 'currentColor' })
+  } else if (fragment.note === 'quavers' || fragment.note === 'semiquavers') {
     const firstY = Math.max(16, y)
     const secondY = firstY + 2
     head(x, firstY)
@@ -76,11 +103,22 @@ export function fragmentSvg(doc: Document, fragment: Fragment): SVGSVGElement {
     line(x + 2.3, x + 2.3, firstY, firstY - 10, 0.95)
     line(x + 11.3, x + 11.3, secondY, secondY - 10, 0.95)
     line(x + 2.3, x + 11.3, firstY - 10, secondY - 10, 1.8)
+    if (fragment.note === 'semiquavers') line(x + 2.3, x + 11.3, firstY - 7, secondY - 7, 1.8)
   } else {
-    head(x, y, fragment.note !== 'crotchet', fragment.note === 'semibreve')
+    const open = fragment.note === 'minim' || fragment.note === 'dottedMinim' || fragment.note === 'semibreve'
+    head(x, y, open, fragment.note === 'semibreve')
     if (fragment.note !== 'semibreve') {
       const stemX = x + (fragment.pitch > 0 ? -2.35 : 2.35)
-      line(stemX, stemX, y, y + (fragment.pitch > 0 ? 11 : -11), 0.95)
+      const tip = y + (fragment.pitch > 0 ? 11 : -11)
+      line(stemX, stemX, y, tip, 0.95)
+      if (fragment.note === 'quaver') {
+        const back = fragment.pitch > 0 ? -1 : 1
+        add('path', { d: `M ${stemX} ${tip} q 0.5 ${3 * back} 3.5 ${5 * back}`, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.3 })
+      }
+      if (fragment.note === 'dottedCrotchet' || fragment.note === 'dottedMinim') {
+        // A dot goes in a space: beside a note in one, above a note on a line.
+        add('circle', { cx: x + 5.6, cy: fragment.pitch % 2 === 0 ? y - 2 : y, r: 1, fill: 'currentColor' })
+      }
     }
   }
   return svg

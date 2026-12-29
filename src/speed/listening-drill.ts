@@ -27,6 +27,8 @@ export interface ListeningQuestion {
   itemId: string
   /** What is said: the German form, with the article for nouns. */
   text: string
+  /** What speech synthesis says without a clip, when it isn't `text`. */
+  spoken?: string
   /** The item's audio clip, if it has one. */
   audioId?: string
   /** English options in the order shown, including `answer`. */
@@ -85,6 +87,7 @@ export function buildListeningQuestions(
   return items.map((item) => ({
     itemId: item.id,
     text: germanForm(item),
+    ...(item.spoken ? { spoken: item.spoken } : {}),
     audioId: item.audioId,
     options: authoredChoiceOptions(item, LISTENING_OPTIONS, random) ?? fallbackOptions(item),
     answer: item.en[0],
@@ -259,7 +262,7 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
     let plays = 0
     const play = () => {
       const n = ++plays
-      void Promise.resolve(playAudio({ audioId: question.audioId, text: question.text }))
+      void Promise.resolve(playAudio({ audioId: question.audioId, text: question.spoken ?? question.text }))
         .catch(() => undefined)
         .then(() => {
           if (n === plays) startTimer()
@@ -328,7 +331,7 @@ export function renderListeningDrill(container: HTMLElement, opts: ListeningDril
         en: question.answer,
         correct,
         note: `You chose: ${choice}`,
-        play: () => void Promise.resolve(playAudio({ audioId: question.audioId, text: question.text })).catch(() => undefined),
+        play: () => void Promise.resolve(playAudio({ audioId: question.audioId, text: question.spoken ?? question.text })).catch(() => undefined),
       })),
       'phrases',
     )
