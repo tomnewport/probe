@@ -244,7 +244,9 @@ describe('listeningPool', () => {
   it('takes the vocab phrases and the spoken lines, with their audio', () => {
     const pool = listeningPool(bundle)
     const phrases = bundle.vocab.filter((v) => v.partOfSpeech === 'phrase')
-    expect(pool).toHaveLength(phrases.length + bundle.lines.length)
+    // Requisiten-Jagd's calls are left out: all the same question about a different noun.
+    const lines = bundle.lines.filter((l) => !l.id.startsWith('requisiten-jagd.'))
+    expect(pool).toHaveLength(phrases.length + lines.length)
     const line = bundle.lines[0]
     expect(pool).toContainEqual({ id: line.id, de: line.de, en: [line.en], partOfSpeech: 'phrase', audioId: line.audioId })
   })

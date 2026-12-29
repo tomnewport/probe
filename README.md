@@ -265,6 +265,12 @@ The first game (`src/minigames/weg-zur-buehne/`). The Inspizient calls you somew
 
 - The nouns are the vocab nouns of the learner's **current tracks** (`currentTrackIds()` in `nouns.ts`): the tracks with a lesson started or completed that aren't finished; before any is started (or once those are finished) the track of the next lesson; once the course is done, all of them. If those tracks have no nouns (a grammar track), the whole course's nouns are used. Nouns spelled the same are asked once.
 
+### Requisiten-Jagd
+
+`requisitenJagd` (`src/minigames/requisiten-jagd/`, route `#/speed/requisiten-jagd`, #54): the learner picks a pack (Requisite, Kostüm, Maske or Ring), then Ines, the Inspizientin, calls for one prop at a time (`Wo ist der Degen?`) and the learner pops the bubble carrying it from among `BUBBLES` (6) of the same pack. Bubbles show a picture and the English; the German, with its article, is in the call, and replaces the English once the call is settled. The first call gets `START_MS` (8 s) and each one after `SPEEDUP` (0.92) of the one before, down to `MIN_MS` (4 s). The called prop scores `POP_POINTS` (10) plus one per full second left; popping another prop or running out of time misses the call. Every called prop, popped or missed, joins review through the phrasebook's `addToReview()`. A round is up to `CALLS_PER_ROUND` (8) calls. Under reduced motion the bubbles stay put. Journey: [J23](docs/journeys/j23-requisiten-jagd.md).
+
+- `props.ts` lists each pack's nouns by vocab id. To add a prop, it needs a vocab noun, a spoken line `requisiten-jagd.call.<key>` (speaker `Inspizient`, so the TTS workflow generates it in Ines's voice) and a drawing in `icons.ts`. A prop without its noun or line is left out. These lines are kept out of the listening drill (`listeningPool()`), where they would all be the same question.
+
 ## Phrasebook
 
 `src/phrasebook/` renders the Phrasebook screen: every vocab item in `content/bundle.json` (words, set phrases, roles, departments), nouns shown with their article, in German alphabetical order.

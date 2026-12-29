@@ -1,5 +1,5 @@
 {
-  "version": 24,
+  "version": 25,
   "tracks": [
     {
       "id": "ankommen",
@@ -7074,6 +7074,97 @@
       "notes": "On stage often eine LED-Kerze."
     },
     {
+      "id": "vocab.technik.flasche",
+      "de": "Flasche",
+      "en": ["bottle"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Flaschen"
+    },
+    {
+      "id": "vocab.technik.buch",
+      "de": "Buch",
+      "en": ["book"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Bücher"
+    },
+    {
+      "id": "vocab.technik.hut",
+      "de": "Hut",
+      "en": ["hat"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Hüte"
+    },
+    {
+      "id": "vocab.technik.kleid",
+      "de": "Kleid",
+      "en": ["dress"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Kleider",
+      "notes": "The plural Kleider can also mean clothes in general."
+    },
+    {
+      "id": "vocab.technik.mantel",
+      "de": "Mantel",
+      "en": ["coat"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Mäntel"
+    },
+    {
+      "id": "vocab.technik.handschuh",
+      "de": "Handschuh",
+      "en": ["glove"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Handschuhe"
+    },
+    {
+      "id": "vocab.technik.hose",
+      "de": "Hose",
+      "en": ["trousers", "pants"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Hosen",
+      "notes": "Singular in German: die Hose is one pair of trousers."
+    },
+    {
+      "id": "vocab.technik.krone",
+      "de": "Krone",
+      "en": ["crown"],
+      "partOfSpeech": "noun",
+      "article": "die",
+      "plural": "Kronen"
+    },
+    {
+      "id": "vocab.technik.lippenstift",
+      "de": "Lippenstift",
+      "en": ["lipstick"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Lippenstifte"
+    },
+    {
+      "id": "vocab.technik.spiegel",
+      "de": "Spiegel",
+      "en": ["mirror"],
+      "partOfSpeech": "noun",
+      "article": "der",
+      "plural": "Spiegel"
+    },
+    {
+      "id": "vocab.technik.haarnetz",
+      "de": "Haarnetz",
+      "en": ["hairnet"],
+      "partOfSpeech": "noun",
+      "article": "das",
+      "plural": "Haarnetze",
+      "notes": "Worn under a wig."
+    },
+    {
       "id": "vocab.technik.zerbrechlich",
       "de": "zerbrechlich",
       "en": ["fragile", "breakable"],
@@ -12677,6 +12768,192 @@
       "characterId": "ines",
       "de": "Alle Mitwirkenden des ersten Aktes, bitte zur Bühne!",
       "en": "Everyone in Act One to the stage, please!"
+    },
+    {
+      "id": "requisiten-jagd.call.degen",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Degen?",
+      "en": "Where is the rapier?"
+    },
+    {
+      "id": "requisiten-jagd.call.brief",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Brief?",
+      "en": "Where is the letter?"
+    },
+    {
+      "id": "requisiten-jagd.call.faecher",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Fächer?",
+      "en": "Where is the fan?"
+    },
+    {
+      "id": "requisiten-jagd.call.tablett",
+      "speaker": "Inspizient",
+      "de": "Wo ist das Tablett?",
+      "en": "Where is the tray?"
+    },
+    {
+      "id": "requisiten-jagd.call.kerze",
+      "speaker": "Inspizient",
+      "de": "Wo ist die Kerze?",
+      "en": "Where is the candle?"
+    },
+    {
+      "id": "requisiten-jagd.call.schluessel",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Schlüssel?",
+      "en": "Where is the key?"
+    },
+    {
+      "id": "requisiten-jagd.call.flasche",
+      "speaker": "Inspizient",
+      "de": "Wo ist die Flasche?",
+      "en": "Where is the bottle?"
+    },
+    {
+      "id": "requisiten-jagd.call.buch",
+      "speaker": "Inspizient",
+      "de": "Wo ist das Buch?",
+      "en": "Where is the book?"
+    },
+    {
+      "id": "requisiten-jagd.call.korsett",
+      "speaker": "Inspizient",
+      "de": "Wo ist das Korsett?",
+      "en": "Where is the corset?"
+    },
+    {
+      "id": "requisiten-jagd.call.reissverschluss",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Reißverschluss?",
+      "en": "Where is the zip?"
+    },
+    {
+      "id": "requisiten-jagd.call.hut",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Hut?",
+      "en": "Where is the hat?"
+    },
+    {
+      "id": "requisiten-jagd.call.kleid",
+      "speaker": "Inspizient",
+      "de": "Wo ist das Kleid?",
+      "en": "Where is the dress?"
+    },
+    {
+      "id": "requisiten-jagd.call.mantel",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Mantel?",
+      "en": "Where is the coat?"
+    },
+    {
+      "id": "requisiten-jagd.call.handschuh",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Handschuh?",
+      "en": "Where is the glove?"
+    },
+    {
+      "id": "requisiten-jagd.call.hose",
+      "speaker": "Inspizient",
+      "de": "Wo ist die Hose?",
+      "en": "Where are the trousers?"
+    },
+    {
+      "id": "requisiten-jagd.call.krone",
+      "speaker": "Inspizient",
+      "de": "Wo ist die Krone?",
+      "en": "Where is the crown?"
+    },
+    {
+      "id": "requisiten-jagd.call.peruecke",
+      "speaker": "Inspizient",
+      "de": "Wo ist die Perücke?",
+      "en": "Where is the wig?"
+    },
+    {
+      "id": "requisiten-jagd.call.bart",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Bart?",
+      "en": "Where is the beard?"
+    },
+    {
+      "id": "requisiten-jagd.call.mastix",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Mastix?",
+      "en": "Where is the spirit gum?"
+    },
+    {
+      "id": "requisiten-jagd.call.puder",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Puder?",
+      "en": "Where is the powder?"
+    },
+    {
+      "id": "requisiten-jagd.call.wimpern",
+      "speaker": "Inspizient",
+      "de": "Wo sind die Wimpern?",
+      "en": "Where are the eyelashes?"
+    },
+    {
+      "id": "requisiten-jagd.call.lippenstift",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Lippenstift?",
+      "en": "Where is the lipstick?"
+    },
+    {
+      "id": "requisiten-jagd.call.spiegel",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Spiegel?",
+      "en": "Where is the mirror?"
+    },
+    {
+      "id": "requisiten-jagd.call.haarnetz",
+      "speaker": "Inspizient",
+      "de": "Wo ist das Haarnetz?",
+      "en": "Where is the hairnet?"
+    },
+    {
+      "id": "requisiten-jagd.call.schwert",
+      "speaker": "Inspizient",
+      "de": "Wo ist das Schwert?",
+      "en": "Where is the sword?"
+    },
+    {
+      "id": "requisiten-jagd.call.speer",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Speer?",
+      "en": "Where is the spear?"
+    },
+    {
+      "id": "requisiten-jagd.call.helm",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Helm?",
+      "en": "Where is the helmet?"
+    },
+    {
+      "id": "requisiten-jagd.call.amboss",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Amboss?",
+      "en": "Where is the anvil?"
+    },
+    {
+      "id": "requisiten-jagd.call.horn",
+      "speaker": "Inspizient",
+      "de": "Wo ist das Horn?",
+      "en": "Where is the horn?"
+    },
+    {
+      "id": "requisiten-jagd.call.ring",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Ring?",
+      "en": "Where is the ring?"
+    },
+    {
+      "id": "requisiten-jagd.call.trank",
+      "speaker": "Inspizient",
+      "de": "Wo ist der Trank?",
+      "en": "Where is the potion?"
     }
   ],
   "audio": [
