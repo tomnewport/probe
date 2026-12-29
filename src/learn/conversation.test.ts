@@ -264,7 +264,7 @@ describe('renderConversation', () => {
     expect(q('.conversation-grammar-change ins').textContent).toBe('um mein Handy')
     expect(q('.conversation-grammar-why').textContent).toContain('neuter (das Handy)')
     expect(q('.conversation-grammar-suggested').textContent).toBe('Suggested: Ja, um mein Handy')
-    expect(grammar.textContent).toContain('grammar only, not whether your reply fits')
+    expect(grammar.textContent).toContain('can miss mistakes fits')
     // Its own panel, before the model answers; the self-grade is unchanged.
     expect(grammar.closest('.conversation-grades')).toBeNull()
     expect(grammar.compareDocumentPosition(q('.conversation-models')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()

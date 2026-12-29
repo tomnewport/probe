@@ -4,11 +4,12 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { ContentBundle } from '../content/schema'
 import { createGrammarChecker } from './grammar-check'
+import { germanTexts } from './spelling'
 
 const bundle = JSON.parse(
   readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../content/bundle.json'), 'utf8'),
 ) as ContentBundle
-const check = createGrammarChecker({ vocab: bundle.vocab })
+const check = createGrammarChecker({ vocab: bundle.vocab, texts: germanTexts(bundle) })
 const corrections = (text: string) => check(text).issues.map((i) => `${i.original} → ${i.correction}`)
 
 describe('createGrammarChecker', () => {
@@ -100,5 +101,122 @@ describe('createGrammarChecker', () => {
   it('skips nouns it does not know, and look-alike compounds', () => {
     expect(check('Ich habe einen Xylofonbogen.').issues).toEqual([])
     expect(check('Das ist eine Legende.').issues).toEqual([])
+  })
+})
+
+describe('learner reports', () => {
+  it.each([
+    // #243, #244, #277: the preposition and the article before welch-
+    ['Ich kann meinen Name an die Dispo nicht finden.', 'Ich kann meinen Namen auf der Dispo nicht finden.'],
+    ['Ah danke. An der welche Bühne ist die Probe?', 'Ah danke. Auf welcher Bühne ist die Probe?'],
+    ['An der welche Seite?', 'Auf welcher Seite?'],
+    // #249: weak nouns, and verbs with the dative
+    ['Ja, es passt mich. Sollte ich einen Pianist bringen?', 'Ja, es passt mir. Sollte ich einen Pianisten bringen?'],
+    ['Können Sie mich helfen?', 'Können Sie mir helfen?'],
+    // #278: a missing article
+    ['Danke, wir beginnen ab Auftakt zu Ziffer 17.', 'Danke, wir beginnen ab dem Auftakt zu Ziffer 17.'],
+    ['Ich gehe in Kantine.', 'Ich gehe in die Kantine.'],
+    ['Ich bin in Kantine.', 'Ich bin in der Kantine.'],
+    // #279: word order
+    ['Ich möchte sprechen mit Frau Schneider.', 'Ich möchte mit Frau Schneider sprechen.'],
+    ['Ich habe vergessen meinen Ausweis.', 'Ich habe meinen Ausweis vergessen.'],
+    ['Ich kann nicht finden die Probebühne.', 'Ich kann die Probebühne nicht finden.'],
+    ['Morgen ich habe Probe.', 'Morgen habe ich Probe.'],
+    ['Um zehn ich habe Probe.', 'Um zehn habe ich Probe.'],
+    ['Wo ich kann mich einsingen?', 'Wo kann ich mich einsingen?'],
+    ['Ich komme nicht, weil ich bin krank.', 'Ich komme nicht, weil ich krank bin.'],
+    ['Entschuldigung, ich nicht verstehe.', 'Entschuldigung, ich verstehe nicht.'],
+    // #232: spelling
+    ['Ich habe meinen Schlussel vergesen.', 'Ich habe meinen Schlüssel vergessen.'],
+    ['Die Vorstelung ist auf der Buhne.', 'Die Vorstellung ist auf der Bühne.'],
+    // Every pass on the same words
+    ['Ich möchte sprechen mit den Dirigent.', 'Ich möchte mit dem Dirigenten sprechen.'],
+  ])('corrects %s', (reply, corrected) => {
+    expect(check(reply).corrected).toBe(corrected)
+  })
+
+  it('gives offsets in the reply as it was typed, also after earlier corrections', () => {
+    const reply = 'Schlussel weg. Ich kann nicht finden die Probebuhne.'
+    const spans = check(reply).issues.map((i) => reply.slice(i.start, i.end))
+    expect(spans).toEqual(['Schlussel', 'nicht finden die Probebuhne', 'Probebuhne'])
+  })
+
+  it.each([
+    'Ich weiß nicht, wo ich bin.',
+    'Wissen Sie, ob ich morgen Probe habe?',
+    'Ich glaube, dass ich habe kommen müssen.',
+    'Kann ich essen gehen?',
+    'Ich möchte wissen, ob Sie kommen können.',
+    'Ich möchte wissen wo die Kantine ist.',
+    'Der Mann, mit dem ich habe sprechen wollen, ist da.',
+    'Können wir noch einmal anfangen ab Ziffer 12?',
+    'Heute Abend habe ich Probe.',
+    'Wenn ich fertig bin, komme ich.',
+    'Wenn ich fertig bin komme ich.',
+    'Ich halte mich an den Plan.',
+    'Ich warte an der Pforte.',
+    'Ich bin auf Bühne 2.',
+    'Das passt mir gut.',
+    'Ich habe mich an die Bühne gewöhnt.',
+    'Darf ich hier sitzen?',
+    'Ich muss mich umziehen und schminken.',
+    'Ich habe gehört, dass die Probe ausfällt.',
+    'Wann kann ich kommen?',
+    'Um wie viel Uhr habe ich Probe?',
+    'Nach der Probe gehe ich in die Kantine.',
+    'Morgen, ich habe um zehn Probe.',
+    'Die Masse ist gut.',
+    'Meine Kollegen heißen Müller und Meier.',
+    'Ich habe Hunger, können wir etwas essen in der Pause?',
+    'Ich möchte gern anfangen, bitte.',
+    'Ich habe Halsschmerzen, deshalb kann ich nicht singen.',
+    'Ich würde gerne später kommen als geplant.',
+    'Das Buch liegt auf dem Tisch.',
+    'Weil ich krank bin, kann ich heute nicht singen.',
+    'Ich habe es gestern vergessen, weil ich müde war.',
+    'Ich brauche neue Schuhe für die Rolle.',
+    'Wie lange dauert die Fahrt?',
+    'Haben Sie einen Moment Zeit für mich?',
+    'Leider habe ich verschlafen, es tut mir leid.',
+    'Ich kann um elf Uhr dort sein, passt Ihnen das?',
+    'Ohne Noten kann ich nicht proben.',
+    'Sie haben gesagt, ich soll hier warten.',
+    'Seit gestern habe ich Husten.',
+    'Am Montag bin ich in Wien.',
+    'Für wen soll ich das machen?',
+    'Ich bin mit dem Zug gekommen.',
+    'Der Kapellmeister möchte mich hören',
+    'Welche Rolle singen Sie?',
+    'Ich weiß nicht wann ich singen muss.',
+    'Danke dass Sie mir geholfen haben',
+    'Ich singe die Rolle der Susanna.',
+    'Könnten Sie mich morgen anrufen?',
+    'Ich finde den Weg auf die Bühne nicht.',
+    'Wo muss ich hin?',
+    'Ich will nach Hause gehen weil ich müde bin.',
+    'Darf ich Sie etwas fragen?',
+    'Ich habe Sie nicht verstanden heute',
+    'Ich möchte das Fenster öffnen, mir ist heiß.',
+    'Wir sind an der Bühne vorbei gegangen.',
+    'Ich habe viel zu tun.',
+    'Wegen des Streiks kommt mein Zug später.',
+    'Kann ich hier parken?',
+    'Ich bin gestern angekommen und habe noch keinen Schlüssel.',
+    'Es freut mich, Sie kennenzulernen.',
+    'Sagen Sie mir bitte, wann ich dran bin.',
+    'Ich trage eine Brille.',
+    'Die Leiter ist kaputt.',
+    'Ich habe den ganzen Tag geprobt.',
+  ])('says nothing about %s', (reply) => {
+    expect(check(reply).issues).toEqual([])
+  })
+
+  it('finds nothing in any German the course teaches', () => {
+    const wrong = [...new Set(germanTexts(bundle))].flatMap((text) => check(text).issues.map((i) => `${i.original} → ${i.correction}`))
+    expect(wrong).toEqual([])
+  })
+
+  it('leaves spelling alone without a word list', () => {
+    expect(createGrammarChecker()('Ich suche die Buhne.').issues).toEqual([])
   })
 })

@@ -17,6 +17,7 @@ import { loadCheckpoint, renderCheckpoint, type Rewards } from '../progress/chec
 import { lessonMood, pickRewardLine, renderReward, sceneCharacters, type RewardStill } from '../progress/reward'
 import { loadModulePictures, renderModulePictures } from '../progress/module-pictures'
 import { createGrammarChecker } from './grammar-check'
+import { germanTexts } from './spelling'
 import { createPromptPlayer, renderConversation, type ConversationAnswer, type PlayPrompt, type Recorder } from './conversation'
 import type { SpeechNotice } from './speaking-prompt'
 import type { Transcriber } from './speech-recognition'
@@ -536,7 +537,7 @@ export function playLesson(opts: LessonPlayerOptions): LessonSession {
           recorder: opts.recorder,
           transcriber: opts.transcriber,
           speechNotice: opts.speechNotice,
-          checkGrammar: createGrammarChecker({ vocab: content.vocab }),
+          checkGrammar: createGrammarChecker({ vocab: content.vocab, texts: germanTexts(content) }),
           playScene: (scene, card) => playScene(scene, card, true),
           onAnswer: (answer) => save(conversationAttempt(answer, now())),
           onComplete: () => void exercisesDone(),

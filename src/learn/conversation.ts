@@ -705,7 +705,7 @@ export function renderConversation(container: HTMLElement, opts: ConversationOpt
 
 /**
  * The grammar check of a typed reply: each problem with its correction and why, and the
- * corrected reply; or that none was found. It checks grammar only, not whether the reply
+ * corrected reply; or that none was found. It does not judge whether the reply
  * fits, which the learner still judges.
  */
 function grammarFeedback(text: string, check: GrammarChecker): HTMLElement {
@@ -731,7 +731,7 @@ function grammarFeedback(text: string, check: GrammarChecker): HTMLElement {
   }
   if (feedback.issues.length === 0) {
     section.dataset.status = 'ok'
-    section.append(note('No problems found with articles, cases or verb forms. This checks grammar only, not whether your reply fits.'))
+    section.append(note('No problems found with articles, cases, verb forms, word order or spelling. The check is simple and can miss mistakes, so compare your reply with the model answers.'))
     return section
   }
   section.dataset.status = 'issues'
@@ -760,6 +760,6 @@ function grammarFeedback(text: string, check: GrammarChecker): HTMLElement {
   suggestedText.lang = 'de'
   suggestedText.textContent = feedback.corrected
   suggested.append('Suggested: ', suggestedText)
-  section.append(issues, suggested, note('This checks grammar only, not whether your reply fits.'))
+  section.append(issues, suggested, note('The check is simple and can miss mistakes. It doesn’t judge whether your reply fits.'))
   return section
 }
