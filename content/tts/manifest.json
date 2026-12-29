@@ -2854,6 +2854,285 @@
       "text": "Die Statisterie, bitte zur Bühne!"
     },
     {
+      "target": "line:requisiten-jagd.call.amboss",
+      "file": "tts/4af52dd4b4384b856067a50f20a487da.mp3",
+      "key": "4af52dd4b4384b856067a50f20a487da73498fc9aec68673dc9de604bf81890d",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Amboss?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.bart",
+      "file": "tts/bf402deb418740f025ae435db285c5ae.mp3",
+      "key": "bf402deb418740f025ae435db285c5aefbf8a1a166a4499d185d7aac7b270bf8",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Bart?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.brief",
+      "file": "tts/90720b272e507cdb70dadd9669730dde.mp3",
+      "key": "90720b272e507cdb70dadd9669730dde37efac4f7c2524038ec5e7b2b91b714c",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Brief?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.buch",
+      "file": "tts/a2c34782476d387384d40061de1bcacb.mp3",
+      "key": "a2c34782476d387384d40061de1bcacb3a4c6e1085d189fde7ca3c6156ccd82e",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist das Buch?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.degen",
+      "file": "tts/3043b182c7eb020b1e3c88c8815aee75.mp3",
+      "key": "3043b182c7eb020b1e3c88c8815aee757ce8cd48021ed08c29c51e8cd3ea8b1f",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Degen?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.faecher",
+      "file": "tts/38cfa3c77012164b1459da9ece520dc2.mp3",
+      "key": "38cfa3c77012164b1459da9ece520dc299f8394ade7e6c7437ed8469df4e4fc6",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Fächer?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.flasche",
+      "file": "tts/c8669f9c939ee92f8e19498cdea0de34.mp3",
+      "key": "c8669f9c939ee92f8e19498cdea0de34abd766c975457d30ba33c7a15842bd8f",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist die Flasche?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.haarnetz",
+      "file": "tts/f3d6788326fa926765a6c1ffc1d5179e.mp3",
+      "key": "f3d6788326fa926765a6c1ffc1d5179efd7bbdb4079ec968c4bcce8414038cad",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist das Haarnetz?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.handschuh",
+      "file": "tts/c42951a5be172291d80f141ed737a80a.mp3",
+      "key": "c42951a5be172291d80f141ed737a80a26a0123a1e8f3e8a29340cab4e31fe3a",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Handschuh?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.helm",
+      "file": "tts/ab4a7eebdd66fd0287ca0a9f275168b5.mp3",
+      "key": "ab4a7eebdd66fd0287ca0a9f275168b5eaa53204368ba0e69dc66e8c4786318d",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Helm?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.horn",
+      "file": "tts/7525fa1d54731f33352bf0dc0be68e5c.mp3",
+      "key": "7525fa1d54731f33352bf0dc0be68e5c084cc155e48fd23537be6d82862edb36",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist das Horn?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.hose",
+      "file": "tts/0af0de1ab88deca74e266df03f1b9d59.mp3",
+      "key": "0af0de1ab88deca74e266df03f1b9d597449720dc67ab3b74e34e2db6675efe3",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist die Hose?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.hut",
+      "file": "tts/8dedf787116fad95a5b23cb6fbe13dc5.mp3",
+      "key": "8dedf787116fad95a5b23cb6fbe13dc58e446bb41941db5f30b30e7c3211effd",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Hut?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.kerze",
+      "file": "tts/760faa6c65104a9a1e67a8c7f3ad0609.mp3",
+      "key": "760faa6c65104a9a1e67a8c7f3ad06094dc7c7b98c259e30f8249fb910097702",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist die Kerze?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.kleid",
+      "file": "tts/0b444141b99eb7e9afd5b074b3e11056.mp3",
+      "key": "0b444141b99eb7e9afd5b074b3e110560a09799c7ab32b1f2b8b8fd28b2a315b",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist das Kleid?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.korsett",
+      "file": "tts/39aceb452051339d32489a80664996fa.mp3",
+      "key": "39aceb452051339d32489a80664996fa3074d9f2353023e84fa11290924fa34e",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist das Korsett?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.krone",
+      "file": "tts/81453dbaaea65bb4c37b57b02f165c9e.mp3",
+      "key": "81453dbaaea65bb4c37b57b02f165c9eee274adaf888ddf2372bfcc877c95ab6",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist die Krone?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.lippenstift",
+      "file": "tts/2b87be615c9eb850a74c996cdc70f37c.mp3",
+      "key": "2b87be615c9eb850a74c996cdc70f37cd6311d74583591ebb23d0f9c8ff25a10",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Lippenstift?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.mantel",
+      "file": "tts/4bf8a8d9d1997c0b4da13edbe19a696a.mp3",
+      "key": "4bf8a8d9d1997c0b4da13edbe19a696a9d3cb5a7e3cf096c3c35bc8e037c9a8f",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Mantel?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.mastix",
+      "file": "tts/894ce8b8bd34b081642f9283ccbd4bb5.mp3",
+      "key": "894ce8b8bd34b081642f9283ccbd4bb5700826dd6c3e77dd0dcc25b002caa0cb",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Mastix?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.peruecke",
+      "file": "tts/22c17f2ebb8eaa80e0081263967328bb.mp3",
+      "key": "22c17f2ebb8eaa80e0081263967328bb7e803aef27bc4c41f17304d1842d6640",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist die Perücke?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.puder",
+      "file": "tts/7be25809d48ebb16c3d5656bc44b7a5c.mp3",
+      "key": "7be25809d48ebb16c3d5656bc44b7a5c9ccb1146f9c034c177b13305552be613",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Puder?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.reissverschluss",
+      "file": "tts/9f991fac6eb2c7ff2a8d2efbb8aad00f.mp3",
+      "key": "9f991fac6eb2c7ff2a8d2efbb8aad00f45139002b0aa134c1b00654a03ab8905",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Reißverschluss?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.ring",
+      "file": "tts/7e7938896cb5f972c6fe38d29ee7dfe9.mp3",
+      "key": "7e7938896cb5f972c6fe38d29ee7dfe96e43a3b902c67f5583e31e7d53fa685b",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Ring?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.schluessel",
+      "file": "tts/e411d49bf887eda0556179309b900e69.mp3",
+      "key": "e411d49bf887eda0556179309b900e69bb6fbc7100d5cb9ad8aa4b9c8f5ad11e",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Schlüssel?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.schwert",
+      "file": "tts/edab81303f1b46c10d14aa6301e2b78f.mp3",
+      "key": "edab81303f1b46c10d14aa6301e2b78f588c73db7563404cc050f8564138d62f",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist das Schwert?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.speer",
+      "file": "tts/127b79864abddcb8ebdda80dd75c4a34.mp3",
+      "key": "127b79864abddcb8ebdda80dd75c4a34382041e51ee4688ec092925083d5bfe2",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Speer?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.spiegel",
+      "file": "tts/3c8aaf7a187321dd28ad8551527d796d.mp3",
+      "key": "3c8aaf7a187321dd28ad8551527d796d1208e841ade23e3c721243b1f2dccdc3",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Spiegel?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.tablett",
+      "file": "tts/9f309c94b23d1a7c0db3e38691985716.mp3",
+      "key": "9f309c94b23d1a7c0db3e386919857168c0a2790caa9f4d325d357cb1ef4ef58",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist das Tablett?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.trank",
+      "file": "tts/80820a57f5d4fc8253f3d5242f9203e4.mp3",
+      "key": "80820a57f5d4fc8253f3d5242f9203e4bafd07a23d9a9ade3ddf2af65604f2fc",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo ist der Trank?"
+    },
+    {
+      "target": "line:requisiten-jagd.call.wimpern",
+      "file": "tts/f8164fdf79179195b63912e1957863f8.mp3",
+      "key": "f8164fdf79179195b63912e1957863f888b4d391d0085bc262ce11de086947ce",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Wo sind die Wimpern?"
+    },
+    {
       "target": "scene:ankommen.pfoertner.vocab:0",
       "file": "tts/080a02f75f73eec03a88fd06a8a24ba5.mp3",
       "key": "080a02f75f73eec03a88fd06a8a24ba5a5b46292466073bdb01fd3979ca9fe23",
@@ -2879,6 +3158,1352 @@
       "languageCode": "de-DE",
       "characterId": "karl",
       "text": "Herzlich willkommen! Tragen Sie sich bitte hier ein, dann bekommen Sie Ihren Hausausweis."
+    },
+    {
+      "target": "sentence:story.alltag.durchsage:0",
+      "file": "tts/76a6d9d531394124aa9b7cc43def1c94.mp3",
+      "key": "76a6d9d531394124aa9b7cc43def1c9438b2def234f0e5e1384a7e78b03f1bff",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Achtung an Gleis 7."
+    },
+    {
+      "target": "sentence:story.alltag.durchsage:1",
+      "file": "tts/1f10c922da4ccb6b45a4b21114e9912c.mp3",
+      "key": "1f10c922da4ccb6b45a4b21114e9912c1abd1f6ae02023e2a037e6eaf93adf57",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Der ICE nach München, planmäßige Abfahrt 14 Uhr 12, hat heute etwa 20 Minuten Verspätung."
+    },
+    {
+      "target": "sentence:story.alltag.durchsage:2",
+      "file": "tts/396167d0a50589ee7f062457c40c6d49.mp3",
+      "key": "396167d0a50589ee7f062457c40c6d490ff09f8d10a101fc991388c4194d4181",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Der Zug fährt heute von Gleis 9."
+    },
+    {
+      "target": "sentence:story.alltag.durchsage:3",
+      "file": "tts/31b66b15bc6703e2be98576f1e8eacf4.mp3",
+      "key": "31b66b15bc6703e2be98576f1e8eacf437180160d49cb559ff01582e353aadf0",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Reisende nach Nürnberg steigen bitte in Würzburg um."
+    },
+    {
+      "target": "sentence:story.alltag.durchsage:4",
+      "file": "tts/6e47dea41514fec090a31ee5ad380834.mp3",
+      "key": "6e47dea41514fec090a31ee5ad38083433f2726b3d3a36ff024b3f49ea046587",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Wir bitten um Entschuldigung."
+    },
+    {
+      "target": "sentence:story.alltag.kbb:0",
+      "file": "tts/67913b4e407eea1a1ec810651ba1c003.mp3",
+      "key": "67913b4e407eea1a1ec810651ba1c0037183417a579c2b80a217a4977de6d519",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Guten Tag, hier ist Sandra Becker aus dem KBB."
+    },
+    {
+      "target": "sentence:story.alltag.kbb:1",
+      "file": "tts/8ca9d1ed8cd644014a95cac27ad50f60.mp3",
+      "key": "8ca9d1ed8cd644014a95cac27ad50f60ae578a9091153e748396052e5b9dfd67",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Für Ihre Abrechnung fehlt uns noch Ihre Steuer-ID."
+    },
+    {
+      "target": "sentence:story.alltag.kbb:2",
+      "file": "tts/4eb46137cf3af04018c66de488c3d1b5.mp3",
+      "key": "4eb46137cf3af04018c66de488c3d1b5fd3d4c956664acb6faddf9ff21784f4b",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Schicken Sie uns die Nummer bitte per E-Mail, oder bringen Sie sie am Donnerstag zur Probe mit."
+    },
+    {
+      "target": "sentence:story.alltag.kbb:3",
+      "file": "tts/78fab7a0cdec3d0e03191b807a8ceb65.mp3",
+      "key": "78fab7a0cdec3d0e03191b807a8ceb6543bb58c80e5785640798a9d99c6fedcd",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Vielen Dank und bis Donnerstag!"
+    },
+    {
+      "target": "sentence:story.alltag.vermieterin:0",
+      "file": "tts/4ed2309f0023c84dc2275a6cdaad3ed0.mp3",
+      "key": "4ed2309f0023c84dc2275a6cdaad3ed066d67da4f4f270a750165c9358f07f50",
+      "voice": "de-DE-Chirp3-HD-Gacrux",
+      "languageCode": "de-DE",
+      "characterId": "frau-klose",
+      "text": "Guten Tag, hier ist Klose."
+    },
+    {
+      "target": "sentence:story.alltag.vermieterin:1",
+      "file": "tts/9efe14523d21d1f71f96071fd44cb830.mp3",
+      "key": "9efe14523d21d1f71f96071fd44cb8306f6df3257cc53b092bc2ea204a2154ac",
+      "voice": "de-DE-Chirp3-HD-Gacrux",
+      "languageCode": "de-DE",
+      "characterId": "frau-klose",
+      "text": "Ich bin ab Freitag eine Woche bei meiner Schwester in Hamburg."
+    },
+    {
+      "target": "sentence:story.alltag.vermieterin:2",
+      "file": "tts/df04bd73b3c7868b5a30ef97138d8a81.mp3",
+      "key": "df04bd73b3c7868b5a30ef97138d8a8157ba2a0818b2a4bd4754239b16f07602",
+      "voice": "de-DE-Chirp3-HD-Gacrux",
+      "languageCode": "de-DE",
+      "characterId": "frau-klose",
+      "text": "Am Montag gegen zehn Uhr kommt ein Techniker für die Heizung."
+    },
+    {
+      "target": "sentence:story.alltag.vermieterin:3",
+      "file": "tts/ae6733e04170a701504195f73ae0c278.mp3",
+      "key": "ae6733e04170a701504195f73ae0c278822efe8a8391b4135610746fbd7eb6d6",
+      "voice": "de-DE-Chirp3-HD-Gacrux",
+      "languageCode": "de-DE",
+      "characterId": "frau-klose",
+      "text": "Er hat einen Schlüssel."
+    },
+    {
+      "target": "sentence:story.alltag.vermieterin:4",
+      "file": "tts/d1097359472c29a109700f3e73e93a1e.mp3",
+      "key": "d1097359472c29a109700f3e73e93a1e0dd87289ded98eb04e341270b7296fd6",
+      "voice": "de-DE-Chirp3-HD-Gacrux",
+      "languageCode": "de-DE",
+      "characterId": "frau-klose",
+      "text": "Und der Bioabfall wird am Mittwoch abgeholt, die braune Tonne steht im Hof."
+    },
+    {
+      "target": "sentence:story.alltag.vermieterin:5",
+      "file": "tts/44a52d74cc7a9299b182a4c6e9f6ae55.mp3",
+      "key": "44a52d74cc7a9299b182a4c6e9f6ae551371e1cf69c9018db31dc1387b6962ff",
+      "voice": "de-DE-Chirp3-HD-Gacrux",
+      "languageCode": "de-DE",
+      "characterId": "frau-klose",
+      "text": "Bis bald!"
+    },
+    {
+      "target": "sentence:story.ankommen.mailbox:0",
+      "file": "tts/cf22563c8bccf983c0377fb932056489.mp3",
+      "key": "cf22563c8bccf983c0377fb9320564896637f06b7f656de178e35a188a57edce",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Guten Tag, hier spricht Anna Weber vom KBB."
+    },
+    {
+      "target": "sentence:story.ankommen.mailbox:1",
+      "file": "tts/dbee757bb07df612ea3cf6aae4d3b8ae.mp3",
+      "key": "dbee757bb07df612ea3cf6aae4d3b8ae843665ce16e43eeead9f3d3e3fe4e3e9",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Eine kurze Änderung für morgen: Die Bühnenprobe beginnt nicht um zehn, sondern erst um halb elf."
+    },
+    {
+      "target": "sentence:story.ankommen.mailbox:2",
+      "file": "tts/8afdb1d3338f9a4838b23dba382986bb.mp3",
+      "key": "8afdb1d3338f9a4838b23dba382986bba6fdac67109194ea0de0774c5fd11133",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Um 15 Uhr haben Sie dann Kostümanprobe."
+    },
+    {
+      "target": "sentence:story.ankommen.mailbox:3",
+      "file": "tts/3e83fd7daa83bc8fa00b9122968d993a.mp3",
+      "key": "3e83fd7daa83bc8fa00b9122968d993a0412dae9772183d8d9956314ace0129c",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Rufen Sie mich bitte kurz zurück."
+    },
+    {
+      "target": "sentence:story.ankommen.mailbox:4",
+      "file": "tts/a222c1d1a52f1820e48b8bf37d384be3.mp3",
+      "key": "a222c1d1a52f1820e48b8bf37d384be3b03190bf8f371bc675328375429304f8",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Danke und tschüss!"
+    },
+    {
+      "target": "sentence:story.ankommen.pforte:0",
+      "file": "tts/e542e7e8798b21e2149ef6e6bc748110.mp3",
+      "key": "e542e7e8798b21e2149ef6e6bc748110350f370917ab3746f003b42bba05943e",
+      "voice": "de-DE-Chirp3-HD-Algieba",
+      "languageCode": "de-DE",
+      "characterId": "karl",
+      "text": "Guten Morgen!"
+    },
+    {
+      "target": "sentence:story.ankommen.pforte:1",
+      "file": "tts/c0058b68c365ead5f6bb62471cc09640.mp3",
+      "key": "c0058b68c365ead5f6bb62471cc096407cffef73c635918db0e7722dd28076f6",
+      "voice": "de-DE-Chirp3-HD-Algieba",
+      "languageCode": "de-DE",
+      "characterId": "karl",
+      "text": "Sie sind neu hier, oder?"
+    },
+    {
+      "target": "sentence:story.ankommen.pforte:2",
+      "file": "tts/df3b7ec650aed49671b56f5bc327c111.mp3",
+      "key": "df3b7ec650aed49671b56f5bc327c11198c6a9b0bc15990c73756d06d4ab6afc",
+      "voice": "de-DE-Chirp3-HD-Algieba",
+      "languageCode": "de-DE",
+      "characterId": "karl",
+      "text": "Ihr Ausweis ist noch nicht fertig, den holen Sie bitte im KBB ab."
+    },
+    {
+      "target": "sentence:story.ankommen.pforte:3",
+      "file": "tts/1002c52f21f6a1a82e99a99fb953f946.mp3",
+      "key": "1002c52f21f6a1a82e99a99fb953f9465f6e7b61ffdb924ae43adaede6dd4333",
+      "voice": "de-DE-Chirp3-HD-Algieba",
+      "languageCode": "de-DE",
+      "characterId": "karl",
+      "text": "Das KBB ist im zweiten Stock."
+    },
+    {
+      "target": "sentence:story.ankommen.pforte:4",
+      "file": "tts/f55e1b42601fee36b7657e500a0f712c.mp3",
+      "key": "f55e1b42601fee36b7657e500a0f712cb0c9dbe30c790115fe3a7c9c8706b172",
+      "voice": "de-DE-Chirp3-HD-Algieba",
+      "languageCode": "de-DE",
+      "characterId": "karl",
+      "text": "Ihre Garderobe hat die Nummer 214, den Schlüssel bekommen Sie bei mir."
+    },
+    {
+      "target": "sentence:story.ankommen.pforte:5",
+      "file": "tts/9a9b883ea0fe9406aa21261a73b50ab4.mp3",
+      "key": "9a9b883ea0fe9406aa21261a73b50ab4bcb1e7af4b66c4d19f472c5b782d6eb2",
+      "voice": "de-DE-Chirp3-HD-Algieba",
+      "languageCode": "de-DE",
+      "characterId": "karl",
+      "text": "Und Ihre Post liegt in Ihrem Postfach, gleich hier links."
+    },
+    {
+      "target": "sentence:story.buehne.kritik:0",
+      "file": "tts/762944366c6ad133dedcc515d618d74d.mp3",
+      "key": "762944366c6ad133dedcc515d618d74dcbdc973ce92e30a89ab492a191570681",
+      "voice": "de-DE-Chirp3-HD-Puck",
+      "languageCode": "de-DE",
+      "characterId": "nico",
+      "text": "Danke, alle zusammen, das war eine gute Klavierhauptprobe."
+    },
+    {
+      "target": "sentence:story.buehne.kritik:1",
+      "file": "tts/68ac7015da08eb0159569a6701ea4319.mp3",
+      "key": "68ac7015da08eb0159569a6701ea43194d62792472cfb490562109e87e5bdbd5",
+      "voice": "de-DE-Chirp3-HD-Puck",
+      "languageCode": "de-DE",
+      "characterId": "nico",
+      "text": "Ein paar Notizen für morgen."
+    },
+    {
+      "target": "sentence:story.buehne.kritik:2",
+      "file": "tts/443c918f417dc96ec8e3879ff4453990.mp3",
+      "key": "443c918f417dc96ec8e3879ff4453990f795ff42819f8a5417eb5c4febb7bd3b",
+      "voice": "de-DE-Chirp3-HD-Puck",
+      "languageCode": "de-DE",
+      "characterId": "nico",
+      "text": "Im ersten Akt sind viele zu spät aus der Gasse gekommen."
+    },
+    {
+      "target": "sentence:story.buehne.kritik:3",
+      "file": "tts/6005c9a43cec8ceb41ffda632f3da240.mp3",
+      "key": "6005c9a43cec8ceb41ffda632f3da24060322631872526c115fb84ca9d9e7feb",
+      "voice": "de-DE-Chirp3-HD-Puck",
+      "languageCode": "de-DE",
+      "characterId": "nico",
+      "text": "Bitte warten Sie auf das Zeichen der Inspizientin."
+    },
+    {
+      "target": "sentence:story.buehne.kritik:4",
+      "file": "tts/c077396fa5ea1068165fefcbc67bebf0.mp3",
+      "key": "c077396fa5ea1068165fefcbc67bebf08be6854a673488c346b48d3f6f69fceb",
+      "voice": "de-DE-Chirp3-HD-Puck",
+      "languageCode": "de-DE",
+      "characterId": "nico",
+      "text": "Mira, im zweiten Akt waren Sie oft nicht im Licht."
+    },
+    {
+      "target": "sentence:story.buehne.kritik:5",
+      "file": "tts/5667b723bfe456147b05009aea3f8828.mp3",
+      "key": "5667b723bfe456147b05009aea3f8828f03edc132b47829f3b1abc6a24364c3f",
+      "voice": "de-DE-Chirp3-HD-Puck",
+      "languageCode": "de-DE",
+      "characterId": "nico",
+      "text": "Ihre Markierung ist jetzt einen Meter weiter vorne."
+    },
+    {
+      "target": "sentence:story.buehne.kritik:6",
+      "file": "tts/e6fc01c1cecd43e085fb21742e56cd36.mp3",
+      "key": "e6fc01c1cecd43e085fb21742e56cd36d44224ce0ece430866bcb5027d573725",
+      "voice": "de-DE-Chirp3-HD-Puck",
+      "languageCode": "de-DE",
+      "characterId": "nico",
+      "text": "Und beim Duett waren Sie hinter dem Bühnenbild verdeckt."
+    },
+    {
+      "target": "sentence:story.buehne.kritik:7",
+      "file": "tts/b2f9d64def07001babac37033c7930d1.mp3",
+      "key": "b2f9d64def07001babac37033c7930d1176be64d93a060dd3d41a0990596c404",
+      "voice": "de-DE-Chirp3-HD-Puck",
+      "languageCode": "de-DE",
+      "characterId": "nico",
+      "text": "Morgen ist Orchesterhauptprobe um 18 Uhr, Maske ab 16.30 Uhr."
+    },
+    {
+      "target": "sentence:story.buehne.kritik:8",
+      "file": "tts/c53386def6b0f9e015755d5bfb905b5d.mp3",
+      "key": "c53386def6b0f9e015755d5bfb905b5db7ac419ceada1c8fd3fe7dc9859b68f3",
+      "voice": "de-DE-Chirp3-HD-Puck",
+      "languageCode": "de-DE",
+      "characterId": "nico",
+      "text": "Gute Nacht!"
+    },
+    {
+      "target": "sentence:story.buehne.vor-der-bo:0",
+      "file": "tts/36f485f501a6a45ed839b68fd4441c00.mp3",
+      "key": "36f485f501a6a45ed839b68fd4441c00b2b0372306257e93a9c4cc9697d22f3d",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Achtung, hier ist die Inspizienz."
+    },
+    {
+      "target": "sentence:story.buehne.vor-der-bo:1",
+      "file": "tts/b3fb40dc28db816e501e681cb7d29764.mp3",
+      "key": "b3fb40dc28db816e501e681cb7d29764dc5e76e15cf64fabcbcec79869b04568",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "In fünf Minuten beginnt die Bühnenorchesterprobe, erster Akt."
+    },
+    {
+      "target": "sentence:story.buehne.vor-der-bo:2",
+      "file": "tts/f9718c01fe8eaa97f987cc362bec0fa7.mp3",
+      "key": "f9718c01fe8eaa97f987cc362bec0fa7a71907acd62bd66636c3ec863afb5eea",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Alle Damen und Herren für den Anfang bitte auf die Bühne."
+    },
+    {
+      "target": "sentence:story.buehne.vor-der-bo:3",
+      "file": "tts/eb7b76d42b634bd4a4902029c2b43936.mp3",
+      "key": "eb7b76d42b634bd4a4902029c2b4393694475b622bf2ded2c9bfa955abd5ea8c",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Das Orchester sitzt schon im Graben."
+    },
+    {
+      "target": "sentence:story.buehne.vor-der-bo:4",
+      "file": "tts/1459b387e640dac99e31e6051af74e47.mp3",
+      "key": "1459b387e640dac99e31e6051af74e47d84bde44064e102717ff79a2fc2186fa",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Der Vorhang ist am Anfang offen."
+    },
+    {
+      "target": "sentence:story.buehne.vor-der-bo:5",
+      "file": "tts/0f48eb5ac4741674eab761cd6ca29f6d.mp3",
+      "key": "0f48eb5ac4741674eab761cd6ca29f6dbc2c4ff136b9b523d9f71167ae1e5839",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Achtung beim Umbau nach Ziffer 62: Der Bühnenwagen fährt."
+    },
+    {
+      "target": "sentence:story.buehne.vor-der-bo:6",
+      "file": "tts/380cc31e31c808bdac371ad31bd9fb32.mp3",
+      "key": "380cc31e31c808bdac371ad31bd9fb329883773e6df6f1ef0892825273bf8219",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Kritik gibt es nach der Probe im Zuschauerraum."
+    },
+    {
+      "target": "sentence:story.buehne.vor-der-bo:7",
+      "file": "tts/47589b99563923807bb2ab907fdc7a6e.mp3",
+      "key": "47589b99563923807bb2ab907fdc7a6eb014360786a79fdc5d7b7fa28776ebaa",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Danke!"
+    },
+    {
+      "target": "sentence:story.kantine.nachricht:0",
+      "file": "tts/a8e53fefc36fdd7e05c33a85acd0629e.mp3",
+      "key": "a8e53fefc36fdd7e05c33a85acd0629e8523dab8766902578ed2eaf52580cd28",
+      "voice": "de-DE-Chirp3-HD-Algenib",
+      "languageCode": "de-DE",
+      "characterId": "ben",
+      "text": "Hallo, hier ist Ben."
+    },
+    {
+      "target": "sentence:story.kantine.nachricht:1",
+      "file": "tts/ac8ae8ba7095a755317c380576a62270.mp3",
+      "key": "ac8ae8ba7095a755317c380576a622703f75ae239a037976f9bbb82f7b82675a",
+      "voice": "de-DE-Chirp3-HD-Algenib",
+      "languageCode": "de-DE",
+      "characterId": "ben",
+      "text": "Wir sind schon in der Kantine, am großen Tisch am Fenster."
+    },
+    {
+      "target": "sentence:story.kantine.nachricht:2",
+      "file": "tts/f7ece76b3ebefbac6321bc7ea6c8285d.mp3",
+      "key": "f7ece76b3ebefbac6321bc7ea6c8285dd7d265d456d5ec0ce9978f185f339d6f",
+      "voice": "de-DE-Chirp3-HD-Algenib",
+      "languageCode": "de-DE",
+      "characterId": "ben",
+      "text": "Komm doch dazu, wir halten dir einen Platz frei."
+    },
+    {
+      "target": "sentence:story.kantine.nachricht:3",
+      "file": "tts/57d931df7a405b82b57d9651eeec158e.mp3",
+      "key": "57d931df7a405b82b57d9651eeec158e7f799420ccbdd5b7b2ced484e3fa177a",
+      "voice": "de-DE-Chirp3-HD-Algenib",
+      "languageCode": "de-DE",
+      "characterId": "ben",
+      "text": "Die Probe fängt heute erst um 14 Uhr an, wir haben also eine Stunde Mittagspause."
+    },
+    {
+      "target": "sentence:story.kantine.nachricht:4",
+      "file": "tts/8db77171810967959ca373b1e69d226c.mp3",
+      "key": "8db77171810967959ca373b1e69d226cafc54d46768e550be3f8060f7a84d93f",
+      "voice": "de-DE-Chirp3-HD-Algenib",
+      "languageCode": "de-DE",
+      "characterId": "ben",
+      "text": "Und nach der Probe gehen ein paar Kollegen noch etwas trinken."
+    },
+    {
+      "target": "sentence:story.kantine.nachricht:5",
+      "file": "tts/bf634572ae189f8dfbed343ac79c19b1.mp3",
+      "key": "bf634572ae189f8dfbed343ac79c19b1784b2b6ce78c853fb7c61f3d224ea99a",
+      "voice": "de-DE-Chirp3-HD-Algenib",
+      "languageCode": "de-DE",
+      "characterId": "ben",
+      "text": "Kommst du mit?"
+    },
+    {
+      "target": "sentence:story.kantine.nachricht:6",
+      "file": "tts/b4f05441123cbe7a5468596de18f451b.mp3",
+      "key": "b4f05441123cbe7a5468596de18f451bf189b165556a243e4b9ac2f9360a6bc0",
+      "voice": "de-DE-Chirp3-HD-Algenib",
+      "languageCode": "de-DE",
+      "characterId": "ben",
+      "text": "Bis gleich!"
+    },
+    {
+      "target": "sentence:story.kantine.speiseplan:0",
+      "file": "tts/a462239a77921b68d831d9b8c78b2199.mp3",
+      "key": "a462239a77921b68d831d9b8c78b2199703c666edcdf209d6110874f698238cf",
+      "voice": "de-DE-Chirp3-HD-Aoede",
+      "languageCode": "de-DE",
+      "characterId": "mira",
+      "text": "Schau mal, da hängt der Speiseplan."
+    },
+    {
+      "target": "sentence:story.kantine.speiseplan:1",
+      "file": "tts/8a8c9c229aefd1fc9aa23275457df63c.mp3",
+      "key": "8a8c9c229aefd1fc9aa23275457df63c1a18bb6b9cd9f705c09e6a98f5a3ce0c",
+      "voice": "de-DE-Chirp3-HD-Aoede",
+      "languageCode": "de-DE",
+      "characterId": "mira",
+      "text": "Das Tagesgericht ist heute Gulasch mit Nudeln oder Reis, für 5,20 Euro."
+    },
+    {
+      "target": "sentence:story.kantine.speiseplan:2",
+      "file": "tts/732090c41e1cf509f2e9f401f39ac022.mp3",
+      "key": "732090c41e1cf509f2e9f401f39ac0224f5a75506bafec0e02ff6010c0cc7b2a",
+      "voice": "de-DE-Chirp3-HD-Aoede",
+      "languageCode": "de-DE",
+      "characterId": "mira",
+      "text": "Vegetarisch gibt es eine Gemüsesuppe mit Brot, die kostet 3,80 Euro."
+    },
+    {
+      "target": "sentence:story.kantine.speiseplan:3",
+      "file": "tts/8dc3d70055027257c60e41f710dafbd0.mp3",
+      "key": "8dc3d70055027257c60e41f710dafbd0e1487140a303146e2f33fb15e3fd9843",
+      "voice": "de-DE-Chirp3-HD-Aoede",
+      "languageCode": "de-DE",
+      "characterId": "mira",
+      "text": "Zum Nachtisch gibt es Apfelkuchen für 2,10 Euro, und ein Kaffee kostet 1,50 Euro."
+    },
+    {
+      "target": "sentence:story.kantine.speiseplan:4",
+      "file": "tts/57c9915b2f905e035720b8b527309160.mp3",
+      "key": "57c9915b2f905e035720b8b527309160c158d24753047b020c3efa7477cf36b7",
+      "voice": "de-DE-Chirp3-HD-Aoede",
+      "languageCode": "de-DE",
+      "characterId": "mira",
+      "text": "Oh, und da steht: heute leider keine Kartenzahlung, nur bar."
+    },
+    {
+      "target": "sentence:story.kantine.speiseplan:5",
+      "file": "tts/11c673838c84cfb4d852e2bf3638f91b.mp3",
+      "key": "11c673838c84cfb4d852e2bf3638f91bcaf46a41437accfa731c1ca15a7eff58",
+      "voice": "de-DE-Chirp3-HD-Aoede",
+      "languageCode": "de-DE",
+      "characterId": "mira",
+      "text": "Hast du Bargeld dabei?"
+    },
+    {
+      "target": "sentence:story.probe.einsatz:0",
+      "file": "tts/a9ca98e5021f657fb0a0af1bf6865875.mp3",
+      "key": "a9ca98e5021f657fb0a0af1bf68658754f2d9d204babc97ebb3c4d43e985eb05",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Es ist Dienstag, zehn Uhr: Bühnenorchesterprobe."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:1",
+      "file": "tts/6a61b7e17f2fc6afe5b741c5b660a7c5.mp3",
+      "key": "6a61b7e17f2fc6afe5b741c5b660a7c5ecafe6bc9dbd18875a9180eaac6903db",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Zum ersten Mal spielt das Orchester im Graben, und die Sänger stehen im Kostüm auf der Bühne."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:10",
+      "file": "tts/b3ff2cc31f7f81aa20eac549371e6f87.mp3",
+      "key": "b3ff2cc31f7f81aa20eac549371e6f87c47113c61a571309dffae00d97648f3e",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Danach noch einmal, zwei Takte vor C.“"
+    },
+    {
+      "target": "sentence:story.probe.einsatz:11",
+      "file": "tts/e459981143a54cae06a64009b4ef9e9b.mp3",
+      "key": "e459981143a54cae06a64009b4ef9e9b6a115d6eb022be0a7caa487dff064c8c",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Mira sagt: „Entschuldigung, ich konnte Sie nicht sehen.“"
+    },
+    {
+      "target": "sentence:story.probe.einsatz:12",
+      "file": "tts/3d9567b90a70d0d36b0d7a5c3c62d90b.mp3",
+      "key": "3d9567b90a70d0d36b0d7a5c3c62d90b5ebc4ff8b2d0f3f4e6d6a70bec149c11",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "– „Kein Problem“, antwortet Vera."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:13",
+      "file": "tts/5c21bb13effd1c9167db9bd44504af8b.mp3",
+      "key": "5c21bb13effd1c9167db9bd44504af8bd0d5d6b4453becfafbf9a5c597dc0262",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "„Das Licht ist neu.“"
+    },
+    {
+      "target": "sentence:story.probe.einsatz:14",
+      "file": "tts/ad1e3d122556d636365dbb39e88346ed.mp3",
+      "key": "ad1e3d122556d636365dbb39e88346edaf6c733e5ea3c78506f750212c3d99ad",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "In der Pause zeigt Toni, die Souffleuse, ihr einen kleinen Monitor an der Rampe."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:15",
+      "file": "tts/87c83ea138bf23df67983ffeaf5a7a2e.mp3",
+      "key": "87c83ea138bf23df67983ffeaf5a7a2e388ef1802de73d1920dd0535e6cbf998",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "„Da sehen Sie die Dirigentin immer, auch im hellen Licht.“"
+    },
+    {
+      "target": "sentence:story.probe.einsatz:16",
+      "file": "tts/1170356b53f9544eced768f0c763715b.mp3",
+      "key": "1170356b53f9544eced768f0c763715b9cb96e95c092486d38dcabf6be49fb99",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Nach der Pause ist ihr Einsatz genau richtig."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:2",
+      "file": "tts/5e1d17e347fcd0e18fa414f535f1f06a.mp3",
+      "key": "5e1d17e347fcd0e18fa414f535f1f06a806d00a5db349ebd205ccd0de6e15923",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Mira wartet auf der Seitenbühne auf ihren Auftritt."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:3",
+      "file": "tts/6a1f2082ca856d7be030746fb858d41a.mp3",
+      "key": "6a1f2082ca856d7be030746fb858d41a47441b5265f4d13ac7817f530bfe697b",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Bei Buchstabe C geht Mira auf die Bühne."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:4",
+      "file": "tts/320ac150088c729888f7842483d5bf60.mp3",
+      "key": "320ac150088c729888f7842483d5bf609fb79607bee5e3ee043fafcbafcde181",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Das Licht ist sehr hell, und sie kann Maestra Vera im Graben nicht sehen."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:5",
+      "file": "tts/19715d8996023d521773ebf9f5b68bcc.mp3",
+      "key": "19715d8996023d521773ebf9f5b68bcc3c7f34ade365fe564dfd30e31b21697c",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Sie wartet auf ein Zeichen, aber das Zeichen kommt nicht."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:6",
+      "file": "tts/3327fb9a5fdf8ca22792a6764743b02b.mp3",
+      "key": "3327fb9a5fdf8ca22792a6764743b02bc4883ed62e551da35f962c92b6b4d76f",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Plötzlich merkt sie: Das Orchester spielt schon den nächsten Takt."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:7",
+      "file": "tts/bb95a768f97c7df07e7b497cd5acb506.mp3",
+      "key": "bb95a768f97c7df07e7b497cd5acb506561b6abab289bfd7c32810738282e185",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Sie hat ihren Einsatz verpasst."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:8",
+      "file": "tts/5be50404bac87b7f69d472550053d629.mp3",
+      "key": "5be50404bac87b7f69d472550053d62982bd7a8d3bff3112f4f38bdd34782dc2",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Maestra Vera klopft ab."
+    },
+    {
+      "target": "sentence:story.probe.einsatz:9",
+      "file": "tts/c0dd34b44765623ea68a5f0ae6c11835.mp3",
+      "key": "c0dd34b44765623ea68a5f0ae6c118358c1ae3031a05a39e7baeca11e928c573",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "„Danke, wir machen jetzt zehn Minuten Pause."
+    },
+    {
+      "target": "sentence:story.probe.endproben:0",
+      "file": "tts/d17747a5832dd3c768a85ae7e1fa532c.mp3",
+      "key": "d17747a5832dd3c768a85ae7e1fa532c62d3aee71e7814f1bbf676e1cddb57fe",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Hallo zusammen, hier ist der Plan für die Endprobenwoche."
+    },
+    {
+      "target": "sentence:story.probe.endproben:1",
+      "file": "tts/e8a97c89a9c7406ca5c215d97267ad80.mp3",
+      "key": "e8a97c89a9c7406ca5c215d97267ad809b9dfbab5847c04e51b6e0cc5529df28",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Am Montag um 18 Uhr ist Klavierhauptprobe, in Kostüm und Maske."
+    },
+    {
+      "target": "sentence:story.probe.endproben:2",
+      "file": "tts/fb75551435b02b0407fbb97e8ddf40eb.mp3",
+      "key": "fb75551435b02b0407fbb97e8ddf40ebeec47f12735b9d7a78b5176346d89149",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Am Dienstag und am Mittwoch haben wir BO, jeweils um zehn Uhr."
+    },
+    {
+      "target": "sentence:story.probe.endproben:3",
+      "file": "tts/b85028b67b558520f601a92b54fd62ed.mp3",
+      "key": "b85028b67b558520f601a92b54fd62eda6dd52d5aa0e750df1f04747dfb9e6db",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Am Donnerstag um 18 Uhr ist die Orchesterhauptprobe."
+    },
+    {
+      "target": "sentence:story.probe.endproben:4",
+      "file": "tts/285264acd5ff303b767150b11172569f.mp3",
+      "key": "285264acd5ff303b767150b11172569fa6cf57e6daea883807f61ef20975adc8",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Die Generalprobe ist am Freitag um elf, mit Publikum."
+    },
+    {
+      "target": "sentence:story.probe.endproben:5",
+      "file": "tts/5b3f0df3d8651fab2441c6a43fd501ce.mp3",
+      "key": "5b3f0df3d8651fab2441c6a43fd501ceadf80c0881291adbef7ea85065b50f72",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Und am Samstag um halb acht ist Premiere."
+    },
+    {
+      "target": "sentence:story.probe.endproben:6",
+      "file": "tts/c9c7af8a0765e712cc57330948c2f615.mp3",
+      "key": "c9c7af8a0765e712cc57330948c2f6158ec4a4006520323b0b158c8020ab16a2",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Toi, toi, toi!"
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:0",
+      "file": "tts/cc02f183cf2c2979e9c93c69ccc5b5f4.mp3",
+      "key": "cc02f183cf2c2979e9c93c69ccc5b5f47980a8517fe9271fa56ee775c3ae4998",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Mira ist Sopranistin und singt in dieser Produktion die Pamina."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:1",
+      "file": "tts/8bfcb7acf2a7324b2b7d8d9abac90037.mp3",
+      "key": "8bfcb7acf2a7324b2b7d8d9abac90037049a096ef5a4c2298b294830704356c8",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Heute ist ihr erster Tag an der Oper."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:10",
+      "file": "tts/aee064090dc2389298e53a49f4bccf07.mp3",
+      "key": "aee064090dc2389298e53a49f4bccf07aff4f481bf5ccdff10a3d53350b10865",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Am Anfang ist Mira nervös, aber nach ein paar Takten fühlt sie sich wohl."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:11",
+      "file": "tts/5f92274751ebf1f80298ac8c2979e24a.mp3",
+      "key": "5f92274751ebf1f80298ac8c2979e24a08acb6b58fb0a9dac589c2c048241fe1",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Am Ende sagt Maestra Vera: „Sehr schön, danke."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:12",
+      "file": "tts/cdf1c56d2d7cc334be470688d5a6b55a.mp3",
+      "key": "cdf1c56d2d7cc334be470688d5a6b55ac258f48024940e712fb16ba74a8546b6",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Morgen machen wir weiter."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:13",
+      "file": "tts/5dc12454bb25f19f5cf11d10e82b798d.mp3",
+      "key": "5dc12454bb25f19f5cf11d10e82b798d6eafae90a27291fb1656150f0e7a4180",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Bringen Sie dann bitte Ihren Klavierauszug und einen Bleistift mit.“"
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:2",
+      "file": "tts/46180d396c8c042084c2a99fabd1e1e9.mp3",
+      "key": "46180d396c8c042084c2a99fabd1e1e913fd8069c3268bc6e70eac9fe42dff91",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Die erste Probe beginnt um zehn Uhr auf der Probebühne 2."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:3",
+      "file": "tts/917d92639dc98d3947306bd3def085e8.mp3",
+      "key": "917d92639dc98d3947306bd3def085e89a0a045814033dcdb7ca8721ea5409e6",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Mira ist schon um halb zehn da, denn sie möchte niemanden warten lassen."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:4",
+      "file": "tts/8c6d52450db6143de3deaefa3513c73a.mp3",
+      "key": "8c6d52450db6143de3deaefa3513c73a97cf58bfd0620c0cde45ec0a2f2b3cea",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Zuerst stellt Nico das Regiekonzept vor."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:5",
+      "file": "tts/cff91e2f8bc3dbcdbec5ede0151cdcfb.mp3",
+      "key": "cff91e2f8bc3dbcdbec5ede0151cdcfb20a828ed525e1a86d44fb851e817c87d",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Das Stück spielt nicht in einem Märchenwald, sondern in einem alten Hotel."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:6",
+      "file": "tts/4d80758ec86b9fe909fd4ba63c082d60.mp3",
+      "key": "4d80758ec86b9fe909fd4ba63c082d60262784b2650be3c774f2f86882f163b0",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Danach zeigt die Kostümbildnerin ihre Entwürfe."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:7",
+      "file": "tts/94c47fc6e7c38cee30047984e1089179.mp3",
+      "key": "94c47fc6e7c38cee30047984e1089179decd3a9e6adda5221b227c51a7973f61",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Mira bekommt ein langes grünes Kleid und eine Perücke."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:8",
+      "file": "tts/da2fa3b669ebf4ff2eca424e59650b71.mp3",
+      "key": "da2fa3b669ebf4ff2eca424e59650b711cf463e1207b61b1b9b5b9147591f8e5",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Nach einer kurzen Pause probt Mira ihre erste Szene."
+    },
+    {
+      "target": "sentence:story.probe.erste-probe:9",
+      "file": "tts/a06d1216a91b9a2b0918386277a0f560.mp3",
+      "key": "a06d1216a91b9a2b0918386277a0f560244594c2698e428d48390387c2bba443",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Der Korrepetitor spielt Klavier, und Maestra Vera dirigiert."
+    },
+    {
+      "target": "sentence:story.probe.musikalisch:0",
+      "file": "tts/c32b4185100f365969fb2c0a0cea32d6.mp3",
+      "key": "c32b4185100f365969fb2c0a0cea32d62bc22f5a2407a323c2296e0853db2897",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Gut, danke."
+    },
+    {
+      "target": "sentence:story.probe.musikalisch:1",
+      "file": "tts/60680c1fa30c1afd49ecebb3d6e61bc3.mp3",
+      "key": "60680c1fa30c1afd49ecebb3d6e61bc3876b5951f4588cf6acda11b31bdbb00f",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Wir machen das noch einmal, zwei Takte nach 12."
+    },
+    {
+      "target": "sentence:story.probe.musikalisch:2",
+      "file": "tts/f3d66514748ea3e5c6047f748cd52018.mp3",
+      "key": "f3d66514748ea3e5c6047f748cd52018b30467fd13346cdc2021e4d35dd7cdd8",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Bitte nicht schleppen, das ist im Tempo."
+    },
+    {
+      "target": "sentence:story.probe.musikalisch:3",
+      "file": "tts/25a9ecdbe786f29411bd7dc90705746f.mp3",
+      "key": "25a9ecdbe786f29411bd7dc90705746fb0f87150138d7339dd01bfda28c25a02",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Vor „Nacht“ keine Luft, binden Sie bitte durch."
+    },
+    {
+      "target": "sentence:story.probe.musikalisch:4",
+      "file": "tts/3f199fa17ec4f17090825aca8a0cc23c.mp3",
+      "key": "3f199fa17ec4f17090825aca8a0cc23c2176bbdaa9a0e52fc8c6bc34af43a3b4",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Und auf mich schauen, ich gebe Ihnen den Einsatz."
+    },
+    {
+      "target": "sentence:story.probe.szenisch:0",
+      "file": "tts/e060ffd7ed5e50e91ef08e1125c15223.mp3",
+      "key": "e060ffd7ed5e50e91ef08e1125c1522321b68eac51baa39df8df6276987c16a5",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Okay, wir machen das noch einmal von Ihrem Auftritt."
+    },
+    {
+      "target": "sentence:story.probe.szenisch:1",
+      "file": "tts/03fd887eb608fcdfbae6bbcbe18ba252.mp3",
+      "key": "03fd887eb608fcdfbae6bbcbe18ba252078b16f7af981bcbd677289a03ac3c67",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Sie kommen von links hinten, von der Bühne aus gesehen."
+    },
+    {
+      "target": "sentence:story.probe.szenisch:2",
+      "file": "tts/12509b4523e440a2bf6d7b35f83cd122.mp3",
+      "key": "12509b4523e440a2bf6d7b35f83cd122ed1217fd77ca80af02b98d29e1cc69d2",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Gehen Sie langsam bis zur Rampe und bleiben Sie im Licht."
+    },
+    {
+      "target": "sentence:story.probe.szenisch:3",
+      "file": "tts/45de2a492a77366b9fd8fad0a370c7a1.mp3",
+      "key": "45de2a492a77366b9fd8fad0a370c7a12ec1ad63b583ec1b8847aea1989df13b",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Bei Takt 48 drehen Sie sich zum Publikum."
+    },
+    {
+      "target": "sentence:story.probe.szenisch:4",
+      "file": "tts/258ec3f9ccbacd6d38b4a6d1920b60e1.mp3",
+      "key": "258ec3f9ccbacd6d38b4a6d1920b60e1ecaaccf86fbc511a7defa92e415960da",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Danach machen wir zehn Minuten Pause."
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:0",
+      "file": "tts/e084b2495caea2b0e2030fd1403d90b2.mp3",
+      "key": "e084b2495caea2b0e2030fd1403d90b2e17f9e9779cfd0fe2a0e3448220523c3",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Mira hat heute noch einen wichtigen Termin: Um 14 Uhr singt sie dem Operndirektor vor."
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:1",
+      "file": "tts/eb3d5e60b8b0b73013684de6a1448eec.mp3",
+      "key": "eb3d5e60b8b0b73013684de6a1448eec5c995f1ea3479b8340b46def173a7d30",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Das Haus sucht für die nächste Spielzeit eine Sopranistin für das Ensemble."
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:10",
+      "file": "tts/6792abbffae0bbd2e9dfe17fc5ca597b.mp3",
+      "key": "6792abbffae0bbd2e9dfe17fc5ca597b110a1a63d8c15cb023451a271322d1ab",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Dann sagt er nur: „Vielen Dank, das war sehr schön."
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:11",
+      "file": "tts/bd0825b91de92fcf59e32581521ff986.mp3",
+      "key": "bd0825b91de92fcf59e32581521ff986e5b26a35b60c0918be92c5d54ad3ef15",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Sie hören nächste Woche von uns.“"
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:12",
+      "file": "tts/84f4549f9a3437820b5563329359ae59.mp3",
+      "key": "84f4549f9a3437820b5563329359ae598ba27332545a66628d20f8eff1dcad1c",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Mira weiß nicht, ob das gut oder schlecht ist."
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:13",
+      "file": "tts/4159bf5ed0a2eea6b65e40bf2b130574.mp3",
+      "key": "4159bf5ed0a2eea6b65e40bf2b130574a7829af49d00f0472efe3701cb137631",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Aber am Bühneneingang lächelt Karl, der Pförtner."
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:14",
+      "file": "tts/da4a923f7b834968fe9f9b6a0c6fca42.mp3",
+      "key": "da4a923f7b834968fe9f9b6a0c6fca42d79cf22e3971b1a29fcf4e00d402d926",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "„Keine Sorge, das sagt er zu allen.“"
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:2",
+      "file": "tts/3126869c55d57523ca72b788fe92a2c5.mp3",
+      "key": "3126869c55d57523ca72b788fe92a2c511a1262cfb7a2d4ed2da00075588fe17",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Vor dem Vorsingen hat Mira eine halbe Stunde Zeit zum Einsingen."
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:3",
+      "file": "tts/dbd7716fad7311f3466233ce85712215.mp3",
+      "key": "dbd7716fad7311f3466233ce85712215803ba8e124555714da46b66056d6ce89",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Dann holt Ines, die Inspizientin, sie ab und bringt sie auf die große Bühne."
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:4",
+      "file": "tts/77fff6385ed20941d0c0178e7f0bef31.mp3",
+      "key": "77fff6385ed20941d0c0178e7f0bef31c545517f5ca7d0daf7b0f626e19b8d32",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Im Zuschauerraum ist es dunkel."
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:5",
+      "file": "tts/3f2be93668bf9ca922f68e624f9b8730.mp3",
+      "key": "3f2be93668bf9ca922f68e624f9b8730546095e00a109129173fb310a5a05236",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Aus der fünften Reihe ruft eine Stimme: „Herzlich willkommen!"
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:6",
+      "file": "tts/d7acb3f4bc74cd8e9d18cd6d144cf417.mp3",
+      "key": "d7acb3f4bc74cd8e9d18cd6d144cf41773d8550e741d52bf6cf010a1ed829239",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Was möchten Sie uns zuerst singen?“"
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:7",
+      "file": "tts/7d70a6979208c559d63c6119a190867d.mp3",
+      "key": "7d70a6979208c559d63c6119a190867d7f2e30874495ecb50ab0320b706008bc",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Mira singt eine Arie der Gräfin aus „Figaros Hochzeit“."
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:8",
+      "file": "tts/d8eb16683c805438cf9fa8a35b5001c9.mp3",
+      "key": "d8eb16683c805438cf9fa8a35b5001c96c3b7b16c9493d20ec31012ffe33886f",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Danach fragt der Operndirektor: „Haben Sie auch etwas auf Deutsch dabei?“"
+    },
+    {
+      "target": "sentence:story.probe.vorsingen:9",
+      "file": "tts/12403cb6b7e5ff87cd18884228308de6.mp3",
+      "key": "12403cb6b7e5ff87cd18884228308de626d6d020cd58096ab28b51eda6430daa",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "Mira singt eine Arie der Agathe aus dem „Freischütz“."
+    },
+    {
+      "target": "sentence:story.technik.anprobe:0",
+      "file": "tts/89b0f687d6fa38a89ea161d2fe5c8ec4.mp3",
+      "key": "89b0f687d6fa38a89ea161d2fe5c8ec4a28f6cf182dee58527bd2e4173a9727e",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Hallo, hier ist Petra Wolf aus der Schneiderei."
+    },
+    {
+      "target": "sentence:story.technik.anprobe:1",
+      "file": "tts/38b4c6fba0f68da966a305609d0efb43.mp3",
+      "key": "38b4c6fba0f68da966a305609d0efb4387a5272976eebe56bfcbe5f795fe38ab",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Ihre zweite Anprobe ist leider nicht am Donnerstag, sondern schon am Mittwoch um 15 Uhr."
+    },
+    {
+      "target": "sentence:story.technik.anprobe:2",
+      "file": "tts/80b1b5955099509eca9587bba801443c.mp3",
+      "key": "80b1b5955099509eca9587bba801443cb388f417ab8ffd8e4eee2b5b1f9386f7",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Die Kostümbildnerin ist auch dabei und möchte den Umzug im zweiten Akt sehen."
+    },
+    {
+      "target": "sentence:story.technik.anprobe:3",
+      "file": "tts/02f45e1a5e0e06ca73dfd107d3811054.mp3",
+      "key": "02f45e1a5e0e06ca73dfd107d38110547a9f7bcb066105ee34d4ed42f2f60944",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Ihr Ankleider zeigt Ihnen, wie das schnell geht."
+    },
+    {
+      "target": "sentence:story.technik.anprobe:4",
+      "file": "tts/acb5549635fe3edee190ff65cb129ed9.mp3",
+      "key": "acb5549635fe3edee190ff65cb129ed9fe7d85b0f4c0c3c6a126f0df67fb22a5",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Wir sind im dritten Stock, Raum 312."
+    },
+    {
+      "target": "sentence:story.technik.anprobe:5",
+      "file": "tts/014c97bcf3b196b2895686bb2ba3244e.mp3",
+      "key": "014c97bcf3b196b2895686bb2ba3244e854b530ee831d5b75005aed82a3ca2e4",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Bis Mittwoch!"
+    },
+    {
+      "target": "sentence:story.technik.maske:0",
+      "file": "tts/053f76417f3659047aca7dca26fbf37a.mp3",
+      "key": "053f76417f3659047aca7dca26fbf37afc57d73781359bb9ec8b7ad24eb7e3d1",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Guten Morgen, hier ist Jonas aus der Maske."
+    },
+    {
+      "target": "sentence:story.technik.maske:1",
+      "file": "tts/7b142ccac7f8c43cd159960504e5aeb5.mp3",
+      "key": "7b142ccac7f8c43cd159960504e5aeb5fe81b6c0024dd77540537cfb781487ce",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Heute ist die Generalprobe, und Sie sind um 17.30 Uhr bei uns in der Maske."
+    },
+    {
+      "target": "sentence:story.technik.maske:2",
+      "file": "tts/a3afc6e2804c5e5b5d01f0052a17cb3b.mp3",
+      "key": "a3afc6e2804c5e5b5d01f0052a17cb3bf35b65eaa7b99e86799b4bf5d0d917a1",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Bitte kommen Sie ungeschminkt und mit sauberen Haaren."
+    },
+    {
+      "target": "sentence:story.technik.maske:3",
+      "file": "tts/7b39c4133157380471b6ae8cc8d623d8.mp3",
+      "key": "7b39c4133157380471b6ae8cc8d623d8e8cfc133f880a77cc6ba8c1748a82308",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Die Perücke dauert ungefähr vierzig Minuten."
+    },
+    {
+      "target": "sentence:story.technik.maske:4",
+      "file": "tts/6fd405386184f9f1d11433a29e1eeffb.mp3",
+      "key": "6fd405386184f9f1d11433a29e1eeffbd45c13d0e566941600b3cff5e17b948e",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Nach der Probe können Sie sich bei uns abschminken."
+    },
+    {
+      "target": "sentence:story.technik.maske:5",
+      "file": "tts/a5c9a3c611f17f5b583580f25b3e2f61.mp3",
+      "key": "a5c9a3c611f17f5b583580f25b3e2f6131e39e98c22c5c9fb12c0a9ddff9fc4a",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Bis später!"
+    },
+    {
+      "target": "sentence:story.vorsingen.einladung:0",
+      "file": "tts/da96cb916b2f584b44955a97d978998c.mp3",
+      "key": "da96cb916b2f584b44955a97d978998ceb57561fda4d519aa8b9ac5e83bf0d35",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Guten Tag, hier spricht Lena Schneider vom KBB."
+    },
+    {
+      "target": "sentence:story.vorsingen.einladung:1",
+      "file": "tts/4d90674f28eac69798e283ffec82542b.mp3",
+      "key": "4d90674f28eac69798e283ffec82542b7b97a5f8489dc451b1ebabb3ccd7b64d",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Wir möchten Sie gern zum Vorsingen einladen: am Freitag um 11.20 Uhr auf der Probebühne 2."
+    },
+    {
+      "target": "sentence:story.vorsingen.einladung:2",
+      "file": "tts/c44e9a8e8a7c33d4e289c2022c523791.mp3",
+      "key": "c44e9a8e8a7c33d4e289c2022c5237913494ed141ec66be3f30b50401f2e29d2",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Bitte bringen Sie zwei Arien mit, eine davon auf Deutsch."
+    },
+    {
+      "target": "sentence:story.vorsingen.einladung:3",
+      "file": "tts/a1983776ab1327f8a7d0c424782b2b58.mp3",
+      "key": "a1983776ab1327f8a7d0c424782b2b58560bdf46942e91661c6167f9401a042a",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Unser Korrepetitor begleitet Sie."
+    },
+    {
+      "target": "sentence:story.vorsingen.einladung:4",
+      "file": "tts/9ce2aa52cb25c8dbddd47d8398913721.mp3",
+      "key": "9ce2aa52cb25c8dbddd47d8398913721227585539c7a3070311188255fba8588",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Ab elf Uhr können Sie sich in Raum 104 einsingen."
+    },
+    {
+      "target": "sentence:story.vorsingen.einladung:5",
+      "file": "tts/17c8be8951b095bdd9d5cebe69d1c185.mp3",
+      "key": "17c8be8951b095bdd9d5cebe69d1c185111fe5aa4971a803fafd0a383d18635d",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Bitte bestätigen Sie den Termin bis Mittwoch."
+    },
+    {
+      "target": "sentence:story.vorsingen.einladung:6",
+      "file": "tts/2a5a635885842a23d1ecc3d3517f6171.mp3",
+      "key": "2a5a635885842a23d1ecc3d3517f61717cd981b944697e5dfd7aee7cf7cca76c",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Vielen Dank und bis bald!"
+    },
+    {
+      "target": "sentence:story.vorsingen.ergebnis:0",
+      "file": "tts/9f4a3fc417faa88f0887479164321ecf.mp3",
+      "key": "9f4a3fc417faa88f0887479164321ecff9615b3487b6808ba23b0df11fadfe2d",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Guten Tag, hier ist noch einmal Lena Schneider vom KBB."
+    },
+    {
+      "target": "sentence:story.vorsingen.ergebnis:1",
+      "file": "tts/9f480827419036b6ee031cddb8439aec.mp3",
+      "key": "9f480827419036b6ee031cddb8439aec7609138219856c070c1f7148a1e73b82",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Vielen Dank für Ihr Vorsingen am Freitag."
+    },
+    {
+      "target": "sentence:story.vorsingen.ergebnis:2",
+      "file": "tts/7d747aefa7e637149a5bed92a2ff625c.mp3",
+      "key": "7d747aefa7e637149a5bed92a2ff625c8ddcf526a1c67a3641ecdf4d005f56f2",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Der Operndirektor war sehr zufrieden."
+    },
+    {
+      "target": "sentence:story.vorsingen.ergebnis:3",
+      "file": "tts/a201ed171f9d8f2b160dfd03a16123f8.mp3",
+      "key": "a201ed171f9d8f2b160dfd03a16123f8994c2ba439e8630d22fc2fe0ed806aad",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Leider haben wir in dieser Spielzeit keine Partie für Ihr Fach."
+    },
+    {
+      "target": "sentence:story.vorsingen.ergebnis:4",
+      "file": "tts/0bab2fc3571ce074e9818937a0338d95.mp3",
+      "key": "0bab2fc3571ce074e9818937a0338d95c58dff13105f198fee150099f62608cc",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Wir möchten Sie aber gern für die nächste Spielzeit als Gast vormerken."
+    },
+    {
+      "target": "sentence:story.vorsingen.ergebnis:5",
+      "file": "tts/5131056e10939d3d1c6779fdaaa49797.mp3",
+      "key": "5131056e10939d3d1c6779fdaaa49797b888cf594a2f6374c57f6b9c0b674484",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Ihre Reisekosten bekommen Sie natürlich zurück."
+    },
+    {
+      "target": "sentence:story.vorsingen.ergebnis:6",
+      "file": "tts/1487db30ee2fdedf02589b51397f14bd.mp3",
+      "key": "1487db30ee2fdedf02589b51397f14bd6c2d78935839d9b0d9aed32e402028c1",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Schicken Sie uns dafür bitte Ihre Fahrkarten."
+    },
+    {
+      "target": "sentence:story.vorsingen.ergebnis:7",
+      "file": "tts/475b822f5ccfa69afbd70ef543a68dab.mp3",
+      "key": "475b822f5ccfa69afbd70ef543a68dab317111b1ed223e1237ba425800588ec2",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Alles Gute und auf Wiederhören!"
+    },
+    {
+      "target": "sentence:story.vorstellung.durchsagen:0",
+      "file": "tts/1881880d38beb96d9aad26cdb09635b4.mp3",
+      "key": "1881880d38beb96d9aad26cdb09635b45e979184d2cc59a31a58c82e13d23408",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Guten Abend, meine Damen und Herren, hier ist die Inspizienz."
+    },
+    {
+      "target": "sentence:story.vorstellung.durchsagen:1",
+      "file": "tts/610ba692394ae95f668e32f6e6ad25cc.mp3",
+      "key": "610ba692394ae95f668e32f6e6ad25cca0b1df4899730116b82675c52abb7f3f",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Noch fünfzehn Minuten bis zum Beginn der Vorstellung."
+    },
+    {
+      "target": "sentence:story.vorstellung.durchsagen:2",
+      "file": "tts/0b5e7958187e357528f82cef14cf9065.mp3",
+      "key": "0b5e7958187e357528f82cef14cf9065a18b465b8535dc3f3b9af845a1ed62d4",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Das Orchester bitte in den Graben."
+    },
+    {
+      "target": "sentence:story.vorstellung.durchsagen:3",
+      "file": "tts/0bdde80e0b7d37f061a047ce2c286d4e.mp3",
+      "key": "0bdde80e0b7d37f061a047ce2c286d4e9f8810b39a3e5304d20f501ab4d7beea",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Noch fünf Minuten."
+    },
+    {
+      "target": "sentence:story.vorstellung.durchsagen:4",
+      "file": "tts/77be3a851da7bce8d79e15e4f0a28791.mp3",
+      "key": "77be3a851da7bce8d79e15e4f0a28791cecd74e2d839b466b6d987a177ef2342",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Alle Mitwirkenden des ersten Akts bitte zur Bühne."
+    },
+    {
+      "target": "sentence:story.vorstellung.durchsagen:5",
+      "file": "tts/c84baef1afa102479bde0647dc69a67e.mp3",
+      "key": "c84baef1afa102479bde0647dc69a67e607a860770305251ed151584f6c52753",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Frau Neumann und Herr Wolf, bitte zur Bühne."
+    },
+    {
+      "target": "sentence:story.vorstellung.durchsagen:6",
+      "file": "tts/72465cb5d0215a77d0d38af25746bdf5.mp3",
+      "key": "72465cb5d0215a77d0d38af25746bdf5a924c8a44c6ae4e7d9af6398e05f99b0",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Ruhe hinter der Bühne, bitte."
+    },
+    {
+      "target": "sentence:story.vorstellung.durchsagen:7",
+      "file": "tts/a0a6354823f352d0e3be2a919f439fc9.mp3",
+      "key": "a0a6354823f352d0e3be2a919f439fc901b2d5cfd7f0d0f1faddeed54bbf5176",
+      "voice": "de-DE-Chirp3-HD-Erinome",
+      "languageCode": "de-DE",
+      "characterId": "ines",
+      "text": "Achtung, wir beginnen."
+    },
+    {
+      "target": "sentence:story.vorstellung.notizen:0",
+      "file": "tts/6fd0f5f8387d5b32d5c39e4600f10e80.mp3",
+      "key": "6fd0f5f8387d5b32d5c39e4600f10e80068cc5291f2a7a505556d3fc9053cd5e",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Hallo zusammen, das war eine schöne Vorstellung, vielen Dank!"
+    },
+    {
+      "target": "sentence:story.vorstellung.notizen:1",
+      "file": "tts/29fa60aec761ae3c33635879d376416d.mp3",
+      "key": "29fa60aec761ae3c33635879d376416d07bc75e12ce460c54f6958f914db8943",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Nur ein paar Notizen."
+    },
+    {
+      "target": "sentence:story.vorstellung.notizen:2",
+      "file": "tts/dcf4bf4c0250e41a8c5919de3d1bae5c.mp3",
+      "key": "dcf4bf4c0250e41a8c5919de3d1bae5c5f89b5b8972c06d5290bf181cfed7ddd",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Im zweiten Akt standen Sie nicht ganz im Licht, bitte einen Schritt weiter nach vorne."
+    },
+    {
+      "target": "sentence:story.vorstellung.notizen:3",
+      "file": "tts/48413f0cd5627ded4a3dcdd7ac3a75dd.mp3",
+      "key": "48413f0cd5627ded4a3dcdd7ac3a75ddfc6ad8e042e6634d80672f3e579d5456",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Und der Chor war beim Auftritt etwas zu spät."
+    },
+    {
+      "target": "sentence:story.vorstellung.notizen:4",
+      "file": "tts/da939a09426f2a15555f9d6532e5782f.mp3",
+      "key": "da939a09426f2a15555f9d6532e5782ffe80e6feba7385d8f1d15989f0b02364",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Jetzt noch die Applausordnung für morgen: Zuerst kommt der Chor, dann die kleinen Partien, dann der Graf und die Gräfin."
+    },
+    {
+      "target": "sentence:story.vorstellung.notizen:5",
+      "file": "tts/c888fc96a5fff6acb5c0b2d21bcf8649.mp3",
+      "key": "c888fc96a5fff6acb5c0b2d21bcf8649793316e503234342c3d6769282479630",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Zum Schluss holen wir den Dirigenten."
+    },
+    {
+      "target": "sentence:story.vorstellung.notizen:6",
+      "file": "tts/a4fb567d1533203f5be49b319aaa7666.mp3",
+      "key": "a4fb567d1533203f5be49b319aaa7666748cb8df4a453141f4df2d165bdd1685",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Wir verbeugen uns alle zusammen."
+    },
+    {
+      "target": "sentence:story.vorstellung.notizen:7",
+      "file": "tts/13f5a835b3b90affe9595516ed8ee6fc.mp3",
+      "key": "13f5a835b3b90affe9595516ed8ee6fce9d5baee4ca0b887082caa52a1e966dc",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "Toi, toi, toi für morgen!"
     },
     {
       "target": "story:story.probe.einsatz",
@@ -2914,11 +4539,11 @@
     },
     {
       "target": "vocab:phrase.ab-wo",
-      "file": "tts/828674bd1de908a4a8fb4731c121418d.mp3",
-      "key": "828674bd1de908a4a8fb4731c121418d6bc11ede59dac328cd350cf158156078",
+      "file": "tts/29786e498666b8dbe838889f3e49e053.mp3",
+      "key": "29786e498666b8dbe838889f3e49e053985fd9f48b5f6edf8554612f7a73d465",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Ab wo, bitte"
+      "text": "Ab wo, bitte?"
     },
     {
       "target": "vocab:phrase.alltag.anschluss-verpasst",
@@ -2930,35 +4555,35 @@
     },
     {
       "target": "vocab:phrase.alltag.einziehen",
-      "file": "tts/6586b54778305c9f05ec25bce5398af0.mp3",
-      "key": "6586b54778305c9f05ec25bce5398af0676c8f34faa3b4c59c8ee6a7066b055f",
+      "file": "tts/20b8433e7ec6730b2397c3b4e9b3231c.mp3",
+      "key": "20b8433e7ec6730b2397c3b4e9b3231c432c601031a85e80d9661cdf14acc9ef",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wann kann ich einziehen"
+      "text": "Wann kann ich einziehen?"
     },
     {
       "target": "vocab:phrase.alltag.formular-helfen",
-      "file": "tts/aaab226bdeb6153c37664b4118a07531.mp3",
-      "key": "aaab226bdeb6153c37664b4118a075312ee235a89cd901e188a1f6b46de99eab",
+      "file": "tts/fe44e7bfd6d4788b916aafeeba82e1f8.mp3",
+      "key": "fe44e7bfd6d4788b916aafeeba82e1f8de1a0f5c1fe21a57d57117cf26cae726",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Können Sie mir mit dem Formular helfen"
+      "text": "Können Sie mir mit dem Formular helfen?"
     },
     {
       "target": "vocab:phrase.alltag.quittung",
-      "file": "tts/1d1d07bdc7cc32bec7464d67b0f01fb4.mp3",
-      "key": "1d1d07bdc7cc32bec7464d67b0f01fb4dd2a78ca8f19f5b202df58f260832ef1",
+      "file": "tts/d1a82cbdb6a8779b52e99409daf7eabd.mp3",
+      "key": "d1a82cbdb6a8779b52e99409daf7eabdf3f3172085e039011b5da06f19e193ed",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Kann ich bitte eine Quittung haben"
+      "text": "Kann ich bitte eine Quittung haben?"
     },
     {
       "target": "vocab:phrase.alltag.schluessel-holen",
-      "file": "tts/3a5f494ef1c1912820f0ce57e8bb95d8.mp3",
-      "key": "3a5f494ef1c1912820f0ce57e8bb95d836424fffd384c81b03976c16f2de8be5",
+      "file": "tts/7f09637e167fd92151faacb755e06c71.mp3",
+      "key": "7f09637e167fd92151faacb755e06c719c9844108ff235844f0a5b056e349f77",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wo bekomme ich den Schlüssel"
+      "text": "Wo bekomme ich den Schlüssel?"
     },
     {
       "target": "vocab:phrase.alltag.termin-anmeldung",
@@ -2970,51 +4595,51 @@
     },
     {
       "target": "vocab:phrase.alltag.warmmiete",
-      "file": "tts/a1614d14de4125caa7d39205d5567508.mp3",
-      "key": "a1614d14de4125caa7d39205d5567508c2bea04d10b4ac093bf5a1f6bb90adf2",
+      "file": "tts/5f86378faac7e868762d13e0c02f11cf.mp3",
+      "key": "5f86378faac7e868762d13e0c02f11cf08e66ed5f8a0c9bc22290ea8859ec8f7",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Ist das die Warmmiete"
+      "text": "Ist das die Warmmiete?"
     },
     {
       "target": "vocab:phrase.alltag.was-bedeutet",
-      "file": "tts/6c35fa2218d62dc8372eb002a15a3f64.mp3",
-      "key": "6c35fa2218d62dc8372eb002a15a3f6463b7d083cb2b2e790003887fb053b101",
+      "file": "tts/55a8962f60b099f1cf13e12f78409523.mp3",
+      "key": "55a8962f60b099f1cf13e12f78409523f6d7ddf13ba32378e78f4348e18dd01b",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Was bedeutet dieses Wort"
+      "text": "Was bedeutet dieses Wort?"
     },
     {
       "target": "vocab:phrase.alltag.welche-linie",
-      "file": "tts/5dd8e03bfaab12031e7bdb8be8c5c937.mp3",
-      "key": "5dd8e03bfaab12031e7bdb8be8c5c9376ec9cdefa9017ed612a5930466cddeb0",
+      "file": "tts/5697b7203446a05729ae1a99d58e33fe.mp3",
+      "key": "5697b7203446a05729ae1a99d58e33fe1b65073bbb47b8e8ce674e71214f1b1f",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Welche Linie fährt zum Theater"
+      "text": "Welche Linie fährt zum Theater?"
     },
     {
       "target": "vocab:phrase.alltag.welches-gleis",
-      "file": "tts/d21ea460e0c72c33931a34a1fe64c054.mp3",
-      "key": "d21ea460e0c72c33931a34a1fe64c054fd7ec5648564d05c5a985af5e5d9ad19",
+      "file": "tts/4978da5149f12ab7fc8d0709eebde8a1.mp3",
+      "key": "4978da5149f12ab7fc8d0709eebde8a1f17953ee5bea785e27f9b954767b30fe",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Von welchem Gleis fährt der Zug nach Köln"
+      "text": "Von welchem Gleis fährt der Zug nach Köln?"
     },
     {
       "target": "vocab:phrase.alltag.wlan",
-      "file": "tts/65db6b7f98e7046e73e948fe69f1aa5e.mp3",
-      "key": "65db6b7f98e7046e73e948fe69f1aa5eb2fb838ac680c4a6a5e73b30f7d526f6",
+      "file": "tts/0282e470d78253cc6e9dd02fc063a96a.mp3",
+      "key": "0282e470d78253cc6e9dd02fc063a96ad8ee46d4c94781e7b381c5c617b398ba",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wie ist das WLAN-Passwort"
+      "text": "Wie ist das WLAN-Passwort?"
     },
     {
       "target": "vocab:phrase.alltag.wo-aussteigen",
-      "file": "tts/7f0d3847b0313fb7ed649e1951a8f18a.mp3",
-      "key": "7f0d3847b0313fb7ed649e1951a8f18ae69f3aa8aa5eaa02d0252aeebac6e6fc",
+      "file": "tts/3779f7e56fe8c86da6590bd3bb00c9da.mp3",
+      "key": "3779f7e56fe8c86da6590bd3bb00c9dae98e8244a3745720fa546bbe3fb3a9f6",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wo muss ich aussteigen"
+      "text": "Wo muss ich aussteigen?"
     },
     {
       "target": "vocab:phrase.alltag.zug-verspaetung",
@@ -3026,11 +4651,11 @@
     },
     {
       "target": "vocab:phrase.alltag.zum-theater",
-      "file": "tts/a8d8a8320876456c93a839f3b198fe84.mp3",
-      "key": "a8d8a8320876456c93a839f3b198fe84c8f373423df901ab3287e6290b2e9f13",
+      "file": "tts/108c6a545f6ebc4711d3bc40d68350c2.mp3",
+      "key": "108c6a545f6ebc4711d3bc40d68350c292499fbde593d622a2366b9ab852b0b6",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Wie komme ich zum Theater"
+      "text": "Wie komme ich zum Theater?"
     },
     {
       "target": "vocab:phrase.andere-ausgabe",
@@ -3074,11 +4699,11 @@
     },
     {
       "target": "vocab:phrase.ausweis-abholen",
-      "file": "tts/b8ea3629353be9b588311eb1eb87ee9f.mp3",
-      "key": "b8ea3629353be9b588311eb1eb87ee9f545f3428bec0efb5aaa2a9241343120f",
+      "file": "tts/c86fe0ab092ef38b8531bca262ff949f.mp3",
+      "key": "c86fe0ab092ef38b8531bca262ff949f103827fd78d3880ebe7ccfe2c782121c",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Kann ich meinen Ausweis abholen"
+      "text": "Kann ich meinen Ausweis abholen?"
     },
     {
       "target": "vocab:phrase.bei-mir-takt",
@@ -3090,11 +4715,11 @@
     },
     {
       "target": "vocab:phrase.bin-ich-eingeteilt",
-      "file": "tts/8a093cb090c3819f689b819071e053eb.mp3",
-      "key": "8a093cb090c3819f689b819071e053ebeb71a08069286f52b73c0c7fedeb4a72",
+      "file": "tts/93eff335d5ab8b44fc437c471b4f889a.mp3",
+      "key": "93eff335d5ab8b44fc437c471b4f889a06bbaa8d70db6e1e0c6f5dbb81f05f61",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Bin ich morgen eingeteilt"
+      "text": "Bin ich morgen eingeteilt?"
     },
     {
       "target": "vocab:phrase.buehne.ab-ziffer-30-mit-orchester",
@@ -3130,11 +4755,11 @@
     },
     {
       "target": "vocab:phrase.buehne.aus-welcher-gasse",
-      "file": "tts/1c88fcd585a2c9c320dcb1eea28c7be8.mp3",
-      "key": "1c88fcd585a2c9c320dcb1eea28c7be8650c4e10ab37857efc8da63317d52098",
+      "file": "tts/ac58ba9bca862565d92d4243da549a17.mp3",
+      "key": "ac58ba9bca862565d92d4243da549a17c7a7dc367f21b3b4cbc48075103706d8",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Aus welcher Gasse komme ich"
+      "text": "Aus welcher Gasse komme ich?"
     },
     {
       "target": "vocab:phrase.buehne.bis-zum-aktschluss",
@@ -3170,11 +4795,11 @@
     },
     {
       "target": "vocab:phrase.buehne.lautsprecher-lauter",
-      "file": "tts/92c5ec48ada52602a965bcf82c51d6bf.mp3",
-      "key": "92c5ec48ada52602a965bcf82c51d6bfd732b7960ad7c7d3ea0fbe23e7d99ffe",
+      "file": "tts/d1e698665af8b4338eb98fa7472d0fcd.mp3",
+      "key": "d1e698665af8b4338eb98fa7472d0fcd28af04b84c06df1aa72fc65077eed6b9",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Können Sie den Lautsprecher lauter machen"
+      "text": "Können Sie den Lautsprecher lauter machen?"
     },
     {
       "target": "vocab:phrase.buehne.licht-takt-112",
@@ -3282,11 +4907,11 @@
     },
     {
       "target": "vocab:phrase.dispo-raus",
-      "file": "tts/f321df5a1e413a307d7a7f9e12cd878b.mp3",
-      "key": "f321df5a1e413a307d7a7f9e12cd878b78e88323ba226269a93092847f00b872",
+      "file": "tts/986a7abd5bdcd73fdfa2045f5e5d6b25.mp3",
+      "key": "986a7abd5bdcd73fdfa2045f5e5d6b25268e7a8869a2c966a5c64b1c7252cc16",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Ist die Dispo für morgen schon raus"
+      "text": "Ist die Dispo für morgen schon raus?"
     },
     {
       "target": "vocab:phrase.drei-nach-f",
@@ -3354,19 +4979,19 @@
     },
     {
       "target": "vocab:phrase.kantine.dazusetzen",
-      "file": "tts/0d460fbc217f5b45cddeab148e562940.mp3",
-      "key": "0d460fbc217f5b45cddeab148e5629403b41943fc86afae4b863b13e594e4586",
+      "file": "tts/4b56ab9deb5fe2ec7fc75ab44381c0dc.mp3",
+      "key": "4b56ab9deb5fe2ec7fc75ab44381c0dcfbd0ad6f6af8bf720bb01ee874ee4073",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Darf ich mich dazusetzen"
+      "text": "Darf ich mich dazusetzen?"
     },
     {
       "target": "vocab:phrase.kantine.etwas-vegetarisches",
-      "file": "tts/cc8bbbdbd346c0faf7c0d3fe0706bc89.mp3",
-      "key": "cc8bbbdbd346c0faf7c0d3fe0706bc89f26f73226ef1cc324a9e413deae5cd6f",
+      "file": "tts/f3b2cda9ca47f33a3b15f63dff81ff20.mp3",
+      "key": "f3b2cda9ca47f33a3b15f63dff81ff202f45ff25735cc4ee489520a8d18342a3",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Gibt es auch etwas Vegetarisches"
+      "text": "Gibt es auch etwas Vegetarisches?"
     },
     {
       "target": "vocab:phrase.kantine.gerne-freut-mich",
@@ -3410,19 +5035,19 @@
     },
     {
       "target": "vocab:phrase.kantine.mit-karte",
-      "file": "tts/e00e781360932770b527db5fbeadb16a.mp3",
-      "key": "e00e781360932770b527db5fbeadb16a2217720f8db89ed572aaadfaadd6f394",
+      "file": "tts/f89b9d441dfdc8fe17de66363398f17d.mp3",
+      "key": "f89b9d441dfdc8fe17de66363398f17d24eff3f6cb40f70ee04bc5eba35c07dd",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Kann ich mit Karte zahlen"
+      "text": "Kann ich mit Karte zahlen?"
     },
     {
       "target": "vocab:phrase.kantine.noch-frei",
-      "file": "tts/3b62f9a754bc544973f5b1f30615e26b.mp3",
-      "key": "3b62f9a754bc544973f5b1f30615e26bfe4aae80acb6fae8be65a868cae7dd1b",
+      "file": "tts/1959f961c41700e5dcb06042e3061d70.mp3",
+      "key": "1959f961c41700e5dcb06042e3061d708fb8d3938e11dbc538a20a6713a52db5",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Ist hier noch frei"
+      "text": "Ist hier noch frei?"
     },
     {
       "target": "vocab:phrase.kantine.nur-diese-produktion",
@@ -3466,59 +5091,59 @@
     },
     {
       "target": "vocab:phrase.kantine.was-gibt-es-heute",
-      "file": "tts/40a642329814ad3e9ba33b177e919578.mp3",
-      "key": "40a642329814ad3e9ba33b177e919578e79c876dd384fab6729496a467677abc",
+      "file": "tts/6d9a6496d8aaaa3e03f0053e81a89885.mp3",
+      "key": "6d9a6496d8aaaa3e03f0053e81a8988599f19bf34e1ad54d134c5424e5551796",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Was gibt es heute"
+      "text": "Was gibt es heute?"
     },
     {
       "target": "vocab:phrase.kantine.was-macht-das",
-      "file": "tts/ec30668ae3cf16ec80884da5664085db.mp3",
-      "key": "ec30668ae3cf16ec80884da5664085db7e6be31b6aefc9040f9b6e4cac837311",
+      "file": "tts/6db9750ca404360742f11eb4fbb6590f.mp3",
+      "key": "6db9750ca404360742f11eb4fbb6590fa1fe9a0cf25af1bc9e013628597f1bbc",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Was macht das"
+      "text": "Was macht das?"
     },
     {
       "target": "vocab:phrase.kantine.was-singst-du",
-      "file": "tts/c0b6db85d6111a20d238909d793f909d.mp3",
-      "key": "c0b6db85d6111a20d238909d793f909d84cebb078068c19244036c49f92ab174",
+      "file": "tts/7ee505141bc3069e4ade2028635186c5.mp3",
+      "key": "7ee505141bc3069e4ade2028635186c5a00d6e5689936065d5f77e7ef807b538",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Was singst du in dieser Produktion"
+      "text": "Was singst du in dieser Produktion?"
     },
     {
       "target": "vocab:phrase.kantine.wie-lange-ensemble",
-      "file": "tts/ade42eb80a113e44b21887c11aac3234.mp3",
-      "key": "ade42eb80a113e44b21887c11aac32340cc7fbfc0c29dbd38594366eb16ada66",
+      "file": "tts/90a32f6ce8612507ae47548f3a7b83be.mp3",
+      "key": "90a32f6ce8612507ae47548f3a7b83be217e00542e30296a863b28799c8346d6",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wie lange bist du schon im Ensemble"
+      "text": "Wie lange bist du schon im Ensemble?"
     },
     {
       "target": "vocab:phrase.kantine.wie-war-probe",
-      "file": "tts/10123a673787b4b978fe93dcea7d0cbc.mp3",
-      "key": "10123a673787b4b978fe93dcea7d0cbc26c4a5f9f6496bfbd0e7341793557bb6",
+      "file": "tts/69e4bd6cc7160b4b6818c791ee526833.mp3",
+      "key": "69e4bd6cc7160b4b6818c791ee526833c5d8d29e51fee271757b5f7cbe090ebb",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Wie war die Probe"
+      "text": "Wie war die Probe?"
     },
     {
       "target": "vocab:phrase.kantine.wo-besteck",
-      "file": "tts/c8cbdbc57892b978fb84121181cf4ba6.mp3",
-      "key": "c8cbdbc57892b978fb84121181cf4ba6003ae34a28b9447ef35ebe4fe2a6cbf3",
+      "file": "tts/16870953bb8b9233d3ac2483934cadaf.mp3",
+      "key": "16870953bb8b9233d3ac2483934cadaf8400c5526ef25d3d4f6d247e88531461",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wo finde ich das Besteck"
+      "text": "Wo finde ich das Besteck?"
     },
     {
       "target": "vocab:phrase.kantine.wollen-wir-uns-duzen",
-      "file": "tts/56c05ba04b742f0964db33df4c9f0767.mp3",
-      "key": "56c05ba04b742f0964db33df4c9f07676b6a9b0214ce450bbe796c7770d6c72c",
+      "file": "tts/9a8bd4cc3c165479977fd4c581a69d71.mp3",
+      "key": "9a8bd4cc3c165479977fd4c581a69d719d4f49f994ad5720911693ad1019b34d",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wollen wir uns duzen"
+      "text": "Wollen wir uns duzen?"
     },
     {
       "target": "vocab:phrase.kantine.zahle-bar",
@@ -3698,35 +5323,35 @@
     },
     {
       "target": "vocab:phrase.technik.wann-anprobe",
-      "file": "tts/62d99b97055e49453d02309fde93de7a.mp3",
-      "key": "62d99b97055e49453d02309fde93de7aba759aed61737691bdcb19e8792e7d1e",
+      "file": "tts/005e632901a9c01b8dbd586dc7e0bd31.mp3",
+      "key": "005e632901a9c01b8dbd586dc7e0bd31a6a3fabfdfc1f66cd3a9bd39ac2ec6ed",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wann ist meine Anprobe"
+      "text": "Wann ist meine Anprobe?"
     },
     {
       "target": "vocab:phrase.technik.wann-maske",
-      "file": "tts/2597dbcba069d7645dbeabfa282af42d.mp3",
-      "key": "2597dbcba069d7645dbeabfa282af42d0047ba43baa661a9101dff0ce2cd6a5f",
+      "file": "tts/7a6b89a4f677969a84e3b4f3f9e91977.mp3",
+      "key": "7a6b89a4f677969a84e3b4f3f9e9197784defd84abb74b12fc91f1cead70ff9a",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Wann muss ich in die Maske"
+      "text": "Wann muss ich in die Maske?"
     },
     {
       "target": "vocab:phrase.technik.wo-ablegen",
-      "file": "tts/bf13f6dc6dce801eb6907a5e7d0e4b5e.mp3",
-      "key": "bf13f6dc6dce801eb6907a5e7d0e4b5eca59db940c9e140e9d4c3f530a91174b",
+      "file": "tts/b0307a682f8540642f3bb4569750324a.mp3",
+      "key": "b0307a682f8540642f3bb4569750324a15caf351957ca7951a914989e6521e08",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Wo lege ich das nach der Szene ab"
+      "text": "Wo lege ich das nach der Szene ab?"
     },
     {
       "target": "vocab:phrase.technik.wo-requisitentisch",
-      "file": "tts/4e3a1d33084a5be0abecfe633decd167.mp3",
-      "key": "4e3a1d33084a5be0abecfe633decd1670a5c62615177d9a103bffc23f6cc5f0f",
+      "file": "tts/4f7758284d21d3be0ba494df9e2ab9a1.mp3",
+      "key": "4f7758284d21d3be0ba494df9e2ab9a1e0d5348695d936efb48e823885185abf",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wo ist der Requisitentisch"
+      "text": "Wo ist der Requisitentisch?"
     },
     {
       "target": "vocab:phrase.technik.zu-eng",
@@ -3770,11 +5395,11 @@
     },
     {
       "target": "vocab:phrase.vorsingen.auf-deutsch",
-      "file": "tts/54e1d9d8760671a8b10e333e4b92c071.mp3",
-      "key": "54e1d9d8760671a8b10e333e4b92c0717c7799852096c0f279a532fbe88f96de",
+      "file": "tts/0fe27df1fbea1b94c7ae52119b748ab7.mp3",
+      "key": "0fe27df1fbea1b94c7ae52119b748ab748dea9be3668d218b941b79ab2134b99",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Haben Sie auch etwas auf Deutsch"
+      "text": "Haben Sie auch etwas auf Deutsch?"
     },
     {
       "target": "vocab:phrase.vorsingen.beginne-mit",
@@ -3826,19 +5451,19 @@
     },
     {
       "target": "vocab:phrase.vorsingen.wann-bescheid",
-      "file": "tts/fbf61fdb5e4a7c7ac88d3356b69fbda4.mp3",
-      "key": "fbf61fdb5e4a7c7ac88d3356b69fbda44575be2431c9e904268fefe91120ce48",
+      "file": "tts/fad84d47474adc9e1a6085cafb09c08f.mp3",
+      "key": "fad84d47474adc9e1a6085cafb09c08fbc8039c732e1477f881610c77626b45e",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wann bekomme ich Bescheid"
+      "text": "Wann bekomme ich Bescheid?"
     },
     {
       "target": "vocab:phrase.vorsingen.was-noch",
-      "file": "tts/90373dbb2b9a81b1174b051bd6a070a8.mp3",
-      "key": "90373dbb2b9a81b1174b051bd6a070a80fb51c0517abee553edfc66195f95d49",
+      "file": "tts/6a2e486f4a3f4b2f4bcc952dcc1ffd4a.mp3",
+      "key": "6a2e486f4a3f4b2f4bcc952dcc1ffd4a2ddc018fccbbadecf3e809d14932676c",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Was haben Sie noch auf Ihrer Liste"
+      "text": "Was haben Sie noch auf Ihrer Liste?"
     },
     {
       "target": "vocab:phrase.vorsingen.wir-melden-uns",
@@ -3850,11 +5475,11 @@
     },
     {
       "target": "vocab:phrase.vorsingen.wo-einsingen",
-      "file": "tts/1153aadda3d42de69dcb006736736756.mp3",
-      "key": "1153aadda3d42de69dcb006736736756c830530751c199164ac3511ae66ec52c",
+      "file": "tts/d77ceca65f26e21e13caed30a8cac105.mp3",
+      "key": "d77ceca65f26e21e13caed30a8cac10598582c64c478e12ba868eaaed95da98d",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wo kann ich mich einsingen"
+      "text": "Wo kann ich mich einsingen?"
     },
     {
       "target": "vocab:phrase.vorstellung.abgang-zu-frueh",
@@ -3930,11 +5555,11 @@
     },
     {
       "target": "vocab:phrase.vorstellung.naechster-auftritt",
-      "file": "tts/d6cdd5fcad35978aa86621f9eae66f5d.mp3",
-      "key": "d6cdd5fcad35978aa86621f9eae66f5d68daeda9bf1679d10a446e7fc5ece745",
+      "file": "tts/4d786d2a5f246513f4a8a5ba22c16189.mp3",
+      "key": "4d786d2a5f246513f4a8a5ba22c16189ef45dae133bce2ca9eb7ae75e724111e",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wann ist mein nächster Auftritt"
+      "text": "Wann ist mein nächster Auftritt?"
     },
     {
       "target": "vocab:phrase.vorstellung.nicht-im-licht",
@@ -3978,35 +5603,35 @@
     },
     {
       "target": "vocab:phrase.vorstellung.schon-ausgerufen",
-      "file": "tts/011c8f3a539c2a7df7cefc85ac104ddc.mp3",
-      "key": "011c8f3a539c2a7df7cefc85ac104ddce0a0f43b12170300df867d123e36512e",
+      "file": "tts/aaaaaae2ee1dc640206702167ad2f7c2.mp3",
+      "key": "aaaaaae2ee1dc640206702167ad2f7c2c9d75658a5b2c938ab7ade2a8eba0293",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wurde ich schon ausgerufen"
+      "text": "Wurde ich schon ausgerufen?"
     },
     {
       "target": "vocab:phrase.vorstellung.toi-toi-toi",
-      "file": "tts/1f99c16b59dd5c1d949c9f4c17a2fa86.mp3",
-      "key": "1f99c16b59dd5c1d949c9f4c17a2fa8639f37f4075e060e4c0d20d9101e4356b",
+      "file": "tts/976779a443bd20484ecfda772e10f338.mp3",
+      "key": "976779a443bd20484ecfda772e10f33842a0b9cc2f72bd8036e02591e1f01eea",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Toi, toi, toi"
+      "text": "Toitoitoi!"
     },
     {
       "target": "vocab:phrase.vorstellung.wann-verbeuge-ich-mich",
-      "file": "tts/d9276ea4629009788257efcb2638e5ab.mp3",
-      "key": "d9276ea4629009788257efcb2638e5ab8ec855952b532fe73f7143ba01f7916b",
+      "file": "tts/b8b4dbdb354ad9676cfe2dcf6479813f.mp3",
+      "key": "b8b4dbdb354ad9676cfe2dcf6479813f1f22c0397be3e00552630390234f7036",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wann verbeuge ich mich"
+      "text": "Wann verbeuge ich mich?"
     },
     {
       "target": "vocab:phrase.vorstellung.wie-viele-vorhaenge",
-      "file": "tts/6f8098901580441f51099959d926f097.mp3",
-      "key": "6f8098901580441f51099959d926f097554d3cd347ec310f58db7566ab008e16",
+      "file": "tts/53887e4284d26898f40cc3c9574b448e.mp3",
+      "key": "53887e4284d26898f40cc3c9574b448effe94407f1ea419edba9a9a758ac4609",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wie viele Vorhänge machen wir"
+      "text": "Wie viele Vorhänge machen wir?"
     },
     {
       "target": "vocab:phrase.vorstellung.wir-beginnen",
@@ -4242,11 +5867,11 @@
     },
     {
       "target": "vocab:phrase.wagner.notausgang",
-      "file": "tts/2568a2a6461b201cb31e24b539302aff.mp3",
-      "key": "2568a2a6461b201cb31e24b539302aff4d15432d19ee6c440b55f62a88122e3d",
+      "file": "tts/52a3098eba342ad9edffb7f07fa2203c.mp3",
+      "key": "52a3098eba342ad9edffb7f07fa2203cae811555dfe522a1b4f5f2469bfe5a63",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wo ist der Notausgang"
+      "text": "Wo ist der Notausgang?"
     },
     {
       "target": "vocab:phrase.wagner.pause-stunde",
@@ -4338,19 +5963,19 @@
     },
     {
       "target": "vocab:phrase.wagner.welches-fach",
-      "file": "tts/0e4378851e5f99324f9b0a50afdc0ae5.mp3",
-      "key": "0e4378851e5f99324f9b0a50afdc0ae51dcc4ed845164fb031889143a48dd966",
+      "file": "tts/f8e2271b7b0420c9ef1c2fb89c51ef07.mp3",
+      "key": "f8e2271b7b0420c9ef1c2fb89c51ef07497fa23e2d29743611dceab557dadcf3",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Welches Fach singen Sie"
+      "text": "Welches Fach singen Sie?"
     },
     {
       "target": "vocab:phrase.wagner.wer-springt-ein",
-      "file": "tts/55ee9dff024e4523160551e14f3000dc.mp3",
-      "key": "55ee9dff024e4523160551e14f3000dc2d7a703316d6b32c9aa68a48e6c549f3",
+      "file": "tts/e3fa6ea4a09e1cd2b3eea42d5b05f775.mp3",
+      "key": "e3fa6ea4a09e1cd2b3eea42d5b05f775927fb272024e28991c9b1cdeea60a5a3",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Wer springt heute ein"
+      "text": "Wer springt heute ein?"
     },
     {
       "target": "vocab:phrase.wagner.zart",
@@ -4370,27 +5995,27 @@
     },
     {
       "target": "vocab:phrase.wagner.zweiter-zyklus",
-      "file": "tts/adb1a5b64be8a7b82966a5851d6bb0e7.mp3",
-      "key": "adb1a5b64be8a7b82966a5851d6bb0e793fd7b41538fc90b8084ea6b65ad8a59",
+      "file": "tts/627a2f413993f1d2751e5fdbe555ba9a.mp3",
+      "key": "627a2f413993f1d2751e5fdbe555ba9aecf621878fa9ab7ce2d4afab6d22c848",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Wann beginnt der zweite Zyklus"
+      "text": "Wann beginnt der zweite Zyklus?"
     },
     {
       "target": "vocab:phrase.wann-probe-morgen",
-      "file": "tts/c97894c01923d75c761a318a283a1352.mp3",
-      "key": "c97894c01923d75c761a318a283a13523bc171a871b4a5818aefc7cc47a60e9c",
+      "file": "tts/736d184be9cdaf943652cc130f6c7ac3.mp3",
+      "key": "736d184be9cdaf943652cc130f6c7ac3677248674d5172fa5c7b0ea39b461076",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wann fängt die Probe morgen an"
+      "text": "Wann fängt die Probe morgen an?"
     },
     {
       "target": "vocab:phrase.was-will-die-figur",
-      "file": "tts/a00cc1da2d5a8d6de3ea27b6b9752c16.mp3",
-      "key": "a00cc1da2d5a8d6de3ea27b6b9752c16e8552628111ae74240c61c72b0190912",
+      "file": "tts/901dff283121a7c0aa81359905441ec3.mp3",
+      "key": "901dff283121a7c0aa81359905441ec3cbd6243f4db41afcb08eeebf565b2567",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Was will die Figur hier"
+      "text": "Was will die Figur hier?"
     },
     {
       "target": "vocab:phrase.wegen-probe-anrufen",
@@ -4410,43 +6035,43 @@
     },
     {
       "target": "vocab:phrase.welche-seite",
-      "file": "tts/b2804ab676bce59b2ebc6c60d5cf085f.mp3",
-      "key": "b2804ab676bce59b2ebc6c60d5cf085fe03feb5a8e3c32e0d50e10b641a3d543",
+      "file": "tts/ba66c8641aa316211ec847c8583a3474.mp3",
+      "key": "ba66c8641aa316211ec847c8583a3474b78ddf452a20e0f6f82810c82f8c81a4",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Auf welcher Seite"
+      "text": "Auf welcher Seite?"
     },
     {
       "target": "vocab:phrase.wiederholen",
-      "file": "tts/1dfc8601acbd31382f757974c152f37b.mp3",
-      "key": "1dfc8601acbd31382f757974c152f37be9c6300ddf16a4549270b195b74c786b",
+      "file": "tts/acefd115c159fa8d417c4394bb191721.mp3",
+      "key": "acefd115c159fa8d417c4394bb191721294797a1a500710f4245d90c672ebe6f",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Könnten Sie das bitte wiederholen"
+      "text": "Könnten Sie das bitte wiederholen?"
     },
     {
       "target": "vocab:phrase.wo-garderobe",
-      "file": "tts/7b2670f325858ba57fdd2c88a6908041.mp3",
-      "key": "7b2670f325858ba57fdd2c88a6908041ccd21b2c9a158adae6676ab7536f6e52",
+      "file": "tts/94b5e185bf0fd4c3804140b95bd87588.mp3",
+      "key": "94b5e185bf0fd4c3804140b95bd875889d98106cd7f410af9376618af07e12e3",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Wo ist meine Garderobe"
+      "text": "Wo ist meine Garderobe?"
     },
     {
       "target": "vocab:phrase.wo-ist-das-kbb",
-      "file": "tts/66c009d1f5e318d9a35545621db14459.mp3",
-      "key": "66c009d1f5e318d9a35545621db1445988b2d8d41cfbd5b71f8954a11c61c7fb",
+      "file": "tts/f2160992235a34856523e9366733c62b.mp3",
+      "key": "f2160992235a34856523e9366733c62b690e3eb50dd4b1c1b4d9598642292048",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Wo ist das KBB"
+      "text": "Wo ist das KBB?"
     },
     {
       "target": "vocab:phrase.wo-probebuehne",
-      "file": "tts/189fe2f5c28b2ce7604fb95fe975943b.mp3",
-      "key": "189fe2f5c28b2ce7604fb95fe975943bda7db34ab627c52356dace9d323bd375",
+      "file": "tts/35b91df6677cad8a00d1328ea2dea875.mp3",
+      "key": "35b91df6677cad8a00d1328ea2dea87564cd07a4f1d1630f346c0f9eaf2dcaf6",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
-      "text": "Wo finde ich die Probebühne"
+      "text": "Wo finde ich die Probebühne?"
     },
     {
       "target": "vocab:phrase.zum-publikum",
@@ -4474,11 +6099,11 @@
     },
     {
       "target": "vocab:phrase.zurueckrufen",
-      "file": "tts/c397addd84a61582507a59182c3c737b.mp3",
-      "key": "c397addd84a61582507a59182c3c737bdcc595e8086eb342d740352444fe04f0",
+      "file": "tts/536be1283a83d92e978fbff7166f5042.mp3",
+      "key": "536be1283a83d92e978fbff7166f50427a2befa8ee98247cfcde419178a98aae",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
-      "text": "Könnten Sie mich bitte zurückrufen"
+      "text": "Könnten Sie mich bitte zurückrufen?"
     },
     {
       "target": "vocab:phrase.zwei-vor-12",
@@ -5993,6 +7618,14 @@
       "text": "der Brief"
     },
     {
+      "target": "vocab:vocab.technik.buch",
+      "file": "tts/0fb18cc9dc3d3d53fbe314d4f72883a7.mp3",
+      "key": "0fb18cc9dc3d3d53fbe314d4f72883a7dad96472f7fad8e2c7b49f46be4e797c",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "das Buch"
+    },
+    {
       "target": "vocab:vocab.technik.degen",
       "file": "tts/921a353533f68fce27815d47d383bd8f.mp3",
       "key": "921a353533f68fce27815d47d383bd8fd1ce1fd2ec6d4bc340e7b0c37fb70425",
@@ -6017,12 +7650,36 @@
       "text": "der Fächer"
     },
     {
+      "target": "vocab:vocab.technik.flasche",
+      "file": "tts/c426d2346fde740265cd712e247c75ae.mp3",
+      "key": "c426d2346fde740265cd712e247c75aef8bef509c3c4ca75ee90858ba10de98e",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "die Flasche"
+    },
+    {
       "target": "vocab:vocab.technik.gewandmeister",
       "file": "tts/de9cb47c3506ee5741fd7987b889e2e9.mp3",
       "key": "de9cb47c3506ee5741fd7987b889e2e94a8241660168f94acf80bee7b553ecf5",
       "voice": "de-DE-Neural2-H",
       "languageCode": "de-DE",
       "text": "der Gewandmeister"
+    },
+    {
+      "target": "vocab:vocab.technik.haarnetz",
+      "file": "tts/cada12468e57f6316bb0159acd701084.mp3",
+      "key": "cada12468e57f6316bb0159acd70108450a13318e26f49c0739054e1381e8aba",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "das Haarnetz"
+    },
+    {
+      "target": "vocab:vocab.technik.handschuh",
+      "file": "tts/89171bd8fea56730ec7863c2efcdc7b3.mp3",
+      "key": "89171bd8fea56730ec7863c2efcdc7b351e0a5926b608eb197787c4b1ce57181",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "der Handschuh"
     },
     {
       "target": "vocab:vocab.technik.hinter-der-buehne",
@@ -6033,12 +7690,36 @@
       "text": "hinter der Bühne"
     },
     {
+      "target": "vocab:vocab.technik.hose",
+      "file": "tts/00cc048cf62ddd8759389501493bfbad.mp3",
+      "key": "00cc048cf62ddd8759389501493bfbad39ea21213c74faa654adc2cf7e63814a",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "die Hose"
+    },
+    {
+      "target": "vocab:vocab.technik.hut",
+      "file": "tts/399234207614182a10ea4d7c42371543.mp3",
+      "key": "399234207614182a10ea4d7c423715431ea8679660d5bdc2728b6a81cf813c53",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "der Hut"
+    },
+    {
       "target": "vocab:vocab.technik.kerze",
       "file": "tts/8396122ef5abf78960192b8e9fcb7798.mp3",
       "key": "8396122ef5abf78960192b8e9fcb77984a40971e4bc3980b112f1cbfe9f48efd",
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
       "text": "die Kerze"
+    },
+    {
+      "target": "vocab:vocab.technik.kleid",
+      "file": "tts/6ad395513bdb19dbf09ac5afe1cf0a23.mp3",
+      "key": "6ad395513bdb19dbf09ac5afe1cf0a2315ead0240dc65049dc2c8f01a9d21428",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "das Kleid"
     },
     {
       "target": "vocab:vocab.technik.korsett",
@@ -6063,6 +7744,30 @@
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
       "text": "der Kostümbildner"
+    },
+    {
+      "target": "vocab:vocab.technik.krone",
+      "file": "tts/e448b2a1d4e26ea4af9d4b9645b74310.mp3",
+      "key": "e448b2a1d4e26ea4af9d4b9645b74310400038aa2a8d1f9e5d77712a0cbf554f",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "die Krone"
+    },
+    {
+      "target": "vocab:vocab.technik.lippenstift",
+      "file": "tts/d9dce34feaf7a71820b05204d784fb54.mp3",
+      "key": "d9dce34feaf7a71820b05204d784fb5428794d5c414ace2b6215553691766c4e",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "der Lippenstift"
+    },
+    {
+      "target": "vocab:vocab.technik.mantel",
+      "file": "tts/a84d0cb04fe531e64eaa4d2f1d6b18b8.mp3",
+      "key": "a84d0cb04fe531e64eaa4d2f1d6b18b8e0b7cc95dfa6f01b6861cdf5fd2a104c",
+      "voice": "de-DE-Neural2-H",
+      "languageCode": "de-DE",
+      "text": "der Mantel"
     },
     {
       "target": "vocab:vocab.technik.maskenbildner",
@@ -6151,6 +7856,14 @@
       "voice": "de-DE-Neural2-G",
       "languageCode": "de-DE",
       "text": "die Schneiderei"
+    },
+    {
+      "target": "vocab:vocab.technik.spiegel",
+      "file": "tts/d4c92ddaf65800b72349a781d120214c.mp3",
+      "key": "d4c92ddaf65800b72349a781d120214c851299ff5d4645484259eee37884735a",
+      "voice": "de-DE-Neural2-G",
+      "languageCode": "de-DE",
+      "text": "der Spiegel"
     },
     {
       "target": "vocab:vocab.technik.tablett",
