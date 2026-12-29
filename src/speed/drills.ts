@@ -8,6 +8,7 @@ import type { ContentBundle, VocabItem } from '../content/schema'
 import { createAudioPlayer, createPracticeSpeech, type PlayAudio } from '../learn/first-exposure'
 import type { LearnerRepository } from '../learner/repository'
 import { keepInAudioCache } from '../offline/audio-packs'
+import { CALL_PREFIX } from '../minigames/requisiten-jagd/props'
 import { LISTENING_DRILL_ANSWERS } from '../today/goals'
 import { createBackstageNoise, DEFAULT_NOISE_LEVEL, type BackstageNoise, type NoiseLevel } from './backstage-noise'
 import { loadExcerpt, renderFindThePlaceDrill, type LoadedExcerpt } from './find-the-place'
@@ -70,11 +71,12 @@ function shuffle<T>(values: readonly T[], random: () => number): T[] {
 
 /**
  * The phrases a listening drill can play: the bundle's vocab phrases and its spoken lines
- * (e.g. the Inspizient's calls), each as a phrase with its own audio clip.
+ * (e.g. the Inspizient's calls), each as a phrase with its own audio clip. Requisiten-Jagd's
+ * calls are left out: they are all the same question about a different noun.
  */
 export function listeningPool({ vocab = [], lines = [] }: Partial<DrillContent>): VocabItem[] {
   const phrases = vocab.filter((v) => v.partOfSpeech === 'phrase')
-  const spoken = lines.map(
+  const spoken = lines.filter((line) => !line.id.startsWith(CALL_PREFIX)).map(
     (line): VocabItem => ({ id: line.id, de: line.de, en: [line.en], partOfSpeech: 'phrase', audioId: line.audioId }),
   )
   return [...phrases, ...spoken]
