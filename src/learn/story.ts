@@ -5,6 +5,7 @@
  * compared with the model answers and graded by the learner. There is no automatic grammar
  * feedback (decided in #3).
  */
+import { paragraphSentences, storySentenceAudioId } from '../content/scenes'
 import { MODEL_ANSWERS, type Story, type StoryQuestion, type VocabItem } from '../content/schema'
 import { SELF_GRADES, type PlayPrompt, type SelfGrade } from './conversation'
 import { ordinalMatcher } from './ordinal'
@@ -65,7 +66,7 @@ export interface StoryLessonOptions {
   stories: readonly Story[]
   /** English for a tapped word, or `undefined` if there is none. */
   gloss: (story: Story, word: string) => string | undefined
-  /** Plays a story's audio (or speaks its text); without it there is no Listen button. */
+  /** Plays a story's audio (or speaks its text); without it there are no play buttons. */
   playStory?: PlayPrompt
   /** Called once per question, when it is answered (short) or self-graded (open). */
   onAnswer?: (answer: StoryAnswer) => void
@@ -107,7 +108,7 @@ let nextFieldId = 0
  * Renders a story lesson into `container`. Each story shows its title and text, with every
  * word a button: tapping one shows its English in the gloss line below (announced to screen
  * readers). Only one word is in the tab order; the arrow keys, Home and End move between
- * words. The questions follow one at a time under the text, which stays on screen:
+ * words. With audio, a small button before each sentence plays that sentence alone. The questions follow one at a time under the text, which stays on screen:
  *
  * - **Short:** a typed answer graded by the shared rules; once answered (or revealed with
  *   "I don't know"), Continue moves on.
@@ -141,48 +142,55 @@ export function renderStoryLesson(container: HTMLElement, opts: StoryLessonOptio
     const words: HTMLButtonElement[] = []
     const gloss = el('p', 'story-gloss', GLOSS_HINT)
     gloss.setAttribute('role', 'status')
+    let sentenceCount = 0
     for (const paragraph of story.paragraphs) {
       const p = el('p')
-      const tokens = storyTokens(paragraph)
-      // Punctuation touching a word (an opening „ before it, a , . ! or “ after it) goes in one
-      // no-wrap unit with the word's button, so a line never breaks between them.
-      let opening = ''
-      for (let i = 0; i < tokens.length; i++) {
-        const token = tokens[i]
-        if (!token.word) {
-          opening = /\S*$/.exec(token.text)![0]
-          p.append(token.text.slice(0, token.text.length - opening.length))
-          continue
-        }
-        const next = tokens[i + 1]
-        const closing = next && !next.word ? /^\S*/.exec(next.text)![0] : ''
-        if (next && closing) tokens[i + 1] = { text: next.text.slice(closing.length), word: false }
-        const w = button('story-word', token.text)
-        w.tabIndex = words.length === 0 ? 0 : -1
-        w.addEventListener('click', () => {
-          for (const other of words) {
-            other.removeAttribute('aria-current')
-            other.tabIndex = -1
+      for (const [i, sentence] of paragraphSentences(paragraph).entries()) {
+        if (i > 0) p.append(' ')
+        // The button stays with the first word: a no-break space joins them.
+        if (opts.playStory) p.append(sentenceButton(sentence, sentenceCount), '\u00a0')
+        sentenceCount++
+        const tokens = storyTokens(sentence)
+        // Punctuation touching a word (an opening „ before it, a , . ! or “ after it) goes in one
+        // no-wrap unit with the word's button, so a line never breaks between them.
+        let opening = ''
+        for (let i = 0; i < tokens.length; i++) {
+          const token = tokens[i]
+          if (!token.word) {
+            opening = /\S*$/.exec(token.text)![0]
+            p.append(token.text.slice(0, token.text.length - opening.length))
+            continue
           }
-          w.setAttribute('aria-current', 'true')
-          w.tabIndex = 0
-          const english = opts.gloss(story, token.text)
-          const de = el('strong', undefined, token.text)
-          de.lang = 'de'
-          gloss.replaceChildren(de, english === undefined ? `: ${NO_GLOSS}` : `: ${english}`)
-          gloss.dataset.word = token.text
-        })
-        words.push(w)
-        if (opening || closing) {
-          const unit = el('span', 'story-unit')
-          unit.append(opening, w, closing)
-          p.append(unit)
-        } else {
-          p.append(w)
+          const next = tokens[i + 1]
+          const closing = next && !next.word ? /^\S*/.exec(next.text)![0] : ''
+          if (next && closing) tokens[i + 1] = { text: next.text.slice(closing.length), word: false }
+          const w = button('story-word', token.text)
+          w.tabIndex = words.length === 0 ? 0 : -1
+          w.addEventListener('click', () => {
+            for (const other of words) {
+              other.removeAttribute('aria-current')
+              other.tabIndex = -1
+            }
+            w.setAttribute('aria-current', 'true')
+            w.tabIndex = 0
+            const english = opts.gloss(story, token.text)
+            const de = el('strong', undefined, token.text)
+            de.lang = 'de'
+            gloss.replaceChildren(de, english === undefined ? `: ${NO_GLOSS}` : `: ${english}`)
+            gloss.dataset.word = token.text
+          })
+          words.push(w)
+          if (opening || closing) {
+            const unit = el('span', 'story-unit')
+            unit.append(opening, w, closing)
+            p.append(unit)
+          } else {
+            p.append(w)
+          }
+          opening = ''
         }
-        opening = ''
+        if (opening) p.append(opening)
       }
-      if (opening) p.append(opening)
       text.append(p)
     }
     // Roving focus: one word in the tab order, arrow keys move between them.
@@ -218,6 +226,18 @@ export function renderStoryLesson(container: HTMLElement, opts: StoryLessonOptio
     title.focus()
 
     ask(0)
+
+    /** Plays one sentence on its own (#241), stopping whatever was playing. */
+    function sentenceButton(sentence: string, index: number): HTMLButtonElement {
+      const b = button('story-play', '▶')
+      b.lang = 'en'
+      b.setAttribute('aria-label', `Play sentence ${index + 1}`)
+      b.addEventListener('click', () => {
+        opts.playStory?.stop?.()
+        void opts.playStory?.({ audioId: storySentenceAudioId(story.id, index), text: sentence }).catch(() => undefined)
+      })
+      return b
+    }
 
     function ask(index: number) {
       const question = story.questions[index]

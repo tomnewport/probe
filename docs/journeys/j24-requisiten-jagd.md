@@ -1,10 +1,10 @@
-# J23: Popping the called prop (bonus round)
+# J24: Popping the called prop (bonus round)
 
 **Learner:** a singer about to start staging rehearsals, on a phone, who wants the names of the things they will be handed.
 
 **Promise being tested:** the Inspizientin calls for a prop, the learner pops that one and no other, and every prop that was called comes back in their reviews with its article.
 
-**Test:** [`e2e/j23-requisiten-jagd.spec.ts`](../../e2e/j23-requisiten-jagd.spec.ts). Runs at 390×844 and 1280×800. It reads the call on screen and `content/bundle.json`, so it doesn't depend on which props are called.
+**Test:** [`e2e/j24-requisiten-jagd.spec.ts`](../../e2e/j24-requisiten-jagd.spec.ts). Runs at 390×844 and 1280×800. It reads the call on screen and `content/bundle.json`, so it doesn't depend on which props are called.
 
 ## Steps
 

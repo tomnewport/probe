@@ -33,6 +33,36 @@ export const sceneLineAudioId = (ownerId: string, index: number) => `tts.${owner
  */
 export const modelAnswerAudioId = (conversationId: string, index: number) => `tts.${conversationId}.answer.${index + 1}`
 
+/** What follows an ordinal such as `3.`: a word in lower case, a month, or a noun counted in the theatre. */
+const AFTER_ORDINAL =
+  /^(?:\p{Ll}|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Akt|Szene|Bild|Takt|Reihe|Stock)/u
+const ABBREVIATION = /(?:^|[^\p{L}])(?:z|z\.\s?B|d|d\.\s?h|u|u\.\s?a|Dr|Nr|Str|ca|bzw)$/u
+
+/**
+ * A story paragraph's sentences, in order. A sentence ends at `.`, `!`, `?` or `…` (and any closing
+ * quotation mark) before a space, but not after an ordinal or an abbreviation (`am 3. Mai`, `z. B.`).
+ */
+export function paragraphSentences(paragraph: string): string[] {
+  const sentences: string[] = []
+  let start = 0
+  for (const match of paragraph.matchAll(/[.!?…]+[“”"»«)]*\s+/gu)) {
+    const before = paragraph.slice(start, match.index)
+    const after = paragraph.slice(match.index + match[0].length)
+    if (/^\.\s/.test(match[0]) && ((/\d$/.test(before) && AFTER_ORDINAL.test(after)) || ABBREVIATION.test(before))) continue
+    sentences.push(paragraph.slice(start, match.index + match[0].length).trim())
+    start = match.index + match[0].length
+  }
+  const rest = paragraph.slice(start).trim()
+  if (rest) sentences.push(rest)
+  return sentences
+}
+
+/** Every sentence of a story, in order. */
+export const storySentences = (story: { paragraphs: readonly string[] }): string[] => story.paragraphs.flatMap(paragraphSentences)
+
+/** The audio id of a story sentence's generated clip: `tts.<story id>.sentence.<sentence number from 1>`. */
+export const storySentenceAudioId = (storyId: string, index: number) => `tts.${storyId}.sentence.${index + 1}`
+
 /** Returns a copy of `scene` with each line passed through `map`. */
 export const mapSceneLines = (scene: Scene, map: (line: Scene['lines'][number], index: number) => Scene['lines'][number]): Scene => ({
   ...scene,

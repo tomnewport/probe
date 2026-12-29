@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import { loadContentFile } from './validate'
 import type { Lesson, VocabItem } from './schema'
-import { prefixPairs, reachableNodes } from './track-helpers'
+import { finalPunctuationProblems, prefixPairs, reachableNodes } from './track-helpers'
 import { gradeTypedAnswer } from '../learn/grading'
 
 // The Probe track (#62): rehearsal stages, conductor and director instructions, and score references.
@@ -80,12 +80,11 @@ describe('Probe track', () => {
     }
   })
 
-  it('leaves final punctuation off phrases and marks phrases, and only phrases, with a phrase. id', () => {
+  it('ends only questions with punctuation and marks phrases, and only phrases, with a phrase. id', () => {
     for (const v of vocabItems) {
       expect(v.partOfSpeech === 'phrase', v.id).toBe(v.id.startsWith('phrase.'))
       if (v.partOfSpeech !== 'phrase') continue
-      expect(v.de, v.id).not.toMatch(/[.!?]$/)
-      for (const en of v.en) expect(en, v.id).not.toMatch(/[.!?]$/)
+      expect(finalPunctuationProblems(v), v.id).toEqual([])
     }
   })
 

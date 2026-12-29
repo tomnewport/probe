@@ -13,8 +13,8 @@ const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
 const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).replace(/<script[\s\S]*?<\/script>/g, '')
 const bundle = JSON.parse(readFileSync(resolve(__dirname, '../../content/bundle.json'), 'utf8')) as ContentBundle
 
-// Noon on 1 Dec 2026.
-const NOW = new Date(2026, 11, 1, 12).getTime()
+// Noon on 2 Dec 2026.
+const NOW = new Date(2026, 11, 2, 12).getTime()
 const DAY = 24 * 3600 * 1000
 
 class MemoryRepo implements TodayRepository {

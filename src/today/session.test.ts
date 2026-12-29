@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   emptyLog,
+  isGameDay,
   logSessionStep,
   parseLog,
   planSession,
@@ -119,5 +120,42 @@ describe('planSession', () => {
   it('sizes a day to pairs of lessons and drills', () => {
     expect([15, 30, 45, 60].map((m) => sessionSplit(m).lessons)).toEqual([2, 4, 6, 8])
     expect(sessionSplit(5)).toEqual({ lessons: 1, drills: 1 })
+  })
+
+  describe('game days (#226)', () => {
+    const TODAY = NOON + DAY
+    const day = (over: Partial<SessionInputs> = {}): Partial<SessionInputs> => ({ now: TODAY, log: emptyLog(TODAY), ...over })
+    const game = games[Math.floor(dayNumber(TODAY) / 2) % games.length].title
+    const other = games.find((g) => g.title !== game)!.title
+
+    it('puts one game in the first Speed slot, within the same day’s size', () => {
+      expect(isGameDay(dayNumber(NOON))).toBe(false)
+      expect(isGameDay(dayNumber(TODAY))).toBe(true)
+      expect(kinds(day(), 4)).toEqual(['lesson:One', `game:${game}`, 'lesson:Two', 'speed:Listening drill'])
+      expect(kinds(day({ reviewsDue: 2 }), 3)).toEqual(['reviews:Reviews', 'lesson:One', `game:${game}`])
+      expect(planSession(inputs(day())).target).toBe(planSession(inputs()).target)
+    })
+
+    it('credits a finished round once, and leaves the step until then', () => {
+      const lesson = { lessonsToday: 1, lessonQueue: queue.slice(1) }
+      expect(planSession(inputs(day(lesson)))).toMatchObject({ done: 1, steps: [{ kind: 'game' }, {}, {}] })
+      const after = planSession(inputs(day({ ...lesson, log: { ...emptyLog(TODAY), bonus: 1 } })))
+      expect(after).toMatchObject({ done: 2, steps: [{ kind: 'lesson', title: 'Two' }, { kind: 'speed' }, {}] })
+      expect(planSession(inputs(day({ ...lesson, log: { ...emptyLog(TODAY), bonus: 3 } }))).done).toBe(2)
+    })
+
+    it('still offers a different game as the bonus', () => {
+      const log = { ...emptyLog(TODAY), speed: 3, bonus: 1, video: 1 }
+      expect(planSession(inputs(day({ lessonsToday: 4, log }))).reached).toBe(true)
+      expect(kinds(day({ lessonsToday: 4, log }), 1)).toEqual([`bonus:${other}`])
+      expect(kinds(day({ lessonsToday: 4, log: { ...log, bonus: 2 } }), 1)).toEqual(['lesson:One'])
+    })
+
+    it('uses the usual drill when there is no game, and rotates through every game', () => {
+      expect(kinds(day({ games: [] }), 2)).toEqual(['lesson:One', 'speed:Listening drill'])
+      const three = [...games, { id: 'c', title: 'C' }]
+      const played = [1, 3, 5].map((n) => planSession(inputs({ now: NOON + n * DAY, log: emptyLog(NOON + n * DAY), games: three })).steps[1].title)
+      expect(new Set(played).size).toBe(3)
+    })
   })
 })

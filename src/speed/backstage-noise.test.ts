@@ -9,6 +9,9 @@ function fakeContext() {
     setTargetAtTime(v: number) {
       this.value = v
     },
+    setValueAtTime(v: number) {
+      this.value = v
+    },
   })
   const node = (kind: string, extra: object = {}) => ({
     kind,
@@ -36,7 +39,7 @@ function fakeContext() {
       gains.push(g)
       return g
     },
-    createOscillator: () => node('osc', { frequency: param(), start: () => started++ }),
+    createOscillator: () => node('osc', { frequency: param(), start: () => started++, stop: () => {} }),
     resume: async () => {
       ctx.state = 'running'
     },
@@ -74,8 +77,8 @@ describe('backstage noise', () => {
     await Promise.resolve()
     expect(created).toBe(1)
     expect(fake.ctx.state).toBe('running')
-    // Two looping noise sources and two slow LFOs.
-    expect(fake.started()).toBe(4)
+    // Two looping noise sources and two slow LFOs; five tuning notes, each with an LFO; one scale.
+    expect(fake.started()).toBe(4 + 10 + 1)
     expect(fake.log).toContain('gain->destination')
     const master = fake.gains[0]
     expect(master.gain.value).toBe(noiseGain('light'))
@@ -118,6 +121,37 @@ describe('backstage noise', () => {
       const rms = Math.sqrt(b.reduce((s, x) => s + x * x, 0) / b.length)
       expect(rms).toBeCloseTo(0.2, 2)
     }
+  })
+
+  it('talks in German behind the calls, one clip after another, leaving out a clip that fails (#252)', async () => {
+    const fake = fakeContext()
+    const sources: { buffer: unknown; onended?: () => void; start: () => void }[] = []
+    const ctx = {
+      ...fake.ctx,
+      createBufferSource: () => {
+        const s = fake.ctx.createBufferSource() as unknown as (typeof sources)[number]
+        sources.push(s)
+        return s
+      },
+      decodeAudioData: async (bytes: ArrayBuffer) => `clip ${bytes.byteLength}`,
+    }
+    const noise = createBackstageNoise({
+      createContext: () => ctx as unknown as NoiseContext,
+      voices: ['1', '2', 'missing', '4'],
+      load: async (url) => {
+        if (url === 'missing') throw new Error('404')
+        return new ArrayBuffer(Number(url))
+      },
+    })
+    noise.play()
+    await new Promise((r) => setTimeout(r))
+    const talk = sources.slice(2)
+    expect(talk.map((s) => s.buffer)).toEqual(['clip 1', 'clip 2', 'clip 4'])
+    talk[0].onended!()
+    expect(sources).toHaveLength(6)
+    noise.stop()
+    talk[1].onended!()
+    expect(sources).toHaveLength(6)
   })
 
   it('does nothing where Web Audio isn’t available', () => {

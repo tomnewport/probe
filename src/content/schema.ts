@@ -82,6 +82,11 @@ export const VocabItem = z
   .strictObject({
     id: Id,
     de: Text,
+    /**
+     * What a voice should say when reading `de` as written sounds wrong, e.g. `Toitoitoi!` for
+     * `Toi, toi, toi`, whose commas would be read as pauses. Never shown.
+     */
+    spoken: Text.optional(),
     /** Accepted English meanings; the first is the one shown. */
     en: Texts,
     /** Reviewed phrase answers, used for grading while `de` and `en[0]` stay primary. */

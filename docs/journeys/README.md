@@ -33,4 +33,6 @@ Run them with `npm run e2e` (builds, serves `dist/` with `vite preview` and runs
 | [J20](j20-word-information.md) | Learning a theatre term with an explanation and reopening it in offline reviews | Spec and test |
 | [J21](j21-inspizient-calls.md) | Catching my call: Ines's tannoy calls over backstage noise at a chosen level, tapping only for my own name or group, with mistakes explained | Spec and test |
 | [J22](j22-evening-star.md) | Playing the Evening Star score offline and reading its dynamics | Spec and test |
-| [J23](j23-requisiten-jagd.md) | Bonus round: popping only the prop the Inspizientin calls for, with every called prop joining reviews with its article | Spec and test |
+| [J23](j23-takt-schlange.md) | Bonus round: Takt-Schlange counts through Wagner-sized bar numbers, past the ones that sound alike | Spec and test |
+| [J24](j24-requisiten-jagd.md) | Bonus round: popping only the prop the Inspizientin calls for, with every called prop joining reviews with its article | Spec and test |
+| [J25](j25-marking-memory.md) | Bonus round: Markierungs-Memory pairs engraved score markings with spoken instructions, at the learner's own pace or against the clock | Spec and test |

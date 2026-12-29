@@ -1,8 +1,10 @@
 /**
- * Backstage noise for the Inspizient call drill (#37): a bed of murmur and rumble made with
- * Web Audio, played under Ines's calls at a level the learner chooses. It is separate from
+ * Backstage noise for the Inspizient call drill (#37): colleagues talking over one
+ * another in German, an orchestra warming up, murmur and rumble (#252), played under Ines's calls at a level the learner chooses. It is separate from
  * the calls themselves (clips or speech synthesis), so the clean voice is never altered and
- * the level can change mid-call. Nothing is downloaded: the noise is generated on the device.
+ * the level can change mid-call. The talk is a few of the course's own conversation clips, muffled;
+ * the rest is generated on the device. A clip that can't be loaded is left out, and with none the
+ * murmur stands in for the talk.
  */
 
 export type NoiseLevel = 'off' | 'light' | 'busy' | 'loud'
@@ -43,6 +45,7 @@ export type NoiseContext = Pick<
   | 'resume'
   | 'suspend'
   | 'close'
+  | 'decodeAudioData'
 >
 
 export interface BackstageNoise {
@@ -61,6 +64,10 @@ export interface BackstageNoiseOptions {
   level?: NoiseLevel
   /** Creates the audio context; null when Web Audio isn't available. Defaults to the browser's. */
   createContext?: () => NoiseContext | null
+  /** URLs of German speech clips to talk in the background. Default: none, so murmur only. */
+  voices?: readonly string[]
+  /** Loads a clip's bytes. Defaults to `fetch`. */
+  load?: (url: string) => Promise<ArrayBuffer>
   /** Random source for the noise samples, injectable for tests. */
   random?: () => number
 }
@@ -74,6 +81,23 @@ function browserContext(): NoiseContext | null {
   } catch {
     return null
   }
+}
+
+/** Conversations going on at once. */
+const TALKERS = 3
+/** How loud each talker is, before the level. */
+const TALK_GAIN = 0.5
+/** The murmur once there are voices: only the room behind them. */
+const MURMUR_UNDER_TALK = 0.3
+/** The strings tuning: Hz and gain of each held note (A, with the fifth and octave). */
+const TUNING: readonly [number, number][] = [[220, 0.035], [220.9, 0.03], [330.4, 0.022], [440, 0.03], [441.6, 0.022]]
+/** A major scale in semitones, for the wind players' warm-up runs. */
+const SCALE = [0, 2, 4, 5, 7, 9, 11, 12]
+
+const fetchClip = async (url: string): Promise<ArrayBuffer> => {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`${url}: ${response.status}`)
+  return response.arrayBuffer()
 }
 
 /** Pink noise (Paul Kellet's filter), scaled to an RMS of about 0.2. */
@@ -114,13 +138,15 @@ function normalise(samples: Float32Array, rms: number): Float32Array {
 }
 
 /**
- * Backstage noise: crowd murmur (pink noise in the speech band, swelling and fading slowly)
- * over a low rumble of the house. The audio context is created on the first `play()`, so it
+ * Backstage noise: colleagues talking at once (`voices`), an orchestra tuning and running scales,
+ * and crowd murmur (pink noise in the speech band, swelling and fading slowly) over a low rumble
+ * of the house. The audio context is created on the first `play()`, so it
  * starts from the learner's tap. Where Web Audio isn't available every call is a no-op.
  */
 export function createBackstageNoise(opts: BackstageNoiseOptions = {}): BackstageNoise {
   const createContext = opts.createContext ?? browserContext
   const random = opts.random ?? Math.random
+  const load = opts.load ?? fetchClip
   let level: NoiseLevel = opts.level ?? DEFAULT_NOISE_LEVEL
   let ctx: NoiseContext | null | undefined
   let master: GainNode | undefined
@@ -166,7 +192,10 @@ export function createBackstageNoise(opts: BackstageNoiseOptions = {}): Backstag
     }
     murmur.connect(band)
     band.connect(swell)
-    swell.connect(master)
+    const murmurLevel = c.createGain()
+    murmurLevel.gain.value = 1
+    swell.connect(murmurLevel)
+    murmurLevel.connect(master)
     murmur.start()
 
     // Rumble: the house's machinery and ventilation.
@@ -180,7 +209,88 @@ export function createBackstageNoise(opts: BackstageNoiseOptions = {}): Backstag
     low.connect(rumbleGain)
     rumbleGain.connect(master)
     rumble.start()
+
+    warmUp(c, master)
+    void talk(c, master, murmurLevel)
     return true
+  }
+
+  /** The orchestra, heard through a wall: held tuning notes that swell, and one player running scales. */
+  const warmUp = (c: NoiseContext, out: AudioNode) => {
+    const wall = c.createBiquadFilter()
+    wall.type = 'lowpass'
+    wall.frequency.value = 1400
+    wall.connect(out)
+    TUNING.forEach(([hz, gain], i) => {
+      const string = c.createOscillator()
+      string.type = 'sawtooth'
+      string.frequency.value = hz
+      const bow = c.createGain()
+      bow.gain.value = gain
+      const lfo = c.createOscillator()
+      lfo.frequency.value = 0.07 + 0.04 * i
+      const depth = c.createGain()
+      depth.gain.value = gain * 0.8
+      lfo.connect(depth)
+      depth.connect(bow.gain)
+      string.connect(bow)
+      bow.connect(wall)
+      string.start()
+      lfo.start()
+    })
+    // Each run starts the next when it ends, so pausing the context pauses the player too.
+    const run = () => {
+      if (stopped) return
+      const player = c.createOscillator()
+      player.type = 'triangle'
+      const breath = c.createGain()
+      breath.gain.value = 0
+      const root = 220 * 2 ** (Math.floor(random() * 12) / 12)
+      const note = 0.11 + 0.12 * random()
+      const from = c.currentTime + 0.5 + 3 * random()
+      const down = random() < 0.4
+      SCALE.forEach((_, i) => {
+        const step = SCALE[down ? SCALE.length - 1 - i : i]
+        const at = from + i * note
+        player.frequency.setValueAtTime(root * 2 ** (step / 12), at)
+        breath.gain.setTargetAtTime(0.07, at, 0.015)
+        breath.gain.setTargetAtTime(0, at + note * 0.7, 0.02)
+      })
+      player.connect(breath)
+      breath.connect(wall)
+      player.onended = run
+      player.start(from)
+      player.stop(from + SCALE.length * note + 0.2)
+    }
+    run()
+  }
+
+  /** The conversations: each talker plays one clip after another, with short pauses. */
+  const talk = async (c: NoiseContext, out: AudioNode, murmur: GainNode) => {
+    const loaded = await Promise.all(
+      (opts.voices ?? []).map((url) => load(url).then((bytes) => c.decodeAudioData(bytes)).catch(() => undefined)),
+    )
+    const clips = loaded.filter((b): b is AudioBuffer => b !== undefined)
+    if (stopped || clips.length === 0) return
+    murmur.gain.setTargetAtTime(MURMUR_UNDER_TALK, c.currentTime, 0.5)
+    // Down the corridor: no low end and no crisp consonants, so the call stays the clearest voice.
+    const corridor = c.createBiquadFilter()
+    corridor.type = 'bandpass'
+    corridor.frequency.value = 900
+    corridor.Q.value = 0.5
+    const level = c.createGain()
+    level.gain.value = TALK_GAIN
+    corridor.connect(level)
+    level.connect(out)
+    const speak = (talker: number, turn: number) => {
+      if (stopped) return
+      const source = c.createBufferSource()
+      source.buffer = clips[(talker + turn * TALKERS) % clips.length]
+      source.connect(corridor)
+      source.onended = () => speak(talker, turn + 1)
+      source.start(c.currentTime + (turn === 0 ? talker * 0.7 : 0.2) + random())
+    }
+    for (let talker = 0; talker < Math.min(TALKERS, clips.length); talker++) speak(talker, 0)
   }
 
   // A browser may refuse to resume or suspend (e.g. a closed context); the drill carries on.

@@ -2,7 +2,7 @@ import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
 /**
- * J23: popping the called prop (bonus round). Spec: docs/journeys/j23-requisiten-jagd.md.
+ * J24: popping the called prop (bonus round). Spec: docs/journeys/j24-requisiten-jagd.md.
  *
  * One test per journey step, run in order on one page. The called prop is read from the call and
  * the content bundle, so the test doesn't depend on which props are called.

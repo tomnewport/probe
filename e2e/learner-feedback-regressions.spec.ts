@@ -58,3 +58,18 @@ test('Back keeps review progress and feedback identifies the resumed question', 
   await expect(description).toContainText('- Prompt: `die Probe`')
   await expect(description).not.toContainText('draft answer')
 })
+
+test('#269 #288 A rejected answer can be reported in one tap, with both answers filled in', async ({ page }) => {
+  await page.goto('./#/syllabus/ankommen.hoeren')
+  const main = page.getByRole('main')
+  const answer = main.getByRole('textbox')
+  await answer.fill('room 215 upstairs')
+  await answer.press('Enter')
+  await main.getByRole('button', { name: 'My answer should be accepted' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByRole('heading', { name: 'Check your feedback' })).toBeVisible()
+  await expect(dialog.locator('pre').first()).toContainText('My answer should be accepted: “room 215 upstairs”')
+  await dialog.getByRole('button', { name: 'Cancel' }).click()
+  await main.getByRole('button', { name: 'Continue', exact: true }).click()
+  await expect(main.getByText('Question 2 of', { exact: false })).toBeAttached()
+})

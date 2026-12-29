@@ -13,7 +13,8 @@ import { dayNumber, LESSON_MINUTES, LISTENING_DRILL_MINUTES } from './goals'
  * 1. **Warm-up:** the reviews due, before anything else.
  * 2. **Lesson** and **Speed** blocks, alternating: the next lesson in course order, then one
  *    Speed drill. The drill rotates (listening, Find the place, Inspizient calls…), so the
- *    variety comes from the drills, not from a goal that changes by the day.
+ *    variety comes from the drills, not from a goal that changes by the day. Every other day is a
+ *    **game day** (#226): a minigame takes the first Speed slot, and finishing its round fills it.
  * 3. **Bonus:** once the day's activities are done, today's character video, then one minigame. After
  *    them, Continue keeps offering lessons and drills for anyone who wants more.
  *
@@ -24,7 +25,7 @@ import { dayNumber, LESSON_MINUTES, LISTENING_DRILL_MINUTES } from './goals'
  * reload or on the next visit, and starts afresh each day.
  */
 
-export type StepKind = 'reviews' | 'lesson' | 'speed' | 'video' | 'bonus'
+export type StepKind = 'reviews' | 'lesson' | 'speed' | 'game' | 'video' | 'bonus'
 
 export interface SessionStep {
   kind: StepKind
@@ -44,7 +45,7 @@ export interface SessionLog {
   speed: number
   /** Review sessions finished. */
   reviews: number
-  /** Bonus games finished. */
+  /** Game rounds finished: the day's planned game and bonus games. */
   bonus: number
   /** Times the Videos screen (today's video) was opened. */
   video: number
@@ -77,7 +78,7 @@ export interface SessionInputs {
   dailyMinutes: number
   /** The Speed drills that can be played, in rotation order. */
   drills: readonly Activity[]
-  /** The minigames a bonus is picked from. */
+  /** The minigames the game days and the bonus rotate through. */
   games: readonly Activity[]
   /** Whether to offer today's video as a bonus (default true). */
   video?: boolean
@@ -122,13 +123,19 @@ export async function readSessionLog(repo: Pick<LearnerRepository, 'getSetting'>
 /** Counts a finished Speed drill, review session or bonus game, or a visit to the videos, towards today's session. */
 export async function logSessionStep(
   repo: Pick<LearnerRepository, 'getSetting' | 'setSetting'>,
-  kind: Exclude<StepKind, 'lesson'>,
+  kind: keyof Omit<SessionLog, 'day'>,
   now: number,
 ): Promise<void> {
   const log = await readSessionLog(repo, now)
   log[kind] += 1
   await repo.setSetting(SESSION_LOG_SETTING, JSON.stringify(log))
 }
+
+/** Whether a minigame takes one of the day's Speed slots: every other day (#226). */
+export const isGameDay = (day: number): boolean => day % 2 === 0
+
+/** The day's Speed steps done: its drills, and on a game day the game. */
+export const speedStepsDone = (log: SessionLog, now: number): number => log.speed + (isGameDay(dayNumber(now)) && log.bonus > 0 ? 1 : 0)
 
 /** Lessons and Speed drills a day of `minutes` holds, in pairs (at least one of each). */
 export function sessionSplit(minutes: number): { lessons: number; drills: number } {
@@ -146,14 +153,21 @@ export function planSession(inputs: SessionInputs): SessionPlan {
   let { speed, reviews, bonus, video } = inputs.log
   const split = sessionSplit(inputs.dailyMinutes)
   const target = split.lessons + split.drills + (inputs.reviewsDue > 0 || reviews > 0 ? 1 : 0)
-  const doneToday = lessons + speed + reviews
+  const day = dayNumber(now)
+  // The day's game, if it has one. Any finished round fills its slot, once.
+  const planned = isGameDay(day) && games.length > 0 ? Math.floor(day / 2) % games.length : undefined
+  const slotFilled = () => (planned !== undefined && bonus > 0 ? 1 : 0)
+  /** Speed slots done: drills, and the day's game. */
+  const slots = () => speed + slotFilled()
+  // Rounds after the planned one are the bonus.
+  const bonusDone = () => bonus - slotFilled() > 0
+  const doneToday = lessons + slots() + reviews
   let done = doneToday
   let queue = 0
   const steps: SessionStep[] = []
-  const gameSeed = dayNumber(now)
 
   while (steps.length < count) {
-    if (due > 0 && reviews < 1 + Math.floor((lessons + speed) / REVIEW_EVERY)) {
+    if (due > 0 && reviews < 1 + Math.floor((lessons + slots()) / REVIEW_EVERY)) {
       const cards = Math.min(due, REVIEW_SESSION_CAP)
       steps.push({ kind: 'reviews', title: 'Reviews', detail: `Warm-up · ${plural(cards, 'card', 'cards')}`, href: hashFor('reviews') })
       reviews++
@@ -162,14 +176,19 @@ export function planSession(inputs: SessionInputs): SessionPlan {
     } else if (done >= target && video === 0 && inputs.video !== false) {
       steps.push({ kind: 'video', title: 'Today’s video', detail: 'Bonus video', href: VIDEO_HASH })
       video++
-    } else if (done >= target && bonus === 0 && games.length > 0) {
-      const game = games[gameSeed % games.length]
+    } else if (done >= target && !bonusDone() && games.length > 0) {
+      const game = games[(planned === undefined ? day : planned + 1) % games.length]
       steps.push({ kind: 'bonus', title: game.title, detail: 'Bonus game', href: gameHash(game.id) })
       bonus++
-    } else if ((lessons <= speed || drills.length === 0) && queue < lessonQueue.length) {
+    } else if ((lessons <= slots() || (drills.length === 0 && (planned === undefined || bonus > 0))) && queue < lessonQueue.length) {
       const lesson = lessonQueue[queue++]
       steps.push({ kind: 'lesson', title: lesson.title, detail: `Lesson · ${lesson.track}`, href: routeHash(lesson.id) })
       lessons++
+      done++
+    } else if (planned !== undefined && bonus === 0) {
+      const game = games[planned]
+      steps.push({ kind: 'game', title: game.title, detail: 'Speed game', href: gameHash(game.id) })
+      bonus++
       done++
     } else if (drills.length > 0) {
       const drill = drills[speed % drills.length]
