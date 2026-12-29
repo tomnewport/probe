@@ -3,7 +3,7 @@
  * offers: the listening drill and Find the place. Each is built from the content bundle and
  * mounted at `#/speed/<drill id>`, the same route shape as the minigames.
  */
-import type { ContentBundle, VocabItem } from '../content/schema'
+import type { ContentBundle, ScoreExcerpt, VocabItem } from '../content/schema'
 import { createAudioPlayer, createPracticeSpeech, type PlayAudio } from '../learn/first-exposure'
 import type { LearnerRepository } from '../learner/repository'
 import { keepInAudioCache } from '../offline/audio-packs'
@@ -13,6 +13,8 @@ import { loadExcerpt, renderFindThePlaceDrill, type LoadedExcerpt } from './find
 import { buildCallRound, playableRoles } from './inspizient-calls'
 import { renderInspizientDrill } from './inspizient-drill'
 import { renderListeningDrill } from './listening-drill'
+import { renderMarkItInDrill } from './mark-it-in'
+import { renderWhichEditionDrill } from './which-edition'
 
 /** The parts of the content bundle the drills are built from. */
 export type DrillContent = Pick<ContentBundle, 'vocab' | 'lines' | 'audio' | 'scores'>
@@ -79,7 +81,7 @@ export function listeningPool({ vocab = [], lines = [] }: Partial<DrillContent>)
   return [...phrases, ...spoken]
 }
 
-/** Engraved score excerpts, the ones Find the place can show. */
+/** Engraved score excerpts, the ones the score drills can show. */
 const engraved = ({ scores = [] }: Partial<DrillContent>) => scores.filter((s) => s.svg && s.map)
 
 export const listeningDrill: SpeedDrill = {
@@ -116,10 +118,15 @@ export const listeningDrill: SpeedDrill = {
   },
 }
 
-export const findThePlaceDrill: SpeedDrill = {
-  id: 'find-the-place',
-  title: 'Find the place',
-  description: 'Hear where the conductor wants to start and tap that bar.',
+/**
+ * A drill on one engraved excerpt, picked at random: loads it, then `render`s the drill. It
+ * reports an error if the excerpt can't be loaded or gives the drill nothing to ask.
+ */
+const scoreDrill = (
+  about: Pick<SpeedDrill, 'id' | 'title' | 'description'>,
+  render: (root: HTMLElement, opts: ScoreDrillOptions) => { destroy(): void },
+): SpeedDrill => ({
+  ...about,
   available: (content) => engraved(content).length > 0,
   start(ctx) {
     const scores = engraved(ctx.content)
@@ -131,23 +138,16 @@ export const findThePlaceDrill: SpeedDrill = {
     ctx.root.replaceChildren(loading)
     let stopped = false
     let drill: { destroy(): void } | null = null
-    loadExcerpt(score, ctx.base, ctx.fetchFn).then(
-      (excerpt: LoadedExcerpt) => {
+    loadExcerpt(score, ctx.base, ctx.fetchFn)
+      .then((excerpt) => {
         if (stopped) return
         ctx.root.replaceChildren()
-        drill = renderFindThePlaceDrill(ctx.root, {
-          score,
-          excerpt,
-          repo: ctx.repo,
-          random: ctx.random,
-          onComplete: () => ctx.onComplete(),
-        })
-      },
-      () => {
+        drill = render(ctx.root, { score, excerpt, repo: ctx.repo, random: ctx.random, onComplete: () => ctx.onComplete() })
+      })
+      .catch(() => {
         if (stopped) return
         ctx.onError('The score couldn’t be loaded.')
-      },
-    )
+      })
     return {
       stop() {
         stopped = true
@@ -155,7 +155,27 @@ export const findThePlaceDrill: SpeedDrill = {
       },
     }
   },
+})
+
+interface ScoreDrillOptions extends Pick<SpeedDrillContext, 'repo' | 'random' | 'onComplete'> {
+  score: ScoreExcerpt
+  excerpt: LoadedExcerpt
 }
+
+export const findThePlaceDrill = scoreDrill(
+  { id: 'find-the-place', title: 'Find the place', description: 'Hear where the conductor wants to start and tap that bar.' },
+  renderFindThePlaceDrill,
+)
+
+export const markItInDrill = scoreDrill(
+  { id: 'mark-it-in', title: 'Mark it in', description: 'Pencil in the cuts, breaths and fermatas the conductor asks for.' },
+  renderMarkItInDrill,
+)
+
+export const whichEditionDrill = scoreDrill(
+  { id: 'which-edition', title: 'Which edition?', description: 'The conductor’s bar numbers aren’t yours: reply so you both find the place.' },
+  renderWhichEditionDrill,
+)
 
 // The noise level the learner last chose, kept for Play again and later rounds while the app is open.
 let inspizientNoiseLevel: NoiseLevel = DEFAULT_NOISE_LEVEL
@@ -193,4 +213,10 @@ export const inspizientDrill: SpeedDrill = {
 }
 
 /** Every Speed drill, in the order the Speed screen lists them. */
-export const SPEED_DRILLS: readonly SpeedDrill[] = [listeningDrill, findThePlaceDrill, inspizientDrill]
+export const SPEED_DRILLS: readonly SpeedDrill[] = [
+  listeningDrill,
+  findThePlaceDrill,
+  inspizientDrill,
+  markItInDrill,
+  whichEditionDrill,
+]

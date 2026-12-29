@@ -83,6 +83,14 @@ const KNOWN_TYPES: Record<string, string> = {
   'find-the-place:auftakt': 'Find the place, Auftakt',
   'find-the-place:word': 'Find the place, word',
   'inspizient-call': 'Inspizient calls',
+  'mark-it-in:strich': 'Mark it in, cut',
+  'mark-it-in:atem': 'Mark it in, breath',
+  'mark-it-in:fermate': 'Mark it in, fermata',
+  'mark-it-in:dynamik': 'Mark it in, dynamic',
+  'mark-it-in:radieren': 'Mark it in, rubbing out',
+  'mark-it-in:zwei': 'Mark it in, two marks',
+  'which-edition:ask': 'Which edition?, asking',
+  'which-edition:reconcile': 'Which edition?, your bar number',
 }
 
 /** A readable name for an exercise type: known types by name, others from their id (`speed-drill` → `Speed drill`). */

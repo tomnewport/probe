@@ -74,7 +74,7 @@ describe('Speed drills on the Speed screen', () => {
     setLessonActive(false)
   })
 
-  it('lists the listening drill, Find the place and Inspizient calls alongside the games, each with its own route', async () => {
+  it('lists every drill alongside the games, each with its own route', async () => {
     const win = new FakeWindow('/probe/#/speed')
     const speed = mountSpeed({ root: root(), win, content: Promise.resolve(bundle) })
     mountShell(document, win, (s) => void speed.onScreen(s))
@@ -82,8 +82,8 @@ describe('Speed drills on the Speed screen', () => {
     expect([...root().querySelectorAll('h2')].map(text)).toEqual(['Drills', 'Games'])
     const drills = root().querySelector('ul[aria-label="Drills"]')!
     const links = [...drills.querySelectorAll<HTMLAnchorElement>('a')]
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['#/speed/listening', '#/speed/find-the-place', '#/speed/inspizient'])
-    expect(links.map((a) => a.getAttribute('aria-label'))).toEqual(['Play: Listening drill', 'Play: Find the place', 'Play: Inspizient calls'])
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['#/speed/listening', '#/speed/find-the-place', '#/speed/inspizient', '#/speed/mark-it-in', '#/speed/which-edition'])
+    expect(links.map((a) => a.getAttribute('aria-label'))).toEqual(['Play: Listening drill', 'Play: Find the place', 'Play: Inspizient calls', 'Play: Mark it in', 'Play: Which edition?'])
     const games = root().querySelector('ul[aria-label="Games"]')!
     expect(games.querySelector('a')!.getAttribute('href')).toBe('#/speed/weg-zur-buehne')
   })
@@ -140,6 +140,26 @@ describe('Speed drills on the Speed screen', () => {
       expect(a.exerciseType).toMatch(/^find-the-place:(bar|rehearsal|auftakt|word)$/)
       expect(a.itemId).toMatch(/^score\.abendlied#/)
     }
+    expect([...root().querySelectorAll('.session-end-actions a')].map(text)).toEqual(['Back to Speed'])
+    expect(isLessonActive()).toBe(false)
+  })
+
+  it.each([
+    ['mark-it-in', 'Mark it in'],
+    ['which-edition', 'Which edition?'],
+  ])('plays %s from the score excerpt to its result, saving attempts', async (id, title) => {
+    const { win, repo } = mount('/probe/#/speed')
+    await settle()
+    win.followHash(`#/speed/${id}`)
+    await settle()
+    expect(text(root().querySelector('h2'))).toBe(title)
+    for (let i = 0; i < 40 && !root().querySelector('.place-drill-done'); i++) {
+      const next = button('Check') ?? button('Compare') ?? button('Continue') ?? root().querySelector<HTMLButtonElement>('.multiple-choice-option')
+      next!.click()
+      await settle()
+    }
+    expect(repo.attempts).toHaveLength(6)
+    expect(repo.attempts.every((a) => a.exerciseType.startsWith(`${id}:`))).toBe(true)
     expect([...root().querySelectorAll('.session-end-actions a')].map(text)).toEqual(['Back to Speed'])
     expect(isLessonActive()).toBe(false)
   })
@@ -252,7 +272,7 @@ describe('listeningPool', () => {
 
 describe('SPEED_DRILLS', () => {
   it('are available for the real bundle and not for an empty one', () => {
-    expect(SPEED_DRILLS.map((d) => d.available(bundle))).toEqual([true, true, true])
+    expect(SPEED_DRILLS.map((d) => d.available(bundle))).toEqual([true, true, true, true, true])
     expect(inspizientDrill.available({})).toBe(false)
     expect(listeningDrill.available({})).toBe(false)
     expect(findThePlaceDrill.available({ scores: bundle.scores.map((s) => ({ ...s, svg: undefined })) })).toBe(false)

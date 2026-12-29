@@ -1,6 +1,6 @@
 import { Window, type Element as SvgNode } from 'happy-dom'
 import type { VerovioToolkit } from 'verovio/esm'
-import { ScoreMap, type Bar, type Box, type Marking, type MarkingType, type RehearsalMark, type Word } from './map.ts'
+import { ScoreMap, type Bar, type Box, type Marking, type MarkingType, type RehearsalMark } from './map.ts'
 
 /**
  * Engraving pipeline: MEI excerpt → SVG + bar/beat map, run at build time with Verovio
@@ -83,13 +83,24 @@ export function meiText(mei: string, id: string): string {
 
 const attr = (attrs: string, name: string) => new RegExp(`\\b${name}="([^"]*)"`).exec(attrs)?.[1]
 
+/** A sung word read from the MEI, before engraving gives its notes' boxes. */
+export interface SungWord {
+  text: string
+  bars: string[]
+  /** Its syllables, as positions among all the excerpt's `<syl>` elements in document order. */
+  syllables: number[]
+  /** Whether punctuation that ends a phrase follows it. */
+  phraseEnd: boolean
+}
+
 /**
  * The excerpt's sung words, for anchors such as "bei „Licht“". Syllables are joined by their
  * `wordpos` (`i`nitial, `m`edial, `t`erminal; none for a one-syllable word), separately for each
  * staff and verse, and surrounding punctuation is dropped. Each word lists the bars it is sung in.
  */
-export function readWords(mei: string): Word[] {
-  const streams = new Map<string, { text: string; bars: string[]; open: boolean }[]>()
+export function readWords(mei: string): SungWord[] {
+  const streams = new Map<string, { text: string; bars: string[]; syllables: number[]; open: boolean }[]>()
+  let syllable = 0
   for (const [, measureAttrs, measure] of mei.matchAll(/<measure\b([^>]*)>([\s\S]*?)<\/measure>/g)) {
     const bar = attr(measureAttrs, 'n') ?? ''
     for (const [, staffAttrs, staff] of measure.matchAll(/<staff\b([^>]*)>([\s\S]*?)<\/staff>/g)) {
@@ -101,12 +112,14 @@ export function readWords(mei: string): Word[] {
           const text = syl.replace(/<[^>]*>/g, '').replace(/&(amp|lt|gt|quot|apos);/g, (_, e: string) => ENTITIES[e]).trim()
           const pos = attr(sylAttrs, 'wordpos')
           const last = words.at(-1)
+          const position = syllable++
           if ((pos === 'm' || pos === 't') && last?.open) {
             last.text += text
             if (last.bars.at(-1) !== bar) last.bars.push(bar)
+            last.syllables.push(position)
             last.open = pos === 'm'
           } else {
-            words.push({ text, bars: [bar], open: pos === 'i' || pos === 'm' })
+            words.push({ text, bars: [bar], syllables: [position], open: pos === 'i' || pos === 'm' })
           }
         }
       }
@@ -114,7 +127,12 @@ export function readWords(mei: string): Word[] {
   }
   return [...streams.values()]
     .flat()
-    .map(({ text, bars }) => ({ text: text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), bars }))
+    .map(({ text, bars, syllables }) => ({
+      text: text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''),
+      bars,
+      syllables,
+      phraseEnd: /[,.;:!?][^\p{L}\p{N}]*$/u.test(text),
+    }))
     .filter((w) => w.text)
 }
 
@@ -260,7 +278,7 @@ export function engrave(toolkit: VerovioToolkit, mei: string): Engraving {
           beat: first + i,
           box: toBox({ ...bar, x0: edges[i], x1: edges[i + 1] }),
         }))
-        return { id, n: barNumber(id), box: toBox(bar), beats }
+        return { id, n: barNumber(id), box: toBox(bar), staff: toBox(staff), beats }
       }),
     )
 
@@ -290,7 +308,25 @@ export function engrave(toolkit: VerovioToolkit, mei: string): Engraving {
       return { id, type, ...(text ? { text } : {}), bar: barOf(el), box: boxOf(el) }
     })
 
-    const map = ScoreMap.parse({ viewBox: outerBox, bars, rehearsalMarks, markings, words: readWords(mei) })
+    // Verovio keeps the MEI's order, so the nth syllable drawn is the nth `<syl>` read.
+    const syllables = [...root.querySelectorAll('g.syl:not(.bounding-box)')]
+    const sung = readWords(mei)
+    const read = sung.flatMap((w) => w.syllables)
+    if (read.some((i) => !syllables[i])) throw new Error('The engraving has fewer syllables than the MEI')
+    const words = sung.map(({ text, bars, syllables: positions, phraseEnd }) => ({
+      text,
+      bars,
+      notes: positions.map((i) => {
+        const note = syllables[i].closest('g.note:not(.bounding-box), g.chord:not(.bounding-box)')
+        // The note's own box is its head, without the stem or the syllable under it.
+        const box = union(rectsIn(note, true))
+        if (!note || !box) throw new Error(`“${text}” is not sung on a note`)
+        return { bar: barOf(note), box: toBox(box) }
+      }),
+      ...(phraseEnd ? { phraseEnd } : {}),
+    }))
+
+    const map = ScoreMap.parse({ viewBox: outerBox, bars, rehearsalMarks, markings, words })
     return { svg, map }
   } finally {
     void window.happyDOM.close()

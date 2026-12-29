@@ -188,6 +188,21 @@ describe('engrave (Abendlied)', () => {
     expect(map.words.find((w) => w.text === 'Fenster')?.bars).toEqual(['3', '4'])
   })
 
+  it('gives each syllable the box of the note it is sung on, inside its bar', () => {
+    for (const word of map.words) {
+      expect(word.notes.map((n) => n.bar).filter((n, i, all) => n !== all[i - 1])).toEqual(word.bars)
+      for (const { bar, box } of word.notes) {
+        const within = map.bars.find((b) => b.n === bar)!.box
+        expect(box[0]).toBeGreaterThanOrEqual(within[0])
+        expect(right(box)).toBeLessThanOrEqual(right(within))
+        expect(box[1]).toBeGreaterThanOrEqual(within[1])
+        expect(bottom(box)).toBeLessThanOrEqual(bottom(within))
+      }
+    }
+    expect(map.words.find((w) => w.text === 'Fenster')?.notes).toHaveLength(2)
+    expect(map.words.filter((w) => w.phraseEnd).map((w) => w.text)).toEqual(['sinkt', 'blinkt', 'Lied', 'zieht'])
+  })
+
   it('is deterministic', () => {
     const again = engrave(toolkit, readFileSync(join(contentRoot, 'scores/abendlied', SOURCE_FILE), 'utf8'))
     expect(again.svg).toBe(svg)
@@ -254,13 +269,17 @@ describe('readWords', () => {
       measure('w1', '1', sung('a', syl('Hal', 'i'), syl('„Gu', 'i')) + sung('b', syl('le', 'm'), syl('ten', 't')) + sung('c', syl('lu', 'm'), syl('Tag!“'))) +
         measure('w2', '2', sung('d', syl('ja,', 't'), syl('du')) + sung('e', syl('Amen.'), syl('&amp;'))),
     )
-    expect(readWords(src)).toEqual([
+    const words = readWords(src)
+    expect(words.map(({ text, bars }) => ({ text, bars }))).toEqual([
       { text: 'Halleluja', bars: ['1', '2'] },
       { text: 'Amen', bars: ['2'] },
       { text: 'Guten', bars: ['1'] },
       { text: 'Tag', bars: ['1'] },
       { text: 'du', bars: ['2'] },
     ])
+    // Each word keeps its syllables' places in the MEI, and whether a phrase ends with it.
+    expect(words.map((w) => w.syllables)).toEqual([[0, 2, 4, 6], [8], [1, 3], [5], [7]])
+    expect(words.filter((w) => w.phraseEnd).map((w) => w.text)).toEqual(['Halleluja', 'Amen', 'Tag'])
   })
 
   it('returns no words for an excerpt without lyrics', () => {
