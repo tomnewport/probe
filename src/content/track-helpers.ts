@@ -21,8 +21,8 @@ const TENS = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', '
 
 /**
  * A whole number from 1 to 9999 in German words, as one word: 1284 →
- * `tausendzweihundertvierundachtzig`, 1162 → `tausendeinhundertzweiundsechzig`. Used to check the
- * spoken forms written in content notes.
+ * `tausendzweihundertvierundachtzig`, 1162 → `tausendeinhundertzweiundsechzig`. Used by
+ * Takt-Schlange, and to check the spoken forms written in content notes.
  */
 export function germanNumber(n: number): string {
   if (!Number.isInteger(n) || n < 1 || n > 9999) throw new RangeError(`germanNumber: ${n} is not in 1–9999`)
