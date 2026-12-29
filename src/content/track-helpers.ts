@@ -1,4 +1,4 @@
-import type { ConversationNode } from './schema'
+import type { ConversationNode, VocabItem } from './schema'
 export { prefixPairs } from '../learn/grading'
 
 // Helpers shared by the content-track tests (ankommen-track.test.ts, probe-track.test.ts,
@@ -37,4 +37,16 @@ export function germanNumber(n: number): string {
   // 100 alone is hundert, but after tausend it is einhundert (tausendeinhundert).
   if (hundreds) words += `${hundreds === 1 ? (thousands ? 'ein' : '') : UNITS[hundreds]}hundert`
   return words + below100(n % 100)
+}
+
+/**
+ * Phrases carry no `.` or `!`, and a `?` only when they are questions, on the German and on every
+ * accepted answer alike (#247). Grading ignores final punctuation, so none of it has to be typed.
+ */
+export function finalPunctuationProblems(phrase: Pick<VocabItem, 'de' | 'en' | 'alternatives' | 'decoys'>): string[] {
+  const question = phrase.de.endsWith('?')
+  const { en, alternatives, decoys = [] } = phrase
+  return [phrase.de, ...en, ...(alternatives?.en ?? []), ...(alternatives?.de ?? []), ...decoys].filter(
+    (text) => /[.!]$/.test(text) || text.endsWith('?') !== question,
+  )
 }

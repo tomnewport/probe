@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import { loadContentFile } from './validate'
 import type { VocabItem } from './schema'
-import { germanNumber, prefixPairs } from './track-helpers'
+import { finalPunctuationProblems, germanNumber, prefixPairs } from './track-helpers'
 
 // The Wagner repertoire pack (#67, epic #65): markings, text work, music language, Fach,
 // props and stage safety, and Ring logistics.
@@ -146,12 +146,11 @@ describe('Wagner track', () => {
     }
   })
 
-  it('leaves final punctuation off phrases and marks phrases, and only phrases, with a phrase. id', () => {
+  it('ends only questions with punctuation and marks phrases, and only phrases, with a phrase. id', () => {
     for (const v of items) {
       expect(v.partOfSpeech === 'phrase', v.id).toBe(v.id.startsWith('phrase.'))
       if (v.partOfSpeech !== 'phrase') continue
-      expect(v.de, v.id).not.toMatch(/[.!?]$/)
-      for (const en of v.en) expect(en, v.id).not.toMatch(/[.!?]$/)
+      expect(finalPunctuationProblems(v), v.id).toEqual([])
     }
   })
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import { loadContentFile } from './validate'
 import type { ConversationNode, Lesson } from './schema'
-import { prefixPairs, reachableNodes } from './track-helpers'
+import { finalPunctuationProblems, prefixPairs, reachableNodes } from './track-helpers'
 
 // The Ankommen track (#61): vocab, phrases, conversation trees and listening items for the first day.
 const bundle = loadContentFile(fileURLToPath(new URL('../../content/bundle.json', import.meta.url)))
@@ -43,10 +43,9 @@ describe('Ankommen track', () => {
     expect(new Set(de).size).toBe(de.length)
   })
 
-  it('leaves final punctuation off phrases, so the typed EN→DE answer is accepted as it is typed', () => {
+  it('ends phrases with ? when they are questions, and otherwise with no final punctuation', () => {
     for (const v of vocabItems.filter((v) => v.partOfSpeech === 'phrase')) {
-      expect(v.de, v.id).not.toMatch(/[.!?]$/)
-      for (const en of v.en) expect(en, v.id).not.toMatch(/[.!?]$/)
+      expect(finalPunctuationProblems(v), v.id).toEqual([])
     }
   })
 

@@ -51,8 +51,8 @@ test('J4 #59: finishes Ankommen, unlocks its picture, and keeps it in Progress o
   await expect(unlock.getByRole('heading', { name: 'Ankommen', exact: true })).toBeVisible()
   const image = unlock.getByRole('img', { name: 'Karl, reward pose' })
   await expect.poll(() => image.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-  // Today's session carries on from the checkpoint with one Continue button.
-  await expect(main.getByRole('navigation', { name: 'What next' }).getByRole('link', { name: /^Continue: / })).toBeVisible()
+  // The checkpoint leads back to Today (#253).
+  await expect(main.getByRole('navigation', { name: 'What next' }).getByRole('link', { name: 'Back to Today', exact: true })).toBeVisible()
   await unlock.scrollIntoViewIfNeeded()
   await page.screenshot({ path: testInfo.outputPath('module-unlocked.png') })
 

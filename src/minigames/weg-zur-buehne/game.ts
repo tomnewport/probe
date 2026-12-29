@@ -2,7 +2,7 @@ import type { AudioClip, SpokenLine } from '../../content/schema'
 import { createAudioPlayer, type AudioPlayer } from '../../learn/first-exposure'
 import { keepInAudioCache } from '../../offline/audio-packs'
 import type { Minigame, MinigameContext, MinigameSession } from '../minigame'
-import { HOUSE, LEVEL_TITLES, ROUTES, type HouseMap, type Phrase, type Route } from './house'
+import { HOUSE, LEVEL_TITLES, ROUTES, type HouseMap, type Phrase, type Room, type Route } from './house'
 import { doorPosition, dragTo, stepInDirection } from './map'
 
 /** Lives at the start of a round; a wrong door or running out of time costs one. */
@@ -61,7 +61,8 @@ const KEYS: Record<string, [number, number]> = {
 
 /**
  * Weg zur Bühne: the Inspizient calls you somewhere in the house and the Pförtner tells
- * you the way. Drag along the corridors (or use the arrow keys) and tap the correct door
+ * you the way. The doors on the plan have letters, not names, so only the directions say
+ * which one to open. Drag along the corridors (or use the arrow keys) and tap the correct door
  * before the countdown runs out. A later level gives stage directions "von der Bühne aus
  * gesehen".
  */
@@ -156,19 +157,21 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
   svg.append(entrance)
 
   const doors: SVGElement[] = []
+  /** What a door is called until it's opened: a letter, so the plan doesn't give the answer away (#292). */
+  const letter = (room: Room) => String.fromCharCode(65 + house.rooms.indexOf(room))
   for (const room of house.rooms) {
     const p = pointById.get(room.door)!
     const d = doorPosition(house, room)
     svg.append(svgEl('rect', { class: 'wzb-room', x: room.x, y: room.y, width: room.w, height: room.h }))
-    const label = svgEl('text', { class: 'wzb-room-label', x: room.x + room.w / 2, y: room.y + room.h / 2, lang: 'de' })
-    label.textContent = room.de
+    const label = svgEl('text', { class: 'wzb-room-label', x: room.x + room.w / 2, y: room.y + room.h / 2 })
+    label.textContent = letter(room)
     svg.append(label)
     svg.append(svgEl('line', { class: 'wzb-doorway', x1: p.x, y1: p.y, x2: d.x, y2: d.y }))
     const door = svgEl('g', {
       class: 'wzb-door',
       role: 'button',
       tabindex: 0,
-      'aria-label': `Door: ${room.de}`,
+      'aria-label': `Door ${letter(room)}`,
       'data-room': room.id,
     })
     // A generous hit area around the door for fingers (about 47px on a phone), with the
@@ -270,8 +273,8 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
     const p = pointById.get(id)!
     me.setAttribute('cx', String(p.x))
     me.setAttribute('cy', String(p.y))
-    const here = house.rooms.filter((r) => r.door === id).map((r) => r.de)
-    say(here.length ? `Doors here: ${here.join(', ')}.` : '')
+    const here = house.rooms.filter((r) => r.door === id).map(letter)
+    say(here.length ? `${here.length === 1 ? 'Door' : 'Doors'} here: ${here.join(', ')}.` : '')
   }
 
   const stopTimer = () => {
@@ -340,14 +343,14 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
     if (now() < deadline) return
     stopTimer()
     const target = house.rooms.find((r) => r.id === route().target)!
-    if (loseLife(`Time’s up. Correct door: ${target.de}.`)) nextTask(message.textContent ?? '', 'wrong')
+    if (loseLife(`Time’s up. Correct door: ${letter(target)} (${target.de}).`)) nextTask(message.textContent ?? '', 'wrong')
   }
 
   function tapDoor(roomId: string) {
     if (over) return
     const room = house.rooms.find((r) => r.id === roomId)!
     if (room.door !== position) {
-      say(`Walk to the door first: ${room.de}.`)
+      say(`Walk to door ${letter(room)} first.`)
       return
     }
     if (room.id === route().target) {
@@ -357,7 +360,7 @@ function play(ctx: MinigameContext, opts: Required<WegZurBuehneOptions>): Miniga
       nextTask(`Correct door! +${points}.`, 'correct')
       return
     }
-    loseLife(`Wrong door: ${room.de} (${room.en}).`)
+    loseLife(`Wrong door: ${letter(room)} is ${room.de} (${room.en}).`)
   }
 
   // Dragging along corridors, from anywhere on the map.

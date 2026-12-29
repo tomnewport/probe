@@ -385,6 +385,7 @@ body.in-session { padding-bottom: env(safe-area-inset-bottom); }
   caret-color: var(--wine);
   padding: 0.5rem;
 }
+.typed-answer-dispute { align-self: flex-start; min-height: 2.75rem; padding: 0.25rem 0; border: 0; background: none; color: var(--muted); font-weight: 400; font-size: 0.9375rem; text-decoration: underline; }
 .report-error { color: var(--wine); font-weight: 600; margin: 0.25rem 0 0; }
 .report-error:empty { display: none; }
 .report-picked-text { font-weight: 600; overflow-wrap: anywhere; }
@@ -877,6 +878,10 @@ mark.speaking-diff { background: var(--soft); color: var(--wine); text-decoratio
 .story-word { min-height: 0; padding: 0.125rem 0.0625rem; border: 0; border-radius: 0.25rem; background: none; color: inherit; font: inherit; font-weight: inherit; }
 .story-word:hover { background: var(--soft); }
 .story-word[aria-current="true"] { background: var(--blue-tint-2); text-decoration: underline; text-decoration-thickness: 2px; }
+/* Drawn small so the text still reads as text; the pseudo-element widens what a finger can hit. */
+.story-play { position: relative; min-width: 0; min-height: 0; width: 1.5rem; height: 1.5rem; padding: 0; border: 1px solid var(--wine); border-radius: 50%; background: none; color: var(--wine); font: 0.625rem/1 var(--font-sans, sans-serif); vertical-align: 0.125rem; }
+.story-play::after { content: ''; position: absolute; inset: -0.375rem -0.25rem; }
+.story-play:hover { background: var(--soft); }
 .story-gloss { margin: 0; min-height: 1.5em; color: var(--muted); }
 .story-gloss strong { color: var(--ink); }
 .story-prompt, .story-open-hint { margin: 0; }
@@ -1747,7 +1752,8 @@ html:has(.scene-footer) {
 .session-step-title { grid-area: title; font-weight: 600; }
 .session-step-detail { grid-area: detail; font-size: 0.875rem; color: var(--muted); }
 .session-step-kind { grid-area: kind; font-size: 0.75rem; font-weight: 600; padding: 0.125rem 0.5rem; border-radius: 999px; background: var(--soft); color: var(--wine); }
-.session-step-speed .session-step-kind { background: var(--blue-tint); color: var(--blue); }
+.session-step-speed .session-step-kind,
+.session-step-game .session-step-kind { background: var(--blue-tint); color: var(--blue); }
 .session-step-reviews .session-step-kind { background: var(--green-tint); color: var(--green); }
 .session-empty { margin: 0.5rem 0; }
 

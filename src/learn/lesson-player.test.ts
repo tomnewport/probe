@@ -183,7 +183,7 @@ describe('playLesson', () => {
   }
   /** Answers the card on screen: right, or with "I don't know" then Continue. */
   const answerVocab = (right: boolean) => {
-    const v = bundle.vocab.find((i) => prompt() === german(i.id) || prompt() === i.en[0])!
+    const v = bundle.vocab.find((i) => prompt() === german(i.id) || prompt() === deEnAnswers(i)[0])!
     if (root.querySelector('.multiple-choice-option')) {
       buttonNamed(v.en[0]).click()
       buttonNamed('Continue')?.click()
@@ -257,8 +257,8 @@ describe('playLesson', () => {
     expect(document.activeElement).toBe(heading)
     expect(onComplete).toHaveBeenCalledWith(heading)
     expect(root.querySelector('.checkpoint-result')?.textContent).toMatch(/^5 of 6 right · /)
-    // One way on: the session's Continue button.
-    expect([...root.querySelectorAll('.checkpoint a')].map((a) => a.className)).toEqual(['session-continue'])
+    // Back to Today, or straight on to the next step.
+    expect([...root.querySelectorAll('.checkpoint a')].map((a) => a.className)).toEqual(['session-continue', 'session-end-again'])
     expect(rewards.chord).toHaveBeenCalledOnce()
   })
 

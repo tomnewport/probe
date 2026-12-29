@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import { loadContentFile } from './validate'
 import type { ConversationNode, Lesson, VocabItem } from './schema'
-import { prefixPairs, reachableNodes } from './track-helpers'
+import { finalPunctuationProblems, prefixPairs, reachableNodes } from './track-helpers'
 
 // The Kantine track (#191, split out of #63): ordering and paying at the counter, and small talk
 // with colleagues, including du and Sie (#6).
@@ -36,13 +36,13 @@ describe('Kantine track', () => {
   it('covers ordering and paying at the counter', () => {
     const de = vocabItems.map((v) => v.de)
     expect(de).toEqual(expect.arrayContaining(['Kantine', 'Theke', 'Tagesgericht', 'Tablett', 'Kasse', 'bar zahlen', 'mit Karte zahlen']))
-    expect(de).toEqual(expect.arrayContaining(['Ich hätte gern das Tagesgericht', 'Was macht das', 'Kann ich mit Karte zahlen', 'Ich zahle bar']))
+    expect(de).toEqual(expect.arrayContaining(['Ich hätte gern das Tagesgericht', 'Was macht das?', 'Kann ich mit Karte zahlen?', 'Ich zahle bar']))
   })
 
   it('covers colleague small talk, with du and Sie', () => {
     const de = vocabItems.map((v) => v.de)
     expect(de).toEqual(expect.arrayContaining(['Kollege', 'Ensemble', 'Gast', 'duzen', 'siezen', 'das Du anbieten', 'per du sein']))
-    expect(de).toEqual(expect.arrayContaining(['Mahlzeit', 'Ist hier noch frei', 'Wollen wir uns duzen', 'Schönen Feierabend']))
+    expect(de).toEqual(expect.arrayContaining(['Mahlzeit', 'Ist hier noch frei?', 'Wollen wir uns duzen?', 'Schönen Feierabend']))
   })
 
   it('reuses the shared words instead of duplicating them', () => {
@@ -72,12 +72,11 @@ describe('Kantine track', () => {
     }
   })
 
-  it('leaves final punctuation off phrases, gives each reviewed alternatives, and marks phrases, and only phrases, with a phrase. id', () => {
+  it('ends only questions with punctuation, gives each reviewed alternatives, and marks phrases, and only phrases, with a phrase. id', () => {
     for (const v of vocabItems) {
       expect(v.partOfSpeech === 'phrase', v.id).toBe(v.id.startsWith('phrase.'))
       if (v.partOfSpeech !== 'phrase') continue
-      expect(v.de, v.id).not.toMatch(/[.!?]$/)
-      for (const en of v.en) expect(en, v.id).not.toMatch(/[.!?]$/)
+      expect(finalPunctuationProblems(v), v.id).toEqual([])
       expect(v.alternatives?.en?.length, v.id).toBeGreaterThan(0)
     }
   })

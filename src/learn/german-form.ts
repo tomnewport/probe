@@ -4,3 +4,8 @@ import type { VocabItem } from '../content/schema'
 export function germanForm(item: VocabItem): string {
   return item.partOfSpeech === 'noun' && item.article ? `${item.article} ${item.de}` : item.de
 }
+
+/** What a voice should say for the item: its `spoken` spelling when it has one, else `germanForm`. */
+export function spokenForm(item: VocabItem): string {
+  return item.spoken ?? germanForm(item)
+}

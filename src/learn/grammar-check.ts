@@ -7,12 +7,18 @@
  * - adjective endings after an article (`einen neue Ausweis` → `einen neuen Ausweis`),
  * - weak masculine nouns (`mit dem Dirigent` → `mit dem Dirigenten`),
  * - `ich`, `du`, `er` and `wir` with forms of common irregular and modal verbs (`ich sind` → `ich bin`),
- * - capitalised nouns after an article.
+ * - capitalised nouns after an article,
+ * - an article left in before welch- (`an der welchen Bühne` → `auf welcher Bühne`),
+ * - `an` for `auf` with the stage and the schedule, and a missing article (`ab Auftakt`),
+ * - the accusative after verbs that take the dative (`es passt mich` → `es passt mir`),
+ * - word order (`./word-order`) and, given the course's German, spelling (`./spelling`).
  *
  * A noun it doesn't know (or a plural it can't place) is skipped, so a correct reply that
  * differs from the model answers gets no feedback. It doesn't judge whether the reply fits.
  */
 import type { VocabItem } from '../content/schema'
+import { createSpellingChecker } from './spelling'
+import { checkWordOrder, KNOWN_VERBS } from './word-order'
 
 export type Gender = 'm' | 'f' | 'n'
 type Case = 'nom' | 'acc' | 'dat' | 'gen'
@@ -26,7 +32,10 @@ export interface GrammarIssue {
   correction: string
   /** A short explanation, in English. */
   explanation: string
-  /** Character offsets of `original` in the checked text. */
+  /**
+   * Character offsets in the checked text. `original` is that stretch of it, except that spelling
+   * and grammar already corrected there are shown corrected in a word-order issue.
+   */
   start: number
   end: number
 }
@@ -58,7 +67,8 @@ const BUILT_IN_NOUNS: Record<Gender, string> = {
     Hals Husten Schnupfen Rücken Bauch Finger Fuß Arm Körper Atem Ton Klang Rhythmus Akkord Chef
     Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag Januar Februar März April Mai Juni
     Juli August September Oktober November Dezember Sommer Winter Herbst Frühling Kollege Nachbar
-    Partner Kuli Rucksack Schirm Zucker Saft Käse Salat Teller Becher`,
+    Partner Kuli Rucksack Schirm Zucker Saft Käse Salat Teller Becher Auftakt Pianist Solist Cellist
+    Komponist Regieassistent Statist Chorist Repetent Agent Produzent Tourist`,
   f: `Adresse Antwort Arbeit Bank Bitte Blume Brille Bühne Dame Dusche Ecke Email E-Mail Erkältung
     Familie Farbe Flasche Frage Frau Freundin Garderobe Hand Hilfe Hose Idee Jacke Karte Katze
     Kirche Klasse Kollegin Küche Lampe Liste Luft Lust Maske Minute Miete Mitte Musik Mutter
@@ -98,6 +108,17 @@ const WEAK_NOUNS: Record<string, string> = {
   Intendant: 'Intendanten',
   Buchstabe: 'Buchstaben',
   Praktikant: 'Praktikanten',
+  Pianist: 'Pianisten',
+  Solist: 'Solisten',
+  Cellist: 'Cellisten',
+  Komponist: 'Komponisten',
+  Regieassistent: 'Regieassistenten',
+  Statist: 'Statisten',
+  Chorist: 'Choristen',
+  Repetent: 'Repetenten',
+  Agent: 'Agenten',
+  Produzent: 'Produzenten',
+  Tourist: 'Touristen',
 }
 
 /** A known noun form: its lemma, gender and which readings the form itself allows. */
@@ -122,6 +143,8 @@ const SAME_PLURAL = /(er|el|en|chen|lein)$/
 export interface GrammarCheckerOptions {
   /** Course vocabulary; its nouns (with their articles) are added to the built-in ones. */
   vocab?: readonly Pick<VocabItem, 'de' | 'partOfSpeech' | 'article'>[]
+  /** Correct German to take known words from (`germanTexts`). Without it, spelling isn't checked. */
+  texts?: readonly string[]
 }
 
 const ARTICLE_GENDER: Record<string, Gender> = { der: 'm', die: 'f', das: 'n' }
@@ -376,24 +399,154 @@ const capitalise = (word: string) => word[0].toUpperCase() + word.slice(1)
 const list = (items: readonly string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items[0])
 const quote = (s: string) => `‘${s}’`
 
+/** A correction to one stretch of the text a pass was given. */
+type Edit = Pick<GrammarIssue, 'start' | 'end' | 'correction' | 'explanation'>
+
+/** Where a position in the text after `edits` was before them; inside an edit, its `edge`. */
+function mapBack(edits: readonly Edit[], position: number, edge: 'start' | 'end'): number {
+  let shift = 0
+  for (const e of edits) {
+    const from = e.start + shift
+    const to = from + e.correction.length
+    if (position < from || (position === from && edge === 'start')) break
+    if (position < to) return e[edge]
+    shift += e.correction.length - (e.end - e.start)
+  }
+  return position - shift
+}
+
+/** Verbs that say where something is, so a two-way preposition with them takes the dative. */
+const LOCATED = /^(?:finde|findet|finden|steht?|stehe|stehen|ist|sind)$/
+/** Dative verbs, whose object is never `mich` or `dich`. */
+const DATIVE_VERBS = new Set(['passt', 'passen', 'gefällt', 'gefallen', 'gehört', 'gehören', 'hilft', 'schmeckt', 'fehlt'])
+const HELP_REQUEST = new Set(['können', 'könnten', 'kannst', 'könntest', 'würden'])
+/** Places that need their article after in, an, auf or aus (`in der Kantine`, not `in Kantine`). */
+const PLACES = new Set(['Kantine', 'Bühne', 'Probebühne', 'Garderobe', 'Büro', 'Theater', 'Pforte', 'Dispo'])
+const ON_SCHEDULE = new Set(['Dispo', 'Tagesplan', 'Spielplan', 'Probenplan'])
+const STAGES = /bühne$/i
+
+/** Set phrases and prepositions that the noun-phrase rules can't judge from the forms alone. */
+function checkFixedPhrase(tokens: Token[], i: number, lexicon: Map<string, NounEntry>, covered: Set<number>, text: string): Edit | undefined {
+  const at = (k: number) => (tokens[k] && !tokens[k].breakBefore ? tokens[k] : undefined)
+  const lower = (k: number) => at(k)?.text.toLowerCase() ?? ''
+  const first = tokens[i]
+  const word = first.text.toLowerCase()
+  let from = i
+  while (from > 0 && !tokens[from].breakBefore) from--
+  let to = i
+  while (at(to + 1)) to++
+  const clause = tokens.slice(from, to + 1).map((t) => t.text.toLowerCase())
+  const edit = (last: number, correction: string, explanation: string): Edit => {
+    for (let k = i; k <= last; k++) covered.add(k)
+    return { start: first.start, end: tokens[last].end, correction, explanation }
+  }
+
+  // "es passt mich", "Können Sie mich helfen"
+  if (word === 'mich' || word === 'dich') {
+    const before = tokens[i - 1]
+    const adjacent = before && !first.breakBefore && DATIVE_VERBS.has(before.text.toLowerCase()) ? before.text.toLowerCase() : undefined
+    const verb = adjacent ?? (clause.at(-1) === 'helfen' && HELP_REQUEST.has(clause[0]) ? 'helfen' : undefined)
+    if (!verb) return undefined
+    const dative = word === 'mich' ? 'mir' : 'dir'
+    return edit(i, matchCase(first.text, dative), `${quote(verb)} takes the dative: ${quote(dative)}, not ${quote(word)}.`)
+  }
+
+  const cases = PREPOSITION_CASES[word]
+  if (!cases) return undefined
+  const article = lower(i + 1)
+  const isArticle = Object.values(DEF_FORMS).some((forms) => forms.includes(article))
+
+  // "an der welchen Bühne": welch- replaces the article.
+  if (isArticle && /^welche[nmrs]?$/.test(lower(i + 2))) {
+    const noun = at(i + 3) && lookupNoun(lexicon, tokens[i + 3].text)
+    if (!noun) return undefined
+    const prep = word === 'an' && (STAGES.test(noun.lemma) || noun.lemma === 'Seite') ? 'auf' : word
+    const welch = determinerForm({ kind: 'der-word', stem: 'welch', readings: [] }, noun.gender, cases[0])
+    return edit(
+      i + 3,
+      `${matchCase(first.text, prep)} ${welch} ${capitalise(tokens[i + 3].text)}`,
+      `${quote('Welch-')} takes the place of the article, so there is no ${quote(article)} before it.${prep === word ? '' : ` For ${GENDER_ARTICLES[noun.gender]} ${noun.lemma}, the preposition is ${quote(prep)}.`}`,
+    )
+  }
+
+  // "ab Auftakt": in a sentence, the upbeat needs its article. On its own it is a usual call.
+  if (word === 'ab' && article === 'auftakt' && clause.some((w) => PRONOUN_PERSONS[w] || w === 'sie')) {
+    return edit(i + 1, `${first.text} dem Auftakt`, 'In a full sentence, Auftakt needs its article: ab dem Auftakt. Short calls in rehearsal often leave it out.')
+  }
+
+  // "in Kantine": a place needs its article, unless a number names it ("auf Bühne 2").
+  const next = at(i + 1)
+  if (['in', 'an', 'auf', 'aus'].includes(word) && next && PLACES.has(next.text)) {
+    if (/^\s*(?:\d|eins|zwei|drei|vier|[A-Z]\b)/.test(text.slice(next.end))) return undefined
+    const { gender } = lookupNoun(lexicon, next.text) ?? {}
+    if (!gender) return undefined
+    const dative = determinerForm({ kind: 'def', stem: '', readings: [] }, gender, 'dat')
+    const head = contract(word, dative) ?? `${word} ${dative}`
+    const goal = determinerForm({ kind: 'def', stem: '', readings: [] }, gender, 'acc')
+    const goalHead = contract(word, goal) ?? `${word} ${goal}`
+    const moving = cases.length === 2 && clause.some((w) => /^(?:gehe|gehen|geht|gehst|komme|kommen|kommt|bringe|bringen|gegangen)$/.test(w))
+    return edit(
+      i + 1,
+      `${matchCase(first.text, moving ? goalHead : head)} ${next.text}`,
+      `${quote(next.text)} needs its article here${cases.length === 2 ? `: ${head} ${next.text} for where something is, ${goalHead} ${next.text} for where it goes` : ''}.`,
+    )
+  }
+
+  // "an die Dispo", "an der Bühne ist die Probe": both take auf.
+  const det = next && parseDeterminer(next.text)
+  const nounToken = at(i + 2)
+  const noun = nounToken && lookupNoun(lexicon, nounToken.text)
+  if (word === 'an' && det && noun && nounToken) {
+    const onStage = STAGES.test(noun.lemma) && clause.some((w) => /^(?:probe|vorstellung|singe|singen|proben|auftreten|ist)$/.test(w))
+    if (!onStage && !(ON_SCHEDULE.has(noun.lemma) && !clause.some((w) => /^h[aä]lt/.test(w)))) return undefined
+    const located = clause.some((w) => LOCATED.test(w))
+    const c: Case = located || !det.readings.some((r) => r.g === noun.gender && r.c === 'acc') ? 'dat' : 'acc'
+    return edit(
+      i + 2,
+      `${matchCase(first.text, 'auf')} ${determinerForm(det, noun.gender, c)} ${capitalise(nounToken.text)}`,
+      `Use ${quote('auf')} with ${GENDER_ARTICLES[noun.gender]} ${noun.lemma}${located ? ', and the dative for where something is' : ''}.`,
+    )
+  }
+  return undefined
+}
+
 /** Builds a checker; the built-in noun list is extended with `vocab`'s nouns. */
 export function createGrammarChecker(opts: GrammarCheckerOptions = {}): GrammarChecker {
   const lexicon = buildLexicon(opts)
-  return (text) => {
+  const checkSpelling = opts.texts
+    ? createSpellingChecker(opts.texts, [
+        ...Object.values(BUILT_IN_NOUNS), ...Object.values(WEAK_NOUNS), ...VERB_FORMS.keys(), ...KNOWN_VERBS, ...(opts.vocab ?? []).map((v) => v.de),
+      ])
+    : () => []
+  const checkPhrases = (text: string): Edit[] => {
     const tokens = tokenize(text)
-    const issues: GrammarIssue[] = []
+    const issues: Edit[] = []
     const covered = new Set<number>()
     for (let i = 0; i < tokens.length; i++) {
       if (covered.has(i)) continue
-      const issue = checkNounPhrase(tokens, i, lexicon, covered) ?? checkVerb(tokens, i, covered)
+      const issue = checkFixedPhrase(tokens, i, lexicon, covered, text) ?? checkNounPhrase(tokens, i, lexicon, covered) ?? checkVerb(tokens, i, covered)
       if (issue) issues.push(issue)
     }
-    issues.sort((a, b) => a.start - b.start)
+    return issues
+  }
+  // Each pass checks the text as the one before corrected it, so a misspelt noun still gets its
+  // article checked and word order is suggested with the right forms.
+  return (text) => {
+    const issues: GrammarIssue[] = []
+    const passes: Edit[][] = []
     let corrected = text
-    for (const issue of [...issues].reverse()) {
-      corrected = corrected.slice(0, issue.start) + issue.correction + corrected.slice(issue.end)
+    for (const pass of [checkSpelling, checkPhrases, checkWordOrder]) {
+      const edits = pass(corrected).sort((a, b) => a.start - b.start)
+      const inOriginal = (at: number, edge: 'start' | 'end') => passes.reduceRight((pos, done) => mapBack(done, pos, edge), at)
+      for (const { start, end, correction, explanation } of edits) {
+        issues.push({ original: corrected.slice(start, end), correction, explanation, start: inOriginal(start, 'start'), end: inOriginal(end, 'end') })
+      }
+      for (const { start, end, correction } of [...edits].reverse()) {
+        corrected = corrected.slice(0, start) + correction + corrected.slice(end)
+      }
+      passes.push(edits)
     }
-    return { issues, corrected }
+    return { issues: issues.sort((a, b) => a.start - b.start), corrected }
   }
 }
 
@@ -401,7 +554,7 @@ export function createGrammarChecker(opts: GrammarCheckerOptions = {}): GrammarC
  * Checks a noun phrase starting at `tokens[i]`: a determiner (or a contracted preposition),
  * optional adjectives, then a known noun. Returns at most one issue for the phrase.
  */
-function checkNounPhrase(tokens: Token[], i: number, lexicon: Map<string, NounEntry>, covered: Set<number>): GrammarIssue | undefined {
+function checkNounPhrase(tokens: Token[], i: number, lexicon: Map<string, NounEntry>, covered: Set<number>): Edit | undefined {
   const first = tokens[i]
   const lower = first.text.toLowerCase()
   const contraction = CONTRACTIONS[lower]
@@ -418,6 +571,8 @@ function checkNounPhrase(tokens: Token[], i: number, lexicon: Map<string, NounEn
     if (before && !first.breakBefore && PREPOSITION_CASES[before.text.toLowerCase()]) prep = before.text.toLowerCase()
   }
   if (!det) return undefined
+  // "ihr einen Monitor": before another article, ihr is a pronoun.
+  if (det.kind === 'ein' && tokens[i + 1] && !tokens[i + 1].breakBefore && parseDeterminer(tokens[i + 1].text)) return undefined
   // "Ist das Takt 109?", "Das sind …": after a form of sein, "das" is "that", not an article.
   const previous = tokens[i - 1]
   if (!contraction && lower === 'das' && previous && !first.breakBefore && SEIN_FORMS.has(previous.text.toLowerCase())) return undefined
@@ -503,7 +658,7 @@ function checkNounPhrase(tokens: Token[], i: number, lexicon: Map<string, NounEn
   if (correction === originalText) return undefined
 
   const explanation = explain({ det, valid, noun, prep, target, detText: first.text, adjectivesWrong: valid.length > 0 && !valid.some(adjOk), capitalIssue, nounToken, cases, weakWrong: valid.length === 0 && det.readings.some((r) => nounSlots.includes(r.g) && cases.includes(r.c)) })
-  return { original: originalText, correction, explanation, start: phraseStart, end: nounToken.end }
+  return { correction, explanation, start: phraseStart, end: nounToken.end }
 }
 
 function tokensText(tokens: Token[], from: number, to: number): string {
@@ -564,7 +719,7 @@ function determinerFormForExplain(det: Determiner, g: Gender, c: Case, prep: str
  * Checks a pronoun (`ich`, `du`, `er`, `wir`) against the verb right after it, or, if there
  * is none, the verb right before it (`Kann ich …`).
  */
-function checkVerb(tokens: Token[], i: number, covered: Set<number>): GrammarIssue | undefined {
+function checkVerb(tokens: Token[], i: number, covered: Set<number>): Edit | undefined {
   const pronoun = tokens[i]
   const person = PRONOUN_PERSONS[pronoun.text.toLowerCase()]
   if (!person) return undefined
@@ -583,10 +738,8 @@ function checkVerb(tokens: Token[], i: number, covered: Set<number>): GrammarIss
   const fixedVerb = matchCase(verbToken.text, form)
   covered.add(i)
   covered.add(tokens.indexOf(verbToken))
-  const original = verbFirst ? `${verbToken.text} ${pronoun.text}` : `${pronoun.text} ${verbToken.text}`
   const correction = verbFirst ? `${fixedVerb} ${pronoun.text}` : `${pronoun.text} ${fixedVerb}`
   return {
-    original,
     correction,
     explanation: `With ${quote(pronoun.text.toLowerCase())}, ${quote(entry.verb)} is ${quote(form)}.`,
     start: verbFirst ? verbToken.start : pronoun.start,

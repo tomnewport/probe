@@ -10,8 +10,12 @@
  *    They can copy the complete description if the link carries less or opens blank.
  *    Offline, the learner can still copy the draft.
  *
+ * "My answer should be accepted", under a typed answer marked wrong (#269), goes straight to step 5
+ * with the typed and expected answers filled in. Nothing is sent unless the learner sends the draft.
+ *
  * The dialog itself says that sending feedback needs a free GitHub account.
  */
+import { ANSWER_DISPUTE_EVENT, type AnswerDispute } from '../learn/typed-answer'
 import type { LearnerRepository } from '../learner/repository'
 import type { LogBuffer } from './log'
 import {
@@ -36,6 +40,9 @@ export interface ReportOptions {
   /** Opens the GitHub link in a new tab. */
   open(url: string): void
 }
+
+/** Longest answer quoted in an answer report. */
+const MAX_ANSWER_LENGTH = 400
 
 type Step = 'about' | 'confirm' | 'kind' | 'text' | 'preview' | 'handoff'
 
@@ -76,6 +83,8 @@ export function mountReport(opts: ReportOptions): ReportFlow {
   let picked: Element | undefined
   let report: BuiltReport | undefined
   let selecting = false
+  /** Where focus goes when the flow closes, if not to the header button. */
+  let returnTo: HTMLElement | undefined
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...children: (Node | string)[]): HTMLElementTagNameMap[K] => {
     const node = doc.createElement(tag)
@@ -116,10 +125,16 @@ export function mountReport(opts: ReportOptions): ReportFlow {
     picked = undefined
   }
 
+  const restoreFocus = () => {
+    if (returnTo?.isConnected) returnTo.focus()
+    else button.focus()
+    returnTo = undefined
+  }
+
   const dismiss = () => {
     reset()
     closeDialog()
-    button.focus()
+    restoreFocus()
   }
 
   const showDraft = (draft: BuiltReport, status: HTMLElement) => {
@@ -331,7 +346,7 @@ export function mountReport(opts: ReportOptions): ReportFlow {
   // Escape closes the dialog and retains a draft the learner already previewed.
   dialog.addEventListener('cancel', () => {
     if (step !== 'preview' && step !== 'handoff') reset()
-    button.focus()
+    restoreFocus()
   })
 
   const start = () => {
@@ -341,6 +356,17 @@ export function mountReport(opts: ReportOptions): ReportFlow {
     go(step)
   }
   button.addEventListener('click', start)
+  doc.addEventListener(ANSWER_DISPUTE_EVENT, (event) => {
+    if (selecting) return
+    const { input, answer } = (event as CustomEvent<AnswerDispute>).detail
+    reset()
+    kind = 'language'
+    // Room for the wording and both answers, however much was typed.
+    const fit = (s: string) => (s.length > MAX_ANSWER_LENGTH ? `${s.slice(0, MAX_ANSWER_LENGTH)}…` : s)
+    text = `My answer should be accepted: “${fit(input)}”\n\nThe app expected: “${fit(answer)}”`
+    returnTo = event.target instanceof HTMLElement ? event.target : undefined
+    go('preview')
+  })
 
   return { start, current: () => report }
 }
