@@ -1872,6 +1872,47 @@ html:has(.scene-footer) {
   .score-fall-block { transition: none; }
 }
 
+/* Markierungs-Memory (minigame) */
+.memory-help p { margin: 0 0 0.75rem; }
+.memory-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.memory-bar { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; }
+.memory-bar p { margin: 0; }
+.memory-timer { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--blue); }
+.memory-timer[hidden] { display: none; }
+.memory-words { margin-left: auto; min-height: 44px; padding: 0 0.75rem; border-width: 1px; font-size: 0.875rem; }
+.memory-words[aria-pressed='true'] { background: var(--wine); color: var(--on-wine); }
+.memory-status { margin: 0 0 0.25rem; min-height: 3em; }
+.memory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.memory-card { height: 6.5rem; min-width: 0; padding: 0.25rem; border: 1px solid var(--option-line); background: var(--soft); color: var(--wine); touch-action: manipulation; }
+.memory-card[data-state='up'] { border-color: var(--wine); background: var(--card); color: var(--ink); animation: memory-turn 180ms ease-out; }
+.memory-card[data-state='paired'] { border-color: var(--green); background: var(--green-tint-2); color: var(--ink); }
+.memory-face { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; height: 100%; }
+.memory-kind { font-size: 0.75rem; }
+.memory-icon { height: 1.75rem; font-family: var(--font-serif); font-size: 1.75rem; font-style: italic; line-height: 1; }
+.memory-icon svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.memory-phrase { font-size: 0.8125rem; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+.memory-card[data-state='paired'] .memory-icon, .memory-card[data-state='paired'] .memory-icon svg { height: 1.125rem; }
+.memory-card[data-kind='marking'] .memory-face > svg { width: 100%; height: 100%; }
+/* The engraving's own weight, not the button's, in the card's ink. */
+.memory-face > svg, .memory-sign > svg { fill: currentColor; font-weight: 400; }
+@keyframes memory-turn { from { transform: rotateY(90deg); } }
+.memory-result { margin: 0; font-weight: 700; }
+.memory-pairs { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.memory-pairs li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.memory-sign { flex: none; width: 6rem; }
+.memory-sign > svg { display: block; width: 100%; height: 3rem; }
+.memory-pair-text { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.memory-pair-phrase { font-weight: 600; }
+.memory-meaning { color: var(--muted); font-size: 0.875rem; }
+.memory-listen { flex: none; }
+@media (min-width: 600px) {
+  .memory-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .memory-status { min-height: 1.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-card[data-state='up'] { animation: none; }
+}
+
 /* An activity's end screen (lesson checkpoint, reviews summary, finished drill or game), under
    the session header: one title, one result, a short review, then one Continue. */
 .session-end-title { margin: 0.5rem 0 0; font-family: var(--font-serif); font-size: 1.75rem; color: var(--ink); }
